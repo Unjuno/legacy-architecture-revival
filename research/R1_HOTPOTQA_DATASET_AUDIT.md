@@ -16,6 +16,8 @@ This explicit dataset-level license and source documentation are sufficient to u
 
 The official distractor test file is published without answers and supporting-fact labels. The official train and distractor development files have labels, but development is public and heavily used by prior work. Results on it must be called a public benchmark pilot/replication, not a blind or independent confirmation. A later confirmatory evaluation needs an untouched, predeclared split or the official held-out evaluation route.
 
+The dataset creator also publishes the `hotpotqa/hotpot_qa` repository on Hugging Face, whose card carries `cc-by-sa-4.0`. The pilot pins revision `1908d6afbbead072334abe2965f91bd2709910ab` and the file `distractor/validation-00000-of-00001.parquet`; this is a fixed mirror/export of the distractor validation split. The original CMU-hosted JSON endpoint returned HTTP 403 to a metadata-only HEAD request from this environment. The pinned Hub revision is used to avoid relying on mutable `main`.
+
 ## Task fit and limits
 
 The primary pilot is limited to retrieving the two supporting document titles for **bridge** questions from the ten paragraphs supplied in the distractor setting. The graph will be built only from those input paragraphs and their titles. Gold supporting facts are evaluation labels, never graph-construction inputs. Report supporting-document retrieval separately from sentence-level evidence and answer accuracy.

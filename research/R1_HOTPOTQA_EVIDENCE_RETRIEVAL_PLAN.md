@@ -21,9 +21,13 @@ The registered bootstrap uses 10,000 paired resamples of eligible questions, see
 
 Download only the official labeled development file after this plan is committed. Keep the licensed source payload outside the repository. Save source URL, retrieval timestamp, SHA-256, license/attribution, eligibility counts, raw per-question numeric predictions keyed by source ID and context index (no copied question/context text), summary, environment manifest, and checksums. Label derived prediction artifacts CC BY-SA 4.0 with attribution to Yang et al. and the HotpotQA homepage. Preserve all run directories; never overwrite a prior run.
 
+## Source amendment (2026-12-03, before payload access)
+
+The official CMU-hosted JSON URL in the HotpotQA repository returned HTTP 403 through this environment's proxy on a metadata-only HEAD request. To keep the protocol executable without changing its task or methods, use the dataset creator's Hugging Face repository [`hotpotqa/hotpot_qa`](https://huggingface.co/datasets/hotpotqa/hotpot_qa), pinned to repository revision `1908d6afbbead072334abe2965f91bd2709910ab`, file `distractor/validation-00000-of-00001.parquet`. The Hub metadata identifies the author as `hotpotqa`, the license as CC BY-SA 4.0, and the file as the distractor validation split. The public repository card was checked before accessing any rows. Record the retrieved artifact SHA-256; do not use an unpinned `main` revision. This is a source/mirror amendment only; all hypotheses, filters, methods, thresholds, and metrics above remain frozen.
+
 ## Resume procedure
 
-1. Fetch the official distractor development file and record its exact hash; do not fetch the processed full-Wikipedia corpus.
+1. Fetch only the pinned distractor validation Parquet file above and record its exact hash; do not fetch the processed full-Wikipedia corpus.
 2. Validate JSON schema, unique IDs, ten contexts per record, support-title membership, and the eligible-sample threshold before scoring. Report counts without looking at model outputs.
 3. Implement the two deterministic methods in a standalone script, freeze source hash and command, then run exactly once to a new output directory.
 4. Independently recompute predictions and metrics from raw numeric outputs with a verifier; classify outcome PASS/FAIL/UNCERTAIN/NOT_RUN.
