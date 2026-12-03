@@ -31,6 +31,7 @@ The result is consistent with a representation bottleneck in this particular HDC
 ## Research organization
 
 - [Research agenda](research/AGENDA.md): hypotheses, historical candidates and next studies.
+- [CLUTRR candidate audit](research/R1_DATASET_CANDIDATE_AUDIT.md): relation-reasoning task fit, split design, license and provenance decision.
 - [Experimental protocol](research/PROTOCOL.md): controls, measurements and falsification criteria.
 - [HDC digits pilot](experiments/hdc_digits/README.md): reproduction instructions.
 - [Results](results/README.md): evidence register and limitations.
