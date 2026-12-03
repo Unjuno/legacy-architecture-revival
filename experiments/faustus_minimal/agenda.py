@@ -5,6 +5,7 @@ All semantic validation, specificity, feature matching, recency and focus
 inputs must be supplied by the caller; tie and defer behavior is surfaced.
 """
 from collections import defaultdict
+from copy import deepcopy
 
 DOUBLE = "Double Elaboration"
 REFERENTIAL = "Reference Resolution"
@@ -118,3 +119,55 @@ def evaluate_agenda(suggestions, *, explicit_fillers=(), sentence_advanced=False
             for x in valid:
                 if x not in winners:results.append(_result(x,"REJECTED","lower-ranked candidate"))
     return results
+
+
+def evaluate_agenda_with_state(suggestions, resolve_single, resolve_competition,
+                              on_result, *, initial_state=None,
+                              explicit_fillers=(), sentence_advanced=False):
+    """Evaluate singleton suggestions before competitor groups with state hooks.
+
+    This is a plumbing adapter, not a KODIAK state-transition implementation.
+    `resolve_single(item, state_snapshot)` and
+    `resolve_competition(group, state_snapshot)` return result rows in the
+    same shape as `_result`. `on_result(result, state)` may update caller-owned
+    state after each resolution. Resolver callbacks receive deep-copied
+    snapshots and cannot mutate internal agenda state through those snapshots.
+
+    Double Elaboration suggestions held for a later sentence or rejected by
+    an explicit filler/invalidity are handled by the existing pure agenda
+    rules before grouping. Their immediate outcomes are reported before the
+    ready single/competition callbacks, preserving their deferred/rejected
+    status. Newly released double elaborations re-enter normal grouping.
+    """
+    state = {} if initial_state is None else deepcopy(initial_state)
+    explicit_fillers = set(explicit_fillers)
+    pending = [dict(item) for item in suggestions]
+    immediate = []
+    ready = []
+    for item in pending:
+        if item["class"] == DOUBLE and not sentence_advanced:
+            immediate.append(_result(item, "DEFERRED", "wait for possible explicit filler at next sentence"))
+        elif item["class"] == DOUBLE and item["decision_key"] in explicit_fillers:
+            immediate.append(_result(item, "REJECTED", "explicit filler makes invented instance unnecessary"))
+        elif item["class"] == DOUBLE and (item.get("contradiction", False) or not item.get("valid", True)):
+            immediate.append(_result(item, "REJECTED", "constraint contradiction or failed validation"))
+        else:
+            ready.append(item)
+
+    groups = defaultdict(list)
+    for item in ready:
+        groups[item["decision_key"]].append(item)
+    singles = [group[0] for group in groups.values() if len(group) == 1]
+    competitors = [group for group in groups.values() if len(group) > 1]
+    results = list(immediate)
+
+    def publish(rows):
+        for row in rows:
+            results.append(row)
+            on_result(dict(row), state)
+
+    for item in singles:
+        publish(resolve_single(dict(item), deepcopy(state)))
+    for group in competitors:
+        publish(resolve_competition([dict(item) for item in group], deepcopy(state)))
+    return results, state

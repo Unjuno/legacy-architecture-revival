@@ -52,4 +52,6 @@ The §8.3 source audit is recorded in [R1_ANTIPROMISCUITY_SOURCE_AUDIT.md](R1_AN
 
 The marker-proposer-to-agenda contract is checked in [R1_AGENDA_WIRING_PLAN.md](R1_AGENDA_WIRING_PLAN.md): provenance is retained, caller-keyed alternatives group by reference or relation slot, distinct keys remain separate, and singles are processed first. Automatic identity/key construction remains unresolved; no semantic conclusion follows from the mechanics fixture.
 
+The singles-first state visibility adapter is recorded in [R1_AGENDA_STATE_UPDATE_PLAN.md](R1_AGENDA_STATE_UPDATE_PLAN.md). It lets caller-defined accepted facts reach later competition resolvers; actual KODIAK assertion and consistency semantics remain unimplemented.
+
 No mandatory agent platform. Reward learning and neuromodulation are outside the research scope.
