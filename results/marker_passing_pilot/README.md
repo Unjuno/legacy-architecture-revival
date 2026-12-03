@@ -24,3 +24,15 @@ python experiments/marker_passing_pilot/run_pilot.py --out results/marker_passin
 ```
 
 The output path must not already exist. Pure Python; no third-party dependencies. Raw per-query records, summary, and run manifest are preserved under `run_20261203/`. Hardware and OS were not captured in the first run, so latency is retained only as raw exploratory measurement and should not be compared across machines.
+
+## Structured shared-relation pilot (separate run)
+
+A follow-up pilot removes the earlier per-query relation labels and positive-only design. Run `structured_20261203/` uses a shared relation vocabulary `{0,1,2,3}`, a fixed query sequence `[0,1,2]`, and 120-node directed graphs. Each seed has 40 positive source-target pairs with an inserted witness and 40 negative pairs labeled by an independent recursive exact-path reference implementation. Marker-state propagation carries `(node, pattern-position)` states and merges duplicates. This remains a small synthetic mechanics test, **not** a faithful FAUSTUS implementation or a comparison against a learned model.
+
+Across seeds 101, 202, and 303 (240 queries): positive accuracy 1.000 (120/120), negative accuracy 1.000 (120/120), overall 1.000 (240/240). Median edge checks were 52.5 for positives and 29.5 for negatives. Median wall-clock times were 5,708.5 ns and 3,345 ns respectively; these uncontrolled single-process values are descriptive only. This does not demonstrate H1, H2, or H3. The pattern and path length are fixed, and no held-out real data, ambiguity in query parsing, language encoder, resource-matched model baseline, confidence interval, or controlled performance benchmark is included.
+
+Reproduce with:
+
+```bash
+python experiments/marker_passing_pilot/run_structured.py --out results/marker_passing_pilot/reproduction --seeds 101 202 303
+```
