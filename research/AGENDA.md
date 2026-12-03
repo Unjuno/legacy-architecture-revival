@@ -56,4 +56,6 @@ The singles-first state visibility adapter is recorded in [R1_AGENDA_STATE_UPDAT
 
 Its ordering/parity mechanics are in [R1_AGENDA_STATE_PARITY_PLAN.md](R1_AGENDA_STATE_PARITY_PLAN.md); held Double Elaboration decisions are reported after ready resolvers and do not update caller state.
 
+The proposal possibility filter contract is in [R1_CANDIDATE_FILTER_PLAN.md](R1_CANDIDATE_FILTER_PLAN.md). It separates caller-proven impossibility from later agenda checks and leaves unknown candidates explicit; no semantic filter is implemented.
+
 No mandatory agent platform. Reward learning and neuromodulation are outside the research scope.

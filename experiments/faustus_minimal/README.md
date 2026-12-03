@@ -29,3 +29,5 @@ Run `python scripts/verify_faustus_agenda_wiring.py` for the registered Table 3-
 `python scripts/verify_faustus_agenda_state.py` checks the optional `evaluate_agenda_with_state` callback adapter: singleton resolver outcomes can update caller state before competitor groups run, and rejected/deferred candidates do not become facts in the fixture. This is state-plumbing only; the class-specific assertion policy is not reconstructed.
 
 The state verifier also compares mirrored partial outcomes with `evaluate_agenda`, checks that callback and returned-row ordering agree, and verifies held Double Elaboration rows do not enter state. These are interface mechanics checks, not semantic parity with FAUSTUS.
+
+The source-motivated proposal possibility filter is in `candidate_filter.py`; run `python scripts/verify_faustus_candidate_filter.py`. It removes only caller-proven impossible candidates. Possible and unknown candidates remain separate buckets for later agenda checking; neither is itself an acceptance decision. The predicate is not a reconstructed KODIAK disjointness checker.
