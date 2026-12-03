@@ -36,7 +36,8 @@ The result is consistent with a representation bottleneck in this particular HDC
 - [Results](results/README.md): evidence register and limitations.
 - [Marker passing synthetic pilots](results/marker_passing_pilot/README.md): non-confirmatory traversal mechanics and search diagnostics.
 - [FAUSTUS implementation specification](research/R1_FAUSTUS_IMPLEMENTATION_SPEC.md): source-transcribed mechanics and implementation limits.
-- [Partial path recognizer](experiments/faustus_minimal/README.md): 1989 Table 2/3 path recognition and collision-proposal fixtures.
+- [Partial path recognizer](experiments/faustus_minimal/README.md): 1989 Figure 8/Table 2/3 recognition and collision-proposal fixtures.
+- [Partial agenda policy](experiments/faustus_minimal/AGENDA.md): caller-parameterized selection rules and limits.
 
 ## Current research status
 

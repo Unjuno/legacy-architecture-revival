@@ -111,3 +111,8 @@ The paper's printed page 610 continues onto the next printed page in the source 
 A partial implementation is in `experiments/faustus_minimal/marker_states.py`. After rendering the author-hosted PDF page image, the implementation was upgraded to the nine-state DFA in Figure 8 (printed p. 601). The transitions are: `0 --I--> 1`, `0 --F^-1--> 6`; `1 --D--> 1`, `1 --S--> 2`, `1 --V--> 4`; `2 --C--> 3`; `3 --D--> 3`; `4 --D--> 4`, `4 --C^-1--> 5`; `6 --S^-1--> 7`; `7 --I--> 8`; `8 --D--> 8`. Accept properties: state 1 Ref, 2 Constraint, 3 Elaboration, 5 View, 8 Filler. This is transcribed from the rendered figure, not the failed OCR extraction.
 
 `python scripts/verify_faustus_minimal.py` checks the exact nine-state transition map, 15 concrete path tests (each path half with 0/1/2 `D*` repetitions), five unique Table 3 pair tests, an irrelevant-link dead-end, and reconvergent marker bookkeeping. It still does not implement full KODIAK marker property-list semantics or class-specific agenda acceptance. It is a Figure-8 path recognizer and collision proposer, not a complete FAUSTUS recreation.
+
+
+## Agenda prototype status
+
+A parameterized partial agenda is implemented in `experiments/faustus_minimal/agenda.py`. Its focused fixtures (`python scripts/verify_faustus_agenda.py`) exercise delayed Double Elaboration and explicit-filler rejection, Reference Resolution rank/tie handling, View specificity/tie deferral, Relation Concretion specificity, and contradiction rejection. Predicates and ranking inputs are caller supplied. This is an operational test harness for transcribed rules, not a recovered KODIAK evaluator or complete FAUSTUS agenda.

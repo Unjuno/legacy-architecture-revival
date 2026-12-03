@@ -1,0 +1,20 @@
+# Partial agenda policy
+
+`agenda.py` captures a narrow, caller-parameterized subset of Norvig (1989), §§9–10. It models suggestion outcomes (`ACCEPTED`, `REJECTED`, `DEFERRED`) without pretending to implement the KODIAK world model.
+
+Implemented rules:
+
+- Double Elaboration waits until a later sentence opportunity; an explicit filler for its decision key rejects the invented mediating instance.
+- Single suggestions are evaluated before groups of competing alternatives.
+- Reference candidates rank by feature/relation match count, then recency, then focus. Unresolved ties defer.
+- View candidates discard less-specific options; unresolved ties defer for later evidence.
+- Concretion and Relation Concretion can select the most-specific remaining option after caller-supplied validity filters.
+- Caller-supplied contradiction or invalidity rejects a candidate.
+
+All `valid`, `contradiction`, feature match, recency, focus and specificity values are external inputs. Their extraction and the original KODIAK constraints are not implemented. The agenda module is a partial operationalization of reported criteria, not a full reproduction.
+
+Run focused fixtures with:
+
+```bash
+python scripts/verify_faustus_agenda.py
+```

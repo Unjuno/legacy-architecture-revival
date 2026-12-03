@@ -1,0 +1,98 @@
+"""Partial, explicit-data agenda policies from Norvig (1989) sections 9-10.
+
+This module does not reproduce KODIAK predicates or the original world model.
+All semantic validation, specificity, feature matching, recency and focus
+inputs must be supplied by the caller; tie and defer behavior is surfaced.
+"""
+from collections import defaultdict
+
+DOUBLE = "Double Elaboration"
+REFERENTIAL = "Reference Resolution"
+VIEWS = {"View Application"}
+CONCRETIONS = {"Concretion", "Relation Concretion"}
+
+
+def _result(item, status, reason):
+    return {"id": item["id"], "class": item["class"], "candidate": item.get("candidate"), "status": status, "reason": reason}
+
+
+def evaluate_agenda(suggestions, *, explicit_fillers=(), sentence_advanced=False):
+    """Evaluate candidate records using paper-described ordering/selection.
+
+    Required fields: id, class, decision_key, candidate. Optional fields:
+    valid (default True), contradiction (default False), feature_matches,
+    recency (lower is newer), focus (higher is more salient), specificity
+    (higher is more specific). Returns decisions plus deferred suggestions.
+
+    These procedures capture described rules only; they are not the complete
+    FAUSTUS agenda, plausibility model, or KODIAK inference implementation.
+    """
+    explicit_fillers = set(explicit_fillers)
+    pending = [dict(x) for x in suggestions]
+    results = []
+
+    # Double elaborations stay queued until a later text segment has had a
+    # chance to provide an explicit slot filler.
+    ready = []
+    for item in pending:
+        if item["class"] == DOUBLE and not sentence_advanced:
+            results.append(_result(item, "DEFERRED", "wait for possible explicit filler at next sentence"))
+        elif item["class"] == DOUBLE:
+            if item["decision_key"] in explicit_fillers:
+                results.append(_result(item, "REJECTED", "explicit filler makes invented instance unnecessary"))
+            elif item.get("contradiction", False) or not item.get("valid", True):
+                results.append(_result(item, "REJECTED", "constraint contradiction or failed validation"))
+            else:
+                results.append(_result(item, "ACCEPTED", "deferred double elaboration; no explicit filler or contradiction supplied"))
+        else:
+            ready.append(item)
+
+    groups = defaultdict(list)
+    for item in ready:
+        groups[(item["class"], item["decision_key"])].append(item)
+
+    # The paper says evaluate singles before suggestions with competing
+    # alternatives. Keep insertion order within each tier for auditability.
+    singles = [g[0] for g in groups.values() if len(g) == 1]
+    competitors = [g for g in groups.values() if len(g) > 1]
+
+    def simple(item):
+        if item.get("contradiction", False) or not item.get("valid", True):
+            return _result(item, "REJECTED", "constraint contradiction or failed validation")
+        return _result(item, "ACCEPTED", "single valid suggestion")
+
+    for item in singles:
+        results.append(simple(item))
+
+    for group in competitors:
+        klass = group[0]["class"]
+        valid = [x for x in group if not x.get("contradiction", False) and x.get("valid", True)]
+        for x in group:
+            if x not in valid:
+                results.append(_result(x, "REJECTED", "constraint contradiction or failed validation"))
+        if not valid:
+            continue
+        if klass == REFERENTIAL:
+            # Lexicographic policy mirrors match-count, then recency, then focus.
+            ranked = sorted(valid, key=lambda x:(-x.get("feature_matches",0), x.get("recency",0), -x.get("focus",0)))
+            key=lambda x:(x.get("feature_matches",0), -x.get("recency",0), x.get("focus",0))
+        elif klass in VIEWS or klass in CONCRETIONS or klass == "Elaboration":
+            ranked = sorted(valid, key=lambda x:-x.get("specificity",0))
+            key=lambda x:x.get("specificity",0)
+        else:
+            # No generic winner rule is asserted for unmodeled class competition.
+            for x in valid:
+                results.append(_result(x, "DEFERRED", "class-specific competition rule not modeled"))
+            continue
+        best=key(ranked[0]); winners=[x for x in ranked if key(x)==best]
+        if len(winners)==1:
+            winner=winners[0]
+            reason="selected by feature match, recency, then focus" if klass==REFERENTIAL else "selected most specific candidate"
+            results.append(_result(winner,"ACCEPTED",reason))
+            for x in valid:
+                if x is not winner:results.append(_result(x,"REJECTED","lost candidate selection"))
+        else:
+            for x in winners:results.append(_result(x,"DEFERRED","unresolved tie; wait for more information"))
+            for x in valid:
+                if x not in winners:results.append(_result(x,"REJECTED","lower-ranked candidate"))
+    return results
