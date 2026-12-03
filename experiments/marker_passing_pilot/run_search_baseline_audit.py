@@ -6,6 +6,7 @@ import json
 import platform
 import random
 import statistics
+import sys
 import time
 from collections import deque
 from pathlib import Path
@@ -24,18 +25,19 @@ def exhaustive_dfs(edges, source, target, pattern):
             if label == pattern[pos] and visit(nxt, pos + 1):
                 found = True
         return found
-    return visit(source, 0), scans, calls, 0
+    return visit(source, 0), scans, calls, None
 
 
 def state_search(edges, source, target, pattern, lifo=False):
     work = [(source, 0)] if lifo else deque([(source, 0)])
     seen = {(source, 0)}
     scans = pops = 0
+    peak = len(work)
     while work:
         node, pos = work.pop() if lifo else work.popleft()
         pops += 1
         if pos == len(pattern) and node == target:
-            return True, scans, pops, 0
+            return True, scans, pops, peak
         if pos == len(pattern):
             continue
         for nxt, label in edges[node]:
@@ -44,15 +46,18 @@ def state_search(edges, source, target, pattern, lifo=False):
             if label == pattern[pos] and state not in seen:
                 seen.add(state)
                 work.append(state)
-    return False, scans, pops, 0
+                peak = max(peak, len(work))
+    return False, scans, pops, peak
 
 
 def layer_sets(edges, source, target, pattern):
     frontier = {source}
     scans = 0
     peak = len(frontier)
+    expansions = 0
     for label in pattern:
         following = set()
+        expansions += len(frontier)
         for node in frontier:
             for nxt, edge_label in edges[node]:
                 scans += 1
@@ -62,7 +67,7 @@ def layer_sets(edges, source, target, pattern):
         peak = max(peak, len(frontier))
         if not frontier:
             break
-    return target in frontier, scans, len(frontier), peak
+    return target in frontier, scans, expansions, peak
 
 
 def make_index(edges):
@@ -78,8 +83,10 @@ def indexed_layers(index, source, target, pattern):
     frontier = {source}
     scans = 0
     peak = len(frontier)
+    expansions = 0
     for label in pattern:
         following = set()
+        expansions += len(frontier)
         for node in frontier:
             neighbors = index[node].get(label, ())
             scans += len(neighbors)
@@ -88,7 +95,28 @@ def indexed_layers(index, source, target, pattern):
         peak = max(peak, len(frontier))
         if not frontier:
             break
-    return target in frontier, scans, len(frontier), peak
+    return target in frontier, scans, expansions, peak
+
+
+def deep_size(obj, seen=None):
+    """Approximate reachable Python object bytes, counting identities once."""
+    if seen is None:
+        seen = set()
+    ident = id(obj)
+    if ident in seen:
+        return 0
+    seen.add(ident)
+    size = sys.getsizeof(obj)
+    if isinstance(obj, dict):
+        size += sum(deep_size(k, seen) + deep_size(v, seen) for k, v in obj.items())
+    elif isinstance(obj, (list, tuple, set, frozenset, deque)):
+        size += sum(deep_size(item, seen) for item in obj)
+    return size
+
+
+def paired_size(first, second):
+    seen = set()
+    return deep_size(first, seen) + deep_size(second, seen)
 
 
 def run_timed(fn):
@@ -129,10 +157,23 @@ def main():
                                     raise RuntimeError("negative query sampling exhausted")
                             queries.append((source, target, positive))
                     rng.shuffle(queries)
-                    index, index_ns = make_index(edges)
+                    build_samples = []
+                    index = None
+                    for _ in range(10):
+                        candidate, build_ns = make_index(edges)
+                        build_samples.append(build_ns)
+                        index = candidate
+                    graph_bytes = deep_size(edges)
+                    index_bytes = deep_size(index)
+                    combined_bytes = paired_size(edges, index)
                     index_builds.append(dict(seed=seed, nodes=nodes, out_degree=degree, path_length=length,
                                              graph_edges=sum(map(len, edges.values())), index_entries=sum(len(v) for labels in index.values() for v in labels.values()),
-                                             build_time_ns=index_ns))
+                                             build_time_samples_ns=build_samples,
+                                             median_build_time_ns=statistics.median(build_samples),
+                                             graph_python_object_bytes=graph_bytes,
+                                             index_python_object_bytes=index_bytes,
+                                             combined_python_object_bytes=combined_bytes,
+                                             incremental_index_python_object_bytes=combined_bytes-graph_bytes))
                     configs.append(dict(seed=seed, nodes=nodes, out_degree=degree, path_length=length,
                                         query_count=len(queries), graph_edges=sum(map(len, edges.values()))))
                     methods = [
@@ -148,7 +189,7 @@ def main():
                             rows.append(dict(seed=seed, nodes=nodes, out_degree=degree, path_length=length,
                                              query_id=query_id, source=source, target=target, pattern=pattern,
                                              gold=gold, method=method, predicted=predicted, correct=predicted == gold,
-                                             edge_visits=edge_visits, work_items=work_items, peak_frontier=peak_frontier,
+                                             edge_visits=edge_visits, state_expansions=work_items, peak_frontier=peak_frontier,
                                              query_time_ns=elapsed))
     summaries = []
     for nodes in (40, 80):
@@ -160,20 +201,23 @@ def main():
                                           n=len(group), positive_n=sum(r["gold"] for r in group),
                                           accuracy=sum(r["correct"] for r in group) / len(group),
                                           median_edge_visits=statistics.median(r["edge_visits"] for r in group),
-                                          median_work_items=statistics.median(r["work_items"] for r in group),
-                                          median_peak_frontier=statistics.median(r["peak_frontier"] for r in group),
+                                          median_state_expansions=statistics.median(r["state_expansions"] for r in group),
+                                          median_peak_frontier=statistics.median(r["peak_frontier"] for r in group if r["peak_frontier"] is not None) if any(r["peak_frontier"] is not None for r in group) else None,
                                           median_query_time_ns=statistics.median(r["query_time_ns"] for r in group)))
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=False)
     (out / "metrics.json").write_text(json.dumps(rows, indent=2) + "\n")
     (out / "summary.json").write_text(json.dumps(summaries, indent=2) + "\n")
-    manifest = dict(status="SYNTHETIC_SEARCH_BASELINE_AUDIT_NOT_CONFIRMATORY", python=platform.python_version(),
+    manifest = dict(status="SYNTHETIC_SEARCH_BASELINE_AUDIT_COST_RERUN_NOT_CONFIRMATORY",
+                    environment=dict(python=platform.python_version(), system=platform.system(), release=platform.release(),
+                                     machine=platform.machine(), processor=platform.processor(), platform=sys.platform),
                     seeds=args.seeds, configurations=configs, index_builds=index_builds,
                     methods=["recursive exhaustive DFS", "deque FIFO state search", "LIFO merged-state search",
                              "layer-set DP with adjacency scans", "layer-set DP with per-node/per-label index"],
                     limitations=["synthetic fixed-label reachability only", "not FAUSTUS or language inference",
                                  "query latency excludes graph/index construction; index construction recorded separately",
                                  "Python wall-clock uncontrolled; edge visits count different work units for indexed vs scan methods",
+                                 "Python object sizes use recursive sys.getsizeof and are implementation-specific estimates",
                                  "three graph seeds; no H3 inference"])
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     for name in ("manifest.json", "metrics.json", "summary.json"):
