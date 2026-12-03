@@ -135,3 +135,5 @@ A parameterized partial agenda is implemented in `experiments/faustus_minimal/ag
 
 
 An integration fixture in `scripts/verify_faustus_pipeline.py` now exercises the full partial path from hand-authored graph edges through DFA accepts, Table 3 candidate generation, and agenda outcomes for Elaboration and Double Elaboration. It verifies component wiring, not text understanding or semantic correctness.
+
+`scripts/verify_faustus_agenda_wiring.py` adds a focused source-registered contract check: same-origin accepted records do not collide; Table 3 candidates retain marker/path provenance; caller-keyed competitors reach the agenda together; and single suggestions are returned before competitor groups. Norvig §10, p. 612 describes this queueing and singles-first ordering. The key itself remains caller-supplied, and the check does not establish KODIAK identity/key semantics or correct candidate selection. See [R1_AGENDA_WIRING_PLAN.md](R1_AGENDA_WIRING_PLAN.md).

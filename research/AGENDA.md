@@ -50,4 +50,6 @@ R1 is the next priority because the digits pilot did not establish a distinctive
 
 The §8.3 source audit is recorded in [R1_ANTIPROMISCUITY_SOURCE_AUDIT.md](R1_ANTIPROMISCUITY_SOURCE_AUDIT.md). Source-explicit eligibility gating passed hand-authored mechanics fixtures; fixed-K sensitivity results remain distinct from the paper's dynamic, class-specific cutoff. A deterministic top-m selector has been added and its mechanics are registered in [R1_TOP_M_SELECTION_PLAN.md](R1_TOP_M_SELECTION_PLAN.md). Next research step: define and preregister a representative, leakage-safe sample and an externally justified m-selection protocol before any corpus-backed cutoff/recall study; continue auditing inference-class-specific §8.3 rules before treating the gate as complete.
 
+The marker-proposer-to-agenda contract is checked in [R1_AGENDA_WIRING_PLAN.md](R1_AGENDA_WIRING_PLAN.md): provenance is retained, caller-keyed competitors are grouped, and singles are processed first. Candidate identity/key construction remains unresolved; no semantic conclusion follows from the mechanics fixture.
+
 No mandatory agent platform. Reward learning and neuromodulation are outside the research scope.
