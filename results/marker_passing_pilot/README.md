@@ -78,6 +78,14 @@ python experiments/marker_passing_pilot/run_search_baseline_audit.py --out resul
 python scripts/verify_marker_passing_archive.py
 ```
 
+### Cost-accounting rerun
+
+The first search-baseline archive is retained, but audit found its FIFO/LIFO `peak_frontier` values were always zero and its `work_items` field combined non-equivalent counters. The separately registered `search_cost_audit_20261203/` rerun corrects this: 720 queries × five methods (3,600 rows) again matched all labels; it records queue/layer-set peak sizes and labels the expansion counter per method. It also repeats index construction 10 times per graph and estimates nested Python object sizes.
+
+At 80 nodes/base degree 6/path length 7, corrected medians are 632.5/496.5/129/496.5/133 edge visits for exhaustive DFS/deque FIFO/LIFO/layer scan/indexed layer sets, with median state expansions 172/102.5/26.5/70/70. Median peak pending states are not defined for recursive DFS; for the remaining methods they are 37.5/11/37/37. Median query times in this run were 43,555/52,834/16,099/23,651/13,055 ns. These are uncontrolled Python timings, and index query time excludes construction.
+
+Across the 36 graph configurations, median graph footprint was approximately 25,972 bytes, standalone index footprint 31,788 bytes, combined graph+index footprint 56,080 bytes, and incremental index footprint 30,108 bytes. These values use recursive `sys.getsizeof` with shared object identities counted once; they are Python implementation estimates, not portable memory measurements. Ten index-build repetitions per configuration yielded a median of configuration medians of 19,897.5 ns (range 10,115–34,737 ns), lower than the single-build median in the first run. The first build figure remains archived as a noisy one-shot measurement. Cost-inclusive results weaken any claim of a distinct LIFO advantage: indexed layer sets have similar edge visits and somewhat lower observed query time at this cell while adding roughly 30 KB of index structure. No architecture-level conclusion follows.
+
 ## Archive integrity audit
 
 On 2026-12-03, the HDC archive verifier passed (21 rows, 3 seeds, 450 test examples, 9,450 predictions). The marker-passing run checksum files initially included self-referential entries and repository-root-relative paths despite run-local verification instructions. This was a checksum-manifest defect, not a data mismatch. All marker-passing SHA256SUMS files have been regenerated from within each run directory, cover only `manifest.json`, `metrics.json`, and `summary.json`, and verify successfully with `(cd results/marker_passing_pilot/<run> && sha256sum -c SHA256SUMS)`. The first run created before `metrics.json` began listing `SHA256SUMS` as its own hash; the manifest now excludes itself.
