@@ -36,6 +36,10 @@ The result is consistent with a representation bottleneck in this particular HDC
 - [Results](results/README.md): evidence register and limitations.
 - [Marker passing synthetic pilot](results/marker_passing_pilot/README.md): non-confirmatory traversal mechanics checks, including shared-relation positive/negative queries balanced scaling diagnostics, and a matched state-merging, exhaustive DFS, FIFO BFS diagnostics, and neighbor-order sensitivity analysis.
 
+## Current research status
+
+R0's archived HDC pilot passes its artifact verifier; it remains exploratory and backend-confounded. R1 has primary-source notes and several synthetic traversal diagnostics, including a balanced shared-relation task and FIFO/LIFO order-sensitivity measurements. These runs validate small implementations against exact path semantics but do not reproduce FAUSTUS, use learned representations, or test H1/H2/H3. No real-data confirmation has been run. The next R1 milestone is a source-faithful, minimal implementation of Norvig's marker-state/path-shape and agenda behavior, followed by a separately preregistered task before any model comparison.
+
 ## Scope and status
 
 Priority: marker passing, SHRUTI, HDC/VSA, holographic reduced representations and weighted finite automata. Historical failure explanations must be checked against primary sources rather than assumed. Reward learning and neuromodulation are outside the scope.
