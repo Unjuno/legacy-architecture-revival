@@ -1,0 +1,46 @@
+# Legacy Architecture Revival
+
+**Can modern representation learning revive historically constrained, lightweight AI architectures?**
+
+An open research log investigating whether classical computational mechanisms were limited by the difficulty of acquiring useful representations, rather than by their execution algorithms alone.
+
+The project does not assume that classical approaches are superior. Modern models may be used offline to learn or extract representations; a successful attention-free replacement must process new inputs without a teacher model or hidden remote computation.
+
+## Research questions
+
+- **H1 — representation bottleneck:** Does changing only the input representation improve a fixed classical mechanism?
+- **H2 — deployment efficiency:** Can an attention-free system retain task quality while reducing end-to-end resource use?
+- **H3 — classical advantage:** Does the classical mechanism offer a measurable advantage over a simple modern non-attention baseline?
+
+These are independent hypotheses. A positive result for H1 does not establish H2 or H3.
+
+## Initial evidence
+
+An exploratory CPU experiment on sklearn's 8×8 handwritten digits (450 test examples, three training seeds) found:
+
+| System | Mean accuracy | Median latency, batch 1 |
+|---|---:|---:|
+| Raw binary HDC | 85.26% | 12.03 µs |
+| Transformer representation + HDC | 96.44% | 309.90 µs |
+| Distilled MLP + HDC | 96.07% | 18.54 µs |
+| Transformer classifier | 96.67% | 273.49 µs |
+| Distilled MLP classifier | 97.78% | 7.80 µs |
+
+The result is consistent with a representation bottleneck in this particular HDC implementation. **The distilled MLP alone outperformed the HDC variants on this task.** The result is exploratory; noninferiority is not established, and the PyTorch/NumPy inference backend difference confounds the latency comparison. No peak memory or energy measurements were made. This experiment does not establish language-model equivalence or the historical causes of any architecture's decline.
+
+## Research organization
+
+- [Research agenda](research/AGENDA.md): hypotheses, historical candidates and next studies.
+- [Experimental protocol](research/PROTOCOL.md): controls, measurements and falsification criteria.
+- [HDC digits pilot](experiments/hdc_digits/README.md): reproduction instructions.
+- [Results](results/README.md): evidence register and limitations.
+
+## Scope and status
+
+Priority: marker passing, SHRUTI, HDC/VSA, holographic reduced representations and weighted finite automata. Historical failure explanations must be checked against primary sources rather than assumed. Reward learning and neuromodulation are outside the scope.
+
+Work in progress. Negative results are retained alongside positive findings. License terms have not yet been selected; public visibility does not imply an open-source license.
+
+## 日本語
+
+現代の表現学習・知識抽出を用い、過去に表現構築が困難だった軽量な計算機構を再評価する公開研究です。推論機構を固定した比較実験と、アテンションなしの運用時の性能・計算コストを検証します。否定的な結果も公開し、古典的手法の優位性を前提としません。
