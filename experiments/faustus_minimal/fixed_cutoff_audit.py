@@ -54,7 +54,7 @@ def main():
                     marker_counts = {concept: len({entry[0] for entry in entries}) for concept, entries in accepted.items()}
                     old = baseline[(seed, node_count, degree, marker_count)]
                     assert len(suggestions) == old["candidate_count"]
-                    assert sum(len({(m, c, s) for c, entries in accepted.items() for m, s, _ in entries})) == old["accepted_record_count"]
+                    assert len({(m, c, s) for c, entries in accepted.items() for m, s, _ in entries}) == old["accepted_record_count"]
                     assert work["state_expansions"] == old["combined_state_expansions"]
                     assert work["edge_transition_attempts"] == old["combined_edge_attempts"]
                     known = planted_candidates(origins, marker_properties, node_count - 1)
