@@ -55,3 +55,13 @@ Report confidence intervals over paired questions and variation across seeds. Sy
 ## Reproduction record
 
 Planned commands and environment will be added with implementation. Record repository commit, dependency lock, generator/config hashes, all seeds, raw predictions, and run manifest. Current environment check: Python 3.12.14; NumPy, scikit-learn, and threadpoolctl importable; PyTorch unavailable. No experiment was run for this plan.
+
+## Primary-source review note (verified 2026-12-03)
+
+Full text reviewed: Norvig (1989), *Cognitive Science* 13, 569–620, author-hosted scan: <https://www.norvig.com/marker-passing.pdf>; DOI metadata: <https://doi.org/10.1016/0364-0213(89)90024-4>.
+
+The paper frames FAUSTUS as a deliberately weak method for plausible, relevant, easy text inferences. Its mechanism constructs a semantic representation, propagates markers through a KODIAK semantic network while tracking marker state and provenance, proposes inferences when markers collide along one of six predefined path shapes, then evaluates suggestions on an agenda for plausibility/conflict. The paper motivates marker-state propagation as potentially constant-time on a highly parallel machine and efficient in serial implementations by pruning paths that cannot form useful collisions (sections 2 and 8.2). These are design claims in the paper, not modern matched-hardware measurements.
+
+The paper explicitly identifies limits that matter to R1: FAUSTUS does not handle genuinely ambiguous parser representations and is not integrated with the parser (section 2, Step 1); the deterministic strategy does not backtrack after accepting an inference, so deeply intertwined alternatives and texts that reverse an apparent inference are problematic (discussion near the conclusion); and it does not assess overall text coherence from too few inferences. It also says the approach is not a complete theory of understanding because nondirect connections are outside scope. The paper notes that exhaustive comparison of combinations of competing suggestions would be exponential, motivating agenda-based ordering rather than exhaustive search.
+
+This evidence supports a historically explicit tradeoff—bounded, selective inference and reliance on semantic-network/parser inputs—not a conclusion that historical performance was low primarily because knowledge acquisition was inadequate. R1 should separately probe graph quality, parser/query representation, propagation, and agenda decision quality. Confirm exact pagination for cited discussion in the scan before publication-grade quotation; the section references above are based on the article's printed section numbering.
