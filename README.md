@@ -35,6 +35,7 @@ The result is consistent with a representation bottleneck in this particular HDC
 - [Synthetic relation-task plan](research/R1_SYNTHETIC_RELATION_TASK_PLAN.md): frozen graph-shape protocol; no language or real-data claims.
 - [R1 synthetic relation-task result](results/faustus_representation_pilot/relation_task_v2_20261203/README.md): 810 paired graphs, archived raw candidates and reproduction instructions.
 - [R1 post-run control and claim audit](research/R1_SYNTHETIC_RELATION_TASK_V2_AUDIT.md): H/T/D/C/U interpretation, comparison-group coverage, and missing cost measurements.
+- [R1 BFS/search comparison](results/faustus_representation_pilot/bfs_baseline_v2_20261203/README.md): exhaustive bounded paths, pattern-pruned BFS, and marker endpoint parity on the archived graph set.
 - [Experimental protocol](research/PROTOCOL.md): controls, measurements and falsification criteria.
 - [HDC digits pilot](experiments/hdc_digits/README.md): reproduction instructions.
 - [Results](results/README.md): evidence register and limitations.
@@ -50,6 +51,8 @@ The result is consistent with a representation bottleneck in this particular HDC
 - [Marker-passing archive verifier](scripts/verify_marker_passing_archive.py): validates saved checksums/counts/predictions and regenerates the two search-audit query sets for independent gold-label checks.
 - [R1 relation-task archive verifier](scripts/verify_relation_task_v2.py): independently regenerates Double-Elaboration candidates from raw graphs and checks predictions, edge metrics, strata, summary and checksums.
 - [R1 relation-task runner](experiments/faustus_minimal/relation_task_v2.py): independently checks Table-2 patterns before generating the locked synthetic screen.
+- [R1 graph-search baseline](experiments/faustus_minimal/bfs_baseline_v2.py): searches archived edge sets with exhaustive bounded walks, regex-pruned BFS, and combined marker passing.
+- [R1 search archive verifier](scripts/verify_bfs_baseline_v2.py): recomputes methods and work counts from the archived inputs and checks outputs/candidate sets.
 - [Search baseline audit](experiments/marker_passing_pilot/run_search_baseline_audit.py): compares exhaustive, FIFO/LIFO, layer-set, and label-indexed exact search.
 - [Table 3 collision audit](experiments/faustus_minimal/collision_filter_audit.py): checks exact candidate equality and compatible-pair filtering versus all-pairs enumeration.
 - [Combined DFA audit](experiments/faustus_minimal/combined_dfa_audit.py): compares the Figure 8 recognizer with five disjoint Table 2 path DFAs on the same synthetic graphs.
