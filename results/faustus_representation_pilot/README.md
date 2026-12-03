@@ -38,3 +38,14 @@ python experiments/faustus_minimal/representation_intervention.py --out results/
 ```
 
 The output path must not exist. Each run records the manifest, query-level paired predictions, summary/per-seed metrics, and bootstrap interval. Runtime uses only Python standard library and the local partial FAUSTUS prototype.
+
+## Independently committed confirmation V2
+
+Protocol V2 was committed separately as `research/R1_H1_GRAPH_QUALITY_PLAN_V2.md` before using its seeds. Run: `confirm_v2_20261203/`, seeds 707/808/909, 300 paired queries.
+
+| Representation | n | Accuracy | Positive recall | Negative specificity | Mean edge recall | Mean edge precision |
+|---|---:|---:|---:|---:|---:|---:|
+| Complete generator graph (oracle) | 300 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| Degraded graph | 300 | 54.0% | 8.0% | 100.0% | 65.2% | 67.8% |
+
+Per-seed accuracy for complete/degraded: 707, 100%/53%; 808, 100%/53%; 909, 100%/56%. Paired accuracy difference is 46.0 percentage points; the preregistered query-bootstrap interval is [40.3, 51.7] percentage points (10,000 replicates). All V2 criteria pass: each seed gap exceeds 10 pp and the interval lower bound exceeds zero. Therefore **H1 synthetic screening V2: PASS**. This PASS is limited to sensitivity of the fixed recognizer to the specified oracle-vs-corrupted graph intervention. The oracle and synthetic caveats above remain decisive; no learned representation or real extraction was tested.
