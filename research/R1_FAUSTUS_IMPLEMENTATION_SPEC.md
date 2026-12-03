@@ -116,3 +116,6 @@ A partial implementation is in `experiments/faustus_minimal/marker_states.py`. A
 ## Agenda prototype status
 
 A parameterized partial agenda is implemented in `experiments/faustus_minimal/agenda.py`. Its focused fixtures (`python scripts/verify_faustus_agenda.py`) exercise delayed Double Elaboration delay, explicit-filler rejection and competition handling, Reference Resolution rank/tie handling, View specificity/tie deferral, Relation Concretion specificity, and contradiction rejection. Predicates and ranking inputs are caller supplied. This is an operational test harness for transcribed rules, not a recovered KODIAK evaluator or complete FAUSTUS agenda.
+
+
+An integration fixture in `scripts/verify_faustus_pipeline.py` now exercises the full partial path from hand-authored graph edges through DFA accepts, Table 3 candidate generation, and agenda outcomes for Elaboration and Double Elaboration. It verifies component wiring, not text understanding or semantic correctness.

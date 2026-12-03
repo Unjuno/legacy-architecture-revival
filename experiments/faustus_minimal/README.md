@@ -11,3 +11,11 @@ python scripts/verify_faustus_minimal.py
 The fixtures cover all five path halves with `D*` repeated zero, one, and two times, and all five unique Table 3 pairings (the Elaboration+Filler pair proposes both Concretion classes). They validate the transcribed DFA topology, language recognition, candidate collision proposal, an irrelevant-link dead-end, and a reconvergent-marker case. They do not test class-specific acceptance or complete KODIAK property-list behavior. A collision candidate is a suggestion, never an accepted inference.
 
 The verifier also includes a reconvergent-path fixture: a marker reaches the same accepted Elaboration state by two routes while a second marker reaches a compatible Ref state; the cross-marker Elaboration proposal is retained. Figure 8 was visually transcribed from a rendered copy of the author-hosted PDF after text extraction failed. The verifier asserts its exact transition map.
+
+For a component-to-component check, run:
+
+```bash
+python scripts/verify_faustus_pipeline.py
+```
+
+This sends hand-authored Elaboration+Ref and Elaboration+Elaboration graph paths through the DFA, Table 3 proposer, and agenda policy. The first produces a suggestion and is accepted under an explicitly supplied valid predicate. The second is deferred, then rejected when a later explicit filler is supplied. This tests wiring and declared partial rules only; it is not a natural-language or semantic-knowledge benchmark.
