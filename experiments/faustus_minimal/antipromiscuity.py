@@ -12,6 +12,25 @@ UNSPECIFIED = "UNSPECIFIED"
 ELABORATION_FAMILY = frozenset(("Elaboration", "Double Elaboration"))
 
 
+def select_top_m_promiscuous(marker_counts, m):
+    """Select concepts with the m largest sample marker counts.
+
+    Ties are broken by ascending concept ID (string form) for reproducibility;
+    this tie rule is an implementation convention, not attributed to Norvig.
+    Counts must be nonnegative integers and m a nonnegative integer. The
+    caller is responsible for choosing a representative sample and m.
+    """
+    if type(m) is not int or m < 0:
+        raise ValueError("m must be a nonnegative integer")
+    normalized = []
+    for concept, count in marker_counts.items():
+        if type(count) is not int or count < 0:
+            raise ValueError("marker counts must be nonnegative integers")
+        normalized.append((concept, count))
+    ranked = sorted(normalized, key=lambda item: (-item[1], str(item[0])))
+    return frozenset(concept for concept, _ in ranked[:m])
+
+
 def candidate_eligibility(inference_class, *, promiscuous, origin_reference_flags=()):
     """Return gate status for a proposed inference class.
 

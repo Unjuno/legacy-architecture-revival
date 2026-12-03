@@ -6,11 +6,27 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from experiments.faustus_minimal.antipromiscuity import (
     ELIGIBLE, SUPPRESSED, UNSPECIFIED, candidate_eligibility, gate_suggestions,
+    select_top_m_promiscuous,
 )
 from experiments.faustus_minimal.marker_states import propagate_with_stats, propose_collisions
 
 
 def main():
+    # Dynamic top-m selection given precomputed sample counts. Alphabetical
+    # tie-breaking is an explicit local convention, with no source attribution.
+    counts = {"c": 7, "a": 5, "b": 5, "d": 1}
+    assert select_top_m_promiscuous(counts, 0) == frozenset()
+    assert select_top_m_promiscuous(counts, 2) == frozenset(("a", "c"))
+    assert select_top_m_promiscuous(counts, 3) == frozenset(("a", "b", "c"))
+    assert select_top_m_promiscuous(counts, 9) == frozenset(counts)
+    for bad_counts, bad_m in ((counts, -1), (counts, 1.5), ({"x": -1}, 1), ({"x": 1.2}, 1)):
+        try:
+            select_top_m_promiscuous(bad_counts, bad_m)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError((bad_counts, bad_m))
+
     # Pure policy fixtures: reference roles and promiscuity are caller inputs.
     assert candidate_eligibility("Elaboration", promiscuous=True) == SUPPRESSED
     assert candidate_eligibility("Double Elaboration", promiscuous=True) == SUPPRESSED
