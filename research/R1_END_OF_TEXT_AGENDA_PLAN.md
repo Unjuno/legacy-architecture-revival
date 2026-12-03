@@ -22,6 +22,10 @@ Implemented as `drain_end_of_text` in `experiments/faustus_minimal/agenda.py`; f
 
 The no-progress rule and configurable round cap are implementation safety controls, not source-transcribed termination rules. No callback semantics, KODIAK agenda behavior, or inference quality is established.
 
+### Deferred-row loss audit
+
+Review against the source's “remaining on the agenda” wording found that the first drain version could return `DRAINED` when a resolver emitted a `DEFERRED` result but omitted that candidate from `new_suggestions`. This could silently drop pending work. The driver now automatically requeues deferred rows by their stable IDs, merges them with generated suggestions, and deduplicates by ID. A regression fixture verifies deferred-only callbacks end as `NO_PROGRESS` with the original candidate retained. The unlimited-generation fixture returns rejected rows while creating novel IDs, so it independently exercises the `MAX_ROUNDS` guard. All end-of-text fixtures pass after the correction.
+
 ## Resume procedure
 
 Audit the original behavior for deferral/retry eligibility, end-of-input treatment of each inference class, and agenda items that can generate further inferences. Replace generic callback policies only when supported by a primary-source rule or explicitly labeled approximation. Report all items left at the safety limit.

@@ -41,10 +41,19 @@ def main():
     )
     assert stalled["status"] == "NO_PROGRESS" and stalled["remaining"] == unresolved
 
+    # DEFERRED result rows must be requeued even when the callback forgets to
+    # return the candidate in new_suggestions.
+    deferred_only = drain_end_of_text(
+        unresolved,
+        lambda batch, state: ([{"id": "wait", "status": "DEFERRED"}], []),
+        lambda row, state: None,
+    )
+    assert deferred_only["status"] == "NO_PROGRESS" and deferred_only["remaining"] == unresolved
+
     # Endless novelty is bounded and remaining work is not dropped.
     def endless(batch, state):
         index = int(batch[0]["id"])
-        return ([{"id": batch[0]["id"], "status": "DEFERRED"}], [{"id": str(index + 1)}])
+        return ([{"id": batch[0]["id"], "status": "REJECTED"}], [{"id": str(index + 1)}])
     bounded = drain_end_of_text([{"id": "0"}], endless, lambda row, state: None, max_rounds=3)
     assert bounded["status"] == "MAX_ROUNDS" and bounded["rounds"] == 3
     assert bounded["remaining"] == [{"id": "3"}]

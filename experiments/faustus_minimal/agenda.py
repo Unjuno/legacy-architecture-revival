@@ -180,6 +180,8 @@ def drain_end_of_text(pending, evaluate_round, on_result, *, initial_state=None,
     """Run caller-defined end-of-text agenda rounds with explicit stop status.
 
     `evaluate_round(batch, state_snapshot)` returns `(results, new_suggestions)`.
+    Results marked `DEFERRED` are automatically requeued from their matching
+    input rows, even if the callback omitted them from `new_suggestions`.
     Accepted results are passed to `on_result(result, state)`; only that caller
     decides how accepted inferences change state. Suggestions need stable `id`
     fields so an unchanged unresolved batch can stop as `NO_PROGRESS`.
@@ -204,12 +206,21 @@ def drain_end_of_text(pending, evaluate_round, on_result, *, initial_state=None,
             results.append(row)
             if row.get("status") == "ACCEPTED":
                 on_result(dict(row), state)
-        generated = [dict(item) for item in generated]
-        next_ids = tuple(item["id"] for item in generated)
-        if generated and next_ids == current_ids:
+        current_by_id = {item["id"]: item for item in current}
+        next_queue = [current_by_id[row["id"]] for row in round_results
+                      if row.get("status") == "DEFERRED" and row.get("id") in current_by_id]
+        next_queue.extend(dict(item) for item in generated)
+        deduplicated = []
+        seen_ids = set()
+        for item in next_queue:
+            if item["id"] not in seen_ids:
+                seen_ids.add(item["id"])
+                deduplicated.append(item)
+        next_ids = tuple(item["id"] for item in deduplicated)
+        if deduplicated and next_ids == current_ids:
             return {"status": "NO_PROGRESS", "rounds": rounds,
-                    "results": results, "remaining": generated, "state": state}
-        queue = generated
+                    "results": results, "remaining": deduplicated, "state": state}
+        queue = deduplicated
     if queue:
         return {"status": "MAX_ROUNDS", "rounds": rounds,
                 "results": results, "remaining": queue, "state": state}

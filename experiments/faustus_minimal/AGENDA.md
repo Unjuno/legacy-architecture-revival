@@ -37,4 +37,6 @@ The mechanics-only `fact_store.py` applies accepted caller-ID facts idempotently
 
 `drain_end_of_text` provides a callback-driven queue controller for the source's Step 6 description. It accepts generated suggestions in later rounds and exposes accepted state; `NO_PROGRESS` and `MAX_ROUNDS` are local safety stops, not Norvig rules. Run `python scripts/verify_faustus_end_of_text.py`; limits are in [`../../research/R1_END_OF_TEXT_AGENDA_PLAN.md`](../../research/R1_END_OF_TEXT_AGENDA_PLAN.md).
 
+Rows returned as `DEFERRED` are automatically requeued by stable ID even if a callback omits them from its generated list. An unchanged deferred batch is returned as `NO_PROGRESS`; it is never silently treated as drained.
+
 Adapter rows are returned in resolver callback order: ready singletons, competition groups, then Double Elaboration items held/rejected by the sentence/filler gate. Those gated rows do not reach the state update callback. Fixture parity with `evaluate_agenda` is limited to mirrored, declared partial outcomes; callback semantic behavior remains caller-owned. See [`../../research/R1_AGENDA_STATE_PARITY_PLAN.md`](../../research/R1_AGENDA_STATE_PARITY_PLAN.md).
