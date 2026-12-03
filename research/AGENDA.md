@@ -62,4 +62,6 @@ Caller-ID fact-store insertion and contradiction callback mechanics are recorded
 
 The two-component Double Elaboration redundancy condition is tested over supplied IDs in [R1_DOUBLE_ELABORATION_REDUNDANCY_PLAN.md](R1_DOUBLE_ELABORATION_REDUNDANCY_PLAN.md); automatic semantic identity and agenda rejection remain unresolved.
 
+The per-segment propagation loop's caller graph-builder contract is recorded in [R1_SEGMENT_LOOP_PLAN.md](R1_SEGMENT_LOOP_PLAN.md). Accepted facts are visible to later graph construction in a synthetic fixture; primitive-link compilation and marker persistence semantics remain open.
+
 No mandatory agent platform. Reward learning and neuromodulation are outside the research scope.

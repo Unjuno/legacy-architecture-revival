@@ -35,3 +35,5 @@ The source-motivated proposal possibility filter is in `candidate_filter.py`; ru
 `fact_store.py` provides caller-ID, set-based accepted-fact storage; run `python scripts/verify_faustus_fact_store.py`. It makes insertion idempotent and keeps contradiction checks in a separate caller callback over an immutable known-fact snapshot. It does not define KODIAK fact identity, semantic contradiction, or truth maintenance; see the registered mechanics plan in `research/R1_ACCEPTED_FACT_STORE_PLAN.md`.
 
 The same module's `double_elaboration_is_redundant` helper returns true only when both caller-supplied component fact IDs are already accepted. It is a pure diagnostic and does not automatically discard suggestions; see `research/R1_DOUBLE_ELABORATION_REDUNDANCY_PLAN.md`.
+
+`segment_runner.py` runs marker propagation on a graph built for one text segment from a caller-supplied accepted-fact snapshot. Run `python scripts/verify_faustus_segment_runner.py` for the synthetic two-segment wiring fixture. Fact-to-link compilation, cross-sentence marker lifetime, and pending agenda handling remain unimplemented; see `research/R1_SEGMENT_LOOP_PLAN.md`.
