@@ -1,12 +1,12 @@
 # R1 synthetic graph-quality intervention
 
-Status: **H1 synthetic screening PASS** on a preregistered confirmation; H2/H3 **NOT_RUN**. This is not a learned-representation experiment, real-data result, FAUSTUS text-understanding evaluation, or evidence about historical failure causes.
+Status: exploratory synthetic H1 evidence; confirmatory status **UNCERTAIN** because the protocol was committed with, rather than before, the result. H2/H3 **NOT_RUN**. This is not a learned-representation experiment, real-data result, FAUSTUS text-understanding evaluation, or evidence about historical failure causes.
 
 ## Hypothesis and preregistration
 
 H: holding the Figure 8 nine-state recognizer and Table 3 proposer fixed, a complete graph representation improves exact Double Elaboration candidate detection relative to a degraded representation.
 
-The protocol was committed to `research/R1_H1_GRAPH_QUALITY_PLAN.md` before confirmatory seeds 404/505/606 were run. It specified 100 queries per seed, balanced positive/negative labels, the corruption process, primary metrics, and a pass criterion of at least a 10 percentage-point accuracy gain on every seed plus a paired query-bootstrap 95% interval above zero.
+The protocol file was written before seeds 404/505/606 were run, but was not committed until the result was saved. This weakens independent auditability, so those seeds are exploratory and a descriptive threshold check only. The protocol specified 100 queries per seed, balanced positive/negative labels, the corruption process, primary metrics, and a pass criterion of at least a 10 percentage-point accuracy gain on every seed plus a paired query-bootstrap 95% interval above zero.
 
 ## Confirmatory result
 
@@ -15,7 +15,7 @@ The protocol was committed to `research/R1_H1_GRAPH_QUALITY_PLAN.md` before conf
 | Complete generator graph (oracle) | 300 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
 | Degraded graph | 300 | 53.3% | 6.7% | 100.0% | 64.4% | 67.5% |
 
-Per-seed accuracy for complete/degraded: seed 404, 100%/55%; 505, 100%/52%; 606, 100%/53%. Paired accuracy difference: 46.7 percentage points; 10,000-replicate query bootstrap 95% interval: [41.0, 52.3] percentage points. The preregistered criteria are met, so this narrowly defined synthetic H1 screen is **PASS**.
+Per-seed accuracy for complete/degraded: seed 404, 100%/55%; 505, 100%/52%; 606, 100%/53%. Paired accuracy difference: 46.7 percentage points; 10,000-replicate query bootstrap 95% interval: [41.0, 52.3] percentage points. The numerical thresholds were met, but this run is not counted as a formal PASS. A new protocol will be committed independently before an unused-seed run.
 
 The degraded graph's zero false-positive count is specific to this generator and noise process. The large difference is expected in part because the complete graph is an oracle containing all task-required paths and the corruption directly removes or relabels those paths. It shows that this fixed mechanism is sensitive to graph completeness on this synthetic task; it does not show that modern learned extraction recovers the graph or that representation was the historical bottleneck.
 

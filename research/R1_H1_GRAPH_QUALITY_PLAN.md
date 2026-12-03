@@ -1,6 +1,6 @@
 # R1 H1 confirmation plan: graph quality intervention
 
-Status: **preregistered 2026-12-03 before confirmatory seeds were run**. Earlier runs at seeds 101/202/303 are exploratory and excluded from this confirmation.
+Status: **exploratory plan written before evaluation but not committed until the result commit; therefore not an independently auditable preregistration**. Seeds 404/505/606 are treated as exploratory, and the mechanical decision threshold is reported descriptively only. Earlier runs at seeds 101/202/303 are also exploratory.
 
 ## H — falsifiable hypothesis
 
