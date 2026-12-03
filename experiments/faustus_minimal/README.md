@@ -37,3 +37,5 @@ The source-motivated proposal possibility filter is in `candidate_filter.py`; ru
 The same module's `double_elaboration_is_redundant` helper returns true only when both caller-supplied component fact IDs are already accepted. It is a pure diagnostic and does not automatically discard suggestions; see `research/R1_DOUBLE_ELABORATION_REDUNDANCY_PLAN.md`.
 
 `segment_runner.py` runs marker propagation on a graph built for one text segment from a caller-supplied accepted-fact snapshot. Run `python scripts/verify_faustus_segment_runner.py` for the synthetic two-segment wiring fixture. Fact-to-link compilation, cross-sentence marker lifetime, and pending agenda handling remain unimplemented; see `research/R1_SEGMENT_LOOP_PLAN.md`.
+
+Run `python scripts/verify_faustus_end_of_text.py` for the callback-driven Step 6 queue mechanics. Finite cascades drain; unchanged deferred work stops as `NO_PROGRESS`; runaway generated work stops at `MAX_ROUNDS`, with remaining items returned. Stop guards are implementation conventions, and no class-specific terminal evaluation policy is implied.

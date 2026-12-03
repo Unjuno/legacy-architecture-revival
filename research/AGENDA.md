@@ -64,4 +64,6 @@ The two-component Double Elaboration redundancy condition is tested over supplie
 
 The per-segment propagation loop's caller graph-builder contract is recorded in [R1_SEGMENT_LOOP_PLAN.md](R1_SEGMENT_LOOP_PLAN.md). Accepted facts are visible to later graph construction in a synthetic fixture; primitive-link compilation and marker persistence semantics remain open.
 
+The generic end-of-text agenda drain for source Step 6 is registered in [R1_END_OF_TEXT_AGENDA_PLAN.md](R1_END_OF_TEXT_AGENDA_PLAN.md). It retains unresolved work and uses explicit project safety stops; terminal semantic policy remains unimplemented.
+
 No mandatory agent platform. Reward learning and neuromodulation are outside the research scope.

@@ -173,3 +173,45 @@ def evaluate_agenda_with_state(suggestions, resolve_single, resolve_competition,
         publish(resolve_competition([dict(item) for item in group], deepcopy(state)))
     results.extend(immediate)
     return results, state
+
+
+def drain_end_of_text(pending, evaluate_round, on_result, *, initial_state=None,
+                      max_rounds=32):
+    """Run caller-defined end-of-text agenda rounds with explicit stop status.
+
+    `evaluate_round(batch, state_snapshot)` returns `(results, new_suggestions)`.
+    Accepted results are passed to `on_result(result, state)`; only that caller
+    decides how accepted inferences change state. Suggestions need stable `id`
+    fields so an unchanged unresolved batch can stop as `NO_PROGRESS`.
+
+    Stop reasons are `DRAINED`, `NO_PROGRESS`, and `MAX_ROUNDS`. Remaining
+    suggestions are always returned. The round cap and cycle rule are safety
+    controls, not attributed to Norvig (1989).
+    """
+    if type(max_rounds) is not int or max_rounds < 0:
+        raise ValueError("max_rounds must be a nonnegative integer")
+    state = {} if initial_state is None else deepcopy(initial_state)
+    queue = [dict(item) for item in pending]
+    results = []
+    rounds = 0
+    while queue and rounds < max_rounds:
+        current = queue
+        current_ids = tuple(item["id"] for item in current)
+        round_results, generated = evaluate_round(current, deepcopy(state))
+        rounds += 1
+        for row in round_results:
+            row = dict(row)
+            results.append(row)
+            if row.get("status") == "ACCEPTED":
+                on_result(dict(row), state)
+        generated = [dict(item) for item in generated]
+        next_ids = tuple(item["id"] for item in generated)
+        if generated and next_ids == current_ids:
+            return {"status": "NO_PROGRESS", "rounds": rounds,
+                    "results": results, "remaining": generated, "state": state}
+        queue = generated
+    if queue:
+        return {"status": "MAX_ROUNDS", "rounds": rounds,
+                "results": results, "remaining": queue, "state": state}
+    return {"status": "DRAINED", "rounds": rounds,
+            "results": results, "remaining": [], "state": state}

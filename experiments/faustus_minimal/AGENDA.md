@@ -35,4 +35,6 @@ The mechanics-only `fact_store.py` applies accepted caller-ID facts idempotently
 
 `double_elaboration_is_redundant` is a separate two-component predicate: it returns true only when both supplied component fact IDs are already adopted, matching the running-story example (Norvig 1989, pp. 576–577). The caller still decides whether to reject or retain the suggestion; automatic semantic identity matching is not implemented.
 
+`drain_end_of_text` provides a callback-driven queue controller for the source's Step 6 description. It accepts generated suggestions in later rounds and exposes accepted state; `NO_PROGRESS` and `MAX_ROUNDS` are local safety stops, not Norvig rules. Run `python scripts/verify_faustus_end_of_text.py`; limits are in [`../../research/R1_END_OF_TEXT_AGENDA_PLAN.md`](../../research/R1_END_OF_TEXT_AGENDA_PLAN.md).
+
 Adapter rows are returned in resolver callback order: ready singletons, competition groups, then Double Elaboration items held/rejected by the sentence/filler gate. Those gated rows do not reach the state update callback. Fixture parity with `evaluate_agenda` is limited to mirrored, declared partial outcomes; callback semantic behavior remains caller-owned. See [`../../research/R1_AGENDA_STATE_PARITY_PLAN.md`](../../research/R1_AGENDA_STATE_PARITY_PLAN.md).
