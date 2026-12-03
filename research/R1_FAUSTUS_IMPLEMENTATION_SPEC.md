@@ -6,7 +6,7 @@ Status: source-extracted specification; partial recognizer/proposer implemented;
 
 Peter Norvig (1989), “Marker Passing as a Weak Method for Text Inferencing,” *Cognitive Science* 13, 569–620. DOI: [10.1016/0364-0213(89)90024-4](https://doi.org/10.1016/0364-0213(89)90024-4). Author-hosted full text: <https://www.norvig.com/marker-passing.pdf>.
 
-Table 2 and Table 3 are on printed page 603; section 8.2 on printed page 604 describes marker-state propagation and the nine-state recognizer. Section 9.1 (printed p. 606) explains why double elaborations wait in the suggestion queue. Section 10 (printed p. 609) describes agenda evaluation of singles before competing alternatives and notes exhaustive combination search is exponential.
+Table 2 is on printed page 599, Table 3 on printed page 600, and Figure 8 plus section 8.2 on printed page 601 describe the combined nine-state recognizer and marker-state propagation. These page numbers were checked against rendered page images, correcting earlier OCR-derived page estimates. Section 9.1 (printed p. 606) explains why double elaborations wait in the suggestion queue. Section 10 (printed p. 609) describes agenda evaluation of singles before competing alternatives and notes exhaustive combination search is exponential.
 
 ## Primitive path-half grammar (Table 2)
 
@@ -38,7 +38,7 @@ The pair match only proposes a class-specific suggestion. In particular, Concret
 ## Propagation semantics (section 8.2)
 
 1. Preprocess useful path halves into a finite-state recognizer. The paper's FAUSTUS recognizer has nine states (four bits suffice to encode a state).
-2. A newly introduced marker starts at the recognizer's START state and carries its state as it traverses semantic-network links.
+2. A newly introduced marker starts at the recognizer's START state and carries its state as it traverses semantic-network links. Figure 8 is a nine-state combined deterministic recognizer, not a set of independent NFAs.
 3. At an ACCEPT state at concept `c`, register the marker on `c`'s property list under that accept property.
 4. Check only markers registered under properties that pair with this accept property in Table 3; these and only these form useful collision candidates.
 5. Continue only along outgoing links represented by the recognizer. Stop a marker when no recognizer transition applies, even if the concept has other outgoing graph links.
@@ -108,6 +108,6 @@ The paper's printed page 610 continues onto the next printed page in the source 
 
 ## Current implementation status (2026-12-03)
 
-A partial implementation is in `experiments/faustus_minimal/marker_states.py`. It compiles each Table 2 pattern into an NFA-style set of states and registers accepted marker path halves by concept; Table 3 compatible pairs generate suggestion records. `python scripts/verify_faustus_minimal.py` passes 15 concrete path tests (each path half with 0/1/2 `D*` repetitions) and five unique pair tests. This does not verify the paper's exact nine-state recognizer in Figure 8, full marker-property bookkeeping, or any class-specific agenda acceptance. It must be described as a path-shape recognizer/proposer, not FAUSTUS.
+A partial implementation is in `experiments/faustus_minimal/marker_states.py`. After rendering the author-hosted PDF page image, the implementation was upgraded to the nine-state DFA in Figure 8 (printed p. 601). The transitions are: `0 --I--> 1`, `0 --F^-1--> 6`; `1 --D--> 1`, `1 --S--> 2`, `1 --V--> 4`; `2 --C--> 3`; `3 --D--> 3`; `4 --D--> 4`, `4 --C^-1--> 5`; `6 --S^-1--> 7`; `7 --I--> 8`; `8 --D--> 8`. Accept properties: state 1 Ref, 2 Constraint, 3 Elaboration, 5 View, 8 Filler. This is transcribed from the rendered figure, not the failed OCR extraction.
 
-A targeted extraction of Figure 8 from the author-hosted PDF returned the figure labels/transitions as unreadable. Therefore the current NFA-style recognizers are not asserted to equal the paper's nine-state combined recognizer; the figure remains an unresolved source-inspection item. A hand-built reconvergent-path fixture confirms that the visited key's marker identity prevents one origin's repeated path from suppressing a different origin's cross-marker suggestion. It does not establish that retaining only one provenance per identical `(marker, concept, shape, NFA-state-set)` preserves every class-specific inference detail.
+`python scripts/verify_faustus_minimal.py` checks the exact nine-state transition map, 15 concrete path tests (each path half with 0/1/2 `D*` repetitions), five unique Table 3 pair tests, an irrelevant-link dead-end, and reconvergent marker bookkeeping. It still does not implement full KODIAK marker property-list semantics or class-specific agenda acceptance. It is a Figure-8 path recognizer and collision proposer, not a complete FAUSTUS recreation.
