@@ -24,6 +24,45 @@ def merge(*graphs):
     return out
 
 
+def accepts_word(word):
+    """Run the Figure 8 DFA directly over a link-shape word."""
+    from experiments.faustus_minimal.marker_states import START
+    state=_run_state(word)
+    return state in ACCEPT
+
+
+def _run_state(word):
+    from experiments.faustus_minimal.marker_states import START
+    state=START
+    for edge in word:
+        state=TRANSITIONS.get((state,edge))
+        if state is None:
+            return None
+    return state
+
+
+def table2_accepts(name, word):
+    """Independent recognizer for the five Table 2 path-half languages."""
+    d=("D",False); i=("I",False); s=("S",False); c=("C",False)
+    f_inv=("F",True); s_inv=("S",True); c_inv=("C",True); v=("V",False)
+    if name=="Elaboration":
+        if len(word)<3 or word[0]!=i:return False
+        j=1
+        while j<len(word) and word[j]==d:j+=1
+        if j>=len(word) or word[j]!=s:return False
+        j+=1
+        if j>=len(word) or word[j]!=c:return False
+        return all(x==d for x in word[j+1:])
+    if name=="Ref":return len(word)>=1 and word[0]==i and all(x==d for x in word[1:])
+    if name=="Filler":return len(word)>=3 and word[:3]==(f_inv,s_inv,i) and all(x==d for x in word[3:])
+    if name=="View":
+        try:k=word.index(v)
+        except ValueError:return False
+        return k>=1 and word[0]==i and word[-1]==c_inv and all(x==d for x in word[1:k]) and all(x==d for x in word[k+1:-1])
+    if name=="Constraint":return len(word)>=2 and word[0]==i and word[-1]==s and all(x==d for x in word[1:-1])
+    raise AssertionError(name)
+
+
 def main():
     # Five path shapes accept a concrete path, including D* with varied repetition.
     for name,pat in PATTERNS.items():
@@ -31,6 +70,28 @@ def main():
             graph=build_path(pat,name,"origin","collision",pad=pad)
             accepted=propagate(graph,{name:"origin"})
             assert any(m==name and shape==name for m,shape,_ in accepted["collision"]),(name,pad,accepted)
+    # Exhaustively compare the combined DFA with independent Table 2 matchers
+    # for every word of length <= 7 over the eight directed primitive labels.
+    # This is a bounded mechanics check, not a proof over arbitrary lengths.
+    alphabet=[("I",False),("D",False),("S",False),("C",False),("F",True),("S",True),("V",False),("C",True)]
+    from itertools import product
+    for length in range(8):
+        for word in product(alphabet,repeat=length):
+            terminal=_run_state(word)
+            recognized=set(ACCEPT.get(terminal,()))
+            expected={name for name in PATTERNS if table2_accepts(name,word)}
+            assert recognized==expected,(word,recognized,expected)
+    # Each valid example must reject all single-edge substitutions/deletions
+    # and non-accepting one-edge extensions that are not in the language.
+    for name,pat in PATTERNS.items():
+        word=[]
+        for label,inverse in pat:
+            if label.endswith("*"):continue
+            word.append((label,inverse))
+        assert table2_accepts(name,tuple(word)) and accepts_word(word)
+        for index in range(len(word)):
+            malformed=word[:index]+word[index+1:]
+            assert not table2_accepts(name,tuple(malformed)),(name,malformed)
     # Table 3 exact proposal pair set, including the shared Concretion/Relation pair.
     pairs=[("Elaboration","Elaboration",{"Double Elaboration"}),
            ("Elaboration","Ref",{"Elaboration"}),
@@ -43,6 +104,9 @@ def main():
         accepted=propagate(merge(ga,gb),{"A":"originA","B":"originB"})
         got={x['suggestion_class'] for x in propose_collisions(accepted) if x['concept']=='joint'}
         assert got==want,(a,b,want,got,accepted)
+        accepted=propagate(merge(gb,ga),{"B":"originB","A":"originA"})
+        reverse={x['suggestion_class'] for x in propose_collisions(accepted) if x['concept']=='joint'}
+        assert reverse==want,("reversed",a,b,want,reverse)
     # The combined recognizer transcribed from Figure 8 has exactly nine states.
     expected={
         (0,("I",False)):1,(0,("F",True)):6,(1,("D",False)):1,
@@ -72,7 +136,7 @@ def main():
     assert ('A','Elaboration') in shapes and ('B','Ref') in shapes,shapes
     got={x['suggestion_class'] for x in propose_collisions(accepted) if x['concept']=='joint'}
     assert 'Elaboration' in got,got
-    print(f"PASS: nine-state Figure 8 topology; {len(PATTERNS)*3} path-half fixtures (D* repetitions 0/1/2); {len(pairs)} Table 3 pair fixtures; dead-end and reconvergent-marker fixtures")
+    print(f"PASS: nine-state Figure 8 topology; {len(PATTERNS)*3} path-half fixtures (D* repetitions 0/1/2); exhaustive Table 2/DFA agreement for all words of length 0..7 over {len(alphabet)} directed link labels; {len(pairs)} Table 3 pair fixtures in both marker orders; dead-end and reconvergent-marker fixtures")
     print("LIMIT: validates path-shape recognition/proposal only; no KODIAK semantics or agenda acceptance")
 
 if __name__=='__main__':main()
