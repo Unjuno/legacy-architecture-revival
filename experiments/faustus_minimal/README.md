@@ -31,3 +31,5 @@ Run `python scripts/verify_faustus_agenda_wiring.py` for the registered Table 3-
 The state verifier also compares mirrored partial outcomes with `evaluate_agenda`, checks that callback and returned-row ordering agree, and verifies held Double Elaboration rows do not enter state. These are interface mechanics checks, not semantic parity with FAUSTUS.
 
 The source-motivated proposal possibility filter is in `candidate_filter.py`; run `python scripts/verify_faustus_candidate_filter.py`. It removes only caller-proven impossible candidates. Possible and unknown candidates remain separate buckets for later agenda checking; neither is itself an acceptance decision. The predicate is not a reconstructed KODIAK disjointness checker.
+
+`fact_store.py` provides caller-ID, set-based accepted-fact storage; run `python scripts/verify_faustus_fact_store.py`. It makes insertion idempotent and keeps contradiction checks in a separate caller callback over an immutable known-fact snapshot. It does not define KODIAK fact identity, semantic contradiction, or truth maintenance; see the registered mechanics plan in `research/R1_ACCEPTED_FACT_STORE_PLAN.md`.

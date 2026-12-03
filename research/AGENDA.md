@@ -58,4 +58,6 @@ Its ordering/parity mechanics are in [R1_AGENDA_STATE_PARITY_PLAN.md](R1_AGENDA_
 
 The proposal possibility filter contract is in [R1_CANDIDATE_FILTER_PLAN.md](R1_CANDIDATE_FILTER_PLAN.md). It separates caller-proven impossibility from later agenda checks and leaves unknown candidates explicit; no semantic filter is implemented.
 
+Caller-ID fact-store insertion and contradiction callback mechanics are recorded in [R1_ACCEPTED_FACT_STORE_PLAN.md](R1_ACCEPTED_FACT_STORE_PLAN.md); identity, duplicate equivalence, and contradiction semantics still need a target knowledge representation.
+
 No mandatory agent platform. Reward learning and neuromodulation are outside the research scope.
