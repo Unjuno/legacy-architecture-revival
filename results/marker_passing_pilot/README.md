@@ -36,3 +36,7 @@ Reproduce with:
 ```bash
 python experiments/marker_passing_pilot/run_structured.py --out results/marker_passing_pilot/reproduction --seeds 101 202 303
 ```
+
+## Graph-size/branching/path-length diagnostic
+
+`scaling_20261203/` evaluates state propagation on random synthetic graphs at 80/160 nodes, out-degree 2/6, and fixed relation-sequence lengths 2/4/6. Each cell has 60 queries over three seeds. Gold labels come from an exact recursive enumerator; the marker-state implementation is checked for agreement. All cells had 100% agreement (720/720). In degree-2 cells, the sampled query sets contained zero reachable positives, so those accuracy values are not evidence of positive retrieval. At degree 6, positive fractions varied from 1.7% to 15%, illustrating the low and uneven positive prevalence. Median edge checks increased with pattern length at degree 6 (e.g. 12, 45, 99 at 80 nodes), while node-count doubling had modest effect in this limited grid. These are task-complexity diagnostics, not architecture comparisons; relation vocabulary is random and timing is uncontrolled. No claim of scaling advantage is made.
