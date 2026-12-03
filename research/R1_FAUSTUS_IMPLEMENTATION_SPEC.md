@@ -117,6 +117,8 @@ The source-derived implementation now groups accepted markers by path property b
 
 The detailed source-based gap analysis and next eligibility-gate fixture plan for §8.3 antipromiscuity is in [R1_ANTIPROMISCUITY_SOURCE_AUDIT.md](R1_ANTIPROMISCUITY_SOURCE_AUDIT.md). The already-run fixed-K intervention is explicitly not a reproduction of that dynamic, class-specific rule.
 
+The separately registered source-explicit eligibility mechanics are now implemented in `experiments/faustus_minimal/antipromiscuity.py`. `python scripts/verify_faustus_antipromiscuity.py` passes its hand-authored §8.3 cases while preserving accepted path records. Promiscuity and reference-role inputs are external; unenumerated class rules remain `UNSPECIFIED`. This does not implement dynamic top-m selection or demonstrate any semantic or runtime benefit; see [R1_ANTIPROMISCUITY_GATE_PLAN.md](R1_ANTIPROMISCUITY_GATE_PLAN.md).
+
 
 ## Current implementation status (2026-12-03)
 
