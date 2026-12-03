@@ -41,7 +41,7 @@ This bibliography is a starting point, not a completed literature review. Record
 | ID | Study | Status |
 |---|---|---|
 | R0 | HDC digits pilot; audit, reproduce, match inference backends | Pilot archived; confirmation pending |
-| R1 | Marker passing and learned knowledge extraction | Synthetic graph-quality screen PASS (810 paired graphs; +32.6 pp); shallow-tree comparison H3-synthetic FAIL (tree +3.7 pp, 95% CI 2.5–4.9); learned extraction, real-data confirmation, H2 and broad H3 NOT_RUN; CLUTRR not adopted (NC/provenance) |
+| R1 | Marker passing and learned knowledge extraction | Synthetic graph-quality screen PASS (810 paired graphs; +32.6 pp); shallow-tree comparison H3-synthetic FAIL (tree +3.7 pp, 95% CI 2.5–4.9); HotpotQA title retrieval is UNCERTAIN (+4.36 pp exact-pair accuracy vs BM25, but 2.79× slower and lower title F1); learned extraction, H1, H2 and broad H3 NOT_RUN; CLUTRR not adopted (NC/provenance) |
 | R2 | WFA and state representation extraction | Planned |
 | R3 | HDC/HRR for associative memory, binding and incremental knowledge | Planned |
 | R4 | Cross-method comparison, scaling, OOD and resource measurements | Planned |
@@ -69,6 +69,8 @@ The per-segment propagation loop's caller graph-builder contract is recorded in 
 The generic end-of-text agenda drain for source Step 6 is registered in [R1_END_OF_TEXT_AGENDA_PLAN.md](R1_END_OF_TEXT_AGENDA_PLAN.md). It retains unresolved work and uses explicit project safety stops; terminal semantic policy remains unimplemented.
 
 Double Elaboration sentence-boundary scheduling is separately recorded in [R1_SEGMENT_AGENDA_BOUNDARY_PLAN.md](R1_SEGMENT_AGENDA_BOUNDARY_PLAN.md): current-segment suggestions wait, prior-segment suggestions release, and terminal processing releases all pending rows. Segment indexing is caller supplied.
+
+The exploratory natural-text pilot is archived in [HotpotQA evidence retrieval results](../results/hotpotqa_evidence_pilot_20261203/README.md), with its frozen task in [the preregistration](R1_HOTPOTQA_EVIDENCE_RETRIEVAL_PLAN.md) and interpretation in [the post-run audit](R1_HOTPOTQA_POST_RUN_AUDIT.md). It selects exactly two supporting document titles from ten distractor contexts for 5,899 bridge questions in a public validation split. Marker propagation beats BM25 on exact pair accuracy (+4.36 pp; paired 95% CI +2.66 to +6.05) but has lower title F1 and 2.79× higher median latency. The preregistered result is UNCERTAIN because the latency condition failed. It is not full QA or blind confirmation; H1, H2, learned extraction, broad H3, and historical causation remain unresolved.
 
 `evaluate_segment_agenda` connects the partition to the state-aware agenda and retains full deferred rows; terminal leftovers are available for caller-controlled Step 6 draining.
 

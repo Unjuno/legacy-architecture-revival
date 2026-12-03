@@ -42,6 +42,9 @@ The result is consistent with a representation bottleneck in this particular HDC
 - [R1 tree error and label audit](research/R1_TREE_BASELINE_ERROR_AUDIT.md): error concentration, latent-label interpretation, and seed/path-shape variation.
 - [HotpotQA candidate audit](research/R1_HOTPOTQA_DATASET_AUDIT.md): redistribution terms, fit for a natural-text evidence-routing pilot, and comparison with alternatives.
 - [HotpotQA evidence-retrieval protocol](research/R1_HOTPOTQA_EVIDENCE_RETRIEVAL_PLAN.md): preregistered exploratory comparison of title-link marker propagation with BM25.
+- [HotpotQA pilot results](results/hotpotqa_evidence_pilot_20261203/README.md): canonical run, reproduction, checksums, and claim boundary.
+- [HotpotQA post-run audit](research/R1_HOTPOTQA_POST_RUN_AUDIT.md): frozen decision rule, seed deviation, and interpretation.
+- [HotpotQA pilot runner](experiments/hotpotqa_evidence_retrieval/README.md) and [independent verifier](scripts/verify_hotpotqa_evidence.py).
 - [Experimental protocol](research/PROTOCOL.md): controls, measurements and falsification criteria.
 - [HDC digits pilot](experiments/hdc_digits/README.md): reproduction instructions.
 - [Results](results/README.md): evidence register and limitations.
@@ -68,13 +71,13 @@ The result is consistent with a representation bottleneck in this particular HDC
 
 ## Current research status
 
-See [research/STATUS.md](research/STATUS.md) for the live R1 summary, interpretation boundaries, and reproducible next steps. R0's archived HDC pilot passes its artifact verifier; it remains exploratory and backend-confounded. R1's synthetic graph-quality PASS concerns sensitivity to graph corruption only, while the exploratory tree comparison is a narrow H3-synthetic FAIL. Neither demonstrates learned representation benefits or end-to-end efficiency. HotpotQA is selected for a preregistered exploratory natural-text evidence-retrieval pilot; no HotpotQA data or results are yet archived.
+See [research/STATUS.md](research/STATUS.md) for the live R1 summary, interpretation boundaries, and reproducible next steps. R0's archived HDC pilot passes its artifact verifier; it remains exploratory and backend-confounded. R1's synthetic graph-quality PASS concerns sensitivity to graph corruption only, while the exploratory tree comparison is a narrow H3-synthetic FAIL. Neither demonstrates learned representation benefits. The HotpotQA public-split evidence-retrieval pilot is archived: marker propagation gains 4.36 pp exact title-pair accuracy over BM25 but is 2.79× slower at median latency and has lower title F1, so the frozen narrow outcome is UNCERTAIN and shows no efficiency advantage. H1, H2, full QA, and broad H3 remain untested.
 
 ## Scope and status
 
 Priority: marker passing, SHRUTI, HDC/VSA, holographic reduced representations and weighted finite automata. Historical failure explanations must be checked against primary sources rather than assumed. Reward learning and neuromodulation are outside the scope.
 
-Work in progress. Negative results are retained alongside positive findings. CLUTRR is not adopted due to NC licensing and unresolved linked-data provenance. The synthetic relation-task and tree-baseline screens are archived but do not count as real-data evidence. License terms have not yet been selected; public visibility does not imply an open-source license.
+Work in progress. Negative results are retained alongside positive findings. CLUTRR is not adopted due to NC licensing and unresolved linked-data provenance. The synthetic relation-task and tree-baseline screens do not count as real-data evidence. The HotpotQA evidence retrieval study uses a public validation split and does not count as blind confirmation or full QA. License terms have not yet been selected; public visibility does not imply an open-source license.
 
 ## 日本語
 

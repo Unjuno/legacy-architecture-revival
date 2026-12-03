@@ -125,6 +125,14 @@ def main() -> None:
     manifest = json.loads((args.run / "manifest.json").read_text())
     summary = json.loads((args.run / "summary.json").read_text())
     assert manifest["dataset"]["input_sha256"] == EXPECTED_SHA256
+    sums = args.run / "SHA256SUMS"
+    for line in sums.read_text().splitlines():
+        digest, filename = line.split(maxsplit=1)
+        assert file_hash(args.run / filename.strip()) == digest, f"checksum mismatch: {filename}"
+    runner_sha = manifest["environment"].get("runner_sha256")
+    if runner_sha:
+        repo = Path(__file__).resolve().parents[1]
+        assert file_hash(repo / "experiments/hotpotqa_evidence_retrieval/run_pilot.py") == runner_sha
     rows = pq.read_table(args.input, use_threads=False).to_pylist()
     expected = {}
     for row in rows:

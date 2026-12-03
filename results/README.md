@@ -2,9 +2,10 @@
 
 | Run | Type | Finding | Interpretation |
 |---|---|---|---|
+| [R1 HotpotQA evidence retrieval](hotpotqa_evidence_pilot_20261203/) | Public validation-split exploratory pilot; 5,899 eligible bridge questions | Exact support-title pair accuracy: BM25 31.90%, marker 36.26% (paired +4.36 pp; 95% CI +2.66 to +6.05); marker median latency 0.882 ms vs BM25 0.316 ms; marker title F1 lower (54.09% vs 62.37%) | **UNCERTAIN** under frozen narrow criterion: quality threshold met, no-slower latency condition failed. Not full QA, blind confirmation, learned extraction, H1/H2, or broad H3 |
 | [HDC digits pilot](hdc_digits_pilot/) | Exploratory, 3 training seeds | Learned representations improve HDC; distilled MLP alone is better on this task | H1 supported in this implementation; H2 noninferiority unconfirmed and latency confounded; H3 not supported for this task |
 
-The archive includes all 21 model/seed metric rows and 9,450 clean test predictions with labels and test indices. No individual predictions for the perturbed test sets were archived; their aggregate results cannot be independently recomputed from the archive. No peak RSS or energy measurement is available. New studies should use the protocol and retain negative findings. No confirmatory result has been registered.
+The HDC archive includes all 21 model/seed metric rows and 9,450 clean test predictions with labels and test indices. No individual predictions for the perturbed test sets were archived; their aggregate results cannot be independently recomputed from the archive. No peak RSS or energy measurement is available. New studies should use the protocol and retain negative findings. No confirmatory result has been registered.
 
 | [Marker passing synthetic pilot](marker_passing_pilot/) | Exploratory synthetic traversal checks; latest audit 3 seeds / 720 queries / 5 methods | Includes balanced fixed-label reachability, stronger FIFO/LIFO/layer-set/indexed baselines, and a separate cost-accounting rerun; all saved methods match exact reference labels; results vary with scheduling and neighbor order | Does not reproduce FAUSTUS or test H1/H2/H3; Python timing and object-size estimates are uncontrolled/implementation-specific; no architecture advantage is inferred |
 
@@ -30,5 +31,7 @@ The R1 relation-task v2 archive can be rechecked with `python scripts/verify_rel
 The R1 graph-search secondary archive can be rechecked with `python scripts/verify_bfs_baseline_v2.py`; it recomputes bounded enumeration, regex-pruned BFS, and marker endpoints/work from the fixed raw input and validates all candidate sets, cap statuses, summaries and hashes.
 
 The R1 tree-baseline archive can be rechecked with `python scripts/verify_tree_baseline_v2.py`; it verifies hashes and split coverage, recomputes all feature vectors, traverses the saved tree structures for all 1,620 out-of-fold records, and recomputes summary metrics/bootstrap intervals.
+
+The HotpotQA pilot's canonical run can be independently recomputed with `python scripts/verify_hotpotqa_evidence.py --input /path/to/pinned-distractor-validation.parquet --run results/hotpotqa_evidence_pilot_20261203/run_02`; it regenerates all 5,899 predictions and the accuracy and timing statistics, checks the archived runner hash and output checksums. The source payload is not stored in this repository; the result archive README and experiment instructions document the pinned revision and digest.
 
 The registered marker search baseline audit (720 synthetic queries, five exact methods) found LIFO state merging and indexed layer-set DP to have similar median work/time on the most demanding displayed cell; index build and storage costs are recorded separately. This is not an H3 or real-data result.
