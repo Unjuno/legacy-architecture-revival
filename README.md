@@ -34,6 +34,7 @@ The result is consistent with a representation bottleneck in this particular HDC
 - [Experimental protocol](research/PROTOCOL.md): controls, measurements and falsification criteria.
 - [HDC digits pilot](experiments/hdc_digits/README.md): reproduction instructions.
 - [Results](results/README.md): evidence register and limitations.
+- [Marker passing synthetic pilot](results/marker_passing_pilot/README.md): non-confirmatory traversal mechanics check.
 
 ## Scope and status
 
