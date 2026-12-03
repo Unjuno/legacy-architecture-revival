@@ -34,7 +34,8 @@ The result is consistent with a representation bottleneck in this particular HDC
 - [Experimental protocol](research/PROTOCOL.md): controls, measurements and falsification criteria.
 - [HDC digits pilot](experiments/hdc_digits/README.md): reproduction instructions.
 - [Results](results/README.md): evidence register and limitations.
-- [Marker passing synthetic pilot](results/marker_passing_pilot/README.md): non-confirmatory traversal mechanics checks, including shared-relation positive/negative queries balanced scaling diagnostics, and a matched state-merging, exhaustive DFS, FIFO BFS diagnostics, and neighbor-order sensitivity analysis.
+- [Marker passing synthetic pilots](results/marker_passing_pilot/README.md): non-confirmatory traversal mechanics and search diagnostics.
+- [FAUSTUS implementation specification](research/R1_FAUSTUS_IMPLEMENTATION_SPEC.md): source-transcribed 1989 path grammar, collision classes, propagation semantics, agenda constraints and acceptance checks.
 
 ## Current research status
 
