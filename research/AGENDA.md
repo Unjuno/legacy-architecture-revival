@@ -41,11 +41,11 @@ This bibliography is a starting point, not a completed literature review. Record
 | ID | Study | Status |
 |---|---|---|
 | R0 | HDC digits pilot; audit, reproduce, match inference backends | Pilot archived; confirmation pending |
-| R1 | Marker passing and learned knowledge extraction | Planned |
+| R1 | Marker passing and learned knowledge extraction | Protocol drafted; NOT_RUN |
 | R2 | WFA and state representation extraction | Planned |
 | R3 | HDC/HRR for associative memory, binding and incremental knowledge | Planned |
 | R4 | Cross-method comparison, scaling, OOD and resource measurements | Planned |
 
-R1 is the next priority because the digits pilot did not establish a distinctive benefit of HDC over a distilled MLP. Start with a small controlled corpus and explicitly separate extraction quality from inference quality. Use an oracle graph as a diagnostic upper bound, a hand-designed extractor as the classical baseline, a learned offline extractor as the representation intervention, and a non-attention query encoder as the deployment candidate. Include strong direct QA/retrieval baselines and an attention teacher. Measure edge correctness, answer accuracy, multi-hop composition, ambiguous/negated relations, graph bytes, extraction cost and end-to-end query cost. Prevent test-question or answer leakage into graph construction. A simple BFS-based approximation is not a faithful FAUSTUS reproduction. Synthetic results must be labeled and confirmed separately on real data.
+R1 is the next priority because the digits pilot did not establish a distinctive benefit of HDC over a distilled MLP. The draft protocol is in [R1_MARKER_PASSING_PLAN.md](R1_MARKER_PASSING_PLAN.md). Start with a small controlled corpus and explicitly separate extraction quality from inference quality. Use an oracle graph as a diagnostic upper bound, a hand-designed extractor as the classical baseline, a learned offline extractor as the representation intervention, and a non-attention query encoder as the deployment candidate. Include strong direct QA/retrieval baselines and an attention teacher. Measure edge correctness, answer accuracy, multi-hop composition, ambiguous/negated relations, graph bytes, extraction cost and end-to-end query cost. Prevent test-question or answer leakage into graph construction. A simple BFS-based approximation is not a faithful FAUSTUS reproduction. Synthetic results must be labeled and confirmed separately on real data.
 
 No mandatory agent platform. Reward learning and neuromodulation are outside the research scope.
