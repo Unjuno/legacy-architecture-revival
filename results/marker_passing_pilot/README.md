@@ -65,6 +65,19 @@ This comparison shows strong sensitivity to algorithm design and traversal order
 
 The initial prose reported 1,080 unique queries for `traversal_compare_20261203/`, `search_baselines_20261203/`, and the base query identities in `order_sensitivity_20261203/`. This was an arithmetic error: the grid has 2 node counts × 2 degree values × 3 path lengths × 3 seeds × 20 queries = 720 unique queries. The archive contains 1,440, 2,160, and 14,400 method/order records respectively. `python scripts/verify_marker_passing_archive.py` now checks these counts, paired methods, exact prediction correctness, and run checksums directly from the saved files. This correction changes the reported denominator only; archived predictions and per-cell metrics are unchanged.
 
+## Stronger search baseline audit
+
+`search_baseline_audit_20261203/` is the run for the independently committed protocol in `research/R1_SEARCH_BASELINE_AUDIT_PLAN.md`. It evaluates 720 unique queries (3 seeds × 12 cells × 20 balanced queries) with exhaustive recursive DFS, deque FIFO state search, LIFO state search, layer-set adjacency scans, and layer-set dynamic programming with a per-node/per-label index. All 3,600 method-query records match the reference labels. The pre-index graph has 290 median edges; the per-node/per-label index build took a median 75,522 ns across graph configurations. Index build is excluded from per-query latency and reported separately.
+
+At 80 nodes and base out-degree 6, median edge visits for path lengths 3/5/7 were 22/42.5/129 for LIFO and 10.5/36.5/133 for indexed layer sets. The indexed method visits only edges matching the current relation label, while other methods count each adjacency record they inspect, so these counts are not identical work units. At length 7, median query latency was 12,057.5 ns for LIFO and 12,393.5 ns for indexed layer sets, with the index construction overhead excluded. Timing is uncontrolled Python and does not imply an architecture advantage. This stronger baseline audit narrows the earlier scheduling result: at this grid point, indexed layer DP is close to LIFO in both operation count and measured query time, while storing additional index state. No result establishes H3 or a FAUSTUS advantage.
+
+Reproduce from the repository root with:
+
+```bash
+python experiments/marker_passing_pilot/run_search_baseline_audit.py --out results/marker_passing_pilot/reproduction_search_audit
+python scripts/verify_marker_passing_archive.py
+```
+
 ## Archive integrity audit
 
 On 2026-12-03, the HDC archive verifier passed (21 rows, 3 seeds, 450 test examples, 9,450 predictions). The marker-passing run checksum files initially included self-referential entries and repository-root-relative paths despite run-local verification instructions. This was a checksum-manifest defect, not a data mismatch. All marker-passing SHA256SUMS files have been regenerated from within each run directory, cover only `manifest.json`, `metrics.json`, and `summary.json`, and verify successfully with `(cd results/marker_passing_pilot/<run> && sha256sum -c SHA256SUMS)`. The first run created before `metrics.json` began listing `SHA256SUMS` as its own hash; the manifest now excludes itself.

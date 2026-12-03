@@ -1,6 +1,6 @@
 # R1 search baseline audit (registered before run)
 
-Status: **NOT_RUN**. This is an exploratory algorithmic baseline audit on the existing synthetic fixed-label reachability task. It is not a FAUSTUS reproduction or a confirmatory H3 test.
+Status: **COMPLETED — EXPLORATORY**. The protocol was committed before execution. This is an algorithmic baseline audit on a synthetic fixed-label reachability task, not a FAUSTUS reproduction or confirmatory H3 test.
 
 ## Question and scope
 
@@ -27,3 +27,7 @@ Do the previously observed state-merged traversal operation counts remain favora
 ## Interpretation boundary
 
 An exactness pass validates implementation agreement for this task only. A reduction in edge scans versus exhaustive DFS demonstrates state reuse relative to path enumeration; a result against FIFO, layer-set DP, or indexed adjacency is a stronger baseline audit but still does not establish H3 or compare with contemporary ML systems. Results must be labeled exploratory.
+
+## Archived result
+
+Run: `results/marker_passing_pilot/search_baseline_audit_20261203/`; seeds 131/149/167; 720 queries and 3,600 method records. All methods matched all query labels. At 80 nodes/base degree 6/path length 7, median edge visits were 632.5 (exhaustive DFS), 496.5 (deque FIFO), 129 (LIFO merged states), 496.5 (layer-set scan), and 133 (label-indexed layer sets). Median query times were 38,166.5, 43,969.5, 12,057.5, 22,573.5, and 12,393.5 ns respectively. The label index's median build time across all graph configurations was 75,522 ns (median 290 graph edges). Query time excludes index construction; timing is uncontrolled. For indexed search, `edge_visits` counts only label-matched adjacency entries, unlike the full-adjacency scan count used by other methods. The close LIFO/indexed result limits a distinctive scheduling claim; it does not establish a speed or resource advantage over contemporary systems.

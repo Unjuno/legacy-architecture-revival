@@ -14,6 +14,7 @@ EXPECTED = {
     "traversal_compare_20261203": (1440, 720, {"path_enumeration_dfs", "marker_state_merge"}),
     "search_baselines_20261203": (2160, 720, {"exhaustive_dfs", "fifo_layered_bfs", "lifo_marker_states"}),
     "order_sensitivity_20261203": (14400, 720, {"fifo", "lifo"}),
+    "search_baseline_audit_20261203": (3600, 720, {"exhaustive_dfs", "deque_fifo_states", "lifo_merged_states", "layer_set_scan", "layer_set_label_index"}),
 }
 
 
