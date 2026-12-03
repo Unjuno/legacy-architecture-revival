@@ -89,7 +89,7 @@ def main():
                     marker_counts=MARKER_COUNTS, cutoffs=CUTOFFS,
                     rule="suppress all Table 3 proposals at a concept when unique accepted marker count exceeds K; None is uncut",
                     baseline_archive=args.baseline,
-                    source_commit="74136a7", configurations=24, records=len(rows),
+                    source_commit="063118e", baseline_source_commit="74136a7", configurations=24, records=len(rows),
                     limitations=["fixed all-class cap is not source's dynamic top-m, class-specific antipromiscuity rule",
                                  "candidate filtering occurs after propagation and gives no runtime savings estimate",
                                  "planted candidates are known positives; all other candidates are unknown, not false positives",
