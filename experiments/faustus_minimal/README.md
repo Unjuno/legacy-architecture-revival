@@ -18,4 +18,4 @@ For a component-to-component check, run:
 python scripts/verify_faustus_pipeline.py
 ```
 
-This sends hand-authored Elaboration+Ref and Elaboration+Elaboration graph paths through the DFA, Table 3 proposer, and agenda policy. The first produces a suggestion and is accepted under an explicitly supplied valid predicate. The second is deferred, then rejected when a later explicit filler is supplied. This tests wiring and declared partial rules only; it is not a natural-language or semantic-knowledge benchmark.
+This sends hand-authored Elaboration+Ref and Elaboration+Elaboration graph paths through the DFA, Table 3 proposer, and agenda policy. The first produces a suggestion and is accepted under an explicitly supplied valid predicate. The second is deferred, then rejected when a later explicit filler is supplied. Agenda fixtures also check View Application's caller-supplied violation-repair precondition and ensure unresolved Concretion/Relation Concretion competition defers. This tests wiring and declared partial rules only; it is not a natural-language or semantic-knowledge benchmark.

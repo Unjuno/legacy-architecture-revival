@@ -7,11 +7,11 @@ Implemented rules:
 - Double Elaboration waits until a later sentence opportunity; an explicit filler for its decision key rejects the invented mediating instance.
 - Single suggestions are evaluated before groups of competing alternatives.
 - Reference candidates rank by feature/relation match count, then recency, then focus. Unresolved ties defer.
-- View candidates discard less-specific options; unresolved ties defer for later evidence.
-- Concretion and Relation Concretion can select the most-specific remaining option after caller-supplied validity filters.
+- View candidates must first be marked by the caller as rectifying the initiating violation; specificity then ranks remaining candidates and unresolved ties defer.
+- Competing Elaboration, Concretion, and Relation Concretion candidates defer. Their class-specific constraint and candidate-comparison procedures are not sufficiently reconstructed to justify a generic specificity rule.
 - Caller-supplied contradiction or invalidity rejects a candidate.
 
-All `valid`, `contradiction`, feature match, recency, focus and specificity values are external inputs. Their extraction and the original KODIAK constraints are not implemented. The agenda module is a partial operationalization of reported criteria, not a full reproduction.
+All `valid`, `contradiction`, `rectifies_violation`, feature match, recency, focus and specificity values are external inputs. Their extraction and the original KODIAK constraints are not implemented. The agenda module is a partial operationalization of reported criteria, not a full reproduction.
 
 Run focused fixtures with:
 

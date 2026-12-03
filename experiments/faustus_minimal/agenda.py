@@ -9,7 +9,6 @@ from collections import defaultdict
 DOUBLE = "Double Elaboration"
 REFERENTIAL = "Reference Resolution"
 VIEWS = {"View Application"}
-CONCRETIONS = {"Concretion", "Relation Concretion"}
 
 
 def _result(item, status, reason):
@@ -84,9 +83,24 @@ def evaluate_agenda(suggestions, *, explicit_fillers=(), sentence_advanced=False
             # Lexicographic policy mirrors match-count, then recency, then focus.
             ranked = sorted(valid, key=lambda x:(-x.get("feature_matches",0), x.get("recency",0), -x.get("focus",0)))
             key=lambda x:(x.get("feature_matches",0), -x.get("recency",0), x.get("focus",0))
-        elif klass in VIEWS or klass in CONCRETIONS or klass == "Elaboration":
-            ranked = sorted(valid, key=lambda x:-x.get("specificity",0))
+        elif klass == "View Application":
+            # Source rule: a view must rectify the initiating violation before
+            # specificity can rank it. The validator is caller-supplied.
+            rectifies = [x for x in valid if x.get("rectifies_violation", False)]
+            for x in valid:
+                if x not in rectifies:
+                    results.append(_result(x, "REJECTED", "candidate not marked as rectifying the initiating violation"))
+            if not rectifies:
+                continue
+            ranked = sorted(rectifies, key=lambda x:-x.get("specificity",0))
             key=lambda x:x.get("specificity",0)
+            valid = rectifies
+        elif klass in {"Concretion", "Relation Concretion", "Elaboration"}:
+            # Candidate-specific constraint/entailment rules differ by class;
+            # this comparator is intentionally not inferred from pair type.
+            for x in valid:
+                results.append(_result(x, "DEFERRED", "class-specific candidate comparison is not modeled"))
+            continue
         else:
             # No generic winner rule is asserted for unmodeled class competition.
             for x in valid:
@@ -95,7 +109,7 @@ def evaluate_agenda(suggestions, *, explicit_fillers=(), sentence_advanced=False
         best=key(ranked[0]); winners=[x for x in ranked if key(x)==best]
         if len(winners)==1:
             winner=winners[0]
-            reason="selected by feature match, recency, then focus" if klass==REFERENTIAL else "selected most specific candidate"
+            reason="selected by feature match, recency, then focus" if klass==REFERENTIAL else "selected most-specific view among candidates marked as rectifying the violation"
             results.append(_result(winner,"ACCEPTED",reason))
             for x in valid:
                 if x is not winner:results.append(_result(x,"REJECTED","lost candidate selection"))
