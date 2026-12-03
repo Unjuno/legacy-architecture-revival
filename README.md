@@ -42,7 +42,7 @@ The result is consistent with a representation bottleneck in this particular HDC
 
 ## Current research status
 
-R0's archived HDC pilot passes its artifact verifier; it remains exploratory and backend-confounded. R1 has primary-source notes and several synthetic traversal diagnostics, including a balanced shared-relation task and FIFO/LIFO order-sensitivity measurements. These runs validate small implementations against exact path semantics but do not reproduce FAUSTUS, use learned representations, or test H1/H2/H3. No real-data confirmation has been run. The next R1 milestone is a source-faithful, minimal implementation of Norvig's marker-state/path-shape and agenda behavior, followed by a separately preregistered task before any model comparison.
+R0's archived HDC pilot passes its artifact verifier; it remains exploratory and backend-confounded. R1 has primary-source-based partial DFA/agenda components and synthetic traversal diagnostics. A preregistered synthetic H1 screen found 100% accuracy with the complete oracle graph versus 53.3% with a degraded graph (300 paired queries; bootstrap 95% CI for the gain: 41.0–52.3 pp). This supports graph-quality sensitivity only in the generated task; no learned extractor or real-data confirmation has been run, and H2/H3 remain untested. The next R1 milestone is a source-faithful, minimal implementation of Norvig's marker-state/path-shape and agenda behavior, followed by a separately preregistered task before any model comparison.
 
 ## Scope and status
 
