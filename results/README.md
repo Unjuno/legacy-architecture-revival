@@ -11,6 +11,7 @@ The archive includes all 21 model/seed metric rows and 9,450 clean test predicti
 | [R1 graph-quality intervention](faustus_representation_pilot/) | Synthetic H1 screen V2 under independently committed protocol, 3 seeds / 300 paired queries | Complete oracle graph 100%; degraded graph 53.3%; paired difference 46.7 pp (bootstrap 95% CI 41.0–52.3 pp) | PASS for this synthetic oracle-vs-corruption intervention only; no learned extractor, real data, H2 or H3 |
 
 | [Graph error ablation](faustus_representation_pilot/) | Registered synthetic ablation, 3 seeds / 300 paired queries | Drop-only accuracy 59.0%; relabel-only 70.0%; spurious-only 99.7%; combined 54.3% | Suggests the fixed detector is most sensitive to missing/mis-typed required paths in this generator only |
+| [Table 3 collision filter](faustus_representation_pilot/) | Registered synthetic component audit, 3 property-order seeds × 6 marker counts | Exact candidate agreement; at N=640, compatible pair checks 65,408 vs. 204,480 all pairs | PASS for this component test; output remains quadratic and does not establish end-to-end or H1/H2/H3 benefit |
 
 The marker-passing raw archive can be rechecked with `python scripts/verify_marker_passing_archive.py`; it validates recorded checksums, denominators, matched method records, prediction correctness, and (for the two strongest search-audit runs) regenerated query sets plus independent gold labels. This audit corrected a prior query-count arithmetic error in the detailed marker-passing report; no raw metrics changed.
 

@@ -1,0 +1,35 @@
+{
+  "status": "SYNTHETIC_TABLE3_COLLISION_FILTER_COMPONENT_AUDIT_NOT_CONFIRMATORY",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "seeds": [
+    211,
+    223,
+    227
+  ],
+  "marker_counts": [
+    20,
+    40,
+    80,
+    160,
+    320,
+    640
+  ],
+  "path_properties": [
+    "Elaboration",
+    "Ref",
+    "Constraint",
+    "View",
+    "Filler"
+  ],
+  "timings_per_method": 20,
+  "warmup_calls": 1,
+  "candidate_equivalence": "canonical multiset of concept, unordered marker pair, inference class",
+  "limitations": [
+    "single synthetic concept with balanced property groups",
+    "dummy provenance only",
+    "excludes graph traversal, marker propagation, semantics, and antipromiscuity",
+    "timing is exploratory Python wall time; pair counts are primary",
+    "not an H1/H2/H3 test or evidence of end-to-end FAUSTUS advantage"
+  ]
+}

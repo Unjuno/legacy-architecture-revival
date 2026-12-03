@@ -63,3 +63,14 @@ The separately committed `research/R1_H1_ERROR_ABLATION_PLAN.md` preceded run `e
 | Combined errors | 54.3% | 8.7% | 100.0% | 65.0% | 66.8% | -45.7 pp [-51.3, -40.0] |
 
 Across these generated queries, deleting required edges hurt recall more than relabeling; adding two random links alone had little effect but caused one false positive. Combined errors had the largest loss. These patterns suggest this fixed path detector is more sensitive to missing/mis-typed required paths than to sparse random distractors under this generator. They do not establish this ordering for real knowledge extraction, other path structures, or language tasks. No threshold was used to claim a hypothesis pass/fail for this ablation.
+
+## Table 3 collision-filter component audit
+
+`collision_filter_audit_20261203/` implements the separately registered check in `research/R1_COLLISION_FILTER_AUDIT_PLAN.md`. Across 3 property-order seeds × 6 marker counts (18 cases), the grouped Table 3 join matched the exhaustive all-pairs reference candidate multiset exactly. For N=640, it checked 65,408 Table-3-compatible pairs versus 204,480 all pairs and emitted 81,792 class suggestions. Across tested sizes the pair-check reduction was about 68%. Candidate output itself can still be quadratic, so this is a constant-factor filter, not an asymptotic improvement. Median naive/grouped time ratios ranged from 2.07× to 2.75× for N≤320 and were 2.20× at N=640; timings are uncontrolled Python observations. The three seeds only permute the same balanced property allocation, and the experiment omits graph propagation, actual path distributions, semantics, KODIAK, and antipromiscuity. This PASS is only for exactness and pair-count criteria in this synthetic component test; it supports no end-to-end FAUSTUS advantage or H1/H2/H3 claim.
+
+Reproduce:
+
+```bash
+python experiments/faustus_minimal/collision_filter_audit.py --out results/faustus_representation_pilot/reproduction_collision_filter
+(cd results/faustus_representation_pilot/reproduction_collision_filter && sha256sum -c SHA256SUMS)
+```

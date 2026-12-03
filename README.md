@@ -42,6 +42,7 @@ The result is consistent with a representation bottleneck in this particular HDC
 - [Representation error ablation](experiments/faustus_minimal/representation_error_ablation.py): deletion, relabeling and distractor sensitivity.
 - [Marker-passing archive verifier](scripts/verify_marker_passing_archive.py): validates saved checksums/counts/predictions and regenerates the two search-audit query sets for independent gold-label checks.
 - [Search baseline audit](experiments/marker_passing_pilot/run_search_baseline_audit.py): compares exhaustive, FIFO/LIFO, layer-set, and label-indexed exact search.
+- [Table 3 collision audit](experiments/faustus_minimal/collision_filter_audit.py): checks exact candidate equality and compatible-pair filtering versus all-pairs enumeration.
 - Run `python scripts/verify_faustus_minimal.py`, `python scripts/verify_faustus_agenda.py`, and `python scripts/verify_faustus_pipeline.py` for component and integration fixtures.
 
 ## Current research status
