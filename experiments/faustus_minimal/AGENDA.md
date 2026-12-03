@@ -18,3 +18,5 @@ Run focused fixtures with:
 ```bash
 python scripts/verify_faustus_agenda.py
 ```
+
+A shared decision key groups competing suggestions even if they carry different inference-class labels. If the prototype has no explicit joint comparison rule for a mixed-class group, it defers every member instead of accepting them independently. This conservative behavior is an implementation safeguard; it is not a claim about a specific undocumented FAUSTUS rule.

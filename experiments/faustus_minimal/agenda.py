@@ -49,7 +49,7 @@ def evaluate_agenda(suggestions, *, explicit_fillers=(), sentence_advanced=False
 
     groups = defaultdict(list)
     for item in ready:
-        groups[(item["class"], item["decision_key"])].append(item)
+        groups[item["decision_key"]].append(item)
 
     # The paper says evaluate singles before suggestions with competing
     # alternatives. Keep insertion order within each tier for auditability.
@@ -65,6 +65,11 @@ def evaluate_agenda(suggestions, *, explicit_fillers=(), sentence_advanced=False
         results.append(simple(item))
 
     for group in competitors:
+        classes={x["class"] for x in group}
+        if len(classes)>1:
+            for x in group:
+                results.append(_result(x,"DEFERRED","competing inference classes require an unmodeled joint comparison"))
+            continue
         klass = group[0]["class"]
         valid = [x for x in group if not x.get("contradiction", False) and x.get("valid", True)]
         for x in group:

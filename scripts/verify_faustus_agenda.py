@@ -25,8 +25,15 @@ def main():
     views[1]['specificity']=1;r=byid(evaluate_agenda(views));assert all(r[k]['status']=='DEFERRED' for k in ('v1','v2'))
     cs=[{'id':'c1','class':'Relation Concretion','decision_key':'with-role','candidate':'instrument','specificity':1}, {'id':'c2','class':'Relation Concretion','decision_key':'with-role','candidate':'accompanier','specificity':2}]
     r=byid(evaluate_agenda(cs));assert r['c2']['status']=='ACCEPTED' and r['c1']['status']=='REJECTED'
+    # Singles are emitted/evaluated before competing groups even when the
+    # competitor pair was encountered first; unknown cross-class competition defers.
+    mixed=[{'id':'m1','class':'Concretion','decision_key':'ambiguous','candidate':'a','specificity':2},
+           {'id':'m2','class':'Relation Concretion','decision_key':'ambiguous','candidate':'b','specificity':1}]
+    singles=[{'id':'s','class':'Elaboration','decision_key':'single','candidate':'ok'}]
+    ordered=evaluate_agenda(mixed+singles)
+    assert ordered[0]['id']=='s' and all(x['status']=='DEFERRED' for x in ordered[1:])
     bad={'id':'bad','class':'Elaboration','decision_key':'filler','candidate':'wrong','valid':False}
     r=byid(evaluate_agenda([bad]));assert r['bad']['status']=='REJECTED'
-    print('PASS: double-elaboration delay/explicit filler; reference ranking/tie; view specificity/tie; relation concretion specificity; contradiction rejection')
+    print('PASS: double-elaboration delay/explicit filler; reference ranking/tie; view specificity/tie; relation concretion specificity; contradiction rejection; singles-first ordering; mixed-class deferral')
     print('LIMIT: caller-supplied predicates/heuristics; partial agenda, not KODIAK/FAUSTUS reproduction')
 if __name__=='__main__':main()
