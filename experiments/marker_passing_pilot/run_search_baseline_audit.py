@@ -28,7 +28,7 @@ def exhaustive_dfs(edges, source, target, pattern):
 
 
 def state_search(edges, source, target, pattern, lifo=False):
-    work = [(source, 0)]
+    work = [(source, 0)] if lifo else deque([(source, 0)])
     seen = {(source, 0)}
     scans = pops = 0
     while work:
