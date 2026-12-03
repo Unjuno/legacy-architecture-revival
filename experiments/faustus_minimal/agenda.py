@@ -43,7 +43,9 @@ def evaluate_agenda(suggestions, *, explicit_fillers=(), sentence_advanced=False
             elif item.get("contradiction", False) or not item.get("valid", True):
                 results.append(_result(item, "REJECTED", "constraint contradiction or failed validation"))
             else:
-                results.append(_result(item, "ACCEPTED", "deferred double elaboration; no explicit filler or contradiction supplied"))
+                # Re-enter normal agenda grouping so a released suggestion
+                # cannot bypass competing alternatives for the same decision.
+                ready.append(item)
         else:
             ready.append(item)
 
@@ -59,7 +61,8 @@ def evaluate_agenda(suggestions, *, explicit_fillers=(), sentence_advanced=False
     def simple(item):
         if item.get("contradiction", False) or not item.get("valid", True):
             return _result(item, "REJECTED", "constraint contradiction or failed validation")
-        return _result(item, "ACCEPTED", "single valid suggestion")
+        reason = "deferred double elaboration; no explicit filler or contradiction supplied" if item["class"] == DOUBLE else "single valid suggestion"
+        return _result(item, "ACCEPTED", reason)
 
     for item in singles:
         results.append(simple(item))

@@ -15,6 +15,9 @@ def main():
     assert r['d']['status']=='REJECTED'
     r=byid(evaluate_agenda([double],sentence_advanced=True))
     assert r['d']['status']=='ACCEPTED'
+    competing=[dict(double,id='d1',candidate='invented-1'),dict(double,id='d2',candidate='invented-2')]
+    r=byid(evaluate_agenda(competing,sentence_advanced=True))
+    assert all(r[k]['status']=='DEFERRED' for k in ('d1','d2'))
     refs=[{'id':'r1','class':'Reference Resolution','decision_key':'pronoun','candidate':'boy','feature_matches':2,'recency':2,'focus':0},
           {'id':'r2','class':'Reference Resolution','decision_key':'pronoun','candidate':'friend','feature_matches':1,'recency':0,'focus':1}]
     r=byid(evaluate_agenda(refs));assert r['r1']['status']=='ACCEPTED' and r['r2']['status']=='REJECTED'
@@ -34,6 +37,6 @@ def main():
     assert ordered[0]['id']=='s' and all(x['status']=='DEFERRED' for x in ordered[1:])
     bad={'id':'bad','class':'Elaboration','decision_key':'filler','candidate':'wrong','valid':False}
     r=byid(evaluate_agenda([bad]));assert r['bad']['status']=='REJECTED'
-    print('PASS: double-elaboration delay/explicit filler; reference ranking/tie; view specificity/tie; relation concretion specificity; contradiction rejection; singles-first ordering; mixed-class deferral')
+    print('PASS: double-elaboration delay/explicit filler/competition; reference ranking/tie; view specificity/tie; relation concretion specificity; contradiction rejection; singles-first ordering; mixed-class deferral')
     print('LIMIT: caller-supplied predicates/heuristics; partial agenda, not KODIAK/FAUSTUS reproduction')
 if __name__=='__main__':main()
