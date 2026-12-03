@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from experiments.faustus_minimal.fact_store import apply_agenda_result
+from experiments.faustus_minimal.fact_store import apply_agenda_result, double_elaboration_is_redundant
 
 
 def main():
@@ -44,7 +44,18 @@ def main():
     )
     assert added == {"fact:existing", "fact:new"} and status == "ADDED"
     assert len(added) == 2
-    print("PASS: caller-ID insertion is idempotent; rejected/deferred/contradicted facts do not mutate the store; contradiction is snapshot-relative")
+
+    components = ("fact:surrounder", "fact:water-border")
+    assert not double_elaboration_is_redundant(set(), components)
+    assert not double_elaboration_is_redundant({components[0]}, components)
+    assert double_elaboration_is_redundant(set(components), components)
+    try:
+        double_elaboration_is_redundant(set(), ("only-one",))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Double Elaboration redundancy requires two component IDs")
+    print("PASS: caller-ID insertion is idempotent; rejected/deferred/contradicted facts do not mutate the store; Double Elaboration redundancy requires both adopted components")
     print("LIMIT: fact IDs and contradiction predicate are toy caller inputs, not KODIAK semantics")
 
 

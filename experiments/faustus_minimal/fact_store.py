@@ -23,3 +23,17 @@ def apply_agenda_result(facts, result, *, fact_id, contradicts=None):
     if contradicts is not None and contradicts(result.get("candidate"), known):
         return known, "CONTRADICTED"
     return known | {fact_id}, "ADDED"
+
+
+def double_elaboration_is_redundant(accepted_fact_ids, component_fact_ids):
+    """Whether both caller-identified components are already adopted.
+
+    Norvig (1989), running story, pp. 576–577 describes a Double Elaboration
+    candidate as redundant after both component inferences have been adopted.
+    The helper assumes IDs already encode semantic identity; it performs no
+    normalization and does not reject or mutate any agenda item.
+    """
+    components = tuple(component_fact_ids)
+    if len(components) != 2:
+        raise ValueError("Double Elaboration requires exactly two component fact IDs")
+    return all(component in accepted_fact_ids for component in components)

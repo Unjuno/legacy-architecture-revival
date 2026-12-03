@@ -33,4 +33,6 @@ Within a competing group, caller-marked contradictions/invalid candidates are re
 
 The mechanics-only `fact_store.py` applies accepted caller-ID facts idempotently and delegates contradiction checks to a separate caller predicate. This reflects the source's distinction between accepted inferences, redundant Double Elaboration suggestions, and full agenda contradiction checking, but does not reconstruct KODIAK identity or consistency semantics. See [`../../research/R1_ACCEPTED_FACT_STORE_PLAN.md`](../../research/R1_ACCEPTED_FACT_STORE_PLAN.md).
 
+`double_elaboration_is_redundant` is a separate two-component predicate: it returns true only when both supplied component fact IDs are already adopted, matching the running-story example (Norvig 1989, pp. 576–577). The caller still decides whether to reject or retain the suggestion; automatic semantic identity matching is not implemented.
+
 Adapter rows are returned in resolver callback order: ready singletons, competition groups, then Double Elaboration items held/rejected by the sentence/filler gate. Those gated rows do not reach the state update callback. Fixture parity with `evaluate_agenda` is limited to mirrored, declared partial outcomes; callback semantic behavior remains caller-owned. See [`../../research/R1_AGENDA_STATE_PARITY_PLAN.md`](../../research/R1_AGENDA_STATE_PARITY_PLAN.md).

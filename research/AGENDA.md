@@ -60,4 +60,6 @@ The proposal possibility filter contract is in [R1_CANDIDATE_FILTER_PLAN.md](R1_
 
 Caller-ID fact-store insertion and contradiction callback mechanics are recorded in [R1_ACCEPTED_FACT_STORE_PLAN.md](R1_ACCEPTED_FACT_STORE_PLAN.md); identity, duplicate equivalence, and contradiction semantics still need a target knowledge representation.
 
+The two-component Double Elaboration redundancy condition is tested over supplied IDs in [R1_DOUBLE_ELABORATION_REDUNDANCY_PLAN.md](R1_DOUBLE_ELABORATION_REDUNDANCY_PLAN.md); automatic semantic identity and agenda rejection remain unresolved.
+
 No mandatory agent platform. Reward learning and neuromodulation are outside the research scope.
