@@ -3,7 +3,7 @@
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from experiments.faustus_minimal.marker_states import ACCEPT, PATTERNS, TRANSITIONS, propagate, propose_collisions
+from experiments.faustus_minimal.marker_states import ACCEPT, PATTERNS, TRANSITIONS, collision_pair_counts, propagate, propose_collisions
 
 
 def build_path(pattern, marker, start, end, pad=0):
@@ -107,6 +107,15 @@ def main():
         accepted=propagate(merge(gb,ga),{"B":"originB","A":"originA"})
         reverse={x['suggestion_class'] for x in propose_collisions(accepted) if x['concept']=='joint'}
         assert reverse==want,("reversed",a,b,want,reverse)
+    # Section 8.2 requires checking only marker properties that pair in Table 3.
+    mixed={"c":[("m1","Elaboration",("o1","x")),("m2","Ref",("o2","x")),
+                ("m3","Constraint",("o3","x")),("m4","View",("o4","x")),
+                ("m5","Filler",("o5","x"))]}
+    counts=collision_pair_counts(mixed)["c"]
+    assert counts=={"naive_all_pairs":10,"table3_compatible_pairs":3},counts
+    proposals=propose_collisions(mixed)
+    assert {x['suggestion_class'] for x in proposals}=={"Elaboration","View Application","Concretion","Relation Concretion"}
+    assert len(proposals)==4 and all(x['shape_a'] != x['shape_b'] for x in proposals)
     # The combined recognizer transcribed from Figure 8 has exactly nine states.
     expected={
         (0,("I",False)):1,(0,("F",True)):6,(1,("D",False)):1,

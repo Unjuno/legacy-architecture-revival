@@ -10,7 +10,7 @@ python scripts/verify_faustus_minimal.py
 
 The fixtures cover all five path halves with `D*` repeated zero, one, and two times, and all five unique Table 3 pairings (the Elaboration+Filler pair proposes both Concretion classes) in both marker orders. They also exhaustively compare the DFA with independent Table 2 pattern matchers for every word of length 0–7 over eight directed link labels, and test basic deleted-link deviations, an irrelevant-link dead-end, and reconvergent marker bookkeeping. The bounded enumeration is a regression check, not a proof for unbounded strings or independent validation of the source transcription. They do not test class-specific acceptance or complete KODIAK property-list behavior. A collision candidate is a suggestion, never an accepted inference.
 
-The verifier also includes a reconvergent-path fixture: a marker reaches the same accepted Elaboration state by two routes while a second marker reaches a compatible Ref state; the cross-marker Elaboration proposal is retained. Figure 8 was visually transcribed from a rendered copy of the author-hosted PDF after text extraction failed. The verifier asserts its exact transition map.
+The verifier also includes a reconvergent-path fixture: a marker reaches the same accepted Elaboration state by two routes while a second marker reaches a compatible Ref state; the cross-marker Elaboration proposal is retained. It now verifies that Table 3 filtering checks only compatible path-property groups (10 possible all-pairs vs. 3 compatible pairs in the fixture). Figure 8 was visually transcribed from a rendered copy of the author-hosted PDF after text extraction failed. The verifier asserts its exact transition map.
 
 For a component-to-component check, run:
 

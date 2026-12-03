@@ -43,6 +43,8 @@ The pair match only proposes a class-specific suggestion. In particular, Concret
 4. Check only markers registered under properties that pair with this accept property in Table 3; these and only these form useful collision candidates.
 5. Continue only along outgoing links represented by the recognizer. Stop a marker when no recognizer transition applies, even if the concept has other outgoing graph links.
 
+6. The paper also describes dynamic antipromiscuity cutoffs (§8.3, printed pp. 601–603): run marker passing on representative texts, rank concepts by accumulated markers, and suppress selected classes of potential inferences at the most heavily marked concepts. This does not stop marker propagation. The current prototype does not implement this cutoff; its effect on candidate volume and recall remains unmeasured.
+
 Implementation should retain marker origin and predecessor/path provenance so the two path halves can be recovered and audited. Duplicate marker states may be merged only where doing so preserves collision bookkeeping and candidate identity; this requires a test against the paper's property-list semantics.
 
 ## Agenda behavior to model
@@ -104,6 +106,14 @@ These notes summarize the procedures and examples in the primary text; they are 
 ## Source transcription caveats
 
 The paper's printed page 610 continues onto the next printed page in the source scan. Confirm the exact page break around examples (13a–d) before quoting any Relation Concretion detail verbatim. Table 2/3 structure and section 8.2 were separately extracted from the primary PDF. This source extraction does not provide a complete executable definition of all KODIAK type, constraint, specificity, recency, and focus procedures. A minimal implementation must expose these as explicit supplied predicates/heuristics and must be labeled partial until every required rule is transcribed and audited.
+
+## Primary-source architecture claim audit (verified 2026-12-03)
+
+Re-downloaded Norvig's author-hosted PDF and checked the rendered/text-extracted article: DOI [10.1016/0364-0213(89)90024-4](https://doi.org/10.1016/0364-0213(89)90024-4); SHA-256 of the downloaded PDF: `b764cbe6deaf82120c6e19acc61640bf9c9968850166e03976f6fd1c51fb9686`. The article frames marker-state propagation as bounded and potentially efficient in parallel/serial execution (§1, printed pp. 571–572); these are design motivations, not matched modern measurements. Section 8.2 (p. 601) specifies that at an ACCEPT state the marker is registered under a property and only markers under properties that form valid path pairs are checked. Section 8.3 (pp. 601–603) adds dynamic antipromiscuity as a separate control on which inference classes are proposed at high-marker concepts.
+
+Most consequentially for this revival goal, the conclusion (§12, printed pp. 617–618) says marker passing was not crucial to FAUSTUS: NEXUS used breadth-first search to find similar connections, and any search method could substitute if it found equivalent inference types. Norvig characterizes FAUSTUS as testing a shared representation and common inference algorithm; the representation language and inference classes were fixed early, and much of the work went into domain representations (§12, p. 617). This is useful historical evidence that representation design mattered to the project, but it is not controlled proof that representation acquisition was the sole or primary cause of earlier systems' performance limits. It also means this project must compare the recognizer/proposer against strong graph-search alternatives and not assume marker propagation itself has a distinctive advantage.
+
+The source-derived implementation now groups accepted markers by path property before applying Table 3 pairings. A fixture has five path-property groups, where the naive all-pairs count is 10 and the Table-3-compatible count is 3; only the four class suggestions from those three compatible pairs are emitted (Concretion and Relation Concretion share one pair). This fixes the earlier proposer implementation, which enumerated every pair and filtered afterward. It remains a partial recognizer/proposer: no property-list storage model, dynamic antipromiscuity cutoff, KODIAK semantics, or natural-language input is reproduced.
 
 
 ## Current implementation status (2026-12-03)

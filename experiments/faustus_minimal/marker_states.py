@@ -49,6 +49,11 @@ COLLISIONS = {
 }
 
 
+def _pair_shapes(pair):
+    ordered = sorted(pair)
+    return ordered[0], ordered[-1]
+
+
 def propagate(graph, origins):
     """Return accepted path halves by concept, retaining marker/path provenance.
 
@@ -75,13 +80,45 @@ def propagate(graph, origins):
 
 
 def propose_collisions(accepted):
-    """Propose Table 3 class labels; suggestions are not accepted inferences."""
+    """Propose Table 3 labels, comparing only property-compatible markers.
+
+    This avoids enumerating every pair of accepted markers at a concept. It
+    implements the collision filter in section 8.2, but not KODIAK semantics.
+    """
     out = []
     for concept, entries in accepted.items():
-        for i, a in enumerate(entries):
-            for b in entries[i + 1:]:
+        by_shape = defaultdict(list)
+        for entry in entries:
+            by_shape[entry[1]].append(entry)
+        for pair, classes in COLLISIONS.items():
+            left, right = _pair_shapes(pair)
+            if left == right:
+                candidates = ((a, b) for i, a in enumerate(by_shape[left]) for b in by_shape[left][i + 1:])
+            else:
+                candidates = ((a, b) for a in by_shape[left] for b in by_shape[right])
+            for a, b in candidates:
                 if a[0] == b[0]:
                     continue
-                for cls in COLLISIONS.get(frozenset((a[1], b[1])), ()):
+                for cls in classes:
                     out.append({"concept": concept, "marker_a": a[0], "shape_a": a[1], "path_a": a[2], "marker_b": b[0], "shape_b": b[1], "path_b": b[2], "suggestion_class": cls})
     return out
+
+
+def collision_pair_counts(accepted):
+    """Return naive all-pairs and Table-3-compatible pair checks by concept."""
+    counts = {}
+    for concept, entries in accepted.items():
+        by_shape = defaultdict(list)
+        for entry in entries:
+            by_shape[entry[1]].append(entry)
+        compatible = 0
+        for pair in COLLISIONS:
+            left, right = _pair_shapes(pair)
+            if left == right:
+                candidates = ((a, b) for i, a in enumerate(by_shape[left]) for b in by_shape[left][i + 1:])
+            else:
+                candidates = ((a, b) for a in by_shape[left] for b in by_shape[right])
+            compatible += sum(a[0] != b[0] for a, b in candidates)
+        counts[concept] = {"naive_all_pairs": len(entries) * (len(entries) - 1) // 2,
+                           "table3_compatible_pairs": compatible}
+    return counts

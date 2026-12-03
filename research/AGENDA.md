@@ -18,7 +18,7 @@ H1 does not imply H2 or H3. All claims are task- and environment-specific.
 
 | Candidate | Historical bottleneck to investigate | Execution mechanism | Risks remaining |
 |---|---|---|---|
-| FAUSTUS / marker passing | Acquisition and encoding of commonsense knowledge | Graph search and local propagation | Branching, incorrect paths, graph size |
+| FAUSTUS / marker passing | Acquisition and encoding of commonsense knowledge | Finite-state marker propagation plus agenda filtering | Branching, incorrect paths, graph size; source says propagation could be replaced by BFS or another equivalent search (§12, pp. 617–618) |
 | SHRUTI | Acquisition of relational concepts and rules | Local signal propagation and temporal binding | Hardware parallelism, binding and circuit size |
 | HDC/VSA | Feature encoding | Binary or vector algebra and similarity | Projection cost, dimension, interference |
 | HRR | Learning structured representations | Circular convolution and correlation | Capacity, noise and numerical stability |
