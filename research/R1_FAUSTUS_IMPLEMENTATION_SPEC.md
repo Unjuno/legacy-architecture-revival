@@ -68,3 +68,39 @@ Before introducing learned representations, build hand-authored semantic network
 - deterministic no-backtracking behavior is explicit and tested.
 
 Use the paper's printed examples and record page/section references for every fixture. These implementation tests establish correspondence to specified mechanics only; they do not establish historical performance, H1, H2, or H3.
+
+## Class-specific suggestion/evaluation criteria (sections 9.1–9.4)
+
+These notes summarize the procedures and examples in the primary text; they are not a claim that every heuristic or underlying KODIAK predicate has been fully reconstructed.
+
+### Elaboration and Double Elaboration (section 9.1, pp. 604–606)
+
+- An Elaboration+Ref collision proposes that the concept at the Ref origin fills the slot identified by the Elaboration path. The paper's accepted example has no contradictory evidence and no better alternative filler (pp. 604–605).
+- Reject a proposed filler when the relation's constraints do not match. The paper's example rejects a proposed result because the required temporal `after` relation is violated: the state precedes the event (p. 605).
+- Elaboration+Elaboration proposes a mediating instance (Double Elaboration). Hold it on the suggestion queue to allow a later sentence to supply an explicit filler, which would make inventing an instance incorrect (p. 606).
+- The full decision logic depends on relation-specific constraints, alternatives, and semantic-network knowledge; a generic graph collision alone cannot decide acceptance.
+
+### Reference Resolution (section 9.2, pp. 606–608)
+
+- Origins marked indefinite are referents; definite origins and pronouns are references; unmarked origins use `Ref` paths (p. 606).
+- Ref/reference-to-referent collision proposes the reference-to-referent link. Ref+Ref makes the proposal both ways. Store candidates under each reference (p. 607).
+- A single candidate is accepted and an `equate` link is added. With multiple candidates, rank first by number of matching features/relations; break ties by recency and focus (p. 607).
+- The paper explicitly calls its evidence combination a primitive counting procedure; it can fail to decide and can make intuitively incorrect decisions. The then-current parser does not compute syntactic constraints such as reflexives/C-command, though the framework could use them if supplied (pp. 607–608).
+
+### View Application (section 9.3, pp. 608–609)
+
+- Do not ordinarily pass markers along View links. A detected constraint violation enables the involved markers to traverse View links (p. 608).
+- At Constraint+View collision, propose applying the candidate view only if it can rectify the initiating violation (p. 608).
+- If multiple views apply, discard dominated/general views and retain the most specific. If that does not decide, defer for one time unit and retry after possible new links are inferred (p. 609).
+- The paper explicitly says preferred metaphorical readings without a constraint violation are not handled (p. 609).
+
+### Concretion and Relation Concretion (section 9.4, pp. 609–610)
+
+- **Concretion** makes a concept interpretation more concrete than strictly entailed by the current representation, adding a `dominate` or `instance` link to a category. Example: `cut the grass` may be concreted to lawn-cutting, enabling associated knowledge such as likely lawnmower use (pp. 609–610).
+- **Relation Concretion** specializes a vague relation. In the `with` examples, candidate roles include accompanier, instrument, manner, and a default “along with/in proximity” modifier; relation-specific type constraints eliminate candidates (pp. 610–611 in the source text; verify printed page break against the scan before publication quotation).
+- When multiple candidates remain, the evaluation rules favor the more specific interpretation. In `John ate spaghetti with Frank`, accompanier wins over instrument because the semantic candidate at person is more specific; with a fork leaves instrument; gusto allows manner; pesto attached to spaghetti rules out roles requiring an action and permits the default/sauce relation (pp. 610–611).
+- The parser's incorrect attachment in the pesto sentence is explicitly discussed as an integration limitation; FAUSTUS does not solve the attachment problem because it is not integrated with the parser (p. 611).
+
+## Source transcription caveats
+
+The paper's printed page 610 continues onto the next printed page in the source scan. Confirm the exact page break around examples (13a–d) before quoting any Relation Concretion detail verbatim. Table 2/3 structure and section 8.2 were separately extracted from the primary PDF. This source extraction does not provide a complete executable definition of all KODIAK type, constraint, specificity, recency, and focus procedures. A minimal implementation must expose these as explicit supplied predicates/heuristics and must be labeled partial until every required rule is transcribed and audited.
