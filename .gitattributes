@@ -1,0 +1,4 @@
+# Preserve the archived evidence byte-for-byte.
+results/hdc_digits_pilot/hdc_revival_results.csv -text
+results/hdc_digits_pilot/hdc_revival_results.json -text
+experiments/hdc_digits/hdc_revival.py -text

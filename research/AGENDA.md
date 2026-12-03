@@ -1,0 +1,51 @@
+# Research agenda
+
+## Question
+
+Were some classical AI mechanisms limited primarily by the difficulty of learning useful input, knowledge, or state representations? If modern representation learning removes that bottleneck, can those mechanisms provide competitive task quality at lower deployment cost?
+
+Separate historical evidence from new experimental evidence. Do not infer historical causation merely from a positive modern experiment.
+
+## Independent hypotheses
+
+- H1: With the classical algorithm held fixed, a better learned representation improves task quality.
+- H2: An attention-free deployment path, including new-input encoding, achieves noninferior task quality and lower end-to-end resource cost.
+- H3: The classical mechanism offers a measurable advantage over a simpler non-attention alternative given comparable data and tuning budgets.
+
+H1 does not imply H2 or H3. All claims are task- and environment-specific.
+
+## Candidate register
+
+| Candidate | Historical bottleneck to investigate | Execution mechanism | Risks remaining |
+|---|---|---|---|
+| FAUSTUS / marker passing | Acquisition and encoding of commonsense knowledge | Graph search and local propagation | Branching, incorrect paths, graph size |
+| SHRUTI | Acquisition of relational concepts and rules | Local signal propagation and temporal binding | Hardware parallelism, binding and circuit size |
+| HDC/VSA | Feature encoding | Binary or vector algebra and similarity | Projection cost, dimension, interference |
+| HRR | Learning structured representations | Circular convolution and correlation | Capacity, noise and numerical stability |
+| Weighted finite automata (WFA) | Finding useful finite states | Weighted transitions | State explosion and long dependencies |
+
+Candidates are not yet verified examples of historical failure caused exclusively by representation acquisition. Check the original papers, including alternative explanations and resource assumptions.
+
+## Primary-source starting points
+
+- Norvig (1989), *Marker Passing as a Weak Method for Text Inferencing*. https://doi.org/10.1016/0364-0213(89)90024-4
+- Shastri and Ajjanagadde (1993), *From simple associations to systematic reasoning*. https://doi.org/10.1017/S0140525X00030910
+- Plate (1995), *Holographic Reduced Representations*. https://doi.org/10.1109/72.377968
+- Kanerva (2009), *Hyperdimensional Computing*. https://doi.org/10.1007/s12559-009-9009-8
+- West et al. (2022), *Symbolic Knowledge Distillation: from General Language Models to Commonsense Models*. https://aclanthology.org/2022.naacl-main.341/
+
+This bibliography is a starting point, not a completed literature review. Record the source, page or section and interpretation for each specific historical claim.
+
+## Roadmap
+
+| ID | Study | Status |
+|---|---|---|
+| R0 | HDC digits pilot; audit, reproduce, match inference backends | Pilot archived; confirmation pending |
+| R1 | Marker passing and learned knowledge extraction | Planned |
+| R2 | WFA and state representation extraction | Planned |
+| R3 | HDC/HRR for associative memory, binding and incremental knowledge | Planned |
+| R4 | Cross-method comparison, scaling, OOD and resource measurements | Planned |
+
+R1 is the next priority because the digits pilot did not establish a distinctive benefit of HDC over a distilled MLP. Start with a small controlled corpus and explicitly separate extraction quality from inference quality. Use an oracle graph as a diagnostic upper bound, a hand-designed extractor as the classical baseline, a learned offline extractor as the representation intervention, and a non-attention query encoder as the deployment candidate. Include strong direct QA/retrieval baselines and an attention teacher. Measure edge correctness, answer accuracy, multi-hop composition, ambiguous/negated relations, graph bytes, extraction cost and end-to-end query cost. Prevent test-question or answer leakage into graph construction. A simple BFS-based approximation is not a faithful FAUSTUS reproduction. Synthetic results must be labeled and confirmed separately on real data.
+
+No mandatory agent platform. Reward learning and neuromodulation are outside the research scope.
