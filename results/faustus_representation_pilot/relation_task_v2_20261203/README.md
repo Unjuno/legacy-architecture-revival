@@ -2,6 +2,8 @@
 
 Status: **SYNTHETIC H1 SCREEN — PASS under the preregistered criteria.** This is not real-data confirmation and does not test learned representations, H2, or H3.
 
+See the [post-run control and claim audit](../../../research/R1_SYNTHETIC_RELATION_TASK_V2_AUDIT.md) for group coverage and unmeasured end-to-end costs.
+
 ## Protocol and reproduction
 
 The study follows [R1 synthetic relation-task plan v2](../../../research/R1_SYNTHETIC_RELATION_TASK_PLAN.md), frozen before evaluation in commit `82dd595361cb70c3a10cabc1108f0f8d71308720`. It evaluates a project-authored graph task for one Table-3 class, Double Elaboration. The fixed Figure-8 DFA and Table-3 proposer receive two marker origins and a graph; no text parser, learned extractor, KODIAK semantic network, or class-specific acceptance agenda is involved.

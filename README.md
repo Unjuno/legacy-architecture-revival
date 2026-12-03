@@ -34,6 +34,7 @@ The result is consistent with a representation bottleneck in this particular HDC
 - [CLUTRR candidate audit](research/R1_DATASET_CANDIDATE_AUDIT.md): relation-reasoning task fit, split design, license and provenance decision.
 - [Synthetic relation-task plan](research/R1_SYNTHETIC_RELATION_TASK_PLAN.md): frozen graph-shape protocol; no language or real-data claims.
 - [R1 synthetic relation-task result](results/faustus_representation_pilot/relation_task_v2_20261203/README.md): 810 paired graphs, archived raw candidates and reproduction instructions.
+- [R1 post-run control and claim audit](research/R1_SYNTHETIC_RELATION_TASK_V2_AUDIT.md): H/T/D/C/U interpretation, comparison-group coverage, and missing cost measurements.
 - [Experimental protocol](research/PROTOCOL.md): controls, measurements and falsification criteria.
 - [HDC digits pilot](experiments/hdc_digits/README.md): reproduction instructions.
 - [Results](results/README.md): evidence register and limitations.
