@@ -153,3 +153,5 @@ Step 6's end-of-text re-evaluation has a generic queue controller, `drain_end_of
 The controller requeues all `DEFERRED` rows by stable ID even when callbacks omit them from generated suggestions. This closes a review-found path that could otherwise silently drop pending work; repeated unchanged deferred IDs are returned as `NO_PROGRESS`.
 
 Refreshed rows with an existing ID take precedence over stale deferred input. No-progress comparison checks full row content, so a changed candidate is retried while an identical one is retained and reported as stalled. These are local controller semantics, not source-specified KODIAK retry rules.
+
+`partition_segment_suggestions` exposes the Double Elaboration wait boundary as caller-indexed queue mechanics: current-segment candidates remain held at an ordinary boundary; older candidates and all terminal candidates release. The focused protocol is [R1_SEGMENT_AGENDA_BOUNDARY_PLAN.md](R1_SEGMENT_AGENDA_BOUNDARY_PLAN.md). The index mapping and actual agenda integration are still external.

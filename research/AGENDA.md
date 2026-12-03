@@ -66,4 +66,6 @@ The per-segment propagation loop's caller graph-builder contract is recorded in 
 
 The generic end-of-text agenda drain for source Step 6 is registered in [R1_END_OF_TEXT_AGENDA_PLAN.md](R1_END_OF_TEXT_AGENDA_PLAN.md). It retains unresolved work and uses explicit project safety stops; terminal semantic policy remains unimplemented.
 
+Double Elaboration sentence-boundary scheduling is separately recorded in [R1_SEGMENT_AGENDA_BOUNDARY_PLAN.md](R1_SEGMENT_AGENDA_BOUNDARY_PLAN.md): current-segment suggestions wait, prior-segment suggestions release, and terminal processing releases all pending rows. Segment indexing is caller supplied.
+
 No mandatory agent platform. Reward learning and neuromodulation are outside the research scope.

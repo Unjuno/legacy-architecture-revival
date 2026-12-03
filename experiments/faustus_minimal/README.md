@@ -43,3 +43,5 @@ Run `python scripts/verify_faustus_end_of_text.py` for the callback-driven Step 
 Deferred result rows are requeued automatically by stable ID, preventing a callback omission from silently dropping pending work.
 
 Generated rows override stale deferred rows with the same ID; no-progress detection compares row content, not IDs alone. Callbacks must keep IDs stable for refreshed suggestions and use new IDs for distinct suggestions.
+
+`partition_segment_suggestions` checks ordinary versus terminal boundaries for Double Elaboration candidates with caller-supplied segment indices. Run `python scripts/verify_faustus_segment_agenda_boundary.py`; this does not implement parser segmentation or agenda decisions.

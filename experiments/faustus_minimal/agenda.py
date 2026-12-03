@@ -223,3 +223,30 @@ def drain_end_of_text(pending, evaluate_round, on_result, *, initial_state=None,
                 "results": results, "remaining": queue, "state": state}
     return {"status": "DRAINED", "rounds": rounds,
             "results": results, "remaining": [], "state": state}
+
+
+def partition_segment_suggestions(pending, current_segment, *, end_of_text=False):
+    """Partition pending suggestions at an ordinary or terminal text boundary.
+
+    Double Elaboration rows carry caller-supplied integer `created_segment`.
+    At an ordinary boundary, rows from the current segment remain held, while
+    older rows are released after the next segment has been processed. At end
+    of text, all rows are released to terminal agenda evaluation. Other classes
+    are always ready. The helper does not evaluate or mutate suggestions.
+    """
+    if type(current_segment) is not int or current_segment < 0:
+        raise ValueError("current_segment must be a nonnegative integer")
+    ready, held = [], []
+    for raw in pending:
+        item = dict(raw)
+        if item.get("class") != DOUBLE:
+            ready.append(item)
+            continue
+        created = item.get("created_segment")
+        if type(created) is not int or created < 0 or created > current_segment:
+            raise ValueError("Double Elaboration needs a valid created_segment no later than current_segment")
+        if end_of_text or created < current_segment:
+            ready.append(item)
+        else:
+            held.append(item)
+    return {"ready": ready, "held": held}
