@@ -1,5 +1,7 @@
 # R1 synthetic graph-quality intervention
 
+This archive reports the earlier graph-quality runs. The separately preregistered v2 relation-task study and current R1 status are summarized in [the live status page](../../research/STATUS.md); this archive's confirmation-timing uncertainty applies only to the runs documented here.
+
 Status: exploratory synthetic H1 evidence; confirmatory status **UNCERTAIN** because the protocol was committed with, rather than before, the result. H2/H3 **NOT_RUN**. This is not a learned-representation experiment, real-data result, FAUSTUS text-understanding evaluation, or evidence about historical failure causes.
 
 ## Hypothesis and preregistration

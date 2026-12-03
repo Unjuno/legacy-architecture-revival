@@ -1,6 +1,6 @@
 # R1 — Marker Passing with Learned Knowledge Structures
 
-Status: **planned; NOT_RUN**. This is a protocol draft, not a result or historical causal claim.
+Status: **real-data / learned-extraction confirmation protocol; NOT_RUN**. Synthetic graph-quality and mechanics studies are separate and do not complete this plan. This is a protocol draft, not a result or historical causal claim; see [current R1 status](STATUS.md) for the resume order.
 
 ## Motivation and historical evidence boundary
 

@@ -30,6 +30,7 @@ The result is consistent with a representation bottleneck in this particular HDC
 
 ## Research organization
 
+- [Current research status and resume procedure](research/STATUS.md): authoritative live R1 evidence summary and next steps.
 - [Research agenda](research/AGENDA.md): hypotheses, historical candidates and next studies.
 - [CLUTRR candidate audit](research/R1_DATASET_CANDIDATE_AUDIT.md): relation-reasoning task fit, split design, license and provenance decision.
 - [Synthetic relation-task plan](research/R1_SYNTHETIC_RELATION_TASK_PLAN.md): frozen graph-shape protocol; no language or real-data claims.
@@ -65,7 +66,7 @@ The result is consistent with a representation bottleneck in this particular HDC
 
 ## Current research status
 
-R0's archived HDC pilot passes its artifact verifier; it remains exploratory and backend-confounded. R1 has a primary-source-audited nine-state path recognizer and Table 3 proposer, plus partial agenda, caller-input antipromiscuity, proposal possibility filtering, accepted-fact storage, segment orchestration, and terminal queue mechanics. Synthetic fixtures check these interfaces; they are not a complete FAUSTUS/KODIAK reproduction or semantic benchmark. Prior synthetic H1 screens found oracle graphs outperforming corrupted graphs. The v2 relation-task screen adds 810 paired examples: oracle accuracy 100%, degraded accuracy 67.4%, paired gain 32.6 pp (95% CI 32.0–33.1 pp); this is PASS only for graph-corruption sensitivity, not learned representation. On the same already-seen graphs, a three-fold supervised depth-3 decision tree reached 87.4% versus marker passing at 83.7% (marker-minus-tree 95% CI −4.9 to −2.5 pp), so H3-synthetic FAILS for this target-detection task. This secondary comparison is not an independent confirmation or an end-to-end resource benchmark. No learned extractor or real-data confirmation has been run; broader H1/H2/H3 and historical causation remain unestablished. Corpus-backed antipromiscuity is NOT_RUN because the representative sample, marker-count definition, and `m` selection protocol have not been preregistered. Next: identify a redistribution-compatible real corpus or separately preregister an extraction study; then compare the full graph-to-answer path against lightweight alternatives.
+See [research/STATUS.md](research/STATUS.md) for the live R1 summary, interpretation boundaries, and reproducible next steps. R0's archived HDC pilot passes its artifact verifier; it remains exploratory and backend-confounded. R1's synthetic graph-quality PASS concerns sensitivity to graph corruption only, while the exploratory tree comparison is a narrow H3-synthetic FAIL. Neither demonstrates learned representation benefits or end-to-end efficiency.
 
 ## Scope and status
 

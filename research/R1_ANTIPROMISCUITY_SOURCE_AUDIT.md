@@ -17,9 +17,11 @@ The Figure 8 recognizer and Table 3 proposer do not carry explicit origin roles 
 
 The archived `fixed_cutoff_audit_20261203/` applies a fixed unique-marker threshold **after full propagation** and suppresses every inference class at a cut concept. That is an intentionally harsh sensitivity intervention. It differs from the dynamic top-`m` rule, suppresses the reference exception, and cannot show runtime savings because propagation has already completed. Its candidate/known-witness tradeoff must not be described as a FAUSTUS antipromiscuity result.
 
-## Next minimal implementation verification
+## Historical implementation plan (completed)
 
-Implement a caller-parameterized eligibility gate, not a learned or calibrated policy, for only source-explicit cases:
+This section records the minimal mechanics verification that was planned at the time. It is completed; current corpus-backed work is parked as described in [current R1 status](STATUS.md).
+
+The completed verification implemented a caller-parameterized eligibility gate, not a learned or calibrated policy, for only source-explicit cases:
 
 1. Non-promiscuous concepts pass through to the existing candidate proposer.
 2. Elaboration and Double Elaboration candidates at promiscuous concepts are suppressed.

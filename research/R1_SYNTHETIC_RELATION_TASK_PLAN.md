@@ -1,6 +1,6 @@
 # R1 synthetic relation-composition study plan (v2)
 
-Status: **design draft; NOT_RUN; no holdout generated or inspected** (2026-12-03). V2 corrects a task/interface mismatch identified during primary-source review; it supersedes v1 before any data generation or evaluation.
+Status: **v2 protocol frozen before evaluation; EXECUTED**. Protocol content is preserved from commit `82dd595361cb70c3a10cabc1108f0f8d71308720`; this status banner was clarified after execution to distinguish it from the superseded v1 draft. See the [v2 result](../results/faustus_representation_pilot/relation_task_v2_20261203/README.md) and [current R1 status](STATUS.md).
 
 ## Purpose and evidence boundary
 
