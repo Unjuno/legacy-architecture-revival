@@ -32,6 +32,7 @@ The result is consistent with a representation bottleneck in this particular HDC
 
 - [Research agenda](research/AGENDA.md): hypotheses, historical candidates and next studies.
 - [CLUTRR candidate audit](research/R1_DATASET_CANDIDATE_AUDIT.md): relation-reasoning task fit, split design, license and provenance decision.
+- [Synthetic relation-task plan](research/R1_SYNTHETIC_RELATION_TASK_PLAN.md): project-authored composition benchmark design, split controls and limits; NOT_RUN.
 - [Experimental protocol](research/PROTOCOL.md): controls, measurements and falsification criteria.
 - [HDC digits pilot](experiments/hdc_digits/README.md): reproduction instructions.
 - [Results](results/README.md): evidence register and limitations.
@@ -59,7 +60,7 @@ R0's archived HDC pilot passes its artifact verifier; it remains exploratory and
 
 Priority: marker passing, SHRUTI, HDC/VSA, holographic reduced representations and weighted finite automata. Historical failure explanations must be checked against primary sources rather than assumed. Reward learning and neuromodulation are outside the scope.
 
-Work in progress. Negative results are retained alongside positive findings. License terms have not yet been selected; public visibility does not imply an open-source license.
+Work in progress. Negative results are retained alongside positive findings. CLUTRR is not adopted due to NC licensing and unresolved linked-data provenance; the synthetic relation-task plan is only a draft and has not been run. License terms have not yet been selected; public visibility does not imply an open-source license.
 
 ## 日本語
 
