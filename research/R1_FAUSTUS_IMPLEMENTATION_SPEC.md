@@ -115,6 +115,8 @@ Most consequentially for this revival goal, the conclusion (§12, printed pp. 61
 
 The source-derived implementation now groups accepted markers by path property before applying Table 3 pairings. A fixture has five path-property groups, where the naive all-pairs count is 10 and the Table-3-compatible count is 3; only the four class suggestions from those three compatible pairs are emitted (Concretion and Relation Concretion share one pair). This fixes the earlier proposer implementation, which enumerated every pair and filtered afterward. It remains a partial recognizer/proposer: no property-list storage model, dynamic antipromiscuity cutoff, KODIAK semantics, or natural-language input is reproduced.
 
+The detailed source-based gap analysis and next eligibility-gate fixture plan for §8.3 antipromiscuity is in [R1_ANTIPROMISCUITY_SOURCE_AUDIT.md](R1_ANTIPROMISCUITY_SOURCE_AUDIT.md). The already-run fixed-K intervention is explicitly not a reproduction of that dynamic, class-specific rule.
+
 
 ## Current implementation status (2026-12-03)
 
