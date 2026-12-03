@@ -1,6 +1,6 @@
 # R1 fixed marker-count cutoff intervention (registered before run)
 
-Status: **NOT_RUN**. This is a deliberately simplified synthetic sensitivity intervention motivated by Norvig (1989) §8.3. It is not a reproduction of dynamic antipromiscuity, nor a semantic-inference or H1/H2/H3 experiment.
+Status: **COMPLETED — SYNTHETIC MECHANICS PASS; SENSITIVITY DESCRIPTIVE**. This is a deliberately simplified synthetic sensitivity intervention motivated by Norvig (1989) §8.3. It is not a reproduction of dynamic antipromiscuity, nor a semantic-inference or H1/H2/H3 experiment.
 
 ## Question
 
@@ -19,3 +19,9 @@ Primary source: Norvig (1989), “Marker Passing as a Weak Method for Text Infer
 ## Frozen procedure
 
 Regenerate the 24 graph inputs with the same seeded construction as the combined-DFA audit and verify uncut aggregate counts/work equal the archived run. Compute unique accepted marker counts by concept. For each K, drop proposals whose concept count exceeds K; preserve all candidates elsewhere. Derive planted candidate pairs from marker-to-path-property assignments and Table 3; report the number retained and recall against this known subset separately from total candidate retention. Preserve per-graph outputs, counts, source commit, environment, command, and checksums. No threshold adjustment after observing results.
+
+## Archived result
+
+Run: `results/faustus_representation_pilot/fixed_cutoff_audit_20261203/`; 24 graph configurations × six cutoff conditions (including uncut), 144 rows. Uncut accepted-record counts, candidate counts, state expansions, and edge-attempt counts match the combined-DFA archive in every configuration. Retention is monotone for all graphs and every retained candidate set is a subset of its uncut set, satisfying the registered mechanics criteria.
+
+Across configurations, median total candidate retention / median recall of the planted known-positive subset were: K=2, 0.7% / 0%; K=4, 2.3% / 0%; K=8, 10.1% / 0%; K=16, 76.1% / 50%; K=32, 100% / 100%; uncut, 100% / 100%. At K=32 no concepts exceed the maximum of 30 distinct origins, so it is equivalent to uncut. These medians expose a sharp workload-specific tradeoff: suppressing high-marker concepts also removes planted hub candidates. Non-planted candidates are unlabeled, not counted as false positives. Because the filter is applied after full marker propagation, the run demonstrates no runtime savings. The all-class fixed K intervention is deliberately harsher and structurally different from the paper's dynamic top-m, class-specific antipromiscuity procedure.

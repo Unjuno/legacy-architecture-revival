@@ -85,3 +85,14 @@ Reproduce from the repository root:
 python experiments/faustus_minimal/combined_dfa_audit.py --out results/faustus_representation_pilot/reproduction_combined_dfa
 (cd results/faustus_representation_pilot/reproduction_combined_dfa && sha256sum -c SHA256SUMS)
 ```
+
+## Fixed marker-count cutoff sensitivity
+
+`fixed_cutoff_audit_20261203/` applies thresholds K=2/4/8/16/32 and no cutoff to the same 24 synthetic graph configurations. Uncut aggregate work and candidate counts match the combined-DFA audit, and retained candidate sets are nested monotonically as K rises. Median overall candidate retention / recall of the known planted subset were: K=2, 0.7% / 0%; K=4, 2.3% / 0%; K=8, 10.1% / 0%; K=16, 76.1% / 50%; K=32 and uncut, 100% / 100%. This shows how the deliberately fixed, all-class filter trades candidate volume against recall of planted hub suggestions in this generator. It does not label other suggestions as false positives or estimate runtime savings; propagation completes before filtering. It is not a reproduction of Norvig's dynamic, class-specific antipromiscuity procedure.
+
+Reproduce:
+
+```bash
+python experiments/faustus_minimal/fixed_cutoff_audit.py --out results/faustus_representation_pilot/reproduction_fixed_cutoff
+(cd results/faustus_representation_pilot/reproduction_fixed_cutoff && sha256sum -c SHA256SUMS)
+```

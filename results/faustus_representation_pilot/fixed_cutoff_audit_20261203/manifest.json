@@ -1,0 +1,43 @@
+{
+  "status": "SYNTHETIC_FIXED_MARKER_CUTOFF_NOT_CONFIRMATORY",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "seeds": [
+    401,
+    409,
+    419
+  ],
+  "nodes": [
+    300,
+    600
+  ],
+  "base_out_degrees": [
+    4,
+    12
+  ],
+  "marker_counts": [
+    10,
+    30
+  ],
+  "cutoffs": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    null
+  ],
+  "rule": "suppress all Table 3 proposals at a concept when unique accepted marker count exceeds K; None is uncut",
+  "baseline_archive": "results/faustus_representation_pilot/combined_dfa_audit_20261203/metrics.json",
+  "source_commit": "063118e",
+  "configurations": 24,
+  "records": 144,
+  "limitations": [
+    "fixed all-class cap is not source's dynamic top-m, class-specific antipromiscuity rule",
+    "candidate filtering occurs after propagation and gives no runtime savings estimate",
+    "planted candidates are known positives; all other candidates are unknown, not false positives",
+    "synthetic shared hub and random edges; no semantics or KODIAK",
+    "not an H1/H2/H3 test"
+  ],
+  "baseline_source_commit": "74136a7"
+}
