@@ -27,3 +27,5 @@ This sends hand-authored Elaboration+Ref and Elaboration+Elaboration graph paths
 Run `python scripts/verify_faustus_agenda_wiring.py` for the registered Table 3-to-agenda wiring fixtures. It checks same-origin filtering, path provenance, reference and relation-slot grouping under caller-supplied typed keys, and singles-first evaluation. The literal key encoding is local; the fixture does not reconstruct how KODIAK derives reference/slot identities or validate semantic winners.
 
 `python scripts/verify_faustus_agenda_state.py` checks the optional `evaluate_agenda_with_state` callback adapter: singleton resolver outcomes can update caller state before competitor groups run, and rejected/deferred candidates do not become facts in the fixture. This is state-plumbing only; the class-specific assertion policy is not reconstructed.
+
+The state verifier also compares mirrored partial outcomes with `evaluate_agenda`, checks that callback and returned-row ordering agree, and verifies held Double Elaboration rows do not enter state. These are interface mechanics checks, not semantic parity with FAUSTUS.

@@ -54,4 +54,6 @@ The marker-proposer-to-agenda contract is checked in [R1_AGENDA_WIRING_PLAN.md](
 
 The singles-first state visibility adapter is recorded in [R1_AGENDA_STATE_UPDATE_PLAN.md](R1_AGENDA_STATE_UPDATE_PLAN.md). It lets caller-defined accepted facts reach later competition resolvers; actual KODIAK assertion and consistency semantics remain unimplemented.
 
+Its ordering/parity mechanics are in [R1_AGENDA_STATE_PARITY_PLAN.md](R1_AGENDA_STATE_PARITY_PLAN.md); held Double Elaboration decisions are reported after ready resolvers and do not update caller state.
+
 No mandatory agent platform. Reward learning and neuromodulation are outside the research scope.

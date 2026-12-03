@@ -135,9 +135,10 @@ def evaluate_agenda_with_state(suggestions, resolve_single, resolve_competition,
 
     Double Elaboration suggestions held for a later sentence or rejected by
     an explicit filler/invalidity are handled by the existing pure agenda
-    rules before grouping. Their immediate outcomes are reported before the
-    ready single/competition callbacks, preserving their deferred/rejected
-    status. Newly released double elaborations re-enter normal grouping.
+    rules. Their outcomes are reported after singleton and competition
+    callbacks, matching the resolution order of ready suggestions. They are
+    never sent to the state updater. Newly released double elaborations
+    re-enter normal grouping.
     """
     state = {} if initial_state is None else deepcopy(initial_state)
     explicit_fillers = set(explicit_fillers)
@@ -159,7 +160,7 @@ def evaluate_agenda_with_state(suggestions, resolve_single, resolve_competition,
         groups[item["decision_key"]].append(item)
     singles = [group[0] for group in groups.values() if len(group) == 1]
     competitors = [group for group in groups.values() if len(group) > 1]
-    results = list(immediate)
+    results = []
 
     def publish(rows):
         for row in rows:
@@ -170,4 +171,5 @@ def evaluate_agenda_with_state(suggestions, resolve_single, resolve_competition,
         publish(resolve_single(dict(item), deepcopy(state)))
     for group in competitors:
         publish(resolve_competition([dict(item) for item in group], deepcopy(state)))
+    results.extend(immediate)
     return results, state
