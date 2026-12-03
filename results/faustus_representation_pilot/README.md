@@ -49,3 +49,17 @@ Protocol V2 was committed separately as `research/R1_H1_GRAPH_QUALITY_PLAN_V2.md
 | Degraded graph | 300 | 54.0% | 8.0% | 100.0% | 65.2% | 67.8% |
 
 Per-seed accuracy for complete/degraded: 707, 100%/53%; 808, 100%/53%; 909, 100%/56%. Paired accuracy difference is 46.0 percentage points; the preregistered query-bootstrap interval is [40.3, 51.7] percentage points (10,000 replicates). All V2 criteria pass: each seed gap exceeds 10 pp and the interval lower bound exceeds zero. Therefore **H1 synthetic screening V2: PASS**. This PASS is limited to sensitivity of the fixed recognizer to the specified oracle-vs-corrupted graph intervention. The oracle and synthetic caveats above remain decisive; no learned representation or real extraction was tested.
+
+## Registered error-type ablation
+
+The separately committed `research/R1_H1_ERROR_ABLATION_PLAN.md` preceded run `error_ablation_20261203/` (seeds 1111/2222/3333; 300 paired queries). Results:
+
+| Graph variant | Accuracy | Positive recall | Negative specificity | Edge recall | Edge precision | Paired accuracy delta vs complete (95% bootstrap CI) |
+|---|---:|---:|---:|---:|---:|---:|
+| Complete oracle | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | reference |
+| Drop edges only | 59.0% | 18.0% | 100.0% | 74.3% | 100.0% | -41.0 pp [-46.3, -35.3] |
+| Relabel surviving edges only | 70.0% | 40.0% | 100.0% | 86.5% | 86.5% | -30.0 pp [-35.3, -25.0] |
+| Add two spurious links only | 99.7% | 100.0% | 99.3% | 100.0% | 82.5% | -0.3 pp [-1.0, 0.0] |
+| Combined errors | 54.3% | 8.7% | 100.0% | 65.0% | 66.8% | -45.7 pp [-51.3, -40.0] |
+
+Across these generated queries, deleting required edges hurt recall more than relabeling; adding two random links alone had little effect but caused one false positive. Combined errors had the largest loss. These patterns suggest this fixed path detector is more sensitive to missing/mis-typed required paths than to sparse random distractors under this generator. They do not establish this ordering for real knowledge extraction, other path structures, or language tasks. No threshold was used to claim a hypothesis pass/fail for this ablation.
