@@ -74,3 +74,14 @@ Reproduce:
 python experiments/faustus_minimal/collision_filter_audit.py --out results/faustus_representation_pilot/reproduction_collision_filter
 (cd results/faustus_representation_pilot/reproduction_collision_filter && sha256sum -c SHA256SUMS)
 ```
+
+## Combined Figure 8 DFA versus disjoint path DFAs
+
+`combined_dfa_audit_20261203/` compares the Figure 8 combined recognizer with five disjoint DFAs for the Table 2 path languages on identical synthetic typed graphs and marker origins (24 configurations). Accepted marker/concept/property sets and Table 3 candidate sets matched exactly in all cases. The combined DFA expanded no more states than the disjoint machines in any case; median disjoint/combined ratios were 1.65× in state expansions, 1.67× in edge-transition attempts, and 1.81× in uncontrolled Python recognition time. For 600 nodes, base degree 12, 30 markers, median state expansions were 69,389 vs. 110,280 and edge attempts were 845,754 vs. 1,344,837. Candidate output at this cell had median 859,081 suggestions, driven by the dense random background paths and absence of antipromiscuity filtering. The timing excludes collision proposal and agenda work. This is evidence about sharing path-recognizer prefixes in a particular synthetic workload, not a marker-passing advantage over equivalent graph search, and not H3.
+
+Reproduce from the repository root:
+
+```bash
+python experiments/faustus_minimal/combined_dfa_audit.py --out results/faustus_representation_pilot/reproduction_combined_dfa
+(cd results/faustus_representation_pilot/reproduction_combined_dfa && sha256sum -c SHA256SUMS)
+```

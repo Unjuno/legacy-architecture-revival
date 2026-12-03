@@ -1,6 +1,6 @@
 # R1 combined-vs-separate path automata audit (registered before run)
 
-Status: **NOT_RUN**. This is a synthetic mechanics/operation-count comparison of two exact recognizers for Norvig (1989) Table 2 path halves. It is not semantic inference, a full FAUSTUS reproduction, or an H1/H2/H3 test.
+Status: **COMPLETED — SYNTHETIC MECHANICS PASS**. This is a synthetic mechanics/operation-count comparison of two exact recognizers for Norvig (1989) Table 2 path halves. It is not semantic inference, a full FAUSTUS reproduction, or an H1/H2/H3 test.
 
 ## Question
 
@@ -21,3 +21,7 @@ Primary source: Norvig (1989), “Marker Passing as a Weak Method for Text Infer
 For each graph, reserve unique source/intermediate nodes for each planted path and a shared hub; the tested node counts are large enough for all paths. Every path follows one Table 2 pattern with each `D*` expanded to 0–2 `D` edges. Background labels use the eight `(primitive, inverse)` link forms in Figure 8. Add background edges before the planted witnesses. Count base out-degree separately from witness edges; record total graph edges. Both methods receive the identical graph and origins. Candidate generation uses the same Table 3 grouping implementation after recognition. Report recognition costs separately from collision-pair checks and candidate output size.
 
 Save per-instance metrics, checksums, code commit, environment, and a reproduction command. Any mismatch must retain a minimal counterexample; do not tune graph generation after seeing results.
+
+## Archived result
+
+Run: `results/faustus_representation_pilot/combined_dfa_audit_20261203/`; 24 graph instances across the registered grid. All accepted `(marker, concept, property)` sets and Table 3 candidate sets matched exactly. Combined-DFA state expansions were no greater than disjoint-DFA expansions in all 24 cases; median disjoint/combined ratios were 1.65× for state expansions, 1.67× for outgoing-edge transition attempts, and 1.81× for uncontrolled recognition wall time. At 600 nodes, base degree 12, and 30 markers, medians were 69,389 vs. 110,280 state expansions and 845,754 vs. 1,344,837 transition attempts; median candidate output was 859,081. The latter reflects dense random path ambiguity and no antipromiscuity cutoff, and dominates what is computationally meaningful about these workloads. The timing includes recognition only, not candidate generation, agenda evaluation, or representation construction. Exact equivalence and fewer automaton states are a narrow finite-state compilation result, not an H3 or end-to-end efficiency result.

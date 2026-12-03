@@ -12,6 +12,8 @@ The fixtures cover all five path halves with `D*` repeated zero, one, and two ti
 
 The verifier also includes a reconvergent-path fixture: a marker reaches the same accepted Elaboration state by two routes while a second marker reaches a compatible Ref state; the cross-marker Elaboration proposal is retained. It now verifies that Table 3 filtering checks only compatible path-property groups (10 possible all-pairs vs. 3 compatible pairs in the fixture). Figure 8 was visually transcribed from a rendered copy of the author-hosted PDF after text extraction failed. The verifier asserts its exact transition map.
 
+`combined_dfa_audit.py` compares this recognizer with five disjoint path-specific DFAs on identical synthetic graph inputs. It tests accepted property sets and Table 3 candidate equivalence, then records state expansions/edge attempts. It excludes semantic validation, agenda cost, and antipromiscuity behavior; see [the registered experiment plan](../../research/R1_COMBINED_DFA_AUDIT_PLAN.md).
+
 For a component-to-component check, run:
 
 ```bash
