@@ -50,6 +50,24 @@ def main():
     )
     assert deferred_only["status"] == "NO_PROGRESS" and deferred_only["remaining"] == unresolved
 
+    # An updated suggestion with the same stable ID replaces the stale
+    # deferred row and counts as progress.
+    refreshed_seen = []
+    def refresh_same_id(batch, state):
+        row = batch[0]
+        refreshed_seen.append(row["revision"])
+        if row["revision"] == 0:
+            return ([{"id": "wait", "status": "DEFERRED"}],
+                    [{"id": "wait", "revision": 1}])
+        return ([{"id": "wait", "status": "ACCEPTED", "candidate": "fact:refreshed"}], [])
+    refreshed = drain_end_of_text(
+        [{"id": "wait", "revision": 0}], refresh_same_id,
+        lambda row, state: state["facts"].add(row["candidate"]) if row["status"] == "ACCEPTED" else None,
+        initial_state={"facts": set()},
+    )
+    assert refreshed["status"] == "DRAINED" and refreshed_seen == [0, 1]
+    assert refreshed["state"]["facts"] == {"fact:refreshed"}
+
     # Endless novelty is bounded and remaining work is not dropped.
     def endless(batch, state):
         index = int(batch[0]["id"])

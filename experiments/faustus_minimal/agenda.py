@@ -198,7 +198,6 @@ def drain_end_of_text(pending, evaluate_round, on_result, *, initial_state=None,
     rounds = 0
     while queue and rounds < max_rounds:
         current = queue
-        current_ids = tuple(item["id"] for item in current)
         round_results, generated = evaluate_round(current, deepcopy(state))
         rounds += 1
         for row in round_results:
@@ -207,20 +206,18 @@ def drain_end_of_text(pending, evaluate_round, on_result, *, initial_state=None,
             if row.get("status") == "ACCEPTED":
                 on_result(dict(row), state)
         current_by_id = {item["id"]: item for item in current}
-        next_queue = [current_by_id[row["id"]] for row in round_results
-                      if row.get("status") == "DEFERRED" and row.get("id") in current_by_id]
-        next_queue.extend(dict(item) for item in generated)
-        deduplicated = []
-        seen_ids = set()
-        for item in next_queue:
-            if item["id"] not in seen_ids:
-                seen_ids.add(item["id"])
-                deduplicated.append(item)
-        next_ids = tuple(item["id"] for item in deduplicated)
-        if deduplicated and next_ids == current_ids:
+        next_by_id = {row["id"]: current_by_id[row["id"]]
+                      for row in round_results
+                      if row.get("status") == "DEFERRED" and row.get("id") in current_by_id}
+        # A callback's generated row is a refreshed version of that ID and
+        # takes precedence over the stale deferred input row.
+        for item in generated:
+            next_by_id[item["id"]] = dict(item)
+        next_queue = list(next_by_id.values())
+        if next_queue and next_queue == current:
             return {"status": "NO_PROGRESS", "rounds": rounds,
-                    "results": results, "remaining": deduplicated, "state": state}
-        queue = deduplicated
+                    "results": results, "remaining": next_queue, "state": state}
+        queue = next_queue
     if queue:
         return {"status": "MAX_ROUNDS", "rounds": rounds,
                 "results": results, "remaining": queue, "state": state}

@@ -41,3 +41,5 @@ The same module's `double_elaboration_is_redundant` helper returns true only whe
 Run `python scripts/verify_faustus_end_of_text.py` for the callback-driven Step 6 queue mechanics. Finite cascades drain; unchanged deferred work stops as `NO_PROGRESS`; runaway generated work stops at `MAX_ROUNDS`, with remaining items returned. Stop guards are implementation conventions, and no class-specific terminal evaluation policy is implied.
 
 Deferred result rows are requeued automatically by stable ID, preventing a callback omission from silently dropping pending work.
+
+Generated rows override stale deferred rows with the same ID; no-progress detection compares row content, not IDs alone. Callbacks must keep IDs stable for refreshed suggestions and use new IDs for distinct suggestions.

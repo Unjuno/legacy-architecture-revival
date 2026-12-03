@@ -26,6 +26,8 @@ The no-progress rule and configurable round cap are implementation safety contro
 
 Review against the source's “remaining on the agenda” wording found that the first drain version could return `DRAINED` when a resolver emitted a `DEFERRED` result but omitted that candidate from `new_suggestions`. This could silently drop pending work. The driver now automatically requeues deferred rows by their stable IDs, merges them with generated suggestions, and deduplicates by ID. A regression fixture verifies deferred-only callbacks end as `NO_PROGRESS` with the original candidate retained. The unlimited-generation fixture returns rejected rows while creating novel IDs, so it independently exercises the `MAX_ROUNDS` guard. All end-of-text fixtures pass after the correction.
 
+A further review found that ID-only progress comparison could mistake a refreshed candidate for an unchanged one, and that stale deferred data could win over a generated update with the same ID. The queue now gives generated rows precedence by stable ID and compares full row contents for the no-progress condition. A fixture updates revision data under the same ID and verifies that the refreshed row is processed in the next round.
+
 ## Resume procedure
 
 Audit the original behavior for deferral/retry eligibility, end-of-input treatment of each inference class, and agenda items that can generate further inferences. Replace generic callback policies only when supported by a primary-source rule or explicitly labeled approximation. Report all items left at the safety limit.

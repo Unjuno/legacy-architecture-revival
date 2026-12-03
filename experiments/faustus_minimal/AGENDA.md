@@ -39,4 +39,6 @@ The mechanics-only `fact_store.py` applies accepted caller-ID facts idempotently
 
 Rows returned as `DEFERRED` are automatically requeued by stable ID even if a callback omits them from its generated list. An unchanged deferred batch is returned as `NO_PROGRESS`; it is never silently treated as drained.
 
+If a callback emits a refreshed row with the same ID, that row replaces stale deferred input and is processed as progress when its content changed. Stable IDs must identify the same logical suggestion; callbacks should change IDs when creating distinct suggestions.
+
 Adapter rows are returned in resolver callback order: ready singletons, competition groups, then Double Elaboration items held/rejected by the sentence/filler gate. Those gated rows do not reach the state update callback. Fixture parity with `evaluate_agenda` is limited to mirrored, declared partial outcomes; callback semantic behavior remains caller-owned. See [`../../research/R1_AGENDA_STATE_PARITY_PLAN.md`](../../research/R1_AGENDA_STATE_PARITY_PLAN.md).

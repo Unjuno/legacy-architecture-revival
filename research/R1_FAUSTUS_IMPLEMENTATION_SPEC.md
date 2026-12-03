@@ -151,3 +151,5 @@ The per-piece loop has a mechanics adapter in `experiments/faustus_minimal/segme
 Step 6's end-of-text re-evaluation has a generic queue controller, `drain_end_of_text`, in `agenda.py`. Its callback mechanics permit follow-up suggestions and accepted state across rounds. `NO_PROGRESS` and `MAX_ROUNDS` are explicit safety stops chosen by this project, not source-described rules; see [R1_END_OF_TEXT_AGENDA_PLAN.md](R1_END_OF_TEXT_AGENDA_PLAN.md). It is not a faithful KODIAK terminal agenda.
 
 The controller requeues all `DEFERRED` rows by stable ID even when callbacks omit them from generated suggestions. This closes a review-found path that could otherwise silently drop pending work; repeated unchanged deferred IDs are returned as `NO_PROGRESS`.
+
+Refreshed rows with an existing ID take precedence over stale deferred input. No-progress comparison checks full row content, so a changed candidate is retried while an identical one is retained and reported as stalled. These are local controller semantics, not source-specified KODIAK retry rules.
