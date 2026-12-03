@@ -1,6 +1,6 @@
 # R1 implementation specification: Norvig (1989) marker passing
 
-Status: source-extracted specification; implementation not yet complete. The path grammar below is transcribed from the 1989 primary paper and must not be replaced by the distinct 1987 formulation.
+Status: source-extracted specification; partial recognizer/proposer implemented; agenda acceptance remains incomplete. The path grammar below is transcribed from the 1989 primary paper and must not be replaced by the distinct 1987 formulation.
 
 ## Source
 
@@ -104,3 +104,8 @@ These notes summarize the procedures and examples in the primary text; they are 
 ## Source transcription caveats
 
 The paper's printed page 610 continues onto the next printed page in the source scan. Confirm the exact page break around examples (13a–d) before quoting any Relation Concretion detail verbatim. Table 2/3 structure and section 8.2 were separately extracted from the primary PDF. This source extraction does not provide a complete executable definition of all KODIAK type, constraint, specificity, recency, and focus procedures. A minimal implementation must expose these as explicit supplied predicates/heuristics and must be labeled partial until every required rule is transcribed and audited.
+
+
+## Current implementation status (2026-12-03)
+
+A partial implementation is in `experiments/faustus_minimal/marker_states.py`. It compiles each Table 2 pattern into an NFA-style set of states and registers accepted marker path halves by concept; Table 3 compatible pairs generate suggestion records. `python scripts/verify_faustus_minimal.py` passes 15 concrete path tests (each path half with 0/1/2 `D*` repetitions) and five unique pair tests. This does not verify the paper's exact nine-state recognizer in Figure 8, full marker-property bookkeeping, or any class-specific agenda acceptance. It must be described as a path-shape recognizer/proposer, not FAUSTUS.

@@ -35,7 +35,8 @@ The result is consistent with a representation bottleneck in this particular HDC
 - [HDC digits pilot](experiments/hdc_digits/README.md): reproduction instructions.
 - [Results](results/README.md): evidence register and limitations.
 - [Marker passing synthetic pilots](results/marker_passing_pilot/README.md): non-confirmatory traversal mechanics and search diagnostics.
-- [FAUSTUS implementation specification](research/R1_FAUSTUS_IMPLEMENTATION_SPEC.md): source-transcribed 1989 path grammar, collision classes, propagation semantics, agenda constraints and acceptance checks.
+- [FAUSTUS implementation specification](research/R1_FAUSTUS_IMPLEMENTATION_SPEC.md): source-transcribed mechanics and implementation limits.
+- [Partial path recognizer](experiments/faustus_minimal/README.md): 1989 Table 2/3 path recognition and collision-proposal fixtures.
 
 ## Current research status
 
