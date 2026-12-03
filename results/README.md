@@ -12,6 +12,6 @@ The archive includes all 21 model/seed metric rows and 9,450 clean test predicti
 
 | [Graph error ablation](faustus_representation_pilot/) | Registered synthetic ablation, 3 seeds / 300 paired queries | Drop-only accuracy 59.0%; relabel-only 70.0%; spurious-only 99.7%; combined 54.3% | Suggests the fixed detector is most sensitive to missing/mis-typed required paths in this generator only |
 
-The marker-passing raw archive can be rechecked with `python scripts/verify_marker_passing_archive.py`; it validates recorded checksums, denominators, matched method records, and prediction correctness. This audit corrected a prior query-count arithmetic error in the detailed marker-passing report; no raw metrics changed.
+The marker-passing raw archive can be rechecked with `python scripts/verify_marker_passing_archive.py`; it validates recorded checksums, denominators, matched method records, prediction correctness, and (for the two strongest search-audit runs) regenerated query sets plus independent gold labels. This audit corrected a prior query-count arithmetic error in the detailed marker-passing report; no raw metrics changed.
 
 The registered marker search baseline audit (720 synthetic queries, five exact methods) found LIFO state merging and indexed layer-set DP to have similar median work/time on the most demanding displayed cell; index build and storage costs are recorded separately. This is not an H3 or real-data result.
