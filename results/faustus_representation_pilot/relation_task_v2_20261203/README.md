@@ -33,6 +33,7 @@ This is evidence that the fixed candidate detector is sensitive to graph corrupt
 - `summary.json`: aggregate, class-specific and per-seed metrics plus the paired interval.
 - `manifest.json`: protocol commit, seeds, environment, corruption parameters and code SHA-256.
 - `SHA256SUMS`: checksums for the archived files.
+- Re-run `python scripts/verify_relation_task_v2.py` from repository root to independently regenerate target Double-Elaboration candidates from raw edges using the Table-2 `I D* S C D*` pattern, compare all 1,620 predictions, recompute edge precision/recall for all 810 pairs, and verify summaries/checksums.
 
 CPU environment: x86_64 Linux container, AMD EPYC 9V74 with 5 CPUs exposed to the process. Timings were not measured; CPU details are recorded for context only.
 

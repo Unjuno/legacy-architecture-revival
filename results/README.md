@@ -19,6 +19,6 @@ The archive includes all 21 model/seed metric rows and 9,450 clean test predicti
 
 The marker-passing raw archive can be rechecked with `python scripts/verify_marker_passing_archive.py`; it validates recorded checksums, denominators, matched method records, prediction correctness, and (for the two strongest search-audit runs) regenerated query sets plus independent gold labels. This audit corrected a prior query-count arithmetic error in the detailed marker-passing report; no raw metrics changed.
 
-The R1 relation-task v2 archive can be rechecked with `python scripts/verify_relation_task_v2.py`; it validates checksums, paired raw records, all 81 seed/class/path-shape strata, oracle correctness, and recomputed aggregate statistics.
+The R1 relation-task v2 archive can be rechecked with `python scripts/verify_relation_task_v2.py`; an independent Table-2 regex traversal regenerates target candidates from saved graph edges and matches all 1,620 predictions. The verifier also recomputes edge metrics for all 810 pairs, checks 81 seed/class/path-shape strata, validates oracle correctness and aggregates, and checks archive hashes.
 
 The registered marker search baseline audit (720 synthetic queries, five exact methods) found LIFO state merging and indexed layer-set DP to have similar median work/time on the most demanding displayed cell; index build and storage costs are recorded separately. This is not an H3 or real-data result.

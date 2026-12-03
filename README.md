@@ -47,7 +47,7 @@ The result is consistent with a representation bottleneck in this particular HDC
 - [Representation intervention](experiments/faustus_minimal/representation_intervention.py): synthetic graph-quality H1 screening.
 - [Representation error ablation](experiments/faustus_minimal/representation_error_ablation.py): deletion, relabeling and distractor sensitivity.
 - [Marker-passing archive verifier](scripts/verify_marker_passing_archive.py): validates saved checksums/counts/predictions and regenerates the two search-audit query sets for independent gold-label checks.
-- [R1 relation-task archive verifier](scripts/verify_relation_task_v2.py): checks checksums, strata, paired predictions and agreement between raw rows and summary.
+- [R1 relation-task archive verifier](scripts/verify_relation_task_v2.py): independently regenerates Double-Elaboration candidates from raw graphs and checks predictions, edge metrics, strata, summary and checksums.
 - [R1 relation-task runner](experiments/faustus_minimal/relation_task_v2.py): independently checks Table-2 patterns before generating the locked synthetic screen.
 - [Search baseline audit](experiments/marker_passing_pilot/run_search_baseline_audit.py): compares exhaustive, FIFO/LIFO, layer-set, and label-indexed exact search.
 - [Table 3 collision audit](experiments/faustus_minimal/collision_filter_audit.py): checks exact candidate equality and compatible-pair filtering versus all-pairs enumeration.
