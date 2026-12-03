@@ -42,7 +42,22 @@ def main():
         accepted=propagate(merge(ga,gb),{"A":"originA","B":"originB"})
         got={x['suggestion_class'] for x in propose_collisions(accepted) if x['concept']=='joint'}
         assert got==want,(a,b,want,got,accepted)
-    print(f"PASS: {len(PATTERNS)*3} path-half fixtures (D* repetitions 0/1/2); {len(pairs)} Table 3 pair fixtures")
+    # Reconverging paths for one marker must not suppress a different marker's
+    # accepted property or the resulting cross-marker collision proposal.
+    reconverging={
+        "originA":[("I",False,"x")],
+        "x":[("S",False,"z"),("D",False,"y")],
+        "y":[("S",False,"w")],
+        "z":[("C",False,"joint")],
+        "w":[("C",False,"joint")],
+        "originB":[("I",False,"joint")],
+    }
+    accepted=propagate(reconverging,{"A":"originA","B":"originB"})
+    shapes={(m,shape) for m,shape,_ in accepted['joint']}
+    assert ('A','Elaboration') in shapes and ('B','Ref') in shapes,shapes
+    got={x['suggestion_class'] for x in propose_collisions(accepted) if x['concept']=='joint'}
+    assert 'Elaboration' in got,got
+    print(f"PASS: {len(PATTERNS)*3} path-half fixtures (D* repetitions 0/1/2); {len(pairs)} Table 3 pair fixtures; reconvergent-marker fixture")
     print("LIMIT: validates path-shape recognition/proposal only; no KODIAK semantics or agenda acceptance")
 
 if __name__=='__main__':main()
