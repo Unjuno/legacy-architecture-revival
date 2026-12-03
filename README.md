@@ -32,7 +32,8 @@ The result is consistent with a representation bottleneck in this particular HDC
 
 - [Research agenda](research/AGENDA.md): hypotheses, historical candidates and next studies.
 - [CLUTRR candidate audit](research/R1_DATASET_CANDIDATE_AUDIT.md): relation-reasoning task fit, split design, license and provenance decision.
-- [Synthetic relation-task plan](research/R1_SYNTHETIC_RELATION_TASK_PLAN.md): project-authored graph-shape benchmark design, primary-source boundary and limits; NOT_RUN.
+- [Synthetic relation-task plan](research/R1_SYNTHETIC_RELATION_TASK_PLAN.md): frozen graph-shape protocol; no language or real-data claims.
+- [R1 synthetic relation-task result](results/faustus_representation_pilot/relation_task_v2_20261203/README.md): 810 paired graphs, archived raw candidates and reproduction instructions.
 - [Experimental protocol](research/PROTOCOL.md): controls, measurements and falsification criteria.
 - [HDC digits pilot](experiments/hdc_digits/README.md): reproduction instructions.
 - [Results](results/README.md): evidence register and limitations.
@@ -46,6 +47,8 @@ The result is consistent with a representation bottleneck in this particular HDC
 - [Representation intervention](experiments/faustus_minimal/representation_intervention.py): synthetic graph-quality H1 screening.
 - [Representation error ablation](experiments/faustus_minimal/representation_error_ablation.py): deletion, relabeling and distractor sensitivity.
 - [Marker-passing archive verifier](scripts/verify_marker_passing_archive.py): validates saved checksums/counts/predictions and regenerates the two search-audit query sets for independent gold-label checks.
+- [R1 relation-task archive verifier](scripts/verify_relation_task_v2.py): checks checksums, strata, paired predictions and agreement between raw rows and summary.
+- [R1 relation-task runner](experiments/faustus_minimal/relation_task_v2.py): independently checks Table-2 patterns before generating the locked synthetic screen.
 - [Search baseline audit](experiments/marker_passing_pilot/run_search_baseline_audit.py): compares exhaustive, FIFO/LIFO, layer-set, and label-indexed exact search.
 - [Table 3 collision audit](experiments/faustus_minimal/collision_filter_audit.py): checks exact candidate equality and compatible-pair filtering versus all-pairs enumeration.
 - [Combined DFA audit](experiments/faustus_minimal/combined_dfa_audit.py): compares the Figure 8 recognizer with five disjoint Table 2 path DFAs on the same synthetic graphs.
@@ -54,13 +57,13 @@ The result is consistent with a representation bottleneck in this particular HDC
 
 ## Current research status
 
-R0's archived HDC pilot passes its artifact verifier; it remains exploratory and backend-confounded. R1 has a primary-source-audited nine-state path recognizer and Table 3 proposer, plus partial agenda, caller-input antipromiscuity, proposal possibility filtering, accepted-fact storage, segment orchestration, and terminal queue mechanics. Synthetic fixtures check these interfaces; they are not a complete FAUSTUS/KODIAK reproduction or semantic benchmark. An exploratory synthetic H1 screen found 100% accuracy with the complete oracle graph versus 53.3% with a degraded graph (300 paired queries; bootstrap 95% CI for the gain: 41.0–52.3 pp). An independently committed V2 confirmation reproduced the gap (46.0 pp; bootstrap 95% CI 40.3–51.7 pp). This PASS supports graph-quality sensitivity only in the generated task. No learned extractor or real-data confirmation has been run; H2/H3 remain untested. Corpus-backed antipromiscuity is NOT_RUN because the representative sample, marker-count definition, and `m` selection protocol have not been preregistered. The next R1 milestone is to select a leakage-safe, redistribution-compatible task and freeze representation, segmentation, and evaluation choices before the real-data study.
+R0's archived HDC pilot passes its artifact verifier; it remains exploratory and backend-confounded. R1 has a primary-source-audited nine-state path recognizer and Table 3 proposer, plus partial agenda, caller-input antipromiscuity, proposal possibility filtering, accepted-fact storage, segment orchestration, and terminal queue mechanics. Synthetic fixtures check these interfaces; they are not a complete FAUSTUS/KODIAK reproduction or semantic benchmark. Prior synthetic H1 screens found oracle graphs outperforming corrupted graphs. The independently archived v2 relation-task screen adds 810 paired examples: oracle accuracy 100%, degraded accuracy 67.4%, paired gain 32.6 pp (stratified bootstrap 95% CI 32.0–33.1 pp). This is PASS only for sensitivity to controlled graph corruption in the generated task; it does not establish learned-representation benefit, extraction quality, historical causation, H2, or H3. No learned extractor or real-data confirmation has been run. Corpus-backed antipromiscuity is NOT_RUN because the representative sample, marker-count definition, and `m` selection protocol have not been preregistered. Next: identify a redistribution-compatible real corpus or separately preregister an extraction study; then compare the full graph-to-answer path against lightweight alternatives.
 
 ## Scope and status
 
 Priority: marker passing, SHRUTI, HDC/VSA, holographic reduced representations and weighted finite automata. Historical failure explanations must be checked against primary sources rather than assumed. Reward learning and neuromodulation are outside the scope.
 
-Work in progress. Negative results are retained alongside positive findings. CLUTRR is not adopted due to NC licensing and unresolved linked-data provenance; the synthetic relation-task plan is only a draft and has not been run. License terms have not yet been selected; public visibility does not imply an open-source license.
+Work in progress. Negative results are retained alongside positive findings. CLUTRR is not adopted due to NC licensing and unresolved linked-data provenance. The synthetic relation-task screen is archived but does not count as real-data evidence. License terms have not yet been selected; public visibility does not imply an open-source license.
 
 ## 日本語
 
