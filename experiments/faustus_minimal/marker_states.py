@@ -54,13 +54,9 @@ def _pair_shapes(pair):
     return ordered[0], ordered[-1]
 
 
-def propagate(graph, origins):
-    """Return accepted path halves by concept, retaining marker/path provenance.
-
-    `graph` maps concept -> iterable of (primitive-link, inverse-flag, target).
-    `origins` maps marker IDs to starting concepts. The visited key is the
-    paper's focal marker state: (marker, concept, DFA state).
-    """
+def propagate_with_stats(graph, origins):
+    """Run combined recognizer and return accepted halves plus work counts."""
+    stats = {"state_expansions": 0, "edge_transition_attempts": 0}
     accepted = defaultdict(list)
     queue = deque((marker, concept, START, (concept,)) for marker, concept in origins.items())
     visited = set()
@@ -70,13 +66,26 @@ def propagate(graph, origins):
         if key in visited:
             continue
         visited.add(key)
+        stats["state_expansions"] += 1
         for shape in ACCEPT.get(state, ()):
             accepted[concept].append((marker, shape, path))
-        for label, inverse, target in graph.get(concept, ()):
+        outgoing = graph.get(concept, ())
+        stats["edge_transition_attempts"] += len(outgoing)
+        for label, inverse, target in outgoing:
             nxt = TRANSITIONS.get((state, (label, inverse)))
             if nxt is not None:
                 queue.append((marker, target, nxt, path + (target,)))
-    return accepted
+    return accepted, stats
+
+
+def propagate(graph, origins):
+    """Return accepted path halves by concept, retaining marker/path provenance.
+
+    `graph` maps concept -> iterable of (primitive-link, inverse-flag, target).
+    `origins` maps marker IDs to starting concepts. The visited key is the
+    paper's focal marker state: (marker, concept, DFA state).
+    """
+    return propagate_with_stats(graph, origins)[0]
 
 
 def propose_collisions(accepted):
