@@ -8,7 +8,10 @@ import statistics
 import time
 from collections import Counter
 from pathlib import Path
+import sys
 
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 from experiments.faustus_minimal.marker_states import COLLISIONS, collision_pair_counts, propose_collisions
 
 SHAPES = ("Elaboration", "Ref", "Constraint", "View", "Filler")
