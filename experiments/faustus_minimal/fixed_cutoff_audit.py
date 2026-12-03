@@ -50,7 +50,7 @@ def main():
                 for marker_count in MARKER_COUNTS:
                     graph, origins, marker_properties = make_graph(seed, node_count, degree, marker_count)
                     accepted, work = propagate_with_stats(graph, origins)
-                    suggestions = [candidate_key(x) for x in propose_collisions(accepted)]
+                    suggestions = {candidate_key(x) for x in propose_collisions(accepted)}
                     marker_counts = {concept: len({entry[0] for entry in entries}) for concept, entries in accepted.items()}
                     old = baseline[(seed, node_count, degree, marker_count)]
                     assert len(suggestions) == old["candidate_count"]
@@ -58,11 +58,11 @@ def main():
                     assert work["state_expansions"] == old["combined_state_expansions"]
                     assert work["edge_transition_attempts"] == old["combined_edge_attempts"]
                     known = planted_candidates(origins, marker_properties, node_count - 1)
-                    full = set(suggestions)
+                    full = suggestions
                     assert known <= full, (seed, node_count, degree, marker_count, "planted candidate missing")
                     retained_sets = []
                     for cutoff in CUTOFFS:
-                        retained = [c for c in suggestions if cutoff is None or marker_counts.get(c[0], 0) <= cutoff]
+                        retained = {c for c in suggestions if cutoff is None or marker_counts.get(c[0], 0) <= cutoff}
                         retained_set = set(retained)
                         retained_sets.append(retained_set)
                         known_retained = retained_set & known
