@@ -1,0 +1,22 @@
+# Post-run audit: R1 shallow-tree comparison
+
+Status: **exploratory secondary analysis; H3-synthetic FAIL on this task** (2026-12-03). The frozen protocol is [R1_TREE_BASELINE_PLAN.md](R1_TREE_BASELINE_PLAN.md), committed before the baseline was fit. The data and marker scores were already public; this is not a blind confirmation. Raw predictions and fitted model structures are in [`results/faustus_representation_pilot/tree_baseline_v2_20261203/`](../results/faustus_representation_pilot/tree_baseline_v2_20261203/).
+
+## H/T/D/C/U
+
+- **H — tested claim:** Does the fixed marker mechanism exceed a fixed depth-3 decision tree on Double-Elaboration target detection from these graph inputs? This is a narrow, synthetic H3 comparison. It does not test learned representations for H1 or deployment H2.
+- **T — executed test:** Three leave-one-seed-out folds over the fixed 1,620 records. Each fold trains on 1,080 records from the other two generator seeds and tests on 540 records from the held-out seed. The same seed's oracle/degraded pair remains together. Models use 54 graph-only features, `max_depth=1` or `3`, Gini, `min_samples_leaf=5`, and fixed random state `20261203`. No hyperparameter search, model selection, or threshold tuning occurred. Results contain one out-of-fold prediction for every record.
+- **D — registered decision:** Primary H3-synthetic PASS required marker-minus-depth-3-tree accuracy CI lower bound > 0 and positive gain on each held-out seed. It FAILS: marker-minus-tree is −3.7 pp, stratified paired-bootstrap 95% CI [−4.9, −2.5] pp; all three held-out-seed differences are negative (−3.7, −5.2, −2.2 pp). The stump is secondary and weaker than marker passing.
+- **C — alternatives:** Test and training share all nine path-shape combinations; the generator is small and rule-aligned; shortest path link-count features may expose useful task structure; the tree receives 1,080 labeled training records per fold while marker passing is fixed without fitting; and test rows reuse an already inspected dataset. These choices make the result a bounded baseline comparison, not a fair estimate of broad model generalization.
+- **U — uncertainty and limits:** Three held-out seeds and one synthetic generator; bootstrap intervals condition on fixed folds. No path-shape OOD or independent corpus. Operation types differ and no timing/memory/energy benchmark was done. The specific depth-3 baseline beats marker accuracy here; broad H3, computational efficiency, and historical conclusions remain open.
+
+## Feature and cost audit
+
+The 54 inputs include two untyped reachability flags, two shortest path lengths, shortest-path directed-link histograms for each origin, shared-untyped-reachability features, and target incident-edge histograms. They exclude node IDs, system labels, class labels, saved predictions, DFA/regex accept states, and Table-3 candidates. Feature extraction still traverses the graph: on the 1,620 OOF records it used a mean 10.21 edge attempts across two untyped BFS runs and one incident-edge scan of 11.48 edges; the tree evaluated a mean 2.93 split nodes. Marker passing used a mean 8.29 state expansions and 8.84 edge-transition attempts. These counts use different work units and do not support a speed ranking.
+
+The tree reached accuracy 100% on oracle rows and 74.8% on degraded rows; marker passing scored 100% and 67.4%. The gap is concentrated in degraded positive recall (tree 44.1%, marker 2.2%), while tree loses some degraded N1 specificity (80.4% versus marker 100%). The synthetic task favors the exact relation patterns that marker passing recognizes, yet a shallow learned classifier still improves aggregate test accuracy after training on other seeds. The tree's training exposure and the feature-path design prevent this from being evidence that it is universally superior.
+
+## Interpretation
+
+Accept the negative result for the planned claim: marker passing did not beat a depth-3 feature tree on this task. The weaker stump comparison shows that model capacity/depth affects the outcome; it does not rescue the primary result. Because feature extraction cost was not timed and incurs graph scans, this does not establish an end-to-end compute advantage for the tree. To test the research goal, the next comparison needs a redistribution-compatible real relation corpus or a distinct, independently authored text-to-graph extraction study, with held-out patterns and matched end-to-end cost accounting.
+

@@ -36,6 +36,8 @@ The result is consistent with a representation bottleneck in this particular HDC
 - [R1 synthetic relation-task result](results/faustus_representation_pilot/relation_task_v2_20261203/README.md): 810 paired graphs, archived raw candidates and reproduction instructions.
 - [R1 post-run control and claim audit](research/R1_SYNTHETIC_RELATION_TASK_V2_AUDIT.md): H/T/D/C/U interpretation, comparison-group coverage, and missing cost measurements.
 - [R1 BFS/search comparison](results/faustus_representation_pilot/bfs_baseline_v2_20261203/README.md): exhaustive bounded paths, pattern-pruned BFS, and marker endpoint parity on the archived graph set.
+- [R1 shallow-tree baseline](results/faustus_representation_pilot/tree_baseline_v2_20261203/README.md): three seed-held-out folds against a stump and depth-3 tree; includes the negative H3-synthetic result.
+- [R1 tree-baseline audit](research/R1_TREE_BASELINE_AUDIT.md): H/T/D/C/U, feature and cost limits, and claim boundary.
 - [Experimental protocol](research/PROTOCOL.md): controls, measurements and falsification criteria.
 - [HDC digits pilot](experiments/hdc_digits/README.md): reproduction instructions.
 - [Results](results/README.md): evidence register and limitations.
@@ -53,6 +55,7 @@ The result is consistent with a representation bottleneck in this particular HDC
 - [R1 relation-task runner](experiments/faustus_minimal/relation_task_v2.py): independently checks Table-2 patterns before generating the locked synthetic screen.
 - [R1 graph-search baseline](experiments/faustus_minimal/bfs_baseline_v2.py): searches archived edge sets with exhaustive bounded walks, regex-pruned BFS, and combined marker passing.
 - [R1 search archive verifier](scripts/verify_bfs_baseline_v2.py): recomputes methods and work counts from the archived inputs and checks outputs/candidate sets.
+- [R1 tree archive verifier](scripts/verify_tree_baseline_v2.py): checks input hashes, recomputes features, evaluates saved tree structures and verifies OOF predictions and summaries.
 - [Search baseline audit](experiments/marker_passing_pilot/run_search_baseline_audit.py): compares exhaustive, FIFO/LIFO, layer-set, and label-indexed exact search.
 - [Table 3 collision audit](experiments/faustus_minimal/collision_filter_audit.py): checks exact candidate equality and compatible-pair filtering versus all-pairs enumeration.
 - [Combined DFA audit](experiments/faustus_minimal/combined_dfa_audit.py): compares the Figure 8 recognizer with five disjoint Table 2 path DFAs on the same synthetic graphs.
@@ -61,13 +64,13 @@ The result is consistent with a representation bottleneck in this particular HDC
 
 ## Current research status
 
-R0's archived HDC pilot passes its artifact verifier; it remains exploratory and backend-confounded. R1 has a primary-source-audited nine-state path recognizer and Table 3 proposer, plus partial agenda, caller-input antipromiscuity, proposal possibility filtering, accepted-fact storage, segment orchestration, and terminal queue mechanics. Synthetic fixtures check these interfaces; they are not a complete FAUSTUS/KODIAK reproduction or semantic benchmark. Prior synthetic H1 screens found oracle graphs outperforming corrupted graphs. The independently archived v2 relation-task screen adds 810 paired examples: oracle accuracy 100%, degraded accuracy 67.4%, paired gain 32.6 pp (stratified bootstrap 95% CI 32.0–33.1 pp). This is PASS only for sensitivity to controlled graph corruption in the generated task; it does not establish learned-representation benefit, extraction quality, historical causation, H2, or H3. No learned extractor or real-data confirmation has been run. Corpus-backed antipromiscuity is NOT_RUN because the representative sample, marker-count definition, and `m` selection protocol have not been preregistered. Next: identify a redistribution-compatible real corpus or separately preregister an extraction study; then compare the full graph-to-answer path against lightweight alternatives.
+R0's archived HDC pilot passes its artifact verifier; it remains exploratory and backend-confounded. R1 has a primary-source-audited nine-state path recognizer and Table 3 proposer, plus partial agenda, caller-input antipromiscuity, proposal possibility filtering, accepted-fact storage, segment orchestration, and terminal queue mechanics. Synthetic fixtures check these interfaces; they are not a complete FAUSTUS/KODIAK reproduction or semantic benchmark. Prior synthetic H1 screens found oracle graphs outperforming corrupted graphs. The v2 relation-task screen adds 810 paired examples: oracle accuracy 100%, degraded accuracy 67.4%, paired gain 32.6 pp (95% CI 32.0–33.1 pp); this is PASS only for graph-corruption sensitivity, not learned representation. On the same already-seen graphs, a three-fold supervised depth-3 decision tree reached 87.4% versus marker passing at 83.7% (marker-minus-tree 95% CI −4.9 to −2.5 pp), so H3-synthetic FAILS for this target-detection task. This secondary comparison is not an independent confirmation or an end-to-end resource benchmark. No learned extractor or real-data confirmation has been run; broader H1/H2/H3 and historical causation remain unestablished. Corpus-backed antipromiscuity is NOT_RUN because the representative sample, marker-count definition, and `m` selection protocol have not been preregistered. Next: identify a redistribution-compatible real corpus or separately preregister an extraction study; then compare the full graph-to-answer path against lightweight alternatives.
 
 ## Scope and status
 
 Priority: marker passing, SHRUTI, HDC/VSA, holographic reduced representations and weighted finite automata. Historical failure explanations must be checked against primary sources rather than assumed. Reward learning and neuromodulation are outside the scope.
 
-Work in progress. Negative results are retained alongside positive findings. CLUTRR is not adopted due to NC licensing and unresolved linked-data provenance. The synthetic relation-task screen is archived but does not count as real-data evidence. License terms have not yet been selected; public visibility does not imply an open-source license.
+Work in progress. Negative results are retained alongside positive findings. CLUTRR is not adopted due to NC licensing and unresolved linked-data provenance. The synthetic relation-task and tree-baseline screens are archived but do not count as real-data evidence. License terms have not yet been selected; public visibility does not imply an open-source license.
 
 ## 日本語
 

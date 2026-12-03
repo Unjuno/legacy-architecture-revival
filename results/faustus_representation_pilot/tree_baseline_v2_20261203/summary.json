@@ -1,0 +1,134 @@
+{
+  "n_out_of_fold_examples": 1620,
+  "overall_accuracy": {
+    "marker_prediction": 0.837037037037037,
+    "stump_prediction": 0.745679012345679,
+    "tree_prediction": 0.8740740740740741
+  },
+  "accuracy_by_graph_quality_and_class": {
+    "oracle": {
+      "positive": {
+        "marker_prediction": 1.0,
+        "stump_prediction": 0.3333333333333333,
+        "tree_prediction": 1.0
+      },
+      "N1_near_miss": {
+        "marker_prediction": 1.0,
+        "stump_prediction": 1.0,
+        "tree_prediction": 1.0
+      },
+      "N2_disjoint": {
+        "marker_prediction": 1.0,
+        "stump_prediction": 1.0,
+        "tree_prediction": 1.0
+      }
+    },
+    "degraded": {
+      "positive": {
+        "marker_prediction": 0.022222222222222223,
+        "stump_prediction": 0.14814814814814814,
+        "tree_prediction": 0.44074074074074077
+      },
+      "N1_near_miss": {
+        "marker_prediction": 1.0,
+        "stump_prediction": 0.9925925925925926,
+        "tree_prediction": 0.8037037037037037
+      },
+      "N2_disjoint": {
+        "marker_prediction": 1.0,
+        "stump_prediction": 1.0,
+        "tree_prediction": 1.0
+      }
+    }
+  },
+  "accuracy_by_heldout_seed": {
+    "111": {
+      "marker_prediction": 0.8388888888888889,
+      "stump_prediction": 0.7444444444444445,
+      "tree_prediction": 0.8759259259259259
+    },
+    "222": {
+      "marker_prediction": 0.837037037037037,
+      "stump_prediction": 0.75,
+      "tree_prediction": 0.8888888888888888
+    },
+    "333": {
+      "marker_prediction": 0.8351851851851851,
+      "stump_prediction": 0.7425925925925926,
+      "tree_prediction": 0.8574074074074074
+    }
+  },
+  "marker_minus_model_bootstrap": {
+    "tree_prediction": {
+      "marker_minus_model_accuracy": -0.037037037037037035,
+      "ci95_low": -0.04876543209876543,
+      "ci95_high": -0.025308641975308643,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 314159,
+      "resampling": "paired examples within heldout_seed x source_system x class x prefix_D x suffix_D; equal-weight stratum mean",
+      "per_seed_gain": {
+        "111": -0.037037037037037035,
+        "222": -0.05185185185185185,
+        "333": -0.022222222222222223
+      }
+    },
+    "stump_prediction": {
+      "marker_minus_model_accuracy": 0.09135802469135802,
+      "ci95_low": 0.08518518518518518,
+      "ci95_high": 0.09753086419753086,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 314159,
+      "resampling": "paired examples within heldout_seed x source_system x class x prefix_D x suffix_D; equal-weight stratum mean",
+      "per_seed_gain": {
+        "111": 0.09444444444444444,
+        "222": 0.08703703703703704,
+        "333": 0.09259259259259259
+      }
+    }
+  },
+  "operation_counts": {
+    "feature_models": {
+      "stump": {
+        "feature_extraction_bfs_edge_attempts": {
+          "sum": 16535,
+          "mean": 10.20679012345679
+        },
+        "feature_extraction_incident_edge_scans": {
+          "sum": 18598,
+          "mean": 11.480246913580247
+        },
+        "decision_nodes_evaluated": {
+          "sum": 1620,
+          "mean": 1,
+          "median": 1.0
+        }
+      },
+      "tree": {
+        "feature_extraction_bfs_edge_attempts": {
+          "sum": 16535,
+          "mean": 10.20679012345679
+        },
+        "feature_extraction_incident_edge_scans": {
+          "sum": 18598,
+          "mean": 11.480246913580247
+        },
+        "decision_nodes_evaluated": {
+          "sum": 4743,
+          "mean": 2.9277777777777776,
+          "median": 3.0
+        }
+      }
+    },
+    "marker": {
+      "state_expansions": {
+        "sum": 13428,
+        "mean": 8.28888888888889
+      },
+      "edge_transition_attempts": {
+        "sum": 14327,
+        "mean": 8.843827160493827
+      }
+    }
+  },
+  "h3_synthetic_depth3_status": "FAIL"
+}
