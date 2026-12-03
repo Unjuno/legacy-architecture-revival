@@ -6,11 +6,11 @@ Primary source: Norvig (1989), “Marker Passing as a Weak Method for Text Infer
 
 ## H/T/D/C/U
 
-- **H:** For a hand-built graph containing a single candidate and a competing pair, marker propagation completes before candidate evaluation; the Table 3 proposer preserves distinct marker origins and class labels; agenda wiring sends both candidates into the same competition group; and all single suggestions are evaluated before groups with competing alternatives.
-- **T:** Construct accepted path records directly and through a graph; verify Table 3 proposal labels/provenance; send a single candidate and two candidates sharing a decision key through the agenda; permute input order and check only the registered ordering property (all single outcomes precede competing-group outcomes), while allowing within-tier order to remain an implementation detail. Confirm same-origin pairs do not propose collisions.
-- **D:** PASS if candidate labels/provenance survive, same-origin collisions are absent, the competing candidates are evaluated together by shared key, and single-suggestion results precede competing-group results for both input permutations. FAIL otherwise. No accuracy or runtime threshold.
-- **C:** Hand-authored records and decision keys stand in for KODIAK semantic predicates. A shared decision key is caller-supplied. This does not establish that class-specific winners are correct.
-- **U:** Does not validate semantic matching, agenda comparison completeness, proposal identity across real paths, duplicate proposal policy, promiscuity, corpus selection, or H1/H2/H3.
+- **H:** For a hand-built graph containing a single candidate and a competing pair, marker propagation completes before candidate evaluation; the Table 3 proposer preserves distinct marker origins and class labels; caller-supplied typed decision keys group only alternatives for the same reference or relation slot; and all single suggestions are evaluated before groups with competing alternatives.
+- **T:** Construct accepted path records directly and through a graph; verify Table 3 proposal labels/provenance; create a reference candidate pair for one reference and verify a different reference gets a separate group; create two fillers for one relation slot and a filler for another slot and check grouping; permute input order and verify all singleton outcomes precede competition-group outcomes. Confirm same-origin pairs do not propose collisions.
+- **D:** PASS if candidate labels/provenance survive, same-origin collisions are absent, same-identity alternatives group together, different identities remain separate, and singleton outcomes precede competition groups under permutations. FAIL otherwise. No accuracy or runtime threshold.
+- **C:** Hand-authored marker roles, relation slot IDs, and decision keys stand in for KODIAK semantic predicates. Norvig motivates storing referential candidates under each reference and describes elaboration as filling a slot, but the exact internal key format is not specified. This does not establish that class-specific winners are correct.
+- **U:** Does not validate semantic matching, automatic decision-key construction, agenda comparison completeness, proposal identity across real paths, duplicate proposal policy, promiscuity, corpus selection, or H1/H2/H3.
 
 ## Frozen procedure
 
@@ -20,6 +20,8 @@ Use the existing partial DFA/proposer and agenda interfaces without changing the
 
 Implemented in `scripts/verify_faustus_agenda_wiring.py`. All checks passed: same-origin records do not collide; distinct origins produce Table 3 Reference Resolution candidates while retaining both paths; a singleton agenda item is evaluated before a two-item group with one caller-supplied decision key under both input permutations; both alternatives remain jointly deferred. Existing agenda and pipeline verifiers also passed. No semantic validity, key construction, runtime, or answer metric was measured. **PASS** for the registered mechanics condition only.
 
+Follow-up key-shape fixtures in the same verifier also pass: a typed reference key separates candidates for distinct references, while a typed relation-slot key groups competing fillers for one slot and separates a different slot. The schema (`kind`, `target`, optional `slot`) is a local normalized representation; only the underlying grouping concepts are source-motivated, not the literal key syntax.
+
 ## Resume procedure
 
-Next, audit and document how real FAUSTUS/KODIAK suggestion identities and decision keys are formed from concept, slot, relation, and reference roles. Keep those inputs caller-supplied until source-backed and fixture-checked. Then select an independently sourced, redistribution-compatible corpus and preregister a representative text sample and m before any corpus cutoff experiment. Do not interpret this mechanics result as complete agenda fidelity.
+Automatic derivation of typed keys from semantic representations remains open. Keep reference identity, relation slot identity, and candidate roles caller-supplied until the original KODIAK representation and rules are source-backed. Then select an independently sourced, redistribution-compatible corpus and preregister a representative text sample and m before any corpus cutoff experiment. Do not interpret this mechanics result as complete agenda fidelity.

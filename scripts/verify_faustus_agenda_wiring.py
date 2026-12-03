@@ -30,6 +30,28 @@ def main():
         assert out[0]["id"] == "single", out
         decisions = {r["id"]: r["status"] for r in out}
         assert decisions == {"single": "ACCEPTED", "left": "DEFERRED", "right": "DEFERRED"}, out
+
+    # The paper motivates storing referential candidates under each reference
+    # (Norvig 1989 §9.2, p. 607) and describes elaboration as filling a slot
+    # (§9.1, pp. 604-605). The typed key encoding itself is local; IDs are
+    # caller-supplied because the KODIAK world model is not implemented.
+    by_reference = [
+        {"id": "pa", "class": "Reference Resolution", "decision_key": ("reference", "pronoun:p"), "candidate": "a"},
+        {"id": "pb", "class": "Reference Resolution", "decision_key": ("reference", "pronoun:p"), "candidate": "b"},
+        {"id": "qa", "class": "Reference Resolution", "decision_key": ("reference", "pronoun:q"), "candidate": "a"},
+    ]
+    out = evaluate_agenda(by_reference)
+    decisions = {r["id"]: r["status"] for r in out}
+    assert decisions == {"pa": "DEFERRED", "pb": "DEFERRED", "qa": "ACCEPTED"}, out
+
+    by_slot = [
+        {"id": "sa", "class": "Elaboration", "decision_key": ("relation-slot", "event:e", "precondition"), "candidate": "filler:a"},
+        {"id": "sb", "class": "Elaboration", "decision_key": ("relation-slot", "event:e", "precondition"), "candidate": "filler:b"},
+        {"id": "sc", "class": "Elaboration", "decision_key": ("relation-slot", "event:e", "result"), "candidate": "filler:a"},
+    ]
+    out = evaluate_agenda(by_slot)
+    decisions = {r["id"]: r["status"] for r in out}
+    assert decisions == {"sa": "DEFERRED", "sb": "DEFERRED", "sc": "ACCEPTED"}, out
     print("PASS: origin filtering, Table 3 provenance, shared-key competition, and singles-first agenda wiring")
     print("LIMIT: hand-authored paths and decision keys; no KODIAK semantics or key construction")
 

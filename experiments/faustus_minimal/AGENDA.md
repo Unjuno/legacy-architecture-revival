@@ -21,6 +21,8 @@ python scripts/verify_faustus_agenda.py
 
 A shared decision key groups competing suggestions even if they carry different inference-class labels. If the prototype has no explicit joint comparison rule for a mixed-class group, it defers every member instead of accepting them independently. This conservative behavior is an implementation safeguard; it is not a claim about a specific undocumented FAUSTUS rule.
 
+Source-motivated decision-key fixtures use typed caller IDs: `("reference", reference_id)` groups candidates stored for the same reference (Norvig §9.2, p. 607), and `("relation-slot", target_id, slot_id)` groups alternative fillers of one slot (Norvig §9.1, pp. 604–605). The key encoding is a local normalized schema, not the original KODIAK identity format. Deriving reference, target, and slot identities from text/world-model structures remains unimplemented.
+
 A released Double Elaboration now re-enters normal decision-key grouping after explicit-filler and contradiction checks. It cannot bypass competing suggestions by being accepted during the release step; if multiple such suggestions compete and no explicit Double Elaboration ranking rule is encoded, they remain deferred.
 
 Within a competing group, caller-marked contradictions/invalid candidates are rejected before the remaining candidates are classified as same-class or mixed-class competition. A fixture ensures an invalid candidate cannot force otherwise comparable valid candidates into unnecessary deferral.
