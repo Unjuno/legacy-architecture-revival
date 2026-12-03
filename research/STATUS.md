@@ -19,10 +19,10 @@ The tree analysis partly recovers degraded positives using the inherited base-gr
 
 ## Next work and resume procedure
 
-1. Search for an independently sourced, redistribution-compatible relation dataset with defensible provenance and annotations. CLUTRR remains **NOT_ADOPTED** because its repository declares CC BY-NC 4.0 and linked-data provenance is unresolved.
-2. If no suitable corpus is available, preregister a project-authored text-to-graph extraction screen before generation/evaluation. Use held-out relation compositions, independent labels, and report both latent relation recovery and observed-graph proof support.
-3. Include A–G comparisons where feasible, diagnostic O separately, and full-path query encoding, extraction (offline separately), graph lookup, inference, and answer decoding costs. Match hardware/backend and report runtime, throughput, persistent bytes, peak memory, and operation counts; do not infer speed from unlike operation units.
-4. Keep the synthetic results as pilot evidence. Do not retune the already-viewed generator and call it confirmation. Freeze seeds, splits, metrics, decision thresholds, and archive paths before opening any new evaluation data.
+1. Run the preregistered [HotpotQA evidence-retrieval pilot](R1_HOTPOTQA_EVIDENCE_RETRIEVAL_PLAN.md) on its official distractor development data. HotpotQA is real Wikipedia text with crowd-written multi-hop questions and sentence-level support labels, licensed CC BY-SA 4.0; the planned pilot is public-split exploration, not blind confirmation. Do not copy source text into this repository.
+2. Use the pilot to decide whether a separate learned graph extraction study is viable. H1 and H2 remain **NOT_RUN**; before any such study, identify a licensed offline extractor that fits the available CPU/memory budget and freeze its version, source, and costs.
+3. If a confirmatory test is needed, predeclare a held-out split or use the official hidden-label test route. Report answer accuracy, supporting evidence, graph quality, and full-path costs separately. Include A–G groups when feasible and O as diagnostic only; do not infer speed from unlike operation units.
+4. Keep prior synthetic results as pilot evidence. Do not retune the already-viewed generator and call it confirmation. Freeze seeds, splits, metrics, decision thresholds, and archive paths before opening any new evaluation data.
 
 Corpus-backed antipromiscuity is **PARKED / NOT_RUN** until a rights-cleared representative text sample, an operational definition of marker counts, an inference-class policy supported by the source, and an externally justified `m` protocol are fixed. The source-explicit eligibility gate and deterministic top-`m` selector have passed mechanics fixtures only; they do not provide corpus or performance evidence.
 
