@@ -1,0 +1,29 @@
+# R1 search baseline audit (registered before run)
+
+Status: **NOT_RUN**. This is an exploratory algorithmic baseline audit on the existing synthetic fixed-label reachability task. It is not a FAUSTUS reproduction or a confirmatory H3 test.
+
+## Question and scope
+
+Do the previously observed state-merged traversal operation counts remain favorable when compared with a deque-backed FIFO implementation and straightforward layer-set dynamic programming, including a graph label index? The task is exact reachability for a fixed relation-label sequence. This audit tests implementation baselines and workload accounting only.
+
+## H/T/D/C/U
+
+- **H:** On the frozen synthetic query graphs, all exact methods return the same answers; their edge-scan counts vary by scheduling and indexing. The experiment makes no directional superiority claim.
+- **T:** Generate 3 seeds × 12 graph configurations × 20 balanced queries = 720 query identities. Run five methods on each graph/query: exhaustive recursive path DFS; deque FIFO over `(node, position)` with state deduplication and early target exit; LIFO stack over the same states; layer-set DP scanning outgoing adjacency; layer-set DP using a prebuilt per-node/per-label adjacency index. Generate 10 witness positives and 10 oracle-verified negatives per seed/configuration. Compare exact predictions paired by query.
+- **D:** A mechanics pass requires all five methods to match the reference labels on all queries and all outputs to be retained. Operation counts are descriptive; no method wins on timing based on this run. Timing and preprocessing/index costs are reported separately.
+- **C:** Synthetic fixed-length sequences and inserted witness paths favor the task structure; the indexed method incurs preprocessing/storage omitted from per-query scan counts; source insertion order, graph density, and negative sampling affect search work. Exhaustive DFS can be intentionally expensive. Python container/backend costs are not architecture-level evidence.
+- **U:** Only three graph seeds and 720 query identities; no independent real data, learned representation, natural-language parsing, KODIAK semantic network, confidence interval, or hardware-controlled latency. Methods share one problem definition but differ in scheduling/data representation.
+
+## Frozen protocol
+
+- Seeds: 131, 149, 167.
+- Grid: nodes `{40,80}` × base out-degree `{3,6}` × relation-sequence length `{3,5,7}`.
+- Relation sequence: `((i * 3 + 1) mod 4)` for positions `i=0..L-1`.
+- Each seed/configuration starts with independent random labeled directed edges. Insert 10 positive witness paths, then select 10 negative source/target pairs only when recursive exact DFS finds no path. Evaluate all 20 against the final graph.
+- No tuning, seed replacement, or result-based parameter changes. Use one fixed graph per seed/configuration across methods. Each method sees the same query order and edge ordering.
+- Record per-query answer, edge records scanned, states/frontier sizes or recursive calls, wall-clock nanoseconds, and label-index build time/entry count. Keep build time outside query timing and report it explicitly; report it alongside, not hidden from, the indexed method's deployment cost.
+- Aggregate by method/configuration. Preserve all raw query records and environment manifest. Do not infer architecture-specific speed from Python timings.
+
+## Interpretation boundary
+
+An exactness pass validates implementation agreement for this task only. A reduction in edge scans versus exhaustive DFS demonstrates state reuse relative to path enumeration; a result against FIFO, layer-set DP, or indexed adjacency is a stronger baseline audit but still does not establish H3 or compare with contemporary ML systems. Results must be labeled exploratory.
