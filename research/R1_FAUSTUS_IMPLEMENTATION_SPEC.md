@@ -119,6 +119,8 @@ The detailed source-based gap analysis and next eligibility-gate fixture plan fo
 
 The separately registered source-explicit eligibility mechanics are now implemented in `experiments/faustus_minimal/antipromiscuity.py`. `python scripts/verify_faustus_antipromiscuity.py` passes its hand-authored §8.3 cases while preserving accepted path records. Promiscuity and reference-role inputs are external; unenumerated class rules remain `UNSPECIFIED`. This does not implement dynamic top-m selection or demonstrate any semantic or runtime benefit; see [R1_ANTIPROMISCUITY_GATE_PLAN.md](R1_ANTIPROMISCUITY_GATE_PLAN.md).
 
+The same module includes a deterministic top-m selector over supplied marker counts; its mechanics passed, but no representative corpus, count accumulation procedure, or value of m has been selected. Follow-up review of Norvig §§8.3 and 9.1–9.4 did not provide enough explicit evidence to assign promiscuity outcomes to every other class, so those candidates remain `UNSPECIFIED` rather than inheriting inferred rules. See [R1_TOP_M_SELECTION_PLAN.md](R1_TOP_M_SELECTION_PLAN.md) and the source audit for the remaining preregistration requirements.
+
 
 ## Current implementation status (2026-12-03)
 
