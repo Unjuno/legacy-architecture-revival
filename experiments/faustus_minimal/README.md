@@ -45,3 +45,5 @@ Deferred result rows are requeued automatically by stable ID, preventing a callb
 Generated rows override stale deferred rows with the same ID; no-progress detection compares row content, not IDs alone. Callbacks must keep IDs stable for refreshed suggestions and use new IDs for distinct suggestions.
 
 `partition_segment_suggestions` checks ordinary versus terminal boundaries for Double Elaboration candidates with caller-supplied segment indices. Run `python scripts/verify_faustus_segment_agenda_boundary.py`; this does not implement parser segmentation or agenda decisions.
+
+`evaluate_segment_agenda` connects the partition to the state-aware resolver and returns unresolved full suggestion rows for later terminal draining. Its callback decisions remain caller supplied.

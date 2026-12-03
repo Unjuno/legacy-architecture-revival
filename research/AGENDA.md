@@ -68,4 +68,6 @@ The generic end-of-text agenda drain for source Step 6 is registered in [R1_END_
 
 Double Elaboration sentence-boundary scheduling is separately recorded in [R1_SEGMENT_AGENDA_BOUNDARY_PLAN.md](R1_SEGMENT_AGENDA_BOUNDARY_PLAN.md): current-segment suggestions wait, prior-segment suggestions release, and terminal processing releases all pending rows. Segment indexing is caller supplied.
 
+`evaluate_segment_agenda` connects the partition to the state-aware agenda and retains full deferred rows; terminal leftovers are available for caller-controlled Step 6 draining.
+
 No mandatory agent platform. Reward learning and neuromodulation are outside the research scope.

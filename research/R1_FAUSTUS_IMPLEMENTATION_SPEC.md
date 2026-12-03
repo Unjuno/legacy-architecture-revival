@@ -155,3 +155,5 @@ The controller requeues all `DEFERRED` rows by stable ID even when callbacks omi
 Refreshed rows with an existing ID take precedence over stale deferred input. No-progress comparison checks full row content, so a changed candidate is retried while an identical one is retained and reported as stalled. These are local controller semantics, not source-specified KODIAK retry rules.
 
 `partition_segment_suggestions` exposes the Double Elaboration wait boundary as caller-indexed queue mechanics: current-segment candidates remain held at an ordinary boundary; older candidates and all terminal candidates release. The focused protocol is [R1_SEGMENT_AGENDA_BOUNDARY_PLAN.md](R1_SEGMENT_AGENDA_BOUNDARY_PLAN.md). The index mapping and actual agenda integration are still external.
+
+The `evaluate_segment_agenda` adapter now wires this partition to `evaluate_agenda_with_state`, refreshing pending rows by stable ID and preserving full rows for deferred outcomes. Terminal deferred rows are returned for the separate Step 6 drain rather than dropped. Parser-derived segment indices, stable-ID construction, and terminal resolver policies remain caller-owned.

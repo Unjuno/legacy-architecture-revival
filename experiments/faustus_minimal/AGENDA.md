@@ -43,4 +43,6 @@ If a callback emits a refreshed row with the same ID, that row replaces stale de
 
 `partition_segment_suggestions` uses caller `created_segment` metadata to hold current-segment Double Elaborations until a later segment, then releases them; terminal mode releases all pending rows. It only partitions queues and does not evaluate candidates. See [`../../research/R1_SEGMENT_AGENDA_BOUNDARY_PLAN.md`](../../research/R1_SEGMENT_AGENDA_BOUNDARY_PLAN.md).
 
+`evaluate_segment_agenda` connects that partition to `evaluate_agenda_with_state`: new suggestions refresh pending rows by stable ID, ready rows are evaluated, and full rows for any `DEFERRED` outcomes return as pending. Terminal pending rows are exposed to the caller rather than discarded; the Step 6 resolver is still external.
+
 Adapter rows are returned in resolver callback order: ready singletons, competition groups, then Double Elaboration items held/rejected by the sentence/filler gate. Those gated rows do not reach the state update callback. Fixture parity with `evaluate_agenda` is limited to mirrored, declared partial outcomes; callback semantic behavior remains caller-owned. See [`../../research/R1_AGENDA_STATE_PARITY_PLAN.md`](../../research/R1_AGENDA_STATE_PARITY_PLAN.md).

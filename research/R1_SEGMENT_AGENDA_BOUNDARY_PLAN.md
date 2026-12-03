@@ -20,6 +20,8 @@ Add a pure partition helper. A Double Elaboration row must carry integer `create
 
 Implemented as `partition_segment_suggestions` in `experiments/faustus_minimal/agenda.py`; fixtures: `scripts/verify_faustus_segment_agenda_boundary.py`. At an ordinary boundary, the current segment's Double Elaboration remains held, older Double Elaborations release, and other classes are ready. At end of text all pending rows release. Invalid/missing/future segment metadata fails explicitly; input rows are unchanged. Focused boundary, agenda, state, and pipeline fixtures passed. **PASS** for caller-timestamp mechanics only.
 
+The follow-up `evaluate_segment_agenda` coordinator merges pending and new rows by stable ID (new rows refresh stale entries), partitions by boundary, evaluates only ready rows with the state-aware agenda adapter, and preserves full rows for callback-deferred decisions. Terminal leftovers are returned to the caller for Step 6 draining rather than dropped. Fixtures cover ordinary release/hold and terminal deferred retention.
+
 ## Resume procedure
 
-Define how parser input pieces map to segment indices and how released suggestions merge with same-boundary proposals. Then wire this partition to a source-audited agenda evaluator; until those inputs exist, keep it as a standalone scheduling helper.
+Define how parser input pieces map to segment indices and how stable suggestion IDs are assigned. Terminal pending rows still need a class-specific Step 6 resolver; keep that resolver caller-supplied until source-audited.

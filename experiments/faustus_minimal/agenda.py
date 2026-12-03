@@ -250,3 +250,45 @@ def partition_segment_suggestions(pending, current_segment, *, end_of_text=False
         else:
             held.append(item)
     return {"ready": ready, "held": held}
+
+
+def evaluate_segment_agenda(pending, new_suggestions, current_segment,
+                            resolve_single, resolve_competition, on_result,
+                            *, initial_state=None, explicit_fillers=(),
+                            end_of_text=False):
+    """Partition and evaluate one segment's ready agenda rows.
+
+    Older pending rows and new suggestions are merged by stable ID, with the
+    new suggestion replacing a stale pending row of the same ID. Current
+    segment Double Elaborations remain pending at ordinary boundaries. Ready
+    rows use the state-aware agenda adapter; any `DEFERRED` decision returns
+    its full original suggestion row to pending. At end of text, all rows are
+    presented once to the resolver and any remaining deferred rows are
+    returned for the caller's `drain_end_of_text` policy.
+    """
+    merged = {}
+    for item in pending:
+        merged[item["id"]] = dict(item)
+    for item in new_suggestions:
+        merged[item["id"]] = dict(item)
+    partition = partition_segment_suggestions(
+        list(merged.values()), current_segment, end_of_text=end_of_text)
+    ready = partition["ready"]
+    results, state = evaluate_agenda_with_state(
+        ready, resolve_single, resolve_competition, on_result,
+        initial_state=initial_state, explicit_fillers=explicit_fillers,
+        sentence_advanced=True,
+    )
+    original_by_id = {item["id"]: item for item in ready}
+    pending_after = list(partition["held"])
+    pending_by_id = {item["id"]: index for index, item in enumerate(pending_after)}
+    for row in results:
+        if row.get("status") == "DEFERRED" and row.get("id") in original_by_id:
+            item = original_by_id[row["id"]]
+            if item["id"] in pending_by_id:
+                pending_after[pending_by_id[item["id"]]] = item
+            else:
+                pending_by_id[item["id"]] = len(pending_after)
+                pending_after.append(item)
+    return {"results": results, "pending": pending_after,
+            "state": state, "end_of_text": bool(end_of_text)}
