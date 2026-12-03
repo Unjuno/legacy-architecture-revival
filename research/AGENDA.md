@@ -41,7 +41,7 @@ This bibliography is a starting point, not a completed literature review. Record
 | ID | Study | Status |
 |---|---|---|
 | R0 | HDC digits pilot; audit, reproduce, match inference backends | Pilot archived; confirmation pending |
-| R1 | Marker passing and learned knowledge extraction | Synthetic pilots and balanced scaling diagnostic archived; confirmatory study NOT_RUN |
+| R1 | Marker passing and learned knowledge extraction | Synthetic traversal and mechanism diagnostics archived; confirmatory study NOT_RUN |
 | R2 | WFA and state representation extraction | Planned |
 | R3 | HDC/HRR for associative memory, binding and incremental knowledge | Planned |
 | R4 | Cross-method comparison, scaling, OOD and resource measurements | Planned |
