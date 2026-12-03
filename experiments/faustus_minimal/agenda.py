@@ -68,18 +68,18 @@ def evaluate_agenda(suggestions, *, explicit_fillers=(), sentence_advanced=False
         results.append(simple(item))
 
     for group in competitors:
-        classes={x["class"] for x in group}
-        if len(classes)>1:
-            for x in group:
-                results.append(_result(x,"DEFERRED","competing inference classes require an unmodeled joint comparison"))
-            continue
-        klass = group[0]["class"]
         valid = [x for x in group if not x.get("contradiction", False) and x.get("valid", True)]
         for x in group:
             if x not in valid:
                 results.append(_result(x, "REJECTED", "constraint contradiction or failed validation"))
         if not valid:
             continue
+        classes={x["class"] for x in valid}
+        if len(classes)>1:
+            for x in valid:
+                results.append(_result(x,"DEFERRED","remaining competing inference classes require an unmodeled joint comparison"))
+            continue
+        klass = valid[0]["class"]
         if klass == REFERENTIAL:
             # Lexicographic policy mirrors match-count, then recency, then focus.
             ranked = sorted(valid, key=lambda x:(-x.get("feature_matches",0), x.get("recency",0), -x.get("focus",0)))

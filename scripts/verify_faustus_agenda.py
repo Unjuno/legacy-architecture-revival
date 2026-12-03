@@ -35,8 +35,11 @@ def main():
     singles=[{'id':'s','class':'Elaboration','decision_key':'single','candidate':'ok'}]
     ordered=evaluate_agenda(mixed+singles)
     assert ordered[0]['id']=='s' and all(x['status']=='DEFERRED' for x in ordered[1:])
+    mixed_with_bad=[{'id':'m1','class':'Concretion','decision_key':'ambiguous','candidate':'a','specificity':2},{'id':'m2','class':'Concretion','decision_key':'ambiguous','candidate':'b','specificity':1},{'id':'m3','class':'Relation Concretion','decision_key':'ambiguous','candidate':'invalid','specificity':3,'valid':False}]
+    r=byid(evaluate_agenda(mixed_with_bad))
+    assert r['m3']['status']=='REJECTED' and r['m1']['status']=='ACCEPTED' and r['m2']['status']=='REJECTED'
     bad={'id':'bad','class':'Elaboration','decision_key':'filler','candidate':'wrong','valid':False}
     r=byid(evaluate_agenda([bad]));assert r['bad']['status']=='REJECTED'
-    print('PASS: double-elaboration delay/explicit filler/competition; reference ranking/tie; view specificity/tie; relation concretion specificity; contradiction rejection; singles-first ordering; mixed-class deferral')
+    print('PASS: double-elaboration delay/explicit filler/competition; reference ranking/tie; view specificity/tie; relation concretion specificity; contradiction rejection; singles-first ordering; mixed-class deferral after invalid filtering')
     print('LIMIT: caller-supplied predicates/heuristics; partial agenda, not KODIAK/FAUSTUS reproduction')
 if __name__=='__main__':main()

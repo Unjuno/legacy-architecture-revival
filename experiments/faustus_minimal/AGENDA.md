@@ -22,3 +22,5 @@ python scripts/verify_faustus_agenda.py
 A shared decision key groups competing suggestions even if they carry different inference-class labels. If the prototype has no explicit joint comparison rule for a mixed-class group, it defers every member instead of accepting them independently. This conservative behavior is an implementation safeguard; it is not a claim about a specific undocumented FAUSTUS rule.
 
 A released Double Elaboration now re-enters normal decision-key grouping after explicit-filler and contradiction checks. It cannot bypass competing suggestions by being accepted during the release step; if multiple such suggestions compete and no explicit Double Elaboration ranking rule is encoded, they remain deferred.
+
+Within a competing group, caller-marked contradictions/invalid candidates are rejected before the remaining candidates are classified as same-class or mixed-class competition. A fixture ensures an invalid candidate cannot force otherwise comparable valid candidates into unnecessary deferral.
