@@ -16,14 +16,15 @@ Check code fixtures before any dataset payload access:
 .venv-r7/bin/python experiments/webnlg_relation_h1/run_feasibility.py --self-check
 ```
 
-After the runner and verifier are committed, start a fresh empty result directory from that clean commit:
+After the runner and verifier are committed, start a fresh empty result directory from that clean commit. The first attempt r1 and its source API interruption are preserved; this restart reuses its pinned train/dev files only after verifying all sizes and SHA-256 hashes:
 
 ```sh
 .venv-r7/bin/python experiments/webnlg_relation_h1/run_feasibility.py \
-  --run results/webnlg_relation_h1_feasibility_20261204_r1 \
-  --registered-commit <REGISTERED_COMMIT>
+  --run results/webnlg_relation_h1_feasibility_20261204_r2 \
+  --registered-commit <REGISTERED_COMMIT> \
+  --reuse-source-cache results/webnlg_relation_h1_feasibility_20261204_r1/source_cache
 .venv-r7/bin/python scripts/verify_webnlg_relation_h1.py \
-  --run results/webnlg_relation_h1_feasibility_20261204_r1
+  --run results/webnlg_relation_h1_feasibility_20261204_r2
 ```
 
 The archive is non-overwriting and includes selected licensed input rows, exact source file hashes, models, all development predictions, path traces, timing/environment, audit output and a per-file checksum manifest. It must include the upstream attribution and CC BY-NC-SA 4.0 data notice. A failing feasibility gate is preserved and does not unlock any test payload.

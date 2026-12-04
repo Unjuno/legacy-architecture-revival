@@ -5,7 +5,7 @@ The runner has no test split constant or code path. It downloads only the
 version-pinned official train/dev XML files and emits a CC BY-NC-SA data notice.
 """
 from __future__ import annotations
-import argparse, hashlib, json, os, platform, random, re, resource, sys, tarfile, time, urllib.parse, urllib.request
+import argparse, hashlib, json, os, platform, random, re, resource, shutil, sys, tarfile, time, urllib.error, urllib.parse, urllib.request
 from collections import defaultdict, deque
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -34,7 +34,22 @@ def json_write(p,obj):
     Path(p).write_text(json.dumps(obj,ensure_ascii=False,indent=2,sort_keys=True)+'\n')
 def api_json(url):
     req=urllib.request.Request(url,headers={"User-Agent":"legacy-architecture-revival/1.0"})
-    with urllib.request.urlopen(req,timeout=45) as r: return json.loads(r.read())
+    last=None
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(req,timeout=45) as r: return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            last=e
+            if e.code not in (429,500,502,503,504) or attempt==5: raise
+            delay=e.headers.get('Retry-After')
+            try: wait=max(1.,min(60.,float(delay))) if delay else min(2**attempt,30)
+            except ValueError: wait=min(2**attempt,30)
+            time.sleep(wait)
+        except (urllib.error.URLError,TimeoutError) as e:
+            last=e
+            if attempt==5: raise
+            time.sleep(min(2**attempt,30))
+    raise RuntimeError(f"repository API retries exhausted: {last!r}")
 def list_files(split):
     if split not in SPLITS: raise ValueError("only registered train/dev splits are allowed")
     files=[]
@@ -86,10 +101,10 @@ def parse_source_file(path,split,size,category):
         if not lexs: raise ValueError(f"entry without lexicalizations: {path} {eid}")
         out.append({"split":split,"category":category,"size":actual_size,"eid":eid,"entry_key":f"{category}:{actual_size}:{eid}","triples":triples,"lexicalizations":lexs})
     return out
-def select_entries(cache:Path,split):
+def select_entries(cache:Path,split,source_files):
     selected=[]; inventory={"files":0,"entries_before_sampling":0,"entries_selected":0}
     for size in SIZES:
-        rels=[x for x in list_files(split) if f"/{size}triples/" in x]
+        rels=[x for x in source_files if f"/{split}/{size}triples/" in x]
         bucket=[]
         for rel in rels:
             path=cache/rel; category=Path(rel).name.removesuffix('_allSolutions.xml')
@@ -295,9 +310,17 @@ def run(args):
     if args.registered_commit!=head or dirty: raise RuntimeError(f"clean registered commit required: expected={args.registered_commit}, actual={head}, dirty={bool(dirty)}")
     if out.exists() and any(out.iterdir()): raise FileExistsError(f"refusing nonempty run archive: {out}")
     out.mkdir(parents=True,exist_ok=True); cache=out/'source_cache'; t0=time.perf_counter()
-    source_manifest=acquire_sources(cache); source_s=time.perf_counter()-t0
+    if args.reuse_source_cache:
+        source=Path(args.reuse_source_cache).resolve(); manifest=json.loads((source/'SOURCE_MANIFEST.json').read_text())
+        if manifest.get('revision')!=REV or manifest.get('license')!='CC BY-NC-SA 4.0': raise RuntimeError('reused source cache revision/license mismatch')
+        for f in manifest.get('files',[]):
+            p=source/f['path']
+            if not p.exists() or p.stat().st_size!=f['bytes'] or sha_file(p)!=f['sha256']: raise RuntimeError(f"reused source cache integrity failure: {f['path']}")
+        shutil.copytree(source,cache); source_manifest=manifest['files']; source_s=time.perf_counter()-t0
+    else:
+        source_manifest=acquire_sources(cache); source_s=time.perf_counter()-t0
     prep_t=time.perf_counter()
-    train_entries,train_inv=select_entries(cache,'train'); dev_entries,dev_inv=select_entries(cache,'dev')
+    train_entries,train_inv=select_entries(cache,'train', [x['path'] for x in source_manifest]); dev_entries,dev_inv=select_entries(cache,'dev', [x['path'] for x in source_manifest])
     json_write(out/'selected_entries.json',{"train":[{"entry_key":e['entry_key'],"category":e['category'],"size":e['size'],"eid":e['eid']} for e in train_entries],"dev":[{"entry_key":e['entry_key'],"category":e['category'],"size":e['size'],"eid":e['eid']} for e in dev_entries]})
     train_rows,train_ex=make_examples(train_entries); dev_rows,dev_ex=make_examples(dev_entries)
     json_write(out/'inputs/train_records.json',train_rows); json_write(out/'inputs/dev_records.json',dev_rows)
@@ -360,7 +383,7 @@ def self_check():
     assert met['A']['marker_query_accuracy']<1. and len(raw)==2
     return {"span_match":"PASS","marker_path":"PASS","ambiguous_gold_path_exclusion":"PASS","oracle_and_degraded_route_metrics":"PASS","registered_splits":list(SPLITS),"test_path_present":False}
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument('--run',type=Path); ap.add_argument('--registered-commit'); ap.add_argument('--self-check',action='store_true'); a=ap.parse_args()
+    ap=argparse.ArgumentParser(); ap.add_argument('--run',type=Path); ap.add_argument('--registered-commit'); ap.add_argument('--reuse-source-cache',type=Path); ap.add_argument('--self-check',action='store_true'); a=ap.parse_args()
     if a.self_check: print(json.dumps(self_check(),indent=2)); return
     if not a.run or not a.registered_commit: ap.error('--run and --registered-commit required')
     run(a)
