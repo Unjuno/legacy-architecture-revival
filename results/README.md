@@ -2,6 +2,7 @@
 
 | Run | Type | Finding | Interpretation |
 |---|---|---|---|
+| [HDC digits exact reproduction](hdc_digits_reproduction_20261204/) | Reproduction of historical fixed split; 3 training seeds; Python 3.12 vs 3.13 | All A–G metrics and 9,450 clean predictions exactly match historical archive; run peak RSS 430,324 KiB, total wall time 42.6 s | Reproducibility PASS for this fixed split; descriptive timing only. MLP baselines remain faster/smaller and generally as accurate or better; no broad HDC claim |
 | [R1 HotpotQA evidence retrieval](hotpotqa_evidence_pilot_20261203/) | Public validation-split exploratory pilot; 5,899 eligible bridge questions | Exact support-title pair accuracy: BM25 31.90%, marker 36.26% (paired +4.36 pp; 95% CI +2.66 to +6.05); marker median latency 0.882 ms vs BM25 0.316 ms; marker title F1 lower (54.09% vs 62.37%) | **UNCERTAIN** under frozen narrow criterion: quality threshold met, no-slower latency condition failed. Not full QA, blind confirmation, learned extraction, H1/H2, or broad H3 |
 | [HDC digits pilot](hdc_digits_pilot/) | Exploratory, 3 training seeds | Learned representations improve HDC; distilled MLP alone is better on this task | H1 supported in this implementation; H2 noninferiority unconfirmed and latency confounded; H3 not supported for this task |
 

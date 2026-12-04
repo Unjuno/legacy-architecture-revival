@@ -1,6 +1,6 @@
 # R0 HDC digits reproduction attempt
 
-Status: **protocol recorded before rerun; NOT_RUN** (2026-12-04). This is a reproduction of the previously inspected digits pilot, not an independent confirmation or a new split.
+Status: **protocol recorded before rerun; execution reproduced exactly** (2026-12-04). This is a reproduction of the previously inspected digits pilot, not an independent confirmation or a new split. The preregistered procedure and pre-run amendments are retained below; the observed result is summarized in the post-run note.
 
 ## H/T/D/C/U
 
@@ -22,6 +22,10 @@ Status: **protocol recorded before rerun; NOT_RUN** (2026-12-04). This is a repr
 The selected container has no `/usr/bin/time` executable. Before invoking the runner, replace only that wrapper with a Python standard-library `subprocess` launcher that captures stdout/stderr, monotonic wall time, and `resource.getrusage(RUSAGE_CHILDREN).ru_maxrss`; retain the launcher's source, output log, and measurement file in the new run directory. The model code, inputs, seeds, and metrics are unchanged. The launcher reports process peak RSS (not system peak RSS); Linux reports `ru_maxrss` in KiB. If this measurement is unavailable, preserve runner stdout and mark peak RSS missing.
 
 The initial shell invocation to `run_01/` returned the missing-executable error before starting Python; no `hdc_revival_results.json` was written and no model/data scoring occurred. Preserve that failed launch log and use `run_02/` for the reproduction so no output is overwritten.
+
+## Post-run outcome (2026-12-04)
+
+The reproduction in `run_02/` completed in 42.616 seconds, with child peak RSS 430,324 KiB. The same labels and test indices were used; all 21 method/seed rows and all 9,450 clean per-example predictions match the historical JSON exactly, as do the saved aggregate noisy/shifted accuracies, teacher agreement, and model byte counts. The result verifier and both run checksum sets pass. Therefore D is **REPRODUCED** for the fixed split. Batch-1 medians shifted versus the archived run; cross-run timing similarity is descriptive because CPU clocks are not pinned. This does not test a new split, H1/H2/broad H3, or historical causation. The raw records and interpretation are archived at [R0 reproduction results](../results/hdc_digits_reproduction_20261204/README.md); run_01 retains the failed pre-run launch and run_02 the actual reproduction.
 
 ## Comparison boundary
 

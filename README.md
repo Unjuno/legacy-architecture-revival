@@ -47,6 +47,8 @@ The result is consistent with a representation bottleneck in this particular HDC
 - [HotpotQA pilot runner](experiments/hotpotqa_evidence_retrieval/README.md) and [independent verifier](scripts/verify_hotpotqa_evidence.py).
 - [Experimental protocol](research/PROTOCOL.md): controls, measurements and falsification criteria.
 - [HDC digits pilot](experiments/hdc_digits/README.md): reproduction instructions.
+- [HDC digits exact reproduction](results/hdc_digits_reproduction_20261204/README.md): all 9,450 A–G clean predictions match the historical archive; includes a retained failed launcher attempt, fresh run, and independent comparison verifier.
+- [HDC reproduction verifier](scripts/verify_hdc_reproduction.py): compares historical and reproduced split identity, all clean predictions and recorded metrics, and archive checksums.
 - [Results](results/README.md): evidence register and limitations.
 - [Marker passing synthetic pilots](results/marker_passing_pilot/README.md): non-confirmatory traversal mechanics and search diagnostics.
 - [FAUSTUS implementation specification](research/R1_FAUSTUS_IMPLEMENTATION_SPEC.md): source-transcribed mechanics and implementation limits.
@@ -71,7 +73,7 @@ The result is consistent with a representation bottleneck in this particular HDC
 
 ## Current research status
 
-See [research/STATUS.md](research/STATUS.md) for the live R1 summary, interpretation boundaries, and reproducible next steps. R0's archived HDC pilot passes its artifact verifier; it remains exploratory and backend-confounded. R1's synthetic graph-quality PASS concerns sensitivity to graph corruption only, while the exploratory tree comparison is a narrow H3-synthetic FAIL. Neither demonstrates learned representation benefits. The HotpotQA public-split evidence-retrieval pilot is archived: marker propagation gains 4.36 pp exact title-pair accuracy over BM25 but is 2.79× slower at median latency and has lower title F1, so the frozen narrow outcome is UNCERTAIN and shows no efficiency advantage. H1, H2, full QA, and broad H3 remain untested.
+See [research/STATUS.md](research/STATUS.md) for the live R0/R1 summary, interpretation boundaries, and reproducible next steps. The historical HDC digits pilot has been exactly reproduced across its original three seeds and fixed split; its own comparison shows the lightweight MLP baselines are smaller and faster than HDC here, without establishing general HDC performance. R1's synthetic graph-quality PASS concerns sensitivity to graph corruption only, while the exploratory tree comparison is a narrow H3-synthetic FAIL. Neither demonstrates learned representation benefits. The HotpotQA public-split evidence-retrieval pilot is archived: marker propagation gains 4.36 pp exact title-pair accuracy over BM25 but is 2.79× slower at median latency and has lower title F1, so the frozen narrow outcome is UNCERTAIN and shows no efficiency advantage. H1, H2, full QA, and broad H3 remain untested.
 
 ## Scope and status
 
