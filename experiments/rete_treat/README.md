@@ -27,3 +27,30 @@ PY
 ```
 
 The direct matcher has no third-party dependencies. Python version, host and measurement details are saved per run. Keep every run in a fresh output directory.
+
+
+## R6b follow-up
+
+The follow-up [preregistration](../../research/R6_RETE_TREAT_SWEEP_PLAN.md) adds an adaptive argument-indexed join-order recompute baseline and four update-locality regimes across two scales. `update_match_v2.py` and `run_update_scale_sweep.py` are the registered implementation. Status remains NOT_RUN until these files and the verifier are committed; do not generate workload files before that preregistration commit.
+
+R6b reproduction, after its frozen implementation commit:
+
+```bash
+python experiments/rete_treat/run_update_scale_sweep.py --out results/rete_treat_update_sweep_RUN_ID
+python - <<'PYCODE'
+import json, subprocess, sys
+from pathlib import Path
+root=Path('results/rete_treat_update_sweep_RUN_ID')
+cfg=json.loads((root/'config.json').read_text()); out=[]
+for scale,spec in cfg['scales'].items():
+    for regime in cfg['regimes']:
+        for seed in cfg['seeds']:
+            workload=root/f'workload_{scale}_{regime}_seed{seed}.json'
+            for method in ('rete_style','treat_style','adaptive_join_recompute'):
+                p=subprocess.run([sys.executable,'experiments/rete_treat/measure_state_v2.py',scale,regime,str(seed),method,str(workload)],check=True,text=True,capture_output=True)
+                out.append(json.loads(p.stdout))
+(root/'memory_metrics.json').write_text(json.dumps(out,indent=2)+'\\n')
+PYCODE
+python scripts/verify_rete_treat_sweep.py results/rete_treat_update_sweep_RUN_ID
+python scripts/analyze_rete_treat_sweep.py results/rete_treat_update_sweep_RUN_ID
+```

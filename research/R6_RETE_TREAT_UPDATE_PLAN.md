@@ -1,6 +1,6 @@
 # R6: RETE/TREAT working-memory update diagnostic
 
-Status: preregistered mechanism study; no result data generated yet. Registered 2026-12-04.
+Status: protocol registered before data generation on 2026-12-04; r3 completed as **FAIL_NARROW_SCREEN** under the frozen joint speed/memory criterion. See [r3 result archive](../results/rete_treat_update_20261204_r3/README.md). r1 runner failure and r2 timing-contaminated attempt are retained.
 
 ## Research question
 

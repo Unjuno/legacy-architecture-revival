@@ -137,3 +137,8 @@ The completed r3 scaling diagnostic includes generation, saved JSON write/read+p
 ## New R6 result: RETE/TREAT update matching
 
 A preregistered synthetic update diagnostic found exact answers and large latency gains over an indexed full-recompute matcher: 14.45× for a RETE-style mechanism and 10.36× for TREAT-style (five-seed bootstrap intervals exclude 1). Both methods retained more serialized state; RETE-style peak RSS was 128 KiB higher. The registered joint efficiency criterion therefore **FAIL_NARROW_SCREEN**. This is restricted Python evidence, not a full OPS5 replication, modern representation transfer, or proof of historical failure causes. The failed first runner and timing-contaminated second run are preserved. See [the r3 archive](results/rete_treat_update_20261204_r3/README.md), [preregistered plan](research/R6_RETE_TREAT_UPDATE_PLAN.md), and [ProofWriter rights audit](research/R6_PROOFWRITER_RIGHTS_AUDIT.md). The overall research goal remains active.
+
+
+## Next registered study
+
+The [R6b RETE/TREAT scale and locality sweep](research/R6_RETE_TREAT_SWEEP_PLAN.md) is preregistered and NOT_RUN. It varies two workload sizes and four update regimes, adding an adaptive indexed join-order recompute baseline. The overall research goal remains active.
