@@ -44,7 +44,7 @@ def parts(text):
     s=text[:-1] if text.endswith('.') else text
     if ' is ' not in s: return None
     sub,tail=s.split(' is ',1)
-    matches=re.findall(r'\bthe [a-z]+ (?:triangle|rectangle|square|sphere|circle|cube)\b',s.lower())
+    matches=re.findall(r'\b(?:the )?[a-z]+ (?:triangle|rectangle|square|sphere|circle|cube)\b',s.lower())
     objs=sorted(set(matches),key=len,reverse=True)
     obj=next((o for o in objs if tail.lower().endswith(o)),None)
     if not obj:return None
@@ -105,6 +105,18 @@ def boot(deltas):
             sample.extend(deltas[s][i] for i in ids)
         vals.append(sum(sample)/len(sample))
     vals.sort(); return [vals[249],vals[9749]]
+
+def latency_boot(probe,nstories):
+    import statistics
+    b=probe['B']['story_path_ms']; c=probe['C']['story_path_ms']; bm=[]; cm=[]
+    for i in range(nstories):
+        bm.append(statistics.median([b[r*nstories+i] for r in range(50)]))
+        cm.append(statistics.median([c[r*nstories+i] for r in range(50)]))
+    point=statistics.median(bm)/statistics.median(cm); rng=random.Random(20261205); vals=[]
+    for _ in range(10000):
+        ids=[rng.randrange(nstories) for _ in range(nstories)]
+        vals.append(statistics.median([bm[i] for i in ids])/statistics.median([cm[i] for i in ids]))
+    vals.sort(); return point,[vals[249],vals[9749]]
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--run',required=True); args=ap.parse_args(); d=ROOT/args.run

@@ -1,6 +1,6 @@
 # R9: bAbI Task 17 relation representation and compiled symbolic runtime
 
-Status: **AMENDED BEFORE OFFICIAL TEST ACCESS; NOT_RUN** (2026-12-04). The original axis-only oracle failed on train-derived diagnostic (O=77.5%) and is invalid; see preserved r1/r2 runs and amendment rationale below. Scope: a controlled synthetic H1/H2 screen. It does not close the overall project or establish a historical failure cause.
+Status: **OFFICIAL TEST RUN ONCE; INDEPENDENT AUDIT PASS; H1 FAIL; H2 FAIL; H3 NOT_TESTED** (2026-12-04). The original axis-only oracle failed on train-derived diagnostic (O=77.5%) and is invalid; see preserved r1/r2 runs and amendment rationale below. Scope: a controlled synthetic H1/H2 screen. It does not close the overall project or establish a historical failure cause. The official test is now closed to tuning and candidate selection.
 
 ## Provenance and prior access
 
@@ -44,6 +44,12 @@ If data parsing or training-side mechanics fail, preserve a NOT_RUN/INVALID reco
 ## Reproduction contract
 
 Runner and independent verifier must be committed before any model/data run. They must not share parsing/closure implementation code. The official test member is read only by the frozen runner and verifier. Exact frozen source revision, run command, environment, full raw outcomes, checksums, verifier attempts and all failures must be archived; no run may overwrite an existing result folder.
+
+## Frozen r3 outcome
+
+The runner and verifier were frozen at source commit `08455e8f1d0e65bcd3c33495d15bd02b241dc15c`; the test was read once by the committed runner, and the independent verifier's corrected third attempt passed with zero mismatches over 1,500 fact rows and 24,000 query rows. Earlier runner/verifier failures are preserved rather than erased. See [`results/babi_task17_r9_20261204_r3/README.md`](../results/babi_task17_r9_20261204_r3/README.md).
+
+Paraphrase query accuracy is A=0.4800, B=0.6503, C=0.6310, O=1.0000. H1 effect B−A is +17.03 pp (95% CI +13.27 to +20.83), but B is below the registered 0.85 minimum, so H1 **FAILS this candidate/setup's adequacy gate** despite a positive treatment effect. H2 B−C is +1.93 pp (95% CI −2.20 to +6.13), failing the 1 pp point-gap condition. B/C complete-path median latency ratio is 2,758× (95% CI 2,616–2,781) on this host, but quality fails and speed is host/backend-specific. H2 memory is **NOT_VALIDLY_MEASURED**: child processes inherited the training parent's high-water RSS; snapshot byte count for B is also overinclusive. No memory advantage is claimed. H3 remains **NOT_TESTED**. The result is limited to this generated paraphrase family and does not identify historical failure causes. Overall research goal remains active; next work must use a different task/representation hypothesis, not this closed test.
 
 ## Amendment rationale before official test access
 
