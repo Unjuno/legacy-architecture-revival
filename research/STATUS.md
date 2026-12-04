@@ -152,3 +152,8 @@ The frozen v2 manifest covers 19 deterministic source-derived assertions with pr
 ### R16 primary-source timing cross-check (2026-12-04)
 
 The 1992 CogSci short paper, MS-CIS-92-05, and foundational MS-CIS-90-05 §5.1 agree on the idealized node timing: ρ-btu period π/narrow width ω; τ-and requires a full period and emits broad pulses comparable to π; τ-or responds to any activation. The apparent `π²` is π plus footnote 2, introducing τ-or. R15 predated this cross-check and correctly excluded exact width scoring under its frozen protocol. No R15 output or decision changes. Appendix B exact node states and phase mapping remain open. Next: only preregister an extension if it adds new coverage, then pursue H1 representation transfer. Overall goal remains active. See [R16 report](R16_SHRUTI_NODE_TIMING_CROSSCHECK.md).
+
+
+### R17 broad-pulse mechanics extension (2026-12-04)
+
+The four preregistered cases pass under an independent verifier: sub-period activation does not emit, full-period activation reaches the project-defined tick-12 observation, and τ-and output width/period match the input train for widths 12 and 9. The width-9 “comparable” example and digital phase convention are project-defined; this is not circuit fidelity, performance, or H1/H2/H3 evidence. R15 remains a separate 19/19 result. Archive: [R17 report and raw outputs](../results/shruti_r17_broad_pulse_20261204_r1/README.md). Next work remains a fresh rights-cleared and adequately screened H1 representation candidate; previous viewed validation sets stay closed. Overall goal remains active.
