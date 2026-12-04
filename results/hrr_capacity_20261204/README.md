@@ -31,4 +31,4 @@ python experiments/hrr_memory/hrr_capacity.py \
   d1725601c8b3950b00b4444f14d24913907f152d
 ```
 
-The archive includes all 1,800 episodes, 85,500 per-query predictions, all 90 cell metrics, seed-wise confidence intervals, environment/commit hashes and `SHA256SUMS`. Peak RSS was omitted from this initial run; a separate resource audit is registered in `research/R4_HRR_CAPACITY_PLAN.md` and will not overwrite this archive. Check integrity by running `sha256sum -c SHA256SUMS` from this directory.
+The archive includes all 1,800 episodes, 85,500 per-query predictions, all 90 cell metrics, seed-wise confidence intervals, environment/commit hashes and `SHA256SUMS`. Peak RSS was omitted from this initial run. A separate [resource-audit replication](../hrr_capacity_resource_audit_20261204/README.md) records whole-pipeline peak RSS at 168,348 KiB and reproduces the exact episode/prediction hashes. Check integrity by running `sha256sum -c SHA256SUMS` from this directory.
