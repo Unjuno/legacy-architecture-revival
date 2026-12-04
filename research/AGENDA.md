@@ -1,5 +1,9 @@
 # Research agenda
 
+## R18 result and next study
+
+R18's independently audited blind test passes H1 on the frozen generated relation task: MiniLM embeddings plus a linear head improve the fixed typed-path executor's answer accuracy over the narrow cue parser by 42.90 percentage points (10-seed-cluster 95% CI 41.78–43.90); candidate mean is 99.50%, O is 100%, and there are zero audit mismatches. This is synthetic-only representation evidence. The CPU offline encoder took 599 s for train facts and 149 s for test facts; teacher and lightweight neural baselines, full-path serving cost, H2, H3, and historical causation were not evaluated. Do not interpret executor-only latency as system efficiency. The R18 test is closed. Next, preregister a natural-text relation study only after data redistribution rights, exact task mapping, and teacher overlap risks are cleared; include a strong teacher and lightweight neural baseline, and log encoder, graph construction, inference, memory, storage, and amortized offline costs. Keep H1, H2, and H3 decisions separate. See [R18 protocol](R18_MINILM_RELATION_REPRESENTATION_PLAN.md) and [result](../results/r18_minilm_h1_20261204_r1/README.md).
+
 ## Question
 
 Were some classical AI mechanisms limited primarily by the difficulty of learning useful input, knowledge, or state representations? If modern representation learning removes that bottleneck, can those mechanisms provide competitive task quality at lower deployment cost?

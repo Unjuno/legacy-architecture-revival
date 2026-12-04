@@ -1,0 +1,372 @@
+{
+  "all_heads_converged": true,
+  "claims": [
+    "No H2, H3, overall efficiency, or historical-cause claim is made by this R18 run."
+  ],
+  "code_sha256": {
+    "generator": "e2e821480d6df0056b8328b3b300dbd8dc638022d6133b8669f9e2a0548af1c4",
+    "runner": "38457294e8f442a8f67a251fe45e11515192d8e11c8e88f6a80ebd62fa672f8f",
+    "verifier": "ec2a82c2fae99febf6ac67517994be1611a4177685f7c753129895ba091eb344"
+  },
+  "data_manifest_sha256": "c708e369027c8495a7ec7e5869ff57fb790ab4a7fed6c9cf836667b93debec11",
+  "decision": "TEST_H1_METRICS_RECORDED_PENDING_AUDIT",
+  "evaluation_input_sha256": "9d324d1d59e0b029d9b3c26563681bec0ec6e9c8c2d555510836944c7a80ee24",
+  "features_shape": {
+    "evaluation": [
+      5996,
+      384
+    ],
+    "train": [
+      23908,
+      384
+    ]
+  },
+  "hardware": {
+    "logical_cpu_count": 5,
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "processor": ""
+  },
+  "inference_dtype": "quantized ONNX weights with output vectors cast to float32",
+  "max_rss_kib": 565780,
+  "metrics": {
+    "answer_accuracy": {
+      "17": 0.9945,
+      "23": 0.995,
+      "41": 0.9955,
+      "A": 0.566,
+      "O": 1.0
+    },
+    "answer_accuracy_by_path_length": {
+      "2": {
+        "17": 0.9967213114754099,
+        "23": 0.9967213114754099,
+        "41": 0.9967213114754099,
+        "A": 0.6114754098360655,
+        "O": 1.0
+      },
+      "3": {
+        "17": 0.994269340974212,
+        "23": 0.994269340974212,
+        "41": 0.995702005730659,
+        "A": 0.5616045845272206,
+        "O": 1.0
+      },
+      "4": {
+        "17": 0.9927745664739884,
+        "23": 0.9942196531791907,
+        "41": 0.9942196531791907,
+        "A": 0.5303468208092486,
+        "O": 1.0
+      }
+    },
+    "exact_graph_accuracy": {
+      "17": 0.979,
+      "23": 0.982,
+      "41": 0.982,
+      "A": 0.019,
+      "O": 1.0
+    },
+    "executor_elapsed_seconds_by_method": {
+      "17": 0.003915654800948687,
+      "23": 0.003687905293190852,
+      "41": 0.003775182311073877,
+      "A": 0.007000423967838287,
+      "O": 0.004186294099781662
+    },
+    "n_facts": 5996,
+    "n_queries": 2000,
+    "n_stories": 1000,
+    "relation_metrics": {
+      "17": {
+        "accuracy": 0.9964976651100734,
+        "macro_f1": 0.9965362448706996,
+        "micro_f1": 0.9964976651100734,
+        "micro_precision": 0.9964976651100734,
+        "micro_recall": 0.9964976651100734
+      },
+      "23": {
+        "accuracy": 0.9969979986657772,
+        "macro_f1": 0.9970310389532033,
+        "micro_f1": 0.9969979986657772,
+        "micro_precision": 0.9969979986657772,
+        "micro_recall": 0.9969979986657772
+      },
+      "41": {
+        "accuracy": 0.9969979986657772,
+        "macro_f1": 0.9970310389532033,
+        "micro_f1": 0.9969979986657772,
+        "micro_precision": 0.9969979986657772,
+        "micro_recall": 0.9969979986657772
+      },
+      "A": {
+        "accuracy": 0.4983322214809873,
+        "macro_f1": 0.6649114790518735,
+        "micro_f1": 0.6651825467497774,
+        "micro_precision": 1.0,
+        "micro_recall": 0.4983322214809873
+      },
+      "O": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "micro_f1": 1.0,
+        "micro_precision": 1.0,
+        "micro_recall": 1.0
+      }
+    },
+    "relation_metrics_by_evaluation_template_id": {
+      "17": {
+        "4": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "micro_f1": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0
+        },
+        "5": {
+          "accuracy": 0.9903181189488244,
+          "macro_f1": 0.9902093461138,
+          "micro_f1": 0.9903181189488244,
+          "micro_precision": 0.9903181189488244,
+          "micro_recall": 0.9903181189488244
+        },
+        "6": {
+          "accuracy": 0.9954068241469817,
+          "macro_f1": 0.9955101564208875,
+          "micro_f1": 0.9954068241469817,
+          "micro_precision": 0.9954068241469817,
+          "micro_recall": 0.9954068241469817
+        },
+        "7": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "micro_f1": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0
+        }
+      },
+      "23": {
+        "4": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "micro_f1": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0
+        },
+        "5": {
+          "accuracy": 0.9903181189488244,
+          "macro_f1": 0.9902093461138,
+          "micro_f1": 0.9903181189488244,
+          "micro_precision": 0.9903181189488244,
+          "micro_recall": 0.9903181189488244
+        },
+        "6": {
+          "accuracy": 0.9973753280839895,
+          "macro_f1": 0.9974348180694046,
+          "micro_f1": 0.9973753280839895,
+          "micro_precision": 0.9973753280839895,
+          "micro_recall": 0.9973753280839895
+        },
+        "7": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "micro_f1": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0
+        }
+      },
+      "41": {
+        "4": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "micro_f1": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0
+        },
+        "5": {
+          "accuracy": 0.9910096818810512,
+          "macro_f1": 0.9909104554313362,
+          "micro_f1": 0.9910096818810512,
+          "micro_precision": 0.9910096818810512,
+          "micro_recall": 0.9910096818810512
+        },
+        "6": {
+          "accuracy": 0.9967191601049868,
+          "macro_f1": 0.9967933485827423,
+          "micro_f1": 0.9967191601049868,
+          "micro_precision": 0.9967191601049868,
+          "micro_recall": 0.9967191601049868
+        },
+        "7": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "micro_f1": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0
+        }
+      },
+      "A": {
+        "4": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "micro_f1": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0
+        },
+        "5": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "micro_f1": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0
+        },
+        "6": {
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "micro_f1": 0.0,
+          "micro_precision": 0.0,
+          "micro_recall": 0.0
+        },
+        "7": {
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "micro_f1": 0.0,
+          "micro_precision": 0.0,
+          "micro_recall": 0.0
+        }
+      },
+      "O": {
+        "4": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "micro_f1": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0
+        },
+        "5": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "micro_f1": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0
+        },
+        "6": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "micro_f1": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0
+        },
+        "7": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "micro_f1": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0
+        }
+      }
+    }
+  },
+  "model_artifacts": {
+    "1_Pooling/config.json": {
+      "bytes": 190,
+      "matches_manifest": true,
+      "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23"
+    },
+    "README.md": {
+      "bytes": 10502,
+      "matches_manifest": true,
+      "sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+    },
+    "config.json": {
+      "bytes": 612,
+      "matches_manifest": true,
+      "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41"
+    },
+    "modules.json": {
+      "bytes": 349,
+      "matches_manifest": true,
+      "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+    },
+    "onnx/model_quint8_avx2.onnx": {
+      "bytes": 23046789,
+      "matches_manifest": true,
+      "sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21"
+    },
+    "sentence_bert_config.json": {
+      "bytes": 53,
+      "matches_manifest": true,
+      "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7"
+    },
+    "tokenizer.json": {
+      "bytes": 466247,
+      "matches_manifest": true,
+      "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+    }
+  },
+  "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_manifest_sha256": "ec578f13bc202a9697f53b5bbf3fbd34510a0f4b18b5f2290ef6f6ce2328aa86",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "onnx_input_names": [
+    "input_ids",
+    "attention_mask",
+    "token_type_ids"
+  ],
+  "onnx_output_names": [
+    "last_hidden_state"
+  ],
+  "protocol": "R18 MiniLM relation representation feasibility/H1",
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "software_versions": {
+    "numpy": "2.3.5",
+    "onnxruntime": "1.32.0",
+    "python": "3.12.14",
+    "scikit_learn": "1.8.0",
+    "tokenizers": "0.23.3"
+  },
+  "split": "test",
+  "stage_times_seconds": {
+    "asset_download_and_hash_seconds": 0.017922790997545235,
+    "head_fit_seed_17_seconds": 0.5018141070031561,
+    "head_fit_seed_23_seconds": 0.5326830550038721,
+    "head_fit_seed_41_seconds": 0.560592269001063,
+    "session_and_tokenizer_initialization_seconds": 0.18863911399967037,
+    "test_model_forward_and_pooling_seconds": 149.09449608299474,
+    "test_tokenization_seconds": 0.29288574506063014,
+    "train_model_forward_and_pooling_seconds": 599.065129369963,
+    "train_tokenization_seconds": 1.2259644190053223
+  },
+  "template_manifest_sha256": "4dd98fd07e861da051758975e51fadbca195e9e8bbe04ebac70f7d8a7ca33a56",
+  "threads": {
+    "batch_size": 32,
+    "onnx_inter_op": 1,
+    "onnx_intra_op": 1,
+    "python_process_count": 1
+  },
+  "train_sha256": "ee160870d252597e21bc2a3358beed33e0a4855379956dc80276f208330ea035",
+  "training_heads": {
+    "17": {
+      "convergence_warnings": [],
+      "n_iter": [
+        23
+      ],
+      "training_story_sample_n": 3600
+    },
+    "23": {
+      "convergence_warnings": [],
+      "n_iter": [
+        26
+      ],
+      "training_story_sample_n": 3600
+    },
+    "41": {
+      "convergence_warnings": [],
+      "n_iter": [
+        29
+      ],
+      "training_story_sample_n": 3600
+    }
+  }
+}
