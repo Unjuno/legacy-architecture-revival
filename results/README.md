@@ -101,6 +101,8 @@ The registered marker search baseline audit (720 synthetic queries, five exact m
 The official ProofWriter dataset ZIP was inspected at metadata/README level only; it has no license notice or explicit redistribution grant. See [rights audit](../research/R6_PROOFWRITER_RIGHTS_AUDIT.md). No split examples were accessed or used.
 
 
-## Registered (not run)
+## R9 Task 17 status (test not yet run)
 
-| [R9 bAbI Task 17 representation/runtime plan](../research/R9_BABI_TASK17_RELATION_REPRESENTATION_PLAN.md) | Train-only profile of unused English Task 17; official test untouched | No model run; protocol registered for canonical-cue DistilBERT, fixed symbolic A, gold O and compiled phrase-table C | **NOT_RUN**; runner/verifier must be frozen before evaluation. |
+| [R9 Task 17 r1 partial attempt](babi_task17_r9_20261204_r1/README.md) | Train-only fitting; 300 fact rows and 4,800 query rows written before runtime-probe error | **INVALID PARTIAL OUTPUT**; no timing or independent audit; all outputs excluded | Official test not accessed. |
+| [R9 Task 17 r2 attempt](babi_task17_r9_20261204_r2/README.md) | Initial axis-only oracle on train-derived diagnostic stories; train-only A/B/C plumbing smoke retained | **INVALID SEMANTIC ORACLE**; O=465/600 (77.5%); H1/H2 metrics excluded. Correct vector diagnostic=200/200; not confirmatory. | Official test not accessed; raw attempt checksum-verified. |
+| [R9 Task 17 amended H1/H2 plan](../research/R9_BABI_TASK17_RELATION_REPRESENTATION_PLAN.md) | Train-fitted model; one frozen official-test evaluation after runner/verifier freeze | **NOT_RUN** until amended protocol, runner and independent verifier are committed | H1/H2 separate; H3 NOT_TESTED. |

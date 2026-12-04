@@ -106,7 +106,7 @@ The result is consistent with a representation bottleneck in this particular HDC
 - [Fixed cutoff audit](experiments/faustus_minimal/fixed_cutoff_audit.py): measures a simplified marker-count cap's candidate-volume/known-witness tradeoff.
 - FAUSTUS component fixtures: `python scripts/verify_faustus_minimal.py`, `python scripts/verify_faustus_agenda.py`, `python scripts/verify_faustus_agenda_wiring.py`, `python scripts/verify_faustus_agenda_state.py`, `python scripts/verify_faustus_candidate_filter.py`, `python scripts/verify_faustus_antipromiscuity.py`, `python scripts/verify_faustus_fact_store.py`, `python scripts/verify_faustus_segment_runner.py`, `python scripts/verify_faustus_segment_agenda_boundary.py`, and `python scripts/verify_faustus_end_of_text.py`; `python scripts/verify_faustus_pipeline.py` checks the integration fixture.
 
-- [R9 bAbI Task 17 relation representation plan](research/R9_BABI_TASK17_RELATION_REPRESENTATION_PLAN.md): preregisters a train-only, story-disjoint H1 screen with held-out directional paraphrases and a compact compiled table H2 diagnostic. **NOT_RUN**; official Task 17 test untouched.
+- [R9 bAbI Task 17 H1/H2 plan](research/R9_BABI_TASK17_RELATION_REPRESENTATION_PLAN.md): train-fitted frozen DistilBERT relation features, held-out directional paraphrases, and a compact compiled phrase table. r1/r2 are preserved invalid attempts; the amended displacement-vector oracle and test-only evaluation are preregistered. **NOT_RUN**; official Task 17 test remains unopened.
 
 ## Current research status
 

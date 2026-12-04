@@ -7,6 +7,7 @@ from collections import Counter
 ROOT=Path(__file__).resolve().parents[2]
 DATA=ROOT/'data/third_party/babi_v1.2/tasks_1-20_v1-2.tar.gz'
 MEMBER='tasks_1-20_v1-2/en/qa17_positional-reasoning_train.txt'
+TEST_MEMBER='tasks_1-20_v1-2/en/qa17_positional-reasoning_test.txt'
 MODEL='distilbert/distilbert-base-uncased'
 REVISION='12040accade4e8a0f71eabdb258fecc2e7e948be'
 SEEDS=(17,23,41)
@@ -15,9 +16,9 @@ PARAPHRASES={'above':'higher than','below':'lower than','to the left of':'on the
 LABELS=('above','below','left','right')
 
 # Candidate parsing is intentionally limited to bAbI Task 17's controlled fact/query grammar.
-def load_stories():
+def load_stories(member=MEMBER):
     with tarfile.open(DATA,'r:gz') as archive:
-        payload=archive.extractfile(MEMBER).read().decode('utf-8')
+        payload=archive.extractfile(member).read().decode('utf-8')
     stories=[]; current=None
     for line in payload.splitlines():
         if not line: continue
@@ -78,27 +79,33 @@ def label_for_cue(cue):
     return None
 
 def answer_graph(facts, queries):
-    # Normalize each inverse pair to one directed axis relation and compute closure.
-    edges={'vertical':set(),'horizontal':set()}
+    # Task 17 relations encode unit displacement; preserve both coordinates.
+    offsets={'above':(0,1),'below':(0,-1),'left':(-1,0),'right':(1,0)}
+    graph={}
     for a,b,rel in facts:
-        if rel=='above': edges['vertical'].add((a,b))
-        elif rel=='below': edges['vertical'].add((b,a))
-        elif rel=='left': edges['horizontal'].add((a,b))
-        elif rel=='right': edges['horizontal'].add((b,a))
-    for axis,edge in edges.items():
-        changed=True
-        while changed:
-            changed=False
-            new={(a,d) for a,b in edge for c,d in edge if b==c}
-            if not new.issubset(edge): edge.update(new); changed=True
+        dx,dy=offsets[rel]
+        graph.setdefault(b,[]).append((a,dx,dy))
+        graph.setdefault(a,[]).append((b,-dx,-dy))
+    coords={}; component={}; cid=0; conflict=False
+    for root in graph:
+        if root in coords: continue
+        cid+=1;coords[root]=(0,0);component[root]=cid;todo=[root]
+        while todo:
+            node=todo.pop();x,y=coords[node]
+            for nxt,dx,dy in graph[node]:
+                target=(x+dx,y+dy)
+                if nxt in coords:
+                    if coords[nxt]!=target: conflict=True
+                else: coords[nxt]=target;component[nxt]=cid;todo.append(nxt)
+    if conflict: return [None for _ in queries],True
     out=[]
     for a,b,rel in queries:
-        if rel=='above': yes=(a,b) in edges['vertical']
-        elif rel=='below': yes=(b,a) in edges['vertical']
-        elif rel=='left': yes=(a,b) in edges['horizontal']
-        else: yes=(b,a) in edges['horizontal']
+        if a not in coords or b not in coords or component[a]!=component[b]: yes=False
+        else:
+            dx=coords[a][0]-coords[b][0];dy=coords[a][1]-coords[b][1]
+            yes={'above':dy>0,'below':dy<0,'left':dx<0,'right':dx>0}[rel]
         out.append('yes' if yes else 'no')
-    return out
+    return out,False
 
 def build_examples(stories, ids):
     records=[]
@@ -113,7 +120,7 @@ def build_examples(stories, ids):
         for q in story['queries']:
             parsed=query_parts(q['text'])
             if parsed is None: raise ValueError('canonical query parse failed '+q['text'])
-            a,b,r=parsed; queries.append((a,b,label_for_cue(r),q['answer']))
+            a,b,r=parsed; queries.append((a,b,label_for_cue(r),q['answer'],q['text']))
         records.append({'story_id':sid+1,'facts':facts,'queries':queries})
     return records
 
@@ -178,7 +185,7 @@ def run_seed(seed,torch,tok,enc,train_records,dev_records):
                     pred_label=None; sub=obj=None; cue=''
                 else:
                     sub,obj,cue=fp; pred_label=LABELS[pred[j]]
-                pred_rows.append({'seed':seed,'story_id':rec['story_id'],'condition':condition,'fact_index':j,'text':text,'parsed_subject':sub,'parsed_object':obj,'cue':cue,'B_relation':pred_label,'gold_relation':goldfacts[j][2]})
+                pred_rows.append({'seed':seed,'story_id':rec['story_id'],'condition':condition,'fact_index':j,'text':text,'parsed_subject':sub,'parsed_object':obj,'cue':cue,'A_relation':label_for_cue(canonical_parse(text)[2]) if canonical_parse(text) else None,'B_relation':pred_label,'C_relation':compile_map.get(cue),'gold_relation':goldfacts[j][2]})
                 cp=canonical_parse(text)
                 if cp: a_facts.append((cp[0],cp[1],label_for_cue(cp[2])))
                 if fp and pred_label: b_facts.append((sub,obj,pred_label))
@@ -187,8 +194,8 @@ def run_seed(seed,torch,tok,enc,train_records,dev_records):
             for qidx,q in enumerate(rec['queries']): qs.append((q[0],q[1],q[2]))
             outputs={'A':answer_graph(a_facts,qs),'B':answer_graph(b_facts,qs),'C':answer_graph(c_facts,qs),'O':answer_graph(goldfacts,qs)}
             for qi,q in enumerate(rec['queries']):
-                for method,answers in outputs.items():
-                    query_rows.append({'seed':seed,'story_id':rec['story_id'],'condition':condition,'query_index':qi,'method':method,'prediction':answers[qi],'gold':q[3]})
+                for method,(answers,conflict) in outputs.items():
+                    query_rows.append({'seed':seed,'story_id':rec['story_id'],'condition':condition,'query_index':qi,'method':method,'prediction':answers[qi],'inconsistent_constraints':conflict,'gold':q[3]})
     return head,history,compile_map,pred_rows,query_rows,{'fit_seconds':fit_seconds,'cue_compilation_seconds':compile_seconds}
 
 def metrics(rows):
@@ -200,13 +207,26 @@ def metrics(rows):
             out[cond][method]={'correct':sum(r['prediction']==r['gold'] for r in rr),'total':len(rr),'accuracy':sum(r['prediction']==r['gold'] for r in rr)/len(rr) if rr else None}
     return out
 
-def probe(route, runpath, seed=17):
-    run_dir=ROOT/runpath; stories,_=load_stories(); split=json.loads((run_dir/'split.json').read_text()); dev=build_examples(stories,[i-1 for i in split['development_story_ids']]); training=json.loads((run_dir/'training.json').read_text()); models=json.loads((run_dir/'heads.json').read_text());
+def macro_relation_f1(rows):
+    out={}
+    for cond in ('canonical','paraphrase'):
+        out[cond]={}
+        for method,key in (('A','A_relation'),('B','B_relation'),('C','C_relation'),('O','gold_relation')):
+            rr=[r for r in rows if r['condition']==cond]; scores=[]
+            for label in LABELS:
+                tp=sum(r[key]==label and r['gold_relation']==label for r in rr); fp=sum(r[key]==label and r['gold_relation']!=label for r in rr); fn=sum(r[key]!=label and r['gold_relation']==label for r in rr)
+                scores.append(2*tp/(2*tp+fp+fn) if 2*tp+fp+fn else 0.0)
+            out[cond][method]=sum(scores)/len(scores)
+    return out
+
+def probe(route, runpath, seed=17, member=TEST_MEMBER):
+    init_start=time.perf_counter(); run_dir=ROOT/runpath; stories,_=load_stories(member); split=json.loads((run_dir/'split.json').read_text()); dev=build_examples(stories,[i-1 for i in split['test_story_ids']]); training=json.loads((run_dir/'training.json').read_text()); models=json.loads((run_dir/'heads.json').read_text());
     torch=tok=enc=head=None; load_t=0.0
     if route=='B':
         t0=time.perf_counter(); torch,tok,enc=transformer(); import torch.nn as nn; head=nn.Linear(len(models[str(seed)]['weight'][0]),len(LABELS)); head.weight.data=torch.tensor(models[str(seed)]['weight']); head.bias.data=torch.tensor(models[str(seed)]['bias']); load_t=time.perf_counter()-t0
-    cmap=training['compiled_cue_maps'][str(seed)]; durations=[]; checksum=0
-    for rep in range(50):
+    initialization_seconds=time.perf_counter()-init_start
+    cmap=training['compiled_cue_maps'][str(seed)]; durations=[]; checksum=0; conflict_stories=set()
+    for rep in range(-1,50):
         for rec in dev:
             texts=[paraphrase(x[3]) for x in rec['facts']]
             start=time.perf_counter_ns()
@@ -221,23 +241,35 @@ def probe(route, runpath, seed=17):
                 for text,label in zip(texts,pred):
                     p=fact_parts(text)
                     if p: facts.append((p[0],p[1],LABELS[label]))
-            queries=[(q[0],q[1],q[2]) for q in rec['queries']]; answers=answer_graph(facts,queries); checksum+=sum(x=='yes' for x in answers); durations.append((time.perf_counter_ns()-start)/1e6)
+            queries=[]
+            for q in rec['queries']:
+                qp=canonical_parse(q[4],query=True)
+                if qp: queries.append((qp[0],qp[1],label_for_cue(qp[2])))
+            answers,conflict=answer_graph(facts,queries)
+            if rep>=0:
+                checksum+=sum(x=='yes' for x in answers); conflict_stories.add(rec['story_id']) if conflict else None; durations.append((time.perf_counter_ns()-start)/1e6)
     peak=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    model_bytes=(sum(p.numel()*p.element_size() for p in enc.parameters())+sum(p.numel()*p.element_size() for p in head.parameters())) if route=='B' else len(json.dumps(cmap,sort_keys=True).encode()) if route=='C' else len(json.dumps(RELATIONS).encode())
-    print(json.dumps({'route':route,'seed':seed,'story_path_ms':durations,'queries':len(durations)*8,'checksum':checksum,'process_peak_rss_kib':peak,'runtime_model_or_table_bytes':model_bytes,'model_load_seconds':load_t}))
+    if route=='B':
+        from huggingface_hub import snapshot_download
+        model_dir=Path(snapshot_download(MODEL,revision=REVISION)); asset_bytes=sum(f.stat().st_size for f in model_dir.rglob('*') if f.is_file())
+        model_bytes=asset_bytes+sum(p.numel()*p.element_size() for p in head.parameters())
+    else: model_bytes=len(json.dumps(cmap if route=='C' else RELATIONS,sort_keys=True).encode())
+    print(json.dumps({'route':route,'seed':seed,'story_path_ms':durations,'queries':len(durations)*8,'checksum':checksum,'inconsistent_story_count':len(conflict_stories),'process_peak_rss_kib':peak,'runtime_model_or_table_bytes':model_bytes,'model_load_seconds':load_t,'initialization_seconds':initialization_seconds}))
 
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument('--run'); ap.add_argument('--commit'); ap.add_argument('--probe',choices=['A','B','C']); ap.add_argument('--source-run'); ap.add_argument('--seed',type=int,default=17); args=ap.parse_args()
+    ap=argparse.ArgumentParser(); ap.add_argument('--run'); ap.add_argument('--commit'); ap.add_argument('--probe',choices=['A','B','C']); ap.add_argument('--source-run'); ap.add_argument('--seed',type=int,default=17); ap.add_argument('--probe-member',default=TEST_MEMBER); args=ap.parse_args()
     if args.probe:
-        probe(args.probe,args.source_run,args.seed); return
+        probe(args.probe,args.source_run,args.seed,args.probe_member); return
     if not args.run or not args.commit: raise SystemExit('--run and --commit are required for a research run')
     import torch
     actual=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     if actual!=args.commit: raise SystemExit(f'frozen source mismatch: expected {args.commit}, got {actual}')
     out=ROOT/args.run
     if out.exists(): raise SystemExit('refusing to overwrite existing run directory')
-    stories,data_sha=load_stories(); train_ids,dev_ids=split_ids(len(stories))
-    train_records=build_examples(stories,train_ids); dev_records=build_examples(stories,dev_ids)
+    train_stories,train_sha=load_stories(MEMBER); test_stories,test_sha=load_stories(TEST_MEMBER)
+    if train_sha!=test_sha: raise ValueError('source archive changed during load')
+    train_ids=list(range(len(train_stories))); test_ids=list(range(len(test_stories)))
+    train_records=build_examples(train_stories,train_ids); dev_records=build_examples(test_stories,test_ids)
     torch,tok,enc=transformer(); allpred=[]; allqueries=[]; models={}; histories={}; compiles={}; offline_times={}; t0=time.perf_counter()
     for seed in SEEDS:
         h,hist,cmap,pr,qr,offline=run_seed(seed,torch,tok,enc,train_records,dev_records)
@@ -249,14 +281,22 @@ def main():
     (out/'queries.jsonl').write_text(''.join(json.dumps(x,sort_keys=True)+'\n' for x in allqueries))
     (out/'heads.json').write_text(json.dumps(models,sort_keys=True))
     (out/'training.json').write_text(json.dumps({'loss_sums':histories,'compiled_cue_maps':compiles,'offline_times':offline_times},sort_keys=True))
-    split={'train_story_ids':[i+1 for i in train_ids],'development_story_ids':[i+1 for i in dev_ids],'source_member':MEMBER,'source_archive_sha256':data_sha}
+    train_story_ids=[i+1 for i in train_ids]; test_story_ids=[i+1 for i in test_ids]
+    split={'train_story_ids':train_story_ids,'test_story_ids':test_story_ids,'train_story_ids_sha256':hashlib.sha256(json.dumps(train_story_ids,separators=(',',':')).encode()).hexdigest(),'test_story_ids_sha256':hashlib.sha256(json.dumps(test_story_ids,separators=(',',':')).encode()).hexdigest(),'source_member':MEMBER,'test_member':TEST_MEMBER,'source_archive_sha256':train_sha}
     (out/'split.json').write_text(json.dumps(split,sort_keys=True,indent=2))
-    summary={'status':'PREDICTIONS_GENERATED_PENDING_INDEPENDENT_VERIFICATION','seeds':list(SEEDS),'train_stories':len(train_ids),'development_stories':len(dev_ids),'query_rows':len(allqueries),'fact_rows':len(allpred),'metrics':metrics(allqueries),'fit_and_inference_wall_seconds':elapsed,'scope':'synthetic positional relation extraction and fixed graph closure; no H3 or historical-cause claim'}
+    summary={'status':'TEST_PREDICTIONS_GENERATED_PENDING_INDEPENDENT_VERIFICATION','seeds':list(SEEDS),'train_stories':len(train_ids),'test_stories':len(test_ids),'query_rows':len(allqueries),'fact_rows':len(allpred),'metrics':metrics(allqueries),'relation_macro_f1':macro_relation_f1(allpred),'fit_and_inference_wall_seconds':elapsed,'scope':'synthetic positional relation extraction and fixed graph closure; no H3 or historical-cause claim'}
     (out/'summary.json').write_text(json.dumps(summary,sort_keys=True,indent=2))
-    env={'python':platform.python_version(),'platform':platform.platform(),'torch':torch.__version__,'transformers':__import__('transformers').__version__,'model':MODEL,'revision':REVISION,'threads':torch.get_num_threads(),'device':'cpu','seed_values':list(SEEDS)}
+    cpu_model='unknown'
+    try:
+        for line in Path('/proc/cpuinfo').read_text().splitlines():
+            if line.lower().startswith('model name'):
+                cpu_model=line.split(':',1)[1].strip(); break
+    except OSError: pass
+    route_order=['A','B','C']; random.Random(20261206).shuffle(route_order)
+    env={'python':platform.python_version(),'platform':platform.platform(),'cpu_model':cpu_model,'logical_cpus':os.cpu_count(),'affinity_cpus':len(os.sched_getaffinity(0)) if hasattr(os,'sched_getaffinity') else None,'torch':torch.__version__,'transformers':__import__('transformers').__version__,'model':MODEL,'revision':REVISION,'threads':torch.get_num_threads(),'device':'cpu','precision':'float32','mkldnn':torch.backends.mkldnn.enabled,'batch_sizes':{'fact_sentences_per_story':2,'questions_per_story':8},'runtime_probe_order':route_order,'runtime_order_seed':20261206,'runtime_probe_repetitions':50,'warmups_per_story':1,'clock_control':'not set','training':{'head':'torch.nn.Linear on first-token contextual embedding','epochs':100,'batch_size':32,'optimizer':'AdamW','learning_rate':0.01,'weight_decay':0.01,'augmentation':False},'seed_values':list(SEEDS)}
     (out/'environment.json').write_text(json.dumps(env,sort_keys=True,indent=2))
     probes=[]
-    for route in ('A','B','C'):
+    for route in route_order:
         cmd=[sys.executable,str(Path(__file__).resolve()),'--probe',route,'--source-run',args.run]
         r=subprocess.run(cmd,cwd=ROOT,text=True,capture_output=True,check=True); probes.append(json.loads(r.stdout.strip().splitlines()[-1]))
     (out/'runtime_probes.json').write_text(json.dumps(probes,sort_keys=True,indent=2))
