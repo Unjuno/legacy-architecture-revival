@@ -58,7 +58,7 @@ def run(out:Path,registered_commit:str):
    pred_rows=[r for r in records if r['candidate']==name and r['seed']==seed]
    pooled=sum(r['correct'] for r in pred_rows)/len(pred_rows)
    candidates.append({'candidate':name,'kind':kind,'params':params,'seed':seed,'mean_fold_accuracy':float(np.mean([x['exact_accuracy'] for x in fold_metrics])),'pooled_oof_accuracy':pooled,'story_cluster_bootstrap_95_ci':cluster_ci(pred_rows,'prediction',seed=1900+(seed or 0),reps=2000),'fold_metrics':fold_metrics,'serialized_model_bytes':[{'fold':i,'bytes':(models_dir/f'{name}_seed{seed if seed is not None else "det"}_fold{i}.joblib').stat().st_size} for i in range(FOLDS)]})
-  model_records=[x for x in candidates if x['candidate']==name]
+  model_records=[x for x in candidates if isinstance(x,dict) and x.get('candidate')==name]
   candidates.append({'candidate_summary':name,'mean_across_seed_oof_accuracy':float(np.mean([x['pooled_oof_accuracy'] for x in model_records]))})
  # Candidate-level mean is pooled over each seed's OOF predictions; each training row is OOF once per seed.
  scores={}
