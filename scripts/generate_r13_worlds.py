@@ -33,8 +33,8 @@ def sha(path: Path) -> str:
 
 def clean_revision() -> str:
     rev = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
-    if subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT, text=True).strip():
-        raise RuntimeError('refusing to generate from a dirty worktree')
+    if subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=no'], cwd=ROOT, text=True).strip():
+        raise RuntimeError('refusing to generate with modified tracked source files')
     return rev
 
 
