@@ -123,4 +123,4 @@ The preregistered [train/validation-only GRU screen](R3_BABI_TASK19_GRU_ADEQUACY
 
 ### Next research candidate
 
-Do not keep tuning the GRU or earlier sparse feature families on this validation set. A distinct relational graph network may be preregistered as a new comparator family, with exact graph inputs, bounded training budget, and its own adequacy gate before any test access. If no adequate low-cost neural comparator emerges, move to a fresh task/split rather than treating comparator failure as an H3 win.
+Do not keep tuning the GRU or earlier sparse feature families on this validation set. The next distinct family is preregistered in [the R-GCN adequacy plan](R3_BABI_TASK19_RGCN_ADEQUACY_PLAN.md): two relation-aware message-passing layers, width 128, no attention or entity-name embeddings, three fixed seeds, and train-only early stopping. Implementation and clean-commit execution are **NOT_RUN**. A pass still requires a separate matched H3 protocol; a failure parks comparator search on this viewed split rather than supporting a classical win.
