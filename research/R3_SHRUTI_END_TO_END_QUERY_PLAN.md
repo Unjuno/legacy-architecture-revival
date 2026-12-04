@@ -10,7 +10,7 @@ Shastri, “A Computational Model of Tractable Reasoning Taking Inspiration from
 
 - **H-mechanics:** For the registered acyclic positive relational rule set and query distribution, an integer-phase/bank marker executor returns exactly the same ground answers as independent relational evaluation when bank capacity is sufficient. At deliberately insufficient capacity, every lost answer must have a corresponding ignored bank event in its proof.
 - **H-efficiency (narrow H3 candidate):** On a single fixed CPU/backend, the marker executor has lower end-to-end median latency or fewer primitive join/tuple operations than an optimized indexed relational executor while meeting the same answer set and using no more peak memory. No advantage is presumed; this is a falsifiable candidate screen on the declared synthetic workload only.
-- **H1/H2:** NOT TESTED. No learned representation or teacher model is involved.
+- **H1/H2:** NOT TESTED. No learned representation or teacher model is involved. This screen fixes a 20-entity universe and assigns collision-free integer IDs for join values; it does not sweep query `k1` and does not claim to test the source's query-entity phase limit.
 
 ## Frozen task and comparisons
 
@@ -18,11 +18,11 @@ Use fixed seeds `{19, 31, 43, 59, 73}` and entities `e0..e19`; `e18,e19` are res
 
 Compare:
 
-1. **Marker/bank executor:** integer phase labels for entity bindings; phase lookup table; per-predicate banks with duplicate collapse and explicit overflow events; indexed incremental partial joins; answer lookup and serialization included.
+1. **Marker/bank executor:** collision-free integer phase labels for entity bindings in this fixed finite domain; phase lookup table; per-predicate antecedent banks with duplicate collapse and explicit overflow events; indexed incremental partial joins; answer lookup and serialization included.
 2. **Optimized relational baseline:** tuple/set relations with hash indexes on join keys, incremental multiway join, duplicate elimination, same answer API and serialization.
 3. **Independent oracle:** exhaustive Cartesian bank-combination evaluation on the saved small theory, used only for correctness, never as a performance competitor.
 
-Run with full capacity first (`k2=64`, sufficient for the maximum 64 unique rows in any antecedent relation); run an explicit bounded-capacity diagnostic with `k2 ∈ {2,4}` separately, and do not mix overflow rows into the speed comparison. The independent oracle enumerates the Cartesian antecedent bank product once per theory and checks all saved query pairs against its exact answer relation. For each method/cell measure input load/parse, index/bank construction, five paired query-batch timings over the same 100 queries after one warm-up, cold end-to-end time, returned answer count, tuple probes/partial extensions, serialized model/input bytes, and per-process peak RSS. Report paired seed/cell comparisons and bootstrap intervals; do not combine distinct operation categories as if they were a speed ratio.
+Run with full capacity first (`k2=64`, sufficient for the maximum 64 unique rows in any antecedent relation); run an explicit bounded-capacity diagnostic with `k2 ∈ {2,4}` separately, and do not mix overflow rows into the speed comparison. Here `k2` is operationalized only as a per-relation input-row bank cap, not the original SHRUTI dynamic activation bank; this makes truncation and overflow auditable but is not a source-faithful k2 simulation. The independent oracle enumerates the Cartesian antecedent bank product once per theory and checks all saved query pairs against its exact answer relation. For each method/cell measure input load/parse, index/bank construction, five paired query-batch timings over the same 100 queries after one warm-up, cold end-to-end time, returned answer count, tuple probes/partial extensions, serialized input bytes, and isolated per-method process peak RSS. Report paired seed/cell comparisons and bootstrap intervals; do not combine distinct operation categories as if they were a speed ratio.
 
 ## H/T/D/C/U and gates
 
