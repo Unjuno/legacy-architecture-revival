@@ -57,3 +57,8 @@ Corrected runner source is frozen at `1124943bf3d7aa8185f50f6c40f257847d71d7f5`;
 ## r2 end-to-end input-cost correction (2026-12-04)
 
 r2 meets the operation-count gate and saves explicit predictions/index sizes, but it constructs theories in memory and never reads the saved KB JSON in the timed execution route. Thus it omits input serialization/read/parse costs required by the original protocol. Classify r2 as **PASS for operation-count gate; INCOMPLETE for end-to-end cost boundary**, and preserve it unchanged. For r3, generate all 30 theories and write the source JSON file first; then read that exact file, parse it, and execute each KB from the parsed objects. Measure/write and read/parse durations separately, include them in source-to-answer route totals, and retain per-query prediction, per-index serialized size, closure/index-build costs, and whole-suite RSS with its retention caveat. Use a new archive `results/shruti_kb_scaling_20261204_r3/`. Do not add a new performance gate post hoc; report the existing operation gate independently from measured end-to-end costs.
+
+
+## r3 implementation binding after pre-run corrections
+
+The r3 implementation now writes and reloads the exact `theories.json` input before inference, records generation/write/read-parse, factset build, rule index build, closure, per-query latency, query batch sums and derived source-to-answer route totals by method. The independent verifier checks route arithmetic and explicit predictions. Freeze this version and the verifier before running.

@@ -98,6 +98,12 @@ def main():
   if ir>1.25 or sr<10:failures.append((seed,'registered_scaling_gate',ir,sr))
  if len(keyseen)!=30*40*3*5:failures.append(('global_coverage',len(keyseen)))
  if not all(checks.values()):failures.append(('checksums',checks))
+ if summary.get('theory_file_bytes')!=(ARCH/'theories.json').stat().st_size or summary.get('theory_file_write_seconds',0)<=0 or summary.get('theory_file_read_parse_seconds',0)<=0:failures.append(('input_io_metrics',None))
+ expected_gen=sum(x['generation_seconds'] for x in summary['summaries'])
+ if abs(expected_gen-summary.get('generation_seconds_total',-1))>1e-6:failures.append(('generation_total',None))
+ expected_routes={m:(expected_gen+summary['theory_file_write_seconds']+summary['theory_file_read_parse_seconds']+sum(x['query_batch_median_sum_seconds_by_method'][m]+(x['index_build_seconds'] if m=='indexed_backward' else x['factset_build_seconds'] if m=='scan_backward' else x['closure_seconds']) for x in summary['summaries'])) for m in METHODS}
+ for m,v in expected_routes.items():
+  if abs(v-summary['end_to_end_route_seconds_by_method'][m])>1e-6:failures.append((m,'route_total_mismatch'))
  status='SCALING_AUDIT_PASS' if not failures else 'SCALING_AUDIT_FAIL'
  print(json.dumps({'status':status,'verified_theories':len(theories),'verified_records':len(keyseen),'checksum_checks':checks,'registered_endpoint_ratios':ratios,'failure_count':len(failures),'first_failures':failures[:20],'python':platform.python_version(),'platform':platform.platform()},indent=2))
  return 0 if not failures else 1

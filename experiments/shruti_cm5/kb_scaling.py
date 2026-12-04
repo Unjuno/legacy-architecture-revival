@@ -70,41 +70,54 @@ def bottom_query(active,query):return tuple(query) in active
 
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--run',type=Path,required=True);ap.add_argument('commit');a=ap.parse_args()
- head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip();dirty=subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip()
- if head!=a.commit or dirty:raise RuntimeError(f'clean frozen commit required: head={head} dirty={bool(dirty)}')
- if a.run.exists() and any(a.run.iterdir()):raise FileExistsError(a.run)
- a.run.mkdir(parents=True,exist_ok=True);kb_rows=[];records=[];summaries=[];start=time.perf_counter()
+ ap=argparse.ArgumentParser(); ap.add_argument('--run',type=Path,required=True); ap.add_argument('commit'); a=ap.parse_args()
+ head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+ dirty=subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip()
+ if head!=a.commit or dirty: raise RuntimeError(f'clean frozen commit required: head={head} dirty={bool(dirty)}')
+ if a.run.exists() and any(a.run.iterdir()): raise FileExistsError(a.run)
+ a.run.mkdir(parents=True,exist_ok=True); start=time.perf_counter()
+ generated=[]; generation_by_key={}
  for seed in SEEDS:
   for stratum in ('disjoint','adjacent'):
    for n in SIZES:
-    gen0=time.perf_counter(); kb=make(seed,n,stratum); generation_s=time.perf_counter()-gen0; kb_rows.append(kb)
-    t0=time.perf_counter(); active,oracle_checks=closure(kb); closure_s=time.perf_counter()-t0
-    # Derive a rule index once and record its build cost separately.
-    t0=time.perf_counter(); idx=defaultdict(list)
-    for r in kb['rules']:idx[r['consequent'][0]].append(r)
-    factset={(p,a) for p,a in kb['facts']}
-    serialized_index_bytes=len(pickle.dumps({'rules_by_consequent':dict(idx),'factset':sorted(factset)},protocol=5))
-    index_s=time.perf_counter()-t0
-    counts=[]; method_medians={}
-    for qi,q in enumerate(kb['queries']):
-     expected=tuple(q) in active
-     for method in METHODS:
-      pred,work=(backward(kb,q,True,idx,factset) if method=='indexed_backward' else backward(kb,q,False,None,factset) if method=='scan_backward' else (bottom_query(active,q),{'candidate_examinations':oracle_checks,'goal_expansions':len(active)}))
-      if pred!=expected:raise AssertionError((seed,stratum,n,qi,method,pred,expected))
-      times=[]
-      for rep in range(5):
-       t0=time.perf_counter()
-       for _ in range(1):
-        pred2=(backward(kb,q,True,idx,factset)[0] if method=='indexed_backward' else backward(kb,q,False,None,factset)[0] if method=='scan_backward' else bottom_query(active,q))
-       times.append(time.perf_counter()-t0)
-       records.append({'seed':seed,'stratum':stratum,'n_distractor_objects':n,'query_id':qi,'query':q,'expected':expected,'prediction':pred,'method':method,'rep':rep,'latency_seconds':times[-1],'candidate_examinations':work['candidate_examinations'],'goal_expansions':work['goal_expansions']})
-      method_medians.setdefault(method,[]).append(statistics.median(times))
-      counts.append({'query_id':qi,'method':method,'candidate_examinations':work['candidate_examinations'],'goal_expansions':work['goal_expansions']})
-    summaries.append({'seed':seed,'stratum':stratum,'n_distractor_objects':n,'facts':len(kb['facts']),'rules':len(kb['rules']),'queries':len(kb['queries']),'generation_seconds':generation_s,'serialized_index_bytes_protocol5':serialized_index_bytes,'closure_atoms':len(active),'oracle_rule_checks':oracle_checks,'closure_seconds':closure_s,'index_build_seconds':index_s,'query_median_seconds_by_method':{m:statistics.median(v) for m,v in method_medians.items()},'candidate_examinations_by_method':{m:sum(x['candidate_examinations'] for x in counts if x['method']==m) for m in METHODS}})
- (a.run/'theories.json').write_text(json.dumps(kb_rows,separators=(',',':'))+'\n')
+    t0=time.perf_counter(); kb=make(seed,n,stratum); generation_by_key[(seed,stratum,n)]=time.perf_counter()-t0; generated.append(kb)
+ theory_path=a.run/'theories.json'
+ t0=time.perf_counter(); theory_path.write_text(json.dumps(generated,separators=(',',':'))+'\n'); theory_write_s=time.perf_counter()-t0
+ t0=time.perf_counter(); theories=json.loads(theory_path.read_text()); theory_read_parse_s=time.perf_counter()-t0
+ records=[]; summaries=[]
+ for kb in theories:
+  seed=kb['seed']; stratum=kb['stratum']; n=kb['n_distractor_objects']
+  t0=time.perf_counter(); active,oracle_checks=closure(kb); closure_s=time.perf_counter()-t0
+  t0=time.perf_counter(); factset={(p,a) for p,a in kb['facts']}; factset_s=time.perf_counter()-t0
+  t0=time.perf_counter(); idx=defaultdict(list)
+  for rule in kb['rules']: idx[rule['consequent'][0]].append(rule)
+  rule_index_s=time.perf_counter()-t0
+  index_s=factset_s+rule_index_s
+  serialized_index_bytes=len(pickle.dumps({'rules_by_consequent':dict(idx),'factset':sorted(factset)},protocol=5))
+  method_query_medians={m:[] for m in METHODS}; method_batch={m:0.0 for m in METHODS}; count_rows=[]
+  for qi,q in enumerate(kb['queries']):
+   expected=tuple(q) in active
+   for method in METHODS:
+    if method=='indexed_backward': pred,work=backward(kb,q,True,idx,factset)
+    elif method=='scan_backward': pred,work=backward(kb,q,False,None,factset)
+    else: pred,work=bottom_query(active,q),{'candidate_examinations':oracle_checks,'goal_expansions':len(active)}
+    if pred!=expected: raise AssertionError((seed,stratum,n,qi,method,pred,expected))
+    times=[]
+    for rep in range(5):
+     t0=time.perf_counter()
+     if method=='indexed_backward': pred2=backward(kb,q,True,idx,factset)[0]
+     elif method=='scan_backward': pred2=backward(kb,q,False,None,factset)[0]
+     else: pred2=bottom_query(active,q)
+     elapsed=time.perf_counter()-t0; times.append(elapsed)
+     records.append({'seed':seed,'stratum':stratum,'n_distractor_objects':n,'query_id':qi,'query':q,'expected':expected,'prediction':pred2,'method':method,'rep':rep,'latency_seconds':elapsed,'candidate_examinations':work['candidate_examinations'],'goal_expansions':work['goal_expansions']})
+    qmedian=statistics.median(times); method_query_medians[method].append(qmedian); method_batch[method]+=qmedian
+    count_rows.append({'query_id':qi,'method':method,'candidate_examinations':work['candidate_examinations'],'goal_expansions':work['goal_expansions']})
+  summaries.append({'seed':seed,'stratum':stratum,'n_distractor_objects':n,'facts':len(kb['facts']),'rules':len(kb['rules']),'queries':len(kb['queries']),'generation_seconds':generation_by_key[(seed,stratum,n)],'factset_build_seconds':factset_s,'rule_index_build_seconds':rule_index_s,'index_build_seconds':index_s,'serialized_index_bytes_protocol5':serialized_index_bytes,'closure_atoms':len(active),'oracle_rule_checks':oracle_checks,'closure_seconds':closure_s,'query_median_seconds_by_method':{m:statistics.median(v) for m,v in method_query_medians.items()},'query_batch_median_sum_seconds_by_method':method_batch,'candidate_examinations_by_method':{m:sum(x['candidate_examinations'] for x in count_rows if x['method']==m) for m in METHODS}})
  (a.run/'query_timings.jsonl').write_text('\n'.join(json.dumps(r,separators=(',',':')) for r in records)+'\n')
- summary={'status':'EXECUTED_PENDING_INDEPENDENT_VERIFICATION','seeds':list(SEEDS),'sizes':list(SIZES),'query_count_per_kb':40,'methods':list(METHODS),'repetitions':5,'warmup':'one correctness evaluation per query/method before timing','overall_wall_seconds':time.perf_counter()-start,'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'environment':{'python':platform.python_version(),'platform':platform.platform(),'cpu':platform.processor(),'logical_cpus':os.cpu_count(),'affinity':sorted(os.sched_getaffinity(0)) if hasattr(os,'sched_getaffinity') else None},'summaries':summaries}
- (a.run/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');(a.run/'environment.json').write_text(json.dumps({'commit':head,'python':platform.python_version(),'platform':platform.platform(),'backend':'CPython single process; no accelerator'},indent=2)+'\n')
- files=[f'{digest(p)}  {p.name}' for p in sorted(a.run.iterdir()) if p.is_file() and p.name!='SHA256SUMS'];(a.run/'SHA256SUMS').write_text('\n'.join(files)+'\n');print(json.dumps(summary,indent=2))
+ route={m:(sum(generation_by_key.values())+theory_write_s+theory_read_parse_s+sum(x['query_batch_median_sum_seconds_by_method'][m]+(x['index_build_seconds'] if m=='indexed_backward' else x['factset_build_seconds'] if m=='scan_backward' else x['closure_seconds']) for x in summaries)) for m in METHODS}
+ summary={'status':'EXECUTED_PENDING_INDEPENDENT_VERIFICATION','seeds':list(SEEDS),'sizes':list(SIZES),'query_count_per_kb':40,'methods':list(METHODS),'repetitions':5,'warmup':'one correctness evaluation per query/method before timing','overall_wall_seconds':time.perf_counter()-start,'theory_file_bytes':theory_path.stat().st_size,'theory_file_write_seconds':theory_write_s,'theory_file_read_parse_seconds':theory_read_parse_s,'generation_seconds_total':sum(generation_by_key.values()),'end_to_end_route_seconds_by_method':route,'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'environment':{'python':platform.python_version(),'platform':platform.platform(),'cpu':platform.processor(),'logical_cpus':os.cpu_count(),'affinity':sorted(os.sched_getaffinity(0)) if hasattr(os,'sched_getaffinity') else None},'summaries':summaries}
+ (a.run/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+ (a.run/'environment.json').write_text(json.dumps({'commit':head,'python':platform.python_version(),'platform':platform.platform(),'backend':'CPython single process; no accelerator'},indent=2)+'\n')
+ files=[f'{digest(p)}  {p.name}' for p in sorted(a.run.iterdir()) if p.is_file() and p.name!='SHA256SUMS']
+ (a.run/'SHA256SUMS').write_text('\n'.join(files)+'\n'); print(json.dumps(summary,indent=2))
 if __name__=='__main__':main()
