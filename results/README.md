@@ -99,3 +99,8 @@ The HotpotQA pilot's canonical run can be independently recomputed with `python 
 The registered marker search baseline audit (720 synthetic queries, five exact methods) found LIFO state merging and indexed layer-set DP to have similar median work/time on the most demanding displayed cell; index build and storage costs are recorded separately. This is not an H3 or real-data result.
 
 The official ProofWriter dataset ZIP was inspected at metadata/README level only; it has no license notice or explicit redistribution grant. See [rights audit](../research/R6_PROOFWRITER_RIGHTS_AUDIT.md). No split examples were accessed or used.
+
+
+## Registered (not run)
+
+| [R9 bAbI Task 17 representation/runtime plan](../research/R9_BABI_TASK17_RELATION_REPRESENTATION_PLAN.md) | Train-only profile of unused English Task 17; official test untouched | No model run; protocol registered for canonical-cue DistilBERT, fixed symbolic A, gold O and compiled phrase-table C | **NOT_RUN**; runner/verifier must be frozen before evaluation. |
