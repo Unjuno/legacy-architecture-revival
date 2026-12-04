@@ -78,7 +78,7 @@ def main():
        row=by.get((qi,method,rep))
        if row is None:continue
        key=(seed,st,n,qi,method,rep);keyseen.add(key)
-       if row['query']!=q or row['expected']!=(tuple(q) in gold) or row['expected']!=pred:failures.append((key,'answer_or_query_mismatch'))
+       if row['query']!=q or row['expected']!=(tuple(q) in gold) or row['prediction']!=pred or row['expected']!=row['prediction']:failures.append((key,'answer_or_query_mismatch'))
        if (row['candidate_examinations'],row['goal_expansions'])!=(exams,exp):failures.append((key,'operation_count_mismatch'))
  # Check primary registered operation-count gates for each seed.
  ratios=[]

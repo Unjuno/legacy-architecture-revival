@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Single-host KB scaling diagnostic for a restricted Horn query path."""
 from __future__ import annotations
-import argparse,hashlib,json,os,platform,random,resource,subprocess,time,statistics
+import argparse,hashlib,json,os,platform,random,resource,subprocess,time,statistics,pickle
 from collections import defaultdict,deque
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
@@ -78,12 +78,13 @@ def main():
  for seed in SEEDS:
   for stratum in ('disjoint','adjacent'):
    for n in SIZES:
-    kb=make(seed,n,stratum); kb_rows.append(kb)
+    gen0=time.perf_counter(); kb=make(seed,n,stratum); generation_s=time.perf_counter()-gen0; kb_rows.append(kb)
     t0=time.perf_counter(); active,oracle_checks=closure(kb); closure_s=time.perf_counter()-t0
     # Derive a rule index once and record its build cost separately.
     t0=time.perf_counter(); idx=defaultdict(list)
     for r in kb['rules']:idx[r['consequent'][0]].append(r)
     factset={(p,a) for p,a in kb['facts']}
+    serialized_index_bytes=len(pickle.dumps({'rules_by_consequent':dict(idx),'factset':sorted(factset)},protocol=5))
     index_s=time.perf_counter()-t0
     counts=[]; method_medians={}
     for qi,q in enumerate(kb['queries']):
@@ -97,10 +98,10 @@ def main():
        for _ in range(1):
         pred2=(backward(kb,q,True,idx,factset)[0] if method=='indexed_backward' else backward(kb,q,False,None,factset)[0] if method=='scan_backward' else bottom_query(active,q))
        times.append(time.perf_counter()-t0)
-       records.append({'seed':seed,'stratum':stratum,'n_distractor_objects':n,'query_id':qi,'query':q,'expected':expected,'method':method,'rep':rep,'latency_seconds':times[-1],'candidate_examinations':work['candidate_examinations'],'goal_expansions':work['goal_expansions']})
+       records.append({'seed':seed,'stratum':stratum,'n_distractor_objects':n,'query_id':qi,'query':q,'expected':expected,'prediction':pred,'method':method,'rep':rep,'latency_seconds':times[-1],'candidate_examinations':work['candidate_examinations'],'goal_expansions':work['goal_expansions']})
       method_medians.setdefault(method,[]).append(statistics.median(times))
       counts.append({'query_id':qi,'method':method,'candidate_examinations':work['candidate_examinations'],'goal_expansions':work['goal_expansions']})
-    summaries.append({'seed':seed,'stratum':stratum,'n_distractor_objects':n,'facts':len(kb['facts']),'rules':len(kb['rules']),'queries':len(kb['queries']),'closure_atoms':len(active),'oracle_rule_checks':oracle_checks,'closure_seconds':closure_s,'index_build_seconds':index_s,'query_median_seconds_by_method':{m:statistics.median(v) for m,v in method_medians.items()},'candidate_examinations_by_method':{m:sum(x['candidate_examinations'] for x in counts if x['method']==m) for m in METHODS}})
+    summaries.append({'seed':seed,'stratum':stratum,'n_distractor_objects':n,'facts':len(kb['facts']),'rules':len(kb['rules']),'queries':len(kb['queries']),'generation_seconds':generation_s,'serialized_index_bytes_protocol5':serialized_index_bytes,'closure_atoms':len(active),'oracle_rule_checks':oracle_checks,'closure_seconds':closure_s,'index_build_seconds':index_s,'query_median_seconds_by_method':{m:statistics.median(v) for m,v in method_medians.items()},'candidate_examinations_by_method':{m:sum(x['candidate_examinations'] for x in counts if x['method']==m) for m in METHODS}})
  (a.run/'theories.json').write_text(json.dumps(kb_rows,separators=(',',':'))+'\n')
  (a.run/'query_timings.jsonl').write_text('\n'.join(json.dumps(r,separators=(',',':')) for r in records)+'\n')
  summary={'status':'EXECUTED_PENDING_INDEPENDENT_VERIFICATION','seeds':list(SEEDS),'sizes':list(SIZES),'query_count_per_kb':40,'methods':list(METHODS),'repetitions':5,'warmup':'one correctness evaluation per query/method before timing','overall_wall_seconds':time.perf_counter()-start,'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'environment':{'python':platform.python_version(),'platform':platform.platform(),'cpu':platform.processor(),'logical_cpus':os.cpu_count(),'affinity':sorted(os.sched_getaffinity(0)) if hasattr(os,'sched_getaffinity') else None},'summaries':summaries}
