@@ -127,11 +127,11 @@ def stratified_bootstrap(rows):
     # then model seeds; resample seed and graph examples at their registered levels.
     strata = {}
     for row in rows:
-        key = (row["class"], row["prefix_d"], row["suffix_d"], row["seed"], row["example_index"])
+        key = (row["model_seed"], row["class"], row["prefix_d"], row["suffix_d"], row["seed"], row["example_index"])
         strata.setdefault(key, {})[row["system"]] = int(row["correct"])
     by_group = {}
-    for (cls, p, q, seed, _), pred in strata.items():
-        by_group.setdefault((cls, p, q, seed), []).append(pred["B"] - pred["A"])
+    for (model_seed, cls, p, q, _graph_seed, _example_index), pred in strata.items():
+        by_group.setdefault((model_seed, cls, p, q), []).append(pred["B"] - pred["A"])
     rng = random.Random(BOOTSTRAP_SEED)
     vals = []
     for _ in range(BOOTSTRAP_N):
@@ -219,10 +219,15 @@ def run(outdir, datadir):
         for base in queries:
             statements = base["statements"]
             all_statements.extend({"model_seed": model_seed, "graph_seed": base["seed"], "example_index": base["example_index"], "class": base["class"], "prefix_d": base["prefix_d"], "suffix_d": base["suffix_d"], **s} for s in statements)
+            prediction_cache = {}
+            def cached_predict(text):
+                if text not in prediction_cache:
+                    prediction_cache[text] = best[2].predict([text])[0]
+                return prediction_cache[text]
             systems = {
                 "O": base["graph"],
                 "A": compile_predictions(statements, hand_rule),
-                "B": compile_predictions(statements, lambda text: best[2].predict([text])[0]),
+                "B": compile_predictions(statements, cached_predict),
             }
             for system, graph in systems.items():
                 pred = candidate(graph, base["origins"], base["target"])
