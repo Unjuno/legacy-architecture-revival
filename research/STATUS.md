@@ -94,3 +94,8 @@ Independent verification passes 30 theory variants and 18,000 explicit predictio
 ### SHRUTI KB scaling r3
 
 The complete saved-input run passes its narrow operation-count hypothesis and independent audit: 30 theories, 18,000 explicit predictions, all index sizes/route arithmetic/checksums verified. Indexed disjoint candidates remain 80 (1×); the intentionally unindexed scan grows 15,589.66×. The 61.4 MB JSON input takes 0.81 s to write and 1.68 s to read/parse; generation takes 2.77 s. Derived all-suite route totals: indexed 7.77 s, unindexed scan 9.42 s, bottom-up 11.03 s. Query latency still rises with fact-set size and predicate fanout. RSS 892,156 KiB is a retained whole-suite peak, not per-KB. This is synthetic algorithmic evidence; H1/H2/final H3 and historical causation remain untested. See [r3 report](../results/shruti_kb_scaling_20261204_r3/README.md).
+
+
+### R7 synthetic extraction H1 — registered, NOT_RUN
+
+HotpotQA is not used as a contamination-free confirmation task for FLAN-T5-small because the published FLAN mixture documentation does not provide an example-level exclusion manifest. A new synthetic, nonce-entity, template-held-out H1 study is preregistered in [R7_SYNTHETIC_EXTRACTION_H1_PLAN.md](R7_SYNTHETIC_EXTRACTION_H1_PLAN.md). It compares a frozen cue-pattern graph extractor, pinned offline FLAN-T5-small triples, and gold triples with the same fixed marker executor. It will report extraction adequacy separately from answer accuracy. This is synthetic H1 only; H2/H3 and historical causation remain NOT_RUN.

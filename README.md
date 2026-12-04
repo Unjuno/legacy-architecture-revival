@@ -142,3 +142,8 @@ A preregistered synthetic update diagnostic found exact answers and large latenc
 ## R6b result and next study
 
 The [RETE/TREAT scale and locality sweep](results/rete_treat_update_sweep_20261204_r1/README.md) passed independent prediction audit and found six small-scale method/regime cells that meet the registered H3 speed/memory gate. All large-scale cells fail the memory conjunction despite latency gains. This is conditional synthetic evidence, not H1/H2 or the overall goal. Next, proceed from the [R7 offline-teacher candidate audit](research/R7_HOTPOTQA_TEACHER_CANDIDATE_AUDIT.md) toward a preregistered H1 extraction study; keep bAbI Task 19 test unopened. Overall research goal remains active.
+
+
+## Current next study
+
+R6b is archived and pushed; its conditional H3 result does not complete the overall research goal. The [R7 synthetic extraction H1 study](research/R7_SYNTHETIC_EXTRACTION_H1_PLAN.md) is preregistered and **NOT_RUN**. It tests a representation change with a fixed marker executor on newly generated nonce-entity records and held-out paraphrase templates. FLAN-T5-small remains an offline teacher; no deployment-efficiency or real-data claim follows. The HotpotQA candidate audit records unresolved overlap risk in the FLAN instruction-tuning mix, so HotpotQA is not treated as a clean confirmation set.
