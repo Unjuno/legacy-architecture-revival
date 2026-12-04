@@ -41,9 +41,9 @@ def closure(kb):
    if z not in active:active.add(z);todo.append(z)
  return active,checks
 
-def backward(kb,query,indexed):
- allrules=kb['rules']; idx=defaultdict(list)
- if indexed:
+def backward(kb,query,indexed,index=None):
+ allrules=kb['rules']; idx=index if index is not None else defaultdict(list)
+ if indexed and index is None:
   for r in allrules:idx[r['consequent'][0]].append(r)
  exams=0; expansions=0; memo={}
  def prove(goal,depth):
