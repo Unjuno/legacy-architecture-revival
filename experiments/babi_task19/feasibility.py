@@ -54,15 +54,19 @@ def read_member(tf: tarfile.TarFile, name: str) -> bytes:
 
 def parse_split(raw: bytes, split: str) -> tuple[list[dict], dict]:
     start = time.perf_counter()
+    decode_start = time.perf_counter()
+    lines = raw.decode("utf-8").splitlines()
+    inference_parse_seconds = time.perf_counter() - decode_start
     examples: list[dict] = []
     facts: list[tuple[str, str, str]] = []
     story_id = -1
     question_indices: dict[int, int] = {}
     line_count = 0
-    for line in raw.decode("utf-8").splitlines():
+    for line in lines:
         line_count += 1
         if not line.strip():
             continue
+        input_line_start = time.perf_counter()
         try:
             line_num_text, body = line.split(" ", 1)
             line_num = int(line_num_text)
@@ -71,24 +75,26 @@ def parse_split(raw: bytes, split: str) -> tuple[list[dict], dict]:
         if line_num == 1:
             story_id += 1
             facts = []
-        fields = body.split("\t")
-        text = fields[0].strip()
+        text = body.split("\t", 1)[0].strip()
         if "?" not in text:
             match = FACT_RE.fullmatch(text)
             if not match:
                 raise ValueError(f"{split}: unsupported fact grammar at line {line_count}: {text}")
             facts.append(tuple(x.lower() for x in match.groups()))
+            inference_parse_seconds += time.perf_counter() - input_line_start
             continue
         qmatch = QUESTION_RE.fullmatch(text)
         if not qmatch:
             raise ValueError(f"{split}: unsupported question grammar at line {line_count}: {text}")
+        source, target = (x.lower() for x in qmatch.groups())
+        inference_parse_seconds += time.perf_counter() - input_line_start
+        fields = body.split("\t", 2)
         if len(fields) < 2:
             raise ValueError(f"{split}: question lacks gold answer at line {line_count}")
         raw_answer = fields[1].strip().lower()
         answer = tuple(ANSWER_DIR.get(tok.strip()) for tok in raw_answer.split(",") if tok.strip())
         if any(tok is None for tok in answer):
             raise ValueError(f"{split}: unsupported direction answer at line {line_count}: {raw_answer}")
-        source, target = (x.lower() for x in qmatch.groups())
         question_index = question_indices.get(story_id, 0)
         question_indices[story_id] = question_index + 1
         examples.append({"story_id": story_id, "question_index": question_index,
@@ -96,7 +102,8 @@ def parse_split(raw: bytes, split: str) -> tuple[list[dict], dict]:
                          "gold": list(answer), "source_line": line_count})
     return examples, {"bytes": len(raw), "sha256": sha256_bytes(raw), "lines": line_count,
                       "stories": story_id + 1, "questions": len(examples),
-                      "parse_seconds": time.perf_counter() - start}
+                      "input_parse_seconds": inference_parse_seconds,
+                      "parse_seconds_including_gold": time.perf_counter() - start}
 
 
 def build_graph(facts: list[tuple[str, str, str]]) -> dict[str, list[tuple[str, str]]]:
@@ -240,8 +247,8 @@ def run(out: Path, registered_commit: str) -> dict:
                            "mean_search_ms": 1000 * search_s, "mean_answer_serialization_ms": 1000 * serialize_s,
                            "mean_graph_build_plus_search_ms": 1000 * (graph_s + search_s),
                            "mean_graph_build_search_and_answer_serialization_ms": 1000 * inference_s,
-                           "amortized_parser_ms_per_question": 1000 * valid_meta["parse_seconds"] / len(valid),
-                           "mean_end_to_end_ms": 1000 * (valid_meta["parse_seconds"] / len(valid) + inference_s),
+                           "amortized_parser_ms_per_question": 1000 * valid_meta["input_parse_seconds"] / len(valid),
+                           "mean_end_to_end_ms": 1000 * (valid_meta["input_parse_seconds"] / len(valid) + inference_s),
                            "mean_expansions": sum(expansions[method]) / len(expansions[method]), "failure_examples": failures[method][:50]}
     for ex in valid:
         ex["gold"] = ex["gold"]

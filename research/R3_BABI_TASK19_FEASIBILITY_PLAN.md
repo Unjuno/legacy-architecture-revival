@@ -31,3 +31,7 @@ The first runner invocation read the `qa19_train.txt` member and stopped during 
 ## Timing-field correction (2026-12-04)
 
 The first successful feasibility run achieved the registered 100% accuracy threshold for both methods. During report review, it was found that the field named `mean_graph_plus_search_ms` also included answer serialization. No thresholds or predictions were affected. Rename and separate graph-build, search, answer-serialization, full parsed-input inference, and parser-amortized end-to-end costs in the runner. A new deterministic run will be archived separately; its train/validation hashes and predictions must match the first successful run. This correction follows validation access and is measurement-label-only; test remains closed.
+
+## Input-parser timing correction (2026-12-04)
+
+A further cost audit found that the previous end-to-end field amortized `parse_seconds`, which includes extracting gold answers from the tab-separated evaluation file. Gold-answer parsing is not an inference operation. Split input parsing time into UTF-8 decode, story/fact parsing and query parsing (the deployed input path) versus separate gold-answer parsing (evaluation-only). The preceding run's accuracy/predictions and graph/search component timings are unchanged, but its end-to-end number is not a deployment inference estimate. Repeat deterministically to a new archive and record both timings; only the corrected input-only parser cost may be used in any future end-to-end comparison. Test remains closed.
