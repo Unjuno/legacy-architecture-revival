@@ -1,5 +1,7 @@
 # Evidence register
 
+| [SHRUTI query confirmation scale-up r1](shruti_query_confirmation_20261204_r1/README.md) | 40 synthetic cells; 20,000 query cases; 128 entities; 3-antecedent joins; k=16–1024 | Corrected independent audit passes 40,000 answer/proof rows; operation totals tie; complete-path phase-coded/tuple ratio 1.155 (95% seed-cluster CI 1.082–1.228); query-only interval includes 1 | **QUERY_AUDIT_PASS / FAIL_NARROW_SCREEN** for the registered single-host complete-path criterion. Not source-faithful SHRUTI or broad H3 evidence; initial verifier ID typo preserved |
+
 | [SHRUTI end-to-end multi-argument query screen r1](shruti_end_to_end_query_20261204_r1/README.md) | 50 synthetic theory cells; 5,000 query cases; three-antecedent joins; full and bounded row-capacity runs | Independent exhaustive oracle matches 30,000 answer rows; full-capacity marker and relational operation totals tie; query timing interval crosses 1; load/build/first-query path is slower for marker | **QUERY_AUDIT_PASS / UNCERTAIN_EXPLORATORY**. Timing bootstrap details were not fully preregistered; no confirmatory efficiency or broad H3 claim |
 
 | [SHRUTI `k1 × k2` phase/bank diagnostic r3](shruti_k1_k2_phase_bank_20261204_r3/README.md) | 75 synthetic cells; 5 seeds × `k1={2,4,6}` × `k2={1,2,3,4,6}` | Final verifier passes phase identity, bounded semantics and 105 overflow witnesses; coverage reaches 100% at `k2≥k1` | **PASS** for finite semantics only; no efficiency or H1/H2/H3 claim. r2's runner error and r3's initial audit-format error are preserved |
