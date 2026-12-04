@@ -1,6 +1,6 @@
 # R13 candidate audit: StepGame spatial relation benchmark
 
-Status: **CONDITIONAL CANDIDATE; NO DATA EXAMPLES ACCESSED.** This audit checks source fit and rights before any StepGame dataset records are read. R13 may use the official generator and template source to create new project-owned synthetic worlds; it will not read or redistribute the released train, validation or test files. The test split remains unopened.
+Status: **CONDITIONAL CANDIDATE; NO OFFICIAL DATASET EXAMPLES ACCESSED.** This audit checks source fit and rights. R13 separately generated fresh project-owned train/validation worlds from the pinned templates; their mechanics archive is linked in the H1 plan. No official released train, validation, test, or Hugging Face dataset examples have been read or redistributed, and no test worlds were generated.
 
 ## Primary sources and provenance
 
