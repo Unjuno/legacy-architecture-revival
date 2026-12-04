@@ -37,12 +37,12 @@ def oracle(t):
     return active,passes
 
 def bounded(t,k):
-    active=set(); banks={p:[] for p in t['predicates']}; ignored=[]; duplicate=0
+    active=set(); banks={p:[] for p in t['predicates']}; ignored=[]; duplicate_events=[]
     queue=deque(); joins=0; firings=0
     def insert(atom,source):
-        nonlocal duplicate
         p,e=atom
-        if atom in active: duplicate+=1; return False
+        if atom in active:
+            duplicate_events.append({'atom':list(atom),'source':source}); return False
         if len(banks[p])>=k: ignored.append({'atom':list(atom),'source':source}); return False
         active.add(atom); banks[p].append(e); queue.append(atom); return True
     for ix,f in enumerate(t['facts']): insert(tuple(f),f'fact:{ix}')
@@ -60,7 +60,7 @@ def bounded(t,k):
                     out=(op,val)
                     if out not in active:
                         firings+=1; insert(out,f"rule:{r['id']}")
-    return {'active':active,'banks':banks,'ignored':ignored,'duplicates':duplicate,'joins':joins,'firings':firings}
+    return {'active':active,'banks':banks,'ignored':ignored,'duplicate_events':duplicate_events,'joins':joins,'firings':firings}
 
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def run(out,commit):
@@ -70,16 +70,21 @@ def run(out,commit):
     if out.exists() and any(out.iterdir()): raise FileExistsError(out)
     out.mkdir(parents=True,exist_ok=True); start=time.perf_counter()
     theories=[make(s) for s in SEEDS]; (out/'theories.json').write_text(json.dumps(theories,separators=(',',':'))+'\n')
-    rows=[]; summaries=[]
+    rows=[]; summaries=[]; event_rows=[]
     for t in theories:
         gold,_=oracle(t); seedsum=[]
         for k in KS:
             got=bounded(t,k); correct=sum(((p,e) in got['active'])==((p,e) in gold) for p,e in t['queries'])
+            event_rows.append({'seed':t['seed'],'k':k,'banks':{p:list(got['banks'][p]) for p in PREDS},
+                               'active_atoms':[list(a) for a in sorted(got['active'])],
+                               'ignored_events':got['ignored'],'duplicate_events':got['duplicate_events'],
+                               'join_checks':got['joins'],'rule_firings':got['firings']})
             for qi,(p,e) in enumerate(t['queries']):
                 rows.append({'seed':t['seed'],'k':k,'query_id':qi,'query':[p,e],'oracle':(p,e) in gold,'prediction':(p,e) in got['active']})
-            seedsum.append({'k':k,'answers_correct':correct,'total_queries':len(t['queries']),'active':len(got['active']),'ignored':len(got['ignored']),'duplicates_collapsed':got['duplicates'],'join_checks':got['joins'],'rule_firings':got['firings'],'active_by_predicate':{p:len(got['banks'][p]) for p in PREDS}})
+            seedsum.append({'k':k,'answers_correct':correct,'total_queries':len(t['queries']),'active':len(got['active']),'ignored':len(got['ignored']),'duplicates_collapsed':len(got['duplicate_events']),'join_checks':got['joins'],'rule_firings':got['firings'],'active_by_predicate':{p:len(got['banks'][p]) for p in PREDS}})
         summaries.append({'seed':t['seed'],'rules':len(t['rules']),'facts':len(t['facts']),'queries':len(t['queries']),'oracle_closure_size':len(gold),'k_summaries':seedsum})
     (out/'query_results.jsonl').write_text('\n'.join(json.dumps(x,separators=(',',':')) for x in rows)+'\n')
+    (out/'bank_events.jsonl').write_text('\n'.join(json.dumps(x,separators=(',',':')) for x in event_rows)+'\n')
     summary={'status':'MECHANICS_PASS' if all(x['k_summaries'][-1]['answers_correct']==48 for x in summaries) else 'MECHANICS_FAIL','claim_scope':'finite bank/switch semantics only','h1_h2_h3':False,'seeds':list(SEEDS),'k_values':list(KS),'rows':len(rows),'seed_summaries':summaries,'wall_seconds_descriptive':time.perf_counter()-start,'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'environment':{'python':platform.python_version(),'platform':platform.platform(),'cpu':platform.processor(),'logical_cpus':os.cpu_count()}}
     (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     (out/'environment.json').write_text(json.dumps({'commit':head,'python':platform.python_version(),'source':'project-generated synthetic'},indent=2)+'\n')
