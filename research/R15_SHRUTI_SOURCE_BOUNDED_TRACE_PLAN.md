@@ -40,3 +40,8 @@ Each event row must include: case ID, source citation, tick, pulse interval, nod
 6. Archive negative, invalid and interrupted attempts without overwriting prior results. Update README, results index and next-study decision.
 
 No test split or external model is involved. No performance timings are to be collected or interpreted in R15. After this qualification, proceed to a separately preregistered SHRUTI-inspired H1 representation study or, if the mechanics are underdetermined, document the precise exclusion and continue with the best independently viable historical candidate. The overall Legacy Architecture Revival goal remains active.
+
+
+## Post-run literature addendum
+
+After execution, the cross-source review in [R16](R16_SHRUTI_NODE_TIMING_CROSSCHECK.md) resolved the τ-and pulse-width wording: its output is broad, comparable to period π; R15 simply did not register waveform-width scoring. The frozen R15 protocol and result are unchanged.

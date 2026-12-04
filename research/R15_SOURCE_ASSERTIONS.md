@@ -30,3 +30,8 @@ The report also says integer `π/ω` gives the maximum distinct entities; use a 
 ## R15 implementation gate
 
 Create an independent expected-output function using boolean interval predicates and a separate event simulator using an event queue. They must not import common scheduling functions. The test manifest records each test ID, source assertion IDs, exact parameters, inputs, expected observation, exclusion status and SHA-256. `PASS_SOURCE_BOUNDED_MECHANICS` requires all applicable assertions SA-01 to SA-11 to pass independently; SA-12 is reported as descriptive source context, never exact-node parity. Any unresolvable source ambiguity is `UNCERTAIN`, not filled by an unstated convention.
+
+
+## Post-execution primary-source addendum (2026-12-04)
+
+The v1 table above and manifest v2 remain frozen as used for R15. A later cross-check in [R16](R16_SHRUTI_NODE_TIMING_CROSSCHECK.md) confirms the τ-and output width statement: MS-CIS-90-05 §5.1 says width comparable to π, and the 1992 CogSci short paper says its output width matches its wide temporal-AND input. The R15 decision not to score exact waveform width was correct for its preregistration but is no longer an open literature question. It remains untested in R15. Future protocol versions may score the broad τ-and output under explicit digital assumptions.

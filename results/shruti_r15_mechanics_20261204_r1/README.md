@@ -42,9 +42,9 @@ Attempt 001 is retained unchanged. It also matched 19/19, but its verifier did n
 
 ## Important source ambiguity
 
-High-resolution inspection of MS-CIS-92-05 pp. 2–3 establishes that ρ-btu has period `π` and pulse width `ω`; its phase depends on input phase. The text says τ-and oscillates at the same frequency and requires uninterrupted input for one period. The following line literally states its pulse width equals `π`, followed by footnote 2 introducing τ-or. That width is atypical relative to `ω`; the report's 1992 CogSci version and cited foundational source have not yet been cross-checked. Therefore R15 tests the full-period conjunction proposition but does not score the exact τ-and pulse waveform width. The precise phase transformation is also not numerically recovered. See the [primary-source transcription](../../research/R14_SHRUTI_1992_PULSE_SWITCH_TRANSCRIPTION.md).
+High-resolution inspection of MS-CIS-92-05 pp. 2–3 establishes that ρ-btu has period `π` and pulse width `ω`; its phase depends on input phase. The report says τ-and requires uninterrupted input for one period and emits pulses of width `π`; the superscript 2 is a footnote marker introducing τ-or. R16 cross-checked this reading against the 1992 CogSci paper and Shastri & Ajjanagadde (1990): τ-and pulses are broad, comparable to `π`, consistent with the stated input and output widths. R15 tests the full-period conjunction proposition but did not score its output waveform width. The precise phase transformation is also not numerically recovered. See the [primary-source transcription](../../research/R14_SHRUTI_1992_PULSE_SWITCH_TRANSCRIPTION.md) and [R16 cross-check](../../research/R16_SHRUTI_NODE_TIMING_CROSSCHECK.md).
 
-This source ambiguity and the unreadable screenshot internals make the complete source-fidelity result **UNCERTAIN**, even though all registered operational assertions pass. The result is not a full reproduction of the published circuit simulation and does not support a performance or architectural advantage claim.
+Appendix B's screenshot internals and the exact phase mapping remain unresolved, so complete source fidelity remains **UNCERTAIN**, even though all registered operational assertions pass. The result is not a full reproduction of the published circuit simulation and does not support a performance or architectural advantage claim.
 
 ## Reproduction
 
@@ -71,4 +71,9 @@ The verifier does not import the simulator and independently recomputes expected
 
 ## Next research work
 
-Cross-check the τ-and width statement against the 1992 CogSci paper and cited foundational source before extending waveform-level claims. Continue with source-bounded transition coverage only where semantics are identified; then proceed to a separately preregistered representation study that tests H1 independently. Overall Legacy Architecture Revival remains active.
+The original next step was a primary-source cross-check before extending waveform-level claims. That follow-up is complete in R16 below. Continue with source-bounded transition coverage only where semantics are identified; then proceed to a separately preregistered representation study that tests H1 independently. Overall Legacy Architecture Revival remains active.
+
+
+## Post-run literature addendum
+
+The source wording uncertainty noted at preregistration was resolved after R15 execution by a cross-check of the 1992 CogSci paper and Shastri & Ajjanagadde (1990), archived in [R16](../../research/R16_SHRUTI_NODE_TIMING_CROSSCHECK.md). These sources support broad τ-and output pulses of width comparable to π. R15 did not score waveform width, so the run remains unchanged; future protocol versions may add this behavior. Exact Appendix B node-state reconstruction and ρ-btu phase mapping remain open.
