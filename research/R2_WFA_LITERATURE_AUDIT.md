@@ -1,6 +1,6 @@
 # R2 WFA literature and task-fit audit
 
-Status: **primary-source/data-rights audit recorded; exact mechanics fixture PASS; spectral-learning/performance experiment NOT_RUN** (2026-12-04). This work follows the R1 synthetic surface-to-graph H1 failure but does not close R1 or the overall research goal. The 127-string fixture is archived at [wfa_mechanics_20261204](../results/wfa_mechanics_20261204/README.md).
+Status: **primary-source/data-rights audit recorded; exact scoring and spectral reconstruction fixtures PASS; language-model/performance experiment NOT_RUN** (2026-12-04). This work follows the R1 synthetic surface-to-graph H1 failure but does not close R1 or the overall research goal. The 127-string scoring fixture is archived at [wfa_mechanics_20261204](../results/wfa_mechanics_20261204/README.md); exact Hankel/SVD recovery is archived at [wfa_spectral_reconstruction_20261204](../results/wfa_spectral_reconstruction_20261204/README.md).
 
 ## Primary-source findings
 
@@ -36,7 +36,7 @@ Keep hypotheses independent:
 
 The risks are material: WFA transition storage scales with alphabet size and state count; BPE may shorten sequences while increasing the number of symbol matrices; long-range basis selection may dominate training; the spectral objective may misalign with perplexity; and WikiText-2 is small and Wikipedia-specific. The mechanism may be more efficient only on certain alphabets, ranks, and sequence lengths.
 
-Before a performance run, freeze the dataset version, tokenizer and fit split, state ranks, basis-size procedure, n-gram order/smoothing, teacher size, H/T/D/C/U, statistical unit, stopping rules, and end-to-end cost boundary. The exact WFA evaluation equation now matches an independent path enumeration, but that fixture says nothing about spectral recovery. The next implementation milestone is a minimal Hankel-moment and rank-factorization learner on hand-constructed finite-rank functions, compared with an independent exact solution; only after that should WikiText-2 inputs be downloaded and a language-model protocol registered.
+Before a performance run, freeze the dataset version, tokenizer and fit split, state ranks, basis-size procedure, n-gram order/smoothing, teacher size, H/T/D/C/U, statistical unit, stopping rules, and end-to-end cost boundary. Both exact scoring and one exact Hankel/SVD recovery fixture now pass. These fixtures say nothing about finite-sample spectral estimation or useful NLP quality. The next milestone is to measure spectral rank/basis behavior from finite samples on controlled known WFA distributions, including perturbation and sample-size sweeps, before any WikiText-2 language-model protocol is registered.
 
 ## References
 

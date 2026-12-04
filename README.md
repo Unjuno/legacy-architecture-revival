@@ -34,6 +34,7 @@ The result is consistent with a representation bottleneck in this particular HDC
 - [Research agenda](research/AGENDA.md): hypotheses, historical candidates and next studies.
 - [R2 WFA literature and data-rights audit](research/R2_WFA_LITERATURE_AUDIT.md): primary spectral-learning papers, prior comparison gaps, WikiText-2 candidate rights, and next reproduction milestone.
 - [R2 WFA exact mechanics fixture](results/wfa_mechanics_20261204/README.md): exact agreement between matrix evaluation and independent path sums for 127 strings; spectral learning and performance remain untested.
+- [R2 WFA spectral reconstruction fixture](results/wfa_spectral_reconstruction_20261204/README.md): rank-2 Hankel/SVD reconstruction matches a known WFA across all 127 strings to 3.38×10⁻¹⁴ maximum absolute error; finite-sample learning and performance remain untested.
 - [CLUTRR candidate audit](research/R1_DATASET_CANDIDATE_AUDIT.md): relation-reasoning task fit, split design, license and provenance decision.
 - [CodRED candidate audit](research/R1_CODRED_DATASET_AUDIT.md): a conditional cross-document relation-extraction candidate; its Wikidata predicate labels do not directly implement KODIAK primitive links.
 - [Synthetic relation-task plan](research/R1_SYNTHETIC_RELATION_TASK_PLAN.md): frozen graph-shape protocol; no language or real-data claims.

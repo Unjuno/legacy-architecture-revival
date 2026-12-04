@@ -1,6 +1,6 @@
 # R2 exact spectral WFA reconstruction fixture
 
-Status: **registered before implementation/Hankel observations; NOT_RUN** (2026-12-04). This extends the exact scoring fixture to the spectral reconstruction equations; it remains a mechanics test, not an empirical learning result.
+Status: **executed 2026-12-04; PASS**. Numerical rank was 2 and maximum absolute error was 3.38×10⁻¹⁴ over 127 strings. This extends the exact scoring fixture to spectral reconstruction equations; it remains a mechanics test, not an empirical learning result. The pre-implementation registration is preserved in Git history.
 
 ## H/T/D/C/U
 
