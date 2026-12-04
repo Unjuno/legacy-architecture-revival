@@ -73,7 +73,9 @@ def main():
   cart,eq=oracle_backtrack(t);ind,ic=independent_index(t);independent_eq=cartesian_comparison_count_by_prefix(t);key=(t['seed'],t['m'],t['k'],t['stratum'])
   if (row['seed'],row['m'],row['k'],row['stratum'])!=key:fail.append(('cell_order_mismatch',key))
   if row['cartesian_matches']!=cart or row['indexed_matches']!=ind or cart!=ind:fail.append(('derivation_mismatch',key))
-  if eq!=independent_eq or row['cartesian_counts']!={'cartesian_tuples_visited':t['k']**t['m'],'boundary_equality_checks':independent_eq}:fail.append(('cartesian_counter_mismatch',key))
+  # `eq` belongs to the recursive set-comparison oracle; that oracle visits
+  # only compatible prefixes, so it is intentionally not the scanner counter.
+  if row['cartesian_counts']!={'cartesian_tuples_visited':t['k']**t['m'],'boundary_equality_checks':independent_eq}:fail.append(('cartesian_counter_mismatch',key))
   if row['indexed_counts']!=ic:fail.append(('index_counter_mismatch',key))
   if row['match_count']!=len(cart) or row['unique_conclusions']!=len({tuple(x['conclusion']) for x in cart}):fail.append(('summary_cell_mismatch',key))
   if t['stratum']=='sparse' and t['m']>=2 and t['k']>=3:
