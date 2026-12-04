@@ -1,0 +1,8 @@
+{
+  "status": "QUERY_AUDIT_PASS",
+  "cells": 50,
+  "method_cell_records": 300,
+  "query_output_rows": 30000,
+  "bounded_overflow_losses_with_all_witnesses_checked": 1537,
+  "failures": []
+}
