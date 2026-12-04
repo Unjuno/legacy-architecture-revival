@@ -1,0 +1,21 @@
+{
+  "B_accuracy": 0.38686309620706494,
+  "C_accuracy": 0.6908405230886103,
+  "C_minus_B": 0.3039774268815454,
+  "analysis": "validation-only; no model selection, test access, or threshold change",
+  "bootstrap": "10,000 story-cluster resamples; query counts pooled within sampled stories; fixed 3 seeds; Python random.Random",
+  "candidate_gate_C_ge_0_85": false,
+  "ci95_percentile": [
+    0.2792235957492951,
+    0.32887189292543023
+  ],
+  "rng_seed": 2026120404,
+  "scope": "Validation diagnostic conditional on the three fitted seeds; not confirmatory H1.",
+  "seeds": [
+    17,
+    23,
+    41
+  ],
+  "stories": 400,
+  "test_generated_or_accessed": false
+}
