@@ -28,6 +28,10 @@ Runner and independent verifier are frozen at code commit `050acd286b66b72ba4b7f
 
 The frozen runner successfully fit and serialized the two decision-tree candidates (10 fold models), then raised `KeyError: 'candidate'` while collecting candidate summaries because the prior candidate-summary record does not contain that key. It emitted no OOF prediction file, no adequacy score, and no verifier input. Only the training member had been extracted. Preserve the partial model files and failure record at r1 as **NOT_RUN / IMPLEMENTATION_ERROR**; do not infer any model accuracy. Patch the summary filter with a key-safe predicate and run the corrected implementation under a new frozen source commit and output directory `results/babi_task19_tree_adequacy_20261204_r2/`. Validation/test members remain unopened.
 
+## Corrected source binding before fitting (2026-12-04)
+
+The implementation filter fix is frozen at `1f3f641473b38f20d09c3afaef6f23fd981330fa`. Run the corrected train-only OOF study at `results/babi_task19_tree_adequacy_20261204_r2/` from a clean detached checkout of this exact commit. r1 remains an immutable implementation-error record; no metrics or predictions from it count toward the registered gate.
+
 ## Second invocation resource amendment (2026-12-04)
 
 The corrected r2 runner completed and saved five depth-16 tree models (about 0.21 MB each), five unrestricted tree models (about 1.4 MB each), then five 256-tree ExtraTrees fold models (about 502 MB each). At 2.4 GB of output, execution was interrupted before any OOF predictions, candidate summary, accuracy, or verifier input had been written. These are storage observations only; r2 is **NOT_RUN / RESOURCE_LIMIT**, with no model-quality result. The official validation/test members remained unopened. The partial model file hashes and sizes are recorded in the r2 attempt manifest; bulky, unusable partial models were removed after recording those hashes to avoid committing 2.4 GB of models that have no associated OOF evaluation.
