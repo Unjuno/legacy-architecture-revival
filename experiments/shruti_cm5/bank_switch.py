@@ -31,7 +31,7 @@ def oracle(t):
                 for y in t['entities']:
                     env={lv:x,rv:y}
                     if (lp,x) in active and (rp,y) in active:
-                        val=env[ov[1:]] if ov.startswith('?') else ov
+                        val=env[ov] if ov.startswith('?') else ov
                         z=(op,val)
                         if z not in active: active.add(z); changed=True
     return active,passes
@@ -56,7 +56,7 @@ def bounded(t,k):
                 for y in t['entities']:
                     joins+=1
                     if (lp,x) not in active or (rp,y) not in active: continue
-                    env={lv:x,rv:y}; val=env[ov[1:]] if ov.startswith('?') else ov
+                    env={lv:x,rv:y}; val=env[ov] if ov.startswith('?') else ov
                     out=(op,val)
                     if out not in active:
                         firings+=1; insert(out,f"rule:{r['id']}")
