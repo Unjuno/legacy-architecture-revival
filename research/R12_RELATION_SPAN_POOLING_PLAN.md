@@ -1,6 +1,6 @@
 # R12: relation-span pooling for fixed symbolic path reasoning
 
-Status: **PREREGISTERED; NOT_RUN.** R12 follows the R11b validation screen, where structured cue training improved B by 30.40 pp but reached only 69.08% exact path accuracy. R12 tests one distinct representation hypothesis: pool contextual encoder states only over the relation cue span, instead of the first ([CLS]) token. The graph builder and BFS executor remain fixed. No R10/R11 validation or test records are reused.
+Status: **VALIDATION_CANDIDATE_FAIL; TEST NOT GENERATED.** R12 follows the R11b validation screen, where structured cue training improved B by 30.40 pp but reached only 69.08% exact path accuracy. R12 tests one distinct representation hypothesis: pool contextual encoder states only over the relation cue span, instead of the first ([CLS]) token. The graph builder and BFS executor remain fixed. No R10/R11 validation or test records are reused.
 
 ## Question and source basis
 
@@ -56,4 +56,4 @@ All placeholders are rendered with distinct entity names and lower-case directio
 
 Before data generation, commit the generator, mechanics verifier, span-offset tests as deterministic fixtures, train/validation-only runner, independent prediction verifier and environment capture. The candidate runner accepts only fixed train/validation archives and rejects other seeds/counts. It must assert a clean full registered commit and refuse overwrite. Independent verifier re-encodes the validation facts with the pinned local model, reloads both heads, recomputes B/C relations and every A/B/C/O query answer, checks O and hashes, and reports each mismatch. Save raw outputs, all attempts, model heads, environment, offline feature extraction/fitting times and checksums. Any output-verifier failure invalidates the model result and blocks test generation. No paid API or external compute.
 
-R10 and R11 test records remain permanently ungenerated. Do not tune their viewed validation examples. R12 test is also withheld unless its own frozen validation gate passes.
+R10 and R11 test records remain permanently ungenerated. Do not tune their viewed validation examples. R12 validation reports 81.83% SPAN and 55.96% CLS exact path accuracy, difference +25.87 pp (95% story-bootstrap CI +22.50 to +29.07); O=100% and the independent output verifier reports zero errors. The fixed 85% candidate gate fails by 3.17 pp. The R12 test remains ungenerated and H1 confirmatory is NOT_RUN; H2/H3 are NOT_TESTED. Preserve this as a validation-only representation result, not a final H1 confirmation. See [`results/r12_feasibility_20261204_r1/`](../results/r12_feasibility_20261204_r1/README.md). Do not tune the viewed validation set. The overall research objective remains active.
