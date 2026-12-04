@@ -24,7 +24,7 @@ EXPECTED_ARCHIVE_SHA256 = "0364ebde659f14d11bc21744516c5ec49d3d06cb692733f666807
 TRAIN_MEMBER = "tasks_1-20_v1-2/en-valid-10k/qa19_train.txt"
 VALID_MEMBER = "tasks_1-20_v1-2/en-valid-10k/qa19_valid.txt"
 FACT_RE = re.compile(r"^The (\w+) is (north|south|east|west) of the (\w+)\.$")
-QUESTION_RE = re.compile(r"^How do you go from (\w+) to (\w+)\?$", re.IGNORECASE)
+QUESTION_RE = re.compile(r"^How do you go from (?:the )?(\w+) to (?:the )?(\w+)\?$", re.IGNORECASE)
 OPPOSITE = {"north": "south", "south": "north", "east": "west", "west": "east"}
 ANSWER_DIR = {"n": "north", "s": "south", "e": "east", "w": "west",
               "north": "north", "south": "south", "east": "east", "west": "west"}
