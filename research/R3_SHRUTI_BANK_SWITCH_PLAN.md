@@ -46,3 +46,8 @@ The event-ledger runner is frozen at source commit `f268f65c69772fb7fd728274e22c
 ## Derivation-ledger completeness correction (2026-12-04)
 
 The r2 ledger saves final banks, ignored activation identities and duplicate-collapse identities, but stores only the successful rule-firing count, not the registered ground derivation set. Therefore r2 cannot meet the full verifier gate and must be labeled **UNCERTAIN / INCOMPLETE_ARCHIVE**. Preserve r2 unchanged. Before another run, amend the ledger to store every successful firing as `(rule_id, left_ground_atom, right_ground_atom, consequent_ground_atom)` in FIFO processing order, then freeze a new runner commit and use a new run directory. The independent verifier must compare the full ordered firing sequence.
+
+
+## Complete derivation-ledger rerun preregistration (2026-12-04)
+
+Rerun the unchanged fixed theories, seeds, k values, query set, FIFO bank policy and scoring. Add the full ordered successful ground firing sequence to each per-seed/k event row: rule ID, left ground atom, right ground atom, and consequent ground atom. Archive under `results/shruti_bank_switch_20261204_r3/`; do not overwrite r1 or r2. A separately coded verifier will replay each bank queue and compare complete banks, ignored events, duplicate events, firing sequence, join counts, all query predictions and full-capacity closure. H: runner ledger matches the independent bounded model exactly, and k=8 matches the unbounded closure. D: `BANK_AUDIT_PASS` only on complete event parity and checksums; otherwise `BANK_AUDIT_FAIL` and preserve counterexamples. This resolves the missing r2 artifact field, but remains a toy-mechanics test, not H1/H2/H3 or speed evidence. No outputs from r3 have been inspected.

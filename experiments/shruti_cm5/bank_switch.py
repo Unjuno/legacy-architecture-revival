@@ -37,7 +37,7 @@ def oracle(t):
     return active,passes
 
 def bounded(t,k):
-    active=set(); banks={p:[] for p in t['predicates']}; ignored=[]; duplicate_events=[]
+    active=set(); banks={p:[] for p in t['predicates']}; ignored=[]; duplicate_events=[]; firing_events=[]
     queue=deque(); joins=0; firings=0
     def insert(atom,source):
         p,e=atom
@@ -59,8 +59,8 @@ def bounded(t,k):
                     env={lv:x,rv:y}; val=env[ov] if ov.startswith('?') else ov
                     out=(op,val)
                     if out not in active:
-                        firings+=1; insert(out,f"rule:{r['id']}")
-    return {'active':active,'banks':banks,'ignored':ignored,'duplicate_events':duplicate_events,'joins':joins,'firings':firings}
+                        firings+=1; firing_events.append({'rule_id':r['id'],'left_atom':[lp,x],'right_atom':[rp,y],'consequent_atom':list(out)}); insert(out,f"rule:{r['id']}")
+    return {'active':active,'banks':banks,'ignored':ignored,'duplicate_events':duplicate_events,'firing_events':firing_events,'joins':joins,'firings':firings}
 
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def run(out,commit):
@@ -77,7 +77,7 @@ def run(out,commit):
             got=bounded(t,k); correct=sum(((p,e) in got['active'])==((p,e) in gold) for p,e in t['queries'])
             event_rows.append({'seed':t['seed'],'k':k,'banks':{p:list(got['banks'][p]) for p in PREDS},
                                'active_atoms':[list(a) for a in sorted(got['active'])],
-                               'ignored_events':got['ignored'],'duplicate_events':got['duplicate_events'],
+                               'ignored_events':got['ignored'],'duplicate_events':got['duplicate_events'],'firing_events':got['firing_events'],
                                'join_checks':got['joins'],'rule_firings':got['firings']})
             for qi,(p,e) in enumerate(t['queries']):
                 rows.append({'seed':t['seed'],'k':k,'query_id':qi,'query':[p,e],'oracle':(p,e) in gold,'prediction':(p,e) in got['active']})
