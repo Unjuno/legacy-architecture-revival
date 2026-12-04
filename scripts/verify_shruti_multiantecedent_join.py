@@ -49,8 +49,20 @@ def independent_index(t):
   prefixes=expanded
  results=[{'banks':list(ids),'conclusion':[start,last]} for start,last,ids in prefixes]
  return results,{'index_probes':probes,'matching_bucket_rows_visited':matches,'partial_extensions':extensions,'antecedent_index_build_rows':sum(len(x) for x in t['tables'][1:])}
+def cartesian_comparison_count_by_prefix(t):
+ # At boundary i, each already-compatible prefix is paired with every
+ # Cartesian completion of the remaining tables; count those comparisons
+ # without enumerating full m-way tuples.
+ prefixes=[(r['values'][0],r['values'][1]) for r in t['tables'][0]];checks=0
+ for i in range(t['m']-1):
+  checks+=len(prefixes)*(t['k']**(t['m']-i-1));expanded=[]
+  for start,last in prefixes:
+   for row in t['tables'][i+1]:
+    if last==row['values'][0]:expanded.append((start,row['values'][1]))
+  prefixes=expanded
+ return checks
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--run',type=Path,required=True);a=ap.parse_args();root=a.run
+ ap=argparse.ArgumentParser();ap.add_argument('--run',type=Path,required=True);ap.add_argument('--output',default='verification.json');a=ap.parse_args();root=a.run
  theories=json.loads((root/'theories.json').read_text());expected=[regenerate(s,m,k,z) for s in SEEDS for m in MS for k in KS for z in STRATA]
  fail=[]
  if theories!=expected:fail.append(('input_regeneration_mismatch',))
@@ -58,10 +70,10 @@ def main():
  if len(cells)!=150 or summary.get('cells')!=150:fail.append(('cell_count_mismatch',len(cells),summary.get('cells')))
  sparse_pass=dense_pass=0
  for t,row in zip(expected,cells):
-  cart,eq=oracle_backtrack(t);ind,ic=independent_index(t);key=(t['seed'],t['m'],t['k'],t['stratum'])
+  cart,eq=oracle_backtrack(t);ind,ic=independent_index(t);independent_eq=cartesian_comparison_count_by_prefix(t);key=(t['seed'],t['m'],t['k'],t['stratum'])
   if (row['seed'],row['m'],row['k'],row['stratum'])!=key:fail.append(('cell_order_mismatch',key))
   if row['cartesian_matches']!=cart or row['indexed_matches']!=ind or cart!=ind:fail.append(('derivation_mismatch',key))
-  if row['cartesian_counts']!={'cartesian_tuples_visited':t['k']**t['m'],'boundary_equality_checks':eq}:fail.append(('cartesian_counter_mismatch',key))
+  if eq!=independent_eq or row['cartesian_counts']!={'cartesian_tuples_visited':t['k']**t['m'],'boundary_equality_checks':independent_eq}:fail.append(('cartesian_counter_mismatch',key))
   if row['indexed_counts']!=ic:fail.append(('index_counter_mismatch',key))
   if row['match_count']!=len(cart) or row['unique_conclusions']!=len({tuple(x['conclusion']) for x in cart}):fail.append(('summary_cell_mismatch',key))
   if t['stratum']=='sparse' and t['m']>=2 and t['k']>=3:
@@ -74,5 +86,5 @@ def main():
  sparse_total=len(SEEDS)*len(MS)*3;dense_total=len(SEEDS)*len(MS)*len(KS)
  operation='JOIN_OPERATION_PASS' if sparse_pass==sparse_total and dense_pass==dense_total else 'JOIN_OPERATION_FAIL'
  result={'status':'MATCH_AUDIT_PASS' if not fail else 'MATCH_AUDIT_FAIL','operation_gate':operation,'sparse_cells_passed':sparse_pass,'sparse_cells_registered':sparse_total,'dense_cells_passed':dense_pass,'dense_cells_registered':dense_total,'verified_cells':len(cells),'checksums':hashes,'failure_count':len(fail),'first_failures':fail[:20]}
- (root/'verification.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2));raise SystemExit(bool(fail))
+ (root/a.output).write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2));raise SystemExit(bool(fail))
 if __name__=='__main__':main()

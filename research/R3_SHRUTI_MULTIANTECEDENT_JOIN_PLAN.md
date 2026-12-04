@@ -21,3 +21,7 @@ Freeze runner and independent verifier in a clean commit before execution. Save 
 ## Frozen implementation binding
 
 Runner and independent verifier are frozen at clean source commit `5bff5a6ee0f4be7e545d130ac5a2ea89f9b93a86`. Run only from a detached checkout of this exact commit into a new empty r1 results directory. No cell outputs or match counts have been inspected. Apply the 45-cell sparse and 75-cell dense operation gates exactly as registered above.
+
+## r1 verifier correction
+
+The original r1 audit record `verification.json` reports 80 Cartesian equality-counter mismatches, although all derivation sets, operation gates and raw hashes matched. Review found the independent verifier used a compatible-prefix traversal count for the brute-force comparator; it therefore counted only comparisons along successful prefixes, whereas the brute-force code tests every full Cartesian completion until the first mismatch. For boundary i, the correct independent count is `number_of_compatible_prefixes_through_i × k^(m-i-1)`. Preserve the original failed audit record. A corrected verifier computes the count from prefix cardinalities, saves to `verification_corrected.json`, and re-audits the immutable r1 inputs/outputs without refitting, changing inputs, or changing any criterion. This is an audit-code correction only.
