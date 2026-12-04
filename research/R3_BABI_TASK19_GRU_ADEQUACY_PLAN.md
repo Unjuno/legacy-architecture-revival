@@ -18,3 +18,7 @@ Before fitting, commit this plan, the runner, an independent prediction verifier
 ## Decision record
 
 No model has been fitted and no test data have been accessed as of registration. Prior sparse-feature MLP (36.7% mean validation, with a 45.6% one-time width expansion) and tree/forest (20.86% best grouped OOF) failures remain separate evidence and are not pooled with this GRU screen.
+
+## Import-path amendment after launcher failure (2026-12-04)
+
+The first invocation failed before entering `run()` because Python placed `experiments/babi_task19` but not the repository root on `sys.path`; importing the shared feasibility parser raised `ModuleNotFoundError: No module named 'experiments'`. The command did not open or hash the dataset, create a result directory, fit a model, or access test data. The failed invocation is preserved in `results/babi_task19_gru_adequacy_20261204_r1_launcher_failure/`. The runner and verifier now add the repository root based on their own file location. No task, data, architecture, hyperparameter, threshold, or analysis rule changed. Retry from a new clean commit and a fresh empty results directory.

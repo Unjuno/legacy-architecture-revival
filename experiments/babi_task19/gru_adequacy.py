@@ -2,7 +2,7 @@
 """Train-only/validation-only attention-free GRU adequacy screen for bAbI Task 19."""
 from __future__ import annotations
 
-import argparse, hashlib, json, os, platform, random, resource, subprocess, tarfile, time
+import argparse, hashlib, json, os, platform, random, resource, subprocess, sys, tarfile, time
 from pathlib import Path
 
 for key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
@@ -12,6 +12,7 @@ import torch
 from torch import nn
 from torch.nn.utils.rnn import pad_sequence
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from experiments.babi_task19.feasibility import ARCHIVE, EXPECTED_ARCHIVE_SHA256, TRAIN_MEMBER, VALID_MEMBER, parse_split, read_member, build_graph, bfs, marker_propagation, cpu_model
 
 WIDTHS = (64, 128, 256)

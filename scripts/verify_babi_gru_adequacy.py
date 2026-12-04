@@ -2,12 +2,13 @@
 """Independent inference and archive audit for the Task 19 GRU adequacy screen."""
 from __future__ import annotations
 
-import argparse, hashlib, json, random, tarfile
+import argparse, hashlib, json, random, sys, tarfile
 from pathlib import Path
 import torch
 from torch import nn
 from torch.nn.utils.rnn import pad_sequence
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from experiments.babi_task19.feasibility import ARCHIVE, EXPECTED_ARCHIVE_SHA256, TRAIN_MEMBER, VALID_MEMBER, parse_split, read_member
 
 DIRECTIONS=("north","south","east","west"); BOS="<BOS>"
