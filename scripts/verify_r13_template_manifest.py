@@ -41,6 +41,16 @@ def get_original_pools():
             ):
                 result[fn.name] = ast.literal_eval(node.value)
                 break
+        if fn.name in EXPECTED_SUBSTITUTIONS:
+            expression = next(n for n in fn.body if isinstance(n, ast.Return)).value
+            actual = {}
+            while isinstance(expression, ast.Call) and isinstance(expression.func, ast.Attribute):
+                if expression.func.attr != 'replace':
+                    break
+                placeholder, argument = expression.args
+                actual[argument.id] = placeholder.value
+                expression = expression.func.value
+            assert (actual['object_1'], actual['object_2']) == EXPECTED_SUBSTITUTIONS[fn.name]
     return result
 
 

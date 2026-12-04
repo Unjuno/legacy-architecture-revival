@@ -1,6 +1,6 @@
 # R13: StepGame-style relation extraction into a fixed spatial executor
 
-Status: **PREREGISTERED DESIGN; PREFLIGHT REVISION REQUIRED; NOT_RUN.** The candidate rights/source audit is in [`R13_STEPGAME_CANDIDATE_AUDIT.md`](R13_STEPGAME_CANDIDATE_AUDIT.md). R13 generates new project data from the pinned official StepGame template source; it does not read any official released dataset split or R10–R12 examples. H2, H3 and historical causation remain separate. Source inspection found eight helper-local candidate arrays (214 strings total), inconsistent `AA`/`BB` substitution orders, and seven entries with direction/argument contradictions that are excluded from R13 relation supervision. Retain a complete source inventory with those exclusions marked. Assign stable `(helper, original_index)` IDs to the remaining 207 candidates and write an explicit disjoint per-pool split manifest before sampling. Exact duplicate normalized strings must be in the same partition. Each generated sentence must include the ordered target/reference entity pair and be independently checked against the helper's actual substitution semantics. No examples or model fitting until this preflight manifest/verifier passes.
+Status: **PREREGISTERED; TEMPLATE PREFLIGHT PASS; MECHANICS NOT_RUN.** The candidate rights/source audit is in [`R13_STEPGAME_CANDIDATE_AUDIT.md`](R13_STEPGAME_CANDIDATE_AUDIT.md). R13 generates new project data from the pinned official StepGame template source; it does not read any official released dataset split or R10–R12 examples. H2, H3 and historical causation remain separate. Source inspection found eight helper-local candidate arrays (214 strings total), inconsistent `AA`/`BB` substitution orders, and seven entries with direction/argument contradictions that are excluded from R13 relation supervision. A complete source inventory and independently audited stable `(helper, original_index)` partition now cover the remaining 207 candidates. Exact duplicate normalized strings share a partition. The train/validation-only generator and independent geometry/text verifier are implemented; commit them before generating examples. No R13 examples or models have been run yet.
 
 ## Primary source and bounded task
 
@@ -28,5 +28,16 @@ This R13 cycle tests clean chain stories across eight spatial relation classes a
 ## Split manifest and reproduction contract
 
 Before generation, commit the attributed source snapshot, exact complete template inventory with seven predeclared exclusions, per-pool template-ID partition, generator, independent mechanics verifier, train/validation-only runner, model-output verifier, tokenizer/checkpoint digests and environment capture. Keep official source code and generated samples distinct; do not call the original generator in a way that writes official-like split files. The pretest runner has no test-path option, checks a clean full commit SHA, refuses overwrites, and only reads train/validation members. The test coordinator is a separate later commit and may run only after the frozen candidate gate passes. Store all relation labels, exact generated sentences, template IDs, ordered entity pairs, coordinates, questions, oracle labels, hashes, attempts, heads, per-query predictions, offline fit costs and checksums. Independent audit reconstructs all geometry, text-direction associations, model predictions, route outputs and statistics. O must pass before any quality gate is considered.
+
+After the generator/verifier commit, the mechanics-only run commands are:
+
+```sh
+python scripts/generate_r13_worlds.py --split train --output results/r13_generated_mechanics_20261204_r1/train
+python scripts/generate_r13_worlds.py --split validation --output results/r13_generated_mechanics_20261204_r1/validation
+python scripts/verify_r13_worlds.py --input results/r13_generated_mechanics_20261204_r1/train
+python scripts/verify_r13_worlds.py --input results/r13_generated_mechanics_20261204_r1/validation
+```
+
+The CLI has no test option; the reserved test template IDs are only a manifest partition at this stage.
 
 If this candidate fails, preserve all results and switch mechanisms/tasks. Do not access the official StepGame test split, R10/R11/R12 test sets, or tune a viewed validation set.
