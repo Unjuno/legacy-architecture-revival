@@ -42,7 +42,7 @@ This bibliography is a starting point, not a completed literature review. Record
 |---|---|---|
 | R0 | HDC digits pilot; audit, reproduce, match inference backends | Exact reproduction PASS on fixed split: all A–G predictions and metrics match; narrow result continues to favor MLP size/latency on digits; confirmation on a new split pending |
 | R1 | Marker passing and learned knowledge extraction | Synthetic graph-quality screen PASS narrowly; shallow-tree H3-synthetic FAIL; HotpotQA title retrieval UNCERTAIN and slower; new synthetic surface-to-graph H1 screen FAIL (B−A target gain 0.0 pp, 95% CI [0,0], all positives missed); post-hoc full-cue rule reaches 100%, exposing weak A cue coverage; runtime unmeasured; real-data H1, H2, broad H3 and historical causation unresolved |
-| R2 | WFA and state representation extraction | Exact scoring/reconstruction fixtures PASS; finite-sample unconstrained WFA L1 convergence PASS narrowly but scores are often negative; fresh-stream square-root QWA probability-validity study FAIL (0/20 convergent fits); text quality, H1/H2/H3, and efficiency NOT_RUN |
+| R2 | WFA and state representation extraction | Exact scoring/reconstruction fixtures PASS; signed WFA L1 convergence PASS narrowly but scores are often negative; fresh-stream square-root QWA FAIL (0/20 convergent); direct stochastic-WFA Baum–Welch finite-sample study PASS narrowly; text quality, H1/H2/H3, and efficiency NOT_RUN |
 | R3 | HDC/HRR for associative memory, binding and incremental knowledge | Planned |
 | R4 | Cross-method comparison, scaling, OOD and resource measurements | Planned |
 

@@ -154,7 +154,7 @@ def main():
              "peak_rss_kib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,"cpu_model":next((x.split(":",1)[1].strip() for x in Path("/proc/cpuinfo").read_text().splitlines() if x.startswith("model name")),platform.processor()),
              "python":sys.version,"numpy":np.__version__,"exposed_cpu_count":os.cpu_count(),"thread_env":{k:os.getenv(k) for k in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS")}}
     (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
-    manifest={"protocol_commit":"PENDING","source":{"pi":PI_SRC.tolist(),"beta":BETA_SRC.tolist(),"transitions":{k:v.tolist() for k,v in A_SRC.items()}},"seeds":SEEDS,"sample_sizes":SIZES,
+    manifest={"protocol_commit":"5b5669a","source":{"pi":PI_SRC.tolist(),"beta":BETA_SRC.tolist(),"transitions":{k:v.tolist() for k,v in A_SRC.items()}},"seeds":SEEDS,"sample_sizes":SIZES,
               "training_sequences_sha256":sha(out/"training_sequences.jsonl"),"predictions_sha256":sha(out/"predictions.jsonl"),"fit_metrics_sha256":sha(out/"fit_metrics.jsonl"),"likelihood_traces_sha256":sha(out/"likelihood_traces.jsonl"),"script_sha256":sha(Path(__file__))}
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
     print(json.dumps({k:summary[k] for k in ("status","mean_normalized_l1_error","relative_reduction","paired_bootstrap_95_ci","mean_curve_nonincreasing","all_probability_validity_checks_pass","wall_seconds","peak_rss_kib")},indent=2))
