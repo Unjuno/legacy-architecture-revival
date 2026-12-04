@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "scope": "finite synthetic semantics only",
+  "gates": {
+    "phase_identity": "PHASE_IDENTITY_PASS",
+    "bounded_reference_parity": "BANK_SEMANTICS_PASS",
+    "capacity_loss_witnesses": "PASS"
+  },
+  "audit": {
+    "rows": 75,
+    "phase_cells_checked": 75,
+    "bounded_cells_checked": 75,
+    "capacity_loss_witnesses_checked": 105,
+    "failures": 0
+  },
+  "exact_answer_coverage_by_k1_k2": {
+    "k1=2": {"k2=1": "5/10", "k2=2": "10/10", "k2=3": "10/10", "k2=4": "10/10", "k2=6": "10/10"},
+    "k1=4": {"k2=1": "5/20", "k2=2": "10/20", "k2=3": "15/20", "k2=4": "20/20", "k2=6": "20/20"},
+    "k1=6": {"k2=1": "5/30", "k2=2": "10/30", "k2=3": "15/30", "k2=4": "20/30", "k2=6": "30/30"}
+  },
+  "interpretation": "On this constructed workload, bounded answer coverage is k2/k1 below capacity and complete at k2>=k1. This follows from the generator and FIFO semantics and is not a general SHRUTI result.",
+  "not_tested": ["runtime advantage", "hardware behavior", "H1", "H2", "H3", "historical causation"]
+}

@@ -1,0 +1,10 @@
+{
+  "status": "PHASE_IDENTITY_PASS",
+  "bounded_status": "BANK_SEMANTICS_PASS",
+  "capacity_explanation_status": "PASS",
+  "rows": 75,
+  "phase_cells_checked": 75,
+  "bounded_cells_checked": 75,
+  "capacity_loss_witnesses_checked": 105,
+  "failures": []
+}

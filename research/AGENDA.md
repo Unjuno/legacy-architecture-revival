@@ -95,6 +95,8 @@ The first KB-scaling run meets the operation-count gate but is **UNCERTAIN / INC
 
 The KB-scaling operation gate now passes on r2, but its measured route starts from in-memory theories rather than reading saved inputs. Preserve r2 as operation-count evidence, and complete the registered end-to-end cost boundary in r3 by measuring JSON serialization, file read/parse, indexing, closure, query and whole-suite memory separately. Do not use the unindexed scan as evidence of a neural architecture win.
 
+The SHRUTI `k1 × k2` phase/bank diagnostic r3 passes its finite registered gates after preserving two runner failures and one verifier serialization mismatch. `k1` phase identity and `k2` bounded bank overflow are separately audited; full answer coverage occurs at `k2≥k1` in this deliberately complete synthetic seed workload. Next, preregister an end-to-end multi-argument query workload with argument-position bindings, duplicate derivations and bounded predicate banks, then compare against a competent indexed relational baseline. Keep correctness, H1, H2, H3 and historical causation as separate claims; report full setup/query path costs and do not infer speed from operation counts.
+
 
 The r3 KB-scaling run completes the saved-input path and passes the narrow operation-count gate. Its result supports predicate-index/query-direction behavior for synthetic disjoint distractors but includes no learned representation, tuned Datalog comparison or CM-5 SPMD. Next compare to a competent optimized lightweight symbolic baseline, then attach modern knowledge construction to a licensed real task. H1, H2 and final H3 remain open.
 
