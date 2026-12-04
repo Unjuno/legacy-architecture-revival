@@ -58,12 +58,12 @@ def owner_map(kb,partitions,mapping):
 def run_query(kb,owners,query,partitions):
     by_conseq=defaultdict(list)
     for rid,r in enumerate(kb['rules']):by_conseq[r['consequent']].append((rid,r['antecedent']))
-    facts={tuple(x) for x in kb['facts']};work=[0]*partitions;messages=0;visits=0;checks=0;seen=set()
+    facts={tuple(x) for x in kb['facts']};work=[0]*partitions;messages=0;visits=0;checks=0;best_depth={}
     def visit(pred,entity,depth):
         nonlocal messages,visits,checks
         key=(pred,entity)
-        if key in seen:return False
-        seen.add(key);visits+=1;work[owners[pred]]+=1
+        if key in best_depth and best_depth[key]<=depth:return False
+        best_depth[key]=depth;visits+=1;work[owners[pred]]+=1
         if (pred,entity) in facts:return True
         if depth>=kb['max_depth']:return False
         for _,antecedent in by_conseq[pred]:

@@ -21,3 +21,17 @@ Implement a standalone generator/runner and an independently coded verifier. Fre
 ## Frozen runner binding before execution
 
 Runner and independent verifier are frozen at clean commit `3ffa66ca1e25fb23cb65086af110f5818534e1ff`. Run only from a clean detached checkout of this exact commit and a new empty r1 output directory. No experimental rows have been inspected. The decision gate remains the paired 60/60 tradeoff check defined above.
+
+## r1 independent-audit failure and correction (2026-12-04)
+
+The first frozen r1 run saved 92,160 query/mapping records. The independent verifier found 819 depth-limited answer mismatches against an independently computed bottom-up closure; all four raw-file checksums matched. The placement tradeoff arithmetic happened to pass in all 60 cells, but it is **not accepted** because the query trace was not semantically adequate. The bug was global visited-state suppression: a predicate/entity pair first reached along a deeper route could be skipped when later reached by a shallower route, incorrectly losing answers within depth 8. Preserve r1 unchanged as **MAPPING_AUDIT_FAIL / IMPLEMENTATION_ERROR** and do not use its message/work values to support the registered tradeoff.
+
+Before a fresh run, amend traversal to retain the minimum query depth seen for each `(predicate, entity)` and revisit it if a shallower route arrives. This preserves duplicate-state suppression while permitting depth improvement. The independent verifier also checks the answer against a separate bounded bottom-up closure. Keep all 20 seeds, mappings, partition counts, depth limit, and the original 60/60 decision gate unchanged. Use `results/shruti_cm5_mapping_cost_20261204_r2/`; r1 remains immutable. The fix is driven by the archived verifier counterexample and changes no task data or threshold.
+
+### Corrected runner binding
+
+The depth-improvement correction and independent bottom-up closure audit are frozen at clean source commit `da6a41e28228794dad2b78f335f903e2c2ee6baa`. Run only from a detached checkout of this exact commit to the new r2 directory. The outcome had not been inspected when this binding was frozen. The pass gate remains 60/60 paired seed/partition cells.
+
+## r2 result
+
+The corrected r2 runner produced 92,160 query traces. The independent audit regenerated the 20 input theories, recomputed all bounded answers/traces and summaries, checked the bounded bottom-up closure, and verified all raw hashes: `MAPPING_AUDIT_PASS`, zero failures. The registered tradeoff criterion **PASSes 60/60** cells. Mean max/mean logical work ratio was 1.81 for random predicate placement, 9.33 for component co-location and 1.35 for degree-greedy balancing. Mean cross-owner activations per cell were 25,495, zero and 26,697 respectively. Thus co-location has zero cross-owner traffic by construction but much higher work concentration; degree-greedy gives lower imbalance than random with slightly more messages. No wall-time, hardware, H1, H2, confirmatory H3 or historical-cause inference follows. Full statistics and raw outputs are in the [r2 archive](../results/shruti_cm5_mapping_cost_20261204_r2/README.md). The r1 traversal failure remains immutable.

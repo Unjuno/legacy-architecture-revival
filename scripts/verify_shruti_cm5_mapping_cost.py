@@ -50,12 +50,12 @@ def make_owners(kb,pcount,policy):
 def independent_trace(kb,owners,pcount,q):
  facts=set(map(tuple,kb['facts']));rules=defaultdict(list)
  for rid,edge in enumerate(kb['rules']):rules[edge['consequent']].append((rid,edge['antecedent']))
- seen=set();work=[0]*pcount;visits=checks=messages=0
+ best_depth={};work=[0]*pcount;visits=checks=messages=0
  def solve(pred,ent,depth):
   nonlocal visits,checks,messages
   key=(pred,ent)
-  if key in seen:return False
-  seen.add(key);visits+=1;work[owners[pred]]+=1
+  if key in best_depth and best_depth[key]<=depth:return False
+  best_depth[key]=depth;visits+=1;work[owners[pred]]+=1
   if (pred,ent) in facts:return True
   if depth>=MAXD:return False
   for _,ant in rules[pred]:
