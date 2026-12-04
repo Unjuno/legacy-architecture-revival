@@ -20,6 +20,30 @@ def file_sha(p):
         for chunk in iter(lambda:f.read(1<<20),b""):h.update(chunk)
     return h.hexdigest()
 
+def is_article_heading(lines,index):
+    line=lines[index]
+    if not line or not HEAD_RE.match(line.encode("utf-8")):return False
+    previous=(index==0 or not lines[index-1] or not lines[index-1].strip())
+    following=(index+1==len(lines) or not lines[index+1] or not lines[index+1].strip())
+    return previous and following
+
+def lines_to_articles(lines):
+    articles=[];cur=[];seen=False
+    for i,line in enumerate(lines):
+        raw=(line or "").encode("utf-8")
+        if is_article_heading(lines,i):
+            if seen and cur:
+                articles.append(b"\n".join(cur)+b"\n")
+                cur=[]
+            elif not seen and cur and any(x.strip() for x in cur):
+                # Preserve any nonblank preamble as part of the first article.
+                pass
+            else:cur=[]
+            cur.append(raw);seen=True
+        else:cur.append(raw)
+    if cur:articles.append(b"\n".join(cur)+b"\n")
+    return articles
+
 def get_data(cache,names):
     try: import pyarrow.parquet as pq
     except ImportError as e: raise RuntimeError("Install experiments/wfa_minimal/requirements_wikitext.txt before fetching data") from e
@@ -31,17 +55,9 @@ def get_data(cache,names):
         hashes[name]="sha256:"+file_sha(path)
         table=pq.read_table(path,columns=["text"]); lines=table.column("text").to_pylist()
         if len(lines)!=rows: raise RuntimeError(f"{name}: expected {rows} rows, got {len(lines)}")
-        seqs=[]; cur=[]; saw_heading=False
-        for line in lines:
-            raw=(line or "").encode("utf-8")
-            if HEAD_RE.match(raw):
-                if cur: seqs.append(b"\n".join(cur)+b"\n")
-                cur=[raw];saw_heading=True
-            else: cur.append(raw)
-        if cur:seqs.append(b"\n".join(cur)+b"\n")
+        seqs=lines_to_articles(lines)
         if len(seqs)!=articles:
             raise RuntimeError(f"{name}: fixed heading rule produced {len(seqs)} article groups, expected {articles}; protocol says NOT_RUN")
-        if not saw_heading: raise RuntimeError(f"{name}: no article heading detected")
         splits[name]=seqs
     return splits,hashes
 
@@ -55,18 +71,6 @@ def get_test_lines(cache):
     lines=pq.read_table(path,columns=["text"]).column("text").to_pylist()
     if len(lines)!=SPLITS["test"][0]:raise RuntimeError(f"test: expected {SPLITS['test'][0]} rows, got {len(lines)}")
     return lines,digest
-
-
-def lines_to_articles(lines):
-    seqs=[];cur=[]
-    for line in lines:
-        raw=(line or "").encode("utf-8")
-        if HEAD_RE.match(raw):
-            if cur:seqs.append(b"\n".join(cur)+b"\n")
-            cur=[raw]
-        else:cur.append(raw)
-    if cur:seqs.append(b"\n".join(cur)+b"\n")
-    return seqs
 
 
 def load_c():
@@ -207,7 +211,9 @@ def self_check():
     support=(*range(ALPH),EOS)
     probs=[sum(ng_prob(ng,h,t,1e-7) for t in support) for h in contexts]
     assert np.isfinite(w).all() and np.isfinite(g).all() and np.allclose(total,1,atol=1e-10) and rho<1 and np.allclose(probs,1,atol=1e-10)
-    return {"status":"PASS","synthetic_sequences":len(train),"wfa_scores_finite":True,"ngram_scores_finite":True,"wfa_rows_normalized":True,"wfa_spectral_radius":float(rho),"ngram_probability_sums":probs,"compiled_c_sha256":file_sha(C_SOURCE)}
+    groups=lines_to_articles([""," = Article A = ","","Text.",""," = = Section = = ","Body.",""," = Article B = ",""])
+    assert len(groups)==2
+    return {"status":"PASS","synthetic_sequences":len(train),"wfa_scores_finite":True,"ngram_scores_finite":True,"wfa_rows_normalized":True,"wfa_spectral_radius":float(rho),"ngram_probability_sums":probs,"article_heading_fixture_count":len(groups),"compiled_c_sha256":file_sha(C_SOURCE)}
 
 
 def benchmark(args):
@@ -285,7 +291,7 @@ def run(args):
     (out/"per_article_metrics.jsonl").write_text("".join(json.dumps(x,sort_keys=True)+"\n" for x in per_article))
     (out/"wfa_validation_selection.json").write_text(json.dumps(wfa_fits,indent=2)+"\n")
     (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
-    manifest={"protocol_commit":"5aca9dd","script_sha256":file_sha(Path(__file__)),"c_source_sha256":file_sha(C_SOURCE),"dataset_revision":REV,"source_file_sha256":hashes,"row_counts":{k:SPLITS[k][0] for k in splits},"article_counts":{k:len(v) for k,v in splits.items()}}
+    manifest={"protocol_commit":"9f10beb","script_sha256":file_sha(Path(__file__)),"c_source_sha256":file_sha(C_SOURCE),"dataset_revision":REV,"source_file_sha256":hashes,"row_counts":{k:SPLITS[k][0] for k in splits},"article_counts":{k:len(v) for k,v in splits.items()}}
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
     sums=[]
     for path in sorted(p for p in out.rglob("*") if p.is_file() and p.name!="SHA256SUMS"):
