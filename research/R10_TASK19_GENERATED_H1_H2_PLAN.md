@@ -1,6 +1,6 @@
 # R10: generated path-finding relation representation and compiled runtime
 
-Status: **PREREGISTRATION; NOT_RUN.** No new generated corpus has been produced, no model has been fitted on R10 records, and no R10 evaluation outputs exist. Do not use bAbI Task 19 train/validation/test records or the closed bAbI Task 17 test in this study. This is project-generated synthetic evidence, not an official bAbI benchmark result.
+Status: **GENERATOR MECHANICS AUDIT PASS; MODEL FEASIBILITY NOT_RUN.** New project-generated train/validation corpora are archived at [`results/r10_generated_mechanics_20261204_r1/`](../results/r10_generated_mechanics_20261204_r1/); an independent finite-semantics audit reports zero errors for 1,000 train and 500 validation stories. No model has been fitted yet, and no test stories have been generated. Do not use bAbI Task 19 train/validation/test records or the closed bAbI Task 17 test in this study. This is project-generated synthetic evidence, not an official bAbI benchmark result.
 
 ## Motivation and source basis
 
@@ -49,4 +49,4 @@ Record generator and model seeds, exact code commit, data-manifest and split has
 
 ## Decision and next step
 
-This is not yet executed. First implement generator, train/validation feasibility, and an independent verifier without test access; verify the source-aligned invariants and candidate adequacy on the frozen validation stories. Only then commit the locked runner/protocol and perform one test evaluation. If B is inadequate or O fails, record the correct status and move to a materially different candidate. Keep overall goal active regardless of the single-cycle result.
+Generator mechanics are complete; train/validation model feasibility remains NOT_RUN. The frozen feasibility runner and independent model/output verifier must be committed before fitting. They must read only the committed train/validation archives and have no test-path option. Verify model adequacy on the frozen validation stories. If B is inadequate or O fails, record the correct status and do not generate the test. If adequate, freeze and commit the final isolated-route timing coordinator and verifier before generating the P5 test once. If B is inadequate or O fails, record the correct status and move to a materially different candidate. Keep overall goal active regardless of the single-cycle result.

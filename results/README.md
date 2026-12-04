@@ -107,3 +107,9 @@ The official ProofWriter dataset ZIP was inspected at metadata/README level only
 | [R9 Task 17 r2 attempt](babi_task17_r9_20261204_r2/README.md) | Initial axis-only oracle on train-derived diagnostic stories; train-only A/B/C plumbing smoke retained | **INVALID SEMANTIC ORACLE**; O=465/600 (77.5%); H1/H2 metrics excluded. Correct vector diagnostic=200/200; not confirmatory. | Official test not accessed; raw attempt checksum-verified. |
 | [R9 Task 17 r3 frozen run](babi_task17_r9_20261204_r3/README.md) | One frozen official-test evaluation; 1,500 facts and 24,000 query rows; independent audit attempt 3 has zero errors | H1 **FAIL** (B−A +17.03 pp but B=0.650 below 0.85 floor); H2 **FAIL** (B−C +1.93 pp exceeds 1 pp), latency ratio B/C 2,758× host-specific; RSS **NOT_VALIDLY_MEASURED** | H3 NOT_TESTED; later mistaken post-run diagnostic is explicitly invalid; test closed and contaminated for further use. |
 | [R9 Task 17 amended H1/H2 plan](../research/R9_BABI_TASK17_RELATION_REPRESENTATION_PLAN.md) | Frozen protocol and final r3 outcome | Result archived; official test closed to tuning/selection | H1/H2 separate; H3 NOT_TESTED. |
+
+## R10 fresh generated path-finding study
+
+| Archive | Design | Result | Boundary |
+|---|---|---|---|
+| [R10 generated mechanics r1](r10_generated_mechanics_20261204_r1/README.md) | New project-authored tree worlds; 1,000 train and 500 validation stories; test not generated | Independent finite-semantics audit passes all 4,514 train facts, 2,246 validation facts and 37,600 queries with zero errors | Mechanics only; no model fit, H1/H2/H3, or historical-cause evidence. |

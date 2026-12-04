@@ -45,3 +45,14 @@ Run once from the clean registered commit into a fresh output directory:
 .venv-r7/bin/python experiments/babi_task19/h3_confirm.py --run <fresh-empty-result-dir> --registered-commit <REGISTERED_COMMIT>
 .venv-r7/bin/python scripts/verify_babi_task19_h3.py --archive data/third_party/babi_v1.2/tasks_1-20_v1-2.tar.gz --run <run-dir>
 ```
+
+## R10 fresh generated H1/H2 feasibility
+
+The new [R10 protocol](../../research/R10_TASK19_GENERATED_H1_H2_PLAN.md) uses only project-generated worlds; it never reads the bAbI archive. The mechanics-only train/validation sample is in `results/r10_generated_mechanics_20261204_r1/`. The frozen candidate-feasibility runner and independent audit are `r10_feasibility.py` and `scripts/verify_r10_feasibility.py`. Their committed invocation is train/validation only and has no test split path:
+
+```bash
+.venv-r7/bin/python experiments/babi_task19/r10_feasibility.py --run results/r10_feasibility_YYYYMMDD_r1 --registered-commit <COMMIT>
+.venv-r7/bin/python scripts/verify_r10_feasibility.py --run results/r10_feasibility_YYYYMMDD_r1
+```
+
+The synthetic test set remains ungenerated pending validation candidate adequacy. Do not use prior Task19 or Task17 test data.
