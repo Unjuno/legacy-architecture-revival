@@ -1,6 +1,6 @@
 # R3 rule-reasoning representation transfer screen
 
-Status: **registered synthetic screen; confirmatory evaluation not run** (2026-12-04). This study is designed to separate representation quality (H1) from deployment transfer (H2). It does not test H3 or historical causation.
+Status: **initial protocol superseded before confirmatory evaluation** (2026-12-04). The mechanics scaffold revealed that its full grammar is exactly handled by deterministic parser A (72/72 structures). This is an implementation check, not a confirmatory H1/H2 benchmark: the target has no observed representation bottleneck. The thresholded H1/H2 protocol below is retained as the initial proposal, but **must not be executed or treated as registered confirmation** until a revised task and comparator audit are committed. H3 and historical causation are not tested.
 
 ## Motivation and source audit
 
@@ -52,6 +52,12 @@ Because template-first strings may be trivially parsed, the primary H1 stratum i
 ## Historical interpretation boundary
 
 Even a positive H1/H2 result would establish only that this modern parser/student can supply useful structures to this fixed rule engine on the registered synthetic task. It would not prove that past expert systems failed for that reason. Historical causal claims require source evidence about original systems and a faithful, historically contextualized reproduction; those are separate work packages.
+
+## Pre-confirmatory benchmark adequacy amendment (2026-12-04)
+
+The project-authored 72-theory scaffold was generated only to validate the engine/schema contract. After its first run, deterministic parser A recovered all facts, rules and queries exactly (72/72); both independent closures matched the labels. This makes B−A improvement impossible on those generated records unless evaluation includes an input condition not covered by A. The scaffold uses restricted relation-first syntax and exposes relation symbols and argument structure directly. It therefore cannot support an informative test of the claim that modern representation learning supplies missing semantic structure. The committed sample is permanently labeled **mechanics-only** and is excluded from all confirmatory H1/H2 claims.
+
+Before any teacher training or test evaluation, replace or extend the task with a rights-cleared, semantically meaningful condition in which representation errors are possible, and register a fresh A comparator that has been independently audited for coverage on development data. Keep O as a separate diagnostic. If A remains ceiling-level, do not run H1; choose a harder task rather than weakening A. Any new teacher checkpoint, prompts, split, sample size, thresholds, and end-to-end path require a new dated preregistration. The original registered thresholds are not retroactively treated as a valid confirmatory registration.
 
 ## Sources / rights and operational constraints
 

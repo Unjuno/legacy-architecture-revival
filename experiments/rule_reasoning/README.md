@@ -1,8 +1,8 @@
 # Synthetic rule reasoning transfer
 
-This directory is reserved for the R3 RuleTaker-style synthetic representation-transfer screen. The scope and pre-registered hypotheses are in [`research/R3_RULE_REASONING_REPRESENTATION_PLAN.md`](../../research/R3_RULE_REASONING_REPRESENTATION_PLAN.md).
+This directory contains the R3 RuleTaker-style synthetic mechanics scaffold. The initial representation-transfer proposal and its adequacy amendment are in [`research/R3_RULE_REASONING_REPRESENTATION_PLAN.md`](../../research/R3_RULE_REASONING_REPRESENTATION_PLAN.md).
 
-The first implementation milestone is the project-authored generator, typed representation schema, and deterministic positive-Horn closure engine. No RuleTaker/ProofWriter dataset payload or copied templates are used. The fixed engine must be verified against an independent reference enumerator before any teacher or student training. Synthetic generator checks are mechanics checks, not model-performance results.
+The project-authored generator, typed representation schema, deterministic positive-Horn closure engine and a deterministic grammar parser are implemented. No RuleTaker/ProofWriter dataset payload or copied templates are used. Both closures match and parser A recovers gold structures on all 72 scaffold examples. Because A is at ceiling, these examples are excluded from confirmatory H1/H2 evaluation. They are mechanics checks, not model-performance results.
 
 Run from repository root after implementation:
 
