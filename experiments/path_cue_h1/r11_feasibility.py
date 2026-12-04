@@ -77,9 +77,10 @@ def route(stories,preds,method,seed):
    else:d=preds[cursor]
    cursor+=1
    if d in VEC:
-    g.setdefault(f['subject'],[]).append((d,f['object']))
+    # “A is north of B” means B→A is north and A→B is south.
+    g.setdefault(f['object'],[]).append((d,f['subject']))
     opp={'north':'south','south':'north','east':'west','west':'east'}[d]
-    g.setdefault(f['object'],[]).append((opp,f['subject']))
+    g.setdefault(f['subject'],[]).append((opp,f['object']))
   for qi,q in enumerate(story['queries']):
    pred=bfs(g,q['source'],q['target']);rows.append({'seed':seed,'story_id':story['story_id'],'query_index':qi,'method':method,'prediction':pred,'gold':q['gold'],'correct':pred==q['gold']})
  return rows

@@ -1,6 +1,6 @@
 # R11: generated path-finding with structured relation-cue exposure
 
-Status: **PREREGISTERED DESIGN; NOT_RUN.** This is a new H1 representation study motivated by R10's independently verified 42.95% path accuracy for a canonical-only relation head on paraphrase validation. It uses fresh generated world seeds, a different generator implementation, different paraphrase families, and does not reuse R10 validation examples or its P5 test. The historical objective remains active; this narrow study tests one representation bottleneck and cannot establish H2/H3 or historical causation.
+Status: **INITIAL RUN INVALID; CORRECTED R11b SCREEN REGISTERED.** The first implementation's independent audit found the executor reversed the meaning of “X is north of Y”; O scored 0%, so its candidate metrics are invalid and archived at [`results/r11_feasibility_20261204_r1/`](../results/r11_feasibility_20261204_r1/). The corrected study uses fresh training and validation seeds and does not reuse the viewed invalid-run validation set. R11b is a new H1 representation study motivated by R10's independently verified transfer failure and remains bounded to synthetic path-finding; it cannot establish H2/H3 or historical causation.
 
 ## Motivation and source basis
 
@@ -47,4 +47,16 @@ No runtime or memory claims are made in this study. The follow-on H2 plan, if H1
 
 ## Current decision
 
-NOT_RUN. First implement and independently audit generation mechanics, then freeze the train/validation runner. R10 remains a closed negative candidate screen; neither its viewed validation examples nor the R10 P5 test may be reused.
+## R11b amendment after executor audit
+
+The R11 initial run is `INVALID_EXECUTOR`, not a model candidate FAIL. Its route evaluator attached a relation's direction to the wrong traversal orientation, so the gold-edge oracle returned zero. The broken outputs and independent audit failure are preserved. The corrected rule is: for a fact `X is north of Y`, the edge Y→X is north and X→Y is south.
+
+Before any corrected-model output is examined, the follow-up changes are frozen:
+
+- Use new train seed `2026120406` with 200 stories (instead of 1,200) and new validation seed `2026120405` with 400 stories. This yields approximately 18,000 train relation rows after cue augmentation and roughly 4,000 validation relations. Exact counts are fixed in the generated manifest and audited before fitting.
+- The old 1,200-story train and 400-story validation remain archived. The old validation seed `2026120402` is permanently excluded from R11b selection. R11b has a fresh mechanics archive and result path; outputs never overwrite r1.
+- Reduce training volume because the invalid r1 run spent 1,640.15 CPU seconds encoding the 1,200-story training corpus. This is a resource-budget amendment, not a performance-driven data selection. Model revision, train/validation template families, three seeds, training algorithm, H1/H2/H3 separation, and all adequacy/effect thresholds remain fixed.
+- Fix the executor orientation in both runner and independent output verifier. Before reading model predictions, require O=100% and a zero-error mechanics audit. Any O mismatch invalidates all model route metrics and blocks test generation.
+- Candidate gate remains structured-cue C ≥0.85 exact path accuracy and O=1.0. If the gate fails, the new R11b test is never generated. H1 confirmatory requires the previously registered C−B ≥10 pp, positive story-cluster CI, and C ≥0.95. H2/H3 remain NOT_TESTED.
+
+The corrected code must be committed and pushed before R11b data generation; new data must pass an independent geometry/surface/path audit and be committed before fitting. The test seed and test template family remain ungenerated and unaccessed.

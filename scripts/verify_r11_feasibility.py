@@ -66,7 +66,7 @@ def main():
      elif method=='A':d=f['direction'] if f['template_id']==-1 else None
      else:d=relation_pred[cursor]
      cursor+=1
-     if d in OPP:g.setdefault(f['subject'],[]).append((d,f['object']));g.setdefault(f['object'],[]).append((OPP[d],f['subject']))
+     if d in OPP:g.setdefault(f['object'],[]).append((d,f['subject']));g.setdefault(f['subject'],[]).append((OPP[d],f['object']))
     for qi,q in enumerate(story['queries']):
      pred=bfs(g,q['source'],q['target']);expected.append((story['story_id'],qi,pred,q['gold'],pred==q['gold']))
    if len(rows)!=len(expected):err.append(method+str(seed)+'_query_count')
