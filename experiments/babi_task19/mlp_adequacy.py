@@ -73,8 +73,11 @@ def run(out: Path, registered_commit: str) -> dict:
         valid_raw = read_member(tf, VALID_MEMBER)
     train, train_meta = parse_split(train_raw, "train")
     valid, valid_meta = parse_split(valid_raw, "validation")
-    train_y = np.asarray([target_label(ex) for ex in train], dtype=str)
-    val_y = np.asarray([target_label(ex) for ex in valid], dtype=str)
+    train_labels = [target_label(ex) for ex in train]
+    val_labels = [target_label(ex) for ex in valid]
+    class_labels = sorted(set(train_labels))
+    label_to_id = {label: i for i, label in enumerate(class_labels)}
+    train_y = np.asarray([label_to_id[label] for label in train_labels], dtype=np.int64)
     vectorizer = DictVectorizer(dtype=np.float32, sparse=True, sort=True)
     tx = vectorizer.fit_transform([feature_dict(ex) for ex in train])
     vx = vectorizer.transform([feature_dict(ex) for ex in valid])
@@ -93,7 +96,8 @@ def run(out: Path, registered_commit: str) -> dict:
                 warnings.simplefilter("always")
                 model.fit(tx, train_y)
             fit_s = time.perf_counter() - fit_start
-            pred = model.predict(vx).astype(str)
+            pred_ids = model.predict(vx).astype(np.int64)
+            pred = np.asarray([class_labels[int(i)] for i in pred_ids], dtype=str)
             exact = [str(p).split(",") == ex["gold"] for p, ex in zip(pred, valid)]
             ex_metric = [dict(ex) for ex in valid]
             pred_key = f"pred_{width}_{seed}"
@@ -121,7 +125,7 @@ def run(out: Path, registered_commit: str) -> dict:
                              "n_iter": int(model.n_iter_), "final_loss": float(model.loss_),
                              "validation_exact_accuracy": float(np.mean(exact)),
                              "validation_story_cluster_bootstrap_95ci": ci,
-                             "unseen_validation_labels": sorted(set(val_y) - set(model.classes_.astype(str))),
+                             "unseen_validation_labels": sorted(set(val_labels) - set(class_labels)),
                              "fit_seconds": fit_s, "convergence_warning_count": len(caught),
                              "warnings": [str(w.message) for w in caught],
                              "parameter_bytes": parameter_bytes,

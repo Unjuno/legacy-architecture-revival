@@ -21,3 +21,7 @@ Freeze runner and plan in a clean Git commit before fitting. Save validation pre
 ## Label dtype amendment (2026-12-04)
 
 The first registered invocation loaded train and validation, then failed during the first training candidate because string targets had NumPy `object` dtype and scikit-learn 1.8.0 early-stopping scoring attempted `isnan` on that dtype. It produced no fit metrics or validation predictions; no test member was accessed. Store the same direction-sequence labels as NumPy Unicode strings (`dtype=str`) before fitting. Candidate widths, seeds, optimizer, stopping rules, threshold, selection criterion and data splits are unchanged. Preserve the failed attempt and run the amended code under a fresh commit/output directory.
+
+## Numeric target encoding amendment (2026-12-04)
+
+The Unicode-label retry reproduced the same scikit-learn 1.8.0 `isnan` error inside the early-stopping scorer. It loaded train/validation and emitted no validation predictions or fit metrics; no test member was accessed. Encode the 12 target strings as deterministic integer IDs using the sorted label set from training only, fit the same MLP candidates on those IDs, then map predicted IDs back to the original direction sequences before exact scoring and serialization. This is a label encoding only; widths, seeds, optimizer, stopping rules, adequacy threshold, and selection rule remain fixed. Preserve both failed invocations and run from a fresh commit/output directory.
