@@ -13,3 +13,7 @@ Status: registered on 2026-12-04 after the separate width-32/64/128 adequacy scr
 ## Reproduction boundary
 
 Use a distinct runner/output name and a clean preregistered commit. Preserve all candidates and hashes, including failed attempts. The source archive is attributed to Facebook, Inc., bAbI v1.2, CC BY 3.0; Weston et al. (2015), arXiv:1502.05698. No network service or paid model is needed.
+
+## Outcome (2026-12-04)
+
+The registered run is archived at [`../results/babi_task19_mlp_capacity_20261204_r1/README.md`](../results/babi_task19_mlp_capacity_20261204_r1/README.md). The best selected width 1024 averaged 45.6% exact validation accuracy (seed accuracies 45.2%, 45.8%, 45.9%), far below 95%. Therefore the capacity hypothesis fails under its registered rule and this feature-map + one-hidden-layer MLP family is parked on this split. The screen still does not test H3 and test remains unopened. Do not continue width tuning on this validation set.
