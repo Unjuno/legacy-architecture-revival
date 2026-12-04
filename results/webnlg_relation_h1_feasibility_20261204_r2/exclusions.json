@@ -1,0 +1,1540 @@
+{
+  "dev": [
+    {
+      "entry_key": "Athlete:1:Id34",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Peñarol",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Company:1:Id12",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "United_States",
+          "matches": 2
+        }
+      ]
+    },
+    {
+      "entry_key": "Company:1:Id12",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "United_States",
+          "matches": 2
+        }
+      ]
+    },
+    {
+      "entry_key": "Company:1:Id12",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "United_States",
+          "matches": 2
+        }
+      ]
+    },
+    {
+      "entry_key": "Airport:1:Id12",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "Allama_Iqbal_International_Airport",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "City:1:Id1",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Abilene,_Texas",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "City:1:Id1",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "Abilene,_Texas",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "WrittenWork:1:Id23",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Cornell_University",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "WrittenWork:1:Id19",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "78771100",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Artist:1:Id13",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Aleksandra_Kovač",
+          "matches": 0
+        },
+        {
+          "entity": "Kornelije_Kovač",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Airport:1:Id25",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Belgium",
+          "matches": 2
+        }
+      ]
+    },
+    {
+      "entry_key": "Airport:1:Id25",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Belgium",
+          "matches": 2
+        }
+      ]
+    },
+    {
+      "entry_key": "Athlete:1:Id18",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "Aleksander_Barkov,_Jr.",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Building:1:Id23",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Brazilians_in_Japan",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Building:1:Id23",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Japan",
+          "matches": 2
+        }
+      ]
+    },
+    {
+      "entry_key": "Athlete:1:Id7",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Adam_Maher",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Athlete:1:Id4",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Abel_Hernández",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Athlete:1:Id4",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Abel_Hernández",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "CelestialBody:1:Id14",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "2.7 (kilograms)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "CelestialBody:1:Id14",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "2.7 (kilograms)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "ComicsCharacter:1:Id13",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Eagle_Award_(comics)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "ComicsCharacter:1:Id13",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Eagle_Award_(comics)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "ComicsCharacter:1:Id13",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "Eagle_Award_(comics)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "ComicsCharacter:1:Id11",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Bozo_the_Iron_Man",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "ComicsCharacter:1:Id11",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "Bozo_the_Iron_Man",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Athlete:1:Id2",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Aaron_Boogaard",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Politician:1:Id37",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Romani_people",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Athlete:1:Id32",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Žan_Tabak",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Athlete:1:Id32",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Žan_Tabak",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Athlete:1:Id32",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "Žan_Tabak",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "CelestialBody:1:Id12",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "95040.0",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "ComicsCharacter:1:Id5",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "\"1983-10-03\"",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "ComicsCharacter:1:Id5",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "\"1983-10-03\"",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "ComicsCharacter:1:Id5",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "\"1983-10-03\"",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "City:1:Id2",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Abilene,_Texas",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "City:1:Id2",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Texas",
+          "matches": 2
+        }
+      ]
+    },
+    {
+      "entry_key": "Building:1:Id19",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "DuPage_County,_Illinois",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "ComicsCharacter:1:Id7",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Big_Hero_6_(film)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "SportsTeam:1:Id32",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Bury_F.C.",
+          "matches": 0
+        },
+        {
+          "entity": "Stuart_Parker_(footballer)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "SportsTeam:1:Id32",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Bury_F.C.",
+          "matches": 0
+        },
+        {
+          "entity": "Stuart_Parker_(footballer)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Food:1:Id29",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Lemon",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Politician:1:Id4",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Abdul_Taib_Mahmud",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Politician:1:Id10",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "World_War_II",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "City:1:Id16",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "1580.7 (inhabitants per square kilometre)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "City:1:Id16",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "1580.7 (inhabitants per square kilometre)",
+          "matches": 0
+        },
+        {
+          "entity": "Ann_Arbor,_Michigan",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "City:1:Id16",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "1580.7 (inhabitants per square kilometre)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Politician:1:Id12",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Cross_of_Valour_(Poland)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "SportsTeam:1:Id12",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "2014–15_Serie_A",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "City:1:Id20",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Atlantic_County,_New_Jersey",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Building:1:Id26",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "English_language",
+          "matches": 0
+        },
+        {
+          "entity": "Republic_of_Ireland",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Building:1:Id26",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "English_language",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "SportsTeam:1:Id22",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Amsterdam",
+          "matches": 2
+        }
+      ]
+    },
+    {
+      "entry_key": "Airport:1:Id21",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Ardmore_Airport_(New_Zealand)",
+          "matches": 0
+        }
+      ]
+    }
+  ],
+  "train": [
+    {
+      "entry_key": "MeanOfTransportation:1:Id151",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "American_Locomotive_Company",
+          "matches": 0
+        },
+        {
+          "entity": "United_States",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Building:1:Id127",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "\"1987-02-27\"",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Building:1:Id127",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "\"1987-02-27\"",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Politician:1:Id14",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Aaron_S._Daggett",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Building:1:Id62",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Adare_Manor",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "MeanOfTransportation:1:Id191",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Aston_Martin",
+          "matches": 2
+        }
+      ]
+    },
+    {
+      "entry_key": "MeanOfTransportation:1:Id191",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Aston_Martin_DBS",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Politician:1:Id105",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Adolf_Schärf",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Politician:1:Id105",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "Adolf_Schärf",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "SportsTeam:1:Id191",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "C.D._Águila",
+          "matches": 0
+        },
+        {
+          "entity": "Jorge_Humberto_Rodríguez",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "SportsTeam:1:Id191",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "C.D._Águila",
+          "matches": 0
+        },
+        {
+          "entity": "Jorge_Humberto_Rodríguez",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "City:1:Id148",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "United_States",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "SportsTeam:1:Id77",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "A.S._Roma",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Company:1:Id5",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "211200000",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Athlete:1:Id165",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Aleksandre_Guruli",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "University:1:Id18",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "600",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Building:1:Id163",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "German_language",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Food:1:Id55",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "\"Squeezed\" or \"smashed\" fried chicken served with sambal",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Food:1:Id55",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Ayam_penyet",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Artist:1:Id135",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Orfeo_(Uruguayan_record_label)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Artist:1:Id135",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Orfeo_(Uruguayan_record_label)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Artist:1:Id135",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "Orfeo_(Uruguayan_record_label)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Building:1:Id119",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Alfred_Giles_(architect)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Building:1:Id119",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Alfred_Giles_(architect)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Building:1:Id119",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "Alfred_Giles_(architect)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "University:1:Id28",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Acharya_Institute_of_Technology",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "University:1:Id28",
+      "lid": "Id5",
+      "reason": [
+        {
+          "entity": "10000",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "University:1:Id28",
+      "lid": "Id6",
+      "reason": [
+        {
+          "entity": "10000",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Politician:1:Id59",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Abner_W._Sibal",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Airport:1:Id145",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Antwerp",
+          "matches": 2
+        }
+      ]
+    },
+    {
+      "entry_key": "Airport:1:Id145",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Antwerp",
+          "matches": 2
+        }
+      ]
+    },
+    {
+      "entry_key": "Building:1:Id229",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "United_States",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Artist:1:Id79",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Al_Anderson_(NRBQ band)",
+          "matches": 0
+        },
+        {
+          "entity": "Singing",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Artist:1:Id79",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Al_Anderson_(NRBQ band)",
+          "matches": 0
+        },
+        {
+          "entity": "Singing",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Artist:1:Id79",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "Al_Anderson_(NRBQ band)",
+          "matches": 0
+        },
+        {
+          "entity": "Singing",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "SportsTeam:1:Id209",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Barrow_A.F.C.",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "City:1:Id95",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "524.5 (inhabitants per square kilometre)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Athlete:1:Id242",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Jamaica",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Astronaut:1:Id34",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Buzz_Aldrin",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Astronaut:1:Id34",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "\"1930-01-20\"",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Astronaut:1:Id34",
+      "lid": "Id4",
+      "reason": [
+        {
+          "entity": "\"1930-01-20\"",
+          "matches": 0
+        },
+        {
+          "entity": "Buzz_Aldrin",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Astronaut:1:Id34",
+      "lid": "Id5",
+      "reason": [
+        {
+          "entity": "\"1930-01-20\"",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Astronaut:1:Id34",
+      "lid": "Id6",
+      "reason": [
+        {
+          "entity": "\"1930-01-20\"",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Astronaut:1:Id34",
+      "lid": "Id7",
+      "reason": [
+        {
+          "entity": "\"1930-01-20\"",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Artist:1:Id181",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Anders_Osborne",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Artist:1:Id181",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Anders_Osborne",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "SportsTeam:1:Id146",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Real_Madrid_C.F.",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Artist:1:Id226",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "Guitar",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Airport:1:Id36",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Adolfo_Suárez_Madrid–Barajas_Airport",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Airport:1:Id36",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "Adolfo_Suárez_Madrid–Barajas_Airport",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Athlete:1:Id128",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Alan_Martin_(footballer)",
+          "matches": 0
+        },
+        {
+          "entity": "Motherwell_F.C.",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Athlete:1:Id128",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Alan_Martin_(footballer)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Athlete:1:Id128",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "Alan_Martin_(footballer)",
+          "matches": 0
+        },
+        {
+          "entity": "Motherwell_F.C.",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Airport:1:Id110",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Amsterdam_Airport_Schiphol",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "SportsTeam:1:Id200",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "U.S._Castrovillari_Calcio",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Artist:1:Id86",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "Alan_Frew",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "SportsTeam:1:Id103",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "2014–15_Topklasse",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Athlete:1:Id199",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Dan_Quinn_(American_football)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Athlete:1:Id199",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Dan_Quinn_(American_football)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Building:1:Id67",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Adare",
+          "matches": 2
+        }
+      ]
+    },
+    {
+      "entry_key": "Athlete:1:Id22",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Aaron_Hunt",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Athlete:1:Id45",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Adam_McQuaid",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "ComicsCharacter:1:Id72",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Americans",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "ComicsCharacter:1:Id72",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Americans",
+          "matches": 0
+        },
+        {
+          "entity": "Gene_Colan",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "City:1:Id48",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Alexandria,_Indiana",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "City:1:Id48",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Madison_County,_Indiana",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Politician:1:Id163",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Mendoza,_Argentina",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "City:1:Id37",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Albuquerque,_New_Mexico",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "City:1:Id37",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "Bernalillo_County,_New_Mexico",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "City:1:Id163",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Corvallis,_Oregon",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "City:1:Id163",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "Corvallis,_Oregon",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Athlete:1:Id119",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Alaa_Abdul-Zahra",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "MeanOfTransportation:1:Id203",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "3.04 m",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "MeanOfTransportation:1:Id203",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "3.04 m",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "City:1:Id133",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Attica,_Indiana",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "City:1:Id133",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "4.14 (square kilometres)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "City:1:Id133",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "4.14 (square kilometres)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Politician:1:Id144",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Albert_B._White",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Artist:1:Id259",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Brian_Robertson_(trombonist)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Artist:1:Id259",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Brian_Robertson_(trombonist)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Artist:1:Id259",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "Brian_Robertson_(trombonist)",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Astronaut:1:Id48",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "\"1927-07-23\"",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Astronaut:1:Id48",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "\"1927-07-23\"",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Astronaut:1:Id48",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "\"1927-07-23\"",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Astronaut:1:Id48",
+      "lid": "Id4",
+      "reason": [
+        {
+          "entity": "\"1927-07-23\"",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Astronaut:1:Id48",
+      "lid": "Id5",
+      "reason": [
+        {
+          "entity": "\"1927-07-23\"",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Athlete:1:Id206",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Canada",
+          "matches": 2
+        }
+      ]
+    },
+    {
+      "entry_key": "Athlete:1:Id206",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Canada",
+          "matches": 2
+        }
+      ]
+    },
+    {
+      "entry_key": "Athlete:1:Id206",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "Canada",
+          "matches": 2
+        }
+      ]
+    },
+    {
+      "entry_key": "Airport:1:Id37",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "3500.0",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Airport:1:Id37",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Adolfo_Suárez_Madrid–Barajas_Airport",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "Airport:1:Id37",
+      "lid": "Id3",
+      "reason": [
+        {
+          "entity": "3500.0",
+          "matches": 0
+        },
+        {
+          "entity": "Adolfo_Suárez_Madrid–Barajas_Airport",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "City:1:Id86",
+      "lid": "Id1",
+      "reason": [
+        {
+          "entity": "Union_Township,_Madison_County,_Indiana",
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "entry_key": "City:1:Id86",
+      "lid": "Id2",
+      "reason": [
+        {
+          "entity": "Anderson,_Indiana",
+          "matches": 0
+        }
+      ]
+    }
+  ]
+}

@@ -12,7 +12,7 @@ from collections import defaultdict, deque
 from pathlib import Path
 
 REV="587fa698bec705efbefe72a235a6019c2b9b8b6c"; SPLITS=("train","dev"); SIZES=range(1,8)
-LIMITS={"train":100,"dev":50}; MARKERS=("[SUBJ]","[/SUBJ]","[OBJ]","[/OBJ]")
+LIMITS={"train":100,"dev":50}; XML_FILES_PER_SPLIT_SIZE={1:16,2:16,3:16,4:16,5:16,6:4,7:4}; MARKERS=("[SUBJ]","[/SUBJ]","[OBJ]","[/OBJ]")
 TOKEN=re.compile(r"\w+(?:['’]\w+)*",re.UNICODE)
 def sha(b): return hashlib.sha256(b).hexdigest()
 def file_sha(p): return sha(Path(p).read_bytes())
@@ -23,11 +23,15 @@ def parse_triple(raw):
     v=tuple(x.strip() for x in (raw or '').split('|'))
     if len(v)!=3 or not all(v): raise ValueError(f"bad triple {raw!r}")
     return v
+def category_name(path):
+    name=Path(path).name
+    return name.removesuffix('_allSolutions.xml').removesuffix('.xml')
 def parse_xml_source(path,split,size,category):
     root=ET.parse(path).getroot(); out=[]
     for e in root.iter('entry'):
         eid=e.get('eid'); actual=int(e.get('size',size))
         if actual!=size: raise ValueError(f"source size/file directory mismatch: {path} {eid}")
+        if not eid: raise ValueError(f"source entry lacks eid: {path}")
         triples=[parse_triple(x.text) for x in e.findall('./modifiedtripleset/mtriple')]
         lexs=[{"lid":x.get('lid') or '',"comment":x.get('comment') or '',"text":''.join(x.itertext()).strip()} for x in e.findall('./lex') if ''.join(x.itertext()).strip()]
         out.append({"split":split,"category":category,"size":actual,"eid":eid,"entry_key":f"{category}:{actual}:{eid}","triples":triples,"lexicalizations":lexs})
@@ -142,7 +146,9 @@ def independently_recompute_models(run,train_rows,dev_rows,raw,errors):
     for seed in (17,23,29):
         ck=torch.load(run/f'distilbert_seed{seed}.pt',map_location='cpu',weights_only=True)
         check(ck.get('classes')==classes,f"B seed {seed} class ordering mismatch",errors)
-        net=Net();net.load_state_dict(ck['state_dict'],strict=True);net.eval();bits=[]
+        check(ck.get('serialization')=='symmetric_per_tensor_int8',f"B seed {seed} checkpoint format mismatch",errors)
+        state={k:(v.float()*ck['scales'][k] if v.dtype==torch.int8 else v) for k,v in ck['quantized_state_dict'].items()}
+        net=Net();net.load_state_dict(state,strict=True);net.eval();bits=[]
         with torch.inference_mode():
             for i in range(0,len(pairs),16):bits.extend((net(encoded['input_ids'][i:i+16],encoded['attention_mask'][i:i+16]).sigmoid()>=.5).tolist())
         method=f"B_seed{seed}";pos=0
@@ -166,8 +172,13 @@ def audit(run:Path):
     for f in files:
         rel=f['path']; parts=rel.split('/')
         if len(parts)!=5 or parts[2] not in SPLITS:errors.append(f"unexpected source path {rel}");continue
-        split=parts[2]; size=int(parts[3].removesuffix('triples')); category=Path(rel).name.removesuffix('_allSolutions.xml')
+        split=parts[2]; size=int(parts[3].removesuffix('triples')); category=category_name(rel)
         source_entries[split].extend(parse_xml_source(run/'source_cache'/rel,split,size,category))
+    observed={(p.split('/')[2],int(p.split('/')[3].removesuffix('triples'))) for p in (f.get('path','') for f in files) if len(p.split('/'))==5}
+    expected_coverage={(split,size) for split in SPLITS for size in SIZES}
+    check(observed==expected_coverage,f"source split/size coverage mismatch: observed={sorted(observed)} expected={sorted(expected_coverage)}",errors)
+    file_counts={(split,size):sum(1 for f in files if len(f.get('path','').split('/'))==5 and f['path'].split('/')[2]==split and int(f['path'].split('/')[3].removesuffix('triples'))==size) for split in SPLITS for size in SIZES}
+    check(all(file_counts[(split,size)]==XML_FILES_PER_SPLIT_SIZE[size] for split in SPLITS for size in SIZES),f"source file-count coverage mismatch: {file_counts}",errors)
     expected_selected={}
     for split,entries in source_entries.items():
         prefix=f"R8-WEBNLG-20261204:{split}:"
@@ -179,7 +190,12 @@ def audit(run:Path):
         expected_selected[split]=[{"entry_key":e['entry_key'],"category":e['category'],"size":e['size'],"eid":e['eid']} for e in chosen]
         check(selected.get(split)==expected_selected[split],f"{split} deterministic selection mismatch",errors)
     rebuilt={}; exclusions={}
-    for split in SPLITS:rebuilt[split],exclusions[split]=rebuild_examples([e for e in source_entries[split] if e['entry_key'] in {x['entry_key'] for x in expected_selected[split]}])
+    for split in SPLITS:
+        lookup={e['entry_key']:e for e in source_entries[split]}
+        missing=[x['entry_key'] for x in expected_selected[split] if x['entry_key'] not in lookup]
+        check(not missing,f"{split} selected source entry missing: {missing[:3]}",errors)
+        ordered=[lookup[x['entry_key']] for x in expected_selected[split] if x['entry_key'] in lookup]
+        rebuilt[split],exclusions[split]=rebuild_examples(ordered)
     for split in SPLITS:
         saved=loadj(run/f'inputs/{split}_records.json')
         check(saved==rebuilt[split],f"{split} input/mention/pair reconstruction mismatch",errors)
@@ -191,7 +207,7 @@ def audit(run:Path):
     dev=rebuilt['dev']; by_key={f"{r['entry_key']}:{r['lid']}":r for r in dev}; groups=defaultdict(lambda:defaultdict(list)); metric={}
     for method in sorted(methods):
         subset=[x for x in raw if x.get('method')==method]; check(len(subset)==len(dev),f"{method}: row count mismatch",errors)
-        tp=fp=fn=exact_pair=pair_n=gtp=gfp=gfn=gexact=qcorrect=qn=0; pathlen=defaultdict(lambda:[0,0]); rows_by_key={}
+        tp=fp=fn=exact_pair=pair_n=gtp=gfp=gfn=gexact=qcorrect=qn=0; pathlen=defaultdict(lambda:[0,0]); rows_by_key={}; prop_stats=defaultdict(lambda:{'tp':0,'fp':0,'fn':0,'support':0})
         for x in subset:
             key=f"{x['entry_key']}:{x['lid']}"; rows_by_key[key]=x; source=by_key.get(key)
             if source is None:errors.append(f"{method}: unknown source record {key}");continue
@@ -204,6 +220,8 @@ def audit(run:Path):
                 truth=sorted(r for r in p['gold_relations'] if r in train_props); guess=sorted(r for s,r,o in pred if (s,o)==(p['subject'],p['object']))
                 expected_pairs.append({"subject":p['subject'],"object":p['object'],"gold_seen_relations":truth,"predicted_relations":guess})
                 tset=set(truth);pset=set(guess);tp+=len(tset&pset);fp+=len(pset-tset);fn+=len(tset-pset);pair_n+=1;exact_pair+=int(tset==pset)
+                for prop in train_props:
+                    hit=prop in tset;proposed=prop in pset;stat=prop_stats[prop];stat['support']+=int(hit);stat['tp']+=int(hit and proposed);stat['fp']+=int(not hit and proposed);stat['fn']+=int(hit and not proposed)
             check(x['pair_predictions']==expected_pairs,f"{method}: pair audit mismatch at {key}",errors)
             eligible=unique_oracle_queries(sorted(gold),train_props); pred_g=adjacency(sorted(pred)); savedq=x['path_queries']; check(len(savedq)==len(eligible),f"{method}: eligible path count mismatch at {key}",errors)
             for (s,o,goldpath),qrow in zip(eligible,savedq):
@@ -213,7 +231,8 @@ def audit(run:Path):
                 check(qrow['predicted_path']==guess_json and qrow['correct']==ok and qrow['cap_hit']==capped and qrow['expansions']==exp,f"{method}: independent path mismatch at {key} {s}->{o}",errors)
                 qn+=1; qcorrect+=int(ok);pathlen[len(goldpath)][1]+=1;pathlen[len(goldpath)][0]+=int(ok);groups[x['entry_key']][method].append(int(ok))
         check(len(rows_by_key)==len(subset) and set(rows_by_key)==set(by_key),f"{method}: duplicate or missing lexicalization IDs",errors)
-        metric[method]={"pair_positive_micro_precision":tp/(tp+fp) if tp+fp else 0.,"pair_positive_micro_recall":tp/(tp+fn) if tp+fn else 0.,"pair_positive_micro_f1":2*tp/(2*tp+fp+fn) if 2*tp+fp+fn else 0.,"pair_exact_accuracy":exact_pair/pair_n if pair_n else 0.,"graph_triple_precision":gtp/(gtp+gfp) if gtp+gfp else 0.,"graph_triple_recall":gtp/(gtp+gfn) if gtp+gfn else 0.,"graph_exact_accuracy":gexact/len(dev) if dev else 0.,"marker_query_accuracy":qcorrect/qn if qn else None,"eligible_path_queries":qn,"path_accuracy_by_length":{str(k):v[0]/v[1] for k,v in sorted(pathlen.items())},"graph_rows":len(dev)}
+        per_property={p:{**v,"precision":v['tp']/(v['tp']+v['fp']) if v['tp']+v['fp'] else 0.,"recall":v['tp']/(v['tp']+v['fn']) if v['tp']+v['fn'] else 0.,"f1":2*v['tp']/(2*v['tp']+v['fp']+v['fn']) if 2*v['tp']+v['fp']+v['fn'] else 0.} for p,v in sorted(prop_stats.items())}
+        metric[method]={"pair_positive_micro_precision":tp/(tp+fp) if tp+fp else 0.,"pair_positive_micro_recall":tp/(tp+fn) if tp+fn else 0.,"pair_positive_micro_f1":2*tp/(2*tp+fp+fn) if 2*tp+fp+fn else 0.,"pair_positive_macro_precision":sum(x['precision'] for x in per_property.values())/len(per_property) if per_property else 0.,"pair_positive_macro_recall":sum(x['recall'] for x in per_property.values())/len(per_property) if per_property else 0.,"pair_positive_macro_f1":sum(x['f1'] for x in per_property.values())/len(per_property) if per_property else 0.,"per_property":per_property,"pair_exact_accuracy":exact_pair/pair_n if pair_n else 0.,"graph_triple_precision":gtp/(gtp+gfp) if gtp+gfp else 0.,"graph_triple_recall":gtp/(gtp+gfn) if gtp+gfn else 0.,"graph_exact_accuracy":gexact/len(dev) if dev else 0.,"marker_query_accuracy":qcorrect/qn if qn else None,"eligible_path_queries":qn,"path_accuracy_by_length":{str(k):v[0]/v[1] for k,v in sorted(pathlen.items())},"graph_rows":len(dev)}
     saved_analysis=loadj(run/'analysis.json')
     for method,val in metric.items():
         for key,got in val.items():

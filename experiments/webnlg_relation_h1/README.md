@@ -1,6 +1,6 @@
 # R8 WebNLG+ relation representation feasibility
 
-This is a validation-only feasibility screen for the preregistered [R8 protocol](../../research/R8_WEBNLG_SEMANTIC_PARSING_PLAN.md). It has **not been run**. The scripts fetch only the pinned official English `train` and `dev` XML files; there is no test-split path in the runner. WebNLG data terms are CC BY-NC-SA 4.0; see the [source audit](../../research/R8_WEBNLG_CANDIDATE_AUDIT.md).
+This is a validation-only feasibility screen for the preregistered [R8 protocol](../../research/R8_WEBNLG_SEMANTIC_PARSING_PLAN.md). Attempts r1/r2 are preserved, but r1 cached only size-1 files and r2 is invalidated for incomplete source coverage; the valid seven-size protocol remains **NOT_RUN**. The corrected runner fetches only the pinned official English `train` and `dev` XML files; there is no test-split path. WebNLG data terms are CC BY-NC-SA 4.0; see the [source audit](../../research/R8_WEBNLG_CANDIDATE_AUDIT.md).
 
 The task is conditional relation extraction: entity inventory and exact mention spans are supplied from the annotated graph. It does not measure entity linking, full semantic parsing, H1 confirmation, H2, or H3. A validation feasibility advance only authorizes a separate preregistered confirmation.
 
@@ -16,15 +16,17 @@ Check code fixtures before any dataset payload access:
 .venv-r7/bin/python experiments/webnlg_relation_h1/run_feasibility.py --self-check
 ```
 
-After the runner and verifier are committed, start a fresh empty result directory from that clean commit. The first attempt r1 and its source API interruption are preserved; this restart reuses its pinned train/dev files only after verifying all sizes and SHA-256 hashes:
+After the corrected runner and verifier are committed, first run the model-free profile to verify full inventory and quantify pair volume, then start a fresh empty result directory from that clean commit. Do not reuse the incomplete r1 cache:
 
 ```sh
+.venv-r7/bin/python scripts/profile_webnlg_r8_sample.py \
+  --out results/webnlg_relation_h1_sample_profile_20261204_r3
 .venv-r7/bin/python experiments/webnlg_relation_h1/run_feasibility.py \
-  --run results/webnlg_relation_h1_feasibility_20261204_r2 \
+  --run results/webnlg_relation_h1_feasibility_20261204_r3 \
   --registered-commit <REGISTERED_COMMIT> \
-  --reuse-source-cache results/webnlg_relation_h1_feasibility_20261204_r1/source_cache
+  --reuse-source-cache results/webnlg_relation_h1_sample_profile_20261204_r3/source_cache
 .venv-r7/bin/python scripts/verify_webnlg_relation_h1.py \
-  --run results/webnlg_relation_h1_feasibility_20261204_r2
+  --run results/webnlg_relation_h1_feasibility_20261204_r3
 ```
 
-The archive is non-overwriting and includes selected licensed input rows, exact source file hashes, models, all development predictions, path traces, timing/environment, audit output and a per-file checksum manifest. It must include the upstream attribution and CC BY-NC-SA 4.0 data notice. A failing feasibility gate is preserved and does not unlock any test payload.
+The archive is non-overwriting and includes selected licensed input rows, exact source file hashes, per-tensor int8 checkpoint artifacts, all development predictions, path traces, timing/environment, audit output and a per-file checksum manifest. Predictions and runtime are measured on the in-memory fp32 model; the verifier dequantizes each checkpoint and must reproduce all saved labels. Report the fp32 parameter bytes separately from the compressed checkpoint. It must include the upstream attribution and CC BY-NC-SA 4.0 data notice. A failing feasibility gate is preserved and does not unlock any test payload.

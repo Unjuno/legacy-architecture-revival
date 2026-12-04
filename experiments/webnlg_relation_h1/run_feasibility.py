@@ -15,6 +15,7 @@ UPSTREAM="https://gitlab.com/api/v4/projects/shimorina%2Fwebnlg-dataset"
 REV="587fa698bec705efbefe72a235a6019c2b9b8b6c"
 SPLITS=("train","dev")
 SIZES=tuple(range(1,8))
+XML_FILES_PER_SPLIT_SIZE={1:16,2:16,3:16,4:16,5:16,6:4,7:4}
 TRAIN_LIMIT=100
 DEV_LIMIT=50
 SEEDS=(17,23,29)
@@ -50,6 +51,8 @@ def api_json(url):
             if attempt==5: raise
             time.sleep(min(2**attempt,30))
     raise RuntimeError(f"repository API retries exhausted: {last!r}")
+def is_xml_blob(row):
+    return row.get('type')=='blob' and row.get('name','').endswith('.xml')
 def list_files(split):
     if split not in SPLITS: raise ValueError("only registered train/dev splits are allowed")
     files=[]
@@ -57,8 +60,10 @@ def list_files(split):
         path=f"release_v3.0/en/{split}/{size}triples"
         u=f"{UPSTREAM}/repository/tree?ref={REV}&path={urllib.parse.quote(path,safe='')}&per_page=100"
         rows=api_json(u)
-        files.extend(f"{path}/{r['name']}" for r in rows if r.get('type')=='blob' and r['name'].endswith('_allSolutions.xml'))
-    if not files: raise RuntimeError(f"no XML sources found for registered split {split}")
+        size_files=[f"{path}/{r['name']}" for r in rows if is_xml_blob(r)]
+        if len(size_files)!=XML_FILES_PER_SPLIT_SIZE[size]: raise RuntimeError(f"source XML count mismatch for {split}/{size}triples: {len(size_files)} != {XML_FILES_PER_SPLIT_SIZE[size]}")
+        files.extend(size_files)
+    if {int(x.split('/')[-2].removesuffix('triples')) for x in files}!=set(SIZES): raise RuntimeError(f"incomplete size coverage for {split}")
     return sorted(files)
 def acquire_sources(cache:Path):
     cache.mkdir(parents=True,exist_ok=True); manifests=[]
@@ -107,7 +112,7 @@ def select_entries(cache:Path,split,source_files):
         rels=[x for x in source_files if f"/{split}/{size}triples/" in x]
         bucket=[]
         for rel in rels:
-            path=cache/rel; category=Path(rel).name.removesuffix('_allSolutions.xml')
+            path=cache/rel; category=Path(rel).name.removesuffix('_allSolutions.xml').removesuffix('.xml')
             rows=parse_source_file(path,split,size,category)
             inventory['files']+=1; inventory['entries_before_sampling']+=len(rows)
             bucket.extend(rows)
@@ -241,14 +246,14 @@ def predict_sparse(train_pairs,dev_pairs,classes,run):
     return out,{"selected_C":c,"dev_macro_f1_for_C_selection":score,"train_pair_count":len(train_pairs),"feature_count":int(X.shape[1]),"vectorizer_fit_seconds":fit_vectorizer_s,"all_candidate_fit_seconds":fit_seconds,"dev_transform_seconds":transform_s,"three_candidate_dev_prediction_seconds":prediction_seconds,"checkpoint_bytes":(run/'sparse_baseline.joblib').stat().st_size}
 def train_transformer(train_pairs,dev_pairs,classes,seed,run):
     import numpy as np, torch
-    from torch.utils.data import DataLoader,TensorDataset
+    from torch.utils.data import DataLoader,Dataset
     from transformers import AutoTokenizer,AutoModel
     torch.manual_seed(seed); random.seed(seed); np.random.seed(seed); torch.set_num_threads(1)
     tok=AutoTokenizer.from_pretrained(MODEL_ID,revision=MODEL_REV)
     tok.add_special_tokens({"additional_special_tokens":list(MARKERS)})
     t_tok=time.perf_counter()
-    train_enc=tok([x['text'] for x in train_pairs],truncation=True,max_length=192,padding='max_length',return_tensors='pt')
-    dev_enc=tok([x['text'] for x in dev_pairs],truncation=True,max_length=192,padding='max_length',return_tensors='pt')
+    train_enc=tok([x['text'] for x in train_pairs],truncation=True,max_length=192,padding=False)
+    dev_enc=tok([x['text'] for x in dev_pairs],truncation=True,max_length=192,padding=False)
     tokenization_s=time.perf_counter()-t_tok
     train_y=torch.tensor(encode_targets(train_pairs,classes)); dev_y=torch.tensor(encode_targets(dev_pairs,classes))
     class Net(torch.nn.Module):
@@ -256,8 +261,13 @@ def train_transformer(train_pairs,dev_pairs,classes,seed,run):
             super().__init__(); self.encoder=AutoModel.from_pretrained(MODEL_ID,revision=MODEL_REV); self.encoder.resize_token_embeddings(len(tok)); self.drop=torch.nn.Dropout(.1); self.head=torch.nn.Linear(self.encoder.config.hidden_size,len(classes))
         def forward(self,input_ids,attention_mask): return self.head(self.drop(self.encoder(input_ids=input_ids,attention_mask=attention_mask).last_hidden_state[:,0]))
     net=Net(); opt=torch.optim.AdamW(net.parameters(),lr=2e-5); loss_fn=torch.nn.BCEWithLogitsLoss()
-    ds=TensorDataset(train_enc['input_ids'],train_enc['attention_mask'],train_y)
-    dl=DataLoader(ds,batch_size=16,shuffle=True,generator=torch.Generator().manual_seed(seed))
+    class PairDataset(Dataset):
+        def __len__(self): return len(train_pairs)
+        def __getitem__(self,i): return {"input_ids":train_enc['input_ids'][i],"attention_mask":train_enc['attention_mask'][i],"target":train_y[i]}
+    def collate(batch):
+        encoded=tok.pad([{"input_ids":x['input_ids'],"attention_mask":x['attention_mask']} for x in batch],padding=True,return_tensors='pt')
+        return encoded['input_ids'],encoded['attention_mask'],torch.stack([x['target'] for x in batch])
+    dl=DataLoader(PairDataset(),batch_size=16,shuffle=True,generator=torch.Generator().manual_seed(seed),collate_fn=collate)
     t0=time.perf_counter(); net.train()
     for _epoch in range(3):
         for ids,mask,target in dl:
@@ -265,22 +275,32 @@ def train_transformer(train_pairs,dev_pairs,classes,seed,run):
     train_s=time.perf_counter()-t0; net.eval(); preds=[]; probs=[]; t1=time.perf_counter()
     with torch.inference_mode():
         for i in range(0,len(dev_pairs),16):
-            logits=net(dev_enc['input_ids'][i:i+16],dev_enc['attention_mask'][i:i+16]); prob=logits.sigmoid(); probs.extend(prob.tolist()); preds.extend((prob>=.5).tolist())
+            encoded=tok.pad([{k:dev_enc[k][j] for k in ('input_ids','attention_mask')} for j in range(i,min(i+16,len(dev_pairs)))],padding=True,return_tensors='pt')
+            logits=net(encoded['input_ids'],encoded['attention_mask']); prob=logits.sigmoid(); probs.extend(prob.tolist()); preds.extend((prob>=.5).tolist())
     inference_s=time.perf_counter()-t1
     pred_labels=[]
     for bits in preds: pred_labels.append(sorted(classes[i] for i,v in enumerate(bits) if v and classes[i]!='NONE'))
-    ck=run/f"distilbert_seed{seed}.pt"; torch.save({"state_dict":net.state_dict(),"classes":classes,"seed":seed,"model_id":MODEL_ID,"revision":MODEL_REV},ck)
-    return pred_labels,{"seed":seed,"train_seconds":train_s,"tokenization_seconds":tokenization_s,"dev_inference_seconds":inference_s,"dev_pair_count":len(dev_pairs),"dev_mean_inference_us_per_pair":1e6*inference_s/max(1,len(dev_pairs)),"checkpoint_bytes":ck.stat().st_size,"parameter_count":sum(p.numel() for p in net.parameters()),"peak_rss_kib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
+    state={};scales={}
+    for name,tensor in net.state_dict().items():
+        value=tensor.detach().cpu()
+        if value.is_floating_point():
+            scale=float(value.abs().max().item()/127.) or 1.
+            state[name]=torch.clamp(torch.round(value/scale),-127,127).to(torch.int8);scales[name]=scale
+        else: state[name]=value
+    ck=run/f"distilbert_seed{seed}.pt"; torch.save({"quantized_state_dict":state,"scales":scales,"serialization":"symmetric_per_tensor_int8","classes":classes,"seed":seed,"model_id":MODEL_ID,"revision":MODEL_REV},ck)
+    return pred_labels,{"seed":seed,"train_seconds":train_s,"tokenization_seconds":tokenization_s,"dev_inference_seconds":inference_s,"dev_pair_count":len(dev_pairs),"dev_mean_inference_us_per_pair":1e6*inference_s/max(1,len(dev_pairs)),"checkpoint_bytes":ck.stat().st_size,"checkpoint_serialization":"symmetric_per_tensor_int8 (evaluation used float32 weights)","parameter_count":sum(p.numel() for p in net.parameters()),"float32_parameter_bytes":sum(p.numel()*p.element_size() for p in net.parameters()),"padding":"dynamic batch padding; truncate at 192","peak_rss_kib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
 def metric_from_records(rows,model_edges,known_properties):
     """Compute pair, graph and fixed marker-query metrics from saved label sets."""
     known=set(known_properties); result={}; raw=[]; by_entry=defaultdict(lambda:defaultdict(list))
     for method,perrow in model_edges.items():
-        tp=fp=fn=exact_pairs=0; npairs=0; graph_tp=graph_fp=graph_fn=graph_exact=0; q_correct=q_total=0; bylen=defaultdict(lambda:[0,0]); pred_hash=[]; total_graph_build_s=0.; total_exec_s=0.
+        tp=fp=fn=exact_pairs=0; npairs=0; prop_stats=defaultdict(lambda:{"tp":0,"fp":0,"fn":0,"support":0}); graph_tp=graph_fp=graph_fn=graph_exact=0; q_correct=q_total=0; bylen=defaultdict(lambda:[0,0]); pred_hash=[]; total_graph_build_s=0.; total_exec_s=0.
         for row in rows:
             gold=set(tuple(x) for x in row['triples']); predicted={tuple(x) for x in perrow[row['entry_key']+':'+row['lid']] if x[1] in known}; rel_gold={x for x in gold if x[1] in known}; graph_tp+=len(rel_gold&predicted); graph_fp+=len(predicted-rel_gold); graph_fn+=len(rel_gold-predicted); graph_exact+=int(rel_gold==predicted)
             rawrow={"method":method,"split":"dev","entry_key":row['entry_key'],"category":row['category'],"size":row['size'],"eid":row['eid'],"lid":row['lid'],"text":row['text'],"gold_triples":sorted([list(x) for x in rel_gold]),"predicted_triples":sorted([list(x) for x in predicted]),"pair_predictions":[],"path_queries":[]}
             for p in row['pairs']:
-                truth=set(tuple(x) for x in p['gold_relations'] if x in known); guess=set(r for s,r,o in predicted if s==p['subject'] and o==p['object']); tp+=len(truth&guess); fp+=len(guess-truth); fn+=len(truth-guess); npairs+=1; exact_pairs+=int(truth==guess)
+                truth=set(x for x in p['gold_relations'] if x in known); guess=set(r for s,r,o in predicted if s==p['subject'] and o==p['object']); tp+=len(truth&guess); fp+=len(guess-truth); fn+=len(truth-guess); npairs+=1; exact_pairs+=int(truth==guess)
+                for prop in known:
+                    hit=prop in truth; proposed=prop in guess; stat=prop_stats[prop]; stat['support']+=int(hit); stat['tp']+=int(hit and proposed); stat['fp']+=int(not hit and proposed); stat['fn']+=int(hit and not proposed)
                 rawrow['pair_predictions'].append({"subject":p['subject'],"object":p['object'],"gold_seen_relations":sorted(truth),"predicted_relations":sorted(guess)})
             t0=time.perf_counter(); pred_g=build_graph(sorted(predicted)); graph_build_s=time.perf_counter()-t0; total_graph_build_s+=graph_build_s
             queries=graph_queries(sorted(rel_gold),known)
@@ -290,7 +310,8 @@ def metric_from_records(rows,model_edges,known_properties):
                 rawrow['path_queries'].append({"source":q['source'],"target":q['target'],"gold_path":[list(x) for x in goldpath],"predicted_path":None if got is None else [list(x) for x in got],"correct":ok,"expansions":expansions,"cap_hit":capped,"graph_build_seconds_amortized":graph_build_s/max(1,len(queries)),"execution_seconds":exec_s})
             raw.append(rawrow)
         precision=tp/(tp+fp) if tp+fp else 0.; recall=tp/(tp+fn) if tp+fn else 0.; f1=2*precision*recall/(precision+recall) if precision+recall else 0.
-        result[method]={"pair_positive_micro_precision":precision,"pair_positive_micro_recall":recall,"pair_positive_micro_f1":f1,"pair_exact_accuracy":exact_pairs/npairs if npairs else 0.,"graph_triple_precision":graph_tp/(graph_tp+graph_fp) if graph_tp+graph_fp else 0.,"graph_triple_recall":graph_tp/(graph_tp+graph_fn) if graph_tp+graph_fn else 0.,"graph_exact_accuracy":graph_exact/len(rows) if rows else 0.,"marker_query_accuracy":q_correct/q_total if q_total else None,"eligible_path_queries":q_total,"path_accuracy_by_length":{str(k):v[0]/v[1] for k,v in sorted(bylen.items())},"graph_rows":len(rows),"graph_build_total_seconds":total_graph_build_s,"marker_execution_total_seconds":total_exec_s,"mean_marker_execution_us_per_query":1e6*total_exec_s/max(1,q_total)}
+        per_property={p:{**v,"precision":v['tp']/(v['tp']+v['fp']) if v['tp']+v['fp'] else 0.,"recall":v['tp']/(v['tp']+v['fn']) if v['tp']+v['fn'] else 0.,"f1":2*v['tp']/(2*v['tp']+v['fp']+v['fn']) if 2*v['tp']+v['fp']+v['fn'] else 0.} for p,v in sorted(prop_stats.items())}
+        result[method]={"pair_positive_micro_precision":precision,"pair_positive_micro_recall":recall,"pair_positive_micro_f1":f1,"pair_positive_macro_precision":sum(x['precision'] for x in per_property.values())/len(per_property) if per_property else 0.,"pair_positive_macro_recall":sum(x['recall'] for x in per_property.values())/len(per_property) if per_property else 0.,"pair_positive_macro_f1":sum(x['f1'] for x in per_property.values())/len(per_property) if per_property else 0.,"per_property":per_property,"pair_exact_accuracy":exact_pairs/npairs if npairs else 0.,"graph_triple_precision":graph_tp/(graph_tp+graph_fp) if graph_tp+graph_fp else 0.,"graph_triple_recall":graph_tp/(graph_tp+graph_fn) if graph_tp+graph_fn else 0.,"graph_exact_accuracy":graph_exact/len(rows) if rows else 0.,"marker_query_accuracy":q_correct/q_total if q_total else None,"eligible_path_queries":q_total,"path_accuracy_by_length":{str(k):v[0]/v[1] for k,v in sorted(bylen.items())},"graph_rows":len(rows),"graph_build_total_seconds":total_graph_build_s,"marker_execution_total_seconds":total_exec_s,"mean_marker_execution_us_per_query":1e6*total_exec_s/max(1,q_total)}
     return result,raw,by_entry
 def cluster_delta_ci(by_entry,method,reps=10000,seed=20261204):
     keys=sorted(by_entry); rng=random.Random(seed); deltas=[]
@@ -313,6 +334,10 @@ def run(args):
     if args.reuse_source_cache:
         source=Path(args.reuse_source_cache).resolve(); manifest=json.loads((source/'SOURCE_MANIFEST.json').read_text())
         if manifest.get('revision')!=REV or manifest.get('license')!='CC BY-NC-SA 4.0': raise RuntimeError('reused source cache revision/license mismatch')
+        covered={(x['path'].split('/')[2],int(x['path'].split('/')[3].removesuffix('triples'))) for x in manifest.get('files',[])}
+        if covered!={(split,size) for split in SPLITS for size in SIZES}: raise RuntimeError(f"reused source cache has incomplete split/size coverage: {sorted(covered)}")
+        counts={(split,size):sum(1 for x in manifest['files'] if x['path'].split('/')[2]==split and int(x['path'].split('/')[3].removesuffix('triples'))==size) for split in SPLITS for size in SIZES}
+        if any(counts[(split,size)]!=XML_FILES_PER_SPLIT_SIZE[size] for split in SPLITS for size in SIZES): raise RuntimeError(f"reused source cache has incomplete file coverage: {counts}")
         for f in manifest.get('files',[]):
             p=source/f['path']
             if not p.exists() or p.stat().st_size!=f['bytes'] or sha_file(p)!=f['sha256']: raise RuntimeError(f"reused source cache integrity failure: {f['path']}")
@@ -367,6 +392,8 @@ def run(args):
     (out/'SHA256SUMS').write_text('\n'.join(files)+'\n')
     print(json.dumps({"run":str(out),"status":status,"H1":"NOT_CONFIRMED","metrics":metrics},indent=2))
 def self_check():
+    assert is_xml_blob({'type':'blob','name':'Airport_allSolutions.xml'}) and is_xml_blob({'type':'blob','name':'Airport.xml'})
+    assert not is_xml_blob({'type':'tree','name':'Airport.xml'})
     text="Arden likes painting near New Town."
     sp,bad=spans_for_entities(text,["Arden","painting","New_Town"])
     assert not bad and len(sp)==3
@@ -379,9 +406,9 @@ def self_check():
     row={"entry_key":"fixture","lid":"1","category":"fixture","size":2,"eid":"1","text":"Arden painting New_Town","triples":[list(x) for x in triples],"pairs":[{"subject":s,"object":o,"gold_relations":[p for ss,p,oo in triples if ss==s and oo==o]} for s in ("Arden","painting","New_Town") for o in ("Arden","painting","New_Town") if s!=o]}
     exact={"fixture:1":[tuple(x) for x in triples]}; partial={"fixture:1":[("Arden","likes","painting")]}
     met,raw,_=metric_from_records([row],{"O":exact,"A":partial},set(("likes","near")))
-    assert met['O']['marker_query_accuracy']==1. and met['O']['graph_exact_accuracy']==1.
+    assert met['O']['marker_query_accuracy']==1. and met['O']['graph_exact_accuracy']==1. and met['O']['pair_positive_micro_f1']==1.
     assert met['A']['marker_query_accuracy']<1. and len(raw)==2
-    return {"span_match":"PASS","marker_path":"PASS","ambiguous_gold_path_exclusion":"PASS","oracle_and_degraded_route_metrics":"PASS","registered_splits":list(SPLITS),"test_path_present":False}
+    return {"span_match":"PASS","marker_path":"PASS","ambiguous_gold_path_exclusion":"PASS","oracle_and_degraded_route_metrics":"PASS","source_xml_filename_forms":"PASS","registered_splits":list(SPLITS),"test_path_present":False}
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--run',type=Path); ap.add_argument('--registered-commit'); ap.add_argument('--reuse-source-cache',type=Path); ap.add_argument('--self-check',action='store_true'); a=ap.parse_args()
     if a.self_check: print(json.dumps(self_check(),indent=2)); return

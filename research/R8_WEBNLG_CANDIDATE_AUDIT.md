@@ -36,3 +36,8 @@ The secondary GEM data card currently labels its dataset CC BY-NC 4.0, which omi
 Advance WebNLG+ v3.0 English to a **validation-only feasibility protocol**, subject to the explicit CC BY-NC-SA 4.0 terms. Before reading train/dev examples, preregister the exact artifact/revision, record-level grouping and split, a deterministic A parser, the modern representation learner, the fixed classical executor, ontology/entity candidate handling, adequacy thresholds, and full-path cost boundary. Use training data only for fitting and development data only for the preregistered adequacy decision; do not access official test labels in this feasibility stage. If multi-triple reference fidelity or parser adequacy is insufficient, preserve the failure and reject this candidate without opening test data.
 
 This is candidate triage, not an H1/H2/H3 result. The overall project goal remains active.
+
+
+## Post-audit access/update (2026-12-04)
+
+Train/dev source XML was later accessed under the registered R8 feasibility work; official test files were not accessed. Attempts r1/r2 revealed incomplete source selection (size-1 files only), and r2 is invalidated. Pinned GitLab metadata—not dataset outcomes—shows each split has 16 XML files for sizes 1–5 and 4 for sizes 6–7. The corrected inventory checks are documented in the [R8 protocol amendment](R8_WEBNLG_SEMANTIC_PARSING_PLAN.md#source-inventory-correction-and-invalid-run-record-2026-12-04). The original audit statements above record the state at initial review.
