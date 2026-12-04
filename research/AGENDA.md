@@ -97,3 +97,8 @@ The KB-scaling operation gate now passes on r2, but its measured route starts fr
 
 
 The r3 KB-scaling run completes the saved-input path and passes the narrow operation-count gate. Its result supports predicate-index/query-direction behavior for synthetic disjoint distractors but includes no learned representation, tuned Datalog comparison or CM-5 SPMD. Next compare to a competent optimized lightweight symbolic baseline, then attach modern knowledge construction to a licensed real task. H1, H2 and final H3 remain open.
+
+
+## Current bAbI comparator status (2026-12-04)
+
+The train-only tree/forest adequacy screen is complete and fails its preregistered 95% gate: best grouped OOF exact accuracy is 20.86%, with a story-bootstrap interval of 20.02–21.71%. Independent model/prediction audit passes. Do not open the official validation/test members for this parsed-edge feature map and candidate family; further tree/forest capacity tuning on this same viewed OOF sample is not the next step. The broader project remains active. Pursue the existing SHRUTI runtime/mechanism source reconstruction and real-task candidate work, and for bAbI require a newly specified representation hypothesis before another comparator study. See the [full r3 report](../results/babi_task19_tree_adequacy_20261204_r3/README.md) and [frozen plan](R3_BABI_TASK19_TREE_ADEQUACY_PLAN.md).
