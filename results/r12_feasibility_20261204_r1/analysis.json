@@ -11,6 +11,90 @@
     0.22500687001923603,
     0.29070079416183736
   ],
+  "exploratory_query_accuracy_by_template": {
+    "CLS_P1": {
+      "accuracy": 0.561222293953088,
+      "correct": 5216,
+      "total": 9294
+    },
+    "CLS_P2": {
+      "accuracy": 0.4136962626917261,
+      "correct": 3830,
+      "total": 9258
+    },
+    "CLS_P3": {
+      "accuracy": 0.8017496023630993,
+      "correct": 7057,
+      "total": 8802
+    },
+    "CLS_P4": {
+      "accuracy": 0.4755400254129606,
+      "correct": 4491,
+      "total": 9444
+    },
+    "SPAN_P1": {
+      "accuracy": 1.0,
+      "correct": 9294,
+      "total": 9294
+    },
+    "SPAN_P2": {
+      "accuracy": 0.27792179736444156,
+      "correct": 2573,
+      "total": 9258
+    },
+    "SPAN_P3": {
+      "accuracy": 1.0,
+      "correct": 8802,
+      "total": 8802
+    },
+    "SPAN_P4": {
+      "accuracy": 1.0,
+      "correct": 9444,
+      "total": 9444
+    }
+  },
+  "exploratory_relation_accuracy_by_template": {
+    "CLS_P1": {
+      "accuracy": 0.7380478087649402,
+      "correct": 2223,
+      "total": 3012
+    },
+    "CLS_P2": {
+      "accuracy": 0.6646746347941567,
+      "correct": 2002,
+      "total": 3012
+    },
+    "CLS_P3": {
+      "accuracy": 0.8992486338797814,
+      "correct": 2633,
+      "total": 2928
+    },
+    "CLS_P4": {
+      "accuracy": 0.6965811965811965,
+      "correct": 2119,
+      "total": 3042
+    },
+    "SPAN_P1": {
+      "accuracy": 1.0,
+      "correct": 3012,
+      "total": 3012
+    },
+    "SPAN_P2": {
+      "accuracy": 0.4442231075697211,
+      "correct": 1338,
+      "total": 3012
+    },
+    "SPAN_P3": {
+      "accuracy": 1.0,
+      "correct": 2928,
+      "total": 2928
+    },
+    "SPAN_P4": {
+      "accuracy": 1.0,
+      "correct": 3042,
+      "total": 3042
+    }
+  },
   "rng_seed": 2026120413,
   "seed_count": 3,
   "story_count": 400,
