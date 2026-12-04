@@ -143,7 +143,7 @@ def stratified_bootstrap(rows):
                 shape_means = []
                 for p in range(3):
                     for q in range(3):
-                        group = by_group[(cls, p, q, seed)]
+                        group = by_group[(seed, cls, p, q)]
                         shape_means.append(sum(rng.choice(group) for _ in group) / len(group))
                 clsmeans.append(sum(shape_means) / len(shape_means))
             seedmeans.append(sum(clsmeans) / len(clsmeans))
@@ -263,17 +263,42 @@ def run(outdir, datadir):
     print(json.dumps(summary, indent=2))
 
 
+def summarize_saved(rawdir):
+    """Recompute registered aggregate statistics from immutable prediction files."""
+    rows = [json.loads(x) for x in (rawdir / "predictions.jsonl").read_text().splitlines()]
+    edge_rows = [json.loads(x) for x in (rawdir / "edge_counts.jsonl").read_text().splitlines()]
+    target = {}
+    for r in rows:
+        target.setdefault((r["model_seed"], r["seed"], r["example_index"]), {})[r["system"]] = r
+    gains = {str(ms): sum(v["B"]["correct"] - v["A"]["correct"] for (m, _, _), v in target.items() if m == ms) / sum(1 for m, _, _ in target if m == ms) for ms in MODEL_SEEDS}
+    edge_summary = {}
+    for system in ("A", "B"):
+        es = [r for r in edge_rows if r["system"] == system]
+        tp, fp, fn = (sum(r[k] for r in es) for k in ("tp", "fp", "fn"))
+        edge_summary[system] = {"micro_precision": tp / max(1, tp + fp), "micro_recall": tp / max(1, tp + fn), "micro_f1": 2 * tp / max(1, 2 * tp + fp + fn), "counts": {"tp": tp, "fp": fp, "fn": fn}}
+    accuracy = {s: sum(r["correct"] for r in rows if r["system"] == s) / sum(1 for r in rows if r["system"] == s) for s in ("O", "A", "B")}
+    ci = stratified_bootstrap([r for r in rows if r["system"] in ("A", "B")])
+    gain = accuracy["B"] - accuracy["A"]
+    status = "PASS" if gain >= .02 and ci["ci95_low"] > 0 and sum(g > 0 for g in gains.values()) >= 4 and edge_summary["B"]["micro_f1"] > edge_summary["A"]["micro_f1"] else ("FAIL" if ci["ci95_high"] <= 0 else "UNCERTAIN")
+    summary = {"status": status, "synthetic_only": True, "accuracy": accuracy, "B_minus_A_pp": gain * 100, "per_model_seed_gain": gains, "edge_micro": edge_summary, "bootstrap": ci, "prediction_rows": len(rows), "query_count_per_system": len(rows) // 3, "paired_queries_per_model_seed": len(rows) // 15, "aggregation_from_saved_raw_predictions": True}
+    (rawdir / "summary_recomputed.json").write_text(json.dumps(summary, indent=2) + "\n")
+    print(json.dumps(summary, indent=2))
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--check", action="store_true")
     p.add_argument("--out", type=Path)
     p.add_argument("--prepare", type=Path, help="create locked inputs only; no scoring")
     p.add_argument("--data", type=Path, help="locked input directory produced by --prepare")
+    p.add_argument("--summarize", type=Path, help="recompute metrics from saved predictions.jsonl and edge_counts.jsonl")
     a = p.parse_args()
     if a.check:
         print(json.dumps(development_check(), indent=2)); return
     if a.prepare is not None:
         prepare(a.prepare); return
+    if a.summarize is not None:
+        summarize_saved(a.summarize); return
     if a.out is None or a.data is None:
         p.error("--out and --data required unless --check or --prepare")
     run(a.out, a.data)
