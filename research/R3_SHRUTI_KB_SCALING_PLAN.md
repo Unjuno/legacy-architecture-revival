@@ -49,3 +49,7 @@ The first formal run completed and its independent verifier recomputed all answe
 ## r2 output-completeness amendment (2026-12-04)
 
 The corrected runner will explicitly save the observed boolean `prediction` per query/method/repetition, in addition to `expected`. It will record theory generation time and serialized query-index size as `len(pickle.dumps({'rules_by_consequent': dict(index), 'factset': sorted(factset)}, protocol=5))`; Python version is pinned and recorded. Add `generation_seconds` and `serialized_index_bytes_protocol5` to each seed/stratum/N summary. Whole-suite peak RSS remains explicitly suite-level because the runner retains all theories and rows; do not interpret it as per-KB memory. Keep all other frozen conditions/gates unchanged. R2 uses a new run directory and remains UNCERTAIN until verification.
+
+## r2 frozen source binding before execution (2026-12-04)
+
+Corrected runner source is frozen at `1124943bf3d7aa8185f50f6c40f257847d71d7f5`; corrected output directory is `results/shruti_kb_scaling_20261204_r2/`. The prediction field, index serialization size and generation cost are now included. Independent verifier and bootstrap analyzer accept an explicit `--run` path. Run only from a clean detached checkout at the exact source commit, then return to the research branch and verify before interpreting timing.
