@@ -17,6 +17,7 @@ EXPECTED={
     "test":(100,"c84c08139695f3312df83239a1a41e7b9cde1baf7c08bfcf230ae09eaaf18d8c"),
 }
 TRAIN_CAP=16*1024*1024
+TRAIN_STOP_MARGIN=64*1024
 RANK_PREFIX="legacy-architecture-revival/pg19/train-v1/"
 SEEDS=(101,103,107); ALPHAS=(.01,.1,1.0); FLOORS=(1e-9,1e-7,1e-5)
 BOOT_SEED=20261205; BOOT_REPS=10000
@@ -57,7 +58,7 @@ def selected_training(cache,files):
         raw,d=book(cache,relpath)
         if total+len(raw)<=TRAIN_CAP:
             chosen.append((relpath,raw));hashes[relpath]={"sha256":d,"bytes":len(raw)};total+=len(raw)
-            if total==TRAIN_CAP:break
+            if TRAIN_CAP-total<TRAIN_STOP_MARGIN:break
     if not chosen:raise RuntimeError("deterministic train selection produced no books")
     return [raw for _,raw in chosen],hashes,total
 
@@ -152,7 +153,7 @@ def run(args):
     (out/"summary.json").write_text(json.dumps(summary,indent=2,sort_keys=True)+"\n")
     source={"dataset_revision":REV,"manifests":{"train":{"sha256":train_manifest_sha,"count":len(train_files)},"validation":{"sha256":val_manifest_sha,"count":len(val_files)},"test":{"sha256":test_manifest_sha,"count":len(test_files)}},"selected_train_books":train_book_hashes,"validation_books":val_book_hashes,"test_books":test_book_hashes}
     (out/"source_manifest.json").write_text(json.dumps(source,indent=2,sort_keys=True)+"\n")
-    info={"protocol":"research/R2_PG19_SCREEN_PLAN.md","protocol_commit":"19487c2","runner_sha256":file_digest(Path(__file__)),"wikitext_runner_sha256":file_digest(Path(__file__).with_name("wikitext_byte_lm.py")),"c_source_sha256":file_digest(core.C_SOURCE),"dataset_revision":REV,"train_byte_cap":TRAIN_CAP,"selected_train_bytes":train_bytes,"selected_train_book_count":len(train),"validation_book_count":len(val),"test_book_count":len(test),"python":sys.version,"numpy":np.__version__,"cpu_model":next((x.split(":",1)[1].strip() for x in Path("/proc/cpuinfo").read_text().splitlines() if x.startswith("model name")),platform.processor()),"cpu_freq_governor":governor(),"thread_env":{k:os.environ.get(k) for k in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS")},"c_compiler":"gcc (see reproduction environment)","attribution":"Rae et al. (2019); Project Gutenberg; Google DeepMind PG-19; dataset card license metadata Apache-2.0"}
+    info={"protocol":"research/R2_PG19_SCREEN_PLAN.md","protocol_commit":"19487c2 (sampling-rule refinement committed separately before fitting)","runner_sha256":file_digest(Path(__file__)),"wikitext_runner_sha256":file_digest(Path(__file__).with_name("wikitext_byte_lm.py")),"c_source_sha256":file_digest(core.C_SOURCE),"dataset_revision":REV,"train_byte_cap":TRAIN_CAP,"train_stop_margin":TRAIN_STOP_MARGIN,"selected_train_bytes":train_bytes,"selected_train_book_count":len(train),"validation_book_count":len(val),"test_book_count":len(test),"python":sys.version,"numpy":np.__version__,"cpu_model":next((x.split(":",1)[1].strip() for x in Path("/proc/cpuinfo").read_text().splitlines() if x.startswith("model name")),platform.processor()),"cpu_freq_governor":governor(),"thread_env":{k:os.environ.get(k) for k in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS")},"c_compiler":"gcc (see reproduction environment)","attribution":"Rae et al. (2019); Project Gutenberg; Google DeepMind PG-19; dataset card license metadata Apache-2.0"}
     (out/"manifest.json").write_text(json.dumps(info,indent=2,sort_keys=True)+"\n")
     print(json.dumps({"status":status,"result_dir":str(out),"summary":summary},indent=2))
 

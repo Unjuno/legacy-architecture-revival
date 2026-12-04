@@ -1,6 +1,6 @@
 # PG-19 byte-level WFA screen
 
-This run follows the frozen [PG-19 protocol](../../research/R2_PG19_SCREEN_PLAN.md). It downloads the pinned PG-19 book assets into an external cache, deterministically selects complete training books under the 16 MiB cap, selects WFA and n-gram settings on the full 50-book validation split, and opens the 100-book test split only after those settings are fixed. It stores source hashes, metadata, and numeric per-book metrics, but no book text or fitted checkpoints in Git.
+This run follows the [PG-19 protocol](../../research/R2_PG19_SCREEN_PLAN.md), including its logged pre-fit train-sample rule refinement. It downloads the pinned PG-19 book assets into an external cache, deterministically selects complete training books under the 16 MiB cap (stopping when less than 64 KiB remains), selects WFA and n-gram settings on the full 50-book validation split, and opens the 100-book test split only after those settings are fixed. It stores source hashes, metadata, and numeric per-book metrics, but no book text or fitted checkpoints in Git.
 
 The runner reuses the checked WFA Baum–Welch kernel and byte 5-gram implementation from `wikitext_byte_lm.py`. It measures isolated-process scoring with local source-file reads included. This remains a two-method, byte-level H3 screen; it does not measure teacher transfer or H1/H2.
 
