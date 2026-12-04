@@ -29,7 +29,7 @@ Candidates are not yet verified examples of historical failure caused exclusivel
 ## Primary-source starting points
 
 - Norvig (1989), *Marker Passing as a Weak Method for Text Inferencing*. https://doi.org/10.1016/0364-0213(89)90024-4
-- Shastri and Ajjanagadde (1993), *From simple associations to systematic reasoning*. https://doi.org/10.1017/S0140525X00030910
+- Shastri and Ajjanagadde (1993), *From simple associations to systematic reasoning*. https://doi.org/10.1017/S0140525X00030910; Shastri (1993), formal SHRUTI tractability analysis: https://ijcai.org/proceedings/1993/0029.pdf (details in [source audit](R3_SHRUTI_PRIMARY_SOURCE_AUDIT.md)).
 - Plate (1995), *Holographic Reduced Representations*. https://doi.org/10.1109/72.377968
 - Kanerva (2009), *Hyperdimensional Computing*. https://doi.org/10.1007/s12559-009-9009-8
 - West et al. (2022), *Symbolic Knowledge Distillation: from General Language Models to Commonsense Models*. https://aclanthology.org/2022.naacl-main.341/
