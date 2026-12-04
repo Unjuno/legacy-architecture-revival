@@ -48,3 +48,8 @@ Corpus-backed antipromiscuity is **PARKED / NOT_RUN** until a rights-cleared rep
 ## R4: HRR associative memory
 
 The initial frozen run is **NOT_RUN** at the preregistered comparator-adequacy gate: exact dictionary validation is 100%, while the best registered MLP is 46.83% at 16 facts. Validation-only widening to 1,024 units raises the MLP to 72.45% after 144.29 s, but still misses the fixed 95% gate; 512 units reaches 61.10%. Both candidates hit the 120-iteration cap with convergence warnings. The test split was never generated or inspected. This does not establish an HRR result, and H3 remains untested. Preserved reports: [initial run](../results/hrr_assoc_memory_20261204/README.md), [validation-only tuning](../results/hrr_assoc_validation_tuning_20261204/README.md). Next, test a principled explicit-feature/non-neural baseline adequacy diagnostic on the same train/validation records and separately preregister an HRR-only capacity/mechanics study; do not open test data or alter the 95% quality rule post hoc.
+
+
+### R4b capacity diagnostic
+
+The registered HRR capacity curve supports the directional mechanism diagnostic for all three codebook seeds: at D=1,024, accuracy declines monotonically from 100% (1 fact) to 81.4% (32 facts); at 16 facts it is 90.25–91.00% across seeds. Averaged over seeds, 16-fact accuracy rises from 64.1% at D=128 to 90.8% at D=2,048. The absolute 95% target is not met at 16 facts, and there is no comparator in this study. See [capacity archive](../results/hrr_capacity_20261204/README.md). This informs HRR capacity selection only; H3 remains NOT_RUN.
