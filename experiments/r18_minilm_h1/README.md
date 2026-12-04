@@ -2,7 +2,7 @@
 
 The frozen protocol is in [`research/R18_MINILM_RELATION_REPRESENTATION_PLAN.md`](../../research/R18_MINILM_RELATION_REPRESENTATION_PLAN.md), with a pre-data implementation amendment and semantic review alongside it. Template strings and model artifact hashes are frozen in this directory. The model is an offline feature builder; do not treat its Transformer runtime as a lightweight serving path.
 
-Install the exact direct dependencies using the included `requirements.txt` in a fresh Python 3.12 environment. Generate inputs only after the generator and verifier commits are recorded:
+Install the complete hash-locked dependency closure using `python -m pip install --require-hashes -r experiments/r18_minilm_h1/requirements-lock.txt` in a fresh Python 3.12 environment. `requirements.txt` is the direct-dependency input used to generate that lock. Generate inputs only after the generator and verifier commits are recorded:
 
 ```bash
 python experiments/r18_minilm_h1/generate_data.py \
