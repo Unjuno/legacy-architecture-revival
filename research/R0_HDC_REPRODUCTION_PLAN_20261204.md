@@ -17,6 +17,10 @@ Status: **protocol recorded before rerun; NOT_RUN** (2026-12-04). This is a repr
 - Run in a clean output directory and capture `/usr/bin/time -v` output alongside the runner's manifest. Do not overwrite the historical archive or an existing run.
 - Check the archived-run hashes before comparison; record complete source/environment hashes and exact dependency installation/run commands.
 
+## Pre-run environment amendment (2026-12-04)
+
+The selected container has no `/usr/bin/time` executable. Before invoking the runner, replace only that wrapper with a Python standard-library `subprocess` launcher that captures stdout/stderr, monotonic wall time, and `resource.getrusage(RUSAGE_CHILDREN).ru_maxrss`; retain the launcher's source, output log, and measurement file in the new run directory. The model code, inputs, seeds, and metrics are unchanged. The launcher reports process peak RSS (not system peak RSS); Linux reports `ru_maxrss` in KiB. If this measurement is unavailable, preserve runner stdout and mark peak RSS missing.
+
 ## Comparison boundary
 
 The primary audit is exact prediction/label/index reproduction across all A–G systems and seeds. Report accuracy, noise/shift metrics, agreement, model bytes, and latency as recorded. Differences or matches do not validate all HDC deployments. The archived result that distilled MLP alone is faster/smaller and at least as accurate on this dataset remains a task-specific observation; no result is to be described as a general HDC advantage.
