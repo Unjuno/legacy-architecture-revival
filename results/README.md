@@ -112,4 +112,4 @@ The official ProofWriter dataset ZIP was inspected at metadata/README level only
 
 | Archive | Design | Result | Boundary |
 |---|---|---|---|
-| [R10 generated mechanics r1](r10_generated_mechanics_20261204_r1/README.md) | New project-authored tree worlds; 1,000 train and 500 validation stories; test not generated | Independent finite-semantics audit passes all 4,514 train facts, 2,246 validation facts and 37,600 queries with zero errors | Mechanics only; no model fit, H1/H2/H3, or historical-cause evidence. |
+| [R10 generated mechanics r1](r10_generated_mechanics_20261204_r1/README.md) and [validation feasibility r1](r10_feasibility_20261204_r1/README.md) | 1,000 train / 500 validation stories; P5 test not generated | Mechanics and model outputs independently verify with zero errors; B 42.95%, C 42.77%, O 100% over 37,380 validation query outputs | Validation candidate FAILS the 85% gate; H1 NOT_CONFIRMED, H2 confirmatory NOT_RUN, H3 NOT_TESTED. No confirmatory runtime comparison. |

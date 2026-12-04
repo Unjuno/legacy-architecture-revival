@@ -1,0 +1,50 @@
+# R11: generated path-finding with structured relation-cue exposure
+
+Status: **PREREGISTERED DESIGN; NOT_RUN.** This is a new H1 representation study motivated by R10's independently verified 42.95% path accuracy for a canonical-only relation head on paraphrase validation. It uses fresh generated world seeds, a different generator implementation, different paraphrase families, and does not reuse R10 validation examples or its P5 test. The historical objective remains active; this narrow study tests one representation bottleneck and cannot establish H2/H3 or historical causation.
+
+## Motivation and source basis
+
+R10 showed perfect internal canonical holdout performance but poor transfer to paraphrase templates. Its validation-only breakdown was P1 11.61%, P2 68.48%, P3 42.04%, and P4 50.29%, with O=100%. This localizes the candidate failure to relation-cue extraction under its fixed grammar; it does not establish that current contextual models cannot generalize, nor that graph search is limited. R11 tests whether exposing structured lexical/semantic relation variation during offline representation construction improves a fixed edge graph and BFS execution mechanism.
+
+Primary task sources retained from R10:
+
+- Weston et al. (2015), *Towards AI-Complete Question Answering: A Set of Prerequisite Toy Tasks*, arXiv:1502.05698, §3.19, p.5, https://arxiv.org/abs/1502.05698. Path-finding task: infer direction sequence between locations; paper describes it as involving search.
+- Facebook archived bAbI generator `PathFinding.lua`, commit `ccd8fd6af76d35346109e7bb5f7de9138d055e01`, https://github.com/facebookarchive/bAbI-tasks/blob/ccd8fd6af76d35346109e7bb5f7de9138d055e01/lua/babi/tasks/PathFinding.lua. Informs grid/path/decoy task structure only. R11 will not read any released bAbI split records.
+
+## Hypotheses separated
+
+- **H1 (primary):** Holding graph construction, shortest-path BFS, questions, and answer serialization fixed, relation-head training on structured cue variation improves exact path accuracy by ≥10 percentage points over canonical-only training on a held-out cue family, with story-cluster bootstrap 95% CI lower bound >0 and absolute B accuracy ≥0.95.
+- **H2:** NOT_TESTED. No compilation, distilled runtime representation, or inference cost comparison in R11.
+- **H3:** NOT_TESTED. No lightweight neural graph/path baseline comparison in R11.
+
+## H/T/D/C/U
+
+- **H:** H1 as above. Oracle O must score 100%; otherwise invalidate the study.
+- **T:** Generate 1,200 fresh training stories using seed `2026120401`, 400 validation stories using seed `2026120402`, and reserve test seed `2026120403` for a one-time run only if the pretest gate passes. Each story has a random 2–4-edge self-avoiding grid path, two leaf distractors, 6–8 entities selected from a 12-name vocabulary, and all ordered distinct-pair queries. Thus validation yields exactly 400×(6 or 7 entities per story) or 8,000–16,800 query rows; generation output and manifest record the exact count. R11 uses its own generator source and mechanics verifier; it imports no R10 generator/data. Train canonical-only group B uses only canonical edge text. Train structured-cue group C uses canonical plus eight cue families. Validation and (if authorized by gate) test each use disjoint cue families, not seen in training; each story uses one template family consistently. New world seeds and entity vocabulary separate records from R10.
+- **Groups:** A is a deterministic relation parser that recognizes only canonical cues, followed by fixed BFS. B is frozen DistilBERT `distilbert-base-uncased` revision `12040accade4e8a0f71eabdb258fecc2e7e948be` with a four-class linear head, trained on generated canonical facts only. C uses the identical encoder/head and optimization schedule but trains on balanced generated canonical plus structured cue-variation facts. O receives gold edges and uses the same BFS. A/B/C share entity/query parsing, graph builder, BFS and serializer. R11 tests representation only; all route timing is exploratory and cannot support H2.
+- **D:** Three seeds `{17,23,41}` for B and C; fixed tokenization, max length, batch, optimizer and epoch cap (matching R10). Validation gate: C exact path accuracy ≥0.85 and O=1.0; otherwise do not generate test. Confirmatory H1 PASS requires C−B ≥10 pp, bootstrap story-cluster 95% lower bound >0, C ≥0.95 absolute exact accuracy, and O=1.0. FAIL if C−B's 95% upper bound ≤0 or C<0.85; otherwise UNCERTAIN. The frozen threshold is not modified after validation. Use 10,000 stratified story bootstrap replicates with recorded RNG seed `2026120404`; preserve per-seed results and cluster story, not query rows, as the sampling unit.
+- **C:** The synthetic language deliberately limits semantic ambiguity and the relation vocabulary to four directions. Pretraining corpus overlap of the pinned encoder is not auditable. Structured train cues may encode the test task's lexical semantics; this estimates effect under controlled cue coverage, not spontaneous natural-language transfer. The lexical parser A is a deliberately narrow baseline, not a strong general parser. H1 only tests relation representation with fixed symbolic execution.
+- **U:** One CPU/software stack, fixed encoder revision, one generated grid family, finite directions, no real language, no open-world graph, no energy measurement, no H2/H3, and no claim about historical system failure. The generator and verifier must have independent implementations and no R10 imports.
+
+## Cue families and leakage boundary
+
+The complete template inventory is frozen with this plan:
+
+| Family | Directional fact forms (subject X, object Y) | Role |
+|---|---|---|
+| Canonical | `X is north of Y`; `X is south of Y`; `X is east of Y`; `X is west of Y` | B-only training and A baseline |
+| Train structured (8) | `X sits one cell north/south/east/west of Y`; `Y is immediately south/north/west/east from X`; `X is located one step north/south/east/west from Y`; `Y lies one step south/north/west/east from X`; `X is directly to the north/south/east/west of Y`; `Y is directly south/north/west/east of X`; `X has Y immediately to its north/south/east/west`; `Y is the room directly north/south/east/west of X` | C-only training, balanced by direction and template |
+| Validation (4) | `X is positioned north/south/east/west relative to Y`; `Y can be found south/north/west/east of X`; `X stands to the north/south/east/west side of Y`; `Y is one room south/north/west/east from X` | Both B and C validation, held out from training |
+| Test (4) | `X is northward/southward/eastward/westward from Y`; `Y lies to the south/north/west/east side of X`; `X is situated on the north/south/east/west side of Y`; `Y is positioned one room south/north/west/east of X` | Test only after frozen gate passes; all cue strings withheld from fitting and validation |
+
+Direction ordering in the row is N/S/E/W; inverse forms explicitly swap subject/object and invert direction. One template is selected per story, balanced cyclically within each split after a seeded story-order shuffle; all fact edges in a story use that template. Canonical training examples remain canonical for both B and C; only C additionally sees all eight structured families. Every class/template cell has equal facts by sampling or deterministic replication at story generation. Questions retain a fixed surface grammar and are identical across routes. The full literal templates, IDs, label map, balancing algorithm, and counts must be implemented and committed before data generation. Train/validation/test world seeds and entity vocabularies are disjoint; no template ID or literal cue overlaps between training and validation/test except the canonical-only route B baseline. No viewing of test strings or records before the candidate gate.
+
+## Execution and evidence rules
+
+Before fitting, commit the generator, independent mechanics verifier, locked train/validation generator, training/evaluation runner, output verifier, environment capture and immutable manifest. The pretest runner accepts only train and validation paths and has no test-generation option. The test coordinator, if needed, must be a separate later commit with a clean-head guard and refuse overwrite. Save raw per-edge predictions, per-story path predictions, model heads, configuration, data hashes, environment, stdout, attempt log, verifier report, checksums, and offline fit costs. Any failure is append-only. No benchmark/API charges or external compute.
+
+No runtime or memory claims are made in this study. The follow-on H2 plan, if H1 succeeds, will include complete route timing and separately measured offline costs; H3 will use an adequately tuned lightweight baseline and its own frozen protocol. If the validation gate fails, preserve results and choose a different historical mechanism or task without opening R11 test.
+
+## Current decision
+
+NOT_RUN. First implement and independently audit generation mechanics, then freeze the train/validation runner. R10 remains a closed negative candidate screen; neither its viewed validation examples nor the R10 P5 test may be reused.

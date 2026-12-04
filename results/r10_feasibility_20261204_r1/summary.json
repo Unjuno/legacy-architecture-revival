@@ -1,0 +1,275 @@
+{
+  "H1": "NOT_TESTED_CONFIRMATORY",
+  "H2": "NOT_TESTED_CONFIRMATORY",
+  "H3": "NOT_TESTED",
+  "fit_and_internal_holdout": {
+    "17": {
+      "best_epoch": 1,
+      "fit_examples": 4059,
+      "fit_seconds": 0.5393006309896009,
+      "history": [
+        {
+          "epoch": 1,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 2,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 3,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 4,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 5,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 6,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 7,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 8,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 9,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 10,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 11,
+          "internal_story_holdout_accuracy": 1.0
+        }
+      ],
+      "holdout_examples": 455,
+      "internal_story_holdout_accuracy": 1.0,
+      "seed": 17
+    },
+    "23": {
+      "best_epoch": 2,
+      "fit_examples": 4056,
+      "fit_seconds": 0.5367084580066148,
+      "history": [
+        {
+          "epoch": 1,
+          "internal_story_holdout_accuracy": 0.9934497816593887
+        },
+        {
+          "epoch": 2,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 3,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 4,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 5,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 6,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 7,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 8,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 9,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 10,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 11,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 12,
+          "internal_story_holdout_accuracy": 1.0
+        }
+      ],
+      "holdout_examples": 458,
+      "internal_story_holdout_accuracy": 1.0,
+      "seed": 23
+    },
+    "41": {
+      "best_epoch": 2,
+      "fit_examples": 4056,
+      "fit_seconds": 0.522479345992906,
+      "history": [
+        {
+          "epoch": 1,
+          "internal_story_holdout_accuracy": 0.9847161572052402
+        },
+        {
+          "epoch": 2,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 3,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 4,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 5,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 6,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 7,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 8,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 9,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 10,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 11,
+          "internal_story_holdout_accuracy": 1.0
+        },
+        {
+          "epoch": 12,
+          "internal_story_holdout_accuracy": 1.0
+        }
+      ],
+      "holdout_examples": 458,
+      "internal_story_holdout_accuracy": 1.0,
+      "seed": 41
+    }
+  },
+  "scope": "candidate adequacy screen on new project-generated synthetic path-finding worlds",
+  "seed_validation_query_metrics": {
+    "17": {
+      "A": {
+        "accuracy": 0.0,
+        "correct": 0,
+        "total": 12460
+      },
+      "B": {
+        "accuracy": 0.43804173354735154,
+        "correct": 5458,
+        "total": 12460
+      },
+      "C": {
+        "accuracy": 0.4823434991974318,
+        "correct": 6010,
+        "total": 12460
+      },
+      "O": {
+        "accuracy": 1.0,
+        "correct": 12460,
+        "total": 12460
+      }
+    },
+    "23": {
+      "A": {
+        "accuracy": 0.0,
+        "correct": 0,
+        "total": 12460
+      },
+      "B": {
+        "accuracy": 0.45264847512038525,
+        "correct": 5640,
+        "total": 12460
+      },
+      "C": {
+        "accuracy": 0.4857142857142857,
+        "correct": 6052,
+        "total": 12460
+      },
+      "O": {
+        "accuracy": 1.0,
+        "correct": 12460,
+        "total": 12460
+      }
+    },
+    "41": {
+      "A": {
+        "accuracy": 0.0,
+        "correct": 0,
+        "total": 12460
+      },
+      "B": {
+        "accuracy": 0.39791332263242374,
+        "correct": 4958,
+        "total": 12460
+      },
+      "C": {
+        "accuracy": 0.3149277688603531,
+        "correct": 3924,
+        "total": 12460
+      },
+      "O": {
+        "accuracy": 1.0,
+        "correct": 12460,
+        "total": 12460
+      }
+    }
+  },
+  "status": "VALIDATION_CANDIDATE_FAIL",
+  "test_data_generated_or_accessed": false,
+  "training_facts": 4514,
+  "training_stories": 1000,
+  "validation_facts": 2246,
+  "validation_queries_per_seed": 12460,
+  "validation_query_metrics": {
+    "A": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "total": 37380
+    },
+    "B": {
+      "accuracy": 0.42953451043338686,
+      "correct": 16056,
+      "total": 37380
+    },
+    "C": {
+      "accuracy": 0.4276618512573569,
+      "correct": 15986,
+      "total": 37380
+    },
+    "O": {
+      "accuracy": 1.0,
+      "correct": 37380,
+      "total": 37380
+    }
+  },
+  "validation_stories": 500
+}

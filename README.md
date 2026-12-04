@@ -108,7 +108,7 @@ The result is consistent with a representation bottleneck in this particular HDC
 
 - [R9 bAbI Task 17 H1/H2 plan](research/R9_BABI_TASK17_RELATION_REPRESENTATION_PLAN.md) and [r3 report](results/babi_task17_r9_20261204_r3/README.md): frozen official-test run independently audited with zero mismatches. H1 **FAIL** under the preregistered adequacy floor despite a +17.03 pp improvement; H2 **FAIL** its accuracy-equivalence gate despite host-specific latency gains; memory is not validly measured; H3 **NOT_TESTED**. The test is closed, and the overall goal remains active.
 - [R10 next-candidate audit](research/R10_NEXT_CANDIDATE_AUDIT.md): withdrew a proposed split from previously used bAbI Task19 training stories. ReLiK component licenses and complete retrieval/index inference costs remain unresolved.
-- [R10 generated Task 19 H1/H2 protocol](research/R10_TASK19_GENERATED_H1_H2_PLAN.md): fresh generator mechanics pass on 1,000 train and 500 validation stories, independently verified with zero errors. Model feasibility is NOT_RUN; no test records or model outputs have been produced. Existing bAbI Task19 records are explicitly excluded because prior studies have already used them.
+- [R10 generated Task 19 H1/H2 study](research/R10_TASK19_GENERATED_H1_H2_PLAN.md): fresh mechanics pass; validation candidate FAILS at B=42.95%, C=42.77%, O=100% over 37,380 queries, independently audited with zero output mismatches. Its 85% screen gate prevented confirmatory H1/H2 and P5 test generation. Full saved outputs and limitations: [R10 feasibility report](results/r10_feasibility_20261204_r1/README.md). Existing bAbI Task19 records remain excluded because prior studies have used them.
 
 ## Current research status
 
