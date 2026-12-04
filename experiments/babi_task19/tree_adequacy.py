@@ -21,7 +21,7 @@ def feature_dict(ex):
  d[f"source:{ex['source']}"]=1;d[f"target:{ex['target']}"]=1;return d
 def target_label(ex):return ','.join(ex['gold'])
 SEEDS=(11,22,33); FOLDS=5
-CANDIDATES=(('decision_tree_d16','tree',{'max_depth':16}),('decision_tree_unlimited','tree',{'max_depth':None}),('extra_trees_256','extra',{'n_estimators':256,'max_features':'sqrt','min_samples_leaf':1}),('random_forest_256','forest',{'n_estimators':256,'max_features':'sqrt','min_samples_leaf':1}))
+CANDIDATES=(('decision_tree_d16','tree',{'max_depth':16}),('decision_tree_unlimited','tree',{'max_depth':None}),('extra_trees_64_leaf64','extra',{'n_estimators':64,'max_features':'sqrt','min_samples_leaf':1,'max_leaf_nodes':64}),('random_forest_64_leaf64','forest',{'n_estimators':64,'max_features':'sqrt','min_samples_leaf':1,'max_leaf_nodes':64}))
 def sha(path):
  h=hashlib.sha256()
  with open(path,'rb') as f:
@@ -55,6 +55,10 @@ def run(out:Path,registered_commit:str):
     model_path=models_dir/f'{name}_seed{seed if seed is not None else "det"}_fold{fold}.joblib'
     dump({'vectorizer':vec,'classifier':clf},model_path,compress=0)
     for idx,p in zip(va,pred):records.append({'candidate':name,'seed':seed,'fold':fold,'story_id':int(examples[idx]['story_id']),'question_index':int(examples[idx]['question_index']),'row_index':int(idx),'gold':labels[idx],'prediction':p,'correct':p==labels[idx]})
+    # Durable per-fold checkpoint: interrupted/resource-limited runs retain predictions and metrics.
+    with (out/'oof_predictions.jsonl').open('a') as f:
+     for idx,p in zip(va,pred):f.write(json.dumps({'candidate':name,'seed':seed,'fold':fold,'story_id':int(examples[idx]['story_id']),'question_index':int(examples[idx]['question_index']),'row_index':int(idx),'gold':labels[idx],'prediction':p,'correct':p==labels[idx]},separators=(',',':'))+'\n')
+    with (out/'fold_checkpoints.jsonl').open('a') as f:f.write(json.dumps({'candidate':name,'seed':seed,'fold':fold,**fold_metrics[-1],'model_bytes':model_path.stat().st_size},separators=(',',':'))+'\n')
    pred_rows=[r for r in records if r['candidate']==name and r['seed']==seed]
    pooled=sum(r['correct'] for r in pred_rows)/len(pred_rows)
    candidates.append({'candidate':name,'kind':kind,'params':params,'seed':seed,'mean_fold_accuracy':float(np.mean([x['exact_accuracy'] for x in fold_metrics])),'pooled_oof_accuracy':pooled,'story_cluster_bootstrap_95_ci':cluster_ci(pred_rows,'prediction',seed=1900+(seed or 0),reps=2000),'fold_metrics':fold_metrics,'serialized_model_bytes':[{'fold':i,'bytes':(models_dir/f'{name}_seed{seed if seed is not None else "det"}_fold{i}.joblib').stat().st_size} for i in range(FOLDS)]})
@@ -66,7 +70,6 @@ def run(out:Path,registered_commit:str):
   cs=[x['pooled_oof_accuracy'] for x in candidates if isinstance(x,dict) and x.get('candidate')==name]
   scores[name]=float(np.mean(cs))
  best=max(scores,key=scores.get);adequate=scores[best]>=.95
- (out/'oof_predictions.jsonl').write_text('\n'.join(json.dumps(r,separators=(',',':')) for r in records)+'\n')
  summary={'status':'COMPARATOR_ADEQUACY_PASS' if adequate else 'COMPARATOR_ADEQUACY_FAIL','confirmatory_h3':False,'validation_or_test_member_accessed':False,'train_member':TRAIN_MEMBER,'train_meta':meta,'groups':'GroupKFold by story_id, 5 folds','seeds':list(SEEDS),'candidates':[{'name':n,'kind':k,'params':p} for n,k,p in CANDIDATES],'accuracy_by_candidate':scores,'best_candidate':best,'adequacy_threshold':.95,'candidate_details':[x for x in candidates if 'fold_metrics' in x],'theory_file_bytes':len(raw),'total_wall_seconds':time.perf_counter()-start,'whole_process_peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'environment':{'python':platform.python_version(),'numpy':np.__version__,'scipy':scipy.__version__,'scikit_learn':sklearn.__version__,'platform':platform.platform(),'cpu_model':cpu_model(),'threads':1}}
  (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
  env={'registered_commit':head,'runner':'experiments/babi_task19/tree_adequacy.py','archive_sha256':sha(ARCHIVE),'train_member_sha256':hashlib.sha256(raw).hexdigest(),'only_train_member_extracted':True,'validation_member_extracted':False,'test_member_extracted':False}

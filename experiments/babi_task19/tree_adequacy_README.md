@@ -1,6 +1,6 @@
 # bAbI Task 19 tree/forest comparator adequacy
 
-This is a train-only, story-grouped five-fold OOF screen under [`research/R3_BABI_TASK19_TREE_ADEQUACY_PLAN.md`](../../research/R3_BABI_TASK19_TREE_ADEQUACY_PLAN.md). It extracts only the pinned training member and never opens official validation or test members. Candidate models are depth-limited/unlimited decision trees, 256-tree ExtraTrees, and 256-tree RandomForest over sparse parsed fact/query features. It is not confirmatory H3.
+This is a train-only, story-grouped five-fold OOF screen under [`research/R3_BABI_TASK19_TREE_ADEQUACY_PLAN.md`](../../research/R3_BABI_TASK19_TREE_ADEQUACY_PLAN.md). It extracts only the pinned training member and never opens official validation or test members. Candidate models are depth-limited/unlimited decision trees, 64-tree ExtraTrees with at most 64 leaves per tree, and a matching RandomForest over sparse parsed fact/query features. It is not confirmatory H3. Fold predictions and metrics are checkpointed as soon as each fold finishes so interruption does not erase completed OOF evidence.
 
 After freezing the runner and verifier on a clean commit, reproduce with:
 
