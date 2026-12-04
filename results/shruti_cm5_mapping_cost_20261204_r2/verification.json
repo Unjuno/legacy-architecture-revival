@@ -1,0 +1,15 @@
+{
+  "status": "MAPPING_AUDIT_PASS",
+  "tradeoff_decision": "MAPPING_TRADEOFF_PASS",
+  "random_better_balance_and_more_messages_cells": 60,
+  "paired_cells": 60,
+  "queries_recomputed": 92160,
+  "checksum_checks": {
+    "environment.json": true,
+    "query_traces.jsonl": true,
+    "summary.json": true,
+    "theories.json": true
+  },
+  "failure_count": 0,
+  "first_failures": []
+}
