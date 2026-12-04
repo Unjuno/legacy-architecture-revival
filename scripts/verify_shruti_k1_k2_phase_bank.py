@@ -16,7 +16,7 @@ def reconstruct(seed,n):
 
 def symbolic_bounded(kb,cap):
  active={'seed':[],'answer':[]}; ignored=[]; duplicates=[]; event=[]; fifo=deque()
- for ent in kb['seed_facts']: fifo.append(('seed',ent,('fact',)))
+ for ent in kb['seed_facts']: fifo.append(('seed',ent,{'source':'fact'}))
  while fifo:
   pred,ent,why=fifo.popleft()
   if ent in active[pred]: duplicates.append({'predicate':pred,'binding':[ent],'source':why}); continue
@@ -48,7 +48,7 @@ def unbounded(kb):
  return {e:('answer',e) in closure for e in kb['entities']}
 
 def main():
- ap=argparse.ArgumentParser(); ap.add_argument('archive',type=Path); a=ap.parse_args()
+ ap=argparse.ArgumentParser(); ap.add_argument('archive',type=Path); ap.add_argument('--output',default='verification.json'); a=ap.parse_args()
  root=a.archive; failures=[]; phase_checks=sem_checks=causal_checks=0; nrows=0
  expected_files={'cells.jsonl','summary.json','environment.json'}
  manifest={line.split('  ',1)[1]:line.split('  ',1)[0] for line in (root/'SHA256SUMS').read_text().splitlines()}
@@ -82,7 +82,7 @@ def main():
          'capacity_explanation_status':'PASS' if not failures else 'AUDIT_FAIL',
          'rows':nrows,'phase_cells_checked':phase_checks,'bounded_cells_checked':sem_checks,
          'capacity_loss_witnesses_checked':causal_checks,'failures':failures}
- (root/'verification.json').write_text(json.dumps(result,indent=2)+'\n')
+ (root/a.output).write_text(json.dumps(result,indent=2)+'\n')
  print(json.dumps(result,indent=2))
  if failures: raise SystemExit(1)
 if __name__=='__main__': main()
