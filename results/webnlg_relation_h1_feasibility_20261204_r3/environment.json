@@ -1,0 +1,15 @@
+{
+  "cpu": "",
+  "cuda_available": false,
+  "energy": "NOT_MEASURED",
+  "model_id": "distilbert/distilbert-base-uncased",
+  "model_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "scikit_learn": "1.6.1",
+  "source_hashes_recorded": true,
+  "source_revision": "587fa698bec705efbefe72a235a6019c2b9b8b6c",
+  "torch": "2.6.0+cpu",
+  "transformers": "4.46.3",
+  "visible_cpu_count": 5
+}

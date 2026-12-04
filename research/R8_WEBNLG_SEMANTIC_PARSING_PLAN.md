@@ -1,6 +1,6 @@
 # R8 WebNLG+ relation representation feasibility screen
 
-Status: **REGISTERED, NOT_RUN.** Candidate rights and task fit are recorded in [the source audit](R8_WEBNLG_CANDIDATE_AUDIT.md). Do not fetch or inspect WebNLG examples until this protocol and runner are committed. This is a validation-only feasibility screen; it cannot establish confirmatory H1, H2, H3, or historical causation.
+Status: **COMPLETED — FEASIBILITY GATE FAILED FOR THIS SETUP.** Candidate rights and task fit are recorded in [the source audit](R8_WEBNLG_CANDIDATE_AUDIT.md). The validation-only feasibility screen cannot establish confirmatory H1, H2, H3, or historical causation.
 
 ## Question and scope
 
@@ -57,3 +57,10 @@ The model-free profile attempt r3 received HTTP 429 after downloading 32 train X
 ## Checkpoint serialization correction (2026-12-04)
 
 An int8 checkpoint prototype was tested on invalid r2 seed 17: it changed 6 of 132 dev label rows and is rejected for audit reproduction. Casting the same checkpoint to fp16 and replaying the same 132 rows preserved every label (0 differences). The valid runner therefore stores fp16 checkpoints split into files capped at 80 MiB, after a local replay check against the fp32 evaluation labels. The independent verifier reloads the shards and independently requires exact label parity. The fp32 evaluation model, its measured runtime, parameter bytes, and outputs remain the target; serialized bytes are reported separately. The serialization probe used an invalid r2 model only to compare numeric storage formats, not as performance evidence.
+# Valid r3 result and audit corrections (2026-12-04)
+
+The complete valid feasibility run is archived at [`results/webnlg_relation_h1_feasibility_20261204_r3/`](../results/webnlg_relation_h1_feasibility_20261204_r3/). It covers the pinned complete train/dev XML inventory (176 files), a deterministic sample of 700 train and 297 dev entries, with 498/233 retained lexicalizations. All three B seeds predicted zero positive relations at the frozen threshold. This fails the registered candidate gate for this setup; H1 remains NOT_CONFIRMED, H2/H3 NOT_RUN, and test was not accessed. Do not tune on the viewed dev sample.
+
+The verifier's first two attempts exposed verifier-only defects, not candidate-run defects: attempt 1 chose a lexicographically minimal route among shortest ties rather than the runner's deterministic queue BFS route; attempt 2 omitted the gold-graph O method when reconstructing paired intervals. Both attempts and corrections are preserved in the archive. Attempt 3 independently replays the registered pipeline and passes with zero errors. The corrected independent audit is recorded at [`verifier_output.json`](../results/webnlg_relation_h1_feasibility_20261204_r3/verifier_output.json); verifier code is in `scripts/verify_webnlg_relation_h1.py`.
+
+See the result report for exact quality/resource outputs, uncertainty, and interpretation limits. This is negative evidence about this representation/training setup only; it does not establish a general transformer or classical-mechanism limit, or a historical cause.

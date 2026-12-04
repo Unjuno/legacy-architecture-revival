@@ -94,17 +94,18 @@ def unique_oracle_queries(triples,known):
             if len(path)>=2 and all(p in known for p,_ in path):out.append((s,o,path))
     return out
 def exhaustive_pred_path(g,src,dst):
-    q=deque([(src,(),frozenset((src,)))]); found=[]; best=None; expanded=0
+    # Mirror the registered marker executor's deterministic BFS contract:
+    # sorted adjacency plus first shortest path wins. Keep this implementation
+    # separate from marker_path in the runner so expansion counts and saved
+    # routes are independently replayed.
+    q=deque([(src,(),frozenset((src,)))]); expanded=0
     while q:
         node,path,seen=q.popleft(); expanded+=1
         if expanded>100000:return None,expanded,True
-        if best is not None and len(path)>best:break
-        if node==dst and path:
-            best=len(path);found.append(path);continue
+        if node==dst and path:return path,expanded,False
         for nxt,p,forward in g.get(node,()):
             if nxt not in seen:q.append((nxt,path+((p,forward),),seen|{nxt}))
-    if not found:return None,expanded,False
-    return min(found),expanded,False
+    return None,expanded,False
 def bootstrap_ci(by_entry,method):
     keys=sorted(by_entry); rng=random.Random(20261204); draws=[]
     for _ in range(10000):
@@ -245,7 +246,9 @@ def audit(run:Path):
             saved=saved_analysis.get('metrics',{}).get(method,{}).get(key)
             if isinstance(got,float):check(saved is not None and abs(saved-got)<1e-10,f"analysis metric mismatch {method}.{key}: {saved} != {got}",errors)
             else:check(saved==got,f"analysis metric mismatch {method}.{key}: {saved} != {got}",errors)
-    ci={m:bootstrap_ci(groups,m) for m in sorted(methods-{'A','O'})}
+    # The archive records paired deltas for every non-A method, including the
+    # gold-graph O diagnostic. Keep the independent comparison set identical.
+    ci={m:bootstrap_ci(groups,m) for m in sorted(methods-{'A'})}
     check(saved_analysis.get('paired_marker_query_accuracy_B_minus_A_entry_cluster_95ci')==ci,'paired entry-cluster bootstrap mismatch',errors)
     b=[metric[m] for m in sorted(methods) if m.startswith('B_')]
     status='FEASIBILITY_ADVANCE' if min(x['pair_positive_micro_f1'] for x in b)>=.80 and metric['O']['marker_query_accuracy'] is not None and metric['O']['marker_query_accuracy']>=.95 and min(x['marker_query_accuracy'] or 0 for x in b)>=metric['A']['marker_query_accuracy'] else 'FEASIBILITY_FAIL_CANDIDATE_ONLY'
