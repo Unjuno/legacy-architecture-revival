@@ -222,7 +222,7 @@ def run(outdir, datadir):
             systems = {
                 "O": base["graph"],
                 "A": compile_predictions(statements, hand_rule),
-                "B": compile_predictions(statements, best[2].predict),
+                "B": compile_predictions(statements, lambda text: best[2].predict([text])[0]),
             }
             for system, graph in systems.items():
                 pred = candidate(graph, base["origins"], base["target"])
