@@ -108,6 +108,7 @@ The result is consistent with a representation bottleneck in this particular HDC
 
 - [R9 bAbI Task 17 H1/H2 plan](research/R9_BABI_TASK17_RELATION_REPRESENTATION_PLAN.md) and [r3 report](results/babi_task17_r9_20261204_r3/README.md): frozen official-test run independently audited with zero mismatches. H1 **FAIL** under the preregistered adequacy floor despite a +17.03 pp improvement; H2 **FAIL** its accuracy-equivalence gate despite host-specific latency gains; memory is not validly measured; H3 **NOT_TESTED**. The test is closed, and the overall goal remains active.
 - [R10 next-candidate audit](research/R10_NEXT_CANDIDATE_AUDIT.md): a train-only, story-grouped bAbI Task 19 H1/H2 feasibility design is under review, not yet registered. It requires generator-semantic and fresh-split validity before any model evaluation; no new split or test data were accessed. ReLiK component licenses and complete retrieval/index inference costs remain unresolved.
+- [R10 generated Task 19 H1/H2 protocol](research/R10_TASK19_GENERATED_H1_H2_PLAN.md): preregisters fresh project-generated grid worlds and held-out relation templates. No records or model outputs have been created yet. Existing bAbI Task19 records are explicitly excluded because prior studies have already used them.
 
 ## Current research status
 
