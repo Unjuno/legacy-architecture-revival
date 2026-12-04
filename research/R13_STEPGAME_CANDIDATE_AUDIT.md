@@ -1,0 +1,31 @@
+# R13 candidate audit: StepGame spatial relation benchmark
+
+Status: **CONDITIONAL CANDIDATE; NO DATA EXAMPLES ACCESSED.** This audit checks source fit and rights before any StepGame dataset records are read. R13 may use the official generator and template source to create new project-owned synthetic worlds; it will not read or redistribute the released train, validation or test files. The test split remains unopened.
+
+## Primary sources and provenance
+
+- Shi, Zhang, and Lipani (2022), “StepGame: A New Benchmark for Robust Multi-Hop Spatial Reasoning in Texts,” AAAI 36(10), 11321–11329, DOI [10.1609/aaai.v36i10.21383](https://doi.org/10.1609/aaai.v36i10.21383), arXiv [2204.08292](https://arxiv.org/abs/2204.08292). Relevant sections: §3.1 crowdsourced template collection; §3.2 chain generation and answer construction; §3.3 distracting noise; §5.1 split sizes and experimental setup.
+- Official author repository: [`ShiZhengyan/StepGame`](https://github.com/ShiZhengyan/StepGame), inspected at commit `5e6aff1563a6d7f46ee1f1aeff98b94e68c29005`. The repository contains `Code/template.py`, `Code/parameterized_step_game_8relation.py`, and `Dataset/TrainVersion`. Its README states that 4 Feb 2024 typo fixes were applied and the dataset regenerated; on 4 Mar 2024 it directs users to the Hugging Face release as the latest data version. R13 will pin the official GitHub source and reproduce a new sample itself rather than mixing releases.
+- The repository's root `LICENSE` is MIT, copyright Zhengxiang Shi (2023); it covers the repository's code and associated repository contents as distributed. The paper PDF itself is marked CC BY 4.0; that paper license is not treated as the dataset license. The repository separately describes its Dataset directory as the StepGame dataset. Templates were elicited from Amazon Mechanical Turk and manually generalized (paper §3.1); an explicit per-worker rights statement is not found. Treat the repository MIT grant as the project's reuse basis, preserve attribution, and do not claim independent contributor grants beyond that repository license.
+
+## Task fit
+
+The paper describes stories as shuffled natural-language sentences for edges in a relation chain, with a query asking the relative position of two entities. It uses eight directional relations and nine answer classes (including overlap). The official generator assigns unit vectors to the eight relation labels, forms a chain, sums coordinate displacement, and maps the sign of the resulting displacement to the answer. The generator adds disconnected, irrelevant and supporting noise; the paper trains on clean k=1–5 examples and evaluates noisy test examples over k=1–10. The authors note bAbI spatial tasks have fixed-expression, hop-limit and robustness problems that StepGame is designed to address (§3.2–3.3).
+
+This is a strong task candidate for separating relation extraction from a fixed symbolic computation: a model can learn eight-way relation labels from sentences; an explicit graph/vector executor can compose them. The official generator emits the latent relation/coordinate metadata needed for O. R13 will be labelled project-generated StepGame-style evidence, not a score on the official benchmark.
+
+## Template semantic preflight
+
+The pinned helper pools contain 214 literal strings across eight directional functions, and the original source chooses a string randomly inside each helper without a stable template ID. A manual direction-consistency review before any project data generation identified seven source entries that must be excluded from R13 relation supervision: `object1_below_object2:012` (“AA is placed at the bottom of BB” is reversed under that helper's argument substitution); `object1_lowerleft_object2:013` (10 o'clock indicates upper-left) and `:019` (the stated inverse direction is upper-right); `object1_lowerright_object2:015` (above/right rather than below/right); and `object1_upleft_object2:011` (self-referential), `:015`, and `:026` (the stated directions conflict with upper-left under source substitution). Source IDs are zero-based. This is a project-side semantic exclusion, not a claim about the official benchmark's authors or released examples. Preserve the original strings in the source inventory with exclusion reasons; sample only from the eligible inventory. Exact duplicate surface strings must be assigned to the same data partition, even across helper pools. An independent verifier must reproduce each helper's actual `AA`/`BB` substitution order, not assume it is uniform across functions.
+
+## Known caveats and stop rules
+
+- Official repository README reports template typos were corrected in February 2024 and points to a later Hugging Face release. R13 must preserve the exact source commit and template arrays used. No results from older releases may be pooled with this study.
+- The paper's benchmark has distribution shift by hop count and noise; high-hop noisy results cannot be compared with clean low-hop validation without stratifying the report.
+- Sentence templates are crowdsourced but controlled, so they are not open-domain prose. The benchmark is more linguistically varied than bAbI, but does not establish arbitrary natural-language understanding.
+- R13 must independently verify that every train/validation answer equals a second coordinate/graph implementation and that sentence orientation maps to the latent directed relation. If O or input mechanics fail, stop and preserve the invalid attempt before model fitting.
+- If the exact StepGame MIT repository source is not retained with attribution and its template-derived licensing remains materially unclear, do not redistribute generated text; keep only hashes/metrics or switch to newly authored templates.
+
+## Decision
+
+**Proceed to R13 preregistration using fresh worlds generated from the pinned official MIT source; do not load released dataset examples.** This avoids old split leakage and the uncertain latest-mirror lineage. Build a relation-extraction H1 screen with held-out template IDs and a fixed vector-composition executor. Keep official StepGame train/validation/test records unopened unless a later, separate rights and contamination review justifies access. H2 compilation and H3 lightweight-model comparisons remain separate follow-up hypotheses.
