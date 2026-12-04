@@ -17,3 +17,7 @@ Mani & Shastri (1994), *Massively Parallel Simulation of Structured Connectionis
 ## Implementation and archival contract
 
 Implement a standalone generator/runner and an independently coded verifier. Freeze both in a clean commit before execution. Save all input graphs, per-query predictions/work traces, per-seed summaries, environment, exact code binding and SHA-256 checksums to a new `results/shruti_cm5_mapping_cost_20261204_r1/` directory. Preserve failures. The official CM-5 paper's timing results are context only and are not used as a numerical benchmark baseline.
+
+## Frozen runner binding before execution
+
+Runner and independent verifier are frozen at clean commit `3ffa66ca1e25fb23cb65086af110f5818534e1ff`. Run only from a clean detached checkout of this exact commit and a new empty r1 output directory. No experimental rows have been inspected. The decision gate remains the paired 60/60 tradeoff check defined above.
