@@ -208,7 +208,7 @@ def probe(route, runpath, seed=17):
     cmap=training['compiled_cue_maps'][str(seed)]; durations=[]; checksum=0
     for rep in range(50):
         for rec in dev:
-            texts=[paraphrase(x) for x in rec['facts']]
+            texts=[paraphrase(x[3]) for x in rec['facts']]
             start=time.perf_counter_ns()
             if route=='A': facts=[(p[0],p[1],label_for_cue(p[2])) for text in texts if (p:=canonical_parse(text))]
             elif route=='C':
