@@ -23,3 +23,5 @@ This diagnostic must not be interpreted as the neural phase marker's biological 
 ## Runner correction before archived execution
 
 The first frozen runner commit `97807171b71e1ed3ebeb0a22dadba6eb463d3c08` stopped before writing cell outputs: its report formatter attempted to decode symbolic bindings as phase IDs. No result archive was produced and no experimental outcomes were inspected. Preserve this implementation failure in the Git history. Correct the formatter, freeze a new runner commit, and run into a new archive path (`..._r2`); do not reuse the failed path. No hypothesis or acceptance criterion changes.
+
+The r2 archive was generated, then its independent verifier exposed a runner answer-lookup bug: symbolic one-argument bank entries are tuples, but the output code tested membership using a bare string. The verifier recorded failures across cells. Preserve r2 and its audit unchanged as an implementation failure; correct the lookup, freeze a new source commit, and run into `..._r3`. No results from r3 have been inspected at amendment time, and the registered gate is unchanged.
