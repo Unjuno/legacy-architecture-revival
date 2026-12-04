@@ -154,3 +154,8 @@ The [R10 next-candidate audit](R10_NEXT_CANDIDATE_AUDIT.md) withdrew its propose
 ## Prior registration: R9 bAbI Task 17 H1/H2
 
 The R9 Task 17 plan is amended before official test access. r1 is retained as an invalid partial output after a runtime-probe type error. r2 predictions are excluded because an axis-only oracle scored 77.5% on train-derived diagnostic stories; the counterexample showed that positional facts preserve signed coordinate displacement across axes. A corrected vector oracle agrees on 200/200 diagnostic answers. Because those dev outputs were viewed, the plan now fits on the complete train member and reserves the untouched official test for one run after the amended protocol, runner and independent verifier are frozen. H1 and H2 remain separate; H3 is not tested.
+
+
+## R15 result and next direction
+
+R15 passes its 19 registered text-derived operational cases with independent audit and full saved outputs. This does not reconstruct the Appendix B node-level simulation, benchmark speed, or establish H1/H2/H3. The literal τ-and pulse-width statement and exact phase transformation remain unresolved; Appendix B remains qualitative context. Next, cross-check those details against the 1992 CogSci paper and Shastri & Ajjanagadde (1990b) before making waveform-level claims. Then select a fresh representation-learning study with an adequate teacher, independent split, and complete deployment path. Keep the overall goal active. See [R15 report](../results/shruti_r15_mechanics_20261204_r1/README.md).
