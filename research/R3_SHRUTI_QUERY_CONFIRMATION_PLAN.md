@@ -34,3 +34,7 @@ The independent sampling unit is the **seed**, not an individual query or theory
 ## C/U and next step
 
 This project-authored join workload measures no natural-language quality, learned representation, offline teacher cost, CM-5 SPMD, asynchronous message transport, oscillator synchrony, or energy. It is a confirmation of the single-host join microtask only. If it passes, require a rights-cleared structured reasoning benchmark and compare teacher-derived structure, classical execution, and adequate small MLP/student baselines as separate H1/H2/H3 experiments. If it fails or is uncertain, preserve the negative result and select a different historical mechanism with a genuine computational distinction from indexed relational joins.
+
+## Audit correction record (2026-12-04)
+
+The first independent verifier run found no answer, proof-count, counter, timing, or hash mismatches, but it erroneously checked for reserved IDs `e18/e19` inherited from the previous 20-entity study. This plan reserves `e126/e127`. Preserve the first audit output as `verification.json`; correct the verifier's reserved-ID check, save the rerun as `verification_final.json`, and do not alter the execution inputs or rows. This is a verifier implementation correction, not a change to the experiment or its decision criteria.
