@@ -74,7 +74,7 @@ def main():
   if queries!=list(QUERIES) or len(set(queries))!=500:failures.append(f'queries:{cid}')
   rel={p:[tuple(t) for t in rows] for p,rows in kb['relations'].items()}
   if any(len(rows)!=k or len(set(rows))!=k for rows in rel.values()):failures.append(f'relation_size_or_duplicate:{cid}')
-  if any(('e18' in row or 'e19' in row) for rows in rel.values() for row in rows):failures.append(f'reserved_entities:{cid}')
+  if any(('e126' in row or 'e127' in row) for rows in rel.values() for row in rows):failures.append(f'reserved_entities:{cid}')
   if any(CONTROL[i] not in rel[f'P{i}'] for i in range(3)):failures.append(f'controlled_path:{cid}')
   if cell['cell_id']!=f's{seed}_k{k}_{stratum}' or len(cell['methods'])!=2:failures.append(f'cell_identity:{cid}')
   exact=independent_join(rel)
