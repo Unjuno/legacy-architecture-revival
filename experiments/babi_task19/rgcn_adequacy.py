@@ -93,7 +93,7 @@ def run(out:Path,registered_commit:str):
             for j in range(0,len(order),BATCH):
                 selected=[fit[k] for k in order[j:j+BATCH]]; x,a,t,y=batch(selected,label_ids,device)
                 opt.zero_grad(set_to_none=True); logits=model(x,a,t); loss=nn.functional.cross_entropy(logits,y); loss.backward(); nn.utils.clip_grad_norm_(model.parameters(),1.0); opt.step()
-            hp=predict(model,hold,label_ids,device); score=sum(p==e["gold"] for p,e in zip(hp,hold))/len(hold)
+            hp=predict(model,hold,label_ids,device); score=sum(p==r[3].split(",") for p,r in zip(hp,hold))/len(hold)
             if score>best: best=score; best_epoch=epoch; best_state={k:v.detach().cpu().clone() for k,v in model.state_dict().items()}; stale=0
             else: stale+=1
             if stale>=PATIENCE: break
