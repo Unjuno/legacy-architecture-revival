@@ -116,3 +116,6 @@ The complete-ledger SHRUTI bank/switch screen now passes independent verificatio
 
 
 The next registered SHRUTI experiment isolates knowledge-base-size scaling on a modern single CPU: a fixed-depth query under growing unrelated and target-adjacent distractors, comparing indexed backward search, full rule scanning, and bottom-up closure with preprocessing costs reported separately. This is a narrow algorithmic diagnostic, not a CM-5 replication; see [the preregistration](research/R3_SHRUTI_KB_SCALING_PLAN.md).
+
+
+The first preregistered KB-scaling run shows stable indexed candidate examinations on disjoint distractors (80→80) while the unindexed scan grows 15,589.66×. It is **UNCERTAIN / INCOMPLETE_ARCHIVE** because it did not preserve explicit predictions or serialized index sizes; see [the report](results/shruti_kb_scaling_20261204_r1/README.md). A complete-ledger rerun is in progress as the next research cycle.

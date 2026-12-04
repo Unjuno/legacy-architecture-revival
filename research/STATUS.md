@@ -73,3 +73,8 @@ The complete event-ledger rerun is **BANK_AUDIT_PASS** under the finite register
 ### Next SHRUTI study
 
 The registered [KB-size scaling diagnostic](R3_SHRUTI_KB_SCALING_PLAN.md) will compare indexed backward query work, unindexed full-rule scanning and bottom-up closure while holding a target proof fixed and increasing unrelated/adjacent KB distractors. It separates generation/index construction, first/steady query and whole-batch cost. This is a conditional algorithmic diagnostic, not H1/H2/H3 confirmation or CM-5 reproduction.
+
+
+### SHRUTI KB-size diagnostic r1
+
+The completed synthetic r1 run passes the narrow candidate-examination gate by recomputation: across all three seeds, indexed disjoint queries remain at 80 examinations (1×), while the intentionally unindexed scan rises 412→6,422,940 (15,589.66×). However, r1 is **UNCERTAIN / INCOMPLETE_ARCHIVE** because it saves oracle expectations but not explicit observed predictions, and omits serialized index sizes. Descriptive query latency still rises as the indexed fact set grows; adjacent predicate fanout also increases indexed latency substantially. The 555,324 KiB peak covers a whole suite retaining 30 KBs and outputs. See [r1 report](../results/shruti_kb_scaling_20261204_r1/README.md). A corrected r2 is preregistered; no H1/H2/H3 or architecture advantage is claimed.

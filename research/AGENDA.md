@@ -88,3 +88,6 @@ The follow-up [bank/switch screen](R3_SHRUTI_BANK_SWITCH_PLAN.md) has a partial 
 
 
 The next registered SHRUTI study is the [KB-size scaling diagnostic](R3_SHRUTI_KB_SCALING_PLAN.md): hold a depth-4 target proof fixed while appending unrelated and target-adjacent distractors; compare indexed backward query work, unindexed rule scanning, and bottom-up closure. Preprocessing and query costs are separated. This tests a narrow source-inspired scaling implication on one CPU, not CM-5 performance or full H3.
+
+
+The first KB-scaling run meets the operation-count gate but is **UNCERTAIN / INCOMPLETE_ARCHIVE**: per-query observed predictions and serialized index bytes were not saved, and the suite-wide RSS retains all inputs. Preserve its scaling evidence and report; a new complete r2 run is preregistered. Do not label this indexing comparison an architecture win.
