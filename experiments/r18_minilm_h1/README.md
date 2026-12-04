@@ -22,9 +22,12 @@ python scripts/verify_r18_minilm.py \
   --model-dir /tmp/legacy_r18_minilm_model \
   --run-dir results/r18_minilm_h1_20261204_r1/validation \
   --report results/r18_minilm_h1_20261204_r1/validation/independent_audit.json
+python scripts/prepare_r18_test_gate.py \
+  --audit results/r18_minilm_h1_20261204_r1/validation/independent_audit.json \
+  --output results/r18_minilm_h1_20261204_r1/validation/test_gate.json
 ```
 
-Only if the independent validation audit says `PASS_CANDIDATE_ADEQUACY` may the test run proceed. Pass that audit file to the test runner; it checks the exact source, model, training and validation artifacts before it opens the test split:
+Only if the independent validation audit says `PASS_CANDIDATE_ADEQUACY` may the test run proceed. The gate-envelope script refuses any other audit state. Pass its output to the test runner; it checks the exact source, model, training and validation artifacts before it opens the test split:
 
 ```bash
 python experiments/r18_minilm_h1/run_candidate.py \
@@ -32,7 +35,7 @@ python experiments/r18_minilm_h1/run_candidate.py \
   --input-dir results/r18_minilm_h1_20261204_r1/data \
   --model-dir /tmp/legacy_r18_minilm_model \
   --output-dir results/r18_minilm_h1_20261204_r1/test \
-  --validation-report results/r18_minilm_h1_20261204_r1/validation/independent_audit.json
+  --validation-report results/r18_minilm_h1_20261204_r1/validation/test_gate.json
 python scripts/verify_r18_minilm.py \
   --input-dir results/r18_minilm_h1_20261204_r1/data \
   --model-dir /tmp/legacy_r18_minilm_model \
