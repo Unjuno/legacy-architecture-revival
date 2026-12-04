@@ -19,6 +19,17 @@ def main():
  ds.sort();q=lambda x:ds[min(len(ds)-1,int(x*len(ds)))];accs={}
  for m in methods:
   c=sum(cells[(m,s,t)][0] for s in seeds for t in stories);n=sum(cells[(m,s,t)][1] for s in seeds for t in stories);accs[m]=c/n
- out={'analysis':'validation-only, conditional on the three fitted seeds; not confirmatory H1','bootstrap':'10,000 story-cluster resamples, pooling all questions per sampled story','rng_seed':2026120413,'story_count':len(stories),'seed_count':len(seeds),'accuracy':accs,'SPAN_minus_CLS':accs['SPAN']-accs['CLS'],'ci95_percentile':[q(.025),q(.975)],'candidate_gate_SPAN_ge_0_85':accs['SPAN']>=.85,'test_generated_or_accessed':False}
+ relation=[json.loads(x) for x in (a.run/'validation_relations.jsonl').read_text().splitlines()]
+ query_by_template={}
+ for m in methods:
+  for t in range(4):
+   rr=[r for r in rows if r['method']==m and r['story_id']%4==t]
+   query_by_template[f'{m}_P{t+1}']={'correct':sum(r['correct'] for r in rr),'total':len(rr),'accuracy':sum(r['correct'] for r in rr)/len(rr)}
+ relation_by_template={}
+ for m in methods:
+  for t in range(4):
+   rr=[r for r in relation if r['group']==m and r['template_id']==t]
+   relation_by_template[f'{m}_P{t+1}']={'correct':sum(r['prediction']==r['gold'] for r in rr),'total':len(rr),'accuracy':sum(r['prediction']==r['gold'] for r in rr)/len(rr)}
+ out={'analysis':'validation-only, conditional on the three fitted seeds; not confirmatory H1','bootstrap':'10,000 story-cluster resamples, pooling all questions per sampled story','rng_seed':2026120413,'story_count':len(stories),'seed_count':len(seeds),'accuracy':accs,'SPAN_minus_CLS':accs['SPAN']-accs['CLS'],'ci95_percentile':[q(.025),q(.975)],'candidate_gate_SPAN_ge_0_85':accs['SPAN']>=.85,'exploratory_query_accuracy_by_template':query_by_template,'exploratory_relation_accuracy_by_template':relation_by_template,'test_generated_or_accessed':False}
  (a.run/'analysis.json').write_text(json.dumps(out,indent=2,sort_keys=True)+'\n');print(json.dumps(out,sort_keys=True))
 if __name__=='__main__':main()

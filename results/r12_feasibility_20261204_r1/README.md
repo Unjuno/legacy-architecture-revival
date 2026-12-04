@@ -21,6 +21,8 @@
 
 The registered 10,000-resample story-cluster interval for C−B is +25.87 pp (95% CI +22.50 to +29.07 pp), conditional on the three fitted seeds. Per-seed B is 52.98%, 56.17%, 58.74%; C is 82.77%, 81.70%, 81.03%. All six heads achieve 100% internal story holdout relation accuracy. This supports the pooling hypothesis on these validation templates, while absolute task accuracy fails the fixed adequacy gate. Do not tune these templates or treat the positive effect size as a confirmatory H1 result.
 
+An explicitly exploratory validation-only template breakdown shows that the held-out family P2 accounts for most SPAN route errors: SPAN relation accuracy is 44.42% and path accuracy 27.79% on P2, while P1/P3/P4 path accuracy is 100%. The frozen P2 wording is “The X is on the {direction}-adjacent cell from Y,” which may be less idiomatic than the other forms. This is a protocol/template-quality limitation, not grounds to remove P2 or change the 85% gate after evaluation. Future protocols should have independent language review before freezing templates and use fresh splits.
+
 Independent verification re-encodes all 3,998 validation facts with the pinned model, checks all 23,988 saved relation predictions, and independently recomputes 147,192 A/B/C/O query rows with zero errors. O and the separate mechanics audit are 100%/PASS. The R12 test file was neither generated nor accessed.
 
 ## Cost and reproduction
