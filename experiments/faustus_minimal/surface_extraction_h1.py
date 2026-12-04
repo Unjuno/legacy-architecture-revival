@@ -152,17 +152,62 @@ def stratified_bootstrap(rows):
     return {"method": "hierarchical paired bootstrap over model seeds then graphs within class x path-shape", "replicates": BOOTSTRAP_N, "seed": BOOTSTRAP_SEED, "ci95_low": vals[249], "ci95_high": vals[9749]}
 
 
-def run(outdir):
+def sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def prepare(datadir):
+    """Freeze all generated inputs without fitting/scoring any evaluation case."""
+    datadir.mkdir(parents=True, exist_ok=False)
+    train_rows = []
+    for model_seed in MODEL_SEEDS:
+        for split, data_seed, count, fams in (
+            ("train", model_seed, 300, range(6)),
+            ("validation", model_seed + 1000, 100, (6,)),
+        ):
+            texts, labels = train_data(data_seed, count, fams)
+            train_rows.extend({"model_seed": model_seed, "split": split, "text": t, "label": y} for t, y in zip(texts, labels))
+    query_rows = []
+    for graph_seed in SEEDS:
+        example_index = 0
+        for cls in CLASSES:
+            for p in range(3):
+                for q in range(3):
+                    for _ in range(10):
+                        base = task.generate_base(graph_seed, example_index, cls, p, q)
+                        independent = task.independent_label(base["graph"], base["origins"], base["target"])
+                        if independent != (cls == "positive"):
+                            raise AssertionError("oracle labeler disagreement during data lock")
+                        query_rows.append({"seed": graph_seed, "example_index": example_index, "class": cls, "prefix_d": p, "suffix_d": q, "gold": cls == "positive", "graph": base["graph"], "origins": base["origins"], "target": base["target"], "statements": edge_statements(base["graph"], graph_seed, example_index)})
+                        example_index += 1
+    train_path = datadir / "train_validation.jsonl"
+    query_path = datadir / "locked_queries.jsonl"
+    train_path.write_text("".join(json.dumps(x, sort_keys=True) + "\n" for x in train_rows))
+    query_path.write_text("".join(json.dumps(x, sort_keys=True) + "\n" for x in query_rows))
+    manifest = {"status": "LOCKED_INPUTS_PRE_EVALUATION", "script_sha256": sha256(Path(__file__)), "train_validation_sha256": sha256(train_path), "locked_queries_sha256": sha256(query_path), "query_count": len(query_rows), "train_validation_row_count": len(train_rows), "graph_seeds": SEEDS, "model_seeds": MODEL_SEEDS, "note": "No models were fit and no evaluation predictions or aggregate outcomes were inspected when these files were prepared."}
+    (datadir / "input_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    print(json.dumps(manifest, indent=2))
+
+
+def run(outdir, datadir):
     # Refuse accidental overwrite so every run remains an immutable artifact.
     outdir.mkdir(parents=True, exist_ok=False)
+    input_manifest = json.loads((datadir / "input_manifest.json").read_text())
+    train_path, query_path = datadir / "train_validation.jsonl", datadir / "locked_queries.jsonl"
+    if sha256(train_path) != input_manifest["train_validation_sha256"] or sha256(query_path) != input_manifest["locked_queries_sha256"]:
+        raise RuntimeError("locked input hash mismatch")
+    training = [json.loads(x) for x in train_path.read_text().splitlines()]
+    queries = [json.loads(x) for x in query_path.read_text().splitlines()]
     rows = []
     all_statements = []
     edge_rows = []
     model_meta = []
     start_train = time.perf_counter()
     for model_seed in MODEL_SEEDS:
-        x, y = train_data(model_seed, 300, range(6))
-        xv, yv = train_data(model_seed + 1000, 100, (6,))
+        train = [r for r in training if r["model_seed"] == model_seed and r["split"] == "train"]
+        dev = [r for r in training if r["model_seed"] == model_seed and r["split"] == "validation"]
+        x, y = [r["text"] for r in train], [r["label"] for r in train]
+        xv, yv = [r["text"] for r in dev], [r["label"] for r in dev]
         best = None
         for c in (0.1, 1, 10):
             model = make_model(model_seed, c)
@@ -171,34 +216,22 @@ def run(outdir):
             if best is None or score > best[0] or (score == best[0] and c < best[1]):
                 best = (score, c, model)
         model_meta.append({"model_seed": model_seed, "selected_C": best[1], "validation_macro_f1": best[0], "train_statements": len(x), "validation_statements": len(xv)})
-        for graph_seed in SEEDS:
-            example_index = 0
-            for cls in CLASSES:
-                for p in range(3):
-                    for q in range(3):
-                        for _ in range(10):
-                            base = task.generate_base(graph_seed, example_index, cls, p, q)
-                            independent = task.independent_label(base["graph"], base["origins"], base["target"])
-                            if independent != (cls == "positive"):
-                                raise AssertionError("oracle labeler disagreement")
-                            statements = edge_statements(base["graph"], graph_seed, example_index)
-                            for s in statements:
-                                all_statements.append({"model_seed": model_seed, "graph_seed": graph_seed, "example_index": example_index, "class": cls, "prefix_d": p, "suffix_d": q, **s})
-                            systems = {
-                                "O": base["graph"],
-                                "A": compile_predictions(statements, hand_rule),
-                                "B": compile_predictions(statements, best[2].predict),
-                            }
-                            gold = cls == "positive"
-                            for system, graph in systems.items():
-                                pred = candidate(graph, base["origins"], base["target"])
-                                rows.append({"model_seed": model_seed, "seed": graph_seed, "example_index": example_index, "class": cls, "prefix_d": p, "suffix_d": q, "system": system, "gold": gold, "predicted": bool(pred), "correct": bool(pred) == gold, "edge_count": sum(map(len, graph.values()))})
-                            gold_edges = {(src, link, inv, dst) for src, es in base["graph"].items() for link, inv, dst in es}
-                            for system in ("A", "B"):
-                                got = {(src, link, inv, dst) for src, es in systems[system].items() for link, inv, dst in es}
-                                edge_rows.append({"model_seed": model_seed, "seed": graph_seed, "example_index": example_index, "system": system,
-                                    "gold_edges": len(gold_edges), "predicted_edges": len(got), "tp": len(gold_edges & got), "fp": len(got - gold_edges), "fn": len(gold_edges - got)})
-                            example_index += 1
+        for base in queries:
+            statements = base["statements"]
+            all_statements.extend({"model_seed": model_seed, "graph_seed": base["seed"], "example_index": base["example_index"], "class": base["class"], "prefix_d": base["prefix_d"], "suffix_d": base["suffix_d"], **s} for s in statements)
+            systems = {
+                "O": base["graph"],
+                "A": compile_predictions(statements, hand_rule),
+                "B": compile_predictions(statements, best[2].predict),
+            }
+            for system, graph in systems.items():
+                pred = candidate(graph, base["origins"], base["target"])
+                rows.append({"model_seed": model_seed, "seed": base["seed"], "example_index": base["example_index"], "class": base["class"], "prefix_d": base["prefix_d"], "suffix_d": base["suffix_d"], "system": system, "gold": base["gold"], "predicted": bool(pred), "correct": bool(pred) == base["gold"], "edge_count": sum(map(len, graph.values()))})
+            gold_edges = {(src, link, inv, dst) for src, es in base["graph"].items() for link, inv, dst in es}
+            for system in ("A", "B"):
+                got = {(src, link, inv, dst) for src, es in systems[system].items() for link, inv, dst in es}
+                edge_rows.append({"model_seed": model_seed, "seed": base["seed"], "example_index": base["example_index"], "system": system,
+                    "gold_edges": len(gold_edges), "predicted_edges": len(got), "tp": len(gold_edges & got), "fp": len(got - gold_edges), "fn": len(gold_edges - got)})
     train_seconds = time.perf_counter() - start_train
     (outdir / "statements.jsonl").write_text("".join(json.dumps(x, sort_keys=True) + "\n" for x in all_statements))
     (outdir / "predictions.jsonl").write_text("".join(json.dumps(x, sort_keys=True) + "\n" for x in rows))
@@ -220,7 +253,7 @@ def run(outdir):
     status = "PASS" if gain >= .02 and ci["ci95_low"] > 0 and sum(g > 0 for g in gains.values()) >= 4 and edge_summary["B"]["micro_f1"] > edge_summary["A"]["micro_f1"] else ("FAIL" if ci["ci95_high"] <= 0 else "UNCERTAIN")
     summary = {"status": status, "synthetic_only": True, "accuracy": accuracy, "B_minus_A_pp": gain * 100, "per_model_seed_gain": gains, "edge_micro": edge_summary, "bootstrap": ci, "validation": model_meta, "query_count_per_system": len(rows) // 3, "paired_queries_per_model_seed": len(rows) // 15, "wall_train_and_eval_seconds": train_seconds}
     (outdir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-    manifest = {"protocol": "research/R1_SYNTHETIC_SURFACE_H1_PLAN.md", "protocol_registered_commit": "b79d2d97a69224425a886b2c0eff754878970742", "predata_scope_amendment_commit": "15230b7d413b3c94a05727b8436066eecb54ab18", "experiment_script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), "development_check": development_check(), "graph_seeds": SEEDS, "model_seeds": MODEL_SEEDS, "bootstrap_seed": BOOTSTRAP_SEED, "python": sys.version, "platform": platform.platform(), "numpy": np.__version__, "sklearn": sklearn.__version__, "OMP_NUM_THREADS": os.getenv("OMP_NUM_THREADS"), "MKL_NUM_THREADS": os.getenv("MKL_NUM_THREADS"), "notes": ["project-authored synthetic text and graph", "all argument spans supplied", "test cue family 7 only", "no external model or corpus", "H1 synthetic only; H2, H3 and historical causation not evaluated"]}
+    manifest = {"protocol": "research/R1_SYNTHETIC_SURFACE_H1_PLAN.md", "protocol_registered_commit": "b79d2d97a69224425a886b2c0eff754878970742", "predata_scope_amendment_commit": "15230b7d413b3c94a05727b8436066eecb54ab18", "input_manifest": input_manifest, "experiment_script_sha256": sha256(Path(__file__)), "development_check": development_check(), "graph_seeds": SEEDS, "model_seeds": MODEL_SEEDS, "bootstrap_seed": BOOTSTRAP_SEED, "python": sys.version, "platform": platform.platform(), "numpy": np.__version__, "sklearn": sklearn.__version__, "OMP_NUM_THREADS": os.getenv("OMP_NUM_THREADS"), "MKL_NUM_THREADS": os.getenv("MKL_NUM_THREADS"), "notes": ["project-authored synthetic text and graph", "all argument spans supplied", "test cue family 7 only", "no external model or corpus", "H1 synthetic only; H2, H3 and historical causation not evaluated"]}
     (outdir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
 
@@ -229,12 +262,16 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--check", action="store_true")
     p.add_argument("--out", type=Path)
+    p.add_argument("--prepare", type=Path, help="create locked inputs only; no scoring")
+    p.add_argument("--data", type=Path, help="locked input directory produced by --prepare")
     a = p.parse_args()
     if a.check:
         print(json.dumps(development_check(), indent=2)); return
-    if a.out is None:
-        p.error("--out required unless --check")
-    run(a.out)
+    if a.prepare is not None:
+        prepare(a.prepare); return
+    if a.out is None or a.data is None:
+        p.error("--out and --data required unless --check or --prepare")
+    run(a.out, a.data)
 
 
 if __name__ == "__main__":
