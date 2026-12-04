@@ -17,4 +17,8 @@ Before fitting, commit this protocol, a runner, independent checkpoint verifier 
 
 ## Registration context
 
-No model has been fitted under this plan. Prior sparse MLP, tree/forest and GRU adequacy failures are kept separate. The preceding GRU best mean was 21.0% at width 256, and its independent verifier passed all 9,000 predictions. No claim that the neural architecture space has been exhausted is warranted.
+No complete R-GCN screen has been fitted under this plan; the first attempt failed after its first training epoch and emitted no outputs. Prior sparse MLP, tree/forest and GRU adequacy failures are kept separate. The preceding GRU best mean was 21.0% at width 256, and its independent verifier passed all 9,000 predictions. No claim that the neural architecture space has been exhausted is warranted.
+
+## Class-index inversion amendment after first run failure (2026-12-04)
+
+The first R-GCN invocation successfully checked the clean registered commit and source archive, opened only train and validation, and completed the first training epoch. It then failed during the internal train-holdout prediction because the runner indexed a class-to-ID dictionary by predicted ID (`KeyError: 6`). No validation score, checkpoint, summary or prediction was emitted. Test was not opened. The failed invocation is preserved under `results/babi_task19_rgcn_adequacy_20261204_r1_runner_failure/`. The prediction adapter now explicitly reverses the train-derived class map. No architecture, data, seed, training, adequacy gate or analysis rule changed. Retry from a new clean code commit into a fresh output directory.

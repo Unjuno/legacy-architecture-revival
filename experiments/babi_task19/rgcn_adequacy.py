@@ -50,10 +50,11 @@ class RGCN(nn.Module):
 
 def predict(model,rows,labels,device):
     model.eval(); out=[]
+    labels_by_id=[label for label,_ in sorted(labels.items(),key=lambda item:item[1])]
     with torch.no_grad():
         for i in range(0,len(rows),BATCH):
             x,a,t,_=batch(rows[i:i+BATCH],labels,device); ix=model(x,a,t).argmax(-1).cpu().tolist()
-            out.extend([labels[int(j)] for j in ix])
+            out.extend([labels_by_id[int(j)] for j in ix])
     return [p.split(",") for p in out]
 
 def split_indices(train,seed):
