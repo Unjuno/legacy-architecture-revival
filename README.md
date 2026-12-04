@@ -30,7 +30,7 @@ The result is consistent with a representation bottleneck in this particular HDC
 
 ## Research organization
 
-- [Current research status and resume procedure](research/STATUS.md): authoritative live R1 evidence summary and next steps.
+- [Current research status and resume procedure](research/STATUS.md): authoritative live evidence summary and next steps.
 - [Research agenda](research/AGENDA.md): hypotheses, historical candidates and next studies.
 - [R8 WebNLG+ semantic-parsing candidate audit](research/R8_WEBNLG_CANDIDATE_AUDIT.md), [protocol](research/R8_WEBNLG_SEMANTIC_PARSING_PLAN.md), and [valid r3 result](results/webnlg_relation_h1_feasibility_20261204_r3/README.md): full pinned train/dev sample passes independent audit, but all three DistilBERT seeds predict zero positive relations at the frozen threshold and fail this candidate feasibility gate. H1 is NOT_CONFIRMED; H2/H3 NOT_RUN; test unaccessed. Earlier invalid attempts and verifier bugs remain preserved. The overall goal remains active.
 - The [FAUSTUS dynamic antipromiscuity operationalization audit](research/R1_ANTIPROMISCUITY_OPERATIONALIZATION_AUDIT.md) is completed as `BLOCKED_SOURCE_OR_DATA_GAP`: the historical source does not fully specify marker counting, all class rules, representative sampling, or `m`. The invalid WikiText train-only cross-alphabet WFA proposal was cancelled before data access; no result exists. The overall goal remains active, and the next study must define a common output/probability space before comparing representations.
