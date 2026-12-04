@@ -1,6 +1,6 @@
 # R2 WFA exact mechanics fixture
 
-Status: **registered before implementation; NOT_RUN** (2026-12-04). This is a code-mechanics fixture, not a performance experiment or evidence of WFA advantage.
+Status: **executed 2026-12-04; PASS**. All 127 registered strings match the independent path sum exactly. This remains a code-mechanics fixture, not a performance experiment or evidence of WFA advantage. The pre-implementation registration is preserved in Git history.
 
 ## H/T/D/C/U
 

@@ -32,9 +32,13 @@ The result is consistent with a representation bottleneck in this particular HDC
 
 - [Current research status and resume procedure](research/STATUS.md): authoritative live R1 evidence summary and next steps.
 - [Research agenda](research/AGENDA.md): hypotheses, historical candidates and next studies.
+- [R2 WFA literature and data-rights audit](research/R2_WFA_LITERATURE_AUDIT.md): primary spectral-learning papers, prior comparison gaps, WikiText-2 candidate rights, and next reproduction milestone.
+- [R2 WFA exact mechanics fixture](results/wfa_mechanics_20261204/README.md): exact agreement between matrix evaluation and independent path sums for 127 strings; spectral learning and performance remain untested.
 - [CLUTRR candidate audit](research/R1_DATASET_CANDIDATE_AUDIT.md): relation-reasoning task fit, split design, license and provenance decision.
 - [CodRED candidate audit](research/R1_CODRED_DATASET_AUDIT.md): a conditional cross-document relation-extraction candidate; its Wikidata predicate labels do not directly implement KODIAK primitive links.
 - [Synthetic relation-task plan](research/R1_SYNTHETIC_RELATION_TASK_PLAN.md): frozen graph-shape protocol; no language or real-data claims.
+- [Synthetic surface-to-graph H1 plan](research/R1_SYNTHETIC_SURFACE_H1_PLAN.md): registered before implementation; finite project-written KODIAK-link statements, template-held-out learned graph extraction, H1-synthetic only.
+- [Synthetic surface-to-graph H1 result](results/faustus_surface_h1/run_20261204_rerun1/README.md): the learned extractor missed all positive multi-edge paths; its preregistered target-accuracy comparison is FAIL, with a post-hoc full-cue diagnostic exposing weak rule-baseline coverage.
 - [R1 synthetic relation-task result](results/faustus_representation_pilot/relation_task_v2_20261203/README.md): 810 paired graphs, archived raw candidates and reproduction instructions.
 - [R1 post-run control and claim audit](research/R1_SYNTHETIC_RELATION_TASK_V2_AUDIT.md): H/T/D/C/U interpretation, comparison-group coverage, and missing cost measurements.
 - [R1 BFS/search comparison](results/faustus_representation_pilot/bfs_baseline_v2_20261203/README.md): exhaustive bounded paths, pattern-pruned BFS, and marker endpoint parity on the archived graph set.
@@ -74,7 +78,7 @@ The result is consistent with a representation bottleneck in this particular HDC
 
 ## Current research status
 
-See [research/STATUS.md](research/STATUS.md) for the live R0/R1 summary, interpretation boundaries, and reproducible next steps. The historical HDC digits pilot has been exactly reproduced across its original three seeds and fixed split; its own comparison shows the lightweight MLP baselines are smaller and faster than HDC here, without establishing general HDC performance. R1's synthetic graph-quality PASS concerns sensitivity to graph corruption only, while the exploratory tree comparison is a narrow H3-synthetic FAIL. Neither demonstrates learned representation benefits. The HotpotQA public-split evidence-retrieval pilot is archived: marker propagation gains 4.36 pp exact title-pair accuracy over BM25 but is 2.79× slower at median latency and has lower title F1, so the frozen narrow outcome is UNCERTAIN and shows no efficiency advantage. H1, H2, full QA, and broad H3 remain untested.
+See [research/STATUS.md](research/STATUS.md) for the live R0/R1 summary, interpretation boundaries, and reproducible next steps. The historical HDC digits pilot has been exactly reproduced across its original three seeds and fixed split; the MLP baselines remain smaller and faster on that task. R1's synthetic graph-quality PASS concerns graph corruption only, while the tree comparison is a narrow H3-synthetic FAIL. The HotpotQA title-retrieval result is UNCERTAIN and slower than BM25. The new synthetic surface-to-graph H1 screen is FAIL: both registered systems score 66.7% target accuracy and miss every positive graph; its post-hoc full-cue rule diagnostic reaches 100%, exposing a weak exact-phrase baseline. No study yet establishes real-language H1, H2, broad H3, or a full-pipeline efficiency advantage.
 
 ## Scope and status
 
