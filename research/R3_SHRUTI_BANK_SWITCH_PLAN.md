@@ -36,3 +36,8 @@ Post-run audit found that the first archive stores only the ignored-activation c
 ## Complete event-ledger runner amendment (2026-12-04)
 
 The corrected rerun uses the same seeds, theories, k values, query set, and FIFO policy. The runner must write `bank_events.jsonl` with, for every seed/k, full ordered banks, sorted active atoms, ordered ignored activation identities and their source, duplicate-collapse identities and source, join-check count and successful rule-firing count. The independent verifier must compare exact ordered event lists and full banks, not only aggregates. This new run is required because the first archive omits event identities; no output from the corrected run has been inspected at amendment time. Archive to `results/shruti_bank_switch_20261204_r2/`; do not overwrite r1. The corrected combined decision remains `UNCERTAIN` until independent verification succeeds.
+
+
+## Rerun execution binding (2026-12-04)
+
+The event-ledger runner is frozen at source commit `f268f65c69772fb7fd728274e22c376e172e92cc`. The first r2 launch correctly refused to run because the command supplied a later documentation/archive commit instead of this exact source commit; it created no run output. Retry using the exact source SHA above, clean worktree, and the preregistered new output directory `results/shruti_bank_switch_20261204_r2/`.
