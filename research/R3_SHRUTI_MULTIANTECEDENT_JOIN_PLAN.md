@@ -17,3 +17,7 @@ Mani, D. R. & Shastri, L. (1992), *Multiple Instantiation of Predicates in a Con
 ## Reproducibility contract
 
 Freeze runner and independent verifier in a clean commit before execution. Save all 150 cell inputs and exact derivations, method counters, environment, code binding and SHA-256 manifests in a new `results/shruti_multiantecedent_join_20261204_r1/` directory. Preserve any failure without overwriting it. Keep source-derived limits (`k≤5`, `m≤4`) fixed before inspecting outcomes.
+
+## Frozen implementation binding
+
+Runner and independent verifier are frozen at clean source commit `5bff5a6ee0f4be7e545d130ac5a2ea89f9b93a86`. Run only from a detached checkout of this exact commit into a new empty r1 results directory. No cell outputs or match counts have been inspected. Apply the 45-cell sparse and 75-cell dense operation gates exactly as registered above.
