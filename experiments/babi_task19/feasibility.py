@@ -35,6 +35,16 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def cpu_model() -> str:
+    try:
+        for line in Path("/proc/cpuinfo").read_text().splitlines():
+            if line.lower().startswith("model name"):
+                return line.split(":", 1)[1].strip()
+    except OSError:
+        pass
+    return platform.processor() or "unknown"
+
+
 def read_member(tf: tarfile.TarFile, name: str) -> bytes:
     stream = tf.extractfile(name)
     if stream is None:
@@ -221,11 +231,17 @@ def run(out: Path, registered_commit: str) -> dict:
     metrics = {}
     for method in ("bfs", "marker"):
         accuracy = 1.0 - len(failures[method]) / max(1, len(valid))
+        graph_s = sum(ex["bfs_graph_s"] for ex in valid) / len(valid)
+        search_s = sum(ex[f"{method}_search_s"] for ex in valid) / len(valid)
+        serialize_s = sum(ex[f"{method}_serialize_s"] for ex in valid) / len(valid)
+        inference_s = graph_s + search_s + serialize_s
         metrics[method] = {"accuracy": accuracy, "story_cluster_bootstrap_95ci": cluster_ci(valid, method),
-                           "failed_questions": len(failures[method]), "mean_graph_plus_search_ms": 1000 * sum(method_times[method]) / len(valid),
-                           "mean_search_ms": 1000 * sum(ex[f"{method}_search_s"] for ex in valid) / len(valid),
-                           "mean_answer_serialization_ms": 1000 * sum(ex[f"{method}_serialize_s"] for ex in valid) / len(valid),
-                           "mean_end_to_end_ms": 1000 * (valid_meta["parse_seconds"] / len(valid) + sum(method_times[method]) / len(valid)),
+                           "failed_questions": len(failures[method]), "mean_graph_build_ms": 1000 * graph_s,
+                           "mean_search_ms": 1000 * search_s, "mean_answer_serialization_ms": 1000 * serialize_s,
+                           "mean_graph_build_plus_search_ms": 1000 * (graph_s + search_s),
+                           "mean_graph_build_search_and_answer_serialization_ms": 1000 * inference_s,
+                           "amortized_parser_ms_per_question": 1000 * valid_meta["parse_seconds"] / len(valid),
+                           "mean_end_to_end_ms": 1000 * (valid_meta["parse_seconds"] / len(valid) + inference_s),
                            "mean_expansions": sum(expansions[method]) / len(expansions[method]), "failure_examples": failures[method][:50]}
     for ex in valid:
         ex["gold"] = ex["gold"]
@@ -235,7 +251,7 @@ def run(out: Path, registered_commit: str) -> dict:
                "train": {**train_meta, "path": TRAIN_MEMBER, "fact_count_question_coverage": train_lengths},
                "validation": {**valid_meta, "path": VALID_MEMBER, "scoring_wall_s": val_elapsed, "marker_cap_hits": cap_hits},
                "metrics": metrics,
-               "environment": {"python": platform.python_version(), "platform": platform.platform(), "threads": 1,
+               "environment": {"python": platform.python_version(), "platform": platform.platform(), "cpu_model": cpu_model(), "threads": 1,
                                "peak_rss_kib": int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)},
                "attribution": "Facebook, Inc., bAbI tasks v1.2, CC BY 3.0; Weston et al. (2015), arXiv:1502.05698"}
     (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")

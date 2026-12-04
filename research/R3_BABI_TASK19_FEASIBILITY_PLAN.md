@@ -27,3 +27,7 @@ Use story ID as the bootstrap unit because questions within a story share the sa
 ## Parser amendment after training-file schema check (2026-12-04)
 
 The first runner invocation read the `qa19_train.txt` member and stopped during parsing at line 6 on the valid question form “How do you go from the kitchen to the garden?” The preregistered regex omitted optional articles before locations. The runner had not opened validation or test content, and emitted no result records. Amend the question grammar to accept either bare location names or the definite article `the` before each endpoint. No relation, path, scoring, or feasibility threshold changes. Re-run under a fresh, empty output directory from a new clean commit; record the failed train-only invocation in the final archive. Train is a development/schema source; test remains entirely closed.
+
+## Timing-field correction (2026-12-04)
+
+The first successful feasibility run achieved the registered 100% accuracy threshold for both methods. During report review, it was found that the field named `mean_graph_plus_search_ms` also included answer serialization. No thresholds or predictions were affected. Rename and separate graph-build, search, answer-serialization, full parsed-input inference, and parser-amortized end-to-end costs in the runner. A new deterministic run will be archived separately; its train/validation hashes and predictions must match the first successful run. This correction follows validation access and is measurement-label-only; test remains closed.
