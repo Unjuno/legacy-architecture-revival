@@ -82,7 +82,7 @@ def make(seed, sid, split):
             delta=(coords[i][0]-coords[j][0],coords[i][1]-coords[j][1])
             d=next((k for k,v in DIRS.items() if v==delta),None)
             if d:
-                variants=[(None,-1)]+list(enumerate(TRAIN)) if split=="train" else [(template_id,tplset[template_id])]
+                variants=[(-1,None)]+list(enumerate(TRAIN)) if split=="train" else [(template_id,tplset[template_id])]
                 for tid,template in variants:
                     facts.append({"subject":label[i],"direction":d,"object":label[j],
                       "text":cue(label[i],d,label[j],template),"template_id":tid,
