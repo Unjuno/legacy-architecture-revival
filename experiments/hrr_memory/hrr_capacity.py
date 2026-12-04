@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 import platform
+import resource
 import subprocess
 import time
 from pathlib import Path
@@ -109,6 +110,7 @@ def run(out: Path, commit: str) -> dict:
     exact = {(d, n): float(np.mean([r["accuracy"] for r in timing if r["dim"] == d and r["n_facts"] == n])) for d in DIMS for n in COUNTS}
     summary = {"status": "CAPACITY_DIAGNOSTIC", "confirmatory_h3": False, "h1_h2": False,
                "test_split": False, "dimension_monotonic_at_16_32_by_seed": {}, "count_monotonic_at_1024_by_seed": {},
+               "pipeline_peak_rss_kib": int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss),
                "cells": timing,
                "persistent_codebook_bytes_by_dim": {str(d): int(codebook(SEEDS[0], d)[0].nbytes + codebook(SEEDS[0], d)[1].nbytes) for d in DIMS},
                "episodic_memory_vector_bytes_by_dim": {str(d): int(d * 4) for d in DIMS},

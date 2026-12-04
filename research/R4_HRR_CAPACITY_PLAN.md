@@ -19,3 +19,7 @@ Status: preregistered 2026-12-04, before generation of this study's records. Thi
 Record exact answer accuracy by dimension, fact count and seed; episode-bootstrap intervals; complete episode-build plus query latency; throughput; persistent codebook bytes; episodic memory vector bytes; Python/library/backend/hardware/thread details; source/data hashes. Timing uses single-threaded CPU, a discarded warmup, and repeated full passes over archived episodes. This measures a controlled software path, not architecture-independent hardware efficiency.
 
 Freeze code and this plan in a Git commit before generation. Preserve generated episodes and predictions, per-cell outputs, environment, raw timing, summary and SHA-256 manifest under a new dated `results/hrr_capacity_*` directory. Never overwrite the earlier R4 NOT_RUN or validation-only tuning archives.
+
+## Resource audit amendment (2026-12-04)
+
+The first completed run measured per-query full memory-construction/retrieval latency and stored codebook/vector sizes, but did not capture process peak RSS. This omission was found during archive review, after seeing the accuracy curve. The unchanged deterministic protocol is rerun under a new output directory solely to add whole-run peak RSS. The run will also verify that generated episode and prediction hashes match the initial archive. The initial run remains immutable. Peak RSS includes the experiment process's retained episode/prediction objects, so it is a conservative whole-pipeline maximum rather than isolated HRR working-set memory.
