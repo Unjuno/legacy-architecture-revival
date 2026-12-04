@@ -15,7 +15,7 @@ import sklearn
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.pipeline import FeatureUnion
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import f1_score
+from sklearn.metrics import f1_score, precision_recall_fscore_support
 
 try:
     from . import relation_task_v2 as task
@@ -252,11 +252,12 @@ def run(outdir, datadir):
         tp, fp, fn = (sum(r[k] for r in es) for k in ("tp", "fp", "fn"))
         edge_summary[system] = {"micro_precision": tp / max(1, tp + fp), "micro_recall": tp / max(1, tp + fn), "micro_f1": 2 * tp / max(1, 2 * tp + fp + fn), "counts": {"tp": tp, "fp": fp, "fn": fn}}
     accuracy = {s: sum(r["correct"] for r in rows if r["system"] == s) / sum(1 for r in rows if r["system"] == s) for s in ("O", "A", "B")}
+    accuracy_by_class = {cls: {s: sum(r["correct"] for r in rows if r["system"] == s and r["class"] == cls) / sum(1 for r in rows if r["system"] == s and r["class"] == cls) for s in ("O", "A", "B")} for cls in CLASSES}
     boot_rows = [r for r in rows if r["system"] in ("A", "B")]
     ci = stratified_bootstrap(boot_rows)
     gain = accuracy["B"] - accuracy["A"]
     status = "PASS" if gain >= .02 and ci["ci95_low"] > 0 and sum(g > 0 for g in gains.values()) >= 4 and edge_summary["B"]["micro_f1"] > edge_summary["A"]["micro_f1"] else ("FAIL" if ci["ci95_high"] <= 0 else "UNCERTAIN")
-    summary = {"status": status, "synthetic_only": True, "accuracy": accuracy, "B_minus_A_pp": gain * 100, "per_model_seed_gain": gains, "edge_micro": edge_summary, "bootstrap": ci, "validation": model_meta, "query_count_per_system": len(rows) // 3, "paired_queries_per_model_seed": len(rows) // 15, "wall_train_and_eval_seconds": train_seconds}
+    summary = {"status": status, "synthetic_only": True, "accuracy": accuracy, "accuracy_by_class": accuracy_by_class, "B_minus_A_pp": gain * 100, "per_model_seed_gain": gains, "edge_micro": edge_summary, "bootstrap": ci, "validation": model_meta, "query_count_per_system": len(rows) // 3, "paired_queries_per_model_seed": len(rows) // 15, "wall_train_and_eval_seconds": train_seconds}
     (outdir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     manifest = {"protocol": "research/R1_SYNTHETIC_SURFACE_H1_PLAN.md", "protocol_registered_commit": "b79d2d97a69224425a886b2c0eff754878970742", "predata_scope_amendment_commit": "15230b7d413b3c94a05727b8436066eecb54ab18", "input_manifest": input_manifest, "experiment_script_sha256": sha256(Path(__file__)), "development_check": development_check(), "graph_seeds": SEEDS, "model_seeds": MODEL_SEEDS, "bootstrap_seed": BOOTSTRAP_SEED, "python": sys.version, "platform": platform.platform(), "numpy": np.__version__, "sklearn": sklearn.__version__, "OMP_NUM_THREADS": os.getenv("OMP_NUM_THREADS"), "MKL_NUM_THREADS": os.getenv("MKL_NUM_THREADS"), "notes": ["project-authored synthetic text and graph", "all argument spans supplied", "test cue family 7 only", "no external model or corpus", "H1 synthetic only; H2, H3 and historical causation not evaluated"]}
     (outdir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
@@ -277,12 +278,56 @@ def summarize_saved(rawdir):
         tp, fp, fn = (sum(r[k] for r in es) for k in ("tp", "fp", "fn"))
         edge_summary[system] = {"micro_precision": tp / max(1, tp + fp), "micro_recall": tp / max(1, tp + fn), "micro_f1": 2 * tp / max(1, 2 * tp + fp + fn), "counts": {"tp": tp, "fp": fp, "fn": fn}}
     accuracy = {s: sum(r["correct"] for r in rows if r["system"] == s) / sum(1 for r in rows if r["system"] == s) for s in ("O", "A", "B")}
+    accuracy_by_class = {cls: {s: sum(r["correct"] for r in rows if r["system"] == s and r["class"] == cls) / sum(1 for r in rows if r["system"] == s and r["class"] == cls) for s in ("O", "A", "B")} for cls in CLASSES}
     ci = stratified_bootstrap([r for r in rows if r["system"] in ("A", "B")])
     gain = accuracy["B"] - accuracy["A"]
     status = "PASS" if gain >= .02 and ci["ci95_low"] > 0 and sum(g > 0 for g in gains.values()) >= 4 and edge_summary["B"]["micro_f1"] > edge_summary["A"]["micro_f1"] else ("FAIL" if ci["ci95_high"] <= 0 else "UNCERTAIN")
-    summary = {"status": status, "synthetic_only": True, "accuracy": accuracy, "B_minus_A_pp": gain * 100, "per_model_seed_gain": gains, "edge_micro": edge_summary, "bootstrap": ci, "prediction_rows": len(rows), "query_count_per_system": len(rows) // 3, "paired_queries_per_model_seed": len(rows) // 15, "aggregation_from_saved_raw_predictions": True}
+    relation_metrics = json.loads((rawdir / "relation_label_metrics.json").read_text()) if (rawdir / "relation_label_metrics.json").exists() else None
+    summary = {"status": status, "synthetic_only": True, "accuracy": accuracy, "accuracy_by_class": accuracy_by_class, "B_minus_A_pp": gain * 100, "per_model_seed_gain": gains, "edge_micro": edge_summary, "relation_label_metrics": relation_metrics, "bootstrap": ci, "prediction_rows": len(rows), "query_count_per_system": len(rows) // 3, "paired_queries_per_model_seed": len(rows) // 15, "aggregation_from_saved_raw_predictions": True}
     (rawdir / "summary_recomputed.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
+
+
+def save_statement_predictions(datadir, rawdir):
+    """Recover per-assertion predictions and edge-label metrics from locked inputs."""
+    input_manifest = json.loads((datadir / "input_manifest.json").read_text())
+    if sha256(datadir / "train_validation.jsonl") != input_manifest["train_validation_sha256"] or sha256(datadir / "locked_queries.jsonl") != input_manifest["locked_queries_sha256"]:
+        raise RuntimeError("locked input hash mismatch")
+    train_rows = [json.loads(x) for x in (datadir / "train_validation.jsonl").read_text().splitlines()]
+    queries = [json.loads(x) for x in (datadir / "locked_queries.jsonl").read_text().splitlines()]
+    rows, selections = [], []
+    for model_seed in MODEL_SEEDS:
+        train = [r for r in train_rows if r["model_seed"] == model_seed and r["split"] == "train"]
+        dev = [r for r in train_rows if r["model_seed"] == model_seed and r["split"] == "validation"]
+        x, y = [r["text"] for r in train], [r["label"] for r in train]
+        xv, yv = [r["text"] for r in dev], [r["label"] for r in dev]
+        best = None
+        for c in (0.1, 1, 10):
+            model = make_model(model_seed, c)
+            model.fit(x, y)
+            score = f1_score(yv, model.predict(xv), labels=LINKS, average="macro")
+            if best is None or score > best[0] or (score == best[0] and c < best[1]):
+                best = (score, c, model)
+        selections.append({"model_seed": model_seed, "selected_C": best[1], "validation_macro_f1": best[0]})
+        cache = {}
+        for query in queries:
+            for statement in query["statements"]:
+                text = statement["text"]
+                if text not in cache:
+                    cache[text] = best[2].predict([text])[0]
+                rows.append({"model_seed": model_seed, "graph_seed": query["seed"], "example_index": query["example_index"], "class": query["class"], "prefix_d": query["prefix_d"], "suffix_d": query["suffix_d"], "text": text, "gold_link": statement["gold_link"], "A_predicted_link": hand_rule(text), "B_predicted_link": cache[text]})
+    outpath = rawdir / "statement_predictions.jsonl"
+    outpath.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
+    metrics = {}
+    gold = [r["gold_link"] for r in rows]
+    for system, field in (("A", "A_predicted_link"), ("B", "B_predicted_link")):
+        pred = [r[field] or "__NO_LINK__" for r in rows]
+        # Missing links are false negatives for every eight-way source label.
+        precision, recall, f1, _ = precision_recall_fscore_support(gold, pred, labels=LINKS, zero_division=0)
+        metrics[system] = {"macro_f1_8_labels": f1_score(gold, pred, labels=LINKS, average="macro", zero_division=0), "micro_f1_8_labels": f1_score(gold, pred, labels=LINKS, average="micro", zero_division=0), "accuracy": sum(a == b for a, b in zip(gold, pred)) / len(gold), "per_label": {link: {"precision": float(precision[i]), "recall": float(recall[i]), "f1": float(f1[i])} for i, link in enumerate(LINKS)}, "n_statements": len(gold)}
+    artifact = {"metrics": metrics, "validation_selection": selections, "statement_prediction_sha256": sha256(outpath), "analysis_script_sha256": sha256(Path(__file__)), "status": "SYNTHETIC_TEST_CUE_FAMILY_ONLY"}
+    (rawdir / "relation_label_metrics.json").write_text(json.dumps(artifact, indent=2) + "\n")
+    print(json.dumps(artifact, indent=2))
 
 
 def main():
@@ -292,6 +337,7 @@ def main():
     p.add_argument("--prepare", type=Path, help="create locked inputs only; no scoring")
     p.add_argument("--data", type=Path, help="locked input directory produced by --prepare")
     p.add_argument("--summarize", type=Path, help="recompute metrics from saved predictions.jsonl and edge_counts.jsonl")
+    p.add_argument("--extract-analysis", nargs=2, metavar=("DATA", "RAW"), help="fit registered models and save per-statement test predictions")
     a = p.parse_args()
     if a.check:
         print(json.dumps(development_check(), indent=2)); return
@@ -299,6 +345,8 @@ def main():
         prepare(a.prepare); return
     if a.summarize is not None:
         summarize_saved(a.summarize); return
+    if a.extract_analysis is not None:
+        save_statement_predictions(Path(a.extract_analysis[0]), Path(a.extract_analysis[1])); return
     if a.out is None or a.data is None:
         p.error("--out and --data required unless --check or --prepare")
     run(a.out, a.data)
