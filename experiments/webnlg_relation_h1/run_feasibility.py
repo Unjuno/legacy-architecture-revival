@@ -5,13 +5,13 @@ The runner has no test split constant or code path. It downloads only the
 version-pinned official train/dev XML files and emits a CC BY-NC-SA data notice.
 """
 from __future__ import annotations
-import argparse, hashlib, json, os, platform, random, re, resource, shutil, sys, tarfile, time, urllib.error, urllib.parse, urllib.request
+import argparse, hashlib, json, os, platform, random, re, resource, shutil, subprocess, sys, tempfile, time
 from collections import defaultdict, deque
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[2]
-UPSTREAM="https://gitlab.com/api/v4/projects/shimorina%2Fwebnlg-dataset"
+UPSTREAM_GIT="https://gitlab.com/shimorina/webnlg-dataset.git"
 REV="587fa698bec705efbefe72a235a6019c2b9b8b6c"
 SPLITS=("train","dev")
 SIZES=tuple(range(1,8))
@@ -33,59 +33,30 @@ def sha_file(p):
 def json_write(p,obj):
     Path(p).parent.mkdir(parents=True,exist_ok=True)
     Path(p).write_text(json.dumps(obj,ensure_ascii=False,indent=2,sort_keys=True)+'\n')
-def api_json(url):
-    req=urllib.request.Request(url,headers={"User-Agent":"legacy-architecture-revival/1.0"})
-    last=None
-    for attempt in range(6):
-        try:
-            with urllib.request.urlopen(req,timeout=45) as r: return json.loads(r.read())
-        except urllib.error.HTTPError as e:
-            last=e
-            if e.code not in (429,500,502,503,504) or attempt==5: raise
-            delay=e.headers.get('Retry-After')
-            try: wait=max(1.,min(60.,float(delay))) if delay else min(2**attempt,30)
-            except ValueError: wait=min(2**attempt,30)
-            time.sleep(wait)
-        except (urllib.error.URLError,TimeoutError) as e:
-            last=e
-            if attempt==5: raise
-            time.sleep(min(2**attempt,30))
-    raise RuntimeError(f"repository API retries exhausted: {last!r}")
-def is_xml_blob(row):
-    return row.get('type')=='blob' and row.get('name','').endswith('.xml')
-def list_files(split):
-    if split not in SPLITS: raise ValueError("only registered train/dev splits are allowed")
-    files=[]
-    for size in SIZES:
-        path=f"release_v3.0/en/{split}/{size}triples"
-        u=f"{UPSTREAM}/repository/tree?ref={REV}&path={urllib.parse.quote(path,safe='')}&per_page=100"
-        rows=api_json(u)
-        size_files=[f"{path}/{r['name']}" for r in rows if is_xml_blob(r)]
-        if len(size_files)!=XML_FILES_PER_SPLIT_SIZE[size]: raise RuntimeError(f"source XML count mismatch for {split}/{size}triples: {len(size_files)} != {XML_FILES_PER_SPLIT_SIZE[size]}")
-        files.extend(size_files)
-    if {int(x.split('/')[-2].removesuffix('triples')) for x in files}!=set(SIZES): raise RuntimeError(f"incomplete size coverage for {split}")
-    return sorted(files)
+def is_xml_source_path(path): return path.endswith('.xml')
 def acquire_sources(cache:Path):
     cache.mkdir(parents=True,exist_ok=True); manifests=[]
-    for split in SPLITS:
-        for rel in list_files(split):
-            out=cache/rel
-            if not out.exists():
-                out.parent.mkdir(parents=True,exist_ok=True)
-                path=urllib.parse.quote(rel,safe='')
-                url=f"{UPSTREAM}/repository/files/{path}/raw?ref={REV}"
-                last=None
-                for attempt in range(5):
-                    try:
-                        req=urllib.request.Request(url,headers={"User-Agent":"legacy-architecture-revival/1.0"})
-                        with urllib.request.urlopen(req,timeout=90) as response: data=response.read()
-                        tmp=out.with_suffix(out.suffix+'.partial'); tmp.write_bytes(data); tmp.replace(out); last=None; break
-                    except Exception as e:
-                        last=repr(e)
-                        time.sleep(min(2**attempt,8))
-                if last: raise RuntimeError(f"source download failed for {rel}: {last}")
+    if any(cache.iterdir()): raise FileExistsError(f"refusing nonempty source cache: {cache}")
+    with tempfile.TemporaryDirectory(prefix='webnlg-r8-git-') as td:
+        def git(*args): return subprocess.run(['git','-C',td,*args],check=True,capture_output=True,text=True)
+        git('init','--quiet'); git('remote','add','origin',UPSTREAM_GIT)
+        fetch=git('-c','protocol.version=2','fetch','--quiet','--filter=blob:none','--depth=1','origin',REV)
+        fetched=git('rev-parse','FETCH_HEAD').stdout.strip()
+        if fetched!=REV: raise RuntimeError(f"pinned source commit mismatch: {fetched}")
+        listed=git('ls-tree','-r','--name-only','FETCH_HEAD','--','release_v3.0/en/train','release_v3.0/en/dev').stdout.splitlines()
+        files=sorted(p for p in listed if is_xml_source_path(p) and p.startswith('release_v3.0/en/'))
+        expected={(split,size) for split in SPLITS for size in SIZES}
+        observed={(p.split('/')[2],int(p.split('/')[3].removesuffix('triples'))) for p in files if len(p.split('/'))==5}
+        counts={(split,size):sum(1 for p in files if len(p.split('/'))==5 and p.split('/')[2]==split and int(p.split('/')[3].removesuffix('triples'))==size) for split in SPLITS for size in SIZES}
+        if observed!=expected or any(counts[(split,size)]!=XML_FILES_PER_SPLIT_SIZE[size] for split in SPLITS for size in SIZES): raise RuntimeError(f"pinned train/dev source inventory incomplete: sizes={sorted(observed)} counts={counts}")
+        git('sparse-checkout','init','--cone'); git('sparse-checkout','set','release_v3.0/en/train','release_v3.0/en/dev'); git('checkout','--quiet','--detach','FETCH_HEAD')
+        if (Path(td)/'release_v3.0/en/test').exists(): raise RuntimeError("sparse checkout unexpectedly contains official test directory")
+        for rel in files:
+            src=Path(td)/rel; out=cache/rel
+            if not src.is_file(): raise RuntimeError(f"train/dev source missing from sparse checkout: {rel}")
+            out.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(src,out)
             b=out.read_bytes(); manifests.append({"path":rel,"bytes":len(b),"sha256":sha_bytes(b)})
-    json_write(cache/"SOURCE_MANIFEST.json",{"upstream":UPSTREAM,"revision":REV,"license":"CC BY-NC-SA 4.0","files":manifests})
+    json_write(cache/"SOURCE_MANIFEST.json",{"upstream":UPSTREAM_GIT,"revision":REV,"license":"CC BY-NC-SA 4.0","acquisition":"git protocol v2; depth 1; blob:none filter; sparse checkout restricted to release_v3.0/en/train and release_v3.0/en/dev","test_payloads":"NOT_FETCHED","files":manifests})
     return manifests
 def parse_triple_text(s):
     parts=[x.strip() for x in (s or '').split('|')]
@@ -280,15 +251,27 @@ def train_transformer(train_pairs,dev_pairs,classes,seed,run):
     inference_s=time.perf_counter()-t1
     pred_labels=[]
     for bits in preds: pred_labels.append(sorted(classes[i] for i,v in enumerate(bits) if v and classes[i]!='NONE'))
-    state={};scales={}
-    for name,tensor in net.state_dict().items():
-        value=tensor.detach().cpu()
-        if value.is_floating_point():
-            scale=float(value.abs().max().item()/127.) or 1.
-            state[name]=torch.clamp(torch.round(value/scale),-127,127).to(torch.int8);scales[name]=scale
-        else: state[name]=value
-    ck=run/f"distilbert_seed{seed}.pt"; torch.save({"quantized_state_dict":state,"scales":scales,"serialization":"symmetric_per_tensor_int8","classes":classes,"seed":seed,"model_id":MODEL_ID,"revision":MODEL_REV},ck)
-    return pred_labels,{"seed":seed,"train_seconds":train_s,"tokenization_seconds":tokenization_s,"dev_inference_seconds":inference_s,"dev_pair_count":len(dev_pairs),"dev_mean_inference_us_per_pair":1e6*inference_s/max(1,len(dev_pairs)),"checkpoint_bytes":ck.stat().st_size,"checkpoint_serialization":"symmetric_per_tensor_int8 (evaluation used float32 weights)","parameter_count":sum(p.numel() for p in net.parameters()),"float32_parameter_bytes":sum(p.numel()*p.element_size() for p in net.parameters()),"padding":"dynamic batch padding; truncate at 192","peak_rss_kib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
+    state={k:(v.detach().cpu().half() if v.is_floating_point() else v.detach().cpu()) for k,v in net.state_dict().items()}
+    net.load_state_dict(state,strict=True);net.eval();replay=[];replay_t=time.perf_counter()
+    with torch.inference_mode():
+        for i in range(0,len(dev_pairs),16):
+            encoded=tok.pad([{"input_ids":dev_enc['input_ids'][j],"attention_mask":dev_enc['attention_mask'][j]} for j in range(i,min(i+16,len(dev_pairs)))],padding=True,return_tensors='pt')
+            replay.extend((net(encoded['input_ids'],encoded['attention_mask']).sigmoid()>=.5).tolist())
+    checkpoint_replay_s=time.perf_counter()-replay_t
+    if replay!=preds: raise RuntimeError(f"fp16 checkpoint does not exactly replay fp32 labels for seed {seed}")
+    shard_limit=80*1024*1024;shards=[];current={};current_bytes=0
+    for name,tensor in sorted(state.items()):
+        size=tensor.numel()*tensor.element_size()
+        if size>shard_limit: raise RuntimeError(f"checkpoint tensor exceeds shard size limit: {name} ({size} bytes)")
+        if current and current_bytes+size>shard_limit:shards.append(current);current={};current_bytes=0
+        current[name]=tensor;current_bytes+=size
+    if current:shards.append(current)
+    shard_files=[]
+    for i,part in enumerate(shards):
+        ck=run/f"distilbert_seed{seed}_shard{i:02d}.pt";torch.save({"state_dict":part,"serialization":"fp16"},ck);shard_files.append({"path":ck.name,"bytes":ck.stat().st_size})
+    json_write(run/f"distilbert_seed{seed}_checkpoint.json",{"seed":seed,"serialization":"fp16","model_id":MODEL_ID,"revision":MODEL_REV,"classes":classes,"shards":shard_files,"exact_dev_label_replay":True})
+    checkpoint_bytes=sum(x['bytes'] for x in shard_files)
+    return pred_labels,{"seed":seed,"train_seconds":train_s,"tokenization_seconds":tokenization_s,"dev_inference_seconds":inference_s,"checkpoint_replay_seconds":checkpoint_replay_s,"dev_pair_count":len(dev_pairs),"dev_mean_inference_us_per_pair":1e6*inference_s/max(1,len(dev_pairs)),"checkpoint_bytes":checkpoint_bytes,"checkpoint_serialization":"fp16 sharded (fp32 evaluation; exact label replay)","checkpoint_shards":[x['path'] for x in shard_files],"parameter_count":sum(p.numel() for p in net.parameters()),"float32_parameter_bytes":sum(p.numel()*p.element_size() for p in net.parameters()),"padding":"dynamic batch padding; truncate at 192","peak_rss_kib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
 def metric_from_records(rows,model_edges,known_properties):
     """Compute pair, graph and fixed marker-query metrics from saved label sets."""
     known=set(known_properties); result={}; raw=[]; by_entry=defaultdict(lambda:defaultdict(list))
@@ -344,6 +327,7 @@ def run(args):
         shutil.copytree(source,cache); source_manifest=manifest['files']; source_s=time.perf_counter()-t0
     else:
         source_manifest=acquire_sources(cache); source_s=time.perf_counter()-t0
+    source_acquisition=json.loads((cache/'SOURCE_MANIFEST.json').read_text()).get('acquisition','UNKNOWN')
     prep_t=time.perf_counter()
     train_entries,train_inv=select_entries(cache,'train', [x['path'] for x in source_manifest]); dev_entries,dev_inv=select_entries(cache,'dev', [x['path'] for x in source_manifest])
     json_write(out/'selected_entries.json',{"train":[{"entry_key":e['entry_key'],"category":e['category'],"size":e['size'],"eid":e['eid']} for e in train_entries],"dev":[{"entry_key":e['entry_key'],"category":e['category'],"size":e['size'],"eid":e['eid']} for e in dev_entries]})
@@ -382,7 +366,8 @@ def run(args):
     a_query=metrics['A']['marker_query_accuracy']; o_query=metrics['O']['marker_query_accuracy']
     status='FEASIBILITY_ADVANCE' if b_f1>=.80 and o_query is not None and o_query>=.95 and b_query>=a_query else 'FEASIBILITY_FAIL_CANDIDATE_ONLY'
     analysis={"status":status,"H1":"NOT_CONFIRMED","H2":"NOT_RUN","H3":"NOT_RUN","test_split":"NOT_ACCESSED","criteria":{"B_seen_property_positive_micro_f1_min":.80,"O_marker_path_accuracy_min":.95,"B_marker_path_accuracy_at_least_A":True,"B_each_seed_must_pass":True},"metrics":metrics,"paired_marker_query_accuracy_B_minus_A_entry_cluster_95ci":paired_ci,"bootstrap_replicates":10000,"bootstrap_seed":20261204,"train_properties":len(train_props),"dev_properties":len(dev_props),"dev_unseen_property_triples":sum(unseen.values()),"dev_total_triples":sum(dev_props.values()),"dev_unseen_property_support":unseen,"train_entry_inventory":train_inv,"dev_entry_inventory":dev_inv,"train_selected_entries":len(train_entries),"dev_selected_entries":len(dev_entries),"train_retained_lexicalizations":len(train_rows),"dev_retained_lexicalizations":len(dev_rows),"train_excluded_lexicalizations":len(train_ex),"dev_excluded_lexicalizations":len(dev_ex),"train_pair_count":len(train_pairs),"dev_pair_count":len(dev_pairs),"sparse_model":sparse_info,"sparse_fit_wall_seconds":sparse_s,"transformer_seeds":seed_info,"source_download_seconds":source_s,"data_preprocessing_and_pair_enumeration_seconds":preprocessing_s}
-    json_write(out/'analysis.json',analysis); json_write(out/'source_manifest.json',{"upstream_revision":REV,"license":"CC BY-NC-SA 4.0","source_download_seconds":source_s,"files":source_manifest})
+    analysis['source_acquisition']=source_acquisition
+    json_write(out/'analysis.json',analysis); json_write(out/'source_manifest.json',{"upstream_revision":REV,"license":"CC BY-NC-SA 4.0","source_acquisition":source_acquisition,"test_payloads":"NOT_FETCHED","source_download_seconds":source_s,"files":source_manifest})
     json_write(out/'exclusions.json',{"train":train_ex,"dev":dev_ex})
     json_write(out/'environment.json',{"python":platform.python_version(),"platform":platform.platform(),"cpu":platform.processor(),"visible_cpu_count":os.cpu_count(),"torch":sys.modules.get('torch').__version__ if 'torch' in sys.modules else None,"cuda_available":sys.modules['torch'].cuda.is_available() if 'torch' in sys.modules else False,"transformers":sys.modules.get('transformers').__version__ if 'transformers' in sys.modules else None,"scikit_learn":__import__('sklearn').__version__,"model_id":MODEL_ID,"model_revision":MODEL_REV,"source_revision":REV,"source_hashes_recorded":True,"energy":"NOT_MEASURED"})
     (out/'DATA_NOTICE.md').write_text("# Data notice\n\nSelected WebNLG v3.0 English lexicalizations and modified RDF triples in this archive are adapted from the official `shimorina/webnlg-dataset` release at commit `"+REV+"`. Upstream license: CC BY-NC-SA 4.0. Attribution: Claire Gardent, Anastasia Shimorina, Shashi Narayan, Laura Perez-Beltrachini et al., WebNLG; cite Gardent et al. (2017), DOI 10.18653/v1/P17-1017, and Castro Ferreira et al. (2020), WebNLG+ 2020. These files are modified research inputs; noncommercial/share-alike terms apply. No endorsement is implied.\n")
@@ -392,8 +377,8 @@ def run(args):
     (out/'SHA256SUMS').write_text('\n'.join(files)+'\n')
     print(json.dumps({"run":str(out),"status":status,"H1":"NOT_CONFIRMED","metrics":metrics},indent=2))
 def self_check():
-    assert is_xml_blob({'type':'blob','name':'Airport_allSolutions.xml'}) and is_xml_blob({'type':'blob','name':'Airport.xml'})
-    assert not is_xml_blob({'type':'tree','name':'Airport.xml'})
+    assert is_xml_source_path('Airport_allSolutions.xml') and is_xml_source_path('Airport.xml')
+    assert not is_xml_source_path('Airport')
     text="Arden likes painting near New Town."
     sp,bad=spans_for_entities(text,["Arden","painting","New_Town"])
     assert not bad and len(sp)==3

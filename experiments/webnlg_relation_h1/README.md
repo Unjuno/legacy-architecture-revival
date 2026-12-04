@@ -20,13 +20,13 @@ After the corrected runner and verifier are committed, first run the model-free 
 
 ```sh
 .venv-r7/bin/python scripts/profile_webnlg_r8_sample.py \
-  --out results/webnlg_relation_h1_sample_profile_20261204_r3
+  --out results/webnlg_relation_h1_sample_profile_20261204_r4
 .venv-r7/bin/python experiments/webnlg_relation_h1/run_feasibility.py \
   --run results/webnlg_relation_h1_feasibility_20261204_r3 \
   --registered-commit <REGISTERED_COMMIT> \
-  --reuse-source-cache results/webnlg_relation_h1_sample_profile_20261204_r3/source_cache
+  --reuse-source-cache results/webnlg_relation_h1_sample_profile_20261204_r4/source_cache
 .venv-r7/bin/python scripts/verify_webnlg_relation_h1.py \
   --run results/webnlg_relation_h1_feasibility_20261204_r3
 ```
 
-The archive is non-overwriting and includes selected licensed input rows, exact source file hashes, per-tensor int8 checkpoint artifacts, all development predictions, path traces, timing/environment, audit output and a per-file checksum manifest. Predictions and runtime are measured on the in-memory fp32 model; the verifier dequantizes each checkpoint and must reproduce all saved labels. Report the fp32 parameter bytes separately from the compressed checkpoint. It must include the upstream attribution and CC BY-NC-SA 4.0 data notice. A failing feasibility gate is preserved and does not unlock any test payload.
+The archive is non-overwriting and includes selected licensed input rows, exact source file hashes, fp16 checkpoint shards capped at 80 MiB, all development predictions, path traces, timing/environment, audit output and a per-file checksum manifest. Predictions and runtime are measured on the in-memory fp32 model; the runner and verifier both require exact saved-label replay from the fp16 shards. Report fp32 parameter bytes separately from serialized checkpoint bytes. It must include the upstream attribution and CC BY-NC-SA 4.0 data notice. A failing feasibility gate is preserved and does not unlock any test payload.

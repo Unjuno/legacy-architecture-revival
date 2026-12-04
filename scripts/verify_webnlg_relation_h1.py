@@ -144,10 +144,16 @@ def independently_recompute_models(run,train_rows,dev_rows,raw,errors):
             super().__init__();self.encoder=AutoModel.from_config(config);self.encoder.resize_token_embeddings(len(tokenizer));self.drop=torch.nn.Dropout(.1);self.head=torch.nn.Linear(self.encoder.config.hidden_size,len(classes))
         def forward(self,ids,mask): return self.head(self.drop(self.encoder(input_ids=ids,attention_mask=mask).last_hidden_state[:,0]))
     for seed in (17,23,29):
-        ck=torch.load(run/f'distilbert_seed{seed}.pt',map_location='cpu',weights_only=True)
+        ck=loadj(run/f'distilbert_seed{seed}_checkpoint.json')
         check(ck.get('classes')==classes,f"B seed {seed} class ordering mismatch",errors)
-        check(ck.get('serialization')=='symmetric_per_tensor_int8',f"B seed {seed} checkpoint format mismatch",errors)
-        state={k:(v.float()*ck['scales'][k] if v.dtype==torch.int8 else v) for k,v in ck['quantized_state_dict'].items()}
+        check(ck.get('serialization')=='fp16' and ck.get('exact_dev_label_replay') is True,f"B seed {seed} checkpoint manifest mismatch",errors)
+        state={}
+        for shard in ck.get('shards',[]):
+            payload=torch.load(run/shard['path'],map_location='cpu',weights_only=True)
+            check(payload.get('serialization')=='fp16',f"B seed {seed} shard format mismatch: {shard['path']}",errors)
+            for name,value in payload.get('state_dict',{}).items():
+                if name in state: errors.append(f"B seed {seed} duplicate state tensor: {name}")
+                state[name]=value
         net=Net();net.load_state_dict(state,strict=True);net.eval();bits=[]
         with torch.inference_mode():
             for i in range(0,len(pairs),16):bits.extend((net(encoded['input_ids'][i:i+16],encoded['attention_mask'][i:i+16]).sigmoid()>=.5).tolist())
