@@ -107,3 +107,6 @@ Work in progress. Negative results are retained alongside positive findings. CLU
 ## 日本語
 
 現代の表現学習・知識抽出を用い、過去に表現構築が困難だった軽量な計算機構を再評価する公開研究です。推論機構を固定した比較実験と、アテンションなしの運用時の性能・計算コストを検証します。否定的な結果も公開し、古典的手法の優位性を前提としません。
+
+
+SHRUTI's separate finite bank/switch mechanics screen now independently verifies the expected capacity pattern: exact answers are 34/144 (k=1), 56/144 (k=2), 100/144 (k=4), and 144/144 (k=8) across three synthetic theories. This first run is **UNCERTAIN / INCOMPLETE_ARCHIVE** because it omitted ordered ignored-event identities; a complete-ledger rerun is preregistered, with no circuit-fidelity or runtime claim; see [the result archive](results/shruti_bank_switch_20261204_r1/README.md).

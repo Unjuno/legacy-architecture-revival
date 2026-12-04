@@ -82,3 +82,6 @@ The exploratory natural-text pilot is archived in [HotpotQA evidence retrieval r
 `evaluate_segment_agenda` connects the partition to the state-aware agenda and retains full deferred rows; terminal leftovers are available for caller-controlled Step 6 draining.
 
 No mandatory agent platform. Reward learning and neuromodulation are outside the research scope.
+
+
+The follow-up [bank/switch screen](R3_SHRUTI_BANK_SWITCH_PLAN.md) has a partial r1 archive: k=8 matches full closure on all 144 seed/query pairs; lower k exhibits FIFO overflow losses (34/144 at k=1, 56/144 at k=2, 100/144 at k=4). The independent verifier confirms saved aggregates, but ordered ignored-event identities are missing, so the registered gate is UNCERTAIN / INCOMPLETE_ARCHIVE. A complete-ledger r2 rerun is preregistered; r1 remains immutable. Next SHRUTI work should test a source-faithful switch/multiple-instantiation model or, preferably, reconstruct the 1994 SPMD workload algorithm; do not infer hardware performance from the Python toy.
