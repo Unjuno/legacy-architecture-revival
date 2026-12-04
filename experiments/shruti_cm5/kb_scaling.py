@@ -29,12 +29,14 @@ def unify(term,value,env):
  return env if term==value else None
 
 def closure(kb):
- active={(p,a) for p,a in kb['facts']}; by=defaultdict(list)
- for r in kb['rules']:by[r['antecedent'][0]].append(r)
+ active={(p,a) for p,a in kb['facts']}; wildcard=defaultdict(list); exact=defaultdict(list)
+ for r in kb['rules']:
+  p,arg=r['antecedent']
+  (wildcard if arg.startswith('?') else exact)[p,arg if not arg.startswith('?') else '*'].append(r)
  todo=deque(active); checks=0
  while todo:
   p,a=todo.popleft()
-  for r in by[p]:
+  for r in wildcard[(p,'*')]+exact[(p,a)]:
    checks+=1; env=unify(r['antecedent'][1],a,{})
    if env is None:continue
    q,b=r['consequent']; z=(q,env[b] if b.startswith('?') else b)
