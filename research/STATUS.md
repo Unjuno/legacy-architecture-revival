@@ -117,6 +117,10 @@ REBEL is no longer a live candidate for this frozen mapping: its registered fres
 
 The preregistered [R7b protocol](R7B_REBEL_EXTRACTION_H1_PLAN.md) failed its teacher adequacy gate on fresh validation: 1.000 parse validity but mapped-triple precision 0.7957 and recall 0.8627. REBEL answer accuracy was 0.680; A and O were both 1.000 on this validation set. The test remains unscored by the frozen rule; H1 is NOT_RUN. The complete archive is [here](../results/r7b_rebel_h1_20261204_r1/README.md). This does not establish a general extraction or marker-passing limitation.
 
-### Next registered screen: attention-free GRU comparator adequacy
+### R3 attention-free GRU comparator outcome
 
-The next task is the [bAbI Task 19 GRU adequacy plan](R3_BABI_TASK19_GRU_ADEQUACY_PLAN.md), preregistered before fitting. It addresses the weakness of prior sparse bag-of-edge MLP/tree comparators by using a small one-layer GRU encoder/decoder over the same parsed graph and query, with no attention. Only train and validation members are permitted. The fixed decision gate is 95% mean validation exact accuracy across three seeds. Even a pass does not establish H3; any confirmatory test requires a separate preregistered matched complete-path comparison. A failure parks this GRU family on this split and leaves H3 NOT_RUN. No test member is accessed in this screen.
+The preregistered [train/validation-only GRU screen](R3_BABI_TASK19_GRU_ADEQUACY_PLAN.md) failed its 95% comparator-adequacy gate: mean exact accuracy was 11.27%, 15.63%, and 21.00% at widths 64, 128, and 256. The independent verifier recomputed all 9,000 model/question predictions with zero mismatches; peak RSS was 406,660 KiB. Fixed BFS and marker references each remain 100% on the viewed validation split. The GRU family is parked on this split and H3 is NOT_RUN; Task 19 test remains unopened. The failure does not establish a general neural or classical mechanism limit. See the complete [result archive](../results/babi_task19_gru_adequacy_20261204_r1/README.md).
+
+### Next research candidate
+
+Do not keep tuning the GRU or earlier sparse feature families on this validation set. A distinct relational graph network may be preregistered as a new comparator family, with exact graph inputs, bounded training budget, and its own adequacy gate before any test access. If no adequate low-cost neural comparator emerges, move to a fresh task/split rather than treating comparator failure as an H3 win.

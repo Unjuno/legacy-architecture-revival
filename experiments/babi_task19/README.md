@@ -13,13 +13,13 @@ The runner checks the source archive SHA-256 and clean registered Git commit, re
 
 ## Attention-free GRU adequacy screen
 
-The next registered comparator screen is `gru_adequacy.py`, using a single-layer GRU encoder/decoder on the same parsed facts and query endpoints as BFS/marker propagation. It has no attention and reads only the licensed train/validation members. See `research/R3_BABI_TASK19_GRU_ADEQUACY_PLAN.md`. It is a validation comparator gate only; it cannot itself establish H3. Do not open Task 19 test data without a separate frozen H3 plan.
+The preregistered `gru_adequacy.py` screen uses a single-layer GRU encoder/decoder on the same parsed facts and query endpoints as BFS/marker propagation. It has no attention and reads only the licensed train/validation members. The run fails its 95% comparator gate (best width-256 mean exact accuracy 21.0%); independent audit passes. See `research/R3_BABI_TASK19_GRU_ADEQUACY_PLAN.md` and `results/babi_task19_gru_adequacy_20261204_r1/README.md`. H3 remains NOT_RUN and Task 19 test remains closed for this candidate.
 
 Environment: Python 3.12.14, PyTorch 2.6.0+cpu, NumPy 2.5.5, one torch thread. The shared venv used for execution is not part of the repository; install from `gru_requirements.txt` in a clean CPU environment.
 
-After preregistration, reproduce with:
+Reproduce from the frozen clean code commit into a new empty result directory:
 
 ```sh
-.venv-r7/bin/python experiments/babi_task19/gru_adequacy.py --run results/babi_task19_gru_adequacy_20261204_r1 <REGISTERED_COMMIT>
-.venv-r7/bin/python scripts/verify_babi_gru_adequacy.py --archive data/third_party/babi_v1.2/tasks_1-20_v1-2.tar.gz --source data/third_party/babi_v1.2 --run results/babi_task19_gru_adequacy_20261204_r1
+.venv-r7/bin/python experiments/babi_task19/gru_adequacy.py --run <fresh-empty-result-dir> 4a46a4a67961df23f1a52c3f7a9c3cc1b1fde28c
+.venv-r7/bin/python scripts/verify_babi_gru_adequacy.py --archive data/third_party/babi_v1.2/tasks_1-20_v1-2.tar.gz --source data/third_party/babi_v1.2 --run <run-dir>
 ```
