@@ -38,6 +38,7 @@ The result is consistent with a representation bottleneck in this particular HDC
 - [R2 finite-sample WFA study](results/wfa_finite_sample_20261204/README.md): narrow synthetic L1 convergence PASS, but learned signed WFA scores are negative on many strings and provide no useful probability/efficiency claim.
 - [R2 square-root QWA validity study](results/wfa_qwa_fresh_sample_20261204/README.md): fresh preregistered run FAIL; all 20 lifted rank-3 fits are nonconvergent and cannot be normalized.
 - [R2 probability-constrained WFA study](results/wfa_probabilistic_em_20261204/README.md): direct stochastic Baum–Welch fitting passes the known-source finite-sample criterion, with all 20 models normalized; NLP quality and efficiency remain untested.
+- [R2 WikiText-2 byte-level LM protocol](research/R2_WIKITEXT_CHARACTER_LM_PLAN.md): registered natural-text H3 comparison of a two-state stochastic WFA with a 5-gram modified Kneser–Ney baseline; NOT_RUN.
 - [CLUTRR candidate audit](research/R1_DATASET_CANDIDATE_AUDIT.md): relation-reasoning task fit, split design, license and provenance decision.
 - [CodRED candidate audit](research/R1_CODRED_DATASET_AUDIT.md): a conditional cross-document relation-extraction candidate; its Wikidata predicate labels do not directly implement KODIAK primitive links.
 - [Synthetic relation-task plan](research/R1_SYNTHETIC_RELATION_TASK_PLAN.md): frozen graph-shape protocol; no language or real-data claims.
