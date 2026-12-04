@@ -23,7 +23,7 @@ Status: **primary-source/data-rights audit recorded; exact scoring and spectral 
 
 ## Candidate data and rights
 
-WikiText-2 is the leading candidate for the next WFA language-modeling screen because the 2019 WFA study is character-language modeling, WikiText preserves case/punctuation and provides official article-level train/validation/test splits, and the dataset authors' [release page](https://www.salesforce.com/blog/the-wikitext-long-term-dependency-language-modeling-dataset/) says it is available under CC BY-SA. The Hugging Face [dataset card](https://huggingface.co/datasets/Salesforce/wikitext) records both CC BY-SA 3.0 and GFDL and identifies the source as verified Good/Featured Wikipedia articles. Do not commit the corpus payload; pin the source version and hashes, record required attribution/share-alike terms, and publish only our code and derived metrics/predictions if rights review confirms the exact release.
+WikiText-2 raw v1 remains the leading candidate for a character-language-model screen because the 2019 WFA paper studies character language modeling and the raw corpus preserves case and punctuation. The primary dataset release page by Merity et al. (2016) says WikiText is built from verified Good/Featured Wikipedia articles and available under CC BY-SA. The [Salesforce/wikitext dataset card](https://huggingface.co/datasets/Salesforce/wikitext) lists both `cc-by-sa-3.0` and `gfdl`; its raw-v1 split sizes are train 36,718 rows, validation 3,760, and test 4,358. The repository's current pinned commit is `b08601e04326c79dfdd32d625aee71d232d685c3` (2024-01-04), and includes the exact `wikitext-2-raw-v1` data files. The dataset card and release page give differing license detail, so preserve both notices and attribution to Stephen Merity, Caiming Xiong, James Bradbury, and Richard Socher (2016) and Wikipedia; do not infer a broader grant. A future run must hash the fetched split payloads, commit no corpus text or model checkpoint, and store only code, hashes, numeric aggregate/per-example metrics, and full attribution. No corpus has been downloaded for this work yet.
 
 Sequence-classification datasets in the 2020 WFA comparison are not automatically usable for public reproduction: the official GLUE FAQ says original task licenses govern; SST-2's current card lists an unknown license. The official TREC question-classification site provides data but no explicit reuse license in the reviewed page; its secondary Hugging Face card also says unknown. These are **not adopted** until original corpus-level rights are resolved.
 
@@ -45,11 +45,12 @@ Before a performance run, freeze the dataset version, tokenizer and fit split, m
 
 ## References
 
-1. Balle et al. 2014. DOI 10.1007/s10994-013-5416-x.
-2. Quattoni et al. 2017. PMLR 54, 1477–1485.
-3. Quattoni & Carreras 2019. DOI 10.18653/v1/P19-1594.
-4. Quattoni & Carreras 2020. DOI 10.18653/v1/2020.sustainlp-1.21.
-5. Eyraud & Ayache 2021. DOI 10.1007/s10994-021-05948-1.
-6. Weiss et al. 2020. arXiv:1910.13895.
-7. Bailly 2011. PMLR 20, 147–162.
-8. Glaude et al. 2015. DOI 10.1109/ASRU.2015.7404776.
+1. Merity, Xiong, Bradbury, and Socher (2016), [“Pointer Sentinel Mixture Models”](https://arxiv.org/abs/1609.07843), §4.2 and the accompanying [WikiText release](https://www.salesforce.com/blog/the-wikitext-long-term-dependency-language-modeling-dataset/).
+2. Balle et al. 2014. DOI 10.1007/s10994-013-5416-x.
+3. Quattoni et al. 2017. PMLR 54, 1477–1485.
+4. Quattoni & Carreras 2019. DOI 10.18653/v1/P19-1594.
+5. Quattoni & Carreras 2020. DOI 10.18653/v1/2020.sustainlp-1.21.
+6. Eyraud & Ayache 2021. DOI 10.1007/s10994-021-05948-1.
+7. Weiss et al. 2020. arXiv:1910.13895.
+8. Bailly 2011. PMLR 20, 147–162.
+9. Glaude et al. 2015. DOI 10.1109/ASRU.2015.7404776.
