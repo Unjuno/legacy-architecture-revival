@@ -41,3 +41,8 @@ The corrected rerun uses the same seeds, theories, k values, query set, and FIFO
 ## Rerun execution binding (2026-12-04)
 
 The event-ledger runner is frozen at source commit `f268f65c69772fb7fd728274e22c376e172e92cc`. The first r2 launch correctly refused to run because the command supplied a later documentation/archive commit instead of this exact source commit; it created no run output. Retry using the exact source SHA above, clean worktree, and the preregistered new output directory `results/shruti_bank_switch_20261204_r2/`.
+
+
+## Derivation-ledger completeness correction (2026-12-04)
+
+The r2 ledger saves final banks, ignored activation identities and duplicate-collapse identities, but stores only the successful rule-firing count, not the registered ground derivation set. Therefore r2 cannot meet the full verifier gate and must be labeled **UNCERTAIN / INCOMPLETE_ARCHIVE**. Preserve r2 unchanged. Before another run, amend the ledger to store every successful firing as `(rule_id, left_ground_atom, right_ground_atom, consequent_ground_atom)` in FIFO processing order, then freeze a new runner commit and use a new run directory. The independent verifier must compare the full ordered firing sequence.
