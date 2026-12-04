@@ -1,0 +1,19 @@
+{
+  "status": "PASS_REGENERATED_SAMPLES_MODELS_AND_METRICS",
+  "training_rows": 50000,
+  "prediction_rows": 10220,
+  "mean_normalized_l1_error": {
+    "100": 0.22691541133849644,
+    "500": 0.17144256165758132,
+    "2000": 0.0959541727283306,
+    "10000": 0.02901910790622081
+  },
+  "paired_bootstrap_ci95_error_reduction": [
+    0.1288499456549806,
+    0.27573830389580395
+  ],
+  "mean_relative_error_reduction": 0.8721148654688239,
+  "sample_streams_regenerated": true,
+  "all_saved_model_parameters_verified": true,
+  "all_10220_scores_verified": true
+}

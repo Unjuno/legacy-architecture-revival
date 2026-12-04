@@ -179,7 +179,7 @@ def main():
                "python": sys.version, "numpy": np.__version__, "exposed_cpu_count": os.cpu_count(),
                "thread_env": {k: os.getenv(k) for k in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS")}}
     (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-    manifest = {"plan_commit": "PENDING_PRE_RUN_COMMIT", "script_sha256": sha(Path(__file__)), "source": {"pi": PI.tolist(), "beta": BETA.tolist(), "transitions": {k:v.tolist() for k,v in A.items()}},
+    manifest = {"plan_commit": "457fa9e", "script_sha256": sha(Path(__file__)), "source": {"pi": PI.tolist(), "beta": BETA.tolist(), "transitions": {k:v.tolist() for k,v in A.items()}},
                 "basis": BASIS, "rank": RANK, "seeds": SEEDS, "sample_sizes": SIZES,
                 "training_sequences_sha256": sha(out/"training_sequences.jsonl"), "predictions_sha256": sha(out/"predictions.jsonl"), "fit_metrics_sha256": sha(out/"fit_metrics.jsonl")}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")

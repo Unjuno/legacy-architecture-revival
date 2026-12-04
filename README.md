@@ -35,6 +35,8 @@ The result is consistent with a representation bottleneck in this particular HDC
 - [R2 WFA literature and data-rights audit](research/R2_WFA_LITERATURE_AUDIT.md): primary spectral-learning papers, prior comparison gaps, WikiText-2 candidate rights, and next reproduction milestone.
 - [R2 WFA exact mechanics fixture](results/wfa_mechanics_20261204/README.md): exact agreement between matrix evaluation and independent path sums for 127 strings; spectral learning and performance remain untested.
 - [R2 WFA spectral reconstruction fixture](results/wfa_spectral_reconstruction_20261204/README.md): rank-2 Hankel/SVD reconstruction matches a known WFA across all 127 strings to 3.38×10⁻¹⁴ maximum absolute error; finite-sample learning and performance remain untested.
+- [R2 finite-sample WFA study](results/wfa_finite_sample_20261204/README.md): narrow synthetic L1 convergence PASS, but learned signed WFA scores are negative on many strings and provide no useful probability/efficiency claim.
+- [R2 square-root QWA validity study](results/wfa_qwa_fresh_sample_20261204/README.md): fresh preregistered run FAIL; all 20 lifted rank-3 fits are nonconvergent and cannot be normalized.
 - [CLUTRR candidate audit](research/R1_DATASET_CANDIDATE_AUDIT.md): relation-reasoning task fit, split design, license and provenance decision.
 - [CodRED candidate audit](research/R1_CODRED_DATASET_AUDIT.md): a conditional cross-document relation-extraction candidate; its Wikidata predicate labels do not directly implement KODIAK primitive links.
 - [Synthetic relation-task plan](research/R1_SYNTHETIC_RELATION_TASK_PLAN.md): frozen graph-shape protocol; no language or real-data claims.
@@ -79,7 +81,7 @@ The result is consistent with a representation bottleneck in this particular HDC
 
 ## Current research status
 
-See [research/STATUS.md](research/STATUS.md) for the live R0/R1 summary, interpretation boundaries, and reproducible next steps. The historical HDC digits pilot has been exactly reproduced across its original three seeds and fixed split; the MLP baselines remain smaller and faster on that task. R1's synthetic graph-quality PASS concerns graph corruption only, while the tree comparison is a narrow H3-synthetic FAIL. The HotpotQA title-retrieval result is UNCERTAIN and slower than BM25. The new synthetic surface-to-graph H1 screen is FAIL: both registered systems score 66.7% target accuracy and miss every positive graph; its post-hoc full-cue rule diagnostic reaches 100%, exposing a weak exact-phrase baseline. No study yet establishes real-language H1, H2, broad H3, or a full-pipeline efficiency advantage.
+See [research/STATUS.md](research/STATUS.md) for current evidence and next steps. The historical HDC digits pilot has been exactly reproduced across its original three seeds and fixed split; the MLP baselines remain smaller and faster on that task. R1's synthetic graph-quality PASS concerns graph corruption only, the tree comparison is a narrow H3-synthetic FAIL, HotpotQA title retrieval is UNCERTAIN and slower than BM25, and the synthetic surface-to-graph H1 screen is FAIL. On R2, a finite-sample signed WFA estimator meets a narrow synthetic L1 convergence rule but outputs negative scores; a fresh preregistered square-root QWA follow-up fails to converge for all 20 fits. These results establish no real-language H1, H2, broad H3, deployment-efficiency advantage, or historical cause. Overall research goal remains active.
 
 ## Scope and status
 
