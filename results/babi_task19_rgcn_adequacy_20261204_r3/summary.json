@@ -1,0 +1,134 @@
+{
+  "status": "COMPARATOR_ADEQUACY_PASS",
+  "confirmatory_h3": false,
+  "test_member_accessed_or_hashed": false,
+  "validation_mean_exact_accuracy": 1.0,
+  "minimum_seed_accuracy": 1.0,
+  "mean_threshold": 0.95,
+  "per_seed_minimum_threshold": 0.9,
+  "candidate_metrics": [
+    {
+      "seed": 11,
+      "best_internal_epoch": 1,
+      "best_internal_holdout_accuracy": 1.0,
+      "epochs_run": 11,
+      "fit_seconds": 5.53899829799775,
+      "validation_exact_accuracy": 1.0,
+      "validation_story_cluster_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "model_file_bytes": 344948,
+      "parameter_bytes": 340016,
+      "validation_inference_seconds": 0.019916132994694635,
+      "predict_ms_per_question": 0.019916132994694635,
+      "validation_graph_encoding_seconds": 0.059883337999053765,
+      "validation_complete_path_ms_per_question": 0.08760797320428537
+    },
+    {
+      "seed": 22,
+      "best_internal_epoch": 1,
+      "best_internal_holdout_accuracy": 1.0,
+      "epochs_run": 11,
+      "fit_seconds": 5.786019279999891,
+      "validation_exact_accuracy": 1.0,
+      "validation_story_cluster_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "model_file_bytes": 344948,
+      "parameter_bytes": 340016,
+      "validation_inference_seconds": 0.01747240199620137,
+      "predict_ms_per_question": 0.01747240199620137,
+      "validation_graph_encoding_seconds": 0.059883337999053765,
+      "validation_complete_path_ms_per_question": 0.0851642422057921
+    },
+    {
+      "seed": 33,
+      "best_internal_epoch": 1,
+      "best_internal_holdout_accuracy": 1.0,
+      "epochs_run": 11,
+      "fit_seconds": 5.791002088000823,
+      "validation_exact_accuracy": 1.0,
+      "validation_story_cluster_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "model_file_bytes": 344948,
+      "parameter_bytes": 340016,
+      "validation_inference_seconds": 0.017223638998984825,
+      "predict_ms_per_question": 0.017223638998984825,
+      "validation_graph_encoding_seconds": 0.059883337999053765,
+      "validation_complete_path_ms_per_question": 0.08491547920857556
+    }
+  ],
+  "classical_validation_accuracy": {
+    "bfs": 1.0,
+    "marker": 1.0
+  },
+  "train": {
+    "path": "tasks_1-20_v1-2/en-valid-10k/qa19_train.txt",
+    "bytes": 2227487,
+    "sha256": "59854cc0f60642e16f5c8d887dd4d4b1a44b072e2499f1605119f0f88309097d",
+    "lines": 54000,
+    "stories": 9000,
+    "questions": 9000,
+    "input_parse_seconds": 0.09585125075682299,
+    "parse_seconds_including_gold": 0.11671316099818796
+  },
+  "validation": {
+    "path": "tasks_1-20_v1-2/en-valid-10k/qa19_valid.txt",
+    "bytes": 247559,
+    "sha256": "b188a6a68134cc3662e8b4efa1e0d8d1e594400063c69b4f090f9a5825593719",
+    "lines": 6000,
+    "stories": 1000,
+    "questions": 1000,
+    "input_parse_seconds": 0.007808502210536972,
+    "parse_seconds_including_gold": 0.009708397003123537,
+    "n": 1000
+  },
+  "model": {
+    "architecture": "2-layer relational graph convolution, relation-specific transforms + shared root transform, sum aggregation, target-node readout, 12 train-derived exact sequence classes",
+    "hidden_width": 128,
+    "node_features": [
+      "is_source",
+      "is_target"
+    ],
+    "entity_name_embedding": false,
+    "attention": false,
+    "direction_order": [
+      "north",
+      "south",
+      "east",
+      "west"
+    ],
+    "train_classes": [
+      "east,east",
+      "east,north",
+      "east,south",
+      "north,east",
+      "north,north",
+      "north,west",
+      "south,east",
+      "south,south",
+      "south,west",
+      "west,north",
+      "west,south",
+      "west,west"
+    ],
+    "seeds": [
+      11,
+      22,
+      33
+    ],
+    "parameters": "Adam lr=0.001; batch 128; max 100 epochs; story-grouped 10% train internal holdout; patience 10; gradient norm cap 1.0"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.6.0+cpu",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "threads": 1,
+    "peak_rss_kib": 331832
+  }
+}

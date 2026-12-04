@@ -26,11 +26,22 @@ Reproduce from the frozen clean code commit into a new empty result directory:
 
 ## Relational GCN adequacy screen
 
-The next distinct comparator is registered in `research/R3_BABI_TASK19_RGCN_ADEQUACY_PLAN.md`; runner and independent verifier are `rgcn_adequacy.py` and `scripts/verify_babi_rgcn_adequacy.py`. It uses two relation-aware message-passing layers over parsed graphs, width 128, three fixed seeds, and no attention or entity-name embeddings. The only permitted data are train and validation. This screen is **NOT_RUN** until its clean registered commit is recorded; even a comparator adequacy pass would require a separate H3 protocol before test access.
+The next distinct comparator is registered in `research/R3_BABI_TASK19_RGCN_ADEQUACY_PLAN.md`; runner and independent verifier are `rgcn_adequacy.py` and `scripts/verify_babi_rgcn_adequacy.py`. It uses two relation-aware message-passing layers over parsed graphs, width 128, three fixed seeds, and no attention or entity-name embeddings. The only permitted data are train and validation. The corrected r3 run passes adequacy at 100% for all three seeds; see `results/babi_task19_rgcn_adequacy_20261204_r3/README.md`. Its separate complete-path H3 test is not yet run and the test member remains unopened.
 
 Run from the clean registered commit into a fresh output directory:
 
 ```sh
 .venv-r7/bin/python experiments/babi_task19/rgcn_adequacy.py --run <fresh-empty-result-dir> <REGISTERED_COMMIT>
 .venv-r7/bin/python scripts/verify_babi_rgcn_adequacy.py --archive data/third_party/babi_v1.2/tasks_1-20_v1-2.tar.gz --run <run-dir>
+```
+
+## Preregistered complete-path H3 confirmation
+
+The separate [H3 protocol](../../research/R3_BABI_TASK19_H3_RGCN_CONFIRMATION_PLAN.md), coordinator/isolated workers (`h3_confirm.py`), and independent verifier (`scripts/verify_babi_task19_h3.py`) freeze marker propagation as primary, BFS as the algorithmic reference, and the R-GCN seed-11 checkpoint as the learned baseline. The selected checkpoint and train-derived label map are hash-pinned. Test remains closed until protocol and code are committed. The run uses batch size one and seven passes per isolated method. It includes amortized parser/graph build, per-query R-GCN tensorization, execution, and output serialization; each component is saved and checked against total path time.
+
+Run once from the clean registered commit into a fresh output directory:
+
+```sh
+.venv-r7/bin/python experiments/babi_task19/h3_confirm.py --run <fresh-empty-result-dir> --registered-commit <REGISTERED_COMMIT>
+.venv-r7/bin/python scripts/verify_babi_task19_h3.py --archive data/third_party/babi_v1.2/tasks_1-20_v1-2.tar.gz --run <run-dir>
 ```

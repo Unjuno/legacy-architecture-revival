@@ -17,7 +17,11 @@ Before fitting, commit this protocol, a runner, independent checkpoint verifier 
 
 ## Registration context
 
-No complete R-GCN screen has been fitted under this plan; the first attempt failed after its first training epoch and emitted no outputs. Prior sparse MLP, tree/forest and GRU adequacy failures are kept separate. The preceding GRU best mean was 21.0% at width 256, and its independent verifier passed all 9,000 predictions. No claim that the neural architecture space has been exhausted is warranted.
+At registration, no R-GCN model had been fitted. Prior sparse MLP, tree/forest and GRU adequacy failures are kept separate. The preceding GRU best mean was 21.0% at width 256, and its independent verifier passed all 9,000 predictions. No claim that the neural architecture space has been exhausted is warranted.
+
+## Validation outcome (2026-12-04)
+
+The corrected run is archived at [`../results/babi_task19_rgcn_adequacy_20261204_r3/README.md`](../results/babi_task19_rgcn_adequacy_20261204_r3/README.md). All three fixed width-128 seeds achieve 1.000 exact validation accuracy; mean 1.000 and minimum seed 1.000 pass the preregistered gates. The independent checkpoint audit passes all 3,000 validation predictions with zero mismatches. The test member remains unopened; this is comparator adequacy only and not H3. Seed 11 is selected for any later test comparison by the now-fixed smallest-seed tie break among equal validation scores. Two pre-validation runner errors are retained in separate archives.
 
 ## Class-index inversion amendment after first run failure (2026-12-04)
 
