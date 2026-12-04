@@ -30,8 +30,9 @@ def story(s,split,seed,sid):
  seen=set()
  for f in s['facts']:
   a,b,d=f['subject'],f['object'],f['direction']
-  if a not in ns or b not in ns or d not in V or (a,b) in seen:e.append('fact_identity');continue
-  seen.add((a,b))
+  key=(a,b,f.get('template_id'))
+  if a not in ns or b not in ns or d not in V or key in seen:e.append('fact_identity');continue
+  seen.add(key)
   pa,pb=c[a],c[b]
   if (pa[0]-pb[0],pa[1]-pb[1])!=V[d]:e.append('fact_direction')
   tid=f['template_id']
@@ -48,7 +49,7 @@ def story(s,split,seed,sid):
   if (t[xs:xe],t[ys:ye],t[cs:ce])!=(a,b,t[cs:ce]):e.append('span_identity')
   if not (0<=xs<xe<=cs<ce<=ys<ye<=len(t)):e.append('span_order')
   if d not in t[cs:ce]:e.append('direction_outside_cue_span')
- if len(seen)!=2*len(edges):e.append('edge_coverage')
+ if len({(a,b) for a,b,_ in seen})!=2*len(edges):e.append('edge_coverage')
  expected_facts=(len(ns)-1)*2*(9 if split=='train' else 1)
  if len(s['facts'])!=expected_facts:e.append('fact_count')
  qseen=set()
