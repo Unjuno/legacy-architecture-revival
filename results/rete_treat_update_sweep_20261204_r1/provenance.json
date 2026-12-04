@@ -1,0 +1,35 @@
+{
+  "source_commit_before_generation": "f5e1401",
+  "sha256": {
+    "experiments/rete_treat/update_match.py": "266e7d2d77aed94a36d14fd5b8a3473919ac384205cc0a050b7c23380a53d857",
+    "experiments/rete_treat/update_match_v2.py": "45ab5895b4df903a14e5fb1ae1fde1860a7f47d5c70713fea84bab78d7f46c7d",
+    "experiments/rete_treat/run_update_scale_sweep.py": "6b78cb70db86c05824ce4a37e5ecd78b7b88c0134184ee19690578ec200d666d",
+    "experiments/rete_treat/measure_state_v2.py": "51c27da93f7e88b9a04f7f5581ce09e8b2ed37f2d63c63f8956c8c4708e56e3f",
+    "scripts/verify_rete_treat_sweep.py": "fe00703191cd9f60ab61d6b10051db72cb7602d928b633b9d576db9d3d379ae9",
+    "scripts/analyze_rete_treat_sweep.py": "b96254b9dd12086df453bcc9944d9498c5ef637a1542041035accc748a4f2dff",
+    "research/R6_RETE_TREAT_SWEEP_PLAN.md": "ad93449b3420ca1bc08cae254c02cf7d546ba0b816aaa95b292174f4eaa1581b"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "uname": "Linux 6ee7c2bdfeca 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64 GNU/Linux",
+    "lscpu": [
+      "Architecture:                            x86_64",
+      "CPU op-mode(s):                          32-bit, 64-bit",
+      "Address sizes:                           46 bits physical, 48 bits virtual",
+      "Byte Order:                              Little Endian",
+      "CPU(s):                                  5",
+      "On-line CPU(s) list:                     0-4",
+      "Vendor ID:                               AuthenticAMD",
+      "Model name:                              AMD EPYC 9V74 80-Core Processor",
+      "CPU family:                              25",
+      "Model:                                   17",
+      "Thread(s) per core:                      1",
+      "Core(s) per socket:                      5",
+      "Socket(s):                               1",
+      "Stepping:                                1",
+      "BogoMIPS:                                5192.30",
+      "Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext cpuid_fault vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm arch_capabilities"
+    ]
+  }
+}

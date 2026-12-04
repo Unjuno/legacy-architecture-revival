@@ -31,7 +31,7 @@ The direct matcher has no third-party dependencies. Python version, host and mea
 
 ## R6b follow-up
 
-The follow-up [preregistration](../../research/R6_RETE_TREAT_SWEEP_PLAN.md) adds an adaptive argument-indexed join-order recompute baseline and four update-locality regimes across two scales. `update_match_v2.py` and `run_update_scale_sweep.py` are the registered implementation. Status remains NOT_RUN until these files and the verifier are committed; do not generate workload files before that preregistration commit.
+The follow-up [preregistration](../../research/R6_RETE_TREAT_SWEEP_PLAN.md) adds an adaptive argument-indexed join-order recompute baseline and four update-locality regimes across two scales. `update_match_v2.py` and `run_update_scale_sweep.py` are the registered implementation. The plan, runner, verifier and analysis were committed in `f5e1401` before generation; the resulting r1 archive is independently audited in `results/rete_treat_update_sweep_20261204_r1/README.md`.
 
 R6b reproduction, after its frozen implementation commit:
 

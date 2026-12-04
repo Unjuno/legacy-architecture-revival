@@ -7,14 +7,15 @@ from pathlib import Path
 def canon(x): return json.dumps(x,sort_keys=True,separators=(",",":"))
 def digest(x): return hashlib.sha256(canon(x).encode()).hexdigest()
 def direct_gold(rules,facts):
- ordered=[facts[i] for i in sorted(facts)]; out={}
+ ordered=[facts[i] for i in sorted(facts)]; by_pred={}
+ for fact in ordered: by_pred.setdefault(fact["pred"],[]).append(fact)
+ out={}
  for rule in rules:
   matches=set()
   def visit(remaining,env,chosen):
    if not remaining: matches.add(tuple(chosen[i] for i in range(len(rule["conditions"])))); return
    pos=remaining[0]; cond=rule["conditions"][pos]
-   for fact in ordered:
-    if fact["pred"]!=cond["pred"]: continue
+   for fact in by_pred.get(cond["pred"],()):
     e=dict(env); ok=True
     for term,val in zip(cond["args"],fact["args"]):
      if isinstance(term,int):
@@ -56,8 +57,8 @@ def main(root):
     for rec in summary:
      if (rec["scale"],rec["regime"],rec["seed"])==(scale,regime,seed) and rec["initial_prediction_sha256"]!=expected_hash:
       mismatches.append((scale,regime,seed,rec["method"],rec["repeat"],"initial hash"))
-    previous=sum(len(v) for v in expected.values())
     for i,event in enumerate(d["events"]):
+     before_count=sum(len(v) for v in expected.values())
      f=event["fact"]
      if event["op"]=="insert":
       assert f["fid"] not in facts; facts[f["fid"]]=f
@@ -67,9 +68,8 @@ def main(root):
      if preds[(scale,regime,seed,i)]!=expected: mismatches.append((scale,regime,seed,i,"saved prediction"))
      if regime=="join_completing" and event["op"]=="insert":
       now=sum(len(v) for v in expected.values())
-      if now<=previous: mismatches.append((scale,regime,seed,i,"witness not activating"))
+      if now<=before_count: mismatches.append((scale,regime,seed,i,"witness not activating"))
       else: join_gain_checks+=1
-      previous=now
      rs=raw_bykey[(scale,regime,seed,i)]
      if len(rs)!=repeats*3: mismatches.append((scale,regime,seed,i,"row count"))
      if any(x["prediction_sha256"]!=expected_hash for x in rs): mismatches.append((scale,regime,seed,i,"method/repeat hash"))

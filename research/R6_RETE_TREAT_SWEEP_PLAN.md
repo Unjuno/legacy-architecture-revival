@@ -1,6 +1,6 @@
 # R6b: RETE/TREAT update-locality and scale sweep
 
-Status: **PREREGISTERED; NOT_RUN**. Registered 2026-12-04 after R6 r3. No workload or result archive has been generated for this protocol at registration.
+Status: preregistered before workload generation on 2026-12-04; completed as **MIXED, CONDITION-DEPENDENT H3 EVIDENCE**. Six of 16 method×scale×regime cells pass the registered joint criterion; ten fail. See [r1 result archive](../results/rete_treat_update_sweep_20261204_r1/README.md).
 
 ## Motivation
 
@@ -39,3 +39,8 @@ Record Python version, OS, CPU, visible cores, batch size, numeric representatio
 ## Historical-source grounding
 
 Forgy (1982), *Artificial Intelligence* 19:17–37, DOI 10.1016/0004-3702(82)90020-0, describes Rete's retained shared network and incremental match propagation. Miranker (1987), “TREAT: A Better Match Algorithm for AI Production Systems,” AAAI-87, pp. 42–47, [official proceedings PDF](https://cdn.aaai.org/AAAI/1987/AAAI87-008.pdf), reports TREAT/RETE comparisons across five OPS5 programs and describes conflict-set support. R6b does not reproduce those historical workloads or runtimes.
+
+
+## Registered outcome
+
+The independent audit passes 2,440 unique answer states, all 21,600 method/repeat update hashes and 300 join-completion insertions. Six small-scale method/regime cells pass the fixed latency+memory criterion. All eight large-scale cells fail the joint criterion despite 2.34–7.07× latency speedups, because retained state exceeds the adaptive baseline and/or RSS is higher. The small join-completing TREAT-style cell is slower than adaptive recomputation. This confirms only selected small synthetic H3 conditions; H1/H2 and historical causation remain NOT_RUN.

@@ -36,3 +36,8 @@ The first runner execution (r2) included independent oracle computation inside t
 ## Memory measurement implementation note (before separate audit replay)
 
 The r3 timed runner captured `tracemalloc` but not process RSS or serialized retained state, both named in the registered measurement plan. Before assigning any H3 status, a separate untimed replay will run one seed/method per fresh Python process and record `resource.getrusage().ru_maxrss` (Linux KiB) plus maximum canonical-JSON bytes of working memory, alpha indexes, shared rule definitions, and method-specific retained partial/conflict tuples across initialization and all events. This is an audit of the already-frozen r3 workloads, not a new performance run; no threshold or workload change.
+
+
+## Follow-up result
+
+R6b's preregistered scale/locality sweep (plan: [R6_RETE_TREAT_SWEEP_PLAN.md](R6_RETE_TREAT_SWEEP_PLAN.md)) independently passes prediction audit and finds six conditional small-workload H3 passes, with all large-workload cells failing the memory conjunction. The r6b result archive preserves raw inputs, outputs, timing, memory, and the first verifier bug. No broad conclusion follows.
