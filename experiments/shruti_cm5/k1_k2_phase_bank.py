@@ -45,7 +45,7 @@ def execute(t,k2):
    firings.append({'predicate':pred,'binding':list(binding),'source':src})
  # query answers are derived from retained banks; phase identity is independently auditable.
  answers={e:e in banks['answer'] for e in t['entities']}
- return {'phase_map':phase,'phase_bindings':{p:[list(entity[x] for x in a) for a in v] for p,v in banks.items()},
+ return {'phase_map':phase,'phase_bindings':{p:[list(a) for a in v] for p,v in banks.items()},
          'answers':answers,'ignored':ignored,'duplicates':duplicates,'answer_events':firings,
          'peak_active_by_predicate':{p:len(v) for p,v in banks.items()}}
 
