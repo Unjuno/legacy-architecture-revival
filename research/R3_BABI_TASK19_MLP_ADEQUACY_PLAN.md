@@ -17,3 +17,7 @@ The source-aligned parser plus BFS and marker propagation reached 100% exact dir
 ## Reproducibility
 
 Freeze runner and plan in a clean Git commit before fitting. Save validation predictions (not passage text), train/validation source member hashes, model files, environment, fit/timing/resource summaries and SHA-256 manifest under a new result directory. Attribute Facebook, Inc., bAbI tasks v1.2 under CC BY 3.0 and cite Weston et al. (2015), arXiv:1502.05698. Preserve all failed or nonconverged candidates. Test remains closed.
+
+## Label dtype amendment (2026-12-04)
+
+The first registered invocation loaded train and validation, then failed during the first training candidate because string targets had NumPy `object` dtype and scikit-learn 1.8.0 early-stopping scoring attempted `isnan` on that dtype. It produced no fit metrics or validation predictions; no test member was accessed. Store the same direction-sequence labels as NumPy Unicode strings (`dtype=str`) before fitting. Candidate widths, seeds, optimizer, stopping rules, threshold, selection criterion and data splits are unchanged. Preserve the failed attempt and run the amended code under a fresh commit/output directory.
