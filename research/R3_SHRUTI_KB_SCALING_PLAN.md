@@ -66,3 +66,8 @@ The r3 implementation now writes and reloads the exact `theories.json` input bef
 ## r3 source binding before execution (2026-12-04)
 
 Frozen runner commit: `e389342ad2537dbd82360151c339d339b98fa019`. Independent verifier and bootstrap analyzer are committed before outputs. Output path: `results/shruti_kb_scaling_20261204_r3/`. Run from the exact clean detached source commit; then switch back to the research branch and independently verify before analyzing. No result rows have been inspected for r3.
+
+
+## Serialized-size verifier correction (2026-12-04)
+
+The first r3 audit reported 30 serialized-size mismatches because the verifier reconstructed an equal KB in new Python objects. Protocol-5 pickle memoizes shared string references, so byte size can differ despite structural equality. The runner measures the index built from the parsed archived `theories.json`; the verifier must independently build the index from that same archived object graph for the byte-size subcheck, while separately regenerating and equality-checking the theory contents. This is a verifier-input correction, not a data or runner change. Re-run the independent audit; preserve the original output and first audit failure log if any.

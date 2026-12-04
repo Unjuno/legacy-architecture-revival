@@ -69,9 +69,12 @@ def main():
     kb=gen(seed,n,st); saved=gen_by.get((seed,st,n))
     if saved!=kb:failures.append(((seed,st,n),'generator_mismatch'))
     gold,oracle_checks=oracle(kb)
+    # Pickle protocol 5 memoizes object aliases. Rebuild from the exact parsed
+    # archived theory graph used by the runner for a meaningful byte-count check.
+    archived=saved
     idx=defaultdict(list)
-    for rule in kb['rules']:idx[rule['consequent'][0]].append(rule)
-    factset={(p,a) for p,a in kb['facts']}
+    for rule in archived['rules']:idx[rule['consequent'][0]].append(rule)
+    factset={(p,a) for p,a in archived['facts']}
     expected_index_bytes=len(pickle.dumps({'rules_by_consequent':dict(idx),'factset':sorted(factset)},protocol=5))
     sm=next((x for x in summary['summaries'] if (x['seed'],x['stratum'],x['n_distractor_objects'])==(seed,st,n)),None)
     if sm is None or sm.get('serialized_index_bytes_protocol5')!=expected_index_bytes:failures.append(((seed,st,n),'serialized_index_size_mismatch'))
