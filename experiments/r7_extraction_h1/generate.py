@@ -72,10 +72,15 @@ def make_example(rng, seed, idx, split):
         facts.append({"subject": chain[j], "relation": rel, "object": chain[j + 1], "template_id": ti,
                       "text": RELATIONS[rel][ti][0].format(s=chain[j], o=chain[j + 1])})
     used = {(f["subject"], f["relation"], f["object"]) for f in facts}
-    # Add at least four irrelevant facts, with deterministic bounded retries.
+    # Reject any distractor that introduces a second answer to the registered path.
+    attempts=0
     while len(facts) < depth + 4:
+        attempts+=1
+        if attempts>10000: raise RuntimeError("could not sample four answer-preserving distractors")
         rel = rng.choice(rels); s, o = rng.sample(entities, 2); triple = (s, rel, o)
         if triple in used: continue
+        candidate=[*facts,{"subject":s,"relation":rel,"object":o}]
+        if path_answers([(f["subject"],f["relation"],f["object"]) for f in candidate], chain[0], path) != {chain[-1]}: continue
         ti = rng.randrange(2, 6) if split == "test" else rng.randrange(0, 2)
         used.add(triple)
         facts.append({"subject": s, "relation": rel, "object": o, "template_id": ti,
@@ -100,8 +105,6 @@ def build_split(split, seeds, n):
         for i in range(n):
             # Keep deterministic retries if distractors accidentally create a second answer.
             ex=make_example(rng, seed, i, split)
-            if path_answers([(f["subject"],f["relation"],f["object"]) for f in ex["facts"]], ex["query"]["start"], ex["query"]["relations"]) != {ex["gold_answer"]}:
-                raise RuntimeError("generator created ambiguous answer")
             out.append(ex)
     return out
 
