@@ -13,3 +13,6 @@ python experiments/shruti_cm5/marker_mechanics.py \
 ```
 
 The run refuses to overwrite a non-empty output directory or run from a dirty/mismatched commit. It saves the generated theories, every query/answer for all seeds and partition counts, summary, environment, and SHA-256 manifest. Python standard library only.
+
+
+Independent verifier: `python scripts/verify_shruti_marker_trace.py` checks the frozen archive without importing this runner. It validates candidate/expansion/prune events, marker routing, answer witnesses, forward-oracle parity, unique row keys and archive hashes. The audit is archived in the mechanics plan and result report.
