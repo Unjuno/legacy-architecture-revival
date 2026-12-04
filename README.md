@@ -132,3 +132,8 @@ The first preregistered KB-scaling run shows stable indexed candidate examinatio
 
 
 The completed r3 scaling diagnostic includes generation, saved JSON write/read+parse, index/closure setup, query costs and checksums. It passes only the narrow synthetic operation-count hypothesis; it does not establish the full Legacy Architecture Revival objective.
+
+
+## New R6 result: RETE/TREAT update matching
+
+A preregistered synthetic update diagnostic found exact answers and large latency gains over an indexed full-recompute matcher: 14.45× for a RETE-style mechanism and 10.36× for TREAT-style (five-seed bootstrap intervals exclude 1). Both methods retained more serialized state; RETE-style peak RSS was 128 KiB higher. The registered joint efficiency criterion therefore **FAIL_NARROW_SCREEN**. This is restricted Python evidence, not a full OPS5 replication, modern representation transfer, or proof of historical failure causes. The failed first runner and timing-contaminated second run are preserved. See [the r3 archive](results/rete_treat_update_20261204_r3/README.md), [preregistered plan](research/R6_RETE_TREAT_UPDATE_PLAN.md), and [ProofWriter rights audit](research/R6_PROOFWRITER_RIGHTS_AUDIT.md). The overall research goal remains active.
