@@ -68,3 +68,8 @@ A separately registered finite two-premise unary-rule screen models k predicate 
 ### SHRUTI bank/switch r3 execution record
 
 The complete event-ledger rerun is **BANK_AUDIT_PASS** under the finite registered semantics. Across three project-authored theories, exact queries are 34/144 at k=1, 56/144 at k=2, 100/144 at k=4 and 144/144 at k=8. An independent verifier validates all ordered banks, ignored/duplicate events, ground firing sequences, join counters, all 576 predictions, full-capacity closure and hashes with zero mismatches. Measured whole-process time 0.064 s and peak RSS 12,416 KiB are descriptive only; there is no matched timing comparison. This is not a faithful switch-circuit/CM-5 implementation and does not test H1/H2/H3. See [r3 report](../results/shruti_bank_switch_20261204_r3/README.md).
+
+
+### Next SHRUTI study
+
+The registered [KB-size scaling diagnostic](R3_SHRUTI_KB_SCALING_PLAN.md) will compare indexed backward query work, unindexed full-rule scanning and bottom-up closure while holding a target proof fixed and increasing unrelated/adjacent KB distractors. It separates generation/index construction, first/steady query and whole-batch cost. This is a conditional algorithmic diagnostic, not H1/H2/H3 confirmation or CM-5 reproduction.

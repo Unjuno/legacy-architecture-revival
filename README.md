@@ -113,3 +113,6 @@ SHRUTI's separate finite bank/switch mechanics screen now independently verifies
 
 
 The complete-ledger SHRUTI bank/switch screen now passes independent verification on all 576 query predictions and event ledgers. Exact agreement with the full-capacity closure rises with bank count (34/144 at k=1 to 144/144 at k=8). Earlier incomplete archives remain preserved. The result verifies only toy finite semantics, not circuit fidelity or efficiency; see [r3 report](results/shruti_bank_switch_20261204_r3/README.md).
+
+
+The next registered SHRUTI experiment isolates knowledge-base-size scaling on a modern single CPU: a fixed-depth query under growing unrelated and target-adjacent distractors, comparing indexed backward search, full rule scanning, and bottom-up closure with preprocessing costs reported separately. This is a narrow algorithmic diagnostic, not a CM-5 replication; see [the preregistration](research/R3_SHRUTI_KB_SCALING_PLAN.md).
