@@ -83,3 +83,8 @@ The completed synthetic r1 run passes the narrow candidate-examination gate by r
 ### SHRUTI KB scaling r2
 
 Independent verification passes 30 theory variants and 18,000 explicit prediction rows. The operation-count gate passes: indexed disjoint candidate examinations remain 80 (1.00×) while the intentionally unindexed scan grows 15,589.66×. Query latency still rises about 2.45× for indexed disjoint retrieval as the fact set grows, and same-predicate adjacent fanout raises it to ~14 ms/query. The 5.34 MB max-size index is built in 0.16–0.18 s; bottom-up closure takes ~0.70–0.80 s with sub-microsecond cached lookups. These are single-host synthetic observations; r2 omits saved-file load/parse from the path, so end-to-end efficiency remains incomplete. See [r2 report](../results/shruti_kb_scaling_20261204_r2/README.md). R3 will include JSON write/read/parse before any broader efficiency conclusion.
+
+
+### SHRUTI KB scaling r3
+
+The complete saved-input run passes its narrow operation-count hypothesis and independent audit: 30 theories, 18,000 explicit predictions, all index sizes/route arithmetic/checksums verified. Indexed disjoint candidates remain 80 (1×); the intentionally unindexed scan grows 15,589.66×. The 61.4 MB JSON input takes 0.81 s to write and 1.68 s to read/parse; generation takes 2.77 s. Derived all-suite route totals: indexed 7.77 s, unindexed scan 9.42 s, bottom-up 11.03 s. Query latency still rises with fact-set size and predicate fanout. RSS 892,156 KiB is a retained whole-suite peak, not per-KB. This is synthetic algorithmic evidence; H1/H2/final H3 and historical causation remain untested. See [r3 report](../results/shruti_kb_scaling_20261204_r3/README.md).
