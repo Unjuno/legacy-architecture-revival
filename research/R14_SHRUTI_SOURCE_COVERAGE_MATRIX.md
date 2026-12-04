@@ -4,7 +4,7 @@ Review date: 2026-12-04. Status: **design audit; finite integration mechanics al
 
 ## Source basis and claim boundary
 
-The source extracts are recorded in [R3_SHRUTI_PRIMARY_SOURCE_AUDIT.md](R3_SHRUTI_PRIMARY_SOURCE_AUDIT.md), [R3_SHRUTI_BINDING_COVERAGE_AUDIT.md](R3_SHRUTI_BINDING_COVERAGE_AUDIT.md), and the executed [R3 integrated plan](R3_SHRUTI_INTEGRATED_BANK_JOIN_PLAN.md): Mani & Shastri (1992), pp. 975–979; Shastri (1993), IJCAI §3.1 p. 204 and §4.1 pp. 204–205; Mani & Shastri (1994), §§4.2–4.3, 5.2–5.4, Figs. 4–8. The 1992 forward-reasoning section (printed p. 979) explicitly gives `P(x,y) ∧ Q(y,z) → R(x,y,z)` and its shared-variable check. R3 implements this pattern but does not reproduce neural node pulse dynamics or Fig. 4 switch arbitration.
+The source extracts are recorded in [R3_SHRUTI_PRIMARY_SOURCE_AUDIT.md](R3_SHRUTI_PRIMARY_SOURCE_AUDIT.md), [R3_SHRUTI_BINDING_COVERAGE_AUDIT.md](R3_SHRUTI_BINDING_COVERAGE_AUDIT.md), the executed [R3 integrated plan](R3_SHRUTI_INTEGRATED_BANK_JOIN_PLAN.md), and [R14 pulse/switch source transcription](R14_SHRUTI_1992_PULSE_SWITCH_TRANSCRIPTION.md): Mani & Shastri (1992), pp. 975–979 and MS-CIS-92-05 §§2, 4.2–4.3, 5–6, Appendices A–C; Shastri (1993), IJCAI §3.1 p. 204 and §4.1 pp. 204–205; Mani & Shastri (1994), §§4.2–4.3, 5.2–5.4, Figs. 4–8. The detailed report now supplies switch event sequencing and period/phase trace examples. R3 implements the finite tuple/FIFO semantics but does not reproduce those circuit operations.
 
 ## Coverage matrix
 
@@ -22,11 +22,11 @@ The source extracts are recorded in [R3_SHRUTI_PRIMARY_SOURCE_AUDIT.md](R3_SHRUT
 
 ## Remaining distinct mechanics question (conditional)
 
-Do not repeat the already completed two-premise phase/bank join screen. A distinct source-fidelity task would model the 1992 idealized node and switch operations as a finite event trace:
+Do not repeat the already completed two-premise phase/bank join screen. The detailed MS-CIS-92-05 report makes a source-bounded event trace viable. The new task should model its idealized nodes and switch sequence:
 
-1. Use the pinned PDF SHA already recorded in R3. Transcribe Fig. 2 p-btu/r-and/r-or idealized pulse rules, the synchronization-window assumption (printed p. 975), and Fig. 4 sequential switch ensemble/arbitrator/latch behavior (pp. 977–978). The paper does not prescribe a unique digital event scheduler; tie-breaking and finite precision must be labeled project-defined.
-2. Build traces for the paper's Fig. 1 backward example and Fig. 3–4 multiple-instantiation examples. Include the forward two-premise rule only if its activation semantics can be independently specified. Keep the existing tuple/FIFO simulator as a baseline, not as the expected circuit trace.
-3. Freeze an independent pulse-window oracle and hand-calculated tests for phase coincidence, non-synchrony, duplicate input, distinct instantiation, bank-full ignored input, and selector/latch stages. Do not share scheduler code between oracle and simulator.
+1. Pin both source PDFs/hashes in the preregistration. Use MS-CIS-92-05 §2 node propositions, §§4.2–4.3 switch sequencing, and §§5–6 wiring. Parameter values and digital time resolution are project-defined; omit unillustrated race conditions.
+2. Freeze atomic assertions and expected traces directly derived from text. Appendix B Period/Phase headers and scenario context provide qualitative consistency checks, but low-resolution internal symbols are not a unique machine-readable activation trace. Do not claim a full simulation reproduction. Keep R3 tuple/FIFO execution as semantic comparator, not expected circuit trace.
+3. Freeze independent reference traces for pulse coincidence/non-match, duplicate input, distinct instantiation, overflow, selector stages and latch transfer. Do not share scheduler code between oracle and simulator.
 4. Log every pulse/time, phase, inhibition decision, ensemble selection, bank transfer, rule activation, collector answer and termination event. If source details are absent, mark the behavior `UNSPECIFIED` and exclude it from the source-fidelity claim.
 5. This is a mechanics qualification only: no modern representation, dataset benchmark, or timing advantage.
 
@@ -34,12 +34,12 @@ The only admissible result from this proposed distinct cycle is `PASS_SOURCE_BOU
 
 ## H/T/D/C/U for this proposed cycle
 
-- **H:** For exact source-specified figures/examples, a finite event simulator reproduces the specified phase synchrony, inhibition, switch selection and activation traces; all project-defined scheduling choices are explicit.
-- **T:** Hand-calculated source cases plus exhaustive small phase/bank combinations; independent pulse-window oracle; no model fitting or dataset.
+- **H:** A digital operationalization matches an independent oracle on every text-derived proposition registered for phase-sensitive pulse generation, full-period conjunction, inhibition/mismatch handling, selector order, duplicate routing, ensemble allocation, latch transfer and capacity overflow; all project-defined scheduling choices are explicit.
+- **T:** Hand-calculated source assertions plus exhaustive small phase/bank combinations; independent declarative oracle; qualitative comparison to Appendix B context; no model fitting or dataset.
 - **D:** `PASS_SOURCE_BOUNDED_MECHANICS` only if every source-specified trace matches an independent recomputation and unspecified behavior is excluded from the claim; mismatch is FAIL, missing semantics UNCERTAIN, not executed NOT_RUN.
-- **C:** Idealized pulse rules do not establish neural realism; digital scheduling may add assumptions and differ from continuous oscillatory dynamics.
-- **U:** Small idealized node circuits only; no parallel hardware, general performance, learned representation, or H1/H2/H3.
+- **C:** Idealized pulse rules do not establish neural realism; digital scheduling may add assumptions and differ from continuous oscillatory dynamics. The Appendix B raster does not uniquely specify every node state.
+- **U:** Small source-derived assertions only, no exact screenshot reconstruction, no parallel hardware, general performance, learned representation, or H1/H2/H3.
 
 ## Decision
 
-This matrix corrects the R14 candidate audit: finite integrated phase/bank/two-premise mechanics already pass. More faithful pulse and switch semantics remain a distinct conditional task. If exact event scheduling is underdetermined, stop short of claiming source-faithful circuit implementation and shift to an explicitly SHRUTI-inspired architecture with separate H1. Any learned representation, compact transfer and baseline comparison remain distinct H1/H2/H3 packages.
+This matrix corrects the R14 candidate audit: finite integrated phase/bank/two-premise mechanics already pass. More faithful pulse and switch semantics remain a distinct conditional task. If a tested case requires event scheduling not determined by the report, mark that behavior project-defined or exclude it; do not generalize to source-faithful arbitrary circuits. Then move to a separate explicitly SHRUTI-inspired H1 design. Any learned representation, compact transfer and baseline comparison remain distinct H1/H2/H3 packages.
