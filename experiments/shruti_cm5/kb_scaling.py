@@ -41,14 +41,14 @@ def closure(kb):
    if z not in active:active.add(z);todo.append(z)
  return active,checks
 
-def backward(kb,query,indexed,index=None):
- allrules=kb['rules']; idx=index if index is not None else defaultdict(list)
+def backward(kb,query,indexed,index=None,facts=None):
+ allrules=kb['rules']; idx=index if index is not None else defaultdict(list); factset=facts if facts is not None else {(p,a) for p,a in kb['facts']}
  if indexed and index is None:
   for r in allrules:idx[r['consequent'][0]].append(r)
  exams=0; expansions=0; memo={}
  def prove(goal,depth):
   nonlocal exams,expansions
-  if goal in {(p,a) for p,a in kb['facts']}:return True
+  if goal in factset:return True
   if depth==0:return False
   key=(goal,depth)
   if key in memo:return memo[key]
@@ -81,18 +81,19 @@ def main():
     # Derive a rule index once and record its build cost separately.
     t0=time.perf_counter(); idx=defaultdict(list)
     for r in kb['rules']:idx[r['consequent'][0]].append(r)
+    factset={(p,a) for p,a in kb['facts']}
     index_s=time.perf_counter()-t0
     counts=[]; method_medians={}
     for qi,q in enumerate(kb['queries']):
      expected=tuple(q) in active
      for method in METHODS:
-      pred,work=(backward(kb,q,True,idx) if method=='indexed_backward' else backward(kb,q,False) if method=='scan_backward' else (bottom_query(active,q),{'candidate_examinations':oracle_checks,'goal_expansions':len(active)}))
+      pred,work=(backward(kb,q,True,idx,factset) if method=='indexed_backward' else backward(kb,q,False) if method=='scan_backward' else (bottom_query(active,q),{'candidate_examinations':oracle_checks,'goal_expansions':len(active)}))
       if pred!=expected:raise AssertionError((seed,stratum,n,qi,method,pred,expected))
       times=[]
       for rep in range(5):
        t0=time.perf_counter()
        for _ in range(1):
-        pred2=(backward(kb,q,True,idx)[0] if method=='indexed_backward' else backward(kb,q,False)[0] if method=='scan_backward' else bottom_query(active,q))
+        pred2=(backward(kb,q,True,idx,factset)[0] if method=='indexed_backward' else backward(kb,q,False)[0] if method=='scan_backward' else bottom_query(active,q))
        times.append(time.perf_counter()-t0)
        records.append({'seed':seed,'stratum':stratum,'n_distractor_objects':n,'query_id':qi,'query':q,'expected':expected,'method':method,'rep':rep,'latency_seconds':times[-1],'candidate_examinations':work['candidate_examinations'],'goal_expansions':work['goal_expansions']})
       method_medians.setdefault(method,[]).append(statistics.median(times))
