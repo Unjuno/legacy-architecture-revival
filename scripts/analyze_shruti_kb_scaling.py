@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Paired query-bootstrap latency ratios for the frozen SHRUTI KB scaling run."""
-import json,random,statistics,hashlib
+import argparse,json,random,statistics,hashlib
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]; ARCH=ROOT/'results/shruti_kb_scaling_20261204_r1'; OUT=ARCH/'timing_bootstrap.json'
+ROOT=Path(__file__).resolve().parents[1]; DEFAULT_ARCH='results/shruti_kb_scaling_20261204_r1'
 METHODS=('indexed_backward','scan_backward','bottom_up'); COMPS=(('indexed_backward','scan_backward'),('indexed_backward','bottom_up'),('scan_backward','bottom_up'))
 def main():
+ ap=argparse.ArgumentParser(); ap.add_argument('--run',default=DEFAULT_ARCH); args=ap.parse_args(); ARCH=ROOT/args.run; OUT=ARCH/'timing_bootstrap.json'
  rows=[json.loads(x) for x in (ARCH/'query_timings.jsonl').read_text().splitlines()]; groups={}
  for r in rows:groups.setdefault((r['seed'],r['stratum'],r['n_distractor_objects'],r['method'],r['query_id']),[]).append(r['latency_seconds'])
  cells=sorted({(r['seed'],r['stratum'],r['n_distractor_objects']) for r in rows}); results=[]

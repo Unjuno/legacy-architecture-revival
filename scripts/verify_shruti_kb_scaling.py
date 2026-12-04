@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Independent correctness/count audit for the SHRUTI KB scaling diagnostic."""
 from __future__ import annotations
-import hashlib,json,platform,sys,random
+import argparse,hashlib,json,platform,sys,random
 from collections import defaultdict,deque
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]; ARCH=ROOT/'results/shruti_kb_scaling_20261204_r1'
+ROOT=Path(__file__).resolve().parents[1]; DEFAULT_ARCH='results/shruti_kb_scaling_20261204_r1'
 SEEDS=(11,23,37); SIZES=(0,1024,8192,32768,131072); ENTITIES=tuple(f'e{i}' for i in range(8)); TARGETS=tuple(f't{i}' for i in range(5)); METHODS=('indexed_backward','scan_backward','bottom_up')
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def gen(seed,n,stratum):
@@ -58,6 +58,7 @@ def count_query(kb,q,indexed):
   memo[key]=False;return False
  return go(tuple(q),4),exams,exp
 def main():
+ ap=argparse.ArgumentParser(); ap.add_argument('--run',default=DEFAULT_ARCH); args=ap.parse_args(); ARCH=ROOT/args.run
  theories=json.loads((ARCH/'theories.json').read_text()); records=[json.loads(x) for x in (ARCH/'query_timings.jsonl').read_text().splitlines()]; summary=json.loads((ARCH/'summary.json').read_text());checks={}
  for line in (ARCH/'SHA256SUMS').read_text().splitlines():h,name=line.split('  ',1);checks[name]=digest(ARCH/name)==h
  failures=[]; keyseen=set(); gen_by={(t['seed'],t['stratum'],t['n_distractor_objects']):t for t in theories}
