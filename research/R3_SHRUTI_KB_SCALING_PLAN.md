@@ -62,3 +62,7 @@ r2 meets the operation-count gate and saves explicit predictions/index sizes, bu
 ## r3 implementation binding after pre-run corrections
 
 The r3 implementation now writes and reloads the exact `theories.json` input before inference, records generation/write/read-parse, factset build, rule index build, closure, per-query latency, query batch sums and derived source-to-answer route totals by method. The independent verifier checks route arithmetic and explicit predictions. Freeze this version and the verifier before running.
+
+## r3 source binding before execution (2026-12-04)
+
+Frozen runner commit: `e389342ad2537dbd82360151c339d339b98fa019`. Independent verifier and bootstrap analyzer are committed before outputs. Output path: `results/shruti_kb_scaling_20261204_r3/`. Run from the exact clean detached source commit; then switch back to the research branch and independently verify before analyzing. No result rows have been inspected for r3.
