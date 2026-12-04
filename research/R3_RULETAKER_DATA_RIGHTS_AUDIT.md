@@ -23,5 +23,5 @@ The dataset remains scientifically promising: the original paper explicitly targ
 ## Next steps
 
 - Keep RuleTaker as the leading **conditional H1/H2 candidate**, with `depth-3ext-NatLang` the most relevant condition if rights are resolved.
-- Until then, prioritize a redistribution-cleared source or project-authored challenge. Keep the bAbI Task 19 path task provisional because its original archive URL is 404 and its available candidates do not yet provide an auditable payload source/right chain.
+- Until then, prioritize a redistribution-cleared source or project-authored challenge. The bAbI Task 19 candidate is now separately supported by a recovered original v1.2 archive with an embedded CC BY 3.0 data license; see [the updated bAbI audit](R3_BABI_TASK_AUDIT.md).
 - Do not open or tune on RuleTaker test examples. If the data grant is verified, register exact source file hashes, split/storybase separation, teacher revision/prompt, deterministic parser coverage, student training, and complete path measurements before retrieving any evaluation split.

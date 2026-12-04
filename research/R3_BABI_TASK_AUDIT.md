@@ -1,6 +1,6 @@
 # R3 candidate audit: bAbI relational and path tasks
 
-Status: **candidate audit; acquisition path unresolved, no dataset payload downloaded or scored** (2026-12-04). This audit follows the finding that the project-authored R3 scaffold is too easy for an informative representation study.
+Status: **source and rights gap resolved; split payload not yet analyzed or scored** (2026-12-04). This audit follows the finding that the project-authored R3 scaffold is too easy for an informative representation study.
 
 ## Candidate and provenance
 
@@ -25,4 +25,14 @@ A separate H1 path could compare a strong deterministic parser with a modern tea
 
 ## Decision
 
-Retain bAbI Task 19 as a **provisional H3 candidate** because its pinned public card names CC BY 3.0 and it has a concrete graph-path target, but do not register or run it until a reproducible, rights-attributed payload source is found and hashed. If the source remains unavailable, move to another rights-cleared task rather than silently using an unverified mirror. Keep H1/H2 parked until a meaningful, rights-cleared representation challenge and a non-ceiling competent A are established. This audit is candidate triage only, not experimental evidence or an architecture success.
+Retain bAbI Task 19 as a **rights-cleared narrow H3 candidate**, subject to a task-fit and comparator-feasibility audit before a confirmatory protocol. The prior audit treated the missing direct-source archive as a remaining rights blocker. A later primary-source check resolved that blocker; details are appended below. The older source-failure observations are retained as historically accurate, but the categorical statement that data use should remain blocked is superseded. This audit remains candidate triage, not experimental evidence or an architecture success.
+
+## Rights and source recovery addendum (2026-12-04)
+
+The original loader's tarball URL remains unavailable directly, but an Internet Archive CDX query found seven captures from 2016–2023. The 2023-06-02 capture of the exact original URL returned HTTP 200 with 15,719,851 bytes and original Last-Modified 2023-04-27. The retrieved gzip archive has SHA-256 `0364ebde659f14d11bc21744516c5ec49d3d06cb692733f66680771244998898` and includes `tasks_1-20_v1-2/LICENSE.txt` and `README.txt`.
+
+Only those two root metadata files and the member-name list were inspected. `LICENSE.txt` identifies “bAbI tasks data”, Copyright (c) 2015-present Facebook, Inc., and reproduces the Creative Commons Attribution 3.0 Unported license. This is an explicit data license inside the source archive, distinct from the BSD license covering the generator software. The archived license text is copied to [`data/third_party/babi_v1.2/LICENSE.txt`](../data/third_party/babi_v1.2/LICENSE.txt); the tarball and source metadata are preserved in [`data/third_party/babi_v1.2/`](../data/third_party/babi_v1.2/README.md).
+
+The rights conclusion is corroborated by the pinned Facebook-author dataset repository [`facebook/babi_qa`](https://huggingface.co/datasets/facebook/babi_qa/tree/021d7aeb7307b7856dd0632f92827bc607dc2f1b): its dataset card names the Facebook Research curators and declares CC BY 3.0, while its loader's `_LICENSE` field is passed as the dataset's license metadata. The pinned repository contains the loader and metadata, not the payload; it points to the same original tarball URL. The original Weston et al. paper (arXiv:1502.05698, DOI 10.48550/arXiv.1502.05698) identifies `fb.ai/babi` as the public task release and the Facebook repository as the generator source. These source records plus the archive's embedded license support using and redistributing the released data under CC BY 3.0 with attribution. Attribute Facebook, Inc. and bAbI tasks v1.2, cite Weston et al., link CC BY 3.0, mark transformations, and do not imply endorsement.
+
+No train/validation/test member has been opened or evaluated. Before doing so, first register a validation-only task-19 feasibility and extraction audit; keep the test split unopened until task semantics, the baseline and full-path measurements are frozen.
