@@ -1,0 +1,21 @@
+# bAbI Task 19 non-neural comparator adequacy screen
+
+Status: preregistered before implementation and fitting (2026-12-04). This is a train-only development screen for whether a conventional small tree/forest baseline can serve as a competent comparator. It is not confirmatory H3. The official validation and test split members are not extracted or scored.
+
+## Motivation and prior evidence
+
+The licensed bAbI Task 19 v1.2 source archive is preserved with Facebook, Inc. CC BY 3.0 attribution. Its training set has 9,000 examples with a fixed two-direction output; the existing parser creates directed graph facts and source/target queries. BFS and marker propagation reached 100% exact direction sequence on the separate validation split. The fixed sparse bag-feature MLP adequacy screen averaged only 36.7% validation accuracy; a bounded width/iteration diagnostic reached 45.6%, so that MLP family is parked. See [feasibility plan](R3_BABI_TASK19_FEASIBILITY_PLAN.md), [MLP adequacy plan](R3_BABI_TASK19_MLP_ADEQUACY_PLAN.md), and [MLP result](../results/babi_task19_mlp_adequacy_20261204_r3/README.md).
+
+A separate training-only grouped cross-validation screen can assess whether simple non-attention classifiers over the same parsed fact/query tokens provide an adequate comparison. Grouping by story prevents questions from the same graph/story crossing folds. This is a baseline-adequacy decision, not a test of learned text extraction or representational transfer.
+
+## H/T/D/C/U
+
+- **H:** At least one frozen conventional tree/forest candidate trained on the sparse parsed-fact/query feature map reaches mean ≥95% exact two-direction accuracy under five-fold story-grouped OOF evaluation on the 9,000 official training examples.
+- **T:** Extract only `qa19_train.txt` from the pinned archive; do not extract/read/hash/count `qa19_valid.txt` or `qa19_test.txt`. Use the existing deterministic parser and binary feature map (`edge:subject:direction:object`, `source:name`, `target:name`). Target is the exact direction sequence string. Make five deterministic `GroupKFold` folds by `story_id`; fit a fresh `DictVectorizer` on each fold's training rows only. Candidates (all single-process CPU, one thread): `DecisionTreeClassifier(max_depth=16)`; `DecisionTreeClassifier(max_depth=None)`; `ExtraTreesClassifier(n_estimators=256,max_features="sqrt",min_samples_leaf=1)`; `RandomForestClassifier(n_estimators=256,max_features="sqrt",min_samples_leaf=1)`. Use seeds `{11,22,33}` for stochastic candidates. Save all fold/seed OOF predictions and metrics, class/fold coverage, fit and inference time, serialized fold-model bytes, source member hash, environment and checksums. The small tree is deterministic but retains one OOF record per fold.
+- **D:** Comparator adequacy PASS only if the best candidate's mean exact OOF accuracy across all 3 seeds and 5 folds is ≥95%; otherwise FAIL and do not open official validation/test under this candidate. Report story-cluster bootstrap 95% intervals across OOF predictions and per-fold metrics; do not alter the 95% gate after fitting. No architecture-speed criterion applies at this screen.
+- **C:** Candidate selection uses the same 9,000 training examples with grouped OOF folds and can overfit the finite training-generating distribution; the feature map exposes graph-edge identity but is not raw-text learning. Tree/forest implementations are conventional CPU baselines and have different model/storage structure from the MLP.
+- **U:** One synthetic-style generated task and one fixed train partition; no untouched external corpus, no new-vocabulary test, no modern teacher, no H1/H2, no confirmatory H3, no energy, no full FAUSTUS/KODIAK semantics, and no historical-causation test. A PASS only justifies separately preregistering a later H3 protocol; it does not establish tree/forest superiority.
+
+## Reproducibility and exclusions
+
+Freeze code and plan in a clean commit before training; write to a new result directory and never overwrite failed runs. Use the source tarball SHA-256 and train-member SHA-256. The runner must access only the train member; test/validation members remain unopened. Save fold IDs, group IDs, all OOF predictions, warnings, model files/bytes, environment, timings and checksums. Do not use external paid APIs or compute. Test data must remain closed.
