@@ -19,3 +19,7 @@ A separate training-only grouped cross-validation screen can assess whether simp
 ## Reproducibility and exclusions
 
 Freeze code and plan in a clean commit before training; write to a new result directory and never overwrite failed runs. Use the source tarball SHA-256 and train-member SHA-256. The runner must access only the train member; test/validation members remain unopened. Save fold IDs, group IDs, all OOF predictions, warnings, model files/bytes, environment, timings and checksums. Do not use external paid APIs or compute. Test data must remain closed.
+
+## Frozen implementation binding before fitting (2026-12-04)
+
+Runner and independent verifier are frozen at code commit `050acd286b66b72ba4b7f391e17e73c43548621d`. Run directory: `results/babi_task19_tree_adequacy_20261204_r1/`. Execute only from a clean detached checkout at the exact commit. The test and official validation members remain unopened; all outputs are OOF predictions within the train member. No fit metrics have been inspected.
