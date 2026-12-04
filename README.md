@@ -110,3 +110,6 @@ Work in progress. Negative results are retained alongside positive findings. CLU
 
 
 SHRUTI's separate finite bank/switch mechanics screen now independently verifies the expected capacity pattern: exact answers are 34/144 (k=1), 56/144 (k=2), 100/144 (k=4), and 144/144 (k=8) across three synthetic theories. This first run is **UNCERTAIN / INCOMPLETE_ARCHIVE** because it omitted ordered ignored-event identities; a complete-ledger rerun is preregistered, with no circuit-fidelity or runtime claim; see [the result archive](results/shruti_bank_switch_20261204_r1/README.md).
+
+
+The complete-ledger SHRUTI bank/switch screen now passes independent verification on all 576 query predictions and event ledgers. Exact agreement with the full-capacity closure rises with bank count (34/144 at k=1 to 144/144 at k=8). Earlier incomplete archives remain preserved. The result verifies only toy finite semantics, not circuit fidelity or efficiency; see [r3 report](results/shruti_bank_switch_20261204_r3/README.md).
