@@ -17,3 +17,9 @@ Mani & Shastri (1994), *Massively Parallel Simulation of Structured Connectionis
 ## Implementation and archival contract
 
 Implement a standalone generator/runner and an independently coded verifier. Freeze both in a clean commit before execution. Save all input graphs, per-query predictions/work traces, per-seed summaries, environment, exact code binding and SHA-256 checksums to a new `results/shruti_cm5_mapping_cost_20261204_r1/` directory. Preserve failures. The official CM-5 paper's timing results are context only and are not used as a numerical benchmark baseline.
+
+## r1 independent-audit failure and correction (2026-12-04)
+
+The first frozen r1 run saved 92,160 query/mapping records. The independent verifier found 819 depth-limited answer mismatches against an independently computed bottom-up closure; all four raw-file checksums matched. The placement tradeoff arithmetic happened to pass in all 60 cells, but it is **not accepted** because the query trace was not semantically adequate. The bug was global visited-state suppression: a predicate/entity pair first reached along a deeper route could be skipped when later reached by a shallower route, incorrectly losing answers within depth 8. Preserve r1 unchanged as **MAPPING_AUDIT_FAIL / IMPLEMENTATION_ERROR** and do not use its message/work values to support the registered tradeoff.
+
+Before a fresh run, amend traversal to retain the minimum query depth seen for each `(predicate, entity)` and revisit it if a shallower route arrives. This preserves duplicate-state suppression while permitting depth improvement. The independent verifier also checks the answer against a separate bounded bottom-up closure. Keep all 20 seeds, mappings, partition counts, depth limit, and the original 60/60 decision gate unchanged. Use `results/shruti_cm5_mapping_cost_20261204_r2/`; r1 remains immutable. The fix is driven by the archived verifier counterexample and changes no task data or threshold.
