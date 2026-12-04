@@ -53,3 +53,8 @@ The initial frozen run is **NOT_RUN** at the preregistered comparator-adequacy g
 ### R4b capacity diagnostic
 
 The registered HRR capacity curve supports the directional mechanism diagnostic for all three codebook seeds: at D=1,024, accuracy declines monotonically from 100% (1 fact) to 81.4% (32 facts); at 16 facts it is 90.25–91.00% across seeds. Averaged over seeds, 16-fact accuracy rises from 64.1% at D=128 to 90.8% at D=2,048. The absolute 95% target is not met at 16 facts, and there is no comparator in this study. See [capacity archive](../results/hrr_capacity_20261204/README.md). A separate resource-audit replication measured whole-run peak RSS at 168,348 KiB and matched the original episode/prediction hashes exactly; this includes retained records rather than isolated HRR state. This informs HRR capacity selection only; H3 remains NOT_RUN.
+
+
+## Next active candidate: SHRUTI
+
+The source audit at [R3_SHRUTI_PRIMARY_SOURCE_AUDIT.md](R3_SHRUTI_PRIMARY_SOURCE_AUDIT.md) distinguishes the authors’ design claims from measured results. Next: recover the complete baseline circuit rules from the primary report, register a synthetic mechanics/scaling test before implementation, and verify it against an independent declarative evaluator. Do not describe a simulator timing result as validating neurobiological synchrony or original parallel hardware. No H1/H2/H3 claim is yet registered for SHRUTI.
