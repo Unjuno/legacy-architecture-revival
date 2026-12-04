@@ -87,13 +87,13 @@ def main():
     for qi,q in enumerate(kb['queries']):
      expected=tuple(q) in active
      for method in METHODS:
-      pred,work=(backward(kb,q,True,idx,factset) if method=='indexed_backward' else backward(kb,q,False) if method=='scan_backward' else (bottom_query(active,q),{'candidate_examinations':oracle_checks,'goal_expansions':len(active)}))
+      pred,work=(backward(kb,q,True,idx,factset) if method=='indexed_backward' else backward(kb,q,False,None,factset) if method=='scan_backward' else (bottom_query(active,q),{'candidate_examinations':oracle_checks,'goal_expansions':len(active)}))
       if pred!=expected:raise AssertionError((seed,stratum,n,qi,method,pred,expected))
       times=[]
       for rep in range(5):
        t0=time.perf_counter()
        for _ in range(1):
-        pred2=(backward(kb,q,True,idx,factset)[0] if method=='indexed_backward' else backward(kb,q,False)[0] if method=='scan_backward' else bottom_query(active,q))
+        pred2=(backward(kb,q,True,idx,factset)[0] if method=='indexed_backward' else backward(kb,q,False,None,factset)[0] if method=='scan_backward' else bottom_query(active,q))
        times.append(time.perf_counter()-t0)
        records.append({'seed':seed,'stratum':stratum,'n_distractor_objects':n,'query_id':qi,'query':q,'expected':expected,'method':method,'rep':rep,'latency_seconds':times[-1],'candidate_examinations':work['candidate_examinations'],'goal_expansions':work['goal_expansions']})
       method_medians.setdefault(method,[]).append(statistics.median(times))
