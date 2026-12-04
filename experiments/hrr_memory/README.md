@@ -15,3 +15,5 @@ python experiments/hrr_memory/hrr_assoc.py --run results/hrr_assoc_memory_YYYYMM
 ```
 
 The runner refuses to execute with a dirty worktree, a mismatched commit SHA, or a nonempty result directory. It records synthetic episodes, per-example predictions, validation-selected MLP size, bootstrap intervals, timing, model/codebook bytes, per-worker RSS and environment details. The exact dictionary is a task-specific diagnostic upper bound. Generated examples are project-authored; no external dataset is used.
+
+The first frozen run is **NOT_RUN** because its best MLP reached only 46.83% at the primary 16-fact validation condition; the test split was not generated. A validation-only follow-up raised this to 72.45% with 1,024 hidden units, still below the fixed 95% adequacy gate. See the preserved [initial run archive](../../results/hrr_assoc_memory_20261204/README.md), [validation tuning archive](../../results/hrr_assoc_validation_tuning_20261204/README.md), and [tuner](../../scripts/tune_hrr_mlp_validation.py). No confirmatory HRR-versus-MLP result is available.
