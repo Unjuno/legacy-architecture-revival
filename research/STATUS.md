@@ -78,3 +78,8 @@ The registered [KB-size scaling diagnostic](R3_SHRUTI_KB_SCALING_PLAN.md) will c
 ### SHRUTI KB-size diagnostic r1
 
 The completed synthetic r1 run passes the narrow candidate-examination gate by recomputation: across all three seeds, indexed disjoint queries remain at 80 examinations (1×), while the intentionally unindexed scan rises 412→6,422,940 (15,589.66×). However, r1 is **UNCERTAIN / INCOMPLETE_ARCHIVE** because it saves oracle expectations but not explicit observed predictions, and omits serialized index sizes. Descriptive query latency still rises as the indexed fact set grows; adjacent predicate fanout also increases indexed latency substantially. The 555,324 KiB peak covers a whole suite retaining 30 KBs and outputs. See [r1 report](../results/shruti_kb_scaling_20261204_r1/README.md). A corrected r2 is preregistered; no H1/H2/H3 or architecture advantage is claimed.
+
+
+### SHRUTI KB scaling r2
+
+Independent verification passes 30 theory variants and 18,000 explicit prediction rows. The operation-count gate passes: indexed disjoint candidate examinations remain 80 (1.00×) while the intentionally unindexed scan grows 15,589.66×. Query latency still rises about 2.45× for indexed disjoint retrieval as the fact set grows, and same-predicate adjacent fanout raises it to ~14 ms/query. The 5.34 MB max-size index is built in 0.16–0.18 s; bottom-up closure takes ~0.70–0.80 s with sub-microsecond cached lookups. These are single-host synthetic observations; r2 omits saved-file load/parse from the path, so end-to-end efficiency remains incomplete. See [r2 report](../results/shruti_kb_scaling_20261204_r2/README.md). R3 will include JSON write/read/parse before any broader efficiency conclusion.

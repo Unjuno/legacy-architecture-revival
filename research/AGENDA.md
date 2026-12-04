@@ -91,3 +91,6 @@ The next registered SHRUTI study is the [KB-size scaling diagnostic](R3_SHRUTI_K
 
 
 The first KB-scaling run meets the operation-count gate but is **UNCERTAIN / INCOMPLETE_ARCHIVE**: per-query observed predictions and serialized index bytes were not saved, and the suite-wide RSS retains all inputs. Preserve its scaling evidence and report; a new complete r2 run is preregistered. Do not label this indexing comparison an architecture win.
+
+
+The KB-scaling operation gate now passes on r2, but its measured route starts from in-memory theories rather than reading saved inputs. Preserve r2 as operation-count evidence, and complete the registered end-to-end cost boundary in r3 by measuring JSON serialization, file read/parse, indexing, closure, query and whole-suite memory separately. Do not use the unindexed scan as evidence of a neural architecture win.
