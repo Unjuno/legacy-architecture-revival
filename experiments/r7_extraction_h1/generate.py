@@ -110,15 +110,15 @@ def build_split(split, seeds, n):
 
 
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument("--out",required=True); ap.add_argument("--test-per-seed",type=int,default=200); ap.add_argument("--validation",type=int,default=200)
+    ap=argparse.ArgumentParser(); ap.add_argument("--out",required=True); ap.add_argument("--test-per-seed",type=int,default=200); ap.add_argument("--validation",type=int,default=200); ap.add_argument("--validation-seed",type=int,default=20261207)
     a=ap.parse_args(); root=Path(a.out); root.mkdir(parents=True,exist_ok=False)
     test=build_split("test",SEEDS,a.test_per_seed)
-    val=build_split("validation",[20261207],a.validation)
+    val=build_split("validation",[a.validation_seed],a.validation)
     for name_, data in (("test.jsonl",test),("validation.jsonl",val)):
         p=root/name_
         p.write_text("".join(json.dumps(x,sort_keys=True)+"\n" for x in data))
     meta={"generator":"experiments/r7_extraction_h1/generate.py","seeds":SEEDS,"test_per_seed":a.test_per_seed,
-          "validation_seed":20261207,"validation_n":a.validation,"relation_labels":LABELS,
+          "validation_seed":a.validation_seed,"validation_n":a.validation,"relation_labels":LABELS,
           "template_split":{"train_demo":[0,1],"heldout_evaluation":[2,3,4,5]},
           "files":{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in root.glob("*.jsonl")}}
     (root/"manifest.json").write_text(json.dumps(meta,indent=2,sort_keys=True)+"\n")

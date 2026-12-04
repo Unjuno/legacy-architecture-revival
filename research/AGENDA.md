@@ -119,3 +119,16 @@ The [scale-up confirmation protocol](R3_SHRUTI_QUERY_CONFIRMATION_PLAN.md) fixed
 ## R7: modern extraction with fixed marker passing
 
 The HotpotQA/FLAN-T5 candidate audit finds unresolved training-mixture overlap risk, so that public dataset is not a contamination-free confirmation set for this teacher. The new [R7 synthetic extraction H1 plan](R7_SYNTHETIC_EXTRACTION_H1_PLAN.md) is registered as NOT_RUN: five seeds, held-out paraphrase templates, a fixed marker-path executor, a hand-authored cue parser, pinned offline FLAN-T5-small extraction, gold-graph diagnostic, and a paired answer-accuracy threshold. It tests representation intervention only on generated nonce-entity examples; H2/H3 and historical causation remain untested.
+
+
+### R7 teacher screening outcome and next candidate audit
+
+The R7 test inputs are frozen and held out. FLAN-T5-small's registered output contract produced 0/20 valid JSON outputs on the initial validation smoke; alternate prompts and a validation-only base-model probe were also inadequate. This disqualifies the current teacher/prompt but does not test H1. The H1 test remains unscored. Next freeze a REBEL relation/direction mapping, extra-triple policy, license treatment and validation-only adequacy gate; only then preregister a replacement run.
+
+### Conditional extraction-specific teacher candidate
+
+The [R7 teacher audit](R7_TEACHER_CANDIDATE_AUDIT.md) records a validation-only screen: FLAN-T5-small's frozen prompt had 0/20 parseable outputs, so its H1 test was not run. REBEL now looks like the best extraction-specific candidate, with machine-readable relation output, but its checkpoint is CC BY-NC-SA 4.0, emitted an extra relation in a capital example, and needs frozen relation/direction mapping and validation adequacy before any use of the held-out test. ReLiK's referenced child-model licenses remain unverified. No H1/H2/H3 result is claimed.
+
+## R7b: REBEL extraction H1 candidate
+
+The [R7b protocol](R7B_REBEL_EXTRACTION_H1_PLAN.md) fixes the REBEL-to-task relation map and direction rules, requires a new validation seed (20261208), and gates any test run on ≥0.90 triple precision/recall and ≥0.98 valid parsing. The prior validation smoke is excluded from adequacy metrics. Test inputs remain unscored. The candidate is noncommercial CC BY-NC-SA 4.0 and projected to require ~3.1 CPU hours on the current single-thread path; fresh validation will establish actual cost and adequacy first.

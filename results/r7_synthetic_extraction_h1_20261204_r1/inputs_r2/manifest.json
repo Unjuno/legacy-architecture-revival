@@ -1,0 +1,35 @@
+{
+  "files": {
+    "test.jsonl": "adbb13eecc1888d6b6d87a7313ef70494da4da5be543a6d2798b8be82e33e5cf",
+    "validation.jsonl": "1302fde21db357440a4127381db9737903daa1c6178d2e3300f0271a6d591955"
+  },
+  "generator": "experiments/r7_extraction_h1/generate.py",
+  "relation_labels": {
+    "capital_of": "city X is the capital city of country Y",
+    "located_in": "place X is geographically inside place Y",
+    "parent_of": "X is a parent of child Y (directed from parent to child)",
+    "works_for": "person X works for organization Y"
+  },
+  "seeds": [
+    11,
+    23,
+    37,
+    41,
+    59
+  ],
+  "template_split": {
+    "heldout_evaluation": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "train_demo": [
+      0,
+      1
+    ]
+  },
+  "test_per_seed": 200,
+  "validation_n": 200,
+  "validation_seed": 20261207
+}

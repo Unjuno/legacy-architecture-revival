@@ -99,3 +99,16 @@ The complete saved-input run passes its narrow operation-count hypothesis and in
 ### R7 synthetic extraction H1 — registered, NOT_RUN
 
 HotpotQA is not used as a contamination-free confirmation task for FLAN-T5-small because the published FLAN mixture documentation does not provide an example-level exclusion manifest. A new synthetic, nonce-entity, template-held-out H1 study is preregistered in [R7_SYNTHETIC_EXTRACTION_H1_PLAN.md](R7_SYNTHETIC_EXTRACTION_H1_PLAN.md). It compares a frozen cue-pattern graph extractor, pinned offline FLAN-T5-small triples, and gold triples with the same fixed marker executor. It will report extraction adequacy separately from answer accuracy. This is synthetic H1 only; H2/H3 and historical causation remain NOT_RUN.
+
+
+### R7 FLAN extraction feasibility outcome
+
+The R7 synthetic inputs are generated and archived, but the frozen FLAN-T5-small prompt produced 0 valid structured outputs for 20 validation facts. Alternate prompt formats and a small FLAN-T5-base probe remained incomplete or inconsistent. These are feasibility screens only; the held-out 1,000-example test split was never scored. The fixed teacher/prompt candidate is disqualified, while confirmatory H1 remains **NOT_RUN**. See [the archive](../results/r7_synthetic_extraction_h1_20261204_r1/README.md). Next select a relation-extraction-specific teacher only after auditing checkpoint/data licenses, relation mapping, dependencies and CPU cost; then preregister a fresh candidate before test scoring. Overall research goal remains active.
+
+### Next teacher candidate
+
+The pinned REBEL checkpoint produces a parseable relation-marker format in validation-only smoke examples and is the leading next candidate, but a capital sentence also produced a spurious `located_in` triple. The checkpoint license is CC BY-NC-SA 4.0, restricting it to noncommercial research with attribution/share-alike conditions. Its relation mapping, validation adequacy, and complete-path CPU cost remain **NOT_RUN**. ReLiK remains unaudited at the child-checkpoint license level. The test partition remains untouched. See [candidate audit](R7_TEACHER_CANDIDATE_AUDIT.md). Overall goal active.
+
+### R7b REBEL H1 follow-up — preregistered, NOT_RUN
+
+The FLAN candidate's prompt screen failed before test scoring. A separate [R7b protocol](R7B_REBEL_EXTRACTION_H1_PLAN.md) now freezes REBEL parsing, canonical relation/direction mapping, extra-triple handling and the extraction-quality gate. It requires a fresh 200-example validation set (seed 20261208) because the earlier 20-sentence probe informed mapping. The 1,000-example test input is frozen and unscored; run only after validation passes ≥0.90 precision and recall and ≥0.98 valid parses. REBEL's CC BY-NC-SA 4.0 terms and projected ~3.1 CPU-hour test runtime are recorded. H1/H2/H3 remain unestablished; overall goal remains active.
