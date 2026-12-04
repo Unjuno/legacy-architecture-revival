@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 from huggingface_hub import hf_hub_download
 from threadpoolctl import threadpool_limits
+from transformers import AutoConfig, AutoTokenizer
 
 ROOT = Path(__file__).resolve().parents[1]
 RELATIONS = (
@@ -159,6 +160,15 @@ def audit(run: Path, train_dir: Path, validation_dir: Path):
     assert metadata['model_id'] == 'distilbert/distilbert-base-uncased'
     assert metadata['model_revision'] == '12040accade4e8a0f71eabdb258fecc2e7e948be'
     assert metadata['model_license'] == 'apache-2.0'
+    tokenizer = AutoTokenizer.from_pretrained(metadata['model_id'], revision=metadata['model_revision'], use_fast=True)
+    prior_size = len(tokenizer)
+    tokenizer.add_special_tokens({'additional_special_tokens': ['[unused0]', '[unused1]']})
+    config = AutoConfig.from_pretrained(metadata['model_id'], revision=metadata['model_revision'])
+    assert len(tokenizer) == prior_size == metadata['tokenizer_size'] == config.vocab_size
+    assert metadata['new_vocabulary_rows'] == 0
+    assert metadata['tokenizer_markers_registered_as_special'] == ['[unused0]', '[unused1]']
+    assert tokenizer.convert_tokens_to_ids('[unused0]') == metadata['target_marker_id']
+    assert tokenizer.convert_tokens_to_ids('[unused1]') == metadata['reference_marker_id']
     model_files_checked = 0
     for record in metadata['model_file_inventory']:
         cached = Path(hf_hub_download(metadata['model_id'], record['filename'], revision=metadata['model_revision']))

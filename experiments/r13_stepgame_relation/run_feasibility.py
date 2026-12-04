@@ -264,6 +264,10 @@ def run(args, output: Path):
     torch.set_num_interop_threads(1)
     model_load_start = time.perf_counter()
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, revision=MODEL_REVISION, use_fast=True)
+    original_tokenizer_size = len(tokenizer)
+    tokenizer.add_special_tokens({'additional_special_tokens': ['[unused0]', '[unused1]']})
+    if len(tokenizer) != original_tokenizer_size:
+        raise ValueError('marker registration unexpectedly added new vocabulary rows')
     if tokenizer.convert_tokens_to_ids('[unused0]') in (None, tokenizer.unk_token_id):
         raise ValueError('target marker missing from pinned tokenizer vocabulary')
     if tokenizer.convert_tokens_to_ids('[unused1]') in (None, tokenizer.unk_token_id):
@@ -271,6 +275,8 @@ def run(args, output: Path):
     model = AutoModel.from_pretrained(MODEL_ID, revision=MODEL_REVISION, use_safetensors=True)
     model.eval()
     model.cpu()
+    if model.get_input_embeddings().num_embeddings != len(tokenizer):
+        raise ValueError('registered marker IDs do not match the pretrained embedding table')
     model_load_wall = time.perf_counter() - model_load_start
     train_features, train_encode_s, train_max_len = encode_features(train_text, tokenizer, model, args.batch_size)
     val_features, val_encode_s, val_max_len = encode_features(val_text, tokenizer, model, args.batch_size)
@@ -386,6 +392,8 @@ def run(args, output: Path):
         'model_license': 'apache-2.0',
         'model_file_inventory': model_files,
         'tokenizer_size': len(tokenizer),
+        'tokenizer_markers_registered_as_special': ['[unused0]', '[unused1]'],
+        'new_vocabulary_rows': 0,
         'target_marker_id': tokenizer.convert_tokens_to_ids('[unused0]'),
         'reference_marker_id': tokenizer.convert_tokens_to_ids('[unused1]'),
         'transformer_features': ['CLS', 'mean_target_marker', 'mean_reference_marker'],

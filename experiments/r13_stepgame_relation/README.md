@@ -8,7 +8,7 @@ The deterministic A baseline uses the fixed cue vocabulary and subject-orientati
 
 Use the pinned environment in requirements.txt (the existing .venv-r7 matches it in the current workspace):
 
-    .venv-r7/bin/python experiments/r13_stepgame_relation/run_feasibility.py --train results/r13_generated_mechanics_20261204_r1/train --validation results/r13_generated_mechanics_20261204_r1/validation --output results/r13_feasibility_20261204_r1
-    .venv-r7/bin/python scripts/verify_r13_model_outputs.py --run results/r13_feasibility_20261204_r1 --train results/r13_generated_mechanics_20261204_r1/train --validation results/r13_generated_mechanics_20261204_r1/validation
+    .venv-r7/bin/python experiments/r13_stepgame_relation/run_feasibility.py --train results/r13_generated_mechanics_20261204_r1/train --validation results/r13_generated_mechanics_20261204_r1/validation --output results/r13_feasibility_20261204_r1/attempt2
+    .venv-r7/bin/python scripts/verify_r13_model_outputs.py --run results/r13_feasibility_20261204_r1/attempt2 --train results/r13_generated_mechanics_20261204_r1/train --validation results/r13_generated_mechanics_20261204_r1/validation
 
 The runner refuses to overwrite an output directory and writes an attempt record before feature extraction. The independent verifier reconstructs the lexical output, recomputes head predictions from saved features and coefficients, checks internal story-group splits, rebuilds graph routes, and recomputes all validation scores. A later test coordinator may be added in a separate commit only if the frozen validation gate passes. A feasibility PASS is not confirmatory H1 evidence and does not test H2 or H3.
