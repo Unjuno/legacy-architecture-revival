@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent correctness/count audit for the SHRUTI KB scaling diagnostic."""
 from __future__ import annotations
-import argparse,hashlib,json,platform,sys,random
+import argparse,hashlib,json,platform,sys,random,pickle
 from collections import defaultdict,deque
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]; DEFAULT_ARCH='results/shruti_kb_scaling_20261204_r1'
@@ -69,6 +69,12 @@ def main():
     kb=gen(seed,n,st); saved=gen_by.get((seed,st,n))
     if saved!=kb:failures.append(((seed,st,n),'generator_mismatch'))
     gold,oracle_checks=oracle(kb)
+    idx=defaultdict(list)
+    for rule in kb['rules']:idx[rule['consequent'][0]].append(rule)
+    factset={(p,a) for p,a in kb['facts']}
+    expected_index_bytes=len(pickle.dumps({'rules_by_consequent':dict(idx),'factset':sorted(factset)},protocol=5))
+    sm=next((x for x in summary['summaries'] if (x['seed'],x['stratum'],x['n_distractor_objects'])==(seed,st,n)),None)
+    if sm is None or sm.get('serialized_index_bytes_protocol5')!=expected_index_bytes:failures.append(((seed,st,n),'serialized_index_size_mismatch'))
     by={(r['query_id'],r['method'],r['rep']):r for r in records if (r['seed'],r['stratum'],r['n_distractor_objects'])==(seed,st,n)}
     if len(by)!=40*3*5:failures.append(((seed,st,n),'row_coverage',len(by)))
     for qi,q in enumerate(kb['queries']):
