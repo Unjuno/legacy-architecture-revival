@@ -1,0 +1,34 @@
+{
+  "accuracy_A": 1.0,
+  "accuracy_B": 0.68,
+  "audit": "PASS",
+  "candidate_status": "FAIL_TEACHER_ADEQUACY",
+  "errors": [],
+  "exact_graph_accuracy": 0.05,
+  "input_sha256": "1a17f2bfb4317e8844b4016d247ec1b77b503c77147cc9ce26cfd4151e6b4a9b",
+  "mode": "validation",
+  "n": 200,
+  "oracle_accuracy": 1.0,
+  "path_length_strata": {
+    "2": {
+      "a_correct": 83,
+      "b_correct": 64,
+      "n": 83
+    },
+    "3": {
+      "a_correct": 57,
+      "b_correct": 36,
+      "n": 57
+    },
+    "4": {
+      "a_correct": 60,
+      "b_correct": 36,
+      "n": 60
+    }
+  },
+  "teacher_adequacy_gate": false,
+  "triple_micro_precision": 0.7957133288680509,
+  "triple_micro_recall": 0.8627450980392157,
+  "unmapped_relation_count": 186,
+  "valid_output_rate": 1.0
+}

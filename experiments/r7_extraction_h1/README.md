@@ -28,3 +28,6 @@ python scripts/verify_r7b_rebel_h1.py --mode validation --examples results/r7b_r
 ```
 
 Only after `candidate_status` is `PASS_VALIDATION_GATE` may the test runner be invoked. Pass the validation analysis JSON to `run_rebel.py --validation-analysis`; the runner blocks a 1,000-example input if this gate is absent or failed.
+
+
+R7b validation is complete and fails the preregistered adequacy gate; the R7b test was not run. See [the report](../../results/r7b_rebel_h1_20261204_r1/README.md). Do not repeat or tune these candidates against the held-out split.

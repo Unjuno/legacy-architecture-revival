@@ -25,3 +25,7 @@ Before test evaluation, commit this plan, `run_rebel.py`, the independent verifi
 ## Pre-registration implementation note
 
 A marker-parser fixture initially failed because `</s>` may be concatenated directly to the final relation token in decoded REBEL output. The runner and independent verifier now insert boundaries around special tokens before parsing. Direction and duplicate-collapse fixtures pass. This was found before the R7b runner/protocol commit; no fresh validation or test records were evaluated.
+
+## Validation execution record (2026-12-04)
+
+The frozen protocol was committed before fresh validation generation as `dfbdab5`. Validation completed on seed 20261208 and independently audited with zero errors. Parse validity was 1,377/1,377 (1.000), but mapped-triple micro precision was 0.7957 and recall 0.8627, below both 0.90 gates. Exact graph match was 0.05; executor answer accuracy was 0.680 for REBEL, 1.000 for A on train-template validation, and 1.000 for O. Inference took 2,163.36 s for 1,377 sentences (0.6365 sentences/s), peak RSS 1,972,105,216 bytes. Decision: **FAIL_TEACHER_ADEQUACY** and do not score test; confirmatory H1 remains **NOT_RUN**. Complete raw data, analysis, environment and checksums are in [the R7b archive](../results/r7b_rebel_h1_20261204_r1/README.md). This execution record was appended after the frozen protocol; `dfbdab5` preserves the pre-run bytes.

@@ -1,6 +1,6 @@
 # R7 offline relation-extraction teacher candidate audit
 
-Reviewed: 2026-12-04. Status: **REBEL conditional feasibility candidate; no confirmatory test run**.
+Reviewed: 2026-12-04. Status: **FLAN-T5 and REBEL candidate gates failed; confirmatory H1 NOT_RUN**.
 
 ## Rejected first candidate: FLAN-T5-small prompt
 
@@ -15,10 +15,14 @@ The pinned `google/flan-t5-small` candidate is Apache-2.0, but the frozen R7 JSO
 - The model card links the training corpus to Babelscape's REBEL dataset and Wikipedia-derived relation extraction. The current R7 task uses newly generated nonce entities and sentences, so exact example memorization is not possible. Familiarity with the relation ontology and sentence patterns remains a possible source of advantage; this is synthetic mechanism evidence only.
 - Validation-only outputs from a handful of generated sentences include plausible mappings: `child` and `father` for `parent_of`, `capital of` and `capital` (with opposite head/tail direction) for `capital_of`, `employer` for `works_for`, and `located in the administrative territorial entity` for `located_in`. REBEL also emitted an extra incorrect `located_in` relation on one capital sentence. These outputs show a parseable interface, not adequate precision/recall. Freeze the mapping, deduplication, direction normalization and unsupported-label policy before evaluating any larger validation sample.
 
+### REBEL R7b validation decision
+
+The frozen [R7b protocol](R7B_REBEL_EXTRACTION_H1_PLAN.md) was evaluated on a fresh 200-example validation set (1,377 fact sentences). Parse validity was 1.000, but mapped-triple precision 0.7957 and recall 0.8627 missed the predeclared 0.90 gates. Exact graph match was 0.05; the fixed marker executor answered 0.680 versus 1.000 for the train-template cue parser and gold-graph oracle. Inference took 2,163.36 s and peak RSS was 1,972,105,216 bytes on one CPU thread. The independent archive verifier passes. Per preregistration the test split was not scored and confirmatory H1 is NOT_RUN. This rejects this checkpoint/mapping for this protocol only; it does not establish a general limit of RE or marker passing. See [the full result archive](../results/r7b_rebel_h1_20261204_r1/README.md).
+
 ## ReLiK alternative
 
 The official [`relik-ie/relik-relation-extraction-small` pipeline card](https://huggingface.co/relik-ie/relik-relation-extraction-small/tree/5ec49fa288ac5855a9d632c16e724e1568e2e1b1) at revision `5ec49fa288ac5855a9d632c16e724e1568e2e1b1` declares Apache-2.0, and primary paper Orlando et al. (2024), “Retrieve, Read and LinK,” arXiv:2408.00103, documents the reader/retriever design. Its config references `relik-ie/relik-reader-deberta-v3-small-re-wikipedia` and `relik-ie/encoder-e5-small-v2-wikipedia-relations`; the inspected child model cards do not state separate licenses. The pipeline config also depends on a relation index. Do not select or download those components until their provenance/license, index size, inference path and task relation coverage are established. An Apache-2.0 pipeline card alone does not settle the child checkpoint/data terms.
 
 ## Decision and next action
 
-REBEL is the leading **conditional** next candidate because it was trained and documented specifically for structured relation extraction and its output schema is parseable. It is not selected for confirmatory H1 yet. Before the 1,000-test split is used, create a new frozen candidate protocol that (1) fixes the four-relational mapping and direction rules using ontology sources, (2) defines handling of extra/unmapped predicted triples, (3) measures extraction adequacy on validation only with a fixed threshold, (4) records CC BY-NC-SA provenance and allowed artifact terms, and (5) measures CPU throughput/resource use. The existing test split remains unscored. Overall goal remains active; H1, H2, H3 and historical-cause claims remain open.
+REBEL is disqualified under the frozen candidate gate; do not score its held-out test. Any further extraction study requires a distinct task/candidate with a fresh preregistration and verified rights. The existing test remains unscored. Overall goal remains active; H1, H2, H3 and historical-cause claims remain open.
