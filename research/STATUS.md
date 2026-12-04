@@ -116,3 +116,7 @@ REBEL is no longer a live candidate for this frozen mapping: its registered fres
 ### R7b REBEL validation outcome
 
 The preregistered [R7b protocol](R7B_REBEL_EXTRACTION_H1_PLAN.md) failed its teacher adequacy gate on fresh validation: 1.000 parse validity but mapped-triple precision 0.7957 and recall 0.8627. REBEL answer accuracy was 0.680; A and O were both 1.000 on this validation set. The test remains unscored by the frozen rule; H1 is NOT_RUN. The complete archive is [here](../results/r7b_rebel_h1_20261204_r1/README.md). This does not establish a general extraction or marker-passing limitation.
+
+### Next registered screen: attention-free GRU comparator adequacy
+
+The next task is the [bAbI Task 19 GRU adequacy plan](R3_BABI_TASK19_GRU_ADEQUACY_PLAN.md), preregistered before fitting. It addresses the weakness of prior sparse bag-of-edge MLP/tree comparators by using a small one-layer GRU encoder/decoder over the same parsed graph and query, with no attention. Only train and validation members are permitted. The fixed decision gate is 95% mean validation exact accuracy across three seeds. Even a pass does not establish H3; any confirmatory test requires a separate preregistered matched complete-path comparison. A failure parks this GRU family on this split and leaves H3 NOT_RUN. No test member is accessed in this screen.
