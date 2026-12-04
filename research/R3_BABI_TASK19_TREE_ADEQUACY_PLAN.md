@@ -23,3 +23,7 @@ Freeze code and plan in a clean commit before training; write to a new result di
 ## Frozen implementation binding before fitting (2026-12-04)
 
 Runner and independent verifier are frozen at code commit `050acd286b66b72ba4b7f391e17e73c43548621d`. Run directory: `results/babi_task19_tree_adequacy_20261204_r1/`. Execute only from a clean detached checkout at the exact commit. The test and official validation members remain unopened; all outputs are OOF predictions within the train member. No fit metrics have been inspected.
+
+## First invocation failure amendment (2026-12-04)
+
+The frozen runner successfully fit and serialized the two decision-tree candidates (10 fold models), then raised `KeyError: 'candidate'` while collecting candidate summaries because the prior candidate-summary record does not contain that key. It emitted no OOF prediction file, no adequacy score, and no verifier input. Only the training member had been extracted. Preserve the partial model files and failure record at r1 as **NOT_RUN / IMPLEMENTATION_ERROR**; do not infer any model accuracy. Patch the summary filter with a key-safe predicate and run the corrected implementation under a new frozen source commit and output directory `results/babi_task19_tree_adequacy_20261204_r2/`. Validation/test members remain unopened.
