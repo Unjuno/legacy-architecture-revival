@@ -1,6 +1,6 @@
 # SHRUTI-CM5 marker-frontier mechanics screen
 
-**Final status: UNCERTAIN under the preregistered decision rule.** The first-run summary emitted `MECHANICS_PASS`, but post-run audit found that the registered no-duplicate-state-expansion condition was not met: 7,176 of 9,792 per-query executions suppressed at least one duplicate state. Raw inputs and predictions remain unchanged. The semantic answer-parity subcriterion did pass; the combined registered gate did not.
+**Current audited status: UNCERTAIN pending protocol interpretation.** The first-run summary emitted `MECHANICS_PASS`. A post-run audit found that 7,176 of 9,792 query executions suppressed at least one redundant candidate (251,148 candidates total), but suppression occurs before expansion; this does not show duplicate state expansion. The protocol wording “no duplicate state expansion” is ambiguous about whether duplicate candidate generation itself is disallowed. The answer-parity subcriterion passed. Raw inputs and predictions remain unchanged.
 
 ## Hypothesis and test
 
@@ -18,7 +18,7 @@ python experiments/shruti_cm5/marker_mechanics.py \
 
 - Exact answer agreement: **9,792 / 9,792**, across 3 seeds × 1,088 queries × 3 partition-count settings; zero answer mismatches.
 - Controlled chain: the `u0(e0)` source fact has minimum proof depth 0 and `u1`–`u6` have depths 1–6 in the independent oracle.
-- Duplicate-state condition: **7,176 / 9,792** query executions suppressed at least one repeated state; maximum suppressed duplicates in one query was 93. This violates the preregistered `no duplicate state expansion` gate. The original runner did not enforce this gate before writing its `MECHANICS_PASS` label, so the label is superseded by this audit.
+- Duplicate-candidate diagnostic: **7,176 / 9,792** query executions suppressed at least one already dominated/equal state candidate (251,148 suppression events; max 93 in one query). Candidates are suppressed before state expansion using `best_remaining`; therefore this is not evidence that states were expanded repeatedly. The protocol’s “no duplicate state expansion” gate is ambiguous as to whether candidate generation or actual expansion is meant. The runner failed to expose this gate in its emitted summary; the combined decision is UNCERTAIN until a preregistered clarification and independent audit. Do not treat the initial PASS label as authoritative for that compound gate.
 - Final combined decision: **UNCERTAIN**. Semantic parity passes; termination within the finite bound is observed; the no-duplicate criterion fails. No performance claim and no confirmatory H1/H2/H3 result.
 - Descriptive whole-process wall time: 3.524 s; peak process RSS: 309,888 KiB. These include Python/runtime, retained records and JSONL serialization; single-host wall-time fluctuations are not evidence of architecture advantage. No historical CM-5 comparison is available.
 
@@ -30,4 +30,4 @@ This project-authored synthetic screen reconstructs only finite ground facts and
 
 `theories.json` stores all three generated KBs; `query_results.jsonl` stores all 9,792 predictions and message traces; `summary.json` and `environment.json` preserve measurements and context. `SHA256SUMS` covers all four files. Check from this directory with `sha256sum -c SHA256SUMS`.
 
-The correction is additive; raw run outputs are not modified. Next work: patch the runner to separate *repeated candidate discovery* from *actual repeated state expansion*, make the precise invariant executable, register that amendment before any new run, and only then decide whether this abstraction merits an expanded SHRUTI subset or should be parked.
+The correction is additive; raw run outputs are not modified. Next work: preregister an unambiguous invariant and an independent trace verifier that distinguishes candidate generation, pruning, and expansion. Preserve this run as-is; any rerun gets a new archive. Then decide whether this abstraction merits an expanded SHRUTI subset or should be parked.
