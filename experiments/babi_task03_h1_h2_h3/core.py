@@ -29,7 +29,9 @@ class Story:
 
 
 def norm(s: str) -> str:
-    return re.sub(r"\s+", " ", s.strip().rstrip(".,?!")).casefold()
+    s=re.sub(r"\s+", " ", s.strip().rstrip(".,?!")).casefold()
+    if s.startswith(("the ","a ","an ")): s=s.split(" ",1)[1]
+    return s
 
 # This grammar covers only source-derived bAbI action patterns. Unsupported sentences abstain.
 PICKUP = re.compile(r"^(.+?) (?:picked up|picked|grabbed|got|took) (?:(?:the|a|an) )?(.+?)\.$", re.I)
@@ -42,7 +44,10 @@ QUESTION = re.compile(r"^Where was (?:(?:the|a|an) )?(.+?) before (?:(?:the|a|an
 def lexical_event(sentence: str, line_id: int = -1) -> Optional[Event]:
     s = sentence.strip()
     m = PICKUP.fullmatch(s)
-    if m: return Event("pickup", norm(m.group(1)), item=norm(m.group(2)), line_id=line_id)
+    if m:
+        raw_item=m.group(2).strip(); there=raw_item.casefold().endswith(" there")
+        if there: raw_item=raw_item[:-6].rstrip()
+        return Event("pickup", norm(m.group(1)), item=norm(raw_item), location="there" if there else "", line_id=line_id)
     m = MOVE.fullmatch(s)
     if m: return Event("move", norm(m.group(1)), location=norm(m.group(2)), line_id=line_id)
     m = PUT_DOWN.fullmatch(s)
@@ -102,7 +107,7 @@ def execute(events: list[Event], query: Query) -> Optional[str]:
             if target is None: continue
             for item,person in tuple(carrier.items()):
                 if person==e.actor:
-                    if old is not None and item not in prior and target==query.destination and item==query.item:
+                    if old is not None and target==query.destination and item==query.item:
                         prior[item]=old
                     item_loc[item]=target
             actor_loc[e.actor]=target
@@ -140,7 +145,7 @@ def fixture_check() -> dict:
     assert len(events)==4 and not unparsed and rows[0]['predicted']=='office' and rows[0]['correct']
     # Query/object names are normalized, and dropped objects stop following their carrier.
     raw2=("1 John went to the bathroom.\n"
-          "2 John picked up a football.\n"
+          "2 John picked up a football there.\n"
           "3 John travelled to the office.\n"
           "4 John put down the football there.\n"
           "5 John went to the kitchen.\n"
