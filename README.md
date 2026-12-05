@@ -1,6 +1,8 @@
 # Legacy Architecture Revival
 
-## Latest result: R35 native asynchronous runtime
+## Latest result: R36 compact asynchronous state
+
+R36 completed a three-way native comparison on 120 cells and independently audited 60 generated inputs and all 184,320 answer rows. **H3 FAIL_NARROW:** sequential/bitmap full-path ratio 0.40565 (95% seed-cluster CI 0.38341–0.43632); bitmap/sequential peak-RSS ratio 3.58034 (CI 3.52846–3.62572). Bitmap state is modestly faster and smaller than hash-set async state (hash/bitmap time ratio 1.298; bitmap/hash RSS ratio 0.958), but still loses to sequential. This is a narrow implementation result, not a general SHRUTI rejection or historical-cause claim. See the [R36 archive](results/shruti_bitmap_state_20261205_r1/README.md), [protocol](research/R36_SHRUTI_BITMAP_STATE_PLAN.md), and [active program status](research/STATUS.md).
 
 R35 completed all 120 backend-matched C++20 cells; independent audit passed all 60 inputs, 122,880 answers and event/closure checks. Its registered H3 decision is **FAIL_NARROW_H3**: sequential/asynchronous complete-path ratio 0.32469 (95% seed-cluster CI 0.31089–0.33909), and async/sequential peak-RSS ratio 3.89684 (CI 3.85677–3.94998). The native async method was about 3.08× slower on the registered equal-cell summary, with memory cost increasing sharply at 10,000 rules/facts. This weakens the claim that R34 failed only because of Python/IPC, but does not reject SHRUTI generally or identify historical causes. See the [R35 archive](results/shruti_native_runtime_20261205_r1/README.md), [protocol](research/R35_SHRUTI_NATIVE_RUNTIME_PLAN.md), and [active program status](research/STATUS.md).
 

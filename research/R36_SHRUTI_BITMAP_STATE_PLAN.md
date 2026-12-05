@@ -1,6 +1,6 @@
 # R36 SHRUTI-inspired owner-state representation comparison
 
-Status: **IMPLEMENTATION IN PROGRESS — NOT_RUN** (2026-12-05). R36 is motivated by R35's measured memory and latency scaling in the C++ owner-partitioned runtime. It changes the local duplicate-detection state representation only: per-predicate hash sets versus one fixed-size owner bitmap. Inference rules, owner mapping, event routing, agenda semantics, query set, compiler flags, and baseline stay fixed. This is a runtime-state layout experiment, not learned representation H1 or source-faithful SHRUTI.
+Status: **COMPLETE — FAIL_NARROW_H3; INDEPENDENT AUDIT PASS** (2026-12-05). Results: [R36 archive](../results/shruti_bitmap_state_20261205_r1/README.md). R36 is motivated by R35's measured memory and latency scaling in the C++ owner-partitioned runtime. It changes the local duplicate-detection state representation only: per-predicate hash sets versus one fixed-size owner bitmap. Inference rules, owner mapping, event routing, agenda semantics, query set, compiler flags, and baseline stay fixed. This is a runtime-state layout experiment, not learned representation H1 or source-faithful SHRUTI.
 
 ## Source and boundary
 

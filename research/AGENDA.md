@@ -1,14 +1,14 @@
 # Research agenda
 
-## R36: fixed-size owner bitmap state comparison — preregistered
+## R36: fixed-size owner bitmap state comparison — complete
 
-R36 follows R35's measured latency and memory scaling with per-worker predicate-indexed hash sets. It holds the owner-partitioned asynchronous inference/event mechanism fixed and changes the worker's accepted-activation state to a dense 256×256 bitmap. Sequential, existing hash-set async, and bitmap async are run on identical fresh-seed inputs. H3 remains the primary decision; hash-vs-bitmap is a diagnostic ablation. The full H/T/D/C/U protocol is [here](R36_SHRUTI_BITMAP_STATE_PLAN.md). **NOT_RUN / IMPLEMENTATION IN PROGRESS.** Three-way hand-authored mechanics smoke passes; no R36 inputs have been generated. Implementation must be committed at a clean revision before generation. Overall objective remains active.
+R36 followed R35's measured latency and memory scaling with per-worker predicate-indexed hash sets. On 120 cells, sequential, hash-state async, and bitmap-state async were compared on identical inputs; independent audit passed all 184,320 answer rows. **H3 FAIL_NARROW:** sequential/bitmap speed ratio 0.40565 (95% CI 0.38341–0.43632), bitmap/sequential RSS ratio 3.58034 (CI 3.52846–3.62572). Bitmap is 1.298× faster and 0.958× the peak RSS of hash state, but still misses both sequential gates. Full report: [R36 archive](../results/shruti_bitmap_state_20261205_r1/README.md); registered protocol: [R36 plan](R36_SHRUTI_BITMAP_STATE_PLAN.md). This result is limited to this task/runtime and does not test H1/H2 or historical causation. Continue with a source-grounded representation-transfer task; overall goal remains active.
 
-## R35: backend-matched native runtime — preregistered
+## R35: backend-matched native runtime — complete
 
 R35 followed R34's independently audited H3 failure to separate Python/IPC overhead from owner-partitioned asynchronous execution. Its 120-cell C++20 run completed and independent audit passed. **H3 FAIL_NARROW:** sequential/asynchronous mean ratio 0.32469 (95% seed-cluster CI 0.31089–0.33909); async/sequential peak-RSS ratio 3.89684 (CI 3.85677–3.94998). Full report and exact artifacts: [R35 archive](../results/shruti_native_runtime_20261205_r1/README.md); preregistered H/T/D/C/U: [protocol](R35_SHRUTI_NATIVE_RUNTIME_PLAN.md). The backend match makes Python-only overhead an insufficient explanation for this implementation's failure, but does not establish a general SHRUTI limit or historical failure cause. Next: profile message/dedup storage costs or test another classical computation with a suitable modern representation task. Overall goal remains active.
 
-## R34: SHRUTI-CM5-inspired asynchronous runtime — preregistered
+## R34: SHRUTI-CM5-inspired asynchronous runtime — complete
 
 R34 is complete as a narrow H3 runtime screen. The 120-cell asynchronous multiprocessing implementation was independently audited on all 122,880 answer rows, all 60 inputs and all event totals. It **FAILS** the registered speed criterion: sequential/asynchronous complete-path ratio 0.06942 (95% seed-cluster CI 0.06784–0.07101), while sampled peak-RSS ratio 0.9409 (CI 0.9321–0.9510) meets its gate. This rejects the tested project-defined runtime/workload only. The 1994 report's exact termination code and fallback threshold remain unavailable; no CM-5 replication, H1/H2, or historical-cause conclusion follows. See [R34 result](../results/shruti_async_runtime_20261205_r1/README.md), [plan](R34_SHRUTI_ASYNC_RUNTIME_PLAN.md), and [source audit](R3_SHRUTI_PRIMARY_SOURCE_AUDIT.md). Overall research goal remains active; next select a distinct source-grounded task/mechanism.
 

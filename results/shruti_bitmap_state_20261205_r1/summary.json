@@ -1,0 +1,8 @@
+{
+  "status": "EXECUTED_PENDING_INDEPENDENT_AUDIT",
+  "cells": 120,
+  "primary_cells": 80,
+  "queries_per_cell": 512,
+  "method_errors": [],
+  "claim_scope": "R36 owner-state bitmap vs hash and sequential H3; project unary-Horn operationalization"
+}
