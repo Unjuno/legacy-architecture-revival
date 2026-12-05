@@ -1,5 +1,9 @@
 # Research agenda
 
+## R57 complete: HDC audited; next prioritize FAUSTUS-style semantics
+
+R0 digits exactly reproduces; FewRel R22–R25 independent replays pass; R30 and R32 evaluation artifacts were integrity-checked without reopening their one-time splits. H1 representation benefits recur, but H2/H3 do not meet the combined efficiency target: R24's encoder path is costly and misses 2× speed, R25's fast student loses 13.20 pp, and R0's distilled MLP is faster/smaller. Continue HDC as a baseline, not the active hypothesis. Next, literature-search and screen a proof-bearing, openly licensed, CPU-bounded semantic inference task suitable for marker passing/FAUSTUS, then preregister H1/H2/H3 separately. See [R57 audit](R57_HDC_REPRODUCIBILITY_AUDIT.md) and [results](../results/hdc_reproducibility_audit_20261205_r1/README.md).
+
 ## R56 PASS: sentinel-aware development split feasible; next build the parser experiment
 
 Verified archive-derived counts pass the stated R56 minimums: fit 430 premises, 153 QE targets/147 answerable; HAILFINDER validation 125 premises, 62 QE targets/60 answerable; alignment 11/11 subnetworks. Impossible-evidence sentinel cases remain separate; R51's original FAIL is preserved. No payloads/models were accessed in R56. Next freeze H1 (representation change with fixed classical parser/executor), H2 (offline transfer into a lightweight attention-free runtime), and H3 (classical mechanism vs adequately trained compact neural baseline) separately, with accuracy and full-path resource gates. See [R56 report](../results/quite_sentinel_aware_feasibility_20261205_r1/README.md).
