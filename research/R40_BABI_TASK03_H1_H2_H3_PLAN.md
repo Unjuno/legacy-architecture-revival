@@ -2,7 +2,7 @@
 
 Status: **AMENDED TRAIN-ONLY DESIGN — IMPLEMENTATION NOT_FROZEN; NO VALIDATION/TEST ACCESS.** Candidate feasibility for Task 3 passed only in an adaptive train-only screen (R39). This protocol is a separate H1/H2/H3 study. After train-only mechanics debugging, Q is clarified to use only facts preceding the query and the most recent carried-object transition into the queried destination before that query. Earlier implementations that read future facts or selected the first-ever destination crossing are preserved as invalid attempts. Do not fit learned models, inspect validation, or open test until the full runner, independent verifier, dependency lock and validation hash are committed.
 
-Resource snapshot on 2026-12-05: 5 logical CPU cores (`nproc`), 17 GiB RAM (16 GiB available), 16 GiB free workspace storage; PyTorch/Transformers/spaCy are not present in the active Python runtime and `nvidia-smi` is unavailable. Plan a CPU-only, pinned spaCy install and verify package/model hashes before any split access. Re-record actual hardware, clock policy and package inventory during the benchmark.
+Initial resource snapshot on 2026-12-05: 5 logical CPU cores (`nproc`), 17 GiB RAM (16 GiB available), 16 GiB free workspace storage; `nvidia-smi` unavailable. A dedicated CPU venv now contains spaCy 3.8.0, scikit-learn 1.6.1, NumPy 1.26.4 and the pinned transitive environment in `experiments/babi_task03_h1_h2_h3/requirements-lock.txt`. The official model wheel SHA is recorded above. Re-record actual hardware, clock policy and package inventory during the benchmark.
 
 ## Primary source and implementation scope
 
@@ -23,8 +23,8 @@ The common classical executor `Q` is a deterministic event-state store: process 
 | C | Character 3–5-gram linear event-role student distilled from B's train-only tuples | Raw text → compact student → tuples → Q → answer | H2 compact structured transfer |
 | D | B full path, treated as the teacher reference for H2 | Same as B | Teacher system; not a distinct architecture from B |
 | E | Character 3–5-gram event-role model trained directly on A's train-only pseudo-labels | Raw text → supervised role model → tuples → Q → answer | Directly learned light representation |
-| F | One-hidden-layer MLP predicting the answer directly from raw story plus question; no support IDs | Raw text → MLP → answer | H3 lightweight neural baseline |
-| G | Same compact direct answer model trained by distilling D's train-only answer distributions | Raw text → student MLP → answer | Direct distillation diagnostic |
+| F | One-hidden-layer MLP predicting the answer directly from raw story plus question; no support IDs | Raw text → 2–5 character hashing (2^18 bins) → 128-unit ReLU MLP → answer | H3 lightweight neural baseline |
+| G | Same compact direct answer model trained on D train-only one-hot answer distributions (hard labels; Q is deterministic) | Raw text → 2–5 character hashing (2^18 bins) → 128-unit ReLU student MLP → answer | Direct distillation diagnostic |
 | O | Gold answer / ideal event-state oracle, excluded from all practical-quality and efficiency claims | Diagnostic only | Separates executor ceiling from extraction errors |
 
 The answer/event decoders must be deterministic at inference. Any unrecognized event is an explicit abstention and counts as incorrect in exact answer accuracy. No feature head, event schema, lexicon or threshold may be changed after validation is inspected.
@@ -67,3 +67,8 @@ The prior instruction in this plan to compute a validation-member digest is supe
 ## Train-only representation implementation audit (2026-12-05)
 
 A separate train-only parser parity run is archived at `results/r40_spacy_train_representation_20261205_r1/`: A and spaCy B each parse 13,242/13,242 facts and produce identical canonical tuples. This verifies implementation/schema parity only; it is not model fitting, held-out performance, an H1 decision, or a latency comparison. The first dependency pin (NumPy 2.0.2) produced a spaCy ABI import error; corrected NumPy 1.26.4 plus `click==8.1.8` and the complete captured environment lock now import successfully. The official model wheel digest matches the value above. Do not open validation until all registered arms, independent full-path audit, and benchmark are complete.
+
+
+## Direct-answer baseline implementation (pre-fit)
+
+Groups F and G now have an implementation draft in `experiments/babi_task03_h1_h2_h3/models.py`: fixed character 2–5-gram hashing into 2^18 bins, one 128-unit ReLU MLP layer, Adam, 150 epochs maximum, no early stopping. F labels are train gold answers; G labels are D's train predictions, which are one-hot distributions because D/Q is deterministic. Both use raw facts strictly before the query plus the question; support IDs and future facts are excluded. This is an implementation specification only. No F/G model has been fitted, and the adequacy gate remains unopened.
