@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "interpretation": "train-only exact lexical anchor feasibility; no prediction or graph quality claim",
+  "rows": 9248,
+  "both_options_anchored": 8688,
+  "both_options_fraction": 0.9394463667820069,
+  "exactly_one_option_anchored": 461,
+  "at_least_one_option_fraction": 0.989294982698962,
+  "neither_option_anchored": 99,
+  "unusable_rows": {},
+  "option_token_length_counts_for_two_slots": {
+    "1": 17994,
+    "2": 474,
+    "3": 26,
+    "4": 2
+  },
+  "train_member": "winogrande_1.1/train_debiased.jsonl",
+  "train_member_sha256": "c6d40c05ee57ee9ca6c101afd6429b134b779e10bfaf2c3b89109d5f8ea75b89",
+  "requested_ranges": [
+    {
+      "range": [
+        3395470,
+        3395491
+      ],
+      "bytes": 22,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 3395470-3395491/3395492"
+    },
+    {
+      "range": [
+        3393309,
+        3395469
+      ],
+      "bytes": 2161,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 3393309-3395469/3395492"
+    },
+    {
+      "range": [
+        2792428,
+        2792457
+      ],
+      "bytes": 30,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 2792428-2792457/3395492"
+    },
+    {
+      "range": [
+        2792525,
+        3387485
+      ],
+      "bytes": 594961,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 2792525-3387485/3395492"
+    }
+  ],
+  "label_file_requested": false,
+  "dev_or_test_payload_requested": false,
+  "text_or_ids_saved": false,
+  "script_sha256": "d39f4d404d120fc688e9e00e4cfda301eb60e8fc9f6a1b58ad5e5e14c5727112"
+}
