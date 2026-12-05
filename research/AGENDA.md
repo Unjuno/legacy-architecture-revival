@@ -243,3 +243,7 @@ The label profile supersedes the earlier template-ID split prescription: 85 offi
 ### R27 lexical baseline screen
 
 R27 lexical linear r2 scores 72.37–73.13% micro exact skeleton accuracy across three query-group folds (400 eligible classes), and its independent fold/output audit passes. It is train-only, with H1/H2/H3 still NOT_RUN; the first resource-heavy attempt was terminated without results and preserved. Run the same-feature MLP screen next. Do not open the compositional test; entity grounding and graph execution are outside this screen. See [r2 report](../results/zograscope_parser_screen_20261205_r2/README.md).
+
+### R27 comparator diagnostic r3
+
+The width-64 40-epoch MLP scores below the lexical linear baseline on the same train-only grouped folds, but all seeds failed to converge and the registered width-256 comparator was not run. H3 therefore remains UNCERTAIN / NOT_DECIDED; no efficiency gate was measured. The MLP fit took about 35 s/seed on one CPU. Continue with a predeclared adequately converged, same-feature comparator or select another R27 task split; keep the compositional test closed. Full record: [r3](../results/zograscope_parser_screen_20261205_r3/README.md).
