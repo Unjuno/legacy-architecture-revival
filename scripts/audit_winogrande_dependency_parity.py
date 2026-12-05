@@ -34,8 +34,8 @@ def main():
     from importlib import metadata
     if metadata.version('spacy')!='3.8.0' or metadata.version('en-core-web-sm')!='3.8.0': raise RuntimeError('parser pin mismatch')
     nlp=spacy.load('en_core_web_sm',disable=['ner','senter'])
-    ranges=[]; fetch(*EOCD_RANGE,ranges); cd=fetch(*CENTRAL_RANGE,ranges); raw=extract_target(TRAIN,central_directory(cd)[TRAIN],ranges)
-    rows=[json.loads(x) for x in raw.decode().splitlines() if x.strip()]
+    ranges=[]; fetch(*EOCD_RANGE,ranges); cd=fetch(*CENTRAL_RANGE,ranges); payload=extract_target(TRAIN,central_directory(cd)[TRAIN],ranges)
+    rows=[json.loads(x) for x in payload.decode().splitlines() if x.strip()]
     c=Counter(); categories=Counter(); distance_eq=Counter(); candidate_eq=Counter(); head_eq=Counter()
     for row,doc in zip(rows,nlp.pipe([r.get('sentence','') for r in rows],batch_size=128)):
         blanks=[t for t in doc if t.text=='_']
@@ -46,7 +46,7 @@ def main():
         f44=[]; f45=[]
         for key in ('option1','option2'):
             opt=row.get(key,''); r44=span_token_indices(doc,words(opt)); h44=[span_head(doc,x) for x in r44 if x]
-            raw=r45_spans(doc,opt)
+            seq_spans=r45_spans(doc,opt)
             raw_char=raw_spans(row.get('sentence',''),opt)
             r45=[]; h45=[]
             for start,end in raw_char:
@@ -54,7 +54,7 @@ def main():
                 if inds: r45.append(inds); h45.append(span_head(doc,inds))
             c['r44_span_occurrences']+=len(r44); c['r45_raw_char_occurrences']+=len(raw_char)
             c['r45_spacy_sequence_occurrences']+=len(raw); c['r45_mapped_char_occurrences']+=len(r45)
-            candidate_eq['same_span_count']+=len(r44)==len(r45)
+            candidate_eq['same_spacy_sequence_span_count']+=len(r44)==len(seq_spans)
             candidate_eq['same_presence']+=bool(r44)==bool(r45)
             candidate_eq['r44_present_r45_absent']+=bool(r44) and not bool(r45)
             candidate_eq['r45_present_r44_absent']+=bool(r45) and not bool(r44)
@@ -80,7 +80,7 @@ def main():
         if eligible: c[f'eligible_r44_paths_{n44}']+=1; c[f'eligible_r45_paths_{n45}']+=1
     report={'status':'AGGREGATE_PARITY_AUDIT','rows':len(rows),'counts':dict(sorted(c.items())),
       'candidate_span_parity':dict(candidate_eq),'head_parity':dict(head_eq),'minimum_distance_parity':dict(distance_eq),
-      'option_path_disagreement':dict(categories),'train_member':TRAIN,'train_member_sha256':hashlib.sha256(raw).hexdigest(),'requested_ranges':ranges,
+            'option_path_disagreement':dict(categories),'train_member':TRAIN,'train_member_sha256':hashlib.sha256(payload).hexdigest(),'requested_ranges':ranges,
       'answer_label_used':False,'separate_label_file_requested':False,'dev_or_test_payload_requested':False,'text_or_ids_saved':False,
       'spacy_version':metadata.version('spacy'),'model_version':metadata.version('en-core-web-sm'),'model_tree_sha256':tree,
       'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
