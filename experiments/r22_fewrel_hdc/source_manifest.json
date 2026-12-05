@@ -20,5 +20,9 @@
   },
   "upstream_loader_path": "fewshot_re_kit/data_loader.py",
   "upstream_loader_git_blob_sha1": "bb322e72171fb98b377f6086acfd3c176531280b",
-  "payload_accessed": false
+  "payload_accessed": true,
+  "train_wiki_payload_accessed": true,
+  "train_wiki_payload_sha256": "8e9e58a05d559be773cbe18a8d4a16ba17e6d397663f9f05a056f894a94b92c1",
+  "val_wiki_payload_accessed": false,
+  "hidden_test_accessed": false
 }

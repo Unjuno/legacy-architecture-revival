@@ -162,3 +162,8 @@ The four preregistered cases pass under an independent verifier: sub-period acti
 ## R20/R22 candidate transition (2026-12-05)
 
 R20 SemEval-2010 Task 8 is parked after distinct official-source retrieval routes failed to authenticate the train-only archive URL and bytes. It is not a task rejection; reactivate only on new official provenance evidence. No examples were accessed. R22 advances FewRel 1.0 to a preregistered train-only HDC feasibility study: official author page states CC BY-SA 4.0; pinned train payload matched its blob ID and was used for a 30-episode train-only lexical HDC screen. Mean accuracy 40.53% misses the preregistered 50% adequacy gate; independent audit passes. The candidate is parked, public validation NOT_RUN, and hidden test is unreleased. This rejects only the current lexical representation. H1/H3 remain NOT_RUN. H2 is out of scope because contextual paths invoke MiniLM. See [R22 audit](R22_FEWREL_HDC_CANDIDATE_AUDIT.md), [protocol](R22_FEWREL_HDC_PLAN.md), and [result](../results/fewrel_hdc_20261205_r1/README.md). Overall research goal remains ACTIVE.
+
+
+### R23 preregistration (2026-12-05)
+
+A new train-only study tests whether explicit token position and head/tail-role binding improve fixed HDC class prototypes after R22's n-gram representation failed the 50% adequacy gate. R23 excludes all 885 R22 episode source IDs and uses 120 new 5-way/5-shot episodes; it is not a validation rescue or a FewRel test claim. H1 only; H2 and H3 NOT_RUN. The runner and independent verifier must be committed before execution. See [R23 plan](R23_FEWREL_POSITIONAL_HDC_PLAN.md).
