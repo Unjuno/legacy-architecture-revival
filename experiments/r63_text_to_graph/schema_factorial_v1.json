@@ -1,0 +1,13 @@
+{
+  "schema": "r63-rule-role-factorial-v1",
+  "status": "DESIGN_ONLY_NOT_FROZEN_FOR_DATA",
+  "relations": ["contains", "precedes", "assigned_to", "derived_from"],
+  "rule_schema_generation": "all ordered permutations of three distinct relation labels, assigned to body1, body2, and head",
+  "unused_relation": "the fourth relation is eligible as a distractor in every schema",
+  "schema_count": 24,
+  "orientation_design": ["forward path: body1(a,b), body2(b,c) => head(a,c)", "reverse path: body1(c,b), body2(b,a) => head(c,a)"],
+  "crossing": ["schema_id", "path_orientation", "answer_class", "fact_template_lineage", "rule_template_lineage", "query_template_lineage"],
+  "balance_target": "Each relation occurs equally often in body1, body2, head, and unused/distractor role; each path orientation occurs within every schema × answer class; semantic edge orientation is measured from gold role fields, never opaque entity string order.",
+  "query_semantics": "TRUE iff one-step closure over all observed facts contains the query; UNKNOWN iff it does not. Sample query only after full one-step closure is computed.",
+  "data_generation_allowed": false
+}
