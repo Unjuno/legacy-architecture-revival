@@ -10,6 +10,8 @@ No official validation/test, reserved custom-test groups, models, predictions, o
 
 Protocol: [`R53`](../../research/R53_QUITE_NEGATIVE_SENTINEL_PATTERN.md). Runner: [`audit_quite_negative_multiplicity.py`](../../scripts/audit_quite_negative_multiplicity.py). Primary references: Schrader et al. (2024), QUITE, ACL Anthology, §3.3.2; pinned official repository README (Data Fields).
 
+R55 follow-up: full-network ProbLog reconstruction returned `InconsistentEvidenceError` for all ten repeated negative-answer cases (8 fit, 2 validation). This supports interpreting the common negative as an undefined-posterior marker in these train rows, while the corpus docs still omit that convention. See [R55](../quite_negative_evidence_replay_full_network_20261205_r1/README.md).
+
 Reproduce:
 
 ```bash

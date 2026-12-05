@@ -1,5 +1,9 @@
 # Research agenda
 
+## R56 sentinel-aware feasibility check (aggregate archive only)
+
+R56 reads only checksummed group aggregates from R51, R52, R53 and R55; it fetches no data. New split: five fit BNs (ALARM, ASIA, CHILD, INSURANCE, MUNIN), HAILFINDER for development validation, SACHS/WATER excluded from this split, DIABETES/HEPAR2 reserved. Only the ten R55-confirmed zero-evidence entries are classified as undefined posterior and separately counted; R51 remains FAIL under its original `[0,1]` criterion. This is an exploratory development split, not confirmatory evidence. [Plan](R56_QUITE_SENTINEL_AWARE_GROUP_FEASIBILITY.md); [derivation script](../scripts/derive_quite_sentinel_aware_feasibility.py).
+
 ## R55 QUITE corrected replay supports undefined-posterior sentinel
 
 With all premise blocks included, ProbLog 2.3.0 detects inconsistent evidence in all ten negative-answer cases; none produces a posterior. This confirms a shared undefined-posterior pattern for these train-only rows, though the public dataset contract does not document the sentinel. R51's frozen feasibility FAIL stays. R54's incomplete construction remains invalidated. Next: freeze explicit handling for impossible evidence and a new train-group split before predictive work. See [R55 result](../results/quite_negative_evidence_replay_full_network_20261205_r1/README.md), [R54 correction](../results/quite_negative_evidence_replay_20261205_r1/ADJUDICATION.md).
