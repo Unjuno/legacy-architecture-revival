@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "sequence_count": 127,
+  "basis": [
+    "",
+    "a",
+    "b"
+  ],
+  "expected_rank": 2,
+  "numerical_rank": 2,
+  "singular_values": [
+    4.790602714801783,
+    1.7464608867460505,
+    3.934495951812312e-16
+  ],
+  "absolute_tolerance": 1e-08,
+  "max_absolute_error": 3.375077994860476e-14,
+  "mean_absolute_error": 9.862626900646469e-15,
+  "empty_string_original": 1.0,
+  "empty_string_reconstructed": 0.9999999999999992
+}

@@ -1,0 +1,38 @@
+{
+  "status": "EXECUTED_PENDING_INDEPENDENT_VERIFICATION",
+  "scope": "one synthetic forward multi-antecedent rule; bank matching operations only",
+  "h1_h2_h3": false,
+  "seeds": [
+    101,
+    211,
+    307,
+    401,
+    503
+  ],
+  "m_values": [
+    2,
+    3,
+    4
+  ],
+  "k_values": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "strata": [
+    "sparse",
+    "dense"
+  ],
+  "cells": 150,
+  "wall_seconds_descriptive": 0.05459757600328885,
+  "peak_rss_kib": 33840,
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_model": "",
+    "logical_cpus": 5,
+    "backend": "single-process Python; no accelerator"
+  }
+}

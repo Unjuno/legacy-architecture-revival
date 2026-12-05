@@ -1,0 +1,49 @@
+{
+  "C_adequacy": true,
+  "C_over_B_complete_path_time_ratio": {
+    "ci95": [
+      1.046360412566678,
+      1.0554090268753338
+    ],
+    "mean": 1.0509730125172216,
+    "resamples": 10000,
+    "seed": 20261207
+  },
+  "H1_B_minus_A": {
+    "ci95": [
+      0.09466666666666666,
+      0.1525
+    ],
+    "mean": 0.12383333333333332,
+    "resamples": 10000,
+    "seed": 20261206
+  },
+  "H1_decision": "PASS",
+  "H3_B_minus_C": {
+    "ci95": [
+      -0.025833333333333344,
+      -0.00550000000000001
+    ],
+    "mean": -0.015833333333333338,
+    "resamples": 10000,
+    "seed": 20261207
+  },
+  "H3_decision": "FAIL_NARROW",
+  "accuracy": {
+    "A_lexical_hdc": 0.6201666666666666,
+    "B_minilm_hdc": 0.744,
+    "C_logistic_same_hv": 0.7598333333333334
+  },
+  "archive_sha256": "988ac9bac4442201dca423dc70a4de0a8692f81c0459b7ed21f529d93c56323d",
+  "audit": "PASS_R24_INDEPENDENT_REPLAY",
+  "dataset_sha256": "8e9e58a05d559be773cbe18a8d4a16ba17e6d397663f9f05a056f894a94b92c1",
+  "episodes": 120,
+  "excluded_r22_ids": 885,
+  "excluded_r23_ids": 8165,
+  "model_runtime_versions": {
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.23.3"
+  },
+  "queries": 6000,
+  "unique_examples": 7915
+}

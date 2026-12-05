@@ -1,0 +1,15 @@
+{
+  "audit": "PASS",
+  "errors": [],
+  "summary": {
+    "fixtures": 3,
+    "independent_errors": 0,
+    "independently_verified": true,
+    "pole_graph_accessed": false,
+    "registered_status": "PASS_MECHANICS_TRAIN_GRAMMAR",
+    "rows": 2905,
+    "source_sha256": "b889c4b6866d0750b89bde4ef13a20cd920cb7da4ba83262106d43a38c62b77d",
+    "test_members_accessed": false,
+    "verified_rows": 2905
+  }
+}

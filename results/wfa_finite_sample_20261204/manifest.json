@@ -1,0 +1,77 @@
+{
+  "protocol": "research/R2_WFA_FINITE_SAMPLE_PLAN.md",
+  "registered_plan_commit": "721d192",
+  "script_sha256": "3788f240499b2b53b331e655f42f246b4a85a9be3fb7af56b5fe653281889d60",
+  "training_sequences_sha256": "4b1399d089d68f4101fa45d5e156306e340f2327c18043f56023f8e3e57055b3",
+  "predictions_sha256": "a44928a6e99bd8cf7a04bcfd203f901c7aab78e2c3ea60ac55bd452c94c6d1bf",
+  "fit_metrics_sha256": "cd4ec2c4647ce0ed699bf73c59a8eed3cf91450d5e9f0264cad74d6283f091c3",
+  "source_parameters": {
+    "pi": [
+      0.6,
+      0.4
+    ],
+    "beta": [
+      0.54,
+      0.5
+    ],
+    "transitions": {
+      "a": [
+        [
+          0.28,
+          0.04
+        ],
+        [
+          0.02,
+          0.25
+        ]
+      ],
+      "b": [
+        [
+          0.12,
+          0.02
+        ],
+        [
+          0.08,
+          0.15
+        ]
+      ]
+    }
+  },
+  "basis": [
+    "",
+    "a",
+    "b"
+  ],
+  "rank": 2,
+  "sample_sizes": [
+    100,
+    500,
+    2000,
+    10000
+  ],
+  "seeds": [
+    17,
+    23,
+    29,
+    31,
+    37
+  ],
+  "analytic_basis_hankel": [
+    [
+      0.524,
+      0.15704,
+      0.09215999999999999
+    ],
+    [
+      0.15704,
+      0.04697040000000001,
+      0.027821600000000002
+    ],
+    [
+      0.09215999999999999,
+      0.0275824,
+      0.0162896
+    ]
+  ],
+  "analytic_support_tail_mass": 0.0012777322418559
+}

@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "split": "train",
+  "stories": 5000,
+  "edges": 15000,
+  "all_pair_executor_checks": 90000,
+  "O_question_accuracy": 1.0,
+  "question_answer_counts": {
+    "above": 575,
+    "below": 545,
+    "left": 574,
+    "lower-left": 639,
+    "lower-right": 643,
+    "overlap": 217,
+    "right": 586,
+    "upper-left": 619,
+    "upper-right": 602
+  },
+  "source_templates_used": 123,
+  "stories_sha256": "323471eff9996a59bccd1c6a2e3bd83dc1289a526a764fabc2c3e8c840453bda"
+}

@@ -1,0 +1,15 @@
+{
+  "device": "cpu",
+  "model": "distilbert/distilbert-base-uncased",
+  "peak_rss_kib": 2528496,
+  "precision": "float32",
+  "python": "3.12.14",
+  "registered_commit": "62faeaf2a5b138ed22cff930795b002240fa9a51",
+  "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+  "test_data_generated_or_accessed": false,
+  "threads": 1,
+  "torch": "2.10.0+cpu",
+  "train_sha256": "dedc6db82b960732bfa0b204acf76e508f28ea3796dc2147a0c7c4bb3b2954aa",
+  "transformers": "4.57.1",
+  "validation_sha256": "0cb06c2c09bd0339d78f4e97ead2c2c6467e53fe4e71a9ae4f54378b71e1378b"
+}

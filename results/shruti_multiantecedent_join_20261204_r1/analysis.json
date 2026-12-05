@@ -1,0 +1,16 @@
+{
+  "status": "MATCH_AUDIT_PASS",
+  "operation_gate": "JOIN_OPERATION_PASS",
+  "cells": 150,
+  "sparse_eligible_cells": 45,
+  "sparse_gate_passed": 45,
+  "sparse_cartesian_tuples": 6140,
+  "sparse_indexed_partial_extensions": 90,
+  "sparse_index_probes": 225,
+  "sparse_index_build_rows": 360,
+  "dense_cells": 75,
+  "dense_all_k_to_m_matches": true,
+  "dense_derivations_total": 6295,
+  "descriptive_wall_seconds": 0.05459757600328885,
+  "descriptive_peak_rss_kib": 33840
+}

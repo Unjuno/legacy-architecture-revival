@@ -1,0 +1,7 @@
+{
+  "status": "AUDIT_FAIL_VERIFIER_BUG",
+  "attempt": 1,
+  "finding": "Predictions were not implicated. The verifier compared each join-completing insertion against the previous insertion's activation count instead of the immediately preceding state; 290 witness assertions failed due to this stale comparison baseline.",
+  "correction": "For every event, compute the independent answer count immediately before applying that event and compare the resulting count only for that insertion. The direct oracle was also optimized to group records by predicate only; it still enumerates every fact of each required predicate and does not use argument indexes, beta memories, or the implementation's join planner.",
+  "raw_data_overwritten": false
+}

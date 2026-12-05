@@ -1,0 +1,25 @@
+{
+  "status": "SYNTHETIC_H1_SCREENING_NOT_CONFIRMATORY",
+  "python": "3.12.14",
+  "seeds": [
+    707,
+    808,
+    909
+  ],
+  "queries_per_seed": 100,
+  "positive_fraction": 0.5,
+  "task": "detect Double Elaboration candidate at designated join",
+  "fixed_execution": "same nine-state Figure-8 DFA and Table-3 proposer",
+  "representations": {
+    "complete_graph": "generator ground-truth edges",
+    "degraded_graph": "independent edge deletion p=.25, relabel p=.15 conditional on survival, plus up to 2 random spurious links/query"
+  },
+  "limits": [
+    "hand-authored synthetic graph/task; not natural language or learned representation",
+    "gold graph is an oracle diagnostic, not deployable",
+    "no validation/test split because no parameters are trained",
+    "tests H1-style representation sensitivity only; not H2/H3",
+    "no confidence intervals; per-seed metrics retained in raw rows"
+  ],
+  "corruption_sampling": "drop Bernoulli p=.25; for each surviving edge independently relabel Bernoulli p=.15"
+}

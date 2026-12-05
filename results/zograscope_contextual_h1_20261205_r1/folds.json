@@ -1,0 +1,23 @@
+[
+  {
+    "seed": 17,
+    "train": 1946,
+    "train_ids_sha256": "6a56ab5c3e5e363db0b3a0af2924c60301683501fb21aedf291d555f4cacc747",
+    "validation": 959,
+    "validation_ids_sha256": "79877d65e2c9119c3671e0a803e6373ad93c331e375b58df95438b1a80ff794b"
+  },
+  {
+    "seed": 23,
+    "train": 1950,
+    "train_ids_sha256": "26ddcac71154da7d6c77293104ef02880bcacd89b5cc41b9693d2e181fa1e0f7",
+    "validation": 955,
+    "validation_ids_sha256": "d5dcf9cd87df1730d542b041ac5b027a249403a4c522dd246efa53778ac4e43e"
+  },
+  {
+    "seed": 29,
+    "train": 1941,
+    "train_ids_sha256": "502bf95c2753a3266c6696d9e2aa9fe2a17f2694ac22428f5a5080587f9de70a",
+    "validation": 964,
+    "validation_ids_sha256": "f5eebb7b056461dcd770cd8c82aae503338e0d7c90f7ab21e75031ad84509698"
+  }
+]

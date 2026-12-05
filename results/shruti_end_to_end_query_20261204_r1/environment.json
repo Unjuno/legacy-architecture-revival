@@ -1,0 +1,19 @@
+{
+  "commit": "01d8e06eb4931f1809ba1ad640a982f6a4100b74",
+  "runner": "experiments/shruti_cm5/end_to_end_query.py",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "logical_cpus": 5,
+  "backend": "isolated single-process Python workers; standard library; no accelerator",
+  "seed_values": [
+    19,
+    31,
+    43,
+    59,
+    73
+  ],
+  "cell_count": 50,
+  "query_cases": 5000,
+  "elapsed_wall_seconds_descriptive": 10.522708897995471
+}

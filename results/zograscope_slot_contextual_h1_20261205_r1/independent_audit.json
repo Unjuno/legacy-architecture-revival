@@ -1,0 +1,156 @@
+{
+  "H2": "NOT_RUN",
+  "H3": "SEPARATE_R27_H3_FAIL",
+  "batch1_contextual_full_path_latency": [
+    {
+      "p50_ms": 50.8901615,
+      "p95_ms": 68.74960539999998,
+      "p99_ms": 84.06177802000002,
+      "prediction_checks_match": true,
+      "seed": 17,
+      "status": "PASS",
+      "timed_rows": 30
+    },
+    {
+      "p50_ms": 48.578013999999996,
+      "p95_ms": 66.29689615,
+      "p99_ms": 69.59647804,
+      "prediction_checks_match": true,
+      "seed": 23,
+      "status": "PASS",
+      "timed_rows": 30
+    },
+    {
+      "p50_ms": 49.1575135,
+      "p95_ms": 68.60031839999999,
+      "p99_ms": 72.65326983,
+      "prediction_checks_match": true,
+      "seed": 29,
+      "status": "PASS",
+      "timed_rows": 30
+    }
+  ],
+  "bootstrap_resamples_per_seed": 10000,
+  "bootstrap_seed": 20261205,
+  "fold_sha256": "cbc9cff7ee0c3516eb55470f57adc417f4aa6fc8a830361abb644e002345065b",
+  "folds": [
+    {
+      "bracketed_input_overlap": 0,
+      "partition_complete": true,
+      "query_group_overlap": 0,
+      "seed": 17,
+      "status": "PASS",
+      "train_rows": 1946,
+      "unsupported_labels": 0,
+      "validation_rows": 959
+    },
+    {
+      "bracketed_input_overlap": 0,
+      "partition_complete": true,
+      "query_group_overlap": 0,
+      "seed": 23,
+      "status": "PASS",
+      "train_rows": 1950,
+      "unsupported_labels": 0,
+      "validation_rows": 955
+    },
+    {
+      "bracketed_input_overlap": 0,
+      "partition_complete": true,
+      "query_group_overlap": 0,
+      "seed": 29,
+      "status": "PASS",
+      "train_rows": 1941,
+      "unsupported_labels": 0,
+      "validation_rows": 964
+    }
+  ],
+  "h1_screen_decision": "FAIL_FROZEN_CLS_CANDIDATE",
+  "mean_seed_delta": -0.516745368672109,
+  "model_artifacts": {
+    "config.json": "69c94b0222d5d1f4b0ad027ca7416cdafb98378cbbb8305d0bf47c9365c60c83",
+    "model.safetensors": "5e3f1108e3cb34ee048634875d8482665b65ac713291a7e32396fb18f6ff0063",
+    "tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+    "tokenizer_config.json": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+    "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "paired_query_group_bootstrap": [
+    {
+      "ci95": [
+        -0.5762886597938144,
+        -0.487551867219917
+      ],
+      "contextual_micro": 0.3086548488008342,
+      "delta_contextual_minus_lexical": -0.5318039624608968,
+      "lexical_micro": 0.8404588112617309,
+      "query_groups": 400,
+      "resamples": 10000,
+      "seed": 17,
+      "status": "PASS"
+    },
+    {
+      "ci95": [
+        -0.576271186440678,
+        -0.4830508474576271
+      ],
+      "contextual_micro": 0.3068062827225131,
+      "delta_contextual_minus_lexical": -0.5298429319371728,
+      "lexical_micro": 0.8366492146596859,
+      "query_groups": 400,
+      "resamples": 10000,
+      "seed": 23,
+      "status": "PASS"
+    },
+    {
+      "ci95": [
+        -0.5337423312883436,
+        -0.4454732510288066
+      ],
+      "contextual_micro": 0.3454356846473029,
+      "delta_contextual_minus_lexical": -0.4885892116182573,
+      "lexical_micro": 0.8340248962655602,
+      "query_groups": 400,
+      "resamples": 10000,
+      "seed": 29,
+      "status": "PASS"
+    }
+  ],
+  "seed_metrics": [
+    {
+      "audit_status": "PASS",
+      "contextual_macro": 0.3045833333333333,
+      "contextual_micro": 0.3086548488008342,
+      "eligible_classes": 400,
+      "lexical_macro": 0.83875,
+      "lexical_micro": 0.8404588112617309,
+      "prediction_mismatches": 0,
+      "rows": 959,
+      "seed": 17
+    },
+    {
+      "audit_status": "PASS",
+      "contextual_macro": 0.31625,
+      "contextual_micro": 0.3068062827225131,
+      "eligible_classes": 400,
+      "lexical_macro": 0.8379166666666665,
+      "lexical_micro": 0.8366492146596859,
+      "prediction_mismatches": 0,
+      "rows": 955,
+      "seed": 23
+    },
+    {
+      "audit_status": "PASS",
+      "contextual_macro": 0.34375,
+      "contextual_micro": 0.3454356846473029,
+      "eligible_classes": 400,
+      "lexical_macro": 0.8341666666666666,
+      "lexical_micro": 0.8340248962655602,
+      "prediction_mismatches": 0,
+      "rows": 964,
+      "seed": 29
+    }
+  ],
+  "source_sha256": "b889c4b6866d0750b89bde4ef13a20cd920cb7da4ba83262106d43a38c62b77d",
+  "status": "PASS_INDEPENDENT_SLOT_H1_AUDIT",
+  "validation_previously_viewed_by_h3": true
+}

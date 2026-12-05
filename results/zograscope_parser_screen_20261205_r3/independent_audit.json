@@ -1,0 +1,43 @@
+{
+  "rows": 2905,
+  "seed_audits": [
+    {
+      "gold_hash_mismatch": 0,
+      "lexical_exact_accuracy_recomputed": 0.7236704900938478,
+      "mlp_exact_accuracy_recomputed": 0.6913451511991658,
+      "nl_group_overlap": 0,
+      "query_group_overlap": 0,
+      "row_group_duplicate_predictions": false,
+      "seed": 17,
+      "status": "PASS",
+      "validation_labels_without_train_support": 0,
+      "validation_rows": 959
+    },
+    {
+      "gold_hash_mismatch": 0,
+      "lexical_exact_accuracy_recomputed": 0.7298429319371728,
+      "mlp_exact_accuracy_recomputed": 0.6921465968586388,
+      "nl_group_overlap": 0,
+      "query_group_overlap": 0,
+      "row_group_duplicate_predictions": false,
+      "seed": 23,
+      "status": "PASS",
+      "validation_labels_without_train_support": 0,
+      "validation_rows": 955
+    },
+    {
+      "gold_hash_mismatch": 0,
+      "lexical_exact_accuracy_recomputed": 0.7313278008298755,
+      "mlp_exact_accuracy_recomputed": 0.6441908713692946,
+      "nl_group_overlap": 0,
+      "query_group_overlap": 0,
+      "row_group_duplicate_predictions": false,
+      "seed": 29,
+      "status": "PASS",
+      "validation_labels_without_train_support": 0,
+      "validation_rows": 964
+    }
+  ],
+  "source_sha256": "b889c4b6866d0750b89bde4ef13a20cd920cb7da4ba83262106d43a38c62b77d",
+  "status": "PASS_INDEPENDENT_FOLD_AND_OUTPUT_AUDIT"
+}

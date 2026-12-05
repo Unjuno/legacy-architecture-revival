@@ -1,0 +1,13 @@
+{
+  "attempted_registered_commit": "2c6059da550c1746ecd7c7fd6ceee770b96ab2b4",
+  "python": "3.12.14",
+  "torch": "2.6.0+cpu",
+  "source_archive_sha256": "0364ebde659f14d11bc21744516c5ec49d3d06cb692733f66680771244998898",
+  "train_member_sha256": "59854cc0f60642e16f5c8d887dd4d4b1a44b072e2499f1605119f0f88309097d",
+  "validation_member_sha256": "b188a6a68134cc3662e8b4efa1e0d8d1e594400063c69b4f090f9a5825593719",
+  "train_and_validation_opened": true,
+  "training_epochs_started": 1,
+  "validation_scored": false,
+  "test_member_accessed": false,
+  "outputs_emitted": false
+}

@@ -1,0 +1,32 @@
+{
+  "status": "SYNTHETIC_SCALING_DIAGNOSTIC_NOT_CONFIRMATORY",
+  "python": "3.12.14",
+  "seeds": [
+    7,
+    19,
+    31
+  ],
+  "grid": {
+    "nodes": [
+      80,
+      160
+    ],
+    "out_degree": [
+      2,
+      6
+    ],
+    "path_lengths": [
+      2,
+      4,
+      6
+    ]
+  },
+  "queries_per_cell": 60,
+  "limitations": [
+    "synthetic graphs and fixed generated relation patterns",
+    "one traversal implementation; not comparative architecture evidence",
+    "reference exact search shares graph/task semantics but uses recursive enumeration",
+    "uncontrolled wall-clock timing",
+    "not FAUSTUS reproduction"
+  ]
+}

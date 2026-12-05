@@ -1,0 +1,95 @@
+{
+  "access_boundary": {
+    "graph_dump": false,
+    "official_eval_members": false,
+    "raw_text_archived": false
+  },
+  "batch": 32,
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 20261205,
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "dtype": "float32",
+  "limitation": "Exploratory train-only H1 only; no H2/H3; full-path isolated RSS and latency not measured",
+  "max_length": 128,
+  "model_artifacts": {
+    "config.json": "69c94b0222d5d1f4b0ad027ca7416cdafb98378cbbb8305d0bf47c9365c60c83",
+    "model.safetensors": "5e3f1108e3cb34ee048634875d8482665b65ac713291a7e32396fb18f6ff0063",
+    "tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+    "tokenizer_config.json": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+    "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "model_id": "distilbert/distilbert-base-uncased",
+  "model_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+  "numpy": "2.5.5",
+  "paired_query_group_bootstrap": [
+    {
+      "bootstrap_ci95": [
+        -0.461211477151966,
+        -0.3684759916492693
+      ],
+      "paired_micro_delta": -0.41501564129301355,
+      "query_groups": 400,
+      "seed": 17
+    },
+    {
+      "bootstrap_ci95": [
+        -0.4931071049840933,
+        -0.39979231568016615
+      ],
+      "paired_micro_delta": -0.44607329842931936,
+      "query_groups": 400,
+      "seed": 23
+    },
+    {
+      "bootstrap_ci95": [
+        -0.5079365079365079,
+        -0.41743589743589743
+      ],
+      "paired_micro_delta": -0.46265560165975106,
+      "query_groups": 400,
+      "seed": 29
+    }
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "registered_commit": "ac24f7f4915e56bfe2ab6287d184ec7665813d78",
+  "reports": [
+    {
+      "classes": 400,
+      "contextual_fit_seconds": 26.595600910994108,
+      "contextual_macro": 0.30875,
+      "contextual_micro": 0.3086548488008342,
+      "lexical_macro": 0.720625,
+      "lexical_micro": 0.7236704900938478,
+      "n": 959,
+      "seed": 17
+    },
+    {
+      "classes": 400,
+      "contextual_fit_seconds": 27.33161838000524,
+      "contextual_macro": 0.2909166666666666,
+      "contextual_micro": 0.2837696335078534,
+      "lexical_macro": 0.7322916666666666,
+      "lexical_micro": 0.7298429319371728,
+      "n": 955,
+      "seed": 23
+    },
+    {
+      "classes": 400,
+      "contextual_fit_seconds": 26.202685298005235,
+      "contextual_macro": 0.2729166666666667,
+      "contextual_micro": 0.26867219917012447,
+      "lexical_macro": 0.7266666666666666,
+      "lexical_micro": 0.7313278008298755,
+      "n": 964,
+      "seed": 29
+    }
+  ],
+  "source_bytes": 1514016,
+  "source_sha256": "b889c4b6866d0750b89bde4ef13a20cd920cb7da4ba83262106d43a38c62b77d",
+  "status": "TRAIN_ONLY_H1_SCREEN",
+  "threads": 1,
+  "tokenizer_plus_encoder_seconds": 91.10454241705884,
+  "torch": "2.6.0+cpu",
+  "transformers": "4.46.3"
+}

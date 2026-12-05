@@ -1,0 +1,108 @@
+{
+  "scope": "validation-only model-output feasibility probes; no H1/test scoring",
+  "validation_subset": "the first three examples in validation_smoke3.jsonl",
+  "flan_t5_small": {
+    "revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+    "registered_prompt_run": {
+      "valid_json_outputs": 0,
+      "total_fact_outputs": 20,
+      "wall_seconds": 9.69182998699398,
+      "facts_per_second": 2.0635937719542277,
+      "peak_rss_bytes": 697233408,
+      "output_file": "validation_smoke3_run/predictions.jsonl"
+    },
+    "alternative_prompt_probe": {
+      "sentence": "Gimida is the capital city of Zotiqe.",
+      "formulations_and_outputs": [
+        {
+          "prompt": "Extract the relation from this sentence as subject|relation|object. Sentence: Gimida is the capital city of Zotiqe. Answer:",
+          "output": "city, Zotiqe"
+        },
+        {
+          "prompt": "Identify the relation triplet in this sentence. Use one label: parent_of, capital_of, works_for, located_in. Sentence: Gimida is the capital city of Zotiqe. Triplet:",
+          "output": "Zotiqe is capital of Gimida"
+        },
+        {
+          "prompt": "Convert the sentence to a triple. Text: Gimida is the capital city of Zotiqe. Triple:",
+          "output": "Gimida CAPITAL Zotiqe"
+        },
+        {
+          "prompt": "Extract the fact. Sentence: Gimida is the capital city of Zotiqe. Answer in the form (subject, relation, object):",
+          "output": "a city"
+        }
+      ]
+    }
+  },
+  "flan_t5_base": {
+    "revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+    "license": "apache-2.0",
+    "advertised_model_safetensors_bytes": 990345061,
+    "prompt_probe": [
+      {
+        "sentence": "Gimida is the capital city of Zotiqe.",
+        "output": "Zotiqe's capital city is Gimida"
+      },
+      {
+        "sentence": "Gimida is the capital city of Webeqo.",
+        "output": "Webeqo WORKS_for"
+      },
+      {
+        "sentence": "Gimida is the parent of Duxigu.",
+        "output": "Duxigu WORKS FOR Gimida"
+      },
+      {
+        "sentence": "Duxigu is the capital of Webeqo.",
+        "output": "Webeqo WORKS_for"
+      }
+    ],
+    "note": "These were unregistered validation-only prompt probes, not a metric run; they are archived to prevent reuse as confirmatory results."
+  },
+  "rebel_large": {
+    "revision": "44eb6cb4585df284ce6c4d6a7013f83fe473c052",
+    "license": "cc-by-nc-sa-4.0",
+    "advertised_model_safetensors_bytes": 1625455696,
+    "validation_only_outputs": [
+      {
+        "relation": "capital_of",
+        "sentence": "Gimida is the capital city of Zotiqe.",
+        "output": "<s><triplet> Gimida <subj> Zotiqe <obj> capital of <triplet> Zotiqe <subj> Gimida <obj> capital</s>"
+      },
+      {
+        "relation": "capital_of",
+        "sentence": "Gimida is the capital city of Webeqo.",
+        "output": "<s><triplet> Gimida <subj> Webeqo <obj> located in the administrative territorial entity <triplet> Webeqo <subj> Gimida <obj> capital</s>"
+      },
+      {
+        "relation": "parent_of",
+        "sentence": "Gimida is the parent of Duxigu.",
+        "output": "<s><triplet> Gimida <subj> Duxigu <obj> child <triplet> Duxigu <subj> Gimida <obj> father</s>"
+      },
+      {
+        "relation": "capital_of",
+        "sentence": "Duxigu is the capital of Webeqo.",
+        "output": "<s><triplet> Duxigu <subj> Webeqo <obj> located in the administrative territorial entity <triplet> Webeqo <subj> Duxigu <obj> capital</s>"
+      },
+      {
+        "relation": "located_in",
+        "sentence": "Lumica is located in Gejequ.",
+        "output": "<s><triplet> Lumica <subj> Gejequ <obj> located in the administrative territorial entity</s>"
+      },
+      {
+        "relation": "works_for",
+        "sentence": "Gimida works for Zotiqe.",
+        "output": "<s><triplet> Gimida <subj> Zotiqe <obj> employer</s>"
+      }
+    ],
+    "structured_probe_run": {
+      "n_sentences": 20,
+      "wall_seconds": 31.492973855005403,
+      "sentences_per_second": 0.6350622869748853,
+      "peak_rss_bytes": 1993756672,
+      "torch": "2.6.0+cpu",
+      "transformers": "4.46.3",
+      "threads": 1,
+      "backend": "PyTorch CPU",
+      "raw_archive": "rebel_validation_probe.json"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "registered_commit": "7692b5615631c8256cbe2028eb4da1ae487e31b7",
+  "orchestration_order_seed": 20261209,
+  "worker_order": [
+    {
+      "method": "marker",
+      "command": [
+        "/workspace/legacy-architecture-revival/.venv-r7/bin/python",
+        "/workspace/legacy-architecture-revival/experiments/babi_task19/h3_confirm.py",
+        "--worker",
+        "marker",
+        "--run",
+        "results/babi_task19_h3_rgcn_20261204_r1/workers/marker"
+      ],
+      "stdout": "{\n  \"method\": \"marker\",\n  \"n\": 1000,\n  \"accuracy\": 1.0,\n  \"parse_seconds\": 0.009063627672730945,\n  \"peak_rss_kib\": 36916\n}"
+    },
+    {
+      "method": "rgcn",
+      "command": [
+        "/workspace/legacy-architecture-revival/.venv-r7/bin/python",
+        "/workspace/legacy-architecture-revival/experiments/babi_task19/h3_confirm.py",
+        "--worker",
+        "rgcn",
+        "--run",
+        "results/babi_task19_h3_rgcn_20261204_r1/workers/rgcn"
+      ],
+      "stdout": "{\n  \"method\": \"rgcn\",\n  \"n\": 1000,\n  \"accuracy\": 1.0,\n  \"parse_seconds\": 0.008297393964312505,\n  \"peak_rss_kib\": 238456\n}"
+    },
+    {
+      "method": "bfs",
+      "command": [
+        "/workspace/legacy-architecture-revival/.venv-r7/bin/python",
+        "/workspace/legacy-architecture-revival/experiments/babi_task19/h3_confirm.py",
+        "--worker",
+        "bfs",
+        "--run",
+        "results/babi_task19_h3_rgcn_20261204_r1/workers/bfs"
+      ],
+      "stdout": "{\n  \"method\": \"bfs\",\n  \"n\": 1000,\n  \"accuracy\": 1.0,\n  \"parse_seconds\": 0.013046147680142894,\n  \"peak_rss_kib\": 36396\n}"
+    }
+  ],
+  "runner_sha256": "cbd42707aa73d043ef754bc124d746fe5b8916cc891dde269a26a5d59a37035f",
+  "checkpoint_sha256": "ca0e7cca6172c612b86fd6c0b2df0f7750391c8bd8dd85875cb84522d709d9aa",
+  "labels_sha256": "a42a754dbb0fd3dc23ab8b3bf5fcd7beebcdf62ff9d805d64228c2fa7d1c593d",
+  "checkpoint_path": "results/babi_task19_rgcn_adequacy_20261204_r3/rgcn_seed11.pt",
+  "source_archive_sha256": "0364ebde659f14d11bc21744516c5ec49d3d06cb692733f66680771244998898",
+  "test_member": "post-access; see worker digests",
+  "test_member_previously_unopened": true
+}

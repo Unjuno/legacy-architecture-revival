@@ -1,0 +1,52 @@
+{
+  "correctness": "QUERY_AUDIT_PASS",
+  "cells": 50,
+  "query_cases_per_cell": 100,
+  "method_cell_records": 300,
+  "query_output_rows": 30000,
+  "bounded_overflow_lost_query_cases_with_all_proofs_cut_by_ignored_rows": 1537,
+  "full_capacity_paired_operation_totals": {
+    "marker_phase_bank": {
+      "index_probes": 24330,
+      "bucket_rows_visited": 50190,
+      "partial_extensions": 50190,
+      "proofs": 1556
+    },
+    "indexed_relational": {
+      "index_probes": 24330,
+      "bucket_rows_visited": 50190,
+      "partial_extensions": 50190,
+      "proofs": 1556
+    }
+  },
+  "full_capacity_timing_ratios_marker_over_indexed_relational": {
+    "median_query_batch_seconds": {
+      "mean_cell_ratio": 0.9886443090204686,
+      "median_cell_ratio": 1.0044243507398283,
+      "seed_cluster_bootstrap_95_ci_exploratory": [
+        0.9704034391016713,
+        1.006885178939266
+      ]
+    },
+    "load_build_query_seconds": {
+      "mean_cell_ratio": 1.0621003740283983,
+      "median_cell_ratio": 1.0309937103853715,
+      "seed_cluster_bootstrap_95_ci_exploratory": [
+        1.0435684814896877,
+        1.0806273860498075
+      ]
+    },
+    "peak_rss_kib": {
+      "mean_cell_ratio": 1.0002914962001952,
+      "median_cell_ratio": 1.0,
+      "seed_cluster_bootstrap_95_ci_exploratory": [
+        0.9998031494291707,
+        1.0007020452492625
+      ]
+    }
+  },
+  "efficiency_status": "UNCERTAIN_EXPLORATORY",
+  "why": "Query-batch interval overlaps 1; operation counts tie exactly; peak RSS interval includes 1; load/build/first-query path is slower for the marker worker. The resampling method was specified after inspecting timing aggregates, so intervals are exploratory and cannot satisfy a confirmatory pass gate.",
+  "claim_boundary": "Synthetic single-host data-structure comparison only. This is not source-faithful SHRUTI k2, a CM-5 result, H1, H2, or broad H3 evidence.",
+  "bootstrap_method": "Five seed clusters resampled with replacement; mean of 10 paired cell ratios within each seed; 20,000 replicates; Python random.Random(20261204); percentile order statistics 499 and 19,499, zero based. Exploratory post-run amendment."
+}

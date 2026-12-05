@@ -1,0 +1,10 @@
+{
+  "contextual_independent_replay": "NOT_RUN",
+  "dataset_sha256": "8e9e58a05d559be773cbe18a8d4a16ba17e6d397663f9f05a056f894a94b92c1",
+  "episodes": 30,
+  "runner_sha256": "fb145a5e8896bdf736c17226f12b35db202bd38ffb1de4bb8484a16762246b80",
+  "source_instances": 885,
+  "split": "train",
+  "status": "PASS_TRAIN_INPUT_AND_LEXICAL_AUDIT",
+  "train_only_accuracy": 0.4053333333333332
+}

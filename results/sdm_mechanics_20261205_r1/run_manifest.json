@@ -1,0 +1,1398 @@
+{
+  "status": "RAW_SCREEN_COMPLETE_PENDING_INDEPENDENT_AUDIT",
+  "confirmatory": false,
+  "mechanics_only": true,
+  "episode_seeds": [
+    2026120501,
+    2026120502,
+    2026120503,
+    2026120504,
+    2026120505
+  ],
+  "address_seeds": [
+    31,
+    37,
+    41
+  ],
+  "loads": [
+    32,
+    128,
+    512
+  ],
+  "radii": [
+    18,
+    22,
+    26
+  ],
+  "flips": [
+    0,
+    4,
+    8,
+    16
+  ],
+  "M": 8192,
+  "key_bits": 64,
+  "value_bits": 256,
+  "counter_limit": 32767,
+  "num_predictions": 120960,
+  "resource_rows": [
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 31,
+      "load": 32,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 2.84375
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 31,
+      "load": 32,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 67.71875
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 31,
+      "load": 32,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 681.5
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 37,
+      "load": 32,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 2.25
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 37,
+      "load": 32,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 67.15625
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 37,
+      "load": 32,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 685.21875
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 41,
+      "load": 32,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 2.3125
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 41,
+      "load": 32,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 67.0
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 41,
+      "load": 32,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 692.3125
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 31,
+      "load": 128,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 2.3515625
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 31,
+      "load": 128,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 68.8671875
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 31,
+      "load": 128,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 691.6953125
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 37,
+      "load": 128,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 2.34375
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 37,
+      "load": 128,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 69.140625
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 37,
+      "load": 128,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 692.4765625
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 41,
+      "load": 128,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 2.3046875
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 41,
+      "load": 128,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 67.8828125
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 41,
+      "load": 128,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 686.7734375
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 31,
+      "load": 512,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 2.435546875
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 31,
+      "load": 512,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 68.4765625
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 31,
+      "load": 512,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 692.1328125
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 37,
+      "load": 512,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 2.5078125
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 37,
+      "load": 512,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 69.07421875
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 37,
+      "load": 512,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 692.6875
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 41,
+      "load": 512,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 2.560546875
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 41,
+      "load": 512,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 68.931640625
+    },
+    {
+      "episode_seed": 2026120501,
+      "address_seed": 41,
+      "load": 512,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 690.087890625
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 31,
+      "load": 32,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 1.90625
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 31,
+      "load": 32,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 69.125
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 31,
+      "load": 32,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 695.21875
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 37,
+      "load": 32,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 2.75
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 37,
+      "load": 32,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 70.34375
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 37,
+      "load": 32,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 698.28125
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 41,
+      "load": 32,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 1.90625
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 41,
+      "load": 32,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 66.9375
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 41,
+      "load": 32,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 684.59375
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 31,
+      "load": 128,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 2.40625
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 31,
+      "load": 128,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 69.6796875
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 31,
+      "load": 128,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 691.2734375
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 37,
+      "load": 128,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 2.6875
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 37,
+      "load": 128,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 69.40625
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 37,
+      "load": 128,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 687.71875
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 41,
+      "load": 128,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 2.4140625
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 41,
+      "load": 128,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 69.0703125
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 41,
+      "load": 128,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 693.375
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 31,
+      "load": 512,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 2.568359375
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 31,
+      "load": 512,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 68.69921875
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 31,
+      "load": 512,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 691.4609375
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 37,
+      "load": 512,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 2.607421875
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 37,
+      "load": 512,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 68.779296875
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 37,
+      "load": 512,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 690.876953125
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 41,
+      "load": 512,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 2.546875
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 41,
+      "load": 512,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 69.109375
+    },
+    {
+      "episode_seed": 2026120502,
+      "address_seed": 41,
+      "load": 512,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 689.8203125
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 31,
+      "load": 32,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 2.78125
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 31,
+      "load": 32,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 68.125
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 31,
+      "load": 32,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 688.96875
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 37,
+      "load": 32,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 2.90625
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 37,
+      "load": 32,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 70.4375
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 37,
+      "load": 32,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 693.75
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 41,
+      "load": 32,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 2.40625
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 41,
+      "load": 32,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 69.65625
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 41,
+      "load": 32,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 688.84375
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 31,
+      "load": 128,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 2.640625
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 31,
+      "load": 128,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 68.25
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 31,
+      "load": 128,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 685.3203125
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 37,
+      "load": 128,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 2.4375
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 37,
+      "load": 128,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 67.5078125
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 37,
+      "load": 128,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 686.015625
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 41,
+      "load": 128,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 2.6796875
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 41,
+      "load": 128,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 69.6484375
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 41,
+      "load": 128,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 691.09375
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 31,
+      "load": 512,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 2.51171875
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 31,
+      "load": 512,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 68.912109375
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 31,
+      "load": 512,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 690.568359375
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 37,
+      "load": 512,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 2.51953125
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 37,
+      "load": 512,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 68.451171875
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 37,
+      "load": 512,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 690.333984375
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 41,
+      "load": 512,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 2.5703125
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 41,
+      "load": 512,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 69.3046875
+    },
+    {
+      "episode_seed": 2026120503,
+      "address_seed": 41,
+      "load": 512,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 690.40625
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 31,
+      "load": 32,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 1.5625
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 31,
+      "load": 32,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 69.5
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 31,
+      "load": 32,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 692.59375
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 37,
+      "load": 32,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 2.59375
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 37,
+      "load": 32,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 66.5625
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 37,
+      "load": 32,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 690.6875
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 41,
+      "load": 32,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 2.4375
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 41,
+      "load": 32,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 68.34375
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 41,
+      "load": 32,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 688.59375
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 31,
+      "load": 128,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 2.453125
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 31,
+      "load": 128,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 70.828125
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 31,
+      "load": 128,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 691.390625
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 37,
+      "load": 128,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 2.9296875
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 37,
+      "load": 128,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 70.15625
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 37,
+      "load": 128,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 691.4765625
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 41,
+      "load": 128,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 2.296875
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 41,
+      "load": 128,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 69.359375
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 41,
+      "load": 128,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 689.1953125
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 31,
+      "load": 512,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 2.5078125
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 31,
+      "load": 512,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 68.8359375
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 31,
+      "load": 512,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 690.0546875
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 37,
+      "load": 512,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 2.505859375
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 37,
+      "load": 512,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 69.6484375
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 37,
+      "load": 512,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 691.68359375
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 41,
+      "load": 512,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 2.611328125
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 41,
+      "load": 512,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 69.345703125
+    },
+    {
+      "episode_seed": 2026120504,
+      "address_seed": 41,
+      "load": 512,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 691.015625
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 31,
+      "load": 32,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 2.4375
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 31,
+      "load": 32,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 68.84375
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 31,
+      "load": 32,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 685.59375
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 37,
+      "load": 32,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 2.75
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 37,
+      "load": 32,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 68.40625
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 37,
+      "load": 32,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 695.875
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 41,
+      "load": 32,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 2.75
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 41,
+      "load": 32,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 68.5625
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 41,
+      "load": 32,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 1280,
+      "mean_write_active": 692.4375
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 31,
+      "load": 128,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 2.546875
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 31,
+      "load": 128,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 69.7265625
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 31,
+      "load": 128,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 691.421875
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 37,
+      "load": 128,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 2.7890625
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 37,
+      "load": 128,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 69.1328125
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 37,
+      "load": 128,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 688.703125
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 41,
+      "load": 128,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 2.7109375
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 41,
+      "load": 128,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 69.421875
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 41,
+      "load": 128,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 5120,
+      "mean_write_active": 691.6796875
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 31,
+      "load": 512,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 2.470703125
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 31,
+      "load": 512,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 68.353515625
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 31,
+      "load": 512,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 687.673828125
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 37,
+      "load": 512,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 2.517578125
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 37,
+      "load": 512,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 68.64453125
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 37,
+      "load": 512,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 687.208984375
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 41,
+      "load": 512,
+      "radius": 18,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 2.56640625
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 41,
+      "load": 512,
+      "radius": 22,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 69.556640625
+    },
+    {
+      "episode_seed": 2026120505,
+      "address_seed": 41,
+      "load": 512,
+      "radius": 26,
+      "counter_bytes": 4194304,
+      "address_bytes_bitpacked": 65536,
+      "key_value_bytes_bitpacked": 20480,
+      "mean_write_active": 690.544921875
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "threads": 1
+  },
+  "runner_sha256": "1d593edfebdda406ab55c3f43df6ec91b01ce292d805c34a57b4e602e9150c8c"
+}

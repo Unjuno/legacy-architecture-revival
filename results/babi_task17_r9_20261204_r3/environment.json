@@ -1,0 +1,42 @@
+{
+  "affinity_cpus": 5,
+  "batch_sizes": {
+    "fact_sentences_per_story": 2,
+    "questions_per_story": 8
+  },
+  "clock_control": "not set",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "device": "cpu",
+  "logical_cpus": 5,
+  "mkldnn": true,
+  "model": "distilbert/distilbert-base-uncased",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "precision": "float32",
+  "python": "3.12.14",
+  "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+  "runtime_order_seed": 20261206,
+  "runtime_probe_order": [
+    "B",
+    "A",
+    "C"
+  ],
+  "runtime_probe_repetitions": 50,
+  "seed_values": [
+    17,
+    23,
+    41
+  ],
+  "threads": 1,
+  "torch": "2.10.0+cpu",
+  "training": {
+    "augmentation": false,
+    "batch_size": 32,
+    "epochs": 100,
+    "head": "torch.nn.Linear on first-token contextual embedding",
+    "learning_rate": 0.01,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01
+  },
+  "transformers": "4.57.1",
+  "warmups_per_story": 1
+}

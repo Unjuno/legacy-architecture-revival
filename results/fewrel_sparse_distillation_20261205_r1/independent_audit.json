@@ -1,0 +1,56 @@
+{
+  "H2_decision": "FAIL",
+  "H2_failure_basis": "accuracy noninferiority upper 95% bound is below -1 pp",
+  "accuracy": {
+    "student_distilled": 0.3670840787119857,
+    "student_hard": 0.45098389982110915,
+    "teacher_deployment_eval_batches": 0.4991055456171735
+  },
+  "audit": "PASS_ONLINE_REPLAY_WITH_RAW_BATCH_CONTEXT_DIVERGENCE",
+  "elapsed_seconds": 161.8941750709928,
+  "fit_validity": true,
+  "fold_assignments": "PASS",
+  "heldout_predictions": {
+    "student_distilled": true,
+    "student_hard": true,
+    "teacher_offline_train_output_matches_online": false,
+    "teacher_online_vs_cold_worker": true
+  },
+  "rss_measurement_status": "INVALID_INHERITED_RUSAGE_SELF_HIGHWATER; identical values in independent children contradicted observed worker RSS; excluded from H2 decision",
+  "serialized_bytes": {
+    "student_distilled_plus_metadata": 7855322,
+    "teacher_model_plus_head_plus_metadata": 23617532
+  },
+  "split_ids_and_exclusions": "PASS",
+  "student_minus_teacher": {
+    "ci95": [
+      -0.14275491949910551,
+      -0.12128801431127012
+    ],
+    "draws": 10000,
+    "mean": -0.13202146690518785,
+    "seed": 25012026,
+    "unit": "relation-stratified source instance"
+  },
+  "teacher_accuracy_deployment_eval_batches": 0.4991055456171735,
+  "teacher_accuracy_raw_mixed_train_eval_batches": 0.5021466905187836,
+  "teacher_online_minus_raw_prediction_count": 214,
+  "teacher_over_student_cold_path_speed_ratio": {
+    "bootstrap_clusters": 5,
+    "ci95": [
+      25.571909166135125,
+      26.993984575379773
+    ],
+    "draws": 10000,
+    "mean": 26.26160648486673,
+    "paired_run_ratios": [
+      26.085202763925587,
+      25.006841852341978,
+      27.37696753441639,
+      26.082476719753586,
+      26.75654355389611
+    ],
+    "seed": 25012027
+  },
+  "verifier_sha256": "61e83ad7cdfd5207432d8157e6957878948f0b87db3ca3ba658ea98c1360573b"
+}

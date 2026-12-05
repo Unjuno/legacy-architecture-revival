@@ -1,0 +1,60 @@
+{
+  "development_stories": 25,
+  "fact_rows": 300,
+  "fit_and_inference_wall_seconds": 17.035227820990258,
+  "metrics": {
+    "canonical": {
+      "A": {
+        "accuracy": 0.775,
+        "correct": 465,
+        "total": 600
+      },
+      "B": {
+        "accuracy": 0.775,
+        "correct": 465,
+        "total": 600
+      },
+      "C": {
+        "accuracy": 0.775,
+        "correct": 465,
+        "total": 600
+      },
+      "O": {
+        "accuracy": 0.775,
+        "correct": 465,
+        "total": 600
+      }
+    },
+    "paraphrase": {
+      "A": {
+        "accuracy": 0.475,
+        "correct": 285,
+        "total": 600
+      },
+      "B": {
+        "accuracy": 0.5916666666666667,
+        "correct": 355,
+        "total": 600
+      },
+      "C": {
+        "accuracy": 0.69,
+        "correct": 414,
+        "total": 600
+      },
+      "O": {
+        "accuracy": 0.775,
+        "correct": 465,
+        "total": 600
+      }
+    }
+  },
+  "query_rows": 4800,
+  "scope": "synthetic positional relation extraction and fixed graph closure; no H3 or historical-cause claim",
+  "seeds": [
+    17,
+    23,
+    41
+  ],
+  "status": "PREDICTIONS_GENERATED_PENDING_INDEPENDENT_VERIFICATION",
+  "train_stories": 100
+}

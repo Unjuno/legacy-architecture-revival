@@ -1,0 +1,21 @@
+{
+  "protocol_commit": "9f10beb",
+  "script_sha256": "2e9e669d2e8b0eb70c495c8289c100b79b0f99e744793d78e64cfa75f0d57060",
+  "c_source_sha256": "557da439a245e260c5be9ff679f5f848a73c40757134af4a3f0ef48f9f86456a",
+  "dataset_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "source_file_sha256": {
+    "train": "sha256:e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+    "validation": "sha256:204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+    "test": "sha256:5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+  },
+  "row_counts": {
+    "train": 36718,
+    "validation": 3760,
+    "test": 4358
+  },
+  "article_counts": {
+    "train": 600,
+    "validation": 60,
+    "test": 60
+  }
+}

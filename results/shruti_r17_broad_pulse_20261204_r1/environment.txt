@@ -1,0 +1,12 @@
+date_utc=2026-12-04
+python=3.12.14
+platform=Linux-6.18.64-x86_64-with-glibc2.41
+machine=x86_64
+processor=
+logical_cpu_count=5
+numeric_backend=Python standard library only
+threads=single process, no explicit thread pools
+manifest=experiments/shruti_cm5/r17_broad_pulse_manifest_v1.json
+runner_commit=50d11cf13d28179a759974175c4f15c80aca78d2
+runner_command=python experiments/shruti_cm5/r17_broad_pulse_runner.py --manifest experiments/shruti_cm5/r17_broad_pulse_manifest_v1.json --output results/shruti_r17_broad_pulse_20261204_r1/observed.jsonl
+verifier_command=python scripts/verify_shruti_r17.py --manifest experiments/shruti_cm5/r17_broad_pulse_manifest_v1.json --observed results/shruti_r17_broad_pulse_20261204_r1/observed.jsonl --report results/shruti_r17_broad_pulse_20261204_r1/audit.json

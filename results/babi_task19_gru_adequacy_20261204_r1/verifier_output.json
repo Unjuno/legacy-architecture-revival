@@ -1,0 +1,25 @@
+{
+  "audit": "PASS",
+  "errors": [],
+  "train_questions": 9000,
+  "validation_questions": 1000,
+  "test_member_opened_by_verifier": false,
+  "independent_validation_accuracy": {
+    "64_11": 0.113,
+    "64_22": 0.108,
+    "64_33": 0.117,
+    "128_11": 0.187,
+    "128_22": 0.107,
+    "128_33": 0.175,
+    "256_11": 0.224,
+    "256_22": 0.199,
+    "256_33": 0.207
+  },
+  "mean_accuracy_by_width": {
+    "64": 0.11266666666666668,
+    "128": 0.15633333333333332,
+    "256": 0.21
+  },
+  "selected_width": 256,
+  "decision": "COMPARATOR_ADEQUACY_FAIL"
+}
