@@ -19,3 +19,7 @@ Fit exactly 100 epochs with binary cross-entropy logits, Adam, learning rate 0.0
 ## Reproducibility and decision
 
 Save train/held-out row membership, per-query development predictions, weights, fit times, warnings, package/device versions, hashes, and an independent replay. All candidate-selection output is explicitly DEVELOPMENT_ONLY; no H3 result is produced. Only if adequate may a new H3 confirmation protocol be written and committed before generating any fresh confirmation data. The final H3 comparator must first pass its own locked adequacy gate and use a new confirmation seed, disjoint entity IDs, and one-time scoring. H3 remains separate from H1 and from historical-causation claims.
+
+## Verification correction 001
+
+Independent replay attempt 001 reproduced the saved held-out model predictions, then stopped on a verifier key error: the runner stores cluster summaries under adequacy_gate.cluster_summary, not within each per_seed query-accuracy object. The verifier is corrected to read the separate cluster-summary field. This correction does not change model fitting, data, membership, or metrics; a fresh replay is required.

@@ -78,8 +78,9 @@ def main():
     m=json.loads((Path(a.run_dir)/'metrics.json').read_text())
     if m['adequacy_gate']['pass']!=adequate or m['status']!=('DEVELOPMENT_ONLY_ADEQUACY_PASS' if adequate else 'DEVELOPMENT_ONLY_ADEQUACY_FAIL'):errors.append('gate_status')
     for s in per:
-        for key in per[s]:
-            if not np.isclose(per[s][key],m['adequacy_gate']['per_seed'][s][key],rtol=0,atol=1e-9):errors.append(f'metric:{s}:{key}')
+        if not np.isclose(per[s]['query_accuracy'],m['adequacy_gate']['per_seed'][s]['query_accuracy'],rtol=0,atol=1e-9):errors.append(f'metric:{s}:query_accuracy')
+        for key in ('cluster_accuracy_mean','cluster_accuracy_min'):
+            if not np.isclose(per[s][key],m['adequacy_gate']['cluster_summary'][s][key],rtol=0,atol=1e-9):errors.append(f'metric:{s}:{key}')
     report={'status':'PASS_INDEPENDENT_REPLAY' if not errors else 'FAIL_INDEPENDENT_REPLAY','errors':len(errors),'first_errors':errors[:40],
         'development_only':True,'adequacy_pass':adequate,'mean_query_accuracy':mean,'per_seed':per,
         'heldout_clusters':len(held),'confirmation_accessed':False,'train_sha256':sha(a.train)}
