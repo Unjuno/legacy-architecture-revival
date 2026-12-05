@@ -1,5 +1,9 @@
 # Legacy Architecture Revival
 
+## Current next experiment: R34
+
+R34 is preregistered as a narrow H3 test of whether a multi-process SHRUTI-CM5-inspired asynchronous event runtime can beat a single-process indexed forward-chaining baseline on the available CPU host. It has not run. The historical report supports the design motivation but exact fallback pseudocode and threshold were not recovered; R34 will not claim faithful CM-5 replication. See the [protocol](research/R34_SHRUTI_ASYNC_RUNTIME_PLAN.md) and [live status](research/STATUS.md). Overall objective remains active.
+
 **Can modern representation learning revive historically constrained, lightweight AI architectures?**
 
 An open research log investigating whether classical computational mechanisms were limited by the difficulty of acquiring useful representations, rather than by their execution algorithms alone.
