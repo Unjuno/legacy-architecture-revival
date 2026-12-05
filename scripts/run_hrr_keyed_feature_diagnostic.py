@@ -43,7 +43,7 @@ def main():
  tx,ty,tmeta=keyed_features(train);vx,vy,vmeta=keyed_features(val)
  assert np.all(np.diff(tx.indptr)==1) and np.all(np.diff(vx.indptr)==1)
  assert np.array_equal(tx.indices,ty) and np.array_equal(vx.indices,vy)
- clf=LogisticRegression(C=1.0,solver='lbfgs',max_iter=1000,random_state=11,multi_class='auto')
+ clf=LogisticRegression(C=1.0,solver='lbfgs',max_iter=1000,random_state=11)
  t=time.perf_counter();clf.fit(tx,ty);fit_s=time.perf_counter()-t
  # Load the already-viewed tuned MLP; do not refit or select any hyperparameters.
  mlp=load(args.mlp)
