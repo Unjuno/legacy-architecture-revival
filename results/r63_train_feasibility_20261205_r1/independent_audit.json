@@ -1,0 +1,70 @@
+{
+  "answers": {
+    "TRUE": 6000,
+    "UNKNOWN": 6000
+  },
+  "decision": "PASS_TRAIN_STRUCTURE",
+  "family_coverage": {
+    "fact": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "query": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "rule": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "first_errors": [],
+  "manifest_sha256": "75a88b4a41e7b672515121eb3ff3ef650b47e811f7b44317ad488e310f70289c",
+  "mismatches": 0,
+  "orientation_counts": {
+    "assigned_to": [
+      20000,
+      0
+    ],
+    "contains": [
+      20000,
+      0
+    ],
+    "derived_from": [
+      12000,
+      0
+    ],
+    "precedes": [
+      20000,
+      0
+    ]
+  },
+  "relation_counts": {
+    "assigned_to": 20000,
+    "contains": 20000,
+    "derived_from": 12000,
+    "precedes": 20000
+  },
+  "rows": 12000,
+  "sha256": "beab761d2aa45e2ed1cd9b361a35f18e9593f3dc1f39cc46cc54b5f208257ab0",
+  "unique_fact_ids": 72000,
+  "unique_theory_ids": 12000
+}

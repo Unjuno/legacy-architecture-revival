@@ -1,0 +1,46 @@
+# R63 controlled text-to-graph transfer screen
+
+Registered: 2026-12-05. Status: **PREFLIGHT IN PROGRESS; attempts 001 and 002 failed train-coverage gates.** R63 is a project-authored synthetic task; no third-party benchmark text or template is copied. The benchmark generator, manifests and derived data are released under CC0-1.0 (project decision), unless a repository-level license policy requires a more permissive compatible notice. No commercial API or external compute is used.
+
+## Goal and scope
+
+Test whether a modern offline sentence representation can improve extraction of typed directed relations into a fixed classical path executor, and whether the extracted representation can be compiled into a lightweight attention-free runtime. Unlike R61/R26, the end-to-end path begins with English-like statements and questions. The task deliberately remains bounded and does not establish open-domain language understanding or historical causation.
+
+The fresh task uses four project-authored relation types (`contains`, `precedes`, `assigned_to`, `derived_from`) and opaque randomized entity names. Each example contains six facts, one query, and exactly one two-premise typed relation-composition rule. The initial screen uses TRUE (a one-step derived relation) versus UNKNOWN (no derivation under open-world semantics); it does not claim FALSE detection. This scope tests one inference step only; multi-step composition and three-valued classification are deferred. At least 16 pre-reviewed surface templates per fact relation and 16 each for rules and queries are required. Templates are grouped into semantic lineages, with at least four distinct lineages in each split (train/development/confirmation); lexical lineages may not cross a split. Surface families for facts, rules and queries are assigned independently and crossed, not tied to one example index. Graph-generation seeds are also disjoint. R18/R19 template strings, R3's 72 mechanics-only surfaces, and bAbI test material are forbidden inputs. Query entity positions, distractor order, the three frozen rule schemas, and answer class are crossed and recorded. Proof depth is 1 for TRUE and 0 for UNKNOWN.
+
+## H/T/D/C/U
+
+### H1 — representation change, fixed executor
+
+- **H:** On held-out paraphrase lineages, a frozen local MiniLM encoder with a train-fitted linear relation/argument-order head, followed by a fixed typed graph/path executor, improves answer accuracy over a frozen high-coverage cue parser A while the executor itself is identical.
+- **T:** Generate training only, fit at least 3 fixed seeds, measure exact edge extraction (relation and direction jointly), query parse accuracy, and final answer accuracy. Compare A, sparse TF-IDF/logistic F, MiniLM B, and gold structure O. Audit every text/edge/query/answer against an independently regenerated graph. No dev/confirmation output until the train-only gate is passed and a separate protocol amendment freezes sample sizes.
+- **D:** Feasibility advances only with ≥10,000 training fact sentences, ≥4,000 distinct graph clusters, ≥1,000 examples per relation, both orientations ≥20% per relation, both answer/depth strata ≥500 queries, 100% generator/verifier agreement, exact template-lineage disjointness, and cue parser A below 90% on a predeclared held-out-lineage synthetic mechanics sample. This is only a scope gate, not H1. The current generator remains under review and must not be run until the manifest, renderer and independent verifier pass the pre-generation freeze checklist. Confirmatory H1 (to be frozen in a dated amendment before development): B−A ≥3 percentage points, paired graph-cluster bootstrap 95% CI lower bound >0, edge macro-F1 ≥0.85, answer accuracy ≥0.90, and O=100%.
+- **C:** MiniLM may exploit predicate names or regularities; generated English is narrow; encoder pretraining overlap is unknown; graph generation may create shortcuts.
+- **U:** No human-authored evaluation, world knowledge, discourse coreference, or causal claim.
+
+### H2 — transfer to light runtime
+
+- **H:** A compile-time phrase/slot classifier or sparse compiled extractor plus the same classical executor retains teacher B answer quality within 1 pp and uses ≥2× faster batch-one complete-path inference, with model bytes and peak RSS no greater than B's route.
+- **T:** After B passes development adequacy, fit a shallow rule/finite phrase map C using training data only. Measure raw text to answer for B and C, including tokenization, feature extraction/classification, graph construction, execution, and decode. Record offline extraction, fitting, compilation and persisted artifact sizes separately. No external model at runtime.
+- **D:** PASS only if the 95% CI upper bound of B−C answer accuracy is ≤1 pp, the lower 95% speedup bound is ≥2×, and C artifact bytes and peak RSS are each ≤ the B route. FAIL if adequacy misses or either efficiency bound is decisively below threshold; otherwise UNCERTAIN.
+- **C:** Teacher errors propagate; a finite grammar may favor compilation; framework/startup/backend effects may dominate.
+- **U:** Transfer is only to this registered finite domain; lifecycle cost is reported separately.
+
+### H3 — classical execution versus a light neural baseline
+
+- **H:** Given identical gold graph/query structures, the fixed classical typed-path/marker executor is noninferior in quality and ≥2× faster end to end than an adequately trained width-64 R-GCN and a parameter-matched MLP where the MLP can consume the same fixed serialization.
+- **T:** Separate gold-input route from text-extraction route. On identical graph/query cases, run classical marker/path executor, BFS, R-GCN, and MLP. H3 excludes parsing only by design, but must include the same graph construction/serialization boundary for all methods and report setup separately. Require ≥3 seeds and paired graph-cluster bootstrap.
+- **D:** Classical must be within 1 pp of the best adequate baseline; lower 95% speedup CI ≥2×; learned bytes and peak RSS no greater than the compared neural route. If neural baseline is <95% mean or <90% per seed on development, H3 is NOT_RUN for that comparator.
+- **C:** Python implementation versus dense framework cost can explain the gap; BFS may dominate marker passing; graph size and backend matter.
+- **U:** One host, CPU, finite synthetic tasks. No architecture-family or historical-cause conclusion.
+
+## Resource and reproducibility limits
+
+Use the local pinned MiniLM ONNX asset already used in R18 (`all-MiniLM-L6-v2`, revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`, Apache-2.0) and CPU ONNX Runtime. First inspect `nproc`, RAM, disk and environment; maximum 3 threads per process, batch size 1 for serving measurements, no GPU requirement. Report all parser/tokenizer/encoder/executor costs, artifact bytes, peak worker RSS, software/backend versions, CPU model/governor if available, and clock conditions. Energy is NOT_MEASURED without a physical meter.
+
+Raw generated data, split manifests, scripts, seed list, all failed runs and independent audits go to `results/r63_*`; never overwrite. `research/STATUS.md`, `research/AGENDA.md`, and README must record the result, limitations and next step. Do not add a test run or alter thresholds until the train feasibility gate and separate development preregistration are committed. Do not mark the overall project complete from an individual R63 result.
+
+## Pre-data semantic review
+
+Every relation sentence must have one unambiguous directed edge; rule sentences must preserve variable identity and direction; question templates must specify endpoint order. Two reviewers (project maintainers) must inspect all template families before any data generation. The independent verifier must use separately implemented rendering and graph/oracle logic. Any semantic change after data generation requires a superseding version and fresh seed namespaces.
+
