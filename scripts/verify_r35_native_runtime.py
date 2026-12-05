@@ -176,7 +176,8 @@ def main() -> None:
             for workers in WORKERS:
                 expected_cells.add(f"s{seed}_n{size}_d{depth}_{stratum}_w{workers}")
     expected_files = expected_inputs | {"cells.jsonl", "environment.json", "summary.json",
-                                        "build.json", "build.log", "native_runtime", "native_runtime.cpp"}
+                                        "build.json", "build.log", "native_runtime", "native_runtime.cpp",
+                                        "README.md", "analysis.json"}
     if set(manifest) != expected_files:
         failures.append("manifest_membership")
     build = json.loads((root / "build.json").read_text())

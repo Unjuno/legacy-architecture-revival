@@ -53,7 +53,7 @@ Do not rerun into the existing immutable archive; choose a new archive path for 
 - `build.json`, `build.log`, `environment.json`, `summary.json`.
 - `verification.json`: independent audit output.
 - `analysis.json`: registered decision and all 20,000 bootstrap draws for both endpoints.
-- `SHA256SUMS`: archive manifest.
+- `SHA256SUMS`: archive manifest for inputs, source, binary, cells, analysis, and README. `verification.json` is intentionally excluded because the verifier rewrites itself; its status is recorded in the report and can be regenerated.
 
 ## Limitations and next step
 
