@@ -1,8 +1,10 @@
 # Evidence register
 
-| [R58 FLDx2 candidate audit](../research/R58_FLDX2_CANDIDATE_AUDIT.md) | Author-controlled primary-paper, corpus/generator repository, license, and Hub metadata audit only | **ADVANCE_TO_TRAIN_ONLY_PREFLIGHT**: author corpus CC BY 4.0; 100k/5k/5k; formula/proof fields confirmed | No split file or model; two abbreviated search-preview rows have unknown split attribution and are excluded by R59. Synthetic logic language limits natural-text claims. H1/H2/H3 NOT_RUN.
+| [R59 FLDx2 train preflight](fldx2_train_preflight_20261205_r1/README.md) | Pinned author train shard only; 100,000 rows; two preview-matching rows excluded; validation/test unopened | **PREFLIGHT_FAIL; INDEPENDENT_AUDIT_PASS**: 5,776 bounded propositional rows vs 10,000 frozen minimum; null/delimiter/proof-list/fact-ID criteria all pass | Rejects the narrow R59 subset only. No model, prediction, H1/H2/H3, runtime, or historical-cause result. See [frozen protocol](../research/R59_FLDX2_TRAIN_PREFLIGHT_PLAN.md).
 
-| [R59 FLDx2 train preflight registration](../research/R59_FLDX2_TRAIN_PREFLIGHT_PLAN.md) | Pinned train shard only; fixed SHA/size; validation/test forbidden in this cycle | **PREREGISTERED / NOT_RUN** | Profiler and independent verifier committed before data access; no result or architecture claim yet.
+| [R60 FLDx2 safe-Horn scope preflight](../research/R60_FLDX2_HORN_SCOPE_PLAN.md) | Exact R59 train shard only; two preview-matching pairs excluded; validation/test forbidden | **PREREGISTERED / NOT_RUN** | Separate universal-Horn scope with independent parser and verifier; R59's FAIL is preserved.
+
+| [R58 FLDx2 candidate audit](../research/R58_FLDX2_CANDIDATE_AUDIT.md) | Author-controlled primary-paper, corpus/generator repository, license, and Hub metadata audit only | **ADVANCE_TO_TRAIN_ONLY_PREFLIGHT**: author corpus CC BY 4.0; 100k/5k/5k; formula/proof fields confirmed | Two abbreviated search-preview rows have unknown split attribution and are excluded by R59/R60. Synthetic logic language limits natural-text claims. H1/H2/H3 NOT_RUN.
 
 | [R57 HDC reproducibility audit](hdc_reproducibility_audit_20261205_r1/README.md) | Exact digits rerun; independent FewRel R22–R25 train replay; R30/R32 archive integrity only | **REPRODUCIBILITY AUDIT PASS** for the verifiers and archived manifests; preserves R23 H1 FAIL, R24 H1 train-screen PASS/H3 FAIL, R25 H2 FAIL | No complete HDC light-runtime advantage found; do not reopen R30/R32 one-time splits. Next priority: FAUSTUS-style proof-bearing semantic inference.
 

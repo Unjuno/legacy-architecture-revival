@@ -34,3 +34,7 @@ After R59, if and only if its fixed gate passes, preregister H3 adequacy and the
 ## Primary source
 
 Morishita, T., Morio, G., Yamaguchi, A., & Sogawa, Y. (2024). “Enhancing Reasoning Capabilities of LLMs via Principled Synthetic Logic Corpus.” NeurIPS 2024, §3 and Appendix D.1–D.4. [Proceedings PDF](https://proceedings.neurips.cc/paper_files/paper/2024/file/8678da90126aa58326b2fc0254b33a8c-Paper-Conference.pdf); [arXiv:2411.12498](https://arxiv.org/abs/2411.12498).
+
+## Execution record (2026-12-05)
+
+The runner and independent verifier were committed as `89e28b0` before the train shard was fetched. The downloaded shard matches the frozen 146,752,870-byte size and SHA-256. The profile read all 100,000 rows exactly once, excluded two preview-matching rows, and independently audited with zero mismatches. Core-field non-null rates, delimiter integrity, proof-list alignment and fact-ID alignment were all 100%. The bounded propositional subset contains 5,776 rows, below the preregistered 10,000-row minimum; each of its three labels exceeds 1,000. Final decision: **PREFLIGHT_FAIL**, for the fixed bounded-subset size criterion only. Full aggregate report and verifier output: [R59 archive](../results/fldx2_train_preflight_20261205_r1/README.md). Validation/test remain unopened; H1/H2/H3 remain NOT_RUN.
