@@ -24,6 +24,10 @@ These are independent hypotheses. A positive result for H1 does not establish H2
 
 ## Current program status (2026-12-05)
 
+The next registered candidate is bAbI Task 3 (three-supporting-fact QA), using only the archived CC BY 3.0 English train member for the first feasibility gate. Parser fixtures pass; train data have not yet been extracted/read. See the [R39 plan](research/R39_BABI_TASK03_CANDIDATE_AUDIT_PLAN.md). Validation/test remain closed.
+
+R38's pinned FOLIO train-only candidate audit is **PARKED_SOURCE_SCHEMA_AND_SYNTAX_GAP**: the release has FOL premise strings but no formal conclusion field, and the independent parser covers 97.88% of premise formulas. Its fully parsed premise-only Horn subset has 68 rows and does not meet the preregistered gates. No model was fitted; validation/test remain unopened. See the [R38 report](results/folio_candidate_audit_20261205_r1/README.md). This is a dataset feasibility result, not H1/H2/H3 evidence; the research program remains active.
+
 R31's pinned FIRE train-only preflight has been independently replayed and **parked**: its frozen single-label task gate found one multi-label ordered pair and one self relation. No model was run and dev/test remain unopened. The archive records a provisional negative-pair denominator caveat rather than treating it as a valid task statistic. Next work is a separately registered multilabel protocol or a new data candidate; the overall goal remains active. See [R31 report](results/fire_train_preflight_20261205_r1/README.md).
 
 R33 audited the pinned CodRED training index and parked this dataset as a current marker-passing candidate: its rows point to document IDs rather than containing released evidence paths, the author baseline depends on roughly 68.8 GB of external Wikipedia-derived dumps, and its predicates are not KODIAK links. No model or dev/test data were accessed. See [R33 audit](results/codred_marker_path_audit_20261205_r1/README.md). The next cycle will prioritize an accessible, rights-cleared task with explicit structured evidence matching a historical mechanism.

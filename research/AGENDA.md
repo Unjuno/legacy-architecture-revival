@@ -1,8 +1,12 @@
 # Research agenda
 
-## R38: FOLIO train-only logical-fragment candidate audit
+## R39: bAbI Task 3 train-only candidate audit — NOT_RUN
 
-R38 preregisters a train-only structural-coverage audit for the official FOLIO release: natural-language premises/conclusions paired with first-order formula annotations and True/False/Unknown labels. The official repository declares CC BY-SA 4.0; source is pinned and test remains unreleased. The audit will fetch only train after plan freeze, profile a constrained relational Horn fragment, and independently parse every formula. **NOT_RUN.** Full H/T/D/C/U, minimum coverage gates, and no-model/no-validation boundaries are in [R38 plan](R38_FOLIO_CANDIDATE_AUDIT_PLAN.md).
+Task 3 has a source-grounded three-fact query pattern and an already archived CC BY 3.0 source. Its exact English train member, parser, preregistered train-only feasibility gate and H/T/D/C/U are specified in [R39 plan](R39_BABI_TASK03_CANDIDATE_AUDIT_PLAN.md). Parser fixture check passes; the data member has not yet been extracted or read. Keep validation/test closed. If the candidate gate passes, write a separate H1/H2/H3 plan before any model fitting. Overall goal remains active.
+
+## R38: FOLIO logical-fragment candidate audit — parked
+
+The pinned CC BY-SA 4.0 train source contains 1,004 rows/340 story IDs and labels True 388, False 286, Unknown 330, but no `conclusion-FOL` field: `conclusion` is natural-language text. The independent strict parser covers 5,128/5,239 premise formulas (97.88%) and preserves 111 syntax failures; the completely parsed premise-only Horn subset has 68 rows (11 False, 32 True, 25 Unknown), below the preregistered coverage gates even without the missing formal targets. No model fit; validation/test unopened. **PARKED_SOURCE_SCHEMA_AND_SYNTAX_GAP.** This does not establish H1/H2/H3 or historical causes. See [R38 report](../results/folio_candidate_audit_20261205_r1/README.md), [profile](../results/folio_candidate_audit_20261205_r1/profile.json), and [plan](R38_FOLIO_CANDIDATE_AUDIT_PLAN.md). Next: identify a licensed candidate with a released target representation suitable for a fixed classical executor and complete-path comparison; keep the overall goal active.
 
 ## R37: CLUTRR marker-passing candidate — parked
 

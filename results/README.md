@@ -1,5 +1,7 @@
 # Evidence register
 
+| [R38 FOLIO candidate audit](folio_candidate_audit_20261205_r1/README.md) | Pinned official train-only release; 1,004 rows, 340 story groups; no validation/test access | **PARKED_SOURCE_SCHEMA_AND_SYNTAX_GAP**: the source has NL conclusions but no conclusion-FOL field; post-access adaptive parser covers 5,128/5,239 premise formulas (97.88%); exploratory 68-row premise-only Horn count | No model, H1/H2/H3, runtime comparison, or historical-cause claim. Raw train source retained under CC BY-SA 4.0 with attribution; see archive. |
+
 ## R34 registration
 
 The [R34 archive](shruti_async_runtime_20261205_r1/README.md) now reports the completed narrow H3 comparison: independent audit PASS on 120 cells/122,880 answers; speed gate **FAIL_NARROW_H3** (sequential/asynchronous ratio 0.06942, 95% CI 0.06784–0.07101) and sampled memory gate PASS. The [protocol](../research/R34_SHRUTI_ASYNC_RUNTIME_PLAN.md) and scripts remain available. This project-defined runtime does not reproduce CM-5 or test H1/H2/historical cause. The overall program remains active.

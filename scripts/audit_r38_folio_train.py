@@ -15,7 +15,7 @@ REL = "data/v0.0/folio-train.jsonl"
 URL = f"https://raw.githubusercontent.com/Yale-LILY/FOLIO/{COMMIT}/{REL}"
 
 # Tokenizer shared only for lexical boundaries; grammar/AST routines below are independent.
-TOKEN = re.compile(r"\s*(<->|<=>|->|=>|[∀∃¬~!∧&∨|=(),.]|[A-Za-z_][A-Za-z_0-9']*)")
+TOKEN = re.compile(r"\s*(<->|<=>|↔|->|=>|→|[∀∃¬~!∧&∨⊕^|=(),.]|[A-Za-z_][A-Za-z_0-9'+-]*|[0-9]+)")
 
 class ParseError(ValueError): pass
 
@@ -38,21 +38,27 @@ class RD:
         if self.pop()!=x: raise ParseError(f"expected {x}")
     def formula(self):
         if self.peek() in ("∀","∃"):
-            q=self.pop(); v=self.pop()
-            if not v or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9']*",v): raise ParseError("expected bound variable")
+            binders=[]
+            while self.peek() in ("∀","∃"):
+                q=self.pop(); v=self.pop()
+                if not v or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9'+-]*|[0-9]+",v): raise ParseError("expected bound variable")
+                binders.append((q,v))
             self.need("("); body=self.formula(); self.need(")")
-            return ("Q",q,v,body)
+            for q,v in reversed(binders): body=("Q",q,v,body)
+            return body
         left=self.disj()
-        if self.peek() in ("->","=>","<->","<=>"):
+        if self.peek() in ("->","=>","→","<->","<=>","↔"):
             op=self.pop(); right=self.formula(); return ("I",op,left,right)
         return left
     def disj(self):
-        xs=[self.conj()]
-        while self.peek() in ("∨","|"): self.pop(); xs.append(self.conj())
-        return xs[0] if len(xs)==1 else ("O",tuple(xs))
+        left=self.conj()
+        while self.peek() in ("∨","|","⊕"):
+            op=self.pop(); rhs=self.conj(); tag="X" if op=="⊕" else "O"
+            left=(tag,left[1]+(rhs,)) if left[0]==tag else (tag,(left,rhs))
+        return left
     def conj(self):
         xs=[self.unary()]
-        while self.peek() in ("∧","&"): self.pop(); xs.append(self.unary())
+        while self.peek() in ("∧","&","^"): self.pop(); xs.append(self.unary())
         return xs[0] if len(xs)==1 else ("A",tuple(xs))
     def unary(self):
         if self.peek() in ("¬","~","!"): self.pop(); return ("N",self.unary())
@@ -60,7 +66,7 @@ class RD:
         return self.atom()
     def atom(self):
         name=self.pop()
-        if not name or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9']*",name): raise ParseError("expected predicate/term")
+        if not name or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9'+-]*|[0-9]+",name): raise ParseError("expected predicate/term")
         if self.peek()=="(":
             self.pop(); args=[]
             if self.peek()!=")":
@@ -71,7 +77,7 @@ class RD:
         raise ParseError("bare term is not an atomic formula")
     def term(self):
         x=self.pop()
-        if not x or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9']*",x): raise ParseError("expected term")
+        if not x or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9'+-]*|[0-9]+",x): raise ParseError("expected term")
         return x
     def parse(self):
         x=self.formula()
@@ -79,7 +85,7 @@ class RD:
         return x
 
 # Parser 2: precedence-climbing Pratt parser, not sharing RD productions.
-PREC={"->":10,"=>":10,"<->":10,"<=>":10,"∨":20,"|":20,"∧":30,"&":30}
+PREC={"->":10,"=>":10,"→":10,"<->":10,"<=>":10,"↔":10,"∨":20,"|":20,"⊕":20,"∧":30,"&":30,"^":30}
 class Pratt:
     def __init__(self,t): self.t=t; self.i=0
     def peek(self): return self.t[self.i] if self.i<len(self.t) else None
@@ -89,14 +95,20 @@ class Pratt:
     def expr(self,minp=0):
         tok=self.take()
         if tok in ("∀","∃"):
-            var=self.take()
-            if not var or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9']*",var): raise ParseError("expected bound variable")
-            self.expect("("); left=("Q",tok,var,self.expr(0)); self.expect(")")
+            binders=[]
+            while True:
+                var=self.take()
+                if not var or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9'+-]*|[0-9]+",var): raise ParseError("expected bound variable")
+                binders.append((tok,var))
+                if self.peek() not in ("∀","∃"): break
+                tok=self.take()
+            self.expect("("); left=self.expr(0); self.expect(")")
+            for q,var in reversed(binders): left=("Q",q,var,left)
         elif tok in ("¬","~","!"):
             left=("N",self.expr(40))
         elif tok=="(":
             left=self.expr(0); self.expect(")")
-        elif tok and re.fullmatch(r"[A-Za-z_][A-Za-z_0-9']*",tok):
+        elif tok and re.fullmatch(r"[A-Za-z_][A-Za-z_0-9'+-]*|[0-9]+",tok):
             if self.peek()=="(":
                 self.take(); args=[]
                 if self.peek()!=")":
@@ -110,15 +122,16 @@ class Pratt:
         while self.peek() in PREC and PREC[self.peek()]>=minp:
             op=self.take(); p=PREC[op]
             # implication-like operators associate right; conjunction/disjunction left.
-            rhs=self.expr(p if op in ("->","=>","<->","<=>") else p+1)
-            tag="I" if p==10 else ("O" if p==20 else "A")
+            rhs=self.expr(p if op in ("->","=>","→","<->","<=>","↔") else p+1)
+            tag="I" if p==10 else ("X" if op=="⊕" else ("O" if p==20 else "A"))
             if tag=="I": left=(tag,op,left,rhs)
-            elif tag=="O": left=left[1]+(rhs,) if left[0]=="O" else ("O",(left,rhs))
-            else: left=left[1]+(rhs,) if left[0]=="A" else ("A",(left,rhs))
+            elif tag=="X": left=(tag,(left,rhs))
+            elif tag=="O": left=("O",left[1]+(rhs,)) if left[0]=="O" else ("O",(left,rhs))
+            else: left=("A",left[1]+(rhs,)) if left[0]=="A" else ("A",(left,rhs))
         return left
     def term(self):
         x=self.take()
-        if not x or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9']*",x): raise ParseError("expected term")
+        if not x or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9'+-]*|[0-9]+",x): raise ParseError("expected term")
         return x
     def parse(self):
         x=self.expr()
@@ -146,7 +159,7 @@ def walk(x):
     elif x[0]=="Q": yield from walk(x[3])
     elif x[0] in ("I","E"): 
         if x[0]=="I": yield from walk(x[2]); yield from walk(x[3])
-    elif x[0] in ("A","O"):
+    elif x[0] in ("A","O","X"):
         for y in x[1]: yield from walk(y)
 
 def canonical(x): return json.dumps(x,ensure_ascii=False,separators=(",",":"))
@@ -158,7 +171,6 @@ def fixture_check():
         "x = y", "∀x (P(x) -> (Q(x) ∧ R(x)))", "P(a) & Q(b) | R(c)",
         "P(a) <-> Q(a)", "¬(P(a) ∨ Q(a))", "P(a) → Q(a)", "P(a) ⊕ Q(a)"
     ]
-    # Last case intentionally must fail closed in both parsers.
     for s in fixtures:
         a=b=None; ea=eb=None
         try: a=p1(s)
@@ -173,7 +185,7 @@ def fixture_check():
             try: fn(s)
             except ParseError: continue
             raise AssertionError(f"accepted malformed fixture: {s}")
-    return {"fixture_count":len(fixtures)+len(malformed),"valid_fixture_count":len(fixtures)-1,"unsupported_fixture_count":1,"malformed_fixture_count":len(malformed),"status":"PASS"}
+    return {"fixture_count":len(fixtures)+len(malformed),"valid_fixture_count":len(fixtures),"unsupported_fixture_count":0,"malformed_fixture_count":len(malformed),"status":"PASS"}
 
 def download(path:Path):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -186,33 +198,36 @@ def download(path:Path):
 
 def audit(src:Path,out:Path):
     fixture=fixture_check(); raw=src.read_bytes(); digest=hashlib.sha256(raw).hexdigest()
-    label_counts=Counter(); stories=set(); fragment=Counter(); errors=[]; pred=Counter(); arity=Counter(); ops=Counter(); n=0
+    label_counts=Counter(); stories=set(); fragment=Counter(); errors=[]; pred=Counter(); arity=Counter(); ops=Counter(); n=0; formula_count=0; parsed_count=0; ast_hashes=set()
     for line_no,line in enumerate(raw.decode("utf-8").splitlines(),1):
         try: row=json.loads(line)
         except Exception as e: errors.append({"line":line_no,"field":"JSON","error":str(e)}); continue
         n+=1
-        required=["premises-FOL","conclusion-FOL","label","story_id"]
+        required=["premises-FOL","conclusion","label","story_id"]
         if not all(k in row for k in required): errors.append({"line":line_no,"field":"schema","missing":[k for k in required if k not in row]}); continue
         label_counts[str(row["label"])]+=1; stories.add(str(row["story_id"]))
-        forms=[]
-        for field in ("premises-FOL","conclusion-FOL"):
+        forms=[]; row_error=False
+        for field in ("premises-FOL",):
             vals=row[field] if isinstance(row[field],list) else [row[field]]
             asts=[]
+            formula_count+=len(vals)
             for j,s in enumerate(vals):
                 try: a=p1(s); b=p2(s)
                 except ParseError as e:
-                    errors.append({"line":line_no,"field":field,"index":j,"error":str(e)}); continue
-                if a!=b: errors.append({"line":line_no,"field":field,"index":j,"error":"parser disagreement"}); continue
+                    msg=str(e); msg="unsupported token" if msg.startswith("unsupported token at char") else msg
+                    errors.append({"line":line_no,"field":field,"index":j,"error":msg}); row_error=True; continue
+                if a!=b: errors.append({"line":line_no,"field":field,"index":j,"error":"parser disagreement"}); row_error=True; continue
                 asts.append(a)
+                parsed_count+=1; ast_hashes.add(hashlib.sha256(canonical(a).encode()).hexdigest())
                 for node in walk(a):
                     if node[0]=="P": pred[node[1]]+=1; arity[str(len(node[2]))]+=1
-                    if node[0] in ("Q","N","I","A","O","E"): ops[node[0]]+=1
+                    if node[0] in ("Q","N","I","A","O","X","E"): ops[node[0]]+=1
             forms.extend(asts)
-        premise_count=len(row["premises-FOL"]) if isinstance(row["premises-FOL"],list) else 1
-        premise_asts=forms[:premise_count]; conclusion_asts=forms[premise_count:]
-        if premise_asts and conclusion_asts and all(is_horn_premise(x) for x in premise_asts) and all(atom_lit(x) for x in conclusion_asts): fragment[str(row["label"])]+=1
+        premise_asts=forms
+        # Conclusion FOL is absent in this official v0.0 file; do not infer a formal target from NL.
+        if not row_error and premise_asts and all(is_horn_premise(x) for x in premise_asts): fragment[str(row["label"])]+=1
     out.mkdir(parents=True,exist_ok=True)
-    result={"status":"PASS_AUDIT" if not errors else "FAIL_PARSE_OR_SCHEMA","source_url":URL,"source_commit":COMMIT,"source_path":REL,"source_sha256":digest,"jsonl_rows":n,"story_groups":len(stories),"label_counts":dict(label_counts),"horn_fragment_counts_by_label":dict(fragment),"horn_fragment_examples":sum(fragment.values()),"predicate_counts":dict(pred.most_common()),"arity_counts":dict(arity),"operator_node_counts":dict(ops),"error_count":len(errors),"errors":errors,"fixtures":fixture,"license":"CC BY-SA 4.0; preserve attribution and license notice","scope":"train only; no model fitting, validation, or test access"}
+    result={"status":"PASS_AUDIT" if not errors else "PARTIAL_PARSE","source_url":URL,"source_commit":COMMIT,"source_path":REL,"source_sha256":digest,"jsonl_rows":n,"story_groups":len(stories),"label_counts":dict(label_counts),"formula_count":formula_count,"parsed_formula_count":parsed_count,"formula_parse_coverage":parsed_count/formula_count if formula_count else None,"unique_parsed_ast_sha256_count":len(ast_hashes),"horn_premise_fragment_counts_by_label":dict(fragment),"horn_premise_fragment_examples":sum(fragment.values()),"predicate_counts":dict(pred.most_common()),"arity_counts":dict(arity),"operator_node_counts":dict(ops),"error_count":len(errors),"error_categories":dict(Counter(e["error"] for e in errors)),"errors":errors,"fixtures":fixture,"conclusion_fol_field_present":False,"license":"CC BY-SA 4.0; preserve attribution and license notice","scope":"train only; no model fitting, validation, or test access"}
     (out/"profile.json").write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n")
     (out/"SHA256SUMS").write_text(f"{digest}  source/folio-train.jsonl\n{hashlib.sha256((out/'profile.json').read_bytes()).hexdigest()}  profile.json\n")
     return result
