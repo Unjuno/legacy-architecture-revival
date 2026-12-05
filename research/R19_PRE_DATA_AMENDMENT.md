@@ -21,3 +21,7 @@ This correction was made before R19 input generation, model fitting, or evaluati
 ## Third pre-data clarification: validation query set
 
 The original plan specified the confirmatory graph seed/count but did not make the validation query set's size explicit. Before implementation/data, validation is fixed at five examples per class × path-shape stratum for each of graph seeds `[591,592,593]` (405 total). The confirmatory test remains ten examples per class × path-shape stratum for each of `[601,602,603,604,605]` (1,350 total). No candidate, threshold, test criterion, or test data changed.
+
+## Fourth pre-data clarification: bootstrap hierarchy
+
+The confirmatory H1 plan's term “hierarchical paired bootstrap” is made executable before code/data: 10,000 replicates with RNG seed `20261205`; resample classifier seed, then graph seed cluster, then query examples within each `(class, prefix-D, suffix-D, graph-seed)` stratum; compute the pooled paired B−A accuracy difference per replicate and the percentile 95% interval. The threshold and conclusion rule do not change.
