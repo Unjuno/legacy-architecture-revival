@@ -128,21 +128,25 @@ def answer_story(story: Story, extractor=lexical_event) -> tuple[list[dict], lis
         else: events.append(event)
     rows=[]
     for q in story.queries:
-        pred=execute(events,q)
+        # bAbI questions occur inside the story stream; facts after the query are unavailable.
+        visible=[e for e in events if e.line_id<q.line_id]
+        pred=execute(visible,q)
         rows.append({"story_id":story.story_id,"line_id":q.line_id,"question":q.question,"gold":q.answer,"predicted":pred,"correct":pred==q.answer,"support_ids":list(q.support_ids)})
     return rows,events,unparsed
 
 
 def fixture_check() -> dict:
     raw=("1 Mary picked up the apple.\n"
-         "2 Mary went to the office.\n"
-         "3 Mary went to the kitchen.\n"
-         "4 Mary dropped the apple.\n"
-         "5 Where was the apple before the kitchen?\toffice\t1 2 3\n")
+         "2 Mary went to the bathroom.\n"
+         "3 Mary went to the office.\n"
+         "4 Where was the apple before the office?\tbathroom\t1 2 3\n"
+         "5 Mary went to the kitchen.\n"
+         "6 Mary went to the office.\n"
+         "7 Where was the apple before the office?\tkitchen\t1 5 6\n")
     stories,errors=parse_stories(raw)
-    assert not errors and len(stories)==1 and len(stories[0].queries)==1
+    assert not errors and len(stories)==1 and len(stories[0].queries)==2
     rows,events,unparsed=answer_story(stories[0])
-    assert len(events)==4 and not unparsed and rows[0]['predicted']=='office' and rows[0]['correct']
+    assert len(events)==5 and not unparsed and [r['predicted'] for r in rows]==['bathroom','kitchen'] and all(r['correct'] for r in rows)
     # Query/object names are normalized, and dropped objects stop following their carrier.
     raw2=("1 John went to the bathroom.\n"
           "2 John picked up a football there.\n"
@@ -152,4 +156,4 @@ def fixture_check() -> dict:
           "6 Where was the football before the office?\toffice\t2 3 4\n")
     s2,e2=parse_stories(raw2); r2,_,u2=answer_story(s2[0])
     assert not e2 and not u2 and r2[0]['predicted']=='bathroom'
-    return {"status":"PASS","fixtures":2,"event_rows":7,"state_update_and_release":"PASS"}
+    return {"status":"PASS","fixtures":2,"event_rows":8,"state_update_release_and_no_future_leakage":"PASS"}
