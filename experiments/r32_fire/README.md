@@ -47,3 +47,5 @@ python scripts/verify_r32_fire_h1_test.py \
 ```
 
 A positive H1 result would show only a relative representation gain in this oracle-pair setup. It would not establish useful absolute performance, attention-free H2, H3, historical failure causation, or completion of the research program.
+
+R2's one-time public-test H1 comparison is complete and independently replayed. A is 0.982% micro-F1, B is 3.261%, and B−A is +2.279 pp (95% sentence-cluster bootstrap CI +2.033 to +2.546); see [test report](../../results/fire_multilabel_hdc_test_20261205_r2/README.md). H1 passes as a relative representation effect, while absolute task performance is inadequate. H2/H3 were not run. Do not reopen this test for tuning.

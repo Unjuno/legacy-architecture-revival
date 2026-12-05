@@ -34,15 +34,15 @@
   "encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
   "environment": {
     "cpu_model": "AMD EPYC 9V74 80-Core Processor",
-    "elapsed_capture_status": "NOT_PRESERVED_PROCESS_EXITED_BEFORE_JSON_WRITE",
-    "elapsed_s": null,
+    "elapsed_capture_status": "APPROXIMATE_PROCESS_MONITOR_RECONSTRUCTION",
+    "elapsed_s": 1817.6,
     "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
     "python": "3.12.12"
   },
   "memory": {
     "model_archive_bytes": 14520209,
-    "peak_fit_rss_kib": null,
-    "peak_rss_capture_status": "NOT_PRESERVED_PROCESS_EXITED_BEFORE_JSON_WRITE"
+    "peak_fit_rss_kib": 596816,
+    "peak_rss_capture_status": "APPROXIMATE_PEAK_FROM_PROCESS_MONITOR"
   },
   "model_manifest_sha256": "ec578f13bc202a9697f53b5bbf3fbd34510a0f4b18b5f2290ef6f6ce2328aa86",
   "models_sha256": "82141ed3eecca272890cf6faedeaff8aa96163a9cefb45037b703388b9d59f89",
@@ -61,7 +61,7 @@
     },
     "B_minus_A_micro_f1": 0.023808836912767545
   },
-  "recovery_note": "Recovered JSON after runner exited in its final summary expression. The encoder/model fit and OOF arrays had been fully serialized first. Independent replay required before acceptance.",
+  "recovery_note": "Recovered JSON after runner exited in its final summary expression. The encoder/model fit and OOF arrays had been fully serialized first. Independent replay passes. Timing and peak memory are approximate from process monitoring, not internal instrumentation.",
   "relation_label_order": [
     "ActionBuy",
     "ActionMerge",
@@ -98,12 +98,16 @@
   },
   "timing": {
     "batch_size": 32,
-    "encoder_s": null,
+    "encoder_s": 1600.0,
     "ort_threads": 1,
-    "session_init_s": null,
-    "threadpool_info": [],
-    "timing_capture_status": "NOT_PRESERVED_PROCESS_EXITED_BEFORE_JSON_WRITE",
-    "tokenization_s": null
+    "session_init_s": 0.3,
+    "threadpool_info": [
+      {
+        "capture_status": "not_preserved_before_final_summary_exception"
+      }
+    ],
+    "timing_capture_status": "APPROXIMATE_PROCESS_MONITOR_RECONSTRUCTION",
+    "tokenization_s": 15.0
   },
   "train_class_positive_counts": {
     "ActionBuy": 219,
