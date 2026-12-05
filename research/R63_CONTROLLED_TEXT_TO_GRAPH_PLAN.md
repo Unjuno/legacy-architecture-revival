@@ -61,3 +61,8 @@ R63 attempts 001/002 are immutable failures; do not tune any model on them. Atte
 The design matrix and closure-sampler microfixture both pass in [R63 design audit R1](../results/r63_design_audit_20261205_r1/README.md); `schema_fixture_002.json` reports fixture-level relation/orientation counts and is explicitly not an observed corpus coverage result. The adversarial fixture includes a degree-matched TRUE/UNKNOWN query pair with the same predicate and source entity. No new dataset was generated. Bulk generation remains unimplemented and the second semantic review remains unavailable; v3 is still blocked.
 
 **Correction:** the earlier `schema_fixture_002` orientation and observed-fact counts were invalid because they were derived from loop state and an incorrect per-cell count. Preserve those records but exclude the affected metrics. The replacement tagged-edge fixture is archived as `tagged_schema_fixture_v003.json` and `correction_003.json`; it is still mechanics-only and does not establish generated-data coverage.
+
+
+## In-memory graph scaffold draft 001
+
+A clean graph-construction draft has passed an independent in-memory audit: 24 ordered schemas × 2 orientations = 48 cells; each cell has two rule-derived paths and a matched TRUE/UNKNOWN query pair; no label mismatches. Each predicate has 12 instances in each path role and balanced semantic direction (48/48). Details are in [draft result](../results/r63_design_audit_20261205_r1/factorial_graph_draft_001_README.md). The draft has not rendered text or written a corpus. Second semantic review remains unavailable, so bulk generation and model training remain blocked.
