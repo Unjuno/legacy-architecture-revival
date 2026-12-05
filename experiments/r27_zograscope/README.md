@@ -9,3 +9,7 @@ The candidate's next frozen step is the gold-query grammar/renderer mechanics sc
 
 
 The initial registered mechanics attempt is invalid due to CSV embedded-newline loss; its failure and independent audit are preserved at [`results/zograscope_mechanics_20261205_r1`](../../results/zograscope_mechanics_20261205_r1/README.md). The R27 plan records a new-reader amendment; any corrected run uses a separate immutable directory.
+
+## Grammar mechanics outcome
+
+The registered newline-preserving r2 audit passes 2,905/2,905 train queries, with zero AST round-trip mismatches and an independent verifier PASS. It supports 1–3 `MATCH` clauses and preserves shared variables, filters, return projection and order/limit clauses. Attempt r1's CSV newlines defect is preserved at [`results/zograscope_mechanics_20261205_r1`](../../results/zograscope_mechanics_20261205_r1/README.md). This is output grammar coverage only; no parser accuracy, query execution, H1/H2/H3, or historical claim. Full record: [`r2 archive`](../../results/zograscope_mechanics_20261205_r2/README.md).
