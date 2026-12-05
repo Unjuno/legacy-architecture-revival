@@ -44,3 +44,15 @@ Raw generated data, split manifests, scripts, seed list, all failed runs and ind
 
 Every relation sentence must have one unambiguous directed edge; rule sentences must preserve variable identity and direction; question templates must specify endpoint order. Two reviewers (project maintainers) must inspect all template families before any data generation. The independent verifier must use separately implemented rendering and graph/oracle logic. Any semantic change after data generation requires a superseding version and fresh seed namespaces.
 
+
+## Amendments required before another train generation
+
+R63 attempts 001/002 are immutable failures; do not tune any model on them. Attempt 002's independent rule replay found 43/6,000 UNKNOWN labels that are derivable from observed facts. Before R63-v3 generation, the generator must enumerate the complete one-step closure for every candidate query after all six facts and the rule are fixed, then sample TRUE and UNKNOWN questions from the corresponding disjoint sets. It must cross all relation labels through body1, body2, head and distractor roles and both argument orientations where meaningful, with the exact expected role table frozen in a generator spec. The independent verifier must compute closure independently and check every row; the audit must report relation × rule-role × semantic-direction counts. A synthetic micro-fixture with deliberate extra derivable distractor paths and reverse edges must prove that the oracle catches incorrect labels and that the generator avoids them. No 12k archive or MiniLM run until this fixture, the cross-tab and two independent reviews pass. Preserve the first two attempts and the invalid orientation metrics as NOT_MEASURED.
+
+## Pre-data quality gate status
+
+- R63 template-manifest structural audit: **PASS** (96 entries, no normalized exact overlap with R18/R19/R61); semantic quality remains review-based, not proven by the script.
+- Adversarial one-step closure fixture: **PASS** (`scripts/verify_r63_fixture.py`); catches both a derivable row mislabeled UNKNOWN and a nonderivable row mislabeled TRUE.
+- Full factorial design, relation × rule-role balance, and orientation-by-semantic-role metrics: **NOT_RUN / NOT_DESIGNED**.
+- Independent second semantic reviewer: **NOT_AVAILABLE in the current execution context**. The existing one-reviewer template note does not meet the plan's two-reviewer freeze requirement.
+- Therefore R63-v3 generation and all model fitting remain **BLOCKED**. Next implementation-only task: design and mechanically verify a complete schema/counterbalancing table; obtain a second review if available. Do not treat the two prior failed archives as data for model training or tune to their errors.
