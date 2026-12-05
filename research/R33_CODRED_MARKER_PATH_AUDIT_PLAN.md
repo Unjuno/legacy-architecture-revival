@@ -1,6 +1,6 @@
 # R33 CodRED train-only marker-path candidate audit
 
-Status: **REGISTERED; TRAIN-ONLY SOURCE/SCHEMA PREFLIGHT NOT RUN.** This is a candidate audit, not a model experiment and not a source-faithful FAUSTUS/KODIAK reproduction.
+Status: **COMPLETED: TRAIN-ONLY SCHEMA PASS; CANDIDATE PARKED FOR RESOURCE/SEMANTIC MISMATCH.** This is a candidate audit, not a model experiment and not a source-faithful FAUSTUS/KODIAK reproduction. See [R33 report](../results/codred_marker_path_audit_20261205_r1/README.md).
 
 ## Candidate and provenance
 
@@ -39,4 +39,4 @@ Norvig (1989), “Marker Passing as a Weak Method for Text Inferencing,” *Cogn
 
 ## Result
 
-`NOT_RUN`. Once code and verifier are committed, run only the registered train preflight. The overall research goal remains active regardless of this candidate decision.
+The registered train preflight and independent replay passed source identity and aggregate schema checks. The candidate is nevertheless parked: the four-field dataset points to external documents, the published evidence-label files are not released, and reconstructing the authors' path requires large external dumps (about 68.8 GB by HTTP HEAD), above the free local disk observed in this cycle. The relation vocabulary also does not map to KODIAK's primitive semantic links. No model or evaluation split was accessed. The overall research goal remains active; choose a fresh task with accessible evidence and source-matched semantics.
