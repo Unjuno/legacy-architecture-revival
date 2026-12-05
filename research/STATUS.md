@@ -202,3 +202,8 @@ The first all-in-one attempt was terminated after >2 minutes at one CPU core wit
 ### R27 MLP screen r3 (2026-12-05)
 
 The same-feature width-64 MLP scores 69.13%, 69.21%, and 64.42% micro exact on three grouped train folds, below lexical linear's 72.37%, 72.98%, and 73.13%. Independent output/fold audit passes with no query/NL overlap or hash errors. Each seed reaches the 40-epoch limit without convergence, and width 64 differs from the planned width 256; this is a constrained comparator diagnostic. H3 is **UNCERTAIN / NOT_DECIDED**, not a classical win. No complete-path speed, isolated RSS or energy measurement exists. H1/H2 NOT_RUN. Next: freeze a better observed/adequately converged same-input lightweight comparator under an amended protocol, or pause R27 if adequacy cannot be obtained; pursue contextual H1 only after teacher artifacts and full path are auditable. Test and graph remain closed. See [r3 report](../results/zograscope_parser_screen_20261205_r3/README.md). Overall goal remains ACTIVE.
+
+
+### R27 H1 preregistration (2026-12-05)
+
+The pinned DistilBERT checkpoint revision and all used artifact hashes have now been verified against official Hub metadata (Apache-2.0, public/ungated). A distinct H1 screen is frozen: contextual `[CLS]` vs hashed lexical features with the same fixed linear readout, exact grouped folds, 3 seeds, paired query-group bootstrap, and CPU full-path instrumentation. This is train-only exploratory work on previously inspected source data. H1 is NOT_RUN; H2 student and H3 final comparison remain separate. See [protocol](R27_H1_CONTEXTUAL_REPRESENTATION_PLAN.md). Overall goal ACTIVE.

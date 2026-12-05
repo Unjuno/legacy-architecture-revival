@@ -247,3 +247,8 @@ R27 lexical linear r2 scores 72.37–73.13% micro exact skeleton accuracy across
 ### R27 comparator diagnostic r3
 
 The width-64 40-epoch MLP scores below the lexical linear baseline on the same train-only grouped folds, but all seeds failed to converge and the registered width-256 comparator was not run. H3 therefore remains UNCERTAIN / NOT_DECIDED; no efficiency gate was measured. The MLP fit took about 35 s/seed on one CPU. Continue with a predeclared adequately converged, same-feature comparator or select another R27 task split; keep the compositional test closed. Full record: [r3](../results/zograscope_parser_screen_20261205_r3/README.md).
+
+
+## R27 H1 contextual representation screen
+
+R27 has a frozen train-only H1 screen protocol using pinned DistilBERT `[CLS]` features versus lexical input with the same fixed linear skeleton decoder. Its contextual feature extractor runs for held-out inputs, so this is not an attention-free deployment result. The screen is exploratory because train data was already inspected. H1/H2/H3 criteria are separate; H2 student and full H3 runtime remain future tasks. No official evaluation split is opened. Protocol: [R27 H1 plan](R27_H1_CONTEXTUAL_REPRESENTATION_PLAN.md). **NOT_RUN**.
