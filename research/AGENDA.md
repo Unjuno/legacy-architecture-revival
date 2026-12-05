@@ -1,5 +1,9 @@
 # Research agenda
 
+## R40: bAbI Task 3 H1/H2/H3 comparison — protocol registered, implementation pending
+
+R40 keeps the event-state executor fixed for lexical A vs spaCy-based B (H1), evaluates a compact attention-free event student against B's complete teacher path (H2), and requires an adequate raw-text MLP comparator before H3 is decided. Three seeds, story-cluster intervals, full input-to-answer timing, model bytes and peak memory are registered. The test remains closed; do not fit/open validation until runner, independent verifier, dependency lock and split hashes are committed. See [R40 plan](R40_BABI_TASK03_H1_H2_H3_PLAN.md). Overall goal remains active.
+
 ## R39: bAbI Task 3 train-only candidate audit — ADVANCE_CANDIDATE
 
 The pinned English train member's adaptive feasibility rerun found 900 questions/180 stories, exactly three valid preceding support IDs per query, 100% template match after a post-access whitespace parser correction, single-token answers, and no source-format errors. The original whitespace-sensitive run is preserved; the corrected count is exploratory rather than confirmatory. This only advances the candidate; no model, H1/H2/H3, or validation/test result. See [R39 report](../results/babi_task03_candidate_20261205_r1/README.md), [profile](../results/babi_task03_candidate_20261205_r1/profile.json), and [plan](R39_BABI_TASK03_CANDIDATE_AUDIT_PLAN.md). Next: preregister H1/H2/H3 representation-transfer, deployment and same-input baseline experiments before model fitting or validation access. Overall goal remains active.
