@@ -1,5 +1,9 @@
 # Research agenda
 
+## R54 invalid; R55 full-network ProbLog replay
+
+The first replay did not assemble the full Bayesian network and is invalid for scientific interpretation; keep its raw output but disregard its solver categories. R55 corrects the code to concatenate every premise block, matching the pinned reader, before adding the corresponding negative query block. R51 remains a feasibility FAIL. Only its official-train group allowlist will be used. See [R54 adjudication](../results/quite_negative_evidence_replay_20261205_r1/ADJUDICATION.md) and [R55 protocol](R55_QUITE_NEGATIVE_EVIDENCE_REPLAY_FULL_NETWORK.md).
+
 ## R53–R54 QUITE: common negative value; verify whether evidence is impossible
 
 R53 found all 10 negative answers in the R51 source groups share exactly one numeric value (fit 8, feasibility validation 2), without retaining that value. This supports a sentinel pattern, but neither the paper nor official README documents a negative sentinel; both describe probability targets. R54 freezes a ProbLog replay of those ten official-train query/evidence cases only. If the solver identifies inconsistent evidence in every case, the values may encode undefined posteriors; otherwise the sentinel claim remains unsupported or uncertain. No official validation/test or reserved custom-test access. See [R53](../results/quite_negative_sentinel_diagnostic_20261205_r1/README.md) and [R54 plan](R54_QUITE_NEGATIVE_EVIDENCE_REPLAY.md).
