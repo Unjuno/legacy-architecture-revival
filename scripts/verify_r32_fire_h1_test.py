@@ -82,11 +82,11 @@ def cluster_boot(y,a,b,g):
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--test',required=True);p.add_argument('--train',required=True);p.add_argument('--dev',required=True);p.add_argument('--model-dir',required=True);p.add_argument('--result-dir',required=True);p.add_argument('--archive',required=True);p.add_argument('--out',required=True);a=p.parse_args();threadpool_limits(1)
- sm=json.loads(SOURCE.read_text());mm=json.loads(MODEL.read_text());archive=json.loads(Path(a.archive).read_text());dev=json.loads((Path(a.result_dir)/'dev_result.json').read_text());modelpath=Path(a.result_dir)/'models.npz'
- if file_hash(SOURCE)!=archive['source']['source_manifest_sha256'] or file_hash(MODEL)!=archive['source']['model_manifest_sha256'] or file_hash(modelpath)!=archive['source']['models_sha256'] or file_hash(Path(a.result_dir)/'dev_result.json')!=archive['source']['dev_result_sha256']:raise SystemExit('manifest/model archive hash mismatch')
- if dev['h2_teacher_dev_adequate'] or dev['h3_primary_comparator']['adequate']:raise SystemExit('test scope differs from frozen dev gate')
+ sm=json.loads(SOURCE.read_text());mm=json.loads(MODEL.read_text());archive=json.loads(Path(a.archive).read_text());trainfit=json.loads((Path(a.result_dir)/'train_result.json').read_text());modelpath=Path(a.result_dir)/'models.npz'
+ if file_hash(SOURCE)!=archive['source']['source_manifest_sha256'] or file_hash(MODEL)!=archive['source']['model_manifest_sha256'] or file_hash(modelpath)!=archive['source']['models_sha256'] or file_hash(Path(a.result_dir)/'train_result.json')!=archive['source']['train_result_sha256']:raise SystemExit('manifest/model archive hash mismatch')
+ if trainfit['status']!='TRAIN_ONLY_H1_FIT_COMPLETE_TEST_NOT_RUN':raise SystemExit('test scope differs from frozen train fit')
  train,train_src=source_rows(a.train,'train',sm);devrows,dev_src=source_rows(a.dev,'dev',sm);test,test_src=source_rows(a.test,'test',sm);order=sorted({r['type'] for row in train for r in row['relations']})
- _,_,gt,_=pairs(train,order);_,_,gd,_=pairs(devrows,order);txt,y,g,ids=pairs(test,order)
+ gt={group(row['tokens']) for row in train};gd={group(row['tokens']) for row in devrows};txt,y,g,ids=pairs(test,order)
  if ids!=[q['source_pair'] for q in archive['predictions']] or set(g.tolist())&set(gt.tolist()) or set(g.tolist())&set(gd.tolist()) or len(set(g.tolist()))!=len(test):raise SystemExit('pair identity or split group audit failed')
  model=np.load(modelpath);X=lexical_matrix(txt);E=encode(txt,a.model_dir,mm);H=np.where(E@model['projection']>=0,1,-1).astype(np.int8);th=model['thresholds'];predA=(X.astype(np.float32)@model['proto_A'].T/np.sqrt(DIM)>=th[0]).astype(np.uint8);predB=(H.astype(np.float32)@model['proto_B'].T/np.sqrt(DIM)>=th[1]).astype(np.uint8)
  mean,ci,ncluster,draws=cluster_boot(y,predA,predB,g);saved=archive['H1_B_minus_A'];
