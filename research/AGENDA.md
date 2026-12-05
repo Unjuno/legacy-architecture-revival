@@ -1,5 +1,13 @@
 # Research agenda
 
+## R55 QUITE corrected replay supports undefined-posterior sentinel
+
+With all premise blocks included, ProbLog 2.3.0 detects inconsistent evidence in all ten negative-answer cases; none produces a posterior. This confirms a shared undefined-posterior pattern for these train-only rows, though the public dataset contract does not document the sentinel. R51's frozen feasibility FAIL stays. R54's incomplete construction remains invalidated. Next: freeze explicit handling for impossible evidence and a new train-group split before predictive work. See [R55 result](../results/quite_negative_evidence_replay_full_network_20261205_r1/README.md), [R54 correction](../results/quite_negative_evidence_replay_20261205_r1/ADJUDICATION.md).
+
+## R55 QUITE corrected replay supports undefined-posterior sentinel
+
+With all premise blocks included, ProbLog 2.3.0 detects inconsistent evidence in all ten negative-answer cases; none produces a posterior. This confirms a shared undefined-posterior pattern for these train-only rows, though the public dataset contract does not document the sentinel. R51's frozen feasibility FAIL stays. R54's incomplete construction remains invalidated. Next: freeze explicit handling for impossible evidence and a new train-group split before predictive work. See [R55 result](../results/quite_negative_evidence_replay_full_network_20261205_r1/README.md), [R54 correction](../results/quite_negative_evidence_replay_20261205_r1/ADJUDICATION.md).
+
 ## R54 invalid; R55 full-network ProbLog replay
 
 The first replay did not assemble the full Bayesian network and is invalid for scientific interpretation; keep its raw output but disregard its solver categories. R55 corrects the code to concatenate every premise block, matching the pinned reader, before adding the corresponding negative query block. R51 remains a feasibility FAIL. Only its official-train group allowlist will be used. See [R54 adjudication](../results/quite_negative_evidence_replay_20261205_r1/ADJUDICATION.md) and [R55 protocol](R55_QUITE_NEGATIVE_EVIDENCE_REPLAY_FULL_NETWORK.md).

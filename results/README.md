@@ -1,5 +1,9 @@
 # Evidence register
 
+| [QUITE R55 full-network negative-answer replay](quite_negative_evidence_replay_full_network_20261205_r1/README.md) | Pinned official-train groups only; full premise program + corresponding QE block; ProbLog 2.3.0 | **SENTINEL_ZERO_EVIDENCE_SUPPORTED**: all 10 negative answers trigger inconsistent evidence, no valid posterior or other outcome | Supports an undefined-posterior marker in observed rows; not documented contract and not H1/H2/H3. R51 FAIL remains under original criterion.
+
+| [QUITE R55 full-network negative-answer replay](quite_negative_evidence_replay_full_network_20261205_r1/README.md) | Pinned official-train groups only; full premise program + corresponding QE block; ProbLog 2.3.0 | **SENTINEL_ZERO_EVIDENCE_SUPPORTED**: all 10 negative answers trigger inconsistent evidence, no valid posterior or other outcome | Supports an undefined-posterior marker in observed rows; not documented contract and not H1/H2/H3. R51 FAIL remains under original criterion.
+
 | [QUITE R54 negative-answer ProbLog replay](quite_negative_evidence_replay_20261205_r1/README.md) | Official-train groups only, but initial script used an incomplete premise program | **INVALID EXECUTION**: 7 generic errors and 3 no-query outcomes are not interpretable | R54 adjudication documents the implementation defect. R55 is preregistered with full-network assembly; no conclusion on sentinel semantics.
 
 | [QUITE R53 negative multiplicity](quite_negative_sentinel_diagnostic_20261205_r1/README.md) | Same R51-approved official-train JSON only; exact values not saved | **SINGLE_SENTINEL_PATTERN_SUPPORTED**: one distinct negative value, repeated 10 times (8 fit, 2 validation) | Compatible with undocumented sentinel, but not proof of intent; R51 stays FAIL. R54 tests solver evidence consistency.
