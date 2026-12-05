@@ -2,6 +2,8 @@
 
 Status: **PREREGISTERED BEFORE FETCHING TRAIN MEMBER PAYLOADS.** This is a non-model, train-only release audit. No dev/test file bytes, rows, or labels may be requested, cached, decoded, or inspected. Candidate source: official AI2/AllenAI archive `https://storage.googleapis.com/ai2-mosaic/public/winogrande/winogrande_1.1.zip`, expected size 3,395,492 bytes, ETag `0b094021c14b2141eacfdc8e7bf96f03`, package version 1.1. The packaged README states dataset license CC BY 2.0. Official source README lists debiased train and labels, dev and labels, and test without labels.
 
+Execution status: **TRAIN_SOURCE_PASS; NO DEV/TEST ACCESS.** The first implementation error and correction remain documented below; the corrected aggregate and duplicate audits are in [`results/winogrande_train_source_preflight_20261205_r1/`](../results/winogrande_train_source_preflight_20261205_r1/README.md). This verifies data usability only, not candidate/task adequacy or model performance.
+
 ## Provenance note about prior metadata requests
 
 During R41's first ZIP-directory inspection, a 120,000-byte suffix range was broader than necessary. Using the subsequently retrieved central directory, it overlaps 111,994 compressed bytes at the end of `train_debiased.jsonl`, 862 bytes of `eval.py`, and 4,733 bytes of `train_xl-labels.lst`. Those partial compressed/training/code bytes were not decompressed, decoded, or parsed. The range does **not** overlap the `dev.jsonl`, `dev-labels.lst`, or `test.jsonl` compressed members. This accidental overfetch is preserved; R42 uses exact EOCD/central-directory ranges and requests only the two named debiased training members. No validation or test content has been accessed.

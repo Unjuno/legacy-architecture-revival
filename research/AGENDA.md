@@ -2,7 +2,7 @@
 
 ## R41 candidate: WinoGrande for marker-passing representation transfer
 
-**CONDITIONAL ADVANCE; no data payload access.** Fähndrich et al. directly apply marker passing to Winograd schemas; their 60-item WSC6 screen reports 74%, with parts of its settings specialized on that task and decomposition quality named as a debugging bottleneck. WinoGrande offers a larger, debiased binary pronoun-resolution task, labeled train/dev and unlabeled test; official repo says CC-BY (version unspecified). This is a promising source-grounded match, but graph supervision/mapping, current rights details, duplicate/leakage risk and complete-path knowledge costs are unresolved. Next: inspect official metadata/checksums only, settle a relation schema and source attribution, and run a train-only graph coverage preflight before opening dev. Full H/T/D/C/U candidate review: [R41 audit](R41_WINOGRANDE_MARKER_PASSING_CANDIDATE_AUDIT.md). Overall goal active.
+**CONDITIONAL ADVANCE; R42 train-source preflight PASS, no dev/test access.** The versioned artifact README confirms CC BY 2.0. The 9,248 debiased training rows have matching labels and unique IDs; two repeated normalized question-option pairs are retained. No gold graph is released, so next define a source-grounded train-only graph schema and measure coverage before dev access. See the [R41 candidate audit](R41_WINOGRANDE_MARKER_PASSING_CANDIDATE_AUDIT.md) and [R42 report](../results/winogrande_train_source_preflight_20261205_r1/README.md).
 
 ## R40: bAbI Task 3 H1/H2/H3 screen — validation accessed, results archived
 
@@ -12,7 +12,8 @@ The 20-story/100-question frozen validation screen is complete and independently
 
 **Progress:** metadata-only distribution-tree hashing is implemented and passes a synthetic fixture plus fresh-process spaCy import-state check; report and hashes are at [the smoke archive](../results/runtime_provenance_smoke_20261205_r1/README.md). The full R40 runner was not changed. The full worker isolation design is still pending.
 
-**Progress:** metadata-only distribution-tree hashing is implemented and passes a synthetic fixture plus fresh-process spaCy import-state check; report and hashes are at [the smoke archive](../results/runtime_provenance_smoke_20261205_r1/README.md). The full R40 runner was not changed. The full worker isolation design is still pending.
+**R41/R42 source preflight:** WinoGrande v1.1 packaged README confirms CC BY 2.0. Train-only range audit passes for 9,248 debiased questions/labels with unique IDs and aligned answers; two repeated normalized question-option groups are retained and reported. No dev/test bytes were requested. A source-grounded gold graph schema is not provided. Next design a train-only graph coverage/oracle audit; do not open dev until representation targets and baseline adequacy are specified. See [R42 report](../results/winogrande_train_source_preflight_20261205_r1/README.md).
+
 
 ## R39: bAbI Task 3 train-only candidate audit — ADVANCE_CANDIDATE
 
