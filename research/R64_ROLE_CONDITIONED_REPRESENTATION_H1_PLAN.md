@@ -33,3 +33,7 @@ Train features/heads only on R63-v5 training rows. R64 dev may be scored once af
 ## Execution and continuation
 
 First commit this plan and manifest before generating the R64 set. If data audit fails, preserve and report it; fix only with a new version, new seed, and preregistration. If the candidate is adequate and H1 passes or remains uncertain, review the frozen results and write a distinct H2 plan before any transfer/student training or confirmation access. If it fails, preserve the failure and select a different representation construction or task. Do not reuse opened R64 dev for tuning or confirmation. The overall Legacy Architecture Revival objective remains active.
+
+## Pre-score clarification 001 — candidate decision rule
+
+For each fact, the source-first and source-second candidate encodings each yield five-class linear scores (four relation labels plus `NONE`). For a candidate, define its margin as `max(relation scores) - NONE score`. Select the candidate with the larger margin; an exact margin tie abstains. If the selected candidate's highest-scoring class is `NONE`, abstain. Otherwise output that candidate's relation and orientation. Any abstention is an incorrect edge and therefore contributes to incorrect query answers under the frozen executor. This specifies the previously registered tie/NONE rule; it changes no data, model, feature, seed, threshold, or comparison group. Added after data audit but before model fitting or scoring.
