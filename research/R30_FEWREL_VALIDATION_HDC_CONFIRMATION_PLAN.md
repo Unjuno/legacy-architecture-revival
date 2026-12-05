@@ -43,3 +43,8 @@ R22's lexical-only candidate failed its train-only continuation gate; R30 is per
 ## Limits
 
 FewRel validation is public and may have influenced prior work or model pretraining; benchmark and Wikipedia/Wikidata overlap cannot be ruled out. The result concerns one 5-way/5-shot episode design and a projected MiniLM representation. R30 does not test natural-language knowledge extraction into an attention-free deployed artifact, multi-hop reasoning, FAUSTUS/SHRUTI, hidden test performance, or historical failure causation. Overall research objective remains **ACTIVE**.
+
+
+## Post-run outcome (2026-12-05)
+
+The independent verifier passes all 120 episodes / 6,000 predictions, independently re-embeds all 6,186 unique validation examples, verifies the 64/16 train/validation class split is disjoint, and reproduces all model fits and gates. A/B/C accuracy is 70.37% / 78.17% / 80.15%. H1 B−A class-macro hierarchical effect is +7.68 pp (95% CI +1.41 to +13.76): `PASS_PUBLIC_VALIDATION`. H3 B−C is −1.99 pp (95% CI −5.16 to +0.47) and full-path C/B ratio is 1.062 (95% CI 1.057–1.066), so `FAIL_NARROW_PUBLIC_VALIDATION`; the speed criterion decisively fails. This public split is not blind, and the hidden test remains unopened. H2 and historical causation are not tested. The frozen runner omitted class-score vectors, so exact tie counts cannot be reconstructed; this is disclosed as a reporting deviation and does not alter accuracy/timing decisions. Full report, raw output, independent audit, and supplementary analysis are in [R30 result archive](../results/fewrel_validation_hdc_20261205_r1/README.md). Overall goal remains ACTIVE; next task must use fresh data and target attention-free transfer, without retuning R30's validation classes.

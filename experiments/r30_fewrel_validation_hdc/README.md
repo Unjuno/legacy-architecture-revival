@@ -1,6 +1,6 @@
 # R30 FewRel public-validation HDC confirmation
 
-Protocol: [`research/R30_FEWREL_VALIDATION_HDC_CONFIRMATION_PLAN.md`](../../research/R30_FEWREL_VALIDATION_HDC_CONFIRMATION_PLAN.md). This experiment is preregistered but **NOT_RUN**. The public validation set was not downloaded or parsed when these files were prepared. Do not retrieve `test_wiki.json` or any hidden test.
+Protocol: [`research/R30_FEWREL_VALIDATION_HDC_CONFIRMATION_PLAN.md`](../../research/R30_FEWREL_VALIDATION_HDC_CONFIRMATION_PLAN.md). Status: **H1_PASS_PUBLIC_VALIDATION; H3_FAIL_NARROW_PUBLIC_VALIDATION; independent audit PASS; H2_NOT_TESTED.** Do not retrieve `test_wiki.json` or any hidden test.
 
 Use FewRel 1.0 author's pinned repository commit `278a2315d2138810a379cd8d5718914dc56e2582`, license CC BY-SA 4.0. The train/validation blobs, byte counts, class counts, and model manifest are in `source_manifest.json`. Download only `data/train_wiki.json` and `data/val_wiki.json` from that immutable commit. Verify Git blob SHA-1 and byte counts before parsing. Record validation SHA-256 in the manifest and commit the finalized source receipt before running episodes. Keep payload files outside the repository.
 
@@ -23,3 +23,8 @@ python scripts/verify_r30_fewrel_validation_hdc.py \
 ```
 
 Archive no sentence payloads. Preserve prediction IDs, raw outputs, timings, audit, environment, SHA manifests, and all failed attempts. Public validation is development evidence, not blind confirmation.
+
+
+## Result
+
+The exact preregistered run is archived in [`results/fewrel_validation_hdc_20261205_r1/`](../../results/fewrel_validation_hdc_20261205_r1/README.md). A/B/C accuracy is 70.37%/78.17%/80.15%; H1 passes on public validation (+7.68 pp macro difference, hierarchical 95% CI +1.41 to +13.76). H3 fails its narrow criteria (HDC−logistic −1.99 pp; complete path speed ratio only 1.062×). This is not a blind test or an efficiency win.
