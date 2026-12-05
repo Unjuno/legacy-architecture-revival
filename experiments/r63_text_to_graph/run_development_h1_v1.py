@@ -228,7 +228,7 @@ def embed_single(text,session,tok):
  return pooled.astype(np.float32),0.,0.
 
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--train',required=True);ap.add_argument('--dev',required=True);ap.add_argument('--model-dir',required=True);ap.add_argument('--output-dir',required=True);a=ap.parse_args()
+ ap=argparse.ArgumentParser();ap.add_argument('--train',required=True);ap.add_argument('--dev',required=True);ap.add_argument('--model-dir',required=True);ap.add_argument('--output-dir',required=True);ap.add_argument('--offline-batch-size',type=int,default=128);a=ap.parse_args()
  out=Path(a.output_dir);out.mkdir(parents=True,exist_ok=True)
  for name in ('predictions.jsonl','metrics.json','run_metadata.json'):
   if (out/name).exists():raise FileExistsError(out/name)
@@ -244,7 +244,7 @@ def main():
   if cuepath.exists():raise FileExistsError(cuepath)
   cuepath.write_text(json.dumps(cue_meta,indent=2,sort_keys=True)+'\n');model_paths.append({'path':str(cuepath.relative_to(out)),'bytes':cuepath.stat().st_size,'sha256':sha(cuepath)})
   Xf,Df,wv,cv,sparse_seconds=sparse_features(tr_text,dv_text)
-  Xt,dt,session,tokenizer=embed(tr_text+dv_text,a.model_dir,batch_size=32,thread_count=3);Xb=Xt[:len(tr)];Db=Xt[len(tr):]
+  Xt,dt,session,tokenizer=embed(tr_text+dv_text,a.model_dir,batch_size=a.offline_batch_size,thread_count=3);Xb=Xt[:len(tr)];Db=Xt[len(tr):]
   systems={'A':{'deterministic':None},'F':{},'B':{}};raw=[];fit_times={'F':{},'B':{}};fit_warnings={'F':{},'B':{}}
   # Flat fact offsets preserve the input row/fact order.
   for seed in SEEDS:
@@ -318,7 +318,7 @@ def main():
    runtime={'status':'TIMING_FAILED','error':repr(e),'scored_predictions_preserved':True}
   summary={'per_system':metrics,'paired_bootstrap_deltas':delta,'parser_counts':parser_counts,'runtime_descriptive_first_200':runtime,
     'offline_seconds':{'text_entity_preprocessing':prep_seconds,'tfidf_fit_transform':sparse_seconds,'minilm':dt,'head_fit':fit_times},'training_warnings':fit_warnings,
-    'artifacts':model_paths,'complete_runtime_assets':{'B_minilm_onnx_bytes':(Path(a.model_dir)/'onnx/model_quint8_avx2.onnx').stat().st_size,'B_tokenizer_bytes':(Path(a.model_dir)/'tokenizer.json').stat().st_size,'B_onnx_sha256':MODEL_SHA,'B_tokenizer_sha256':TOKENIZER_SHA},'cue_parser':cue_meta,'decisions':decisions,'evaluation':{'clusters':len(dev),'fact_sentences':len(dv),'queries':sum(len(x['queries']) for x in dev),'models':['A','F','B','O'],'seeds':list(SEEDS)},'status':'SCORED_NEEDS_INDEPENDENT_REPLAY'}
+    'artifacts':model_paths,'complete_runtime_assets':{'B_minilm_onnx_bytes':(Path(a.model_dir)/'onnx/model_quint8_avx2.onnx').stat().st_size,'B_tokenizer_bytes':(Path(a.model_dir)/'tokenizer.json').stat().st_size,'B_onnx_sha256':MODEL_SHA,'B_tokenizer_sha256':TOKENIZER_SHA},'cue_parser':cue_meta,'decisions':decisions,'evaluation':{'clusters':len(dev),'fact_sentences':len(dv),'queries':sum(len(x['queries']) for x in dev),'models':['A','F','B','O'],'seeds':list(SEEDS)},'offline_embedding_batch_size':a.offline_batch_size,'status':'SCORED_NEEDS_INDEPENDENT_REPLAY'}
   (out/'metrics.json').write_text(json.dumps(summary,indent=2,sort_keys=True)+'\n')
   metadata={'train_sha256':sha(train_path),'development_sha256':sha(dev_path),'manifest_sha256':sha(MANIFEST),'generator_sha256':sha(ROOT/'experiments/r63_text_to_graph/generate_development_v1.py'),'verifier_sha256':sha(ROOT/'scripts/verify_r63_development_v1.py'),'runner_sha256':sha(Path(__file__)),'model_sha256':MODEL_SHA,'tokenizer_sha256':TOKENIZER_SHA,'python':sys.version,'platform':platform.platform(),'onnxruntime':ort.__version__,'numpy':np.__version__,'sklearn':__import__('sklearn').__version__,'joblib':joblib.__version__,'tokenizers':__import__('tokenizers').__version__,'cpu_count':os.cpu_count(),'cpu_model':platform.processor() or 'NOT_AVAILABLE','peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'clock_governor':'NOT_AVAILABLE','energy':'NOT_MEASURED'}
   (out/'run_metadata.json').write_text(json.dumps(metadata,indent=2,sort_keys=True)+'\n')
