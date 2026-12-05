@@ -272,3 +272,8 @@ The first linked-field interpretation was wrong. Correct audit: `entities` holds
 ### R27 slot-annotated structure folds frozen
 
 The separate oracle-conditioned `nl_bracketed` structure task has independent fold audit PASS on all three seeds: 955–964 validation rows / 400 labels, with zero query/input leakage or unsupported labels. r1 supplementary count is ambiguous; r2 is authoritative. Next run the frozen WFA-compatible linear vs MLP comparison, then separate contextual H1. Full fold record: [r2](../results/zograscope_slot_structure_folds_20261205_r2/README.md).
+
+
+### R27 H3 result and next distinct experiment
+
+The slot-conditioned skeleton screen is audited, but the WFA-compatible dense linear classifier is 1.24–1.88 pp lower in macro exact accuracy than the converged MLP and roughly 160–178× slower at batch one end-to-end. The paired quality CI crosses below the registered −1 pp margin. The initial speed-ratio sign error and bootstrap-estimator correction are preserved and corrected in the authoritative audit. Treat this as an implementation/task-specific H3 FAIL, not a WFA-wide limit. H1 and H2 remain NOT_RUN. Do not retune the viewed folds. Next use a fresh task and a classical mechanism in its native structure-aware workload; register a matched, competent lightweight baseline and inference-only size measurement before evaluation. Keep goal ACTIVE. See [R27 H3 report](../results/zograscope_slot_structure_h3_20261205_r1/README.md).

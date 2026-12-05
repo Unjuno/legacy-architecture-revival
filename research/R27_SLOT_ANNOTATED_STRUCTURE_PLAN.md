@@ -1,6 +1,6 @@
 # R27 slot-annotated structure parsing screen
 
-Status: **protocol for a distinct train-only task condition; NOT_RUN**. Do not pool with raw-NL screen or claim full semantic parsing.
+Status: **protocol frozen before fit; H3 now FAIL for this narrow implementation/task screen**. The result does not count as full semantic parsing or complete the overall research goal. Do not pool with raw-NL screen.
 
 ## Data interpretation and task boundary
 
@@ -45,3 +45,8 @@ Pin every code/model/dependency hash. Set torch and native CPU thread count to o
 ## Candidate decision
 
 This task variant can evaluate H1 and H3 separately under an explicit gold-slot condition. It cannot support the project's final success criteria or establish a deployable full parser by itself. If the result does not qualify, move to another historical mechanism and continue the overall program; do not call the overall goal complete.
+
+
+## Outcome (appended after the frozen protocol)
+
+The three-seed H3 screen failed its registered noninferiority and speed gates. The paired WFA−MLP exact accuracy difference is −1.56 pp (query-group bootstrap 95% CI −3.03 to −0.10); the WFA-compatible linear readout is about 160–178× slower end-to-end in the recorded CPU path and has 232.8 MB of inference parameters vs 67.6 MB for MLP. The independent audit passes all fold and prediction checks. Audit correction history is in the [result archive](../results/zograscope_slot_structure_h3_20261205_r1/README.md); the authoritative audit fixes an initial speed-ratio direction error and bootstrap statistic mismatch. H1 and H2 are NOT_RUN; no historical cause is established. Do not retune these folds and claim confirmation. Continue with a distinct fresh-task mechanism comparison.

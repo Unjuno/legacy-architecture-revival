@@ -45,23 +45,28 @@ def main():
    gd[gh]['delta'].append(int(x['gold_skeleton_sha256']==x['predicted_skeleton_sha256'])-int(y['gold_skeleton_sha256']==y['predicted_skeleton_sha256']))
    gd[gh]['wfa_ms'].append(float(bench['wfa_linear'][rid]['latency_ms']));gd[gh]['mlp_ms'].append(float(bench['mlp128'][rid]['latency_ms']))
   seed_groupdata[seed]=gd;keys=sorted(gd);qboot=[];sboot=[]
+  group_speedup={k:float(np.median(gd[k]['mlp_ms'])/np.median(gd[k]['wfa_ms'])) for k in keys}
   for _ in range(10000):
-   draw=[keys[rng.randrange(len(keys))] for _ in keys];ds=[v for k in draw for v in gd[k]['delta']];wt=[v for k in draw for v in gd[k]['wfa_ms']];mt=[v for k in draw for v in gd[k]['mlp_ms']]
-   qboot.append(sum(ds)/len(ds));sboot.append(float(np.median(wt)/np.median(mt)))
-  qboot.sort();sboot.sort();all_quality.append({'seed':seed,'delta_wfa_minus_mlp':exact['wfa_linear']-exact['mlp128'],'ci95':[qboot[250],qboot[9749]],'query_groups':len(keys)});all_speed.append({'seed':seed,'median_speedup':float(np.median([np.median(gd[k]['wfa_ms'])/np.median(gd[k]['mlp_ms']) for k in keys])),'ci95':[sboot[250],sboot[9749]]})
+   draw=[keys[rng.randrange(len(keys))] for _ in keys];ds=[v for k in draw for v in gd[k]['delta']]
+   # Positive means the classical WFA implementation is faster than MLP.
+   qboot.append(sum(ds)/len(ds));sboot.append(float(np.median([group_speedup[k] for k in draw])))
+  qboot.sort();sboot.sort();all_quality.append({'seed':seed,'delta_wfa_minus_mlp':exact['wfa_linear']-exact['mlp128'],'ci95':[qboot[250],qboot[9749]],'query_groups':len(keys)});all_speed.append({'seed':seed,'wfa_speedup_vs_mlp':float(np.median(list(group_speedup.values()))),'ci95':[sboot[250],sboot[9749]]})
  # Stratified seed/query-group bootstrap pooled over all rows.
  qpool=[];spool=[]
  for _ in range(10000):
-  deltas=[];wlat=[];mlat=[]
+  deltas=[];ratios=[]
   for seed,gd in seed_groupdata.items():
    keys=sorted(gd);draw=[keys[rng.randrange(len(keys))] for _ in keys]
-   for k in draw:deltas.extend(gd[k]['delta']);wlat.extend(gd[k]['wfa_ms']);mlat.extend(gd[k]['mlp_ms'])
-  qpool.append(sum(deltas)/len(deltas));spool.append(float(np.median(wlat)/np.median(mlat)))
+   for k in draw:
+    deltas.extend(gd[k]['delta'])
+    ratios.append(float(np.median(gd[k]['mlp_ms'])/np.median(gd[k]['wfa_ms'])))
+  qpool.append(sum(deltas)/len(deltas));spool.append(float(np.median(ratios)))
  qpool.sort();spool.sort()
  manifests=json.loads((a.run/'run_manifest.json').read_text());mreports={(x['seed'],z['model']):z for x in manifests['results'] for z in x['model_reports']}
  converged=all(mreports[s,'mlp128']['converged'] for s in (17,23,29));adequate=all(next(x['macro_exact'] for x in seed_metrics if x['seed']==s and x['model']=='mlp128')>=.5 for s in (17,23,29))
  size_ok=all(mreports[s,'wfa_linear']['serialized_bytes_including_label_table']<=mreports[s,'mlp128']['serialized_bytes_including_label_table'] for s in (17,23,29));rss_ok=all(mreports[s,'wfa_linear']['full_path_fresh_process_benchmark']['fresh_process_peak_rss_kib']<=mreports[s,'mlp128']['full_path_fresh_process_benchmark']['fresh_process_peak_rss_kib'] for s in (17,23,29))
  h3='PASS_NARROW' if (all_ok and converged and adequate and qpool[250]>-.01 and spool[250]>=2 and size_ok and rss_ok) else ('UNCERTAIN' if not converged or not adequate else 'FAIL')
- out={'status':'PASS_INDEPENDENT_SLOT_SCREEN_AUDIT' if all_ok else 'FAIL_INDEPENDENT_SLOT_SCREEN_AUDIT','source_sha256':h(raw),'fold_sha256':h(a.folds.read_bytes()),'folds':fold_aud,'seed_metrics':seed_metrics,'paired_quality':{'seed_results':all_quality,'pooled_delta_mean':float(np.mean([z['delta_wfa_minus_mlp'] for z in all_quality])),'pooled_bootstrap_ci95':[qpool[250],qpool[9749]],'resamples':10000,'seed':20261206},'paired_full_path_speed':{'seed_results':all_speed,'pooled_median_speedup':float(np.median([np.median([np.median(seed_groupdata[s][g]['wfa_ms'])/np.median(seed_groupdata[s][g]['mlp_ms']) for g in seed_groupdata[s]]) for s in seed_groupdata])),'pooled_bootstrap_ci95':[spool[250],spool[9749]],'serialized_size_all_seeds_wfa_le_mlp':size_ok,'fresh_process_rss_all_seeds_wfa_le_mlp':rss_ok},'mlp_adequate_macro_ge_50_all_seeds':adequate,'mlp_converged_all_seeds':converged,'H3_screen_decision':h3}
+ pooled_group_speedups=[float(np.median(seed_groupdata[s][g]['mlp_ms'])/np.median(seed_groupdata[s][g]['wfa_ms'])) for s in seed_groupdata for g in seed_groupdata[s]]
+ out={'status':'PASS_INDEPENDENT_SLOT_SCREEN_AUDIT' if all_ok else 'FAIL_INDEPENDENT_SLOT_SCREEN_AUDIT','source_sha256':h(raw),'fold_sha256':h(a.folds.read_bytes()),'folds':fold_aud,'seed_metrics':seed_metrics,'paired_quality':{'seed_results':all_quality,'pooled_delta_mean':float(np.mean([z['delta_wfa_minus_mlp'] for z in all_quality])),'pooled_bootstrap_ci95':[qpool[250],qpool[9749]],'resamples':10000,'seed':20261206},'paired_full_path_speed':{'seed_results':all_speed,'pooled_median_wfa_speedup_vs_mlp':float(np.median(pooled_group_speedups)),'pooled_bootstrap_ci95':[spool[250],spool[9749]],'serialized_size_all_seeds_wfa_le_mlp':size_ok,'fresh_process_rss_all_seeds_wfa_le_mlp':rss_ok},'mlp_adequate_macro_ge_50_all_seeds':adequate,'mlp_converged_all_seeds':converged,'H3_screen_decision':h3}
  a.audit.parent.mkdir(parents=True,exist_ok=True);a.audit.write_text(json.dumps(out,indent=2,sort_keys=True)+'\n');print(json.dumps(out,indent=2));return 0 if all_ok else 1
 if __name__=='__main__':raise SystemExit(main())
