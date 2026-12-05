@@ -1,5 +1,9 @@
 # Research agenda
 
+## R56 PASS: sentinel-aware development split feasible; next build the parser experiment
+
+Verified archive-derived counts pass the stated R56 minimums: fit 430 premises, 153 QE targets/147 answerable; HAILFINDER validation 125 premises, 62 QE targets/60 answerable; alignment 11/11 subnetworks. Impossible-evidence sentinel cases remain separate; R51's original FAIL is preserved. No payloads/models were accessed in R56. Next freeze H1 (representation change with fixed classical parser/executor), H2 (offline transfer into a lightweight attention-free runtime), and H3 (classical mechanism vs adequately trained compact neural baseline) separately, with accuracy and full-path resource gates. See [R56 report](../results/quite_sentinel_aware_feasibility_20261205_r1/README.md).
+
 ## R56 sentinel-aware feasibility check (aggregate archive only)
 
 R56 reads only checksummed group aggregates from R51, R52, R53 and R55; it fetches no data. New split: five fit BNs (ALARM, ASIA, CHILD, INSURANCE, MUNIN), HAILFINDER for development validation, SACHS/WATER excluded from this split, DIABETES/HEPAR2 reserved. Only the ten R55-confirmed zero-evidence entries are classified as undefined posterior and separately counted; R51 remains FAIL under its original `[0,1]` criterion. This is an exploratory development split, not confirmatory evidence. [Plan](R56_QUITE_SENTINEL_AWARE_GROUP_FEASIBILITY.md); [derivation script](../scripts/derive_quite_sentinel_aware_feasibility.py).

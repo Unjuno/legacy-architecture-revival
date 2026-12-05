@@ -1,0 +1,26 @@
+{
+  "run": "R56 QUITE sentinel-aware group feasibility",
+  "execution_date": "2026-12-05",
+  "command": "python scripts/derive_quite_sentinel_aware_feasibility.py --output results/quite_sentinel_aware_feasibility_20261205_r1/profile.json",
+  "preregister_commit": "d129fbb",
+  "source_commit": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+  "status": "PASS_FEASIBILITY_AFTER_SENTINEL_HANDLING",
+  "input_profile_sha256": {
+    "R51": "973f92e4f06482e0016a4d08a84f3a55ee2ddb6edb438bd1159c18debe224b2b",
+    "R52": "d0ec9e0e9743267e15279bfed7f28ce7c2e148c62f169f372beb3e374de27ac1",
+    "R53": "41e6e1bdcec364504c7d803f7a91aa5ac5c54517829a22b129b9806eea9ba64c",
+    "R55": "af4452bdb2191838271cde9541e82a444e1ae27c21768d64df8c7ddd71511f11"
+  },
+  "runner_sha256": "8a0415881ea97b94867259140c59b4be437490644abfb0a5d06b6af0b79cc5a1",
+  "plan_sha256": "1e6a6e269e8bcb08edcd7e6d0d62e6f50f658545068140dc6ae8f29b0297f260",
+  "hardware_observation": {
+    "cpu": "AMD EPYC 9V74, 5 visible logical CPUs",
+    "memory": "17 GiB total; ~16 GiB available at observation",
+    "gpu": "NVIDIA tooling/device unavailable",
+    "disk": "~16 GiB free on workspace filesystem",
+    "torch_installed": false,
+    "transformers_installed": false
+  },
+  "no_new_payloads_fetched": true,
+  "no_models_or_predictions": true
+}

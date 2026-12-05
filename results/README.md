@@ -1,5 +1,7 @@
 # Evidence register
 
+| [QUITE R56 sentinel-aware group feasibility](quite_sentinel_aware_feasibility_20261205_r1/README.md) | Verified R51/R52/R53/R55 aggregates only; no new payloads | **PASS_FEASIBILITY_AFTER_SENTINEL_HANDLING**: fit 430 premises/153 QE (147 answerable), HAILFINDER validation 125/62 (60 answerable), alignment 11/11 | Feasibility only. R51 original FAIL preserved; no model/H1/H2/H3/accuracy/runtime. Development split is exploratory; DIABETES/HEPAR2 unopened.
+
 | [QUITE R55 full-network negative-answer replay](quite_negative_evidence_replay_full_network_20261205_r1/README.md) | Pinned official-train groups only; full premise program + corresponding QE block; ProbLog 2.3.0 | **SENTINEL_ZERO_EVIDENCE_SUPPORTED**: all 10 negative answers trigger inconsistent evidence, no valid posterior or other outcome | Supports an undefined-posterior marker in observed rows; not documented contract and not H1/H2/H3. R51 FAIL remains under original criterion.
 
 | [QUITE R55 full-network negative-answer replay](quite_negative_evidence_replay_full_network_20261205_r1/README.md) | Pinned official-train groups only; full premise program + corresponding QE block; ProbLog 2.3.0 | **SENTINEL_ZERO_EVIDENCE_SUPPORTED**: all 10 negative answers trigger inconsistent evidence, no valid posterior or other outcome | Supports an undefined-posterior marker in observed rows; not documented contract and not H1/H2/H3. R51 FAIL remains under original criterion.
