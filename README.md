@@ -1,8 +1,8 @@
 # Legacy Architecture Revival
 
-## Current next experiment: R34
+## Latest result: R34 asynchronous runtime
 
-R34 is preregistered as a narrow H3 test of whether a multi-process SHRUTI-CM5-inspired asynchronous event runtime can beat a single-process indexed forward-chaining baseline on the available CPU host. It has not run. The historical report supports the design motivation but exact fallback pseudocode and threshold were not recovered; R34 will not claim faithful CM-5 replication. See the [protocol](research/R34_SHRUTI_ASYNC_RUNTIME_PLAN.md) and [live status](research/STATUS.md). Overall objective remains active.
+R34 completed and independently audited all 120 single-host cells. The project-defined multi-process asynchronous runtime returned exact answers but failed the 2× complete-path speed gate by a wide margin: registered sequential/asynchronous ratio 0.06942 (95% seed-cluster CI 0.06784–0.07101); sampled peak-RSS ratio 0.9409 (CI 0.9321–0.9510). This does not establish a general SHRUTI limit or historical failure cause. The result, raw outputs, audit, and analysis are in the [R34 archive](results/shruti_async_runtime_20261205_r1/README.md); the [overall goal remains active](research/STATUS.md).
 
 **Can modern representation learning revive historically constrained, lightweight AI architectures?**
 

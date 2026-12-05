@@ -90,7 +90,16 @@ def main() -> None:
                         "sampled process-tree RSS may miss sub-5ms peaks", "no learned representation or H1/H2 test"],
     }
     (root / "analysis.json").write_text(json.dumps(result, indent=2) + "\n")
-    print(json.dumps({k: result[k] for k in ("status", "primary", "limitations")}, indent=2))
+    print(json.dumps({
+        "status": result["status"],
+        "seed_clusters": result["primary"]["seed_clusters"],
+        "balanced_cells": result["primary"]["balanced_cells"],
+        "speedup_mean": result["primary"]["speedup_mean"],
+        "speedup_95_ci": result["primary"]["speedup_95_ci"],
+        "peak_rss_ratio_mean": result["primary"]["peak_rss_ratio_mean"],
+        "peak_rss_ratio_95_ci": result["primary"]["peak_rss_ratio_95_ci"],
+        "limitations": result["limitations"],
+    }, indent=2))
 
 
 if __name__ == "__main__":
