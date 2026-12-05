@@ -32,20 +32,20 @@ Fact input is the complete fact sentence with exactly two known entity IDs. Each
 
 - Fit each learned head with three fixed seeds: 11, 23, and 37. No hyperparameter selection on development data.
 - Development is scored once after generator/verifier audit passes. Grouping unit for all uncertainty estimates is graph cluster; paired system differences use identical clusters.
-- Report per-seed metrics, equal-weight mean across seeds, and 10,000-resample paired graph-cluster bootstrap 95% percentile intervals for B−A final-answer accuracy. Also report intervals for B−F and B−O, without changing the primary comparison.
+- Report per-seed metrics, equal-weight mean across seeds, and 10,000-resample paired graph-cluster bootstrap 95% percentile intervals for B−A final-answer accuracy. Bootstrap RNG seed is `64311`; resample 4,800 graph-cluster indices with replacement and use the same sampled indices for paired systems and queries. Also report intervals for B−F and B−O, without changing the primary comparison.
 - Do not filter examples after scoring. If pre-score integrity audit fails, archive the failed development build and stop model scoring; fix only in a new version/seed/preregistration.
 
 ## Frozen gates
 
 - **Development data gate:** exactly 4,800 rows; 100 per schema-orientation cell; zero train template IDs; all eight approved train IDs used and excluded from dev; all four development IDs used for every template family; both labels 4,800 each; independent full-row renderer/closure verification; zero errors; required relation × role × direction counts reported.
 - **Model readiness:** O must be 100% exact. A must be below 90% exact answer accuracy; otherwise H1 is `NOT_RUN` because the registered room-for-improvement gate is not met. Any learned comparator below 90% mean answer accuracy is inadequate for a later H2/H3 plan.
-- **H1 PASS:** B−A ≥3 percentage points, primary paired cluster-bootstrap 95% lower bound >0, B edge macro-F1 ≥0.85 and B answer accuracy ≥0.90, with O=100%.
+- **H1 PASS:** B−A ≥3 percentage points, primary paired cluster-bootstrap 95% lower bound >0, B edge macro-F1 ≥0.85 and B answer accuracy ≥0.90, with O=100%. Edge macro-F1 is macro-F1 over eight gold joint labels (4 relations × 2 source-mention orders); abstentions are wrong predictions against those eight fixed labels.
 - **H1 FAIL:** if adequate O=100%, but B−A is <3 pp, its interval is wholly ≤0, or B misses the registered edge/answer floor. Otherwise `UNCERTAIN`. A readiness miss is `NOT_RUN`, not H1 failure.
 - There is no H2/H3 or confirmation criterion in this phase. They require separate pre-data preregistrations after reviewing development results.
 
 ## Runtime and environment reporting
 
-The development set is not a speed confirmation. Record feature extraction, classification, graph construction, query/rule parsing, execution, and decode as separate components and as complete raw-text-to-answer path. Use CPU only, at most three threads/process, batch size 1 for serving, report p50/p95 latency, throughput, model/artifact bytes, process peak RSS, backend/software versions, CPU model/governor and numeric precision. Distinguish offline corpus encoding/training from serving. Energy is `NOT_MEASURED` absent a physical meter. Do not claim speedup from framework comparison in this H1 phase.
+The development set is not a speed confirmation. Record feature extraction, classification, graph construction, query/rule parsing, execution, and decode as separate components and as complete raw-text-to-answer path. For descriptive batch-one serving timing, use the first 200 development clusters in file order, unchanged across systems; report p50/p95 latency, throughput, model/artifact bytes, process peak RSS, backend/software versions, CPU model/governor and numeric precision. Use CPU only, at most three threads/process. Distinguish offline corpus encoding/training from serving. Energy is `NOT_MEASURED` absent a physical meter. Do not claim speedup from framework comparison in this H1 phase.
 
 ## Controls and limitations
 
@@ -55,3 +55,7 @@ The development set is not a speed confirmation. Record feature extraction, clas
 - A's lexical dictionary is intentionally a simple classical extraction control; its result is task-specific.
 - Independent human review agreement is unavailable; retain that limitation.
 - Preserve all generated data, raw predictions, model artifacts/configuration, environment, hashes, analysis code and failures in a new immutable `results/r63_development_h1_20261205_r1/` archive.
+
+## Implementation addendum 001 (2026-12-05, before model scoring)
+
+The development corpus had passed its independent integrity audit but no predictions had been computed when these implementation details were frozen. Training labels for source mention order come from exact source/target string offsets in fact text, not from the graph path-orientation tag. All systems use the same exact-ID fact mention matcher and the same template-grammar rule/query parsers; parser exact-match rates are reported. The typed executor performs one relational join of the predicted body1 and body2 edges and tests parsed queries against the resulting head edges. O receives the gold edges and the same parsed rule/query inputs. The MiniLM embedding is the raw attention-mask mean of final token states (no embedding normalization); tokenizer truncation is 128 tokens and offline encoding batch size is 32. ONNX Runtime uses CPUExecutionProvider, intra-op threads 3, inter-op threads 1, sequential mode. Descriptive end-to-end timing processes each of the first 200 clusters fact-by-fact at batch size 1. All other thresholds and seeds remain as above.
