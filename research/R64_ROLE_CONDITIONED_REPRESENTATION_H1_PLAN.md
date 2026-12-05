@@ -1,0 +1,35 @@
+# R64 role-conditioned contextual representation H1 development plan
+
+Status: **PREREGISTERED BEFORE R64 DATA GENERATION OR SCORING.** This is a fresh H1 development cycle following the frozen R63 development result. R63 dev and confirmation sets are permanently retired for R64; no row, model output, or open set will be reused as R64 evaluation data. H3-v2 remains a separate structured-input result.
+
+## Motivation and boundary
+
+R63 H1 found the frozen pooled MiniLM representation at 58.375% exact answer accuracy, below its simple cue parser (62.198%) and sparse TF-IDF baseline (67.927%). It classified relation identity correctly (100%) but source direction at only 43.568%. This motivates a new, falsifiable representation construction: candidate-conditioned entity roles and a contrastive “no edge for this orientation” class. The result can test whether R63's observed direction failure was specific to pooled sentence representation. It cannot show that historical methods failed because of representation quality.
+
+## H, T, D, C, U
+
+- **H:** with the same frozen MiniLM encoder and same fixed graph executor, candidate-role-conditioned representations improve exact relation-and-direction query accuracy over the frozen cue parser on newly written held-out template lineages.
+- **T:** train on the hash-pinned R63-v5 train set (12,000 graph clusters; fact template lineages 0–7). Generate a new 4,800-cluster development set using seed 6416 and only R64 template IDs 16–19 for facts, rules and queries. Use the approved 24 schema × 2 orientation cells, 100 clusters per cell, paired TRUE/UNKNOWN queries and fresh entity IDs. The new data use only the frozen CC0 manifest in `experiments/r63_text_to_graph/template_manifest_r64_v1.json`. No R63 dev/confirmation row is reused. Confirmation data are not generated in this phase.
+- **D:** **H1 PASS** requires O=100%; C mean exact answer accuracy ≥90%; C−A ≥3 percentage points with paired cluster-bootstrap 95% lower bound >0; and C edge macro-F1 ≥0.85. **H1 FAIL** if O is inadequate or C misses a required quality/effect boundary under the frozen rule; otherwise UNCERTAIN. B (the R63 pooled MiniLM readout) and F (sparse TF-IDF) are prespecified controls, not replacement baselines. If F exceeds C, report that result plainly; this protocol does not tune C against development.
+- **C:** role markers may not be understood reliably by the frozen encoder; the NONE contrast may cause over-abstention; new template grammar may be syntactically novel but semantically easier/harder; sparse lexical features may generalize as well or better.
+- **U:** one generated finite-relation task with four new fact/rule/query surface templates per family, one primary reviewer, no independent human agreement, one pretrained encoder, CPU host. No natural benchmark, H2 runtime transfer, H3 architecture comparison, broad OOD, or historical cause is established.
+
+## Frozen candidate systems
+
+All systems predict each fact relation and ordered source/target roles, then use the same one-step typed-join executor and the same query/rule parsers. Answer accuracy is the primary outcome; joint relation×direction edge macro-F1 and parser accuracy are diagnostics.
+
+- **A:** unchanged R63 train-only cue parser implementation.
+- **F:** unchanged R63 sparse TF-IDF+logistic implementation and settings.
+- **B:** unchanged R63 pooled MiniLM + two logistic heads; frozen revision, tokenizer, text normalization, 128-token truncation, mean pooling, regularization, and three seeds.
+- **C:** for every training fact produce two inputs, one with the known source entity normalized as `[E1]` and target as `[E2]`, the other with those roles reversed. Label the correct candidate with the gold relation and its reversed candidate `NONE`. At inference, encode both candidate orientations and score their five-way relation-or-NONE distributions. Select the orientation with the largest `max_relation_logit - NONE_logit`; output that candidate's argmax relation. A tie, two NONE choices, or invalid relation is an incorrect prediction. Fit one L2 multinomial logistic head, C=1.0, lbfgs, max_iter=2000, for each seed 11/23/37. The frozen MiniLM encoder supplies features only; no finetuning, prompting, external service or attention-free claim.
+- **O:** gold relation/direction facts with the same executor, diagnostic only.
+
+## Leakage, readiness and analysis
+
+Before scoring, independently verify exact generated text rendering against the R64 manifest, closure labels, unique IDs, row counts, 48-cell balance, 4,800 labels per class, template-lineage exclusion, and zero entity overlap with training and retired sets. Audit should check generated entity IDs against all prior R63 artifacts without using prior examples as R64 observations. Record the single-reviewer limitation.
+
+Train features/heads only on R63-v5 training rows. R64 dev may be scored once after audit. Use three fixed seeds and 10,000 paired cluster bootstrap resamples (seed 64161) for C−A, C−B and C−F exact-answer differences. Preserve model state, per-example raw predictions, bootstrap draws, full-path timing, peak RSS, serialized bytes, environment, all hashes, and failed attempts. Descriptive timing processes the first 200 R64 clusters, batch size 1, and includes tokenizer, both candidate encodings, feature assembly, relation decision, graph construction, query/rule parsing, execution, and output. Record offline teacher encoding separately; do not interpret this as H2 speedup.
+
+## Execution and continuation
+
+First commit this plan and manifest before generating the R64 set. If data audit fails, preserve and report it; fix only with a new version, new seed, and preregistration. If the candidate is adequate and H1 passes or remains uncertain, review the frozen results and write a distinct H2 plan before any transfer/student training or confirmation access. If it fails, preserve the failure and select a different representation construction or task. Do not reuse opened R64 dev for tuning or confirmation. The overall Legacy Architecture Revival objective remains active.
