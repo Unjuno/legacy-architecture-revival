@@ -87,6 +87,7 @@ The result is consistent with a representation bottleneck in this particular HDC
 - [Results](results/README.md): evidence register and limitations.
 - [Marker passing synthetic pilots](results/marker_passing_pilot/README.md): non-confirmatory traversal mechanics and search diagnostics.
 - [FAUSTUS implementation specification](research/R1_FAUSTUS_IMPLEMENTATION_SPEC.md): source-transcribed mechanics and implementation limits.
+- [R19 FAUSTUS MiniLM H1 plan](research/R19_FAUSTUS_MINILM_H1_PLAN.md): newly preregistered, fresh generated eight-link-label representation study; validation adequacy and independent audit gate must pass before test generation. Synthetic H1 only; H2/H3 are not tested.
 - [Partial path recognizer](experiments/faustus_minimal/README.md): 1989 Figure 8/Table 2/3 recognition and collision-proposal fixtures.
 - [Partial agenda policy](experiments/faustus_minimal/AGENDA.md): caller-parameterized selection rules and limits.
 - [Agenda mechanics plans](research/R1_AGENDA_WIRING_PLAN.md): candidate grouping, state visibility, terminal draining and partial-agenda limits.
