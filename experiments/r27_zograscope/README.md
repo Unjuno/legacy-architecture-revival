@@ -16,3 +16,7 @@ The registered newline-preserving r2 audit passes 2,905/2,905 train queries, wit
 
 
 A separate train-only label profile finds 444 value-stripped Cypher AST labels; 85 official template IDs merge multiple schema-specific labels. A query-grouped feasibility screen can cover 400 labels / 2,803 rows while keeping one exact query group per label in train. See [`label-profile plan`](../../research/R27_TRAIN_ONLY_LABEL_PROFILE_PLAN.md) and [`profile archive`](../../results/zograscope_target_label_profile_20261205_r1/README.md).
+
+## Target-label profile
+
+The [train-only label profile](../../results/zograscope_target_label_profile_20261205_r1/README.md) independently confirms 444 value-stripped full-AST classes. Official `template_id` merges schema-specific outputs in 85 cases. A strict exact-query-grouped within-label split can cover 400 classes / 2,803 rows while keeping all repeated NL intact; 44 labels / 102 rows remain train-only. No parser was fit, and no test split was opened.
