@@ -1,0 +1,46 @@
+# R65 neural-to-rule knowledge transfer H2 plan
+
+Status: **PREREGISTERED / NOT_RUN.** Commit this protocol, generator, teacher scorer, transfer code, and independent verifier before generating any R65 data or scoring any R65 examples. Overall research goal remains active.
+
+## Motivation and scope
+
+R61's soft-label sparse student missed its frozen teacher-retention gate by 24.92 percentage points. R63 H3 showed that a classical marker-passing executor can answer a simple typed-path task accurately and quickly when given a supplied graph; R64 showed that the attempted role-conditioned MiniLM text representation was inaccurate and costly when left in the runtime path. R65 isolates a different H2 question: can a modern relational graph model's behavior be probed offline and compiled into a compact relation-composition table that drives marker passing at runtime?
+
+This is a structured graph-to-answer study. It deliberately does not test natural-language extraction, H1, H3 versus a separate MLP, or historical failure causes. The teacher and student receive the same typed-edge graph and query. The student runtime contains no neural encoder or learned neural weights. Results would apply only to the registered bounded rule family.
+
+## Primary sources and historical boundary
+
+- Schlichtkrull et al. (2018), “Modeling Relational Data with Graph Convolutional Networks,” ESWC, DOI: [10.1007/978-3-319-93417-4_38](https://doi.org/10.1007/978-3-319-93417-4_38), arXiv: [1703.06103](https://arxiv.org/abs/1703.06103). Source for the relation-aware GNN teacher family, not for claims about its performance in this task.
+- Norvig (1989), “Marker Passing as a Weak Method for Text Inferencing,” DOI: [10.1016/0364-0213(89)90024-4](https://doi.org/10.1016/0364-0213(89)90024-4). Source for the lightweight activation/marker-passing execution family; R65 uses a deliberately bounded structured variant.
+
+The experiment can establish present-day teacher-to-rule transfer on this synthetic task. It cannot identify why any historical system did or did not work.
+
+## H, T, D, C, U
+
+- **H:** a relation-composition table extracted only from a trained R-GCN's outputs on synthetic two-edge probe graphs can be run by a fixed marker-passing executor with no neural weights, retain teacher query accuracy within 1.0 percentage point on held-out graph instances, and achieve at least 2× end-to-end query throughput on the same host.
+- **T:** train three fixed 2-layer width-64 R-GCN seeds (11, 23, 37) on generated graph/query clusters. A frozen extraction step submits one two-edge probe per ordered base-relation pair to each trained teacher, reads the four consequent-relation scores, and compiles the argmax relation into a table. The same table is used for every test graph. Evaluate teacher, extracted table student, and ideal hidden-rule O on new entities and graph topologies. Use paired graph-cluster bootstrap, 10,000 resamples, seed 65171.
+- **D:** H2 **PASS** only if each teacher seed has ≥95% exact query accuracy on development, student mean accuracy is within 1.0 pp of teacher mean, the upper 95% CI for teacher−student loss is ≤1.0 pp, student throughput is ≥2× teacher throughput, the stored rule table is no larger than the aggregate teacher checkpoint, and O reaches 100%. If teacher adequacy fails, decision is `NOT_RUN_TEACHER_INADEQUATE`; if O fails, `NOT_RUN_TASK_OR_EXECUTOR_INVALID`; if either quality or efficiency gate fails after adequate teacher/O, `FAIL`; otherwise `UNCERTAIN` when intervals straddle a boundary.
+- **C:** the R-GCN may memorize graph-size or degree artifacts rather than relation composition; probe behavior on minimal chains may not match behavior amid distractors; the table may fail when multiple paths or graph density change; a Python marker implementation may win only because of backend differences; fixed rule extraction may discard useful distributed or context-sensitive behavior.
+- **U:** synthetic bounded rules only; one hidden rule table and one generator version; three training seeds share the same task distribution; no natural language or open-domain knowledge; probe cost is offline and amortization depends on the number of runtime queries; no historical-cause evidence; CPU energy may be unavailable.
+
+## Frozen task and split proposal
+
+The generator uses eight relation symbols: four base predicates and four derived predicates. A hidden non-recursive program maps each ordered pair of base predicates to exactly one derived predicate. The mapping is sampled once from generator seed `6517`, balanced so each derived predicate is selected equally often. Graph facts use base predicates only. A query `(source, derived_relation, target)` is TRUE exactly when there is a matching two-edge path under the hidden program; otherwise it is FALSE. No derived fact is fed back as a rule premise, keeping proof depth exactly one.
+
+Generate 6,000 training clusters (seed 6517, 16–24 entities), 1,200 development clusters (seed 6518, 24–40 entities), and reserve 4,800 confirmation clusters (seed 6519, 40–64 entities) for possible later use. Each cluster has a fresh entity namespace, a connected backbone plus controlled distractor edges, and eight queries (four derivable positives and four matched negatives). Relation counts, degree, path multiplicity, and label balance are audited. Training/dev are generated first; do not create confirmation payloads unless the frozen development gate passes and scorer/verifier hashes have been committed. Split IDs and entities must be disjoint. All generation code and exact data hashes are archived. Synthetic data only.
+
+## Systems and transfer boundary
+
+- **D, teacher:** 2-layer relation-aware graph convolution (R-GCN), width 64, fixed architecture and optimizer/early-stopping rules to be frozen in executable config before data generation; seeds 11/23/37. Teacher classifies four possible derived relations for queried endpoint pairs.
+- **C, transferred student:** for each of 16 ordered base-relation pairs, construct a minimal chain probe; query the trained teacher for each of four derived labels; compile the highest-scoring consequent into a 16-row relation-composition table. At serving, a deterministic typed marker-passing join applies the table to the input graph and answers queries. No teacher, embedding encoder, learned tensor, network, or external API is invoked.
+- **O, oracle diagnostic:** the true hidden composition table and the same marker-passing executor. O is not a practical result.
+
+Before running, freeze and publish the teacher model/training implementation, relation-table compiler, marker executor, independent output replay, and complete-path timer. Probe generation uses fixed minimal patterns and is separate from dev/confirmation labels. Record offline teacher training and probing/compilation costs separately. Runtime includes graph parsing/edge indexing, table lookup, marker propagation, query answer collection, and output; teacher runtime includes graph tensorization, all message-passing layers, scoring, and output. Both use batch size 1 on the same hardware and CPU limits. Also report per-query and per-cluster throughput, p50/p95, serialized teacher/table sizes, isolated-worker peak RSS, and backend/precision/thread configuration. If runtime kernels differ (PyTorch versus Python/NumPy), label the speed result implementation-specific and do not call it an architecture-level advantage.
+
+## Independent checks and preservation
+
+Use three training seeds, one independently generated development split, entity-disjoint splits, and paired graph-cluster confidence intervals. Retain raw teacher/student/O predictions, per-cluster outcomes, all bootstrap draws, model checkpoints, compiled tables, probe questions and teacher scores, logs, source/data/code/config hashes, package lock, runtime traces, CPU and OS details, and failed attempts. Never overwrite a run directory. Confirmation remains unopened unless its frozen development gate passes. H1, H2 and H3 claims remain distinct. Any speed claim must include the full serving route; offline cost is separately reported and amortization explicitly stated.
+
+## Implementation gate
+
+Before creating data, implement the R-GCN and verifier sufficiently to freeze exact software and optimizer settings; verify a train-only deterministic miniature fixture with hand-computed two-edge closure. Then commit the preregistration and generator. If the teacher cannot reach the adequacy gate on development, preserve the result as `NOT_RUN_TEACHER_INADEQUATE`; do not alter thresholds or inspect confirmation. If extraction fails, diagnose on train-only probe data and register a new version before any additional dev run. R65 tests H2 only; it does not count as H1 or H3 evidence.
