@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "FROZEN_BEFORE_R19_DATA_GENERATION",
-  "plan_sha256": "cac2668620ca86130a182aec578475c802173c71b884d25ef6469e19b77fb596",
-  "amendment_sha256": "f5511df713f94c096aba393adbb36bf4905834b656a583226bbbdda5cb991e4d",
+  "plan_sha256": "db30a3801f27e67870a6833303473a3ee59601f6617f2663ac34529265b0b9f8",
+  "amendment_sha256": "b2453520912b3552805373eafe225e43cbfd144f6421375bf8d84c7f9d03cd5f",
   "argument_contract": "Each template mentions supplied source argument {a} before target argument {b}; graph compilation uses that fixed order.",
   "split": {
     "train": [

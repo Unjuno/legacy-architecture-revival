@@ -25,3 +25,7 @@ The original plan specified the confirmatory graph seed/count but did not make t
 ## Fourth pre-data clarification: bootstrap hierarchy
 
 The confirmatory H1 plan's term “hierarchical paired bootstrap” is made executable before code/data: 10,000 replicates with RNG seed `20261205`; resample classifier seed, then graph seed cluster, then query examples within each `(class, prefix-D, suffix-D, graph-seed)` stratum; compute the pooled paired B−A accuracy difference per replicate and the percentile 95% interval. The threshold and conclusion rule do not change.
+
+## Fifth pre-data clarification: all-label evaluation coverage
+
+Code review before any R19 data revealed that the FAUSTUS Double-Elaboration query generator uses only a subset of the eight primitive link types. Computing relation macro-F1 from query-graph edges alone would assign unsupported-label zeros and would not test all eight extraction labels. The already registered 800 validation relation sentences (100 per label, family 6) are therefore the validation all-label relation metric set. After the validation gate passes, test generation also emits 800 new standalone relation-label items (100 per label, family 7; fresh entity tokens) used only for the eight-label test relation metric, not compiled into graph queries. H1's B-vs-A macro-F1 condition is explicitly computed on this standalone set; target-candidate accuracy remains computed on the 1,350 fresh graph queries. No threshold or query label changed.
