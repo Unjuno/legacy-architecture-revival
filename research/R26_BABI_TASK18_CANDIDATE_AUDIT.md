@@ -1,0 +1,48 @@
+# R26 candidate audit: bAbI Task 18 size reasoning
+
+Reviewed 2026-12-05. Status: **train-only candidate triage; official Task 18 test not opened; no H1/H2/H3 result.** This audit follows R25's candidate-specific H2 failure. The overall research goal remains active.
+
+## Primary-source task fit
+
+Weston et al. (2015), “Towards AI-Complete Question Answering: A Set of Prerequisite Toy Tasks,” arXiv [1502.05698](https://arxiv.org/abs/1502.05698), DOI [10.48550/arXiv.1502.05698](https://doi.org/10.48550/arXiv.1502.05698), §3 and the task table, describe Task 18 as **Size Reasoning**. Their example combines “The football fits in the suitcase,” “The suitcase fits in the cupboard,” and “The box is smaller than the football,” then asks whether the box fits in the suitcase. They state the task requires reasoning about relative size and was inspired by commonsense-size examples in the Winograd Schema Challenge. The authors present bAbI as synthetic prerequisite tasks, not a natural-language benchmark or a study of marker passing.
+
+The original generator source provides a sharper operational account. The pinned `facebook/bAbI-tasks` revision is `ccd8fd6af76d35346109e7bb5f7de9138d055e01`; `lua/babi/tasks/Size.lua` creates a directed acyclic ordering over object sizes, generates true `>` facts, shuffles them, then asks queries supported by a path of a configured length (`DEFAULT_CONFIG.steps=2`). The generated QA records attach the support clauses. This grounds a finite size-order reasoning task and its proof paths; it does not itself define Norvig's KODIAK network or establish a marker-passing advantage.
+
+## Rights and source provenance
+
+Use Facebook, Inc., bAbI tasks v1.2, under the embedded CC BY 3.0 data license; attribute Facebook, cite Weston et al., identify changes and do not imply endorsement. The full archive provenance and source hashes are preserved in [`data/third_party/babi_v1.2/README.md`](../data/third_party/babi_v1.2/README.md). The official author's generator repository has a separate BSD-style software license and is cited as source material, not as the data license. Do not open Task 18 test until a runner, exact parser/graph semantics, independent oracle, and protocol are committed.
+
+## Train-only profile
+
+Only `tasks_1-20_v1-2/en-10k/qa18_size-reasoning_train.txt` was inspected. It is 1,058,260 bytes and contains 1,978 grouped worlds, 12,445 declarative facts and 10,000 yes/no questions. Answers are 4,972 yes and 5,028 no. Fact surfaces in this member are 6,224 “fits inside” and 6,221 “is bigger than” statements. Every annotated query cites two support lines. Each world has 5–20 facts; nearly all have five questions (1,944 worlds), with a small tail of 6–9. No test or validation member, official or generated, was read. These statistics establish only candidate structure; they are not an experiment.
+
+The train text presents a compact relation-mapping challenge: “X fits inside Y” and “Y is bigger than X” encode the same size ordering in opposite surface directions. A deterministic parser can build a directed `smaller-than` DAG, while marker propagation and BFS can both test two-edge reachability. The data's support annotations provide a correctness oracle, although they reveal proof supports rather than a unique execution trace. Canonical wording may make extraction trivial; do not present this task as natural-language generalization.
+
+## Candidate decision and next protocol requirements
+
+**Proceed to an R26 preregistration, conditionally.** A useful narrow H3 study would compare (A) query-directed marker propagation and (B) BFS over exactly the same parser-produced size DAGs, with (C) an adequately trained lightweight graph baseline such as an R-GCN on identical graph inputs. The primary task is directed two-edge size inference, not arbitrary commonsense, numerical measurement, or the whole bAbI suite. Evaluate the untouched official Task 18 test once after a frozen train-only adequacy gate; report train/profile validation separately. Keep H1 and H2 NOT_TESTED unless separately preregistered.
+
+Before any test access, the protocol must:
+
+1. Pin the official bAbI source archive, license, Task 18 train/test members and hashes; test hash may be computed without parsing content.
+2. Specify how “fits inside” and “bigger than” map to directed size edges; build an independent oracle from the annotated support facts and test every train row before fitting or timing.
+3. Require exact agreement of marker, BFS and oracle predictions; report support/proof behavior separately from yes/no correctness.
+4. Freeze an adequacy gate for the learned graph baseline using train-only grouped out-of-fold splits; if inadequate, H3 is NOT_RUN, not a victory for the classical systems.
+5. Measure complete cold and warmed paths with method-isolated RSS captured from `/proc/<pid>/status` or an equivalent fresh-process method. Do not reuse R25's invalid child `ru_maxrss` values. Include parsing, graph construction, model startup/fitting as applicable, inference, and output costs in separate declared paths.
+6. Use fresh processes and matched host/backend/thread settings; save per-world outputs, exact commands, seeds, split hashes, confidence intervals and all deviations. Keep the Task 18 test closed until every item is frozen.
+
+## Limitations and alternatives
+
+- Task 18 is generated and templatic, its possible relations and query depth are constrained, and bAbI itself was designed as a prerequisite benchmark.
+- Both classical systems may be implementing ordinary graph reachability; BFS may be simpler and faster. No advantage is presumed.
+- An R-GCN may be weak on support chains or artificially slow in an eager framework; baseline adequacy and full path cost must be demonstrated.
+- The two support lines may not be the unique proof, so exact trace-level mechanism equivalence needs a separate definition.
+- A result would be narrow H3 evidence on a licensed generated QA task; it would not establish H1/H2, performance on unseen relation vocabularies, or why historical architectures failed.
+
+## References
+
+- Weston, Jason, et al. (2015). “Towards AI-Complete Question Answering: A Set of Prerequisite Toy Tasks.” arXiv:1502.05698, DOI 10.48550/arXiv.1502.05698. Task table and §3.
+- Facebook AI Research. `bAbI-tasks`, `lua/babi/tasks/Size.lua`, commit `ccd8fd6af76d35346109e7bb5f7de9138d055e01`: [pinned source file](https://github.com/facebook/bAbI-tasks/blob/ccd8fd6af76d35346109e7bb5f7de9138d055e01/lua/babi/tasks/Size.lua). Generator detail, not license for dataset payload.
+- Norvig, Peter (1989). “Marker Passing as a Weak Method for Text Inferencing.” DOI [10.1016/0364-0213(89)90024-4](https://doi.org/10.1016/0364-0213(89)90024-4). Primary source for the marker-passing mechanism; task fit is a project hypothesis only.
+
+R26 remains **NOT_RUN** pending a frozen protocol and independent implementation review. Overall research objective remains **ACTIVE**.
