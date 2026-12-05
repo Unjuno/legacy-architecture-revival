@@ -101,7 +101,7 @@ class EventStudent:
             if e is not None:
                 roles=[('ACTOR',e.actor)]
                 if e.kind in {'pickup','drop'}:roles.append(('ITEM',e.item))
-                if e.kind=='move':roles.append(('LOC',e.location))
+                if e.location:roles.append(('LOC',e.location))
                 for role,value in roles:
                     span=_find_span(ts,value)
                     if span is None:continue
@@ -137,5 +137,5 @@ class EventStudent:
             return Event(kind,actor,location=roles['LOC'],line_id=line_id)
         if kind in {'pickup','drop'}:
             if not roles.get('ITEM'):return None
-            return Event(kind,actor,item=roles['ITEM'],line_id=line_id)
+            return Event(kind,actor,item=roles['ITEM'],location=roles.get('LOC',''),line_id=line_id)
         return None
