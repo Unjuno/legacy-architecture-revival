@@ -11,6 +11,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 from audit_winogrande_train_source import (  # noqa: E402
     EOCD_RANGE, CENTRAL_RANGE, central_directory, extract_target, fetch,
