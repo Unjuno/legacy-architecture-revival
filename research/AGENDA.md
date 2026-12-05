@@ -4,6 +4,14 @@
 
 R29 bAbI Task 16 is parked because the train corpus conflicts with the only archived generator source. Continue with the R24 FewRel H1 signal instead: R24 passes its train-only representation screen, so R30's frozen validation run is complete and independently audited. A/B/C accuracies are 70.37/78.17/80.15%; H1 passes (+7.68 pp, class-macro hierarchical 95% CI +1.41 to +13.76), while H3 fails narrowly (HDC−logistic −1.99 pp; complete-path speed ratio 1.062×). This extends H1 to disjoint public relation classes but offers no attention-free or end-to-end efficiency evidence. Hidden test remains unopened. Next: pursue a fresh-data attention-free transfer approach; keep R30's validation closed. See [protocol](R30_FEWREL_VALIDATION_HDC_CONFIRMATION_PLAN.md) and [result](../results/fewrel_validation_hdc_20261205_r1/README.md).
 
+## R31 FIRE preflight outcome and next step
+
+FIRE's pinned train payload passed integrity and independent aggregate replay, but the preregistered single-label ordered-pair task is parked because the data contain one multi-label pair and one self relation. Dev/test remain unopened. Do not adapt R31's preflight after seeing the failure. Next, before any model fit, register a distinct closed-world multilabel relation-transfer protocol with an explicit pair universe that handles self relations and positive labels correctly, or select another source if annotation completeness cannot be defended. H2, if pursued, must compare a strong offline teacher, direct-label and transferred attention-free students, and end-to-end serving paths; hidden test stays closed until the full procedure is frozen. See [R31 report](../results/fire_train_preflight_20261205_r1/README.md) and [candidate audit](R31_FIRE_H2_CANDIDATE_AUDIT.md). Overall goal remains active.
+
+## R32 preregistration: FIRE multi-label HDC and attention-free transfer
+
+R32 is a distinct train-informed study, not a revision or pass of R31. It defines oracle-entity-pair multi-label relation classification over all ordered pairs, including self pairs; empty label sets represent no annotated relation. The R31 aggregate profile informed only this task definition; no train example text, dev or test was opened for R32 modeling. The protocol independently separates H1 contextual-vs-lexical representation with fixed HDC, H2 attention-free HDC students vs a frozen MiniLM teacher, and H3 same-input HDC vs small MLP. It requires grouped sentence splits, out-of-fold soft targets, complete-path costs, method-isolated RSS, and a one-time public-test evaluation after model/code/audit freeze. Next: implement and independently verify pair/target construction on train before fitting any model. See [R32 protocol](R32_FIRE_MULTILABEL_HDC_PLAN.md). Overall goal remains active.
+
 
 ## R28 mechanics replication and next step
 
