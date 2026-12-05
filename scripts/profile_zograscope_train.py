@@ -5,7 +5,7 @@ The script intentionally records aggregate structure only; it never writes
 natural-language questions or Cypher examples. Pass the exact upstream file.
 """
 from __future__ import annotations
-import argparse, collections, csv, hashlib, json, pathlib, re, sys
+import argparse, collections, csv, hashlib, json, pathlib, re, sys, io
 
 EXPECTED_SHA256 = "b889c4b6866d0750b89bde4ef13a20cd920cb7da4ba83262106d43a38c62b77d"
 EXPECTED_GIT_BLOB = "f126b8ad663ca81c37547650efad99247a4288ce"
@@ -25,7 +25,7 @@ def main() -> int:
     if blob != EXPECTED_GIT_BLOB:
         raise SystemExit(f"GIT_BLOB_MISMATCH expected={EXPECTED_GIT_BLOB} got={blob}")
     text=raw.decode("utf-8-sig")
-    rows=list(csv.DictReader(text.splitlines()))
+    rows=list(csv.DictReader(io.StringIO(text)))
     if not rows or list(rows[0]) != EXPECTED_FIELDS: raise SystemExit("CSV_SCHEMA_MISMATCH")
     def counts(key): return dict(sorted(collections.Counter(r[key] for r in rows).items(),key=lambda kv:(int(kv[0]) if kv[0].isdigit() else kv[0])))
     templ=collections.defaultdict(set)

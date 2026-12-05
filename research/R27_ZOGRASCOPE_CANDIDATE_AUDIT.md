@@ -46,3 +46,8 @@ A suitable design would use the official compositional partition once as confirm
 
 
 A subsequent train-only mechanics preregistration is [`R27_WFST_TRAIN_MECHANICS_PLAN.md`](R27_WFST_TRAIN_MECHANICS_PLAN.md). It tests only the bounded gold-query AST renderer, not an NL parser or H1/H2/H3, and keeps all evaluation CSV members closed.
+
+
+## Reader correction record
+
+The initial aggregate profile r1 used `text.splitlines()` as a CSV iterable. Although the corrected [r2 profile](../results/zograscope_candidate_audit_20261205_r2/README.md) yields the same aggregate counts, the former reader drops quoted embedded line breaks and is unsafe for exact query inspection. The r2 profile uses `io.StringIO` and is authoritative. The first mechanics runner hit the same defect and is explicitly invalid; see [attempt 001](../results/zograscope_mechanics_20261205_r1/README.md). Neither attempt accessed an evaluation CSV or graph dump.

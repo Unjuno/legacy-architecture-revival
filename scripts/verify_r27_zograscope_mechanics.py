@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent train-only verifier; intentionally does not import R27's parser."""
 from __future__ import annotations
-import argparse,csv,hashlib,json,pathlib,re,subprocess
+import argparse,csv,hashlib,json,pathlib,re,subprocess,io
 SHA='b889c4b6866d0750b89bde4ef13a20cd920cb7da4ba83262106d43a38c62b77d'
 BLOB='f126b8ad663ca81c37547650efad99247a4288ce'
 EXPECTED=2905
@@ -116,7 +116,7 @@ def main():
   if h(frozen)!=m.get(key) or h((repo/fn).read_bytes())!=m.get(key): errors.append('code_hash:'+fn)
  if m.get('source_path')!='data/zograscope_train_v1.csv' or m.get('source_commit')!='b2f91718b1324fdf8c759131d0d7c47c0eb33373': errors.append('source_identity')
  if m.get('test_members_accessed') is not False or m.get('pole_graph_accessed') is not False or m.get('raw_examples_archived') is not False: errors.append('access_boundary')
- rows=list(csv.DictReader(raw.decode('utf-8-sig').splitlines())); saved=[json.loads(x) for x in (z.run/'rows.jsonl').read_text().splitlines()]
+ rows=list(csv.DictReader(io.StringIO(raw.decode('utf-8-sig')))); saved=[json.loads(x) for x in (z.run/'rows.jsonl').read_text().splitlines()]
  if len(rows)!=EXPECTED or len(saved)!=EXPECTED: errors.append('row_count')
  if [r['id'] for r in rows]!=[r['id'] for r in saved]: errors.append('id_order')
  for r,x in zip(rows,saved):

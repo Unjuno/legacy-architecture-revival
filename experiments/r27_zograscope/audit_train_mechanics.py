@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Frozen train-only Cypher AST round-trip mechanics screen."""
 from __future__ import annotations
-import argparse,csv,hashlib,json,pathlib,subprocess,sys,platform,os
+import argparse,csv,hashlib,json,pathlib,subprocess,sys,platform,os,io
 from collections import Counter
 from cypher_ast import parse,render
 EXPECTED_SHA256='b889c4b6866d0750b89bde4ef13a20cd920cb7da4ba83262106d43a38c62b77d'
@@ -22,7 +22,7 @@ def main():
  if a.run.exists() and any(a.run.iterdir()): raise SystemExit('REFUSE_NONEMPTY_OUTPUT')
  raw=a.input.read_bytes(); source_sha=sha(raw); blob=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
  if source_sha!=EXPECTED_SHA256 or blob!=EXPECTED_BLOB: raise SystemExit('SOURCE_DIGEST_MISMATCH')
- rows=list(csv.DictReader(raw.decode('utf-8-sig').splitlines()))
+ rows=list(csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))))
  if len(rows)!=2905 or list(rows[0])!=FIELDS: raise SystemExit('SOURCE_SCHEMA_OR_ROW_COUNT_MISMATCH')
  fixture_summary=[]
  for i,q in enumerate(FIXTURES):

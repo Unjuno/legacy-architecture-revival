@@ -1,6 +1,6 @@
 # R27 WFST/query-grammar train-only mechanics plan
 
-Status: **FROZEN TRAIN-ONLY MECHANICS AUDIT; no model fitting or evaluation-split access is authorized by this plan.** This protocol follows the train-only source profile and preliminary grammar inspection; it is not blind to the 2,905 training targets. The registered run is a mechanics coverage audit, not out-of-sample performance evidence. The overall program remains active.
+Status: **AMENDED FROZEN TRAIN-ONLY MECHANICS AUDIT (r2 reader fix; r1 invalid); no model fitting or evaluation-split access is authorized by this plan.** This protocol follows the train-only source profile and preliminary grammar inspection; it is not blind to the 2,905 training targets. The registered run is a mechanics coverage audit, not out-of-sample performance evidence. The overall program remains active.
 
 ## H/T/D/C/U
 
@@ -21,3 +21,8 @@ Freeze the plan, implementation, fixture and independent verifier in one clean c
 ## Next stage, conditional on this gate
 
 If mechanics pass, define and freeze a distinct train-only feasibility protocol before fitting a parser: choose exactly one entity-grounding input condition, split train examples by `template_id` for grouped validation, define a strong lexical baseline, define the learned representation and fixed transducer interface, and define a non-attention neural comparator. Keep H1, H2 and H3 distinct. No published test member is accessed until the train-only candidate and every runner/verifier are frozen. If the learned representation, fixed transducer, or comparator fails its prespecified adequacy gate, archive that outcome and do not open test data.
+
+
+## Amendment 1 — preserve embedded CSV newlines (2026-12-05)
+
+Attempt 001 is invalid because its CSV reader used `splitlines()`, which removed embedded newlines from quoted `mr` cells. The independent audit detected incomplete row coverage and mismatches. The failure is archived at [`zograscope_mechanics_20261205_r1`](../results/zograscope_mechanics_20261205_r1/README.md) and is not repaired in place. The registered r2 runner and verifier now use `csv.DictReader(io.StringIO(...))`, preserving the literal newlines; both must check all 2,905 row IDs against the pinned source. r2 uses a new result root and a new frozen commit. This is a mechanics audit on already inspected train data, not blind evidence. No test member or graph dump was accessed in r1; r2 remains restricted to train.

@@ -6,3 +6,6 @@ The proposed historical mechanism is a bounded weighted finite-state transducer 
 
 
 The candidate's next frozen step is the gold-query grammar/renderer mechanics screen in [`R27_WFST_TRAIN_MECHANICS_PLAN.md`](../../research/R27_WFST_TRAIN_MECHANICS_PLAN.md). Its parser is a bounded subset for the official train Cypher dialect, not a general Cypher parser.
+
+
+The initial registered mechanics attempt is invalid due to CSV embedded-newline loss; its failure and independent audit are preserved at [`results/zograscope_mechanics_20261205_r1`](../../results/zograscope_mechanics_20261205_r1/README.md). The R27 plan records a new-reader amendment; any corrected run uses a separate immutable directory.
