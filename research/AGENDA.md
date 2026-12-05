@@ -252,3 +252,7 @@ The width-64 40-epoch MLP scores below the lexical linear baseline on the same t
 ## R27 H1 contextual representation screen
 
 R27 has a frozen train-only H1 screen protocol using pinned DistilBERT `[CLS]` features versus lexical input with the same fixed linear skeleton decoder. Its contextual feature extractor runs for held-out inputs, so this is not an attention-free deployment result. The screen is exploratory because train data was already inspected. H1/H2/H3 criteria are separate; H2 student and full H3 runtime remain future tasks. No official evaluation split is opened. Protocol: [R27 H1 plan](R27_H1_CONTEXTUAL_REPRESENTATION_PLAN.md). **NOT_RUN**.
+
+### R27 H1 screen outcome and next candidate
+
+Frozen DistilBERT `[CLS]` plus linear readout fails on three train-only grouped folds: 26.87–30.87% exact vs lexical 72.37–73.13%; all paired query-group bootstrap intervals are negative and the independent audit passes. This is a candidate-specific rejection, not a transformer/WFA-wide result. Do not tune on these folds. Next pursue a materially different, task-supervised representation/slot extraction design or park R27; H2 encoder-free transfer and H3 adequate comparator remain untested. Keep official test and graph closed. [Report](../results/zograscope_contextual_h1_20261205_r1/README.md).
