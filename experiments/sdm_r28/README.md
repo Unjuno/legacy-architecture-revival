@@ -19,6 +19,9 @@ The original r1 was exploratory and is documented in [`results/sdm_mechanics_202
 ```bash
 python -m experiments.sdm_r28.run --seed-set r2 --out results/sdm_mechanics_20261205_r2 --repeats 3
 python scripts/verify_sdm_r28.py --run results/sdm_mechanics_20261205_r2
+python scripts/analyze_sdm_r28_archive.py --run results/sdm_mechanics_20261205_r2
 ```
 
 The runner refuses to overwrite an existing nonempty output directory. Raw synthetic inputs, address banks, predictions, timing samples, environment and SHA-256 checksums are stored in the result folder. The independent verifier regenerates and checks saved inputs and independently recomputes mechanics and outputs. Full-path timings start from already loaded in-memory key/value pairs and include SDM counter construction, complete vector read/threshold decode, and the matched nearest-Hamming route; they exclude any natural-language or learned input encoder.
+
+The archive analyzer reports descriptive bit accuracy and logical-operation estimates from the audited raw predictions; these are not hardware instruction counts.

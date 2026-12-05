@@ -47,3 +47,7 @@ SDM shows a narrow capacity/robustness tradeoff: increasing radius helps noisy-q
 ## Next step
 
 Freeze and commit a corrected r2 protocol, runner, and independent verifier before using fresh episode/address seeds. Correct timing must include counter construction, neighborhood readout, output threshold/decode, and a matched nearest-neighbor return path; preserve current timings with their invalid label. If a fresh r2 confirms the strong load/noise sensitivity, move to a separate H1 experiment only if an offline learned binary key representation has a defensible, rights-cleared task and a credible modern comparator. Neither r1 nor a future synthetic r2 will establish an historical cause.
+
+## Subsequent status (additive)
+
+The frozen r2 protocol was committed before fresh-seed generation and completed. Its independent audit reproduces the narrow load/noise pattern. Corrected timing still favors nearest-Hamming lookup; see the [r2 report](../sdm_mechanics_20261205_r2/README.md). This update does not change r1's exploratory status or make its timing valid.

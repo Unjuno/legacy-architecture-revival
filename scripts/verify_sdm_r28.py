@@ -5,19 +5,49 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import sys
 import random
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-from experiments.sdm_r28.run import (  # noqa: E402
-    COUNTER_LIMIT, FLIPS, LOADS, M, N_BITS, RADII, SEED_SETS, V_BITS,
-    corrupt, exact_clean, make_addresses, make_pairs, nearest,
-)
+# Independently restated configuration and generators; do not import the runner.
+N_BITS, V_BITS, M, COUNTER_LIMIT = 64, 256, 8192, 32767
+LOADS, RADII, FLIPS = (32, 128, 512), (18, 22, 26), (0, 4, 8, 16)
+SEED_SETS = {
+    "r1": (tuple(range(2026120501, 2026120506)), (31, 37, 41)),
+    "r2": (tuple(range(2026120601, 2026120606)), (53, 59, 61)),
+}
+
+
+def regen_pairs(seed: int, load: int):
+    rng = np.random.default_rng(seed)
+    return (rng.integers(0, 2, size=(load, N_BITS), dtype=np.uint8),
+            rng.integers(0, 2, size=(load, V_BITS), dtype=np.uint8))
+
+
+def regen_addresses(seed: int):
+    return np.random.default_rng(seed).integers(0, 2, size=(M, N_BITS), dtype=np.uint8)
+
+
+def regen_corrupt(key: np.ndarray, nflip: int, seed: int):
+    query = key.copy()
+    if nflip:
+        query[np.random.default_rng(seed).choice(N_BITS, size=nflip, replace=False)] ^= 1
+    return query
+
+
+def oracle_nearest(keys: np.ndarray, vals: np.ndarray, query: np.ndarray):
+    distances = np.count_nonzero(keys != query, axis=1)
+    index = int(np.argmin(distances))
+    return vals[index], int(distances[index])
+
+
+def oracle_clean(keys: np.ndarray, vals: np.ndarray, query: np.ndarray):
+    matches = np.flatnonzero(np.all(keys == query, axis=1))
+    if len(matches) != 1:
+        raise AssertionError("clean key was not unique")
+    return vals[int(matches[0])]
 
 
 def digest(path: Path) -> str:
@@ -52,12 +82,12 @@ def main() -> int:
     for ep_i, ep_seed in enumerate(episode_seeds):
         for load in LOADS:
             with np.load(run / "inputs" / f"episode_{ep_seed}_load{load}.npz") as saved:
-                expected_keys, expected_values = make_pairs(ep_seed + load, load)
+                expected_keys, expected_values = regen_pairs(ep_seed + load, load)
                 assert np.array_equal(saved["keys"], expected_keys)
                 assert np.array_equal(saved["values"], expected_values)
             for addr_seed in address_seeds:
                 with np.load(run / "inputs" / f"addresses_ep{ep_seed}_load{load}_bank{addr_seed}.npz") as saved:
-                    assert np.array_equal(saved["addresses"], make_addresses(addr_seed + ep_i * 1000))
+                    assert np.array_equal(saved["addresses"], regen_addresses(addr_seed + ep_i * 1000))
     seen = set()
     episode_cache = {}
     address_cache = {}
@@ -74,21 +104,21 @@ def main() -> int:
             ep_seed, addr_seed, load, radius, qi, nflip = ident
             ekey = (ep_seed, load)
             if ekey not in episode_cache:
-                episode_cache[ekey] = make_pairs(ep_seed + load, load)
+                episode_cache[ekey] = regen_pairs(ep_seed + load, load)
             keys, vals = episode_cache[ekey]
             assert len({x.tobytes() for x in keys}) == load
-            q = corrupt(keys[qi], nflip, ep_seed + addr_seed * 100000 + load * 10_000 + qi * 10 + nflip)
+            q = regen_corrupt(keys[qi], nflip, ep_seed + addr_seed * 100000 + load * 10_000 + qi * 10 + nflip)
             assert hashlib.sha256(q.tobytes()).hexdigest() == row["query_sha256"]
             gold = vals[qi]
             assert np.array_equal(bits(row["gold"]), gold)
-            assert np.array_equal(bits(row["clean_dict"]), exact_clean(keys, vals, keys[qi]))
-            pred_nn, dist = nearest(keys, vals, q)
+            assert np.array_equal(bits(row["clean_dict"]), oracle_clean(keys, vals, keys[qi]))
+            pred_nn, dist = oracle_nearest(keys, vals, q)
             assert np.array_equal(bits(row["nearest"]), pred_nn)
             assert row["nearest_distance"] == dist
 
             akey = (ep_seed, addr_seed)
             if akey not in address_cache:
-                address_cache[akey] = make_addresses(addr_seed + (episode_seeds.index(ep_seed)) * 1000)
+                address_cache[akey] = regen_addresses(addr_seed + (episode_seeds.index(ep_seed)) * 1000)
             addresses = address_cache[akey]
             packed = np.packbits(addresses, axis=1, bitorder="little")
             distances = np.unpackbits(np.bitwise_xor(packed, np.packbits(q, bitorder="little")), axis=1, bitorder="little").sum(axis=1)
