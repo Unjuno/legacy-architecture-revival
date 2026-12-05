@@ -57,7 +57,10 @@ def lexical_event(sentence: str, line_id: int = -1) -> Optional[Event]:
         if there: raw_item=raw_item[:-6].rstrip()
         return Event("drop", norm(m.group(1)), item=norm(raw_item), location="there" if there else "", line_id=line_id)
     m = DROP.fullmatch(s)
-    if m: return Event("drop", norm(m.group(1)), item=norm(m.group(2)), line_id=line_id)
+    if m:
+        raw_item=m.group(2).strip(); there=raw_item.casefold().endswith(" there")
+        if there: raw_item=raw_item[:-6].rstrip()
+        return Event("drop", norm(m.group(1)), item=norm(raw_item), location="there" if there else "", line_id=line_id)
     return None
 
 
@@ -151,9 +154,9 @@ def fixture_check() -> dict:
     raw2=("1 John went to the bathroom.\n"
           "2 John picked up a football there.\n"
           "3 John travelled to the office.\n"
-          "4 John put down the football there.\n"
-          "5 John went to the kitchen.\n"
-          "6 Where was the football before the office?\toffice\t2 3 4\n")
+          "4 John discarded the football there.\n"
+          "5 Where was the football before the office?\tbathroom\t2 3 4\n"
+          "6 John went to the kitchen.\n")
     s2,e2=parse_stories(raw2); r2,_,u2=answer_story(s2[0])
     assert not e2 and not u2 and r2[0]['predicted']=='bathroom'
     return {"status":"PASS","fixtures":2,"event_rows":8,"state_update_release_and_no_future_leakage":"PASS"}
