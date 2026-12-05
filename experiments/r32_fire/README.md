@@ -12,3 +12,23 @@ python scripts/verify_r32_fire_target_audit.py --data /path/to/fire_train.json -
 A successful target audit does not itself authorize model fitting. Preserve any target reconstruction mismatch; do not open dev/test until later model code, dependencies, split policy, and independent verifier are committed.
 
 The text-free archive currently contains 69,019 ordered pairs from 2,117 train rows, including self-pairs and a multi-label pair. Sentence fingerprints form 2,116 groups to prevent duplicate-sentence leakage. The standalone synthetic semantics fixture checks self, multi-label, reverse-direction, and empty-label targets.
+
+## Frozen train plus one-time dev stage
+
+The train/dev payload sizes, Git blob IDs and SHA-256 values are in `source_manifest.json`; the dev hash was committed before parsing its payload. Install the exact Python 3.12 lock in an isolated environment. The runner pins/downloads the Apache-2.0 MiniLM assets from R18's immutable revision and verifies each artifact hash. It fits only on train and reads official dev once for frozen adequacy/primary-arm selection. It refuses train/dev sentence-fingerprint overlap. It never opens test.
+
+```bash
+python experiments/r32_fire/fit_dev.py \
+  --train /path/to/fire_train.json \
+  --dev /path/to/fire_dev.json \
+  --model-dir /path/to/r18-minilm-pinned \
+  --out results/fire_multilabel_hdc_dev_20261205_r1
+python scripts/verify_r32_fire_dev.py \
+  --train /path/to/fire_train.json \
+  --dev /path/to/fire_dev.json \
+  --model-dir /path/to/r18-minilm-pinned \
+  --result-dir results/fire_multilabel_hdc_dev_20261205_r1 \
+  --out results/fire_multilabel_hdc_dev_20261205_r1/independent_audit.json
+```
+
+Do not run this stage until the runner, verifier, lockfile, and source manifest are committed. Do not run either command with any test path. A dev output is not confirmatory and does not itself authorize test access; all selection and gates remain exactly as preregistered.
