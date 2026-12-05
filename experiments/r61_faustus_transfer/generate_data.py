@@ -14,7 +14,7 @@ class Names:
  def make(self):
   starts=['br','cl','dr','fl','gr','pl','st','tr','v','z']; vowels=['a','e','i','o','u']; ends=['n','m','r','s','t','v','x','z']
   while True:
-   x=self.rng.choice(starts)+self.rng.choice(vowels)+self.rng.choice(starts)+self.rng.choice(ends)+str(self.rng.randrange(1000,10000))
+   x='qv'+self.rng.choice(starts)+self.rng.choice(vowels)+self.rng.choice(starts)+self.rng.choice(ends)+str(self.rng.randrange(1000,10000))
    if x not in self.used:self.used.add(x);return x
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def story(rng,names,templates,sid,ids):

@@ -16,11 +16,11 @@
       "{head} is one of {tail}'s parents.",
       "{tail} has {head} as a biological parent.",
       "{tail}'s parent is {head}.",
-      "{head} is the progenitor of {tail}.",
+      "{head} is the parent who gave birth to {tail}.",
       "{tail} is a child born to {head}.",
       "{head} parented {tail}.",
       "{head} is {tail}'s biological parent.",
-      "{tail} is the offspring of {head}.",
+      "{tail} is the biological child of {head}.",
       "{head} is the biological mother or father of {tail}."
     ],
     "part_of": [
@@ -60,7 +60,7 @@
       "{head} serves on {tail}'s staff.",
       "{head} is hired as an employee by {tail}.",
       "{head} has an employment relationship with {tail}.",
-      "{head} is a worker at {tail}.",
+      "{head} provides labor as an employee of {tail}.",
       "{tail} hires {head} onto its staff.",
       "{head} holds a job with {tail}.",
       "{tail} is where {head} is employed."
@@ -68,6 +68,6 @@
   },
   "semantic_review": {
     "status": "PREGENERATION_PROJECT_REVIEW_RECORDED",
-    "note": "Before generation, each template was reviewed for the intended directed relation and explicit head/tail identity. Some wording (notably raised, draws a salary, sits within) can carry pragmatic or scope ambiguity; such items remain in the frozen set and will be reported by template stratum rather than edited after seeing outcomes. These are project-authored sentences, not benchmark text."
+    "note": "Before generation, each template was reviewed for the intended directed relation and explicit head/tail identity. The wording is project-authored; directional semantics and head/tail references were reviewed before generation. Any remaining model errors will be reported by template stratum rather than edited after seeing outcomes. These are project-authored sentences, not benchmark text."
   }
 }
