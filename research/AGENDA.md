@@ -239,3 +239,7 @@ The pinned official train-only CSV contains 2,905 rows / 318 templates / 1,213 u
 ## R27 next: grouped train-only parser feasibility
 
 The label profile supersedes the earlier template-ID split prescription: 85 official IDs merge distinct schema-preserving ASTs. The new [R27 parser feasibility plan](R27_PARSER_FEASIBILITY_PLAN.md) defines raw-NL → value-stripped AST-skeleton prediction, exact-query-grouped folds for 400 eligible labels / 2,803 rows, and separate H1 fixed-WFA representation, H2 encoder-free student, and H3 same-feature MLP comparisons. **NOT_RUN**; no model was fit and no official test member was accessed. The protocol excludes entity-value recovery and graph execution, and is explicitly a train-only feasibility screen. Next freeze fold/code/verifier artifacts, then execute under pinned conditions. Overall goal remains active.
+
+### R27 lexical baseline screen
+
+R27 lexical linear r2 scores 72.37–73.13% micro exact skeleton accuracy across three query-group folds (400 eligible classes), and its independent fold/output audit passes. It is train-only, with H1/H2/H3 still NOT_RUN; the first resource-heavy attempt was terminated without results and preserved. Run the same-feature MLP screen next. Do not open the compositional test; entity grounding and graph execution are outside this screen. See [r2 report](../results/zograscope_parser_screen_20261205_r2/README.md).
