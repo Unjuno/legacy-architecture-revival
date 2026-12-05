@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "status": "FROZEN_BEFORE_R19_DATA_GENERATION",
+  "plan_sha256": "c4744648905d101f87c7eaf1851662a288432ee2ce0c72ab4b4e615ade00b1cc",
+  "amendment_sha256": "206f459e3186c02a8df253d792d036b3ff19e0c1bfe8958af4da5aa92da4a590",
+  "argument_contract": "Each template mentions supplied source argument {a} before target argument {b}; graph compilation uses that fixed order.",
+  "split": {
+    "train": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "validation": [
+      6
+    ],
+    "test": [
+      7
+    ]
+  },
+  "templates": {
+    "I": [
+      "{a} is catalogued as one concrete member within {b}.",
+      "{a} is recorded as an individual belonging to class {b}.",
+      "{a} instantiates the category represented by {b}.",
+      "{a} is one case admitted under the class {b}.",
+      "{a} is listed among the instances of {b}.",
+      "{a} is classified as a member of {b}.",
+      "{a} is a concrete exemplar assigned to class {b}.",
+      "{a} occurs in the extension of the category {b}."
+    ],
+    "D": [
+      "{a} occupies a narrower taxonomic position beneath {b}.",
+      "{a} refines the broader type {b}.",
+      "{a} is subordinate to the general category {b}.",
+      "{a} inherits its class membership from {b}.",
+      "{a} is a more specific concept inside {b}.",
+      "{a} falls below {b} in the type hierarchy.",
+      "{a} specializes the parent concept {b}.",
+      "{a} is subsumed by the more general type {b}."
+    ],
+    "S": [
+      "{a} names {b} as a field in its schema.",
+      "{a} carries a property designated {b}.",
+      "{a} defines {b} as one of its attributes.",
+      "{a} includes a named slot called {b}.",
+      "{a} exposes {b} as a record field.",
+      "{a} associates the property {b} with its structure.",
+      "{a} has a schema position identified by {b}.",
+      "{a} declares {b} among its available properties."
+    ],
+    "C": [
+      "{a} admits only fillers belonging to type {b}.",
+      "{a} restricts its possible values to {b}.",
+      "{a} enforces a value-type condition of {b}.",
+      "{a} accepts entries only when they instantiate {b}.",
+      "{a} limits its domain to members of {b}.",
+      "{a} requires each value to satisfy category {b}.",
+      "{a} permits values drawn from type {b}.",
+      "{a} constrains acceptable fillers to class {b}."
+    ],
+    "F": [
+      "The content stored in slot {a} is {b}.",
+      "{a}'s current payload is the object {b}.",
+      "{a} has the actual payload object {b}.",
+      "{a} stores the content object {b}.",
+      "{a} contains the assigned item {b}.",
+      "{a} takes {b} as its value.",
+      "{a} is occupied by filler {b}.",
+      "{a} holds filler {b} in its value position."
+    ],
+    "V": [
+      "{a} is interpreted within the frame supplied by {b}.",
+      "{a} is seen through the lens named {b}.",
+      "{a} selects {b} as its viewing context.",
+      "{a} is considered from standpoint {b}.",
+      "{a} uses the interpretive perspective {b}.",
+      "{a} is represented under viewpoint {b}.",
+      "{a} is understood in the perspective called {b}.",
+      "{a} is viewed from the conceptual frame {b}."
+    ],
+    "=": [
+      "{a} and {b} denote one and the same referent.",
+      "{a} resolves to precisely the entity {b}.",
+      "{a} is a co-referring name for {b}.",
+      "{a} identifies the very same individual as {b}.",
+      "{a} and {b} point to a single shared object.",
+      "{a} is another designation for entity {b}.",
+      "{a} and {b} resolve to a single referential identity.",
+      "{a} and {b} are two names for one entity."
+    ],
+    "#": [
+      "{a} and {b} denote separate referents.",
+      "{a} is not coreferential with {b}.",
+      "{a} resolves to a different entity than {b}.",
+      "{a} and {b} identify distinct individuals.",
+      "{a} names an object other than {b}.",
+      "{a} does not denote the same entity as {b}.",
+      "{a} and {b} refer to separate objects.",
+      "{a} is distinct in identity from the entity {b}."
+    ]
+  },
+  "audit": {
+    "status": "PASS",
+    "template_count": 64,
+    "unique_full_sentences": 64,
+    "prior_r1_r18_exact_cue_overlap_count": 0,
+    "prior_r1_cue_count": 64,
+    "prior_r18_sentence_count": 32,
+    "checks": [
+      "8 labels x 8 distinct templates",
+      "one ordered pair of argument placeholders",
+      "no exact full sentence duplication",
+      "no old R1 cue or R18 sentence appears as a substring"
+    ]
+  }
+}

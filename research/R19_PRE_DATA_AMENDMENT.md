@@ -8,3 +8,16 @@ The initially registered F-family examples 3 and 7 mentioned the filler before t
 - F family 7: `{a} holds filler {b} in its value position.`
 
 The replacement preserves the intended source-slot-to-filler edge and prevents text/span orientation disagreement. No other template, label, split, threshold, candidate, query rule, or statistical criterion changed. The original registration and this correction remain in history. The corrected plan was committed before implementation or generated inputs.
+
+## Second pre-data correction: old cue string overlap
+
+The first machine audit of the frozen 64 sentence table detected exact old-R1 phrase overlap in F family 2 (`is populated with`) and identity family 6 (`is coreferential with`). Both are replaced in the plan with phrases that are not in the R1 cue bank or R18 sentence templates:
+
+- F family 2: `{a} has the actual payload object {b}.`
+- `=` family 6: `{a} and {b} resolve to a single referential identity.`
+
+This correction was made before R19 input generation, model fitting, or evaluation. It changes no label, argument order, split, candidate, threshold, or decision rule. The machine audit is rerun after this amendment; its result is preserved in the manifest.
+
+## Third pre-data clarification: validation query set
+
+The original plan specified the confirmatory graph seed/count but did not make the validation query set's size explicit. Before implementation/data, validation is fixed at five examples per class × path-shape stratum for each of graph seeds `[591,592,593]` (405 total). The confirmatory test remains ten examples per class × path-shape stratum for each of `[601,602,603,604,605]` (1,350 total). No candidate, threshold, test criterion, or test data changed.
