@@ -50,8 +50,9 @@ def predictions_to_edges(row,preds):
   ens=base.entities_in_text(f['text']);s,t=(ens[0],ens[1]) if p['source_first'] else (ens[1],ens[0]);edges.append((p['relation'],s,t))
  return edges
 def eval_method(rows,pred,rulep,queryp):
- out=[];edgeg=[];edgep=[]
- for row,ps in zip(rows,pred):
+ out=[];edgeg=[];edgep=[];offset=0
+ for row in rows:
+  n=len(row['facts']);ps=pred[offset:offset+n];offset+=n
   rule=base.parse_rule(row['rule']['text'],rulep);qs=[base.parse_query(q['text'],queryp) for q in row['queries']];ans=solve(predictions_to_edges(row,ps),rule,qs);gold=[q['answer']=='TRUE' for q in row['queries']];out.append(float(np.mean([x==y for x,y in zip(ans,gold)])))
   for f,p in zip(row['facts'],ps):edgeg.append(joint_label(f['relation'],base.mention_order(f['text'],f['source'],f['target'])));edgep.append(joint_label(p['relation'],p['source_first']) if p['relation'] and p['source_first'] is not None else 'ABSTAIN')
  return {'cluster_accuracy':out,'answer_accuracy':float(np.mean(out)),'edge_macro_f1_8way':float(f1_score(edgeg,edgep,labels=[f'{r}|source_first' for r in REL]+[f'{r}|source_second' for r in REL],average='macro',zero_division=0)),'edge_exact_accuracy':float(np.mean(np.asarray(edgeg)==np.asarray(edgep)))}
