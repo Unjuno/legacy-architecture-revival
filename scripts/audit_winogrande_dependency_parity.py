@@ -46,15 +46,25 @@ def main():
         f44=[]; f45=[]
         for key in ('option1','option2'):
             opt=row.get(key,''); r44=span_token_indices(doc,words(opt)); h44=[span_head(doc,x) for x in r44 if x]
+            raw=r45_spans(doc,opt)
+            raw_char=raw_spans(row.get('sentence',''),opt)
             r45=[]; h45=[]
-            for start,end in raw_spans(row.get('sentence',''),opt):
+            for start,end in raw_char:
                 inds=overlap_tokens(doc,start,end)
                 if inds: r45.append(inds); h45.append(span_head(doc,inds))
+            c['r44_span_occurrences']+=len(r44); c['r45_raw_char_occurrences']+=len(raw_char)
+            c['r45_spacy_sequence_occurrences']+=len(raw); c['r45_mapped_char_occurrences']+=len(r45)
+            candidate_eq['same_span_count']+=len(r44)==len(r45)
+            candidate_eq['same_presence']+=bool(r44)==bool(r45)
+            candidate_eq['r44_present_r45_absent']+=bool(r44) and not bool(r45)
+            candidate_eq['r45_present_r44_absent']+=bool(r45) and not bool(r44)
+            candidate_eq['eligible_same_presence']+=eligible and bool(r44)==bool(r45)
             ds44=[tree_distance(doc,slot.i,h) for h in h44]; ds44=[d for d in ds44 if d is not None]
             ds45=[tree_distance(doc,slot.i,h) for h in h45]; ds45=[d for d in ds45 if d is not None]
             f44.append(min(ds44) if ds44 else None); f45.append(min(ds45) if ds45 else None)
-            candidate_eq['same_span_count']+=len(r44)==len(r45)
             candidate_eq['same_token_index_sets']+=sorted(sorted(x) for x in r44)==sorted(sorted(x) for x in r45)
+            candidate_eq['eligible_same_span_count']+=eligible and len(r44)==len(r45)
+            candidate_eq['eligible_same_token_index_sets']+=eligible and sorted(sorted(x) for x in r44)==sorted(sorted(x) for x in r45)
             head_eq['same_head_multiset']+=sorted(h44)==sorted(h45)
             distance_eq['same_option_distance']+=f44[-1]==f45[-1]
             categories['r44_only_option_path']+=f44[-1] is not None and f45[-1] is None
@@ -62,8 +72,7 @@ def main():
             categories['both_path_same_distance']+=f44[-1] is not None and f45[-1] is not None and f44[-1]==f45[-1]
             categories['both_path_different_distance']+=f44[-1] is not None and f45[-1] is not None and f44[-1]!=f45[-1]
             if eligible:
-                c['eligible_rows']+=1
-                candidate_eq['eligible_same_token_index_sets']+=sorted(sorted(x) for x in r44)==sorted(sorted(x) for x in r45)
+                
                 head_eq['eligible_same_head_multiset']+=sorted(h44)==sorted(h45)
         n44=sum(x is not None for x in f44); n45=sum(x is not None for x in f45)
         c[f'r44_paths_{n44}']+=1; c[f'r45_paths_{n45}']+=1
