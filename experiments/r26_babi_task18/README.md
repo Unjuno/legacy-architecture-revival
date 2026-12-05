@@ -32,4 +32,6 @@ python scripts/verify_r26_babi_task18_rgcn.py \
 
 The score holdout is viewed once by this fixed protocol. Preserve the full archive whether it passes or fails; do not tune on it. Only a pass plus a separately committed H3 protocol and resource-measurement harness can justify opening the official test.
 
+The fixed run now **passes comparator adequacy**: all three score splits are 100.00% (997/993/996 questions); the independent checkpoint replay has zero mismatches. Full outputs and the exact seed-11 checkpoint digest are preserved in [`results/babi_task18_rgcn_adequacy_20261205_r1`](../../results/babi_task18_rgcn_adequacy_20261205_r1/README.md). The Task 18 test remains unopened; no H3 claim has been tested.
+
 Runtime: Python 3.12.14, CPU PyTorch 2.6.0 and NumPy 2.5.5; see [`requirements-lock.txt`](requirements-lock.txt). This environment already exists as `.venv-r7` in the research workspace; no paid API or external compute is used.

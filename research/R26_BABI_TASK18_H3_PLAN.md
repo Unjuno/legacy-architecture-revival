@@ -23,6 +23,10 @@ Use `experiments/r26_babi_task18/rgcn_adequacy.py` and the separately implemente
 
 If and only if the adequacy gate passes, register the H3 confirmation as a separate protocol before any test access. It must compare marker propagation, BFS and the frozen R-GCN on identical prefix graphs, establish exact classical/oracle parity on the test split, capture RSS in fresh method-isolated processes through `/proc/<pid>/status` (not inherited `ru_maxrss`), and measure complete paths with matched batch/thread/backend conditions. H3 would require quality noninferiority within 1 pp plus at least 2× end-to-end speed and model/peak-memory no greater than the R-GCN; report a distinct code-path implementation and single-host limitation. If adequacy fails, stop this Task 18 H3 line and pursue a fresh candidate without changing the viewed train holdouts.
 
+## Train-only outcome (2026-12-05)
+
+The preregistered run is archived at [`babi_task18_rgcn_adequacy_20261205_r1`](../results/babi_task18_rgcn_adequacy_20261205_r1/README.md). All three seeds reached 100.00% on their separate score stories (997, 993 and 996 questions), passing the ≥95% mean / ≥90% per-seed gate. The independently implemented verifier passes every checkpoint prediction and split with zero mismatches. This permits preparation of the separate H3 protocol; it is not an H3 result and the official Task 18 test remains unopened.
+
 ## Provenance
 
 The dataset attribution, license text and immutable source details are in [`data/third_party/babi_v1.2/README.md`](../data/third_party/babi_v1.2/README.md). Generator discrepancy and train-only semantics audit are in [`R26 candidate audit`](R26_BABI_TASK18_CANDIDATE_AUDIT.md) and [`train-only result`](../results/babi_task18_candidate_20261205_r1/README.md).
