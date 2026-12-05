@@ -9,5 +9,6 @@
   "crossing": ["schema_id", "path_orientation", "answer_class", "fact_template_lineage", "rule_template_lineage", "query_template_lineage"],
   "balance_target": "Each relation occurs equally often in body1, body2, head, and unused/distractor role; each path orientation occurs within every schema × answer class; semantic edge orientation is measured from gold role fields, never opaque entity string order.",
   "query_semantics": "TRUE iff one-step closure over all observed facts contains the query; UNKNOWN iff it does not. Sample query only after full one-step closure is computed.",
+  "query_matching": "Match TRUE and UNKNOWN queries on the same predicate and ordered entity-role/degree bins; if no matched UNKNOWN exists, redesign the graph rather than leak answer through query position.",
   "data_generation_allowed": false
 }
