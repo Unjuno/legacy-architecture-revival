@@ -31,7 +31,7 @@ def parse_lines(text:str):
             if idx in current_facts: errors.append({'line':line_no,'error':'duplicate fact index'})
             current_facts[idx]=fact; current['facts'].append({'index':idx,'text':fact})
         elif len(fields)==3:
-            question,answer,support_text=fields
+            question,answer,support_text=(part.strip() for part in fields)
             try: supports=[int(x) for x in support_text.split()]
             except ValueError: supports=[]; errors.append({'line':line_no,'error':'invalid support index'})
             ref_ok=bool(supports) and len(set(supports))==len(supports) and all(k in current_facts and k<idx for k in supports)
@@ -44,7 +44,7 @@ def parse_lines(text:str):
     return stories,qrows,errors
 
 def fixture_check():
-    fixture='''1 Mary picked up the apple.\n2 Mary went to the office.\n3 Mary went to the kitchen.\n4 Mary dropped the apple.\n5 Where was the apple before the kitchen?\toffice\t1 2 3\n1 John picked up the pear.\n2 John went to the hall.\n3 Where was the pear before the hall?\tpark\t1 2 9'''
+    fixture='''1 Mary picked up the apple.\n2 Mary went to the office.\n3 Mary went to the kitchen.\n4 Mary dropped the apple.\n5 Where was the apple before the kitchen? \toffice\t1 2 3 \n1 John picked up the pear.\n2 John went to the hall.\n3 Where was the pear before the hall?\tpark\t1 2 9'''
     stories,qs,errors=parse_lines(fixture)
     assert len(stories)==2 and len(qs)==2
     assert qs[0]['support_refs_valid'] and qs[0]['answer']=='office'
