@@ -23,8 +23,8 @@ The common classical executor `Q` is a deterministic event-state store: process 
 | C | Character 3–5-gram linear event-role student distilled from B's train-only tuples | Raw text → compact student → tuples → Q → answer | H2 compact structured transfer |
 | D | B full path, treated as the teacher reference for H2 | Same as B | Teacher system; not a distinct architecture from B |
 | E | Character 3–5-gram event-role model trained directly on A's train-only pseudo-labels | Raw text → supervised role model → tuples → Q → answer | Directly learned light representation |
-| F | One-hidden-layer MLP predicting the answer directly from raw story plus question; no support IDs | Raw text → 2–5 character hashing (2^18 bins) → 128-unit ReLU MLP → answer | H3 lightweight neural baseline |
-| G | Same compact direct answer model trained on D train-only one-hot answer distributions (hard labels; Q is deterministic) | Raw text → 2–5 character hashing (2^18 bins) → 128-unit ReLU student MLP → answer | Direct distillation diagnostic |
+| F | One-hidden-layer MLP predicting the answer directly from raw story plus question; no support IDs | Raw text → 2–5 character hashing (2^14 bins) → 64-unit ReLU MLP → answer | H3 lightweight neural baseline |
+| G | Same compact direct answer model trained on D train-only one-hot answer distributions (hard labels; Q is deterministic) | Raw text → 2–5 character hashing (2^14 bins) → 64-unit ReLU student MLP → answer | Direct distillation diagnostic |
 | O | Gold answer / ideal event-state oracle, excluded from all practical-quality and efficiency claims | Diagnostic only | Separates executor ceiling from extraction errors |
 
 The answer/event decoders must be deterministic at inference. Any unrecognized event is an explicit abstention and counts as incorrect in exact answer accuracy. No feature head, event schema, lexicon or threshold may be changed after validation is inspected.
@@ -71,4 +71,9 @@ A separate train-only parser parity run is archived at `results/r40_spacy_train_
 
 ## Direct-answer baseline implementation (pre-fit)
 
-Groups F and G now have an implementation draft in `experiments/babi_task03_h1_h2_h3/models.py`: fixed character 2–5-gram hashing into 2^18 bins, one 128-unit ReLU MLP layer, Adam, 150 epochs maximum, no early stopping. F labels are train gold answers; G labels are D's train predictions, which are one-hot distributions because D/Q is deterministic. Both use raw facts strictly before the query plus the question; support IDs and future facts are excluded. This is an implementation specification only. No F/G model has been fitted, and the adequacy gate remains unopened.
+Groups F and G now have an implementation draft in `experiments/babi_task03_h1_h2_h3/models.py`: fixed character 2–5-gram hashing into 2^14 bins, one 64-unit ReLU MLP layer, Adam, 150 epochs maximum, no early stopping. F labels are train gold answers; G labels are D's train predictions, which are one-hot distributions because D/Q is deterministic. Both use raw facts strictly before the query plus the question; support IDs and future facts are excluded. This is an implementation specification only. No F/G model has been fitted, and the adequacy gate remains unopened.
+
+
+### F/G capacity amendment (before fit/evaluation)
+
+The initial F/G draft used 2^18 hash bins × 128 hidden units, implying about 33.6 million input weights (~134 MB in float32), which was too large to call a lightweight comparator. Before fitting or validation access, this was reduced to 2^14 bins × 64 hidden units (~1.05 million input weights/~4.2 MB float32, excluding small biases/output layer). The same frozen design applies to F and G. The 95% validation adequacy gate is unchanged; if this smaller baseline misses it, H3 is NOT_RUN/inconclusive.

@@ -19,12 +19,12 @@ class DirectAnswerMLP:
         from sklearn.neural_network import MLPClassifier
 
         self.vectorizer = HashingVectorizer(
-            analyzer="char", ngram_range=(2, 5), n_features=1 << 18,
+            analyzer="char", ngram_range=(2, 5), n_features=1 << 14,
             alternate_sign=False, norm="l2", dtype="float32",
         )
         X = self.vectorizer.transform(list(inputs))
         self.model = MLPClassifier(
-            hidden_layer_sizes=(128,), activation="relu", solver="adam",
+            hidden_layer_sizes=(64,), activation="relu", solver="adam",
             alpha=1e-4, batch_size=64, learning_rate_init=1e-3,
             max_iter=150, shuffle=True, random_state=self.seed,
             early_stopping=False, tol=1e-4, n_iter_no_change=150,
