@@ -1,15 +1,10 @@
 {
-  "attempt": "R61 H2 development attempt 001",
-  "confirmed_evaluation": false,
-  "development_only": true,
-  "failure": "NameError: name soft_seconds is not defined, while assembling seed result after encoder extraction, sparse feature construction, teacher fit, and sparse soft-label fit.",
-  "feature_cache_persisted": false,
-  "interpretation": "Implementation/logging failure only. No H1/H2 metric or decision. Fixed data and confirmation boundary unchanged.",
-  "model_artifacts_persisted": false,
-  "old_output_directory": "results/r61_faustus_transfer_20261205_r1/h2_dev (empty after failure)",
-  "outputs_persisted": false,
-  "predictions_persisted": false,
-  "registered_commit": "53eb6dfa7ccbfe31f968a9499888cd03b622bdb8",
-  "status": "INVALID_IMPLEMENTATION_NO_METRICS",
-  "time_recorded_utc": "2026-12-05 (from execution log; exact wall-clock start/end not recorded)"
+  "attempt": "Initial independent H2 replay attempt 001",
+  "confirmation_accessed": false,
+  "interpretation": "Verifier defect only; H2 model result remains independently replayed by v2 using the integrity-pinned feature cache.",
+  "reason": "Source audit found answer() ignored its predicted relation-label argument and instead used gold fact relations to build path answers. The independent replay was interrupted before it could produce an audit report.",
+  "runtime_seconds_before_interrupt": 90,
+  "scientific_result_affected": false,
+  "status": "INVALID_VERIFIER_IMPLEMENTATION_NO_AUDIT_RESULT",
+  "superseded_by": "verify_r61_h2_dev_v2.py and independent_audit_v2.json"
 }

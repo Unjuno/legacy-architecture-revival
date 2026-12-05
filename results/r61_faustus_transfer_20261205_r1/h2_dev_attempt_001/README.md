@@ -1,5 +1,3 @@
-# R61 H2 Development Attempt 001
+# R61 H2 independent-verifier attempt 001
 
-Status: **INVALID_IMPLEMENTATION_NO_METRICS**. The runner completed pinned MiniLM feature extraction and sparse feature construction, then ran the teacher and soft-label fitting path for the first seed before raising `NameError: name 'soft_seconds' is not defined` when assembling the seed summary. No predictions, trained model files, summary, or reusable feature cache were persisted. The original runner output directory remains empty. This attempt has no scientific H1/H2 outcome and does not change any gate. Confirmation data were neither generated nor read.
-
-The exact registered input code commit was `53eb6dfa7ccbfe31f968a9499888cd03b622bdb8`. Machine-readable details and SHA-256 are in `ATTEMPT.json` and `SHA256SUMS`. The next attempt uses a corrected committed runner and a separate cache/output location.
+**INVALID_VERIFIER_IMPLEMENTATION_NO_AUDIT_RESULT.** After about 90 seconds, source review found that the verifier’s path-answer routine ignored predicted relation labels and read gold relations instead. The run was interrupted before an audit file was produced. This is an audit-code defect, not a model result. The corrected independent replay is `../h2_dev_attempt_002/independent_audit_v2.json`; it uses the runner’s SHA-256-pinned feature cache, independently reloads models, regenerates all predictions, and applies predicted fact labels to the typed-path executor. It does not independently recompute encoder embeddings.

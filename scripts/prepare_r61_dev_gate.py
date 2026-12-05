@@ -9,7 +9,7 @@ def main():
  ap=argparse.ArgumentParser();ap.add_argument('--data-audit',type=Path,required=True);ap.add_argument('--h2-summary',type=Path,required=True);ap.add_argument('--h2-audit',type=Path,required=True);ap.add_argument('--h3-summary',type=Path,required=True);ap.add_argument('--h3-audit',type=Path,required=True);ap.add_argument('--output',type=Path,required=True);a=ap.parse_args()
  da,h2,ha,h3,h3a=map(obj,(a.data_audit,a.h2_summary,a.h2_audit,a.h3_summary,a.h3_audit))
  if da.get('status')!='PASS_R61_DATA_AUDIT' or da.get('stage')!='development':raise SystemExit('data audit did not pass')
- if ha.get('status')!='PASS_R61_H2_INDEPENDENT_REPLAY':raise SystemExit('H2 independent audit did not pass')
+ if ha.get('status')!='PASS_R61_H2_INDEPENDENT_REPLAY' or ha.get('verifier_version') not in (None,'v2-prediction-path-corrected'):raise SystemExit('H2 independent audit did not pass')
  if h3a.get('status')!='PASS_R61_H3_INDEPENDENT_REPLAY':raise SystemExit('H3 independent audit did not pass')
  flags={'H1':bool(h2.get('dev_h1_gate')),'H2':bool(h2.get('dev_h2_gate')),'H3':bool(h3.get('dev_h3_gate'))}
  if not any(flags.values()):decision='NO_CONFIRMATION_GATE_PASSED'

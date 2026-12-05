@@ -1,0 +1,72 @@
+{
+  "architecture": {
+    "attention": false,
+    "layers": 4,
+    "node_cap": 20,
+    "relation_types": 4,
+    "width": 64
+  },
+  "checkpoint_bytes": {
+    "17": 329482,
+    "23": 329482,
+    "41": 329482
+  },
+  "checkpoint_sha256": {
+    "17": "aa6659515571aa84e35e428b3badb3f85bef7e72b17517016d0efee8d8b94516",
+    "23": "9960d9bcb0b1e1c954539348a67dd1b3c3e121aa9f30188fb943c849f739014f",
+    "41": "7dd3a215bd7c1c391eb50dc0bd8358a952bb9616a892dc2abd72f0c209339208"
+  },
+  "confirmation_accessed": false,
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "data_manifest_sha256": "084f59cbef947cce30bb5da88a6fccc22b18106e3640edff4e0f97eb06044dd3",
+  "dev_h3_gate": true,
+  "development_sha256": "6b89edeb9c0ba9c62d6f852ad505cb06be11fa40775e8af87e327724505c474f",
+  "gate_decision": "PASS_R61_DEV_ADEQUACY",
+  "mean_dev_accuracy": 1.0,
+  "minimum_seed_dev_accuracy": 1.0,
+  "numpy": "2.5.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "registered_commit": "658e4ac8827079593f03b323b7eb3934ada61cb2",
+  "runner_sha256": "d919e0e58c1597392d9e9d02283797eb379e05e93a0bb55e84dccd46a320d07d",
+  "seed_results": [
+    {
+      "best_epoch": 1,
+      "dev_accuracy": 1.0,
+      "early_stopped": true,
+      "epochs_run": 11,
+      "fit_seconds": 19.93749757200021,
+      "fit_stories": 5400,
+      "seed": 17,
+      "stop_loss": 0.0,
+      "stop_stories": 600
+    },
+    {
+      "best_epoch": 1,
+      "dev_accuracy": 1.0,
+      "early_stopped": true,
+      "epochs_run": 11,
+      "fit_seconds": 20.120032122999874,
+      "fit_stories": 5400,
+      "seed": 23,
+      "stop_loss": 6.109473993376469e-08,
+      "stop_stories": 600
+    },
+    {
+      "best_epoch": 1,
+      "dev_accuracy": 1.0,
+      "early_stopped": true,
+      "epochs_run": 11,
+      "fit_seconds": 20.050502309000876,
+      "fit_stories": 5400,
+      "seed": 41,
+      "stop_loss": 9.313225191043273e-10,
+      "stop_stories": 600
+    }
+  ],
+  "status": "R61_H3_DEVELOPMENT_SCREEN",
+  "threads": 1,
+  "torch": "2.6.0+cpu",
+  "train_sha256": "98c0684e1631cb36441f62c91e473e33ddcf6f1e4e44769385e3e87ad5c6987d",
+  "verifier_sha256": "08bc1d3ceee679ae5e65a8f0c09d95b40b1648bafe37838db3362acd12202b4a"
+}
