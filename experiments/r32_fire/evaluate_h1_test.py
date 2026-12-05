@@ -27,7 +27,8 @@ def bootstrap(y,a,b,groups):
  return {'method':'paired sentence-cluster percentile bootstrap','seed':BOOTSEED,'resamples':BOOT,'clusters':len(uniq),'mean_difference':f1(y,b)-f1(y,a),'ci95':[float(v) for v in np.quantile(draws,[.025,.975])],'bootstrap_differences':draws.tolist()}
 def main(test,train,dev,model_dir,result_dir,out):
  start=time.perf_counter();threadpool_limits(1);sm=json.loads(SRC.read_text());mm=json.loads(MM.read_text());res=json.loads((Path(result_dir)/'dev_result.json').read_text());modelsp=Path(result_dir)/'models.npz'
- if fs(SRC)!=res['source']['train_manifest_sha256'] or fs(MM)!=sm['sentence_encoder_manifest_sha256'] or fs(modelsp)!=res['models_sha256']:raise SystemExit('frozen model hash mismatch')
+ if res['source']['train']!={'bytes':sm['train_bytes'],'git_blob_sha1':sm['train_git_blob_sha1'],'sha256':sm['train_sha256']} or res['source']['dev']!={'bytes':sm['dev_bytes'],'git_blob_sha1':sm['dev_git_blob_sha1'],'sha256':sm['dev_sha256']}:raise SystemExit('train/dev source identity in frozen dev result differs from current manifest')
+ if fs(MM)!=sm['sentence_encoder_manifest_sha256'] or fs(modelsp)!=res['models_sha256']:raise SystemExit('frozen model hash mismatch')
  if res['h2_teacher_dev_adequate'] or res['h3_primary_comparator']['adequate']:raise SystemExit('H1-only test boundary does not match dev gate record')
  for sp in ['train','dev','test']:
   if sp=='test' and sm['test_sha256'] is None:raise SystemExit('test checksum not pinned')
