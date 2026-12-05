@@ -42,7 +42,6 @@ def allatoms(x):
 def variables(x):
  out=set()
  for a in allatoms(x):
-  out.update(re.findall(r'\{([a-z]{1,2})\}|([xyz])',a)[0][0:1])
   out.update(z for pair in re.findall(r'\{([a-z]{1,2})\}|([xyz])',a) for z in pair if z)
  return out
 def literal(x): return x[0]=='a' or x[0]=='not' and x[1][0]=='a'
@@ -73,7 +72,7 @@ def main():
    aa=sum((allatoms(x) for x in pp+[hh]),[]); nn=sum(count(x) for x in pp+[hh])
    if len(pp)>8 or len(set(aa))>16 or nn>20 or r.get('proof_label') is None or r.get('world_assump_label') is None:continue
    agg['candidate']+=1;lab[str(r['proof_label'])]+=1;support[str(len(r.get('proofs') or []))]+=1;byblocks[str(len(pp))]+=1;nodes[str(nn)]+=1
-   seen[hashlib.sha256('|'.join(canonical(x) for x in pp+[hh]).encode()).hexdigest()]+=1
+   seen[hashlib.sha256('\0'.join(canonical(x) for x in pp+[hh]).encode()).hexdigest()]+=1
  actual={'candidate_rows':agg['candidate'],'proof_label_counts':dict(lab),'proof_list_support':dict(support),'fact_rule_block_counts':dict(byblocks),'node_counts':dict(nodes),'duplicate_fingerprint_excess':sum(v-1 for v in seen.values()),'tree_fingerprint_set_sha256':hashlib.sha256('\n'.join(sorted(seen)).encode()).hexdigest(),'parse_failures':fail,'excluded_preview_rows':agg['excluded'],'n_rows':agg['rows']}
  given=json.loads(Path(a.profile).read_text()); keys=list(actual); mismatches={k:{'expected':actual[k],'profile':given.get(k)} for k in keys if actual[k]!=given.get(k)}
  out={'status':'INDEPENDENT_AUDIT_PASS' if not mismatches and given.get('shard_sha256')==EXPECTED else 'INDEPENDENT_AUDIT_FAIL','mismatches':mismatches,'recomputed':actual,'implementation':'independent Pratt parser; no profiler imports','python':sys.version,'pyarrow':pyarrow.__version__}

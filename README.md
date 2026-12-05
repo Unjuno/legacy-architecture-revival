@@ -42,6 +42,8 @@ An open research log investigating whether classical computational mechanisms we
 
 The project does not assume that classical approaches are superior. Modern models may be used offline to learn or extract representations; a successful attention-free replacement must process new inputs without a teacher model or hidden remote computation.
 
+Latest cycle: R60 FLDx2 safe-Horn feasibility is **SCOPE_FAIL** (613 qualifying train records versus the frozen 10,000 minimum); the independent verifier passes after a recorded implementation fix. R59’s narrower propositional failure remains preserved. Neither is an H1/H2/H3 result. The next active research step is a review of existing FAUSTUS semantic-inference experiments. See [R60 report](results/fldx2_horn_scope_20261205_r1/README.md).
+
 ## Research questions
 
 - **H1 — representation bottleneck:** Does changing only the input representation improve a fixed classical mechanism?

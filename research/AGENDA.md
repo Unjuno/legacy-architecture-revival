@@ -1,5 +1,9 @@
 # Research agenda
 
+## R60 result; next return to FAUSTUS semantic inference
+
+R60 safely widened the formal scope but only 613/99,998 train records met the frozen bounded safe-Horn conditions (222 PROVED, 215 DISPROVED, 176 UNKNOWN), failing the 10,000 total and 1,000-per-label gates. The independent parser/verifier matched the aggregate and tree-fingerprint checks after a preserved verifier implementation failure was corrected. No validation/test or models were accessed. Do not loosen the gate post hoc. This rejects the fragment as a feasible benchmark slice, not the corpus or mechanism. Resume the FAUSTUS semantic inference line and audit prior experiments for the next actual H1/H2/H3 result. [R60 result](../results/fldx2_horn_scope_20261205_r1/README.md), [protocol](R60_FLDX2_HORN_SCOPE_PLAN.md).
+
 ## R59 result and R60 next step: FLDx2
 
 R58 advanced the author-controlled CC BY 4.0 FLDx2 corpus for its paired natural/formal inputs, proof sequences, three-way proof labels and controlled multi-step logic. R59 read the pinned train shard only; its preregistered 10,000-row bounded-propositional coverage gate **FAILED** at 5,776 rows. The other integrity criteria passed and an independent verifier matched every saved aggregate. Preserve this narrow failure; do not reduce the threshold post hoc. The first-order corpus remains a conditional candidate, so R60 now counts a source-grounded safe universal-Horn subset with an independent parser/verifier pair. Keep all validation/test data closed. R58 audit: [source and rights](R58_FLDX2_CANDIDATE_AUDIT.md); R59: [plan](R59_FLDX2_TRAIN_PREFLIGHT_PLAN.md), [report](../results/fldx2_train_preflight_20261205_r1/README.md); R60: [plan](R60_FLDX2_HORN_SCOPE_PLAN.md). Overall goal remains active.

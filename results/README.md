@@ -1,3 +1,4 @@
+- [R60 FLDx2 safe-Horn scope feasibility](fldx2_horn_scope_20261205_r1/README.md): train-only scope gate FAIL at 613/99,998 rows; independent Pratt-parser audit PASS; no validation/test or model access.
 # Evidence register
 
 | [R59 FLDx2 train preflight](fldx2_train_preflight_20261205_r1/README.md) | Pinned author train shard only; 100,000 rows; two preview-matching rows excluded; validation/test unopened | **PREFLIGHT_FAIL; INDEPENDENT_AUDIT_PASS**: 5,776 bounded propositional rows vs 10,000 frozen minimum; null/delimiter/proof-list/fact-ID criteria all pass | Rejects the narrow R59 subset only. No model, prediction, H1/H2/H3, runtime, or historical-cause result. See [frozen protocol](../research/R59_FLDX2_TRAIN_PREFLIGHT_PLAN.md).
