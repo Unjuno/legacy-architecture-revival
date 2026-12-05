@@ -1,10 +1,10 @@
 # Legacy Architecture Revival
 
-## Latest result: R34 asynchronous runtime
+## Latest result: R35 native asynchronous runtime
 
-R34 completed and independently audited all 120 single-host cells. The project-defined multi-process asynchronous runtime returned exact answers but failed the 2× complete-path speed gate by a wide margin: registered sequential/asynchronous ratio 0.06942 (95% seed-cluster CI 0.06784–0.07101); sampled peak-RSS ratio 0.9409 (CI 0.9321–0.9510). This does not establish a general SHRUTI limit or historical failure cause. The result, raw outputs, audit, and analysis are in the [R34 archive](results/shruti_async_runtime_20261205_r1/README.md); the [overall goal remains active](research/STATUS.md).
+R35 completed all 120 backend-matched C++20 cells; independent audit passed all 60 inputs, 122,880 answers and event/closure checks. Its registered H3 decision is **FAIL_NARROW_H3**: sequential/asynchronous complete-path ratio 0.32469 (95% seed-cluster CI 0.31089–0.33909), and async/sequential peak-RSS ratio 3.89684 (CI 3.85677–3.94998). The native async method was about 3.08× slower on the registered equal-cell summary, with memory cost increasing sharply at 10,000 rules/facts. This weakens the claim that R34 failed only because of Python/IPC, but does not reject SHRUTI generally or identify historical causes. See the [R35 archive](results/shruti_native_runtime_20261205_r1/README.md), [protocol](research/R35_SHRUTI_NATIVE_RUNTIME_PLAN.md), and [active program status](research/STATUS.md).
 
-The next registered cycle, [R35](research/R35_SHRUTI_NATIVE_RUNTIME_PLAN.md), uses fresh seeds and matches both the asynchronous and sequential implementations in one C++20 binary. Its purpose is to distinguish the R34 Python/IPC cost from the owner-partitioned event mechanism itself.
+R34 completed and independently audited all 120 single-host cells. The project-defined multi-process asynchronous runtime returned exact answers but failed the 2× complete-path speed gate: registered sequential/asynchronous ratio 0.06942 (95% seed-cluster CI 0.06784–0.07101); sampled peak-RSS ratio 0.9409 (CI 0.9321–0.9510). This does not establish a general SHRUTI limit or historical failure cause. See the [R34 archive](results/shruti_async_runtime_20261205_r1/README.md).
 
 **Can modern representation learning revive historically constrained, lightweight AI architectures?**
 
