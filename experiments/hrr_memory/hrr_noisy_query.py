@@ -82,7 +82,12 @@ def method_hrr(ent,rel,ep,noisy,noise_seed,D):
     pred=[]
     for cue in noisy:pred.append(int(np.argmax(ent @ corr(cue,mem))))
     return pred
-def method_pair(pair_unit,noisy):return [int(np.argmax(pair_unit@c)) for c in noisy]
+def method_pair(pair_unit,noisy,ep):
+    memory={(s,r):o for s,r,o in ep['facts']}
+    out=[]
+    for cue in noisy:
+        index=int(np.argmax(pair_unit@cue));out.append(int(memory.get((index//R,index%R),-1)))
+    return out
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);ap.add_argument('--registered-commit',required=True);a=ap.parse_args()
     if a.out.exists() and any(a.out.iterdir()):raise FileExistsError(a.out)
@@ -115,7 +120,7 @@ def main():
           for method in methods:
             for ep,cues in cue_batches:
               if method=='hrr':method_hrr(ent,rel,ep,cues,seed,D)
-              elif method=='pair_decoder':method_pair(unit,cues)
+              elif method=='pair_decoder':method_pair(unit,cues,ep)
               else:
                 m={(s,r):o for s,r,o in ep['facts']};[m[(s,r)] for s,r,_ in ep['queries']]
             samples=[]
@@ -123,7 +128,7 @@ def main():
               t=time.perf_counter_ns()
               for ep,cues in cue_batches:
                 if method=='hrr':method_hrr(ent,rel,ep,cues,seed,D)
-                elif method=='pair_decoder':method_pair(unit,cues)
+                elif method=='pair_decoder':method_pair(unit,cues,ep)
                 else:
                   m={(s,r):o for s,r,o in ep['facts']};[(m[(s,r)]) for s,r,_ in ep['queries']]
               samples.append(time.perf_counter_ns()-t)

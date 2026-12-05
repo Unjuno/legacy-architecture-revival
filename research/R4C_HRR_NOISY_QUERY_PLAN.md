@@ -20,3 +20,7 @@ Plate (1995), “Holographic Reduced Representations,” DOI [10.1109/72.377968]
 ## Reproducibility
 
 The data generator, runner and independent verifier are committed before any data are generated. Save input episodes, all per-query predictions, measured noise norms, timing samples, summaries, environment, code/data hashes and checksums under a new dated result directory. Do not overwrite R4, R4b, or the earlier R4 capacity archives. Preserve all failures. Reproduction commands and the final outcome will be added to the result report.
+
+## Timing-path correction after r1
+
+The first complete r1 data/accuracy archive is retained unchanged. Independent prediction and aggregate replay passes after fixing a verifier-only convolution/correlation error, but inspection found that its timed pair-code route stopped after decoding `(s,r)` and did not include the per-episode fact-map construction and object lookup required for the stated method. Therefore all r1 relative timing values are **INVALID_FOR_COMPARISON**; do not use them. A corrected r2 remeasurement adds the fact-map construction and lookup to each episode pass, reuses the same deterministic episode seed and codebook seeds, and writes a new output archive. r1 and r2 timing values must not be pooled. The r2 report must identify that accuracy inputs are the same deterministic episodes and that only the timing boundary was corrected.

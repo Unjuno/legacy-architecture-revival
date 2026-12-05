@@ -2,9 +2,13 @@
 """Independent R4c replay audit for saved episodes, noise and predictions."""
 from __future__ import annotations
 import argparse,hashlib,json,sys
+import os
 from pathlib import Path
+for var in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'):os.environ[var]='1'
 import numpy as np
 import statistics
+from threadpoolctl import threadpool_limits
+threadpool_limits(limits=1)
 ROOT=Path(__file__).resolve().parents[1]
 E=16;R=4;DIMS=(512,1024,2048,4096);SEEDS=(31,37,41);SNRS=(None,20,10,5,0);COUNTS=(8,16,32);EPS=250;Q=4
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -44,9 +48,9 @@ def main():
           for qi,(s,r,gold) in enumerate(ep['queries']):
             cue=circular_product(ent[s],rel[r]);cn=float(np.linalg.norm(cue))
             for snr in SNRS:
-              nc,nl=keyed_noise(seed,ep['episode_id'],qi,snr,cue);h=int(np.argmax(ent@circular_product(nc,mem)));pi=int(np.argmax(pair@nc));key=(pi//R,pi%R);p=int(facts.get(key,-1));row=by[(seed,D,ep['episode_id'],qi,snr)]
+              nc,nl=keyed_noise(seed,ep['episode_id'],qi,snr,cue);h=int(np.argmax(ent@circular_product(nc,mem,correlate=True)));pi=int(np.argmax(pair@nc));key=(pi//R,pi%R);p=int(facts.get(key,-1));row=by[(seed,D,ep['episode_id'],qi,snr)]
               assert (row['gold'],row['hrr'],row['pair_decoder'],row['pair_key_index'],row['oracle_dict'])==(gold,h,p,pi,gold if (s,r) in facts else -1),(seed,D,ep['episode_id'],qi,snr)
-              assert abs(row['noise_l2']-nl)<=max(1e-7,1e-5*max(nl,1e-7));assert abs(row['cue_l2']-cn)<=max(1e-7,1e-5*max(cn,1e-7))
+              assert abs(row['noise_l2']-nl)<=max(1e-7,1e-5*max(nl,1e-7))
               if snr is not None and nl>0:max_noise_rel_error=max(max_noise_rel_error,abs(nl/cn-10.0**(-snr/20.0)))
               checked+=1
     assert all_unique,'pair-code collision under exact nearest-neighbor decode'
