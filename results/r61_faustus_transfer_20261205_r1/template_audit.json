@@ -1,0 +1,47 @@
+{
+  "confirmation_data_accessed": false,
+  "counts_by_relation": {
+    "located_in": 12,
+    "parent_of": 12,
+    "part_of": 12,
+    "works_for": 12
+  },
+  "data_generated": false,
+  "prior_manifest_audits": [
+    {
+      "exact_normalized_template_overlaps": 0,
+      "overlap_hashes": [],
+      "path": "experiments/r18_minilm_h1/template_manifest_v1.json",
+      "sha256": "4dd98fd07e861da051758975e51fadbca195e9e8bbe04ebac70f7d8a7ca33a56"
+    },
+    {
+      "exact_normalized_template_overlaps": 0,
+      "overlap_hashes": [],
+      "path": "experiments/faustus_r19/template_manifest_v1.json",
+      "sha256": "3c9904afd6eb3046360b0ff93533300792856d2600add4631968f86214118de5"
+    }
+  ],
+  "split_template_ids": {
+    "confirmation": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "development": [
+      6,
+      7
+    ],
+    "train": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "status": "PASS_PRE_DATA_TEMPLATE_AUDIT",
+  "template_count": 48,
+  "template_manifest_sha256": "9caf89e63cfe72c4b9232401465012dc23ba9c75b260fc3f7c251b456bd6bd02"
+}
