@@ -206,10 +206,10 @@ def timed_path(rows,system,seed,models,features,session,tokenizer,cue,direction,
    t=time.perf_counter()
    if system=='A':r,sf=cue_predict(f['text'],cue,direction)
    elif system=='F':
-    marked,_,_=mark_entities(f['text']);x=hstack((models['wv'].transform([marked]),models['cv'].transform([marked])),format='csr',dtype=np.float32);x=normalize(x,norm='l2',copy=False);stage['feature_extract']+=time.perf_counter()-t
+    marked,_=mark_entities(f['text']);x=hstack((models['wv'].transform([marked]),models['cv'].transform([marked])),format='csr',dtype=np.float32);x=normalize(x,norm='l2',copy=False);stage['feature_extract']+=time.perf_counter()-t
     t=time.perf_counter();r=str(models[seed][0].predict(x)[0]);sf=bool(models[seed][1].predict(x)[0]);stage['classification']+=time.perf_counter()-t
    elif system=='B':
-    marked,_,_=mark_entities(f['text']);stage['feature_extract']+=time.perf_counter()-t
+    marked,_=mark_entities(f['text']);stage['feature_extract']+=time.perf_counter()-t
     t=time.perf_counter();vec,_,_=embed_single(marked,session,tokenizer);stage['classification_input']+=time.perf_counter()-t
     t=time.perf_counter();r=str(models[seed][0].predict(vec)[0]);sf=bool(models[seed][1].predict(vec)[0]);stage['classification']+=time.perf_counter()-t
    elif system=='O':r=f['relation'];sf=mention_order(f['text'],f['source'],f['target'])
