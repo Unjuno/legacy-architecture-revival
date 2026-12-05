@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "synthetic_tree": "PASS",
+  "installed_model": {
+    "hash": "c76f66236c59b15d4845365d5a2471d427317b9474dd1e8f68a9ef9165c54bab",
+    "spacy_loaded": false,
+    "spacy_added": false
+  }
+}

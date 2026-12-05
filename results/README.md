@@ -1,5 +1,7 @@
 # Evidence register
 
+| [Metadata-only runtime provenance smoke](runtime_provenance_smoke_20261205_r1/README.md) | Synthetic package fixture plus pinned installed model artifact; no benchmark split | **PASS**: model-tree hash reproduced in a fresh process with spaCy absent from `sys.modules` | Harness regression only; does not validate end-to-end worker isolation, efficiency, H1/H2/H3, or historical causes.
+
 | [R40 bAbI Task 3 H1/H2/H3 validation screen](r40_babi_task03_h1_h2_h3_20261205_r1/README.md) | Frozen English validation member; 20 stories / 100 questions; three seeds; test unopened | **H1 FAIL (no representation lift); H2 NOT_RUN (spaCy pre-import contaminated runtime/RSS); H3 NOT_RUN (F comparator 24–28% vs 95% gate); independent replay PASS** | All 1,600 prediction rows and distillation targets replay without mismatches. C/D raw ratio 3.175× but cannot establish attention-/spaCy-free H2; shared hash guard imports spaCy into every worker and peak RSS is identical. Validation now closed to tuning. Overall goal active.
 
 | [R40 Task 3 train mechanics](r40_task3_train_mechanics_20261205_r1/README.md) | English Task 3 train only; 900 questions / 180 stories | **A+Q TRAIN_SCREEN_PASS**: 100.00% exact; 13,242/13,242 fact lines and 2,700/2,700 support references parsed; independent audit reproduces all 900 outputs | Adaptive train-only debugging; support audit finds one target-destination move in all 900 questions. No validation/test, learned representation, H1/H2/H3 or resource comparison; four attempts preserved. |
