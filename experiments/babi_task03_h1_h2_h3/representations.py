@@ -86,14 +86,18 @@ class EventStudent:
     def __init__(self,seed=0):
         self.seed=seed;self._fitted=False
     def fit(self,sentences,teacher_events):
+        import warnings
+        import numpy as np
         from sklearn.feature_extraction.text import TfidfVectorizer
         from sklearn.feature_extraction import DictVectorizer
         from sklearn.linear_model import LogisticRegression
-        self.event_vectorizer=TfidfVectorizer(analyzer='char_wb',ngram_range=(3,5),min_df=1,max_features=50000,dtype='float32')
+        self.event_vectorizer=TfidfVectorizer(analyzer='char_wb',ngram_range=(3,5),min_df=1,max_features=50000,dtype=np.float32)
         evlabels=[e.kind if e else 'none' for e in teacher_events]
         X=self.event_vectorizer.fit_transform(sentences)
         self.event_model=LogisticRegression(max_iter=500,C=3,solver='lbfgs',random_state=self.seed)
-        self.event_model.fit(X,evlabels)
+        with warnings.catch_warnings(record=True) as event_warnings:
+            warnings.simplefilter('always')
+            self.event_model.fit(X,evlabels)
         sample_features=[];role_labels=[]
         for sentence,e in zip(sentences,teacher_events):
             ts=token_spans(sentence)
@@ -112,7 +116,10 @@ class EventStudent:
         self.role_vectorizer=DictVectorizer(sparse=True)
         RX=self.role_vectorizer.fit_transform(sample_features)
         self.role_model=LogisticRegression(max_iter=500,C=2,solver='lbfgs',random_state=self.seed)
-        self.role_model.fit(RX,role_labels)
+        with warnings.catch_warnings(record=True) as role_warnings:
+            warnings.simplefilter('always')
+            self.role_model.fit(RX,role_labels)
+        self.fit_diagnostics={'event_warnings':[str(w.message) for w in event_warnings],'role_warnings':[str(w.message) for w in role_warnings],'event_n_iter':self.event_model.n_iter_.tolist(),'role_n_iter':self.role_model.n_iter_.tolist()}
         self._fitted=True
         return self
     def parse(self,sentence:str,line_id:int=-1)->Optional[Event]:

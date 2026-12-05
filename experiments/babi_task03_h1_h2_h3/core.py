@@ -72,6 +72,13 @@ def parse_query(question: str, answer: str, support_text: str, line_id: int) -> 
     return Query(norm(m.group(1)), norm(m.group(2)), norm(answer), support_ids, line_id, question.strip())
 
 
+def parse_runtime_query(question: str, line_id: int) -> Optional[Query]:
+    """Parse only inference-visible question text; never accepts labels/support IDs."""
+    m = QUESTION.fullmatch(question.strip())
+    if not m: return None
+    return Query(norm(m.group(1)), norm(m.group(2)), "", (), line_id, question.strip())
+
+
 def parse_stories(text: str) -> tuple[list[Story], list[dict]]:
     stories=[]; errors=[]; current=None; sid=-1
     for lineno, raw in enumerate(text.splitlines(), 1):

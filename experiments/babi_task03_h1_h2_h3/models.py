@@ -15,12 +15,14 @@ class DirectAnswerMLP:
         self._fitted = False
 
     def fit(self, inputs, labels):
+        import warnings
+        import numpy as np
         from sklearn.feature_extraction.text import HashingVectorizer
         from sklearn.neural_network import MLPClassifier
 
         self.vectorizer = HashingVectorizer(
             analyzer="char", ngram_range=(2, 5), n_features=1 << 14,
-            alternate_sign=False, norm="l2", dtype="float32",
+            alternate_sign=False, norm="l2", dtype=np.float32,
         )
         X = self.vectorizer.transform(list(inputs))
         self.model = MLPClassifier(
@@ -29,7 +31,14 @@ class DirectAnswerMLP:
             max_iter=150, shuffle=True, random_state=self.seed,
             early_stopping=False, tol=1e-4, n_iter_no_change=150,
         )
-        self.model.fit(X, list(labels))
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            self.model.fit(X, list(labels))
+        self.fit_diagnostics = {
+            "n_iter": int(self.model.n_iter_),
+            "final_loss": float(self.model.loss_),
+            "warnings": [str(w.message) for w in caught],
+        }
         self._fitted = True
         return self
 

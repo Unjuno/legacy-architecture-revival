@@ -10,6 +10,10 @@ This result is train-only and the event lexicon/state implementation was debugge
 
 Four preserved attempts are in subdirectories. The initial runner import failure happened before source access. The first parsed attempt had 65.56% exact accuracy because deictic object suffixes were retained and the executor kept the first destination crossing. A later attempt reached 84.67% but incorrectly let facts after a question alter its answer. Attempt 004 reached 898/900 due a remaining deictic-drop mismatch; the final attempt filters the event stream at each query line and normalizes `there` in pickup/drop phrases. The source-task semantics and thresholds were not changed; the parser/Q implementation was iterated on train only. This adaptive process is why this is exploratory training mechanics, not an unbiased evaluation result.
 
+## Code provenance
+
+The exact source blobs recorded by `profile.json` are both present together in commit `5e7c6544fd33aa51ecc4d4bdc7ba8aa35499ba6d`; this was verified against the recorded `core_sha256` and `runner_sha256`. The current `core.py` later canonicalizes the explicit `there` role in `put down ... there`, which did not change these archived answers; the pre-correction output is preserved under `attempt_005`.
+
 ## Artifacts
 
 - `profile.json`: source identity, train counts, A+Q metrics, parser coverage and code hashes.
