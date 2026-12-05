@@ -65,7 +65,7 @@ def main():
   for _ in range(args.repeats):
    t=time.perf_counter_ns();p=fn();samples.append(time.perf_counter_ns()-t)
    assert len(p)==len(vy)
- timings[name]={'repetitions':args.repeats,'median_full_feature_build_and_predict_ns':statistics.median(samples),'all_times_ns':samples}
+  timings[name]={'repetitions':args.repeats,'median_full_feature_build_and_predict_ns':statistics.median(samples),'all_times_ns':samples}
  args.out.mkdir(parents=True,exist_ok=True)
  with (args.out/'predictions.jsonl').open('w') as f:
   for i,(y,d,k,m,meta) in enumerate(zip(vy,dp,kp,mp,vmeta)):f.write(json.dumps({'row':i,'episode':meta[0],'query':meta[1],'n_facts':meta[2],'gold':int(y),'dictionary':int(d),'keyed_linear':int(k),'MLP1024':int(m)},separators=(',',':'))+'\n')

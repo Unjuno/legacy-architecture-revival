@@ -13,3 +13,7 @@ Status: **VALIDATION-ONLY EXPLORATORY DIAGNOSTIC; NOT_CONFIRMATORY.** It uses th
 ## Data boundary and reproduction
 
 The source archive's registered test generation was gated and no `test.jsonl` exists. The script must abort if one appears in the archive. It reads only the archived train and validation JSONL files; output goes to a new dated result directory. Preserve prior R4 and R4 tuning archives unchanged. Record input hashes, code hash, exact feature definition, environment, raw per-query predictions, metrics, timing and output checksums.
+
+## Run record
+
+Attempt r2 exposed a runner indentation defect: timing collection was performed for all methods but only the final method (`MLP1024`) was stored. Preserve r2 as incomplete; do not use its timings comparatively. The corrected r3 was run after that defect was found, so its timing is a validation-only exploratory diagnostic, not a preregistered confirmation. The independent replay audit passes all 19,000 rows. The corrected result confirms that keyed feature construction itself executes exact lookup and therefore cannot be attributed to learned reasoning or HRR. Full outputs and method times are in the r2/r3 result archives.
