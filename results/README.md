@@ -1,5 +1,7 @@
 # Evidence register
 
+| [R39 bAbI Task 3 candidate audit](babi_task03_candidate_20261205_r1/README.md) | CC BY 3.0 English train member; 900 questions / 180 stories | **ADVANCE_CANDIDATE for protocol design**: adaptive rerun finds 900/900 queries with three valid preceding support IDs and matching template after post-access whitespace correction; original run preserved | Candidate feasibility only. Corrected count is exploratory; no model, validation/test, H1/H2/H3, efficiency, or historical-cause result. |
+
 | [R38 FOLIO candidate audit](folio_candidate_audit_20261205_r1/README.md) | Pinned official train-only release; 1,004 rows, 340 story groups; no validation/test access | **PARKED_SOURCE_SCHEMA_AND_SYNTAX_GAP**: the source has NL conclusions but no conclusion-FOL field; post-access adaptive parser covers 5,128/5,239 premise formulas (97.88%); exploratory 68-row premise-only Horn count | No model, H1/H2/H3, runtime comparison, or historical-cause claim. Raw train source retained under CC BY-SA 4.0 with attribution; see archive. |
 
 ## R34 registration

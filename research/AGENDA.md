@@ -1,8 +1,8 @@
 # Research agenda
 
-## R39: bAbI Task 3 train-only candidate audit — NOT_RUN
+## R39: bAbI Task 3 train-only candidate audit — ADVANCE_CANDIDATE
 
-Task 3 has a source-grounded three-fact query pattern and an already archived CC BY 3.0 source. Its exact English train member, parser, preregistered train-only feasibility gate and H/T/D/C/U are specified in [R39 plan](R39_BABI_TASK03_CANDIDATE_AUDIT_PLAN.md). Parser fixture check passes; the data member has not yet been extracted or read. Keep validation/test closed. If the candidate gate passes, write a separate H1/H2/H3 plan before any model fitting. Overall goal remains active.
+The pinned English train member's adaptive feasibility rerun found 900 questions/180 stories, exactly three valid preceding support IDs per query, 100% template match after a post-access whitespace parser correction, single-token answers, and no source-format errors. The original whitespace-sensitive run is preserved; the corrected count is exploratory rather than confirmatory. This only advances the candidate; no model, H1/H2/H3, or validation/test result. See [R39 report](../results/babi_task03_candidate_20261205_r1/README.md), [profile](../results/babi_task03_candidate_20261205_r1/profile.json), and [plan](R39_BABI_TASK03_CANDIDATE_AUDIT_PLAN.md). Next: preregister H1/H2/H3 representation-transfer, deployment and same-input baseline experiments before model fitting or validation access. Overall goal remains active.
 
 ## R38: FOLIO logical-fragment candidate audit — parked
 

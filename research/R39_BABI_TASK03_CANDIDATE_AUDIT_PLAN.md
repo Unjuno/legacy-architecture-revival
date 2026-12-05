@@ -2,6 +2,8 @@
 
 Status: **PREREGISTERED — NOT_RUN** (2026-12-05). Candidate selection follows R38's source/schema park. This is a train-only mechanics and candidate-feasibility audit, not a model experiment. The official test member is closed.
 
+Status note after execution: the first schema-valid run found all 900 questions/support references but zero template regex matches because trailing spaces remained in tab-delimited fields. After inspecting one train question, field-level whitespace trimming was committed and the same template gate was rerun. The gate itself was not changed; this corrected parser run is an adaptive feasibility result, while the original output remains preserved. It must not be treated as a fully preregistered confirmatory result.
+
 ## Primary source and candidate rationale
 
 Weston et al. (2015), *Towards AI-Complete Question Answering: A Set of Prerequisite Toy Tasks*, arXiv [1502.05698](https://arxiv.org/abs/1502.05698), DOI [10.48550/arXiv.1502.05698](https://doi.org/10.48550/arXiv.1502.05698). §3, p. 4 and Table 1 describe Task 3 as requiring three supporting facts; the example asks where an object was before a location after pickup/movement/drop events. Table 3, p. 7 reports 7% for the n-gram classifier, 20% for LSTM, 17–20% for early MemNN variants, and 98–100% for later adaptive/nonlinear variants. The paper notes Task 3 needs more than two hops (§5, pp. 7–8), and warns that the tasks use a small vocabulary and synthetic simulation (§4, p. 6; §6, p. 9). The paper itself cautions these tasks complement, not substitute for, real data.

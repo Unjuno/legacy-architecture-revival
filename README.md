@@ -24,7 +24,7 @@ These are independent hypotheses. A positive result for H1 does not establish H2
 
 ## Current program status (2026-12-05)
 
-The next registered candidate is bAbI Task 3 (three-supporting-fact QA), using only the archived CC BY 3.0 English train member for the first feasibility gate. Parser fixtures pass; train data have not yet been extracted/read. See the [R39 plan](research/R39_BABI_TASK03_CANDIDATE_AUDIT_PLAN.md). Validation/test remain closed.
+R39's licensed bAbI Task 3 train-only candidate screen **advances to protocol design**: 900 questions across 180 stories, three valid support references per question, and the registered “where before” template after a post-access whitespace-parser correction. The corrected count is exploratory; the original screen is preserved. No model has been fit, validation/test remain closed, and H1/H2/H3 are NOT_RUN. See the [R39 report](results/babi_task03_candidate_20261205_r1/README.md).
 
 R38's pinned FOLIO train-only candidate audit is **PARKED_SOURCE_SCHEMA_AND_SYNTAX_GAP**: the release has FOL premise strings but no formal conclusion field, and the independent parser covers 97.88% of premise formulas. Its fully parsed premise-only Horn subset has 68 rows and does not meet the preregistered gates. No model was fitted; validation/test remain unopened. See the [R38 report](results/folio_candidate_audit_20261205_r1/README.md). This is a dataset feasibility result, not H1/H2/H3 evidence; the research program remains active.
 
