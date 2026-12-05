@@ -13,10 +13,10 @@ DRAWS = 20000
 BOOTSTRAP_SEED = 20261205
 
 
-def ci(values: list[float]) -> list[float]:
+def bootstrap(values: list[float]) -> tuple[list[float], list[float]]:
     rng = random.Random(BOOTSTRAP_SEED)
     draws = sorted(statistics.mean(rng.choices(values, k=len(values))) for _ in range(DRAWS))
-    return [draws[499], draws[19499]]
+    return [draws[499], draws[19499]], draws
 
 
 def main() -> None:
@@ -52,8 +52,8 @@ def main() -> None:
                              "asynchronous_peak_rss_kib": par["sampled_peak_process_tree_rss_kib"]})
     seed_speed = [statistics.mean(speed_by_seed[s]) for s in SEEDS]
     seed_memory = [statistics.mean(memory_by_seed[s]) for s in SEEDS]
-    speed_ci = ci(seed_speed)
-    memory_ci = ci(seed_memory)
+    speed_ci, speed_draws = bootstrap(seed_speed)
+    memory_ci, memory_draws = bootstrap(seed_memory)
     if speed_ci[0] >= 2.0 and memory_ci[1] <= 1.0:
         decision = "PASS_NARROW_H3"
     elif speed_ci[1] < 2.0:
@@ -77,8 +77,10 @@ def main() -> None:
             "bootstrap_draws": DRAWS, "bootstrap_seed": BOOTSTRAP_SEED,
             "seed_mean_speedups": dict(zip(map(str, SEEDS), seed_speed)),
             "speedup_mean": statistics.mean(seed_speed), "speedup_95_ci": speed_ci,
+            "speedup_bootstrap_draws": speed_draws,
             "seed_mean_peak_rss_ratios": dict(zip(map(str, SEEDS), seed_memory)),
             "peak_rss_ratio_mean": statistics.mean(seed_memory), "peak_rss_ratio_95_ci": memory_ci,
+            "peak_rss_ratio_bootstrap_draws": memory_draws,
             "registered_speed_gate": "lower 95% CI >= 2.0",
             "registered_memory_gate": "upper 95% CI <= 1.0",
         },
