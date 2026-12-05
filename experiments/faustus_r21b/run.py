@@ -26,7 +26,8 @@ def summary(rows):
  perseed=defaultdict(list)
  for r in rows:perseed[r["seed"]].append(statistics.median(r["Q_reps_ns"])/statistics.median(r["M_reps_ns"]))
  vals=[statistics.mean(perseed[s]) for s in sorted(perseed)];rng=random.Random(BOOT_SEED);draws=[statistics.mean(rng.choice(vals) for _ in vals) for i in range(BOOT_DRAWS)]
- return {"instances":len(rows),"exact_output_pass":all(r["accepted_exact"] and r["descriptor_exact"] for r in rows),"q_over_m_mean":statistics.mean(vals),"q_over_m_ci95":[pctl(draws,.025),pctl(draws,.975)],"seed_clusters":len(vals),"bootstrap_draws":BOOT_DRAWS,"bootstrap_seed":BOOT_SEED}
+ m=[statistics.median(r["M_reps_ns"]) for r in rows];q=[statistics.median(r["Q_reps_ns"]) for r in rows]
+ return {"instances":len(rows),"exact_output_pass":all(r["accepted_exact"] and r["descriptor_exact"] for r in rows),"q_over_m_mean":statistics.mean(vals),"q_over_m_ci95":[pctl(draws,.025),pctl(draws,.975)],"M_full_route_ns_p50_p95":[pctl(m,.5),pctl(m,.95)],"Q_full_route_ns_p50_p95":[pctl(q,.5),pctl(q,.95)],"M_throughput_per_second_from_p50":1e9/pctl(m,.5),"Q_throughput_per_second_from_p50":1e9/pctl(q,.5),"seed_clusters":len(vals),"bootstrap_draws":BOOT_DRAWS,"bootstrap_seed":BOOT_SEED}
 def worker(manifest_path,name):
  man=json.loads(Path(manifest_path).read_text()); root=Path(manifest_path).parent; count=0
  for inp in man:
@@ -51,7 +52,7 @@ def run(outdir):
  for name in ("M","Q"):
   proc=subprocess.run([sys.executable,__file__,"worker","--manifest",str(out/"inputs_manifest.json"),"--method",name],capture_output=True,text=True,check=True);rss[name]=json.loads(proc.stdout)
  (out/"rss.json").write_text(json.dumps(rss,indent=2)+"\n")
- manifest={"protocol":"research/R21B_FACTORED_SEARCH_PLAN.md","protocol_commit":"to-be-filled-before-run","python":sys.version,"platform":platform.platform(),"machine":platform.machine(),"seeds":SEEDS,"nodes":NODES,"degrees":DEGREES,"markers":MARKERS,"bootstrap_draws":BOOT_DRAWS,"bootstrap_seed":BOOT_SEED,"code_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),"timing":"10 alternated paired full-route repetitions including JSON parse, graph build, recognition and factored candidate representation"}
+ manifest={"protocol":"research/R21B_FACTORED_SEARCH_PLAN.md","protocol_commit":"5289876151e016381ae4059dcf91ba684a570cc1","python":sys.version,"platform":platform.platform(),"machine":platform.machine(),"seeds":SEEDS,"nodes":NODES,"degrees":DEGREES,"markers":MARKERS,"bootstrap_draws":BOOT_DRAWS,"bootstrap_seed":BOOT_SEED,"code_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),"timing":"10 alternated paired full-route repetitions including JSON parse, graph build, recognition and factored candidate representation"}
  (out/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
  sums=[]
  for p in sorted(out.rglob('*')):
