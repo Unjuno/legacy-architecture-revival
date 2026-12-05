@@ -51,3 +51,8 @@ A subsequent train-only mechanics preregistration is [`R27_WFST_TRAIN_MECHANICS_
 ## Reader correction record
 
 The initial aggregate profile r1 used `text.splitlines()` as a CSV iterable. Although the corrected [r2 profile](../results/zograscope_candidate_audit_20261205_r2/README.md) yields the same aggregate counts, the former reader drops quoted embedded line breaks and is unsafe for exact query inspection. The r2 profile uses `io.StringIO` and is authoritative. The first mechanics runner hit the same defect and is explicitly invalid; see [attempt 001](../results/zograscope_mechanics_20261205_r1/README.md). Neither attempt accessed an evaluation CSV or graph dump.
+
+
+## Train-only target-label profile
+
+A separate pinned [train-only label profile](../results/zograscope_target_label_profile_20261205_r1/README.md) confirms that value-stripped full Cypher ASTs yield 444 schema-preserving output labels. Each maps to exactly one official `template_id`, while 85 official IDs each merge multiple such labels; the official ID is therefore too coarse as an exact program target. A group split by exact raw `mr` values can retain a train example for 400 labels (2,803 rows); 44 labels/102 rows are training-only because they have one grounded-query group. The two repeated NL groups remain within one skeleton and exact query group. An independent regex-based verifier agrees. This is a split/label-adequacy profile only, not model accuracy.

@@ -13,3 +13,6 @@ The initial registered mechanics attempt is invalid due to CSV embedded-newline 
 ## Grammar mechanics outcome
 
 The registered newline-preserving r2 audit passes 2,905/2,905 train queries, with zero AST round-trip mismatches and an independent verifier PASS. It supports 1–3 `MATCH` clauses and preserves shared variables, filters, return projection and order/limit clauses. Attempt r1's CSV newlines defect is preserved at [`results/zograscope_mechanics_20261205_r1`](../../results/zograscope_mechanics_20261205_r1/README.md). This is output grammar coverage only; no parser accuracy, query execution, H1/H2/H3, or historical claim. Full record: [`r2 archive`](../../results/zograscope_mechanics_20261205_r2/README.md).
+
+
+A separate train-only label profile finds 444 value-stripped Cypher AST labels; 85 official template IDs merge multiple schema-specific labels. A query-grouped feasibility screen can cover 400 labels / 2,803 rows while keeping one exact query group per label in train. See [`label-profile plan`](../../research/R27_TRAIN_ONLY_LABEL_PROFILE_PLAN.md) and [`profile archive`](../../results/zograscope_target_label_profile_20261205_r1/README.md).
