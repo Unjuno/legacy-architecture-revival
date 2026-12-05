@@ -2,6 +2,8 @@
 
 Candidate audits and preflights are also recorded in `research/STATUS.md`; a candidate advance is not an experiment result.
 
+| [QUITE probabilistic-reasoning candidate audit](quite_candidate_audit_20261205_r1/README.md) | Primary paper, official repository license/provenance and pinned `Metadata.csv` only; no example/answer/ProbLog payload | **CONDITIONAL**: 30 subnetworks, 14 original BNs; 7/14 original networks span multiple official splits, including 5 shared between train and test | Published source-network-disjoint evaluation claim is not reproduced. Official CC BY 4.0 corpus grant is stated but referenced `LICENSE_CORPUS` is absent. No H1/H2/H3, predictions, runtime or historical-cause result. Next: train-only group-disjoint feasibility audit.
+
 | [WinoGrande v1.1 train-source preflight](winogrande_train_source_preflight_20261205_r1/README.md) | Official debiased train JSONL + labels only; 9,248 rows; dev/test member payloads unopened | **TRAIN_SOURCE_PASS**: unique IDs, inline/separate labels agree, 4,654/4,594 binary labels; two duplicate normalized question-option groups retained | Source/schema audit only; no model, graph labels, dev/test, H1/H2/H3, efficiency, or historical-cause result. First parser attempt and correction preserved.
 
 | [WinoGrande train-only graph-anchor feasibility](winogrande_graph_anchor_feasibility_20261205_r1/README.md) | Debiased train JSONL only; answer labels ignored; dev/test unopened | **PASS_NARROW_FEASIBILITY**: both candidate options occur as exact token spans in 93.94% of rows; at least one occurs in 98.93% | Lexical anchoring only; no semantic-role graph, model prediction, H1/H2/H3, runtime measurement, or historical-cause claim.

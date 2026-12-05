@@ -1,5 +1,9 @@
 # Legacy Architecture Revival
 
+## Latest candidate audit: QUITE (R50)
+
+QUITE is a promising probabilistic-graphical-model candidate because the corpus provides natural-language probability premises, corresponding ProbLog programs and posterior-probability answers. R50 used only the primary paper, license/provenance pages and pinned official metadata; no example, answer, ProbLog, validation or test payload was accessed. The metadata contradicts the paper's source-network-disjoint split claim: 7/14 source networks span partitions, five across train and test. The corpus is stated CC BY 4.0 in official materials, though the README-referenced `LICENSE_CORPUS` is absent; code is AGPL-3.0 and is not used. QUITE stays conditional pending a train-only grouped-split feasibility audit. See [R50 report](results/quite_candidate_audit_20261205_r1/README.md) and [current research status](research/STATUS.md). The overall goal remains active.
+
 ## Latest result: R36 compact asynchronous state
 
 R36 completed a three-way native comparison on 120 cells and independently audited 60 generated inputs and all 184,320 answer rows. **H3 FAIL_NARROW:** sequential/bitmap full-path ratio 0.40565 (95% seed-cluster CI 0.38341–0.43632); bitmap/sequential peak-RSS ratio 3.58034 (CI 3.52846–3.62572). Bitmap state is modestly faster and smaller than hash-set async state (hash/bitmap time ratio 1.298; bitmap/hash RSS ratio 0.958), but still loses to sequential. This is a narrow implementation result, not a general SHRUTI rejection or historical-cause claim. See the [R36 archive](results/shruti_bitmap_state_20261205_r1/README.md), [protocol](research/R36_SHRUTI_BITMAP_STATE_PLAN.md), and [active program status](research/STATUS.md).

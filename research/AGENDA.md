@@ -1,5 +1,9 @@
 # Research agenda
 
+## R50 QUITE candidate: conditional train-only feasibility
+
+The primary QUITE paper and official corpus metadata identify a strong PGM representation-transfer candidate: natural-language probabilistic premises map to ProbLog programs; evidence/query pairs have numerical posterior answers across causal, evidential and explaining-away reasoning. But the pinned release metadata contradicts the paper's network-disjoint split description: 7/14 original BN groups cross partitions, including five with both train and test subnetworks. The official repository/HF card state CC BY 4.0; its linked `LICENSE_CORPUS` is absent, and its code is AGPL-3.0. No example payload was used. **Next:** preregister a train-only payload audit to assess whether a source-network-grouped holdout can be formed using only official training rows; do not access official validation/test. See the [R50 report](../results/quite_candidate_audit_20261205_r1/README.md) and [protocol/review](R50_QUITE_CANDIDATE_AUDIT.md). Overall research goal remains active.
+
 ## R41 candidate: WinoGrande for marker-passing representation transfer
 
 **CONDITIONAL ADVANCE; R42 source and R43 lexical-anchor gates PASS, no dev/test access.** WinoGrande v1.1 is CC BY 2.0. Its 9,248 debiased training rows have aligned labels and unique IDs; two repeated question-option groups are retained. Both options appear as exact sentence spans in 93.94% of rows, at least one in 98.93%. The data have no gold graph. Next freeze a source-grounded graph schema and audit parser/SRL coverage on train before any dev use. See [R41 candidate audit](R41_WINOGRANDE_MARKER_PASSING_CANDIDATE_AUDIT.md), [R42 report](../results/winogrande_train_source_preflight_20261205_r1/README.md), and [R43 report](../results/winogrande_graph_anchor_feasibility_20261205_r1/README.md).
