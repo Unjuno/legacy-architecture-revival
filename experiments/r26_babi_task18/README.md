@@ -54,3 +54,8 @@ After the run, independently replay it with:
 ```
 
 Before freezing, the paired parsers, marker/BFS/oracle and R-GCN checkpoint passed a three-query synthetic fixture; see [`R26 mechanics preflight`](../../results/babi_task18_h3_mechanics_20261205_r1/README.md). The fixture does not open a bAbI member.
+
+
+## Frozen H3 result
+
+The one preregistered test run is archived at [`results/babi_task18_h3_20261205_r1`](../../results/babi_task18_h3_20261205_r1/README.md). Marker, BFS and the adequate seed-11 R-GCN all score 100% on 1,000 questions. Marker meets the narrow H3 criteria: 236.18× full-path speed advantage over R-GCN (story-bootstrap 95% CI 228.44–243.08), with 28,672 KiB peak RSS and zero learned bytes versus R-GCN 214,616 KiB and 138,416 checkpoint bytes. BFS is slightly faster than marker. Independent audit PASS. H1/H2 and historical causes remain untested; the released test is closed to tuning and this result does not complete the overall research program.
