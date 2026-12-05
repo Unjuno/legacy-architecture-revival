@@ -11,13 +11,12 @@
   "profile": {
     "duplicate_mr_rows": 1692,
     "duplicate_nl_rows": 2,
-    "max_cypher_strings_per_template": 16,
-    "node_count_distribution": {
-      "2": 1509,
-      "3": 841,
-      "4": 441,
-      "5": 114
+    "match_clause_distribution": {
+      "1": 2522,
+      "2": 376,
+      "3": 7
     },
+    "max_cypher_strings_per_template": 16,
     "query_type_distribution": {
       "argmax": 105,
       "argmin": 95,
@@ -26,6 +25,18 @@
       "entity_set": 987,
       "max": 205,
       "min": 165
+    },
+    "relationship_edge_count_distribution": {
+      "1": 1509,
+      "2": 841,
+      "3": 441,
+      "4": 114
+    },
+    "reported_node_count_distribution": {
+      "2": 1509,
+      "3": 841,
+      "4": 441,
+      "5": 114
     },
     "return_count_distribution": {
       "1": 2043,
@@ -134,6 +145,13 @@
     "unique_ids": 2905,
     "unique_mr": 1213,
     "unique_nl": 2903,
+    "unique_node_count_distribution": {
+      "2": 1509,
+      "3": 841,
+      "4": 441,
+      "5": 114
+    },
+    "unique_node_vs_reported_node_mismatches": 0,
     "unique_templates": 318
   },
   "source": {
