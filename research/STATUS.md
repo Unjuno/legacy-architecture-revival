@@ -167,3 +167,8 @@ R20 SemEval-2010 Task 8 is parked after distinct official-source retrieval route
 ### R23 preregistration (2026-12-05)
 
 R23 completed with independent replay: the fixed position/role-bound encoder scored 29.98% vs 63.18% for n-gram HDC on 120 new episodes, failing H1. The candidate-specific negative result does not decide HDC generally. See [R23 report](../results/fewrel_positional_hdc_20261205_r1/README.md). Next select a materially different historical mechanism/task; leave FewRel validation closed.
+
+
+### R24 preregistration (2026-12-05)
+
+A separate train-only study will compare lexical n-gram HDC, frozen MiniLM-to-bipolar-HDC, and logistic regression on the same transferred HDC vectors. It excludes all source IDs from R22/R23 and keeps FewRel validation and hidden test unopened. H1 (representation) and H3 (prototype mechanism vs lightweight fitted head) are independent; H2 is NOT_RUN because the new-input path uses MiniLM attention. Protocol, model/source manifests, lock file, runner and verifier are being committed before episode generation and embedding. See [R24 plan](R24_FEWREL_MINILM_HDC_PLAN.md).
