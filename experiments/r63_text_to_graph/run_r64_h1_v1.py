@@ -112,7 +112,10 @@ def main():
   A=[]
   for f in dv:
    r,d=base.cue_predict(f['text'],cue,direction);A.append({'relation':r,'source_first':d})
-  allpred={'A':{'fixed':[{'relation':r,'source_first':d} for r,d in A]},'F':{},'B':{},'C':{},'O':{}}
+  # A already contains the normalized prediction dictionaries expected below.
+  # Iterating those dictionaries as ``for r, d in A`` would silently unpack
+  # their keys and pass strings into eval_method.
+  allpred={'A':{'fixed':A},'F':{},'B':{},'C':{},'O':{}}
   for seed in SEEDS:
    for name,X in [('F',Df),('B',Db)]:
     rr,dd=models[(name,seed)];rp_,dp_=base.predict_heads(rr,dd,X);allpred[name][str(seed)]=[{'relation':str(r),'source_first':bool(d)} for r,d in zip(rp_,dp_)]
