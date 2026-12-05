@@ -80,3 +80,5 @@ Run 003 was interrupted during offline embedding after about 3 minutes; no score
 ## Analysis correction 001 (2026-12-05)
 
 Independent replay attempt 001 stopped before any calculation because the verifier referenced `defaultdict` without importing it. The traceback and attempt status are recorded at `results/r63_development_h1_20261205_r1/run_004/independent_verification_attempt_001.txt`. The verifier fix adds only the missing standard-library import; it does not change scoring, predictions, metrics, thresholds, or the H1 rule. Replay attempt 002 uses a fresh report path and must pass before the run is treated as independently verified.
+
+Verifier correction 002: independent replay attempt 002 reached outcome aggregation but stopped because cluster result mappings used nested defaultdict values with tuple keys. The verifier now uses simple list-valued mappings consistent with its `(method, seed)` keys. No evaluation logic changed. The failed attempt is recorded alongside attempt 001, and a new replay is required.

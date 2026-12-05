@@ -54,7 +54,7 @@ def audit(train,dev,predictions,metrics):
  if len(dev)!=4800 or len(predictions)!=4800:errors.append('row_count')
  if len(train)!=12000:errors.append('train_row_count')
  if len({e for x in train for e in x['entities']} & {e for x in dev for e in x['entities']}):errors.append('entity_overlap')
- all_gold=defaultdict(list);all_pred=defaultdict(list);cluster_ok=defaultdict(lambda:defaultdict(list));ans_correct=defaultdict(lambda:defaultdict(list));query_parser=Counter();rule_parser=Counter()
+ all_gold=defaultdict(list);all_pred=defaultdict(list);cluster_ok=defaultdict(list);ans_correct=defaultdict(list);query_parser=Counter();rule_parser=Counter()
  for i,(row,pr) in enumerate(zip(dev,predictions)):
   if row['cluster_id']!=pr.get('cluster_id'):errors.append(f'cluster_order:{i}');continue
   expected_rule=(row['rule']['body1'],row['rule']['body2'],row['rule']['head'])

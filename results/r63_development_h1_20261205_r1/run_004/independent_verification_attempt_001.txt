@@ -1,1 +1,3 @@
 Verifier attempt 001 failed before any replay calculation with NameError: defaultdict was not imported in scripts/verify_r63_development_h1_v1.py. No score validation occurred in attempt 001. This tooling failure is preserved; see the corrected independent_verification.json from attempt 002.
+
+Verifier attempt 002 (after the missing import fix) reached replay but stopped while collecting cluster outcomes: `ans_correct`/`cluster_ok` used nested defaultdict values while indexed by `(method, seed)` tuples, so the returned values were dictionaries instead of lists. No report was written and no comparison completed. This second tooling failure is preserved; the corrected fresh replay will use simple list-valued mappings.
