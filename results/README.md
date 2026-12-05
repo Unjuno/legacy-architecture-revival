@@ -3,6 +3,7 @@
 - [R61 FAUSTUS-style relation transfer](r61_faustus_transfer_20261205_r1/README.md): fresh synthetic data audit PASS; H2 attempt 001 invalid implementation/no metrics; corrected development runner in progress; H1/H2/H3 and confirmation NOT_ADJUDICATED.
 - [R60 FLDx2 safe-Horn scope feasibility](fldx2_horn_scope_20261205_r1/README.md): train-only scope gate FAIL at 613/99,998 rows; independent Pratt-parser audit PASS; no validation/test or model access.
 # Evidence register
+| [R63 development H1 result — run 006](r63_development_h1_20261205_r1/run_006/README.md) | Frozen 4,800-cluster generated dev set; A/F/B/O; three seeds; full path timing on first 200 clusters; independent replay | **H1_FAIL; independent replay PASS (zero mismatches)**: B MiniLM 58.375% exact answers vs A cue 62.198% (−3.823 pp; 95% CI [−4.604, −3.010]); F sparse 67.927%; O 100%. B relation 100%, direction 43.568%. | Descriptive, not confirmatory speed: B 117–118 ms/cluster, F 5.06–5.16 ms, A 0.091 ms; single host, CPU model/governor unavailable. Synthetic controlled task; H2/H3 and confirmation NOT_RUN; one primary human review only; overall goal ACTIVE. Runs 001–005 and verifier/runtime defects preserved. |
 
 | [R63 H1 run attempt 001](r63_development_h1_20261205_r1/run_001/README.md) | Frozen A/F/B/O runner launcher failure | **ABORTED_BEFORE_MODEL_FIT**: artifact-list initialization bug; no embeddings, predictions, metrics, or H1 result | Preserve partial cue-parser artifact; corrected launcher and preregistered settings are used in run 002. |
 

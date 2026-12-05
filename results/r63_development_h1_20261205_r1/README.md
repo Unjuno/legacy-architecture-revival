@@ -31,3 +31,7 @@ python scripts/verify_r63_development_v1.py \
 ## Next
 
 The only authorized next evaluation is the frozen A/F/B/O H1 run using three seeds. It must use the committed runner and independent replay verifier, preserve every raw fact prediction, and report H1 PASS/FAIL/UNCERTAIN/NOT_RUN under the registered thresholds. Confirmation data remain closed; H2 and H3 require separate registrations.
+
+## Scored H1 result
+
+The frozen development H1 evaluation is complete and independently verified. H1 is **FAIL**: MiniLM B scores 58.375% exact query answers versus cue A 62.198% (paired difference −3.823 percentage points; 95% cluster-bootstrap CI [−4.604, −3.010]). Sparse lexical F scores 67.927%; O's gold-structure diagnostic is 100%. B gets 100% relation accuracy but only 43.568% direction accuracy. Descriptive path timing is not a confirmation speed test. Full results, runtime caveats, failed attempts, raw predictions, and next steps are in [run 006](run_006/README.md). Confirmation remains closed; H2/H3 are separate untested claims.
