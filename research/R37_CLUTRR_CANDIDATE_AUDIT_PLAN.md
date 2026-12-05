@@ -1,6 +1,6 @@
 # R37 CLUTRR marker-passing representation-transfer candidate audit
 
-Status: **PREREGISTERED CANDIDATE AUDIT — NOT_RUN** (2026-12-05). No CLUTRR template payload or generated story example has been accessed in this cycle. This audit asks whether a rights-cleared, source-pinned CLUTRR generation path can support a later train-only H1/H2/H3 study with a fixed FAUSTUS-style relational path executor.
+Status: **PARKED_SOURCE_ASSET_AND_LICENSE_CONSTRAINT** (2026-12-05). Metadata-only source checks are archived at [R37 report](../results/clutrr_candidate_audit_20261205_r1/README.md). No CLUTRR AMT template payload or generated story examples were retrieved. No CLUTRR template payload or generated story example has been accessed in this cycle. This audit asks whether a rights-cleared, source-pinned CLUTRR generation path can support a later train-only H1/H2/H3 study with a fixed FAUSTUS-style relational path executor.
 
 ## Primary-source and candidate basis
 
@@ -21,3 +21,8 @@ Official source: [`facebookresearch/clutrr`](https://github.com/facebookresearch
 Only after this audit passes should a separate train-only parser adequacy screen be preregistered. That screen must freeze (A) competent deterministic relation extraction, (B) modern learned text-to-edge extraction feeding the exact same fixed marker/path executor, (O) gold edges as diagnostic, and (F/G) a same-budget lightweight neural path; it must group by story/proof template and separately report length and noise strata. H1, H2 and H3 are independent. H2 must compile or distill the text-to-edge representation into an attention-free runtime and measure new-input parsing + execution; an online encoder is not a lightweight deployment. Confirmatory generated test seeds and source templates remain unopened until all components, cost paths, gates, and verifier code are frozen.
 
 R37 candidate-audit artifacts belong in `results/clutrr_candidate_audit_20261205_r1/`; code and commands under `scripts/` and `experiments/`. Preserve the source checkout revision/hash, dependency lock, generator wrapper, row-level audit data within license terms, raw failures, and a negative decision if parked. This audit does not end the overall Legacy Architecture Revival goal.
+
+
+## R37 audit outcome (2026-12-05)
+
+Pinned source and license identity checks passed, but the repository is CC BY-NC 4.0 while this research project has not selected compatible downstream license terms; existing project policy already says CLUTRR is not adopted under that constraint. The official template downloader redirects to a final HTTP 404, and its pinned code verifies an external ZIP by a hard-coded SHA-256. The alternate pre-generated Google Drive archive mixes paper datasets and was not accessed because it does not isolate train-only content or document separate data terms. The audit therefore stopped before payload/example access. Row-level mechanics, model quality, H1/H2/H3 and historical causes are NOT_RUN. This candidate is parked; the overall research goal continues with the separately preregistered R38 FOLIO train-only audit.

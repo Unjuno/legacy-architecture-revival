@@ -1,0 +1,50 @@
+4b531055125dcda36059651634bdb424ad2612f4759b3d2067a731d2823d1cdc  /tmp/tmp.FmMXT4lcXM/LICENSE
+4b737fea21d9fd5479e7fc9ca6be5069a59c1e0da59743d02eb479735ee7b671  /tmp/tmp.FmMXT4lcXM/README.md
+67d49a9c72d774413b5fee3a75b6582bebd8bc3d1de8d51ab19ce37abe92c589  /tmp/tmp.FmMXT4lcXM/clutrr/main.py
+fea26e498f1f826fe4559260e3794ea55ddef0489e26e6a8dae70c885e8627c6  /tmp/tmp.FmMXT4lcXM/clutrr/generator.py
+285bc24a784050384266de4452905fa332e33864f689f42a5c826c65cb1e7446  /tmp/tmp.FmMXT4lcXM/clutrr/relations/builder.py
+70cd587c41b61b726d00086db89e86bc755d5c779617fad56ee97bff705dc7d2  /tmp/tmp.FmMXT4lcXM/clutrr/relations/puzzle.py
+892b49b8ddca4b49545239b8cf16c3bdfdd9b7e4a1abe04befafef5891f29ac6  /tmp/tmp.FmMXT4lcXM/clutrr/relations/templator.py
+122b57241d1cba17e6def0c246007e3e6a9b3c8c654290fecaca3e1fde5bf14a  /tmp/tmp.FmMXT4lcXM/clutrr/store/rules_store.yaml
+
+Template payload downloader response (metadata only):
+HTTP/1.1 200 OK
+date: Sat, 05 Dec 2026 14:54:37 GMT
+server: envoy
+
+HTTP/2 301 
+date: Sat, 05 Dec 2026 14:54:38 GMT
+server: envoy
+location: https://koustuvsinha.com//data/cleaned_placeholders.zip
+content-type: text/html; charset=iso-8859-1
+x-varnish: 673251693
+age: 0
+via: 1.1 varnish-v4
+set-cookie: sticky=60.563;   Expires=Sat, 05 Dec 2026 15:54:38 GMT
+x-envoy-upstream-service-time: 340
+
+HTTP/1.1 200 OK
+date: Sat, 05 Dec 2026 14:54:37 GMT
+server: envoy
+
+HTTP/2 404 
+server: envoy
+content-type: text/html; charset=utf-8
+access-control-allow-origin: *
+etag: "6b10f3b9-804"
+x-proxy-cache: MISS
+x-github-request-id: 1B94:11B65B:C6F36C:FCE43D:6B142482
+x-github-edge-region: iad
+accept-ranges: bytes
+age: 300
+date: Sat, 05 Dec 2026 14:54:38 GMT
+via: 1.1 varnish
+x-served-by: cache-dfw-kdfw8210149-DFW
+x-cache: HIT
+x-cache-hits: 0
+x-timer: S1796482478.301795,VS0,VE2
+vary: Accept-Encoding
+x-fastly-request-id: feb70ec906887a1735e6bd58c724f936e23a6dbc
+content-length: 2052
+x-envoy-upstream-service-time: 138
+

@@ -1,8 +1,12 @@
 # Research agenda
 
-## R37: CLUTRR marker-passing representation-transfer candidate audit
+## R38: FOLIO train-only logical-fragment candidate audit
 
-R37 is preregistered as a candidate/source/mechanics audit only. Primary sources identify a direct story-to-binary-relation graph mapping and controlled generalization splits; the official repository is CC BY-NC 4.0. The paper's results motivate representation separation but do not establish historical failure causes. No AMT template payload or generated example has been accessed in this cycle. H/T/D/C/U, source pins, rights constraints, the 100-row-per-depth independent mechanics gate, and no-test/no-model limits are in [R37 protocol](R37_CLUTRR_CANDIDATE_AUDIT_PLAN.md). **NOT_RUN.** Next: confirm pinned license and source hashes; then inspect template metadata and perform train-only generation/audit. Overall goal remains active.
+R38 preregisters a train-only structural-coverage audit for the official FOLIO release: natural-language premises/conclusions paired with first-order formula annotations and True/False/Unknown labels. The official repository declares CC BY-SA 4.0; source is pinned and test remains unreleased. The audit will fetch only train after plan freeze, profile a constrained relational Horn fragment, and independently parse every formula. **NOT_RUN.** Full H/T/D/C/U, minimum coverage gates, and no-model/no-validation boundaries are in [R38 plan](R38_FOLIO_CANDIDATE_AUDIT_PLAN.md).
+
+## R37: CLUTRR marker-passing candidate — parked
+
+The source/rights audit confirmed the official CC BY-NC 4.0 license, which is incompatible with the project's current unselected downstream license policy. The official template payload URL resolves to HTTP 404; the alternate pre-generated archive mixes splits and was not accessed. No data examples were read or generated. The candidate is parked before mechanics or model evaluation. See [R37 report](../results/clutrr_candidate_audit_20261205_r1/README.md) and [protocol](R37_CLUTRR_CANDIDATE_AUDIT_PLAN.md). The overall research goal remains active.
 
 ## R36: fixed-size owner bitmap state comparison — complete
 
