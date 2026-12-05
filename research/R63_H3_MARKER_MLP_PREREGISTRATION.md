@@ -54,3 +54,7 @@ Feature vector indices are fixed as follows: adjacency flattened in NumPy C orde
 ## Analysis correction 001 (2026-12-05, before corrected independent replay)
 
 H3 run 001's preregistered train-held-out MLP adequacy gate did not pass: mean query accuracy 48.50%, with seed scores 48.23%, 49.17%, and 48.10%, below the registered 95% mean / 90% per-seed floors. The runner produced no confirmation predictions or serving timings and records `NOT_RUN_INADEQUATE_MLP`. Independent verifier attempt 001 reproduced the gate values but incorrectly treated an expected inadequate-comparator outcome as an error. The failure record is saved in the run archive. The correction removes that erroneous verifier condition only; it does not change the model, split, gate, or outcome. Corrected replay attempt 002 must independently verify the `NOT_RUN` disposition.
+
+## Process note 001 (2026-12-05)
+
+The frozen run-001 runner materialized the confirmation feature matrix and answer-label array in memory before completing the train-only adequacy gate. Those confirmation values were not passed to fitting, used in the gate calculation, scored, or written to predictions; nevertheless the confirmation corpus is now considered accessed and will not be reused for any future H3 confirmation. Future variants must complete the train-only comparator gate before reading confirmation rows or labels. The run archive retains the source and this process deviation; the MLP gate itself used only the registered train-derived partition.
