@@ -144,6 +144,13 @@ def main():
      if name=='O':ans=solve([(f['relation'],f['source'],f['target']) for f in row['facts']],rule,qs)
      else:ans=solve(edges,rule,qs)
      item['systems'].setdefault(name,{})[skey]={'facts':fs,'answers':ans}
+   # Persist the oracle diagnostic at per-example granularity too, so an
+   # independent verifier can audit the executor and the ideal-representation
+   # control from the same immutable prediction archive.
+   rule=base.parse_rule(row['rule']['text'],rp);qs=[base.parse_query(q['text'],qp) for q in row['queries']]
+   oracle_facts=[{'relation':f['relation'],'source_first':base.mention_order(f['text'],f['source'],f['target'])} for f in row['facts']]
+   oracle_answers=solve([(f['relation'],f['source'],f['target']) for f in row['facts']],rule,qs)
+   item['systems']['O']={'gold':{'facts':oracle_facts,'answers':oracle_answers}}
    rec.append(item);offs+=len(row['facts'])
   with (out/'predictions.jsonl').open('x') as f:
    for x in rec:f.write(json.dumps(x,sort_keys=True)+'\n')
