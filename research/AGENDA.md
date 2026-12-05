@@ -268,3 +268,7 @@ The first linked-field interpretation was wrong. Correct audit: `entities` holds
 ### R27 source-field correction and scoped next task
 
 The first linked-field interpretation was wrong. Correct audit: `entities` holds typed variable/property/value mappings; `nl_bracketed` embeds those slots; `nl_gold_linked` prefixes class/value lines. Two independent Cypher parsers and the field audit agree on all 2,905 train rows and all 4,099 distinct AST slots. The earlier note that alignment was unverified is superseded. `entities` must not be supplied to a full semantic parser if it directly leaks WHERE targets. A distinct explicitly oracle-conditioned structure task may use `nl_bracketed` to predict value-stripped AST skeletons. See [r2 correction](../results/zograscope_linked_field_audit_20261205_r2/CORRECTION.md) and [protocol](R27_SLOT_ANNOTATED_STRUCTURE_PLAN.md).
+
+### R27 slot-annotated structure folds frozen
+
+The separate oracle-conditioned `nl_bracketed` structure task has independent fold audit PASS on all three seeds: 955–964 validation rows / 400 labels, with zero query/input leakage or unsupported labels. r1 supplementary count is ambiguous; r2 is authoritative. Next run the frozen WFA-compatible linear vs MLP comparison, then separate contextual H1. Full fold record: [r2](../results/zograscope_slot_structure_folds_20261205_r2/README.md).
