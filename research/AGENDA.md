@@ -1,5 +1,9 @@
 # Research agenda
 
+## R53–R54 QUITE: common negative value; verify whether evidence is impossible
+
+R53 found all 10 negative answers in the R51 source groups share exactly one numeric value (fit 8, feasibility validation 2), without retaining that value. This supports a sentinel pattern, but neither the paper nor official README documents a negative sentinel; both describe probability targets. R54 freezes a ProbLog replay of those ten official-train query/evidence cases only. If the solver identifies inconsistent evidence in every case, the values may encode undefined posteriors; otherwise the sentinel claim remains unsupported or uncertain. No official validation/test or reserved custom-test access. See [R53](../results/quite_negative_sentinel_diagnostic_20261205_r1/README.md) and [R54 plan](R54_QUITE_NEGATIVE_EVIDENCE_REPLAY.md).
+
 ## R52 QUITE answer ranges: negative values, no percentage-scale pattern
 
 The same R51-approved train-only JSON rows contain 10 negative answers, 191 in (0,1), 24 equal to zero, 13 equal to one, no values above one, and no nonnumeric/nonfinite fields. This contradicts the paper's description of ground-truth answers as numeric probabilities (§3.3.2); neither paper nor official README documents a negative sentinel. R51 stays FAIL. Next, preregister a privacy-preserving multiplicity check for the negative value(s) and inspect source documentation for sentinel semantics. No official validation/test or reserved groups. See [R52](../results/quite_answer_range_diagnostic_20261205_r1/README.md).

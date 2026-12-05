@@ -1,5 +1,7 @@
 # Evidence register
 
+| [QUITE R53 negative multiplicity](quite_negative_sentinel_diagnostic_20261205_r1/README.md) | Same R51-approved official-train JSON only; exact values not saved | **SINGLE_SENTINEL_PATTERN_SUPPORTED**: one distinct negative value, repeated 10 times (8 fit, 2 validation) | Compatible with undocumented sentinel, but not proof of intent; R51 stays FAIL. R54 tests solver evidence consistency.
+
 | [QUITE R52 answer-range diagnostic](quite_answer_range_diagnostic_20261205_r1/README.md) | Same 13 R51-approved official-train JSON payloads only; fixed coarse bins; no exact values or IDs retained | **PERCENT_SCALE_PATTERN_UNSUPPORTED**: all 10/238 out-of-range values are negative; none above 1 | Paper and official README call answers probabilities; no negative sentinel documented. R51 remains FAIL; sentinel vs label error unresolved; no H1/H2/H3.
 
 | [QUITE R51 train-only group feasibility](quite_train_group_feasibility_20261205_r1/README.md) | Pinned official-train JSON and ProbLog only; 13 subnetworks across 8 source groups; no official validation/test or reserved custom-test payloads | **FAIL**: premise/QE blocks align 13/13; fit 555 premises/215 questions, feasibility validation 143/23 (minimum 25); 10/238 finite answers outside [0,1] | Feasibility only; no model, predictions, H1/H2/H3, accuracy or runtime. Thresholds unchanged; answer encoding diagnosis is next.
