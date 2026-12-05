@@ -11,7 +11,7 @@ The pinned QUITE release metadata was read and only official-`train` JSON, numer
 
 Every retained answer was finite and numeric, but 10/238 exceeded the preregistered [0,1] interval. The released target representation therefore needs diagnosis before these labels can be treated as posterior probabilities. Aggregate hashes, byte counts, per-network-group counts, thresholds, environment and execution details are in `profile.json` and `metadata.json`.
 
-The feasibility criterion is **FAIL**, preserving the original thresholds. The positive point is exact structural count alignment across all 13 subnetworks; this alone says nothing about target semantics or predictive quality. No models were trained, no predictions or benchmarks were run, and no H1/H2/H3 decision is made.
+The feasibility criterion is **FAIL**, preserving the original thresholds. The positive point is exact structural count alignment across all 13 subnetworks; this alone says nothing about target semantics or predictive quality. R52's follow-up range screen found the 10 out-of-range values were all negative, with no values above 1. The primary paper (§3.3.2) and official repository's data-field description define `answer` as a numeric probability, so percentages are not an explanation. Whether negatives are an undocumented sentinel or incorrect labels remains unresolved. No models were trained, no predictions or benchmarks were run, and no H1/H2/H3 decision is made.
 
 The first registered execution attempt aborted after the first selected official-train payload because of a runner byte-counter key mismatch. The runner was corrected, then the full allowlisted audit was rerun. The incomplete attempt produced no archived profile.
 

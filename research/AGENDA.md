@@ -1,5 +1,9 @@
 # Research agenda
 
+## R52 QUITE answer ranges: negative values, no percentage-scale pattern
+
+The same R51-approved train-only JSON rows contain 10 negative answers, 191 in (0,1), 24 equal to zero, 13 equal to one, no values above one, and no nonnumeric/nonfinite fields. This contradicts the paper's description of ground-truth answers as numeric probabilities (§3.3.2); neither paper nor official README documents a negative sentinel. R51 stays FAIL. Next, preregister a privacy-preserving multiplicity check for the negative value(s) and inspect source documentation for sentinel semantics. No official validation/test or reserved groups. See [R52](../results/quite_answer_range_diagnostic_20261205_r1/README.md).
+
 ## R51 QUITE: grouped-train feasibility failed; diagnose labels before any modeling
 
 The frozen fit/feasibility-validation split inspected only 13 official-train subnetworks from ALARM, ASIA, CHILD, HAILFINDER, INSURANCE, MUNIN, SACHS and WATER. Premise and QE block alignment is 13/13; fit contains 555 numeric premises and 215 QE questions, while validation has 143 premises but 23 questions, below its preregistered minimum of 25. Ten of 238 finite numeric answers exceed [0,1], so R51 **FAILS** unchanged thresholds. No predictions/H1/H2/H3 or evaluation access occurred. Next freeze a separate aggregate-only diagnostic of target ranges/encoding and verify target semantics against the primary paper and official source, then continue with a fresh group allocation only if feasibility is justified. Do not open official validation/test or reserved DIABETES/HEPAR2 payloads. See [R51 result](../results/quite_train_group_feasibility_20261205_r1/README.md) and [plan](R51_QUITE_TRAIN_GROUP_FEASIBILITY.md).
