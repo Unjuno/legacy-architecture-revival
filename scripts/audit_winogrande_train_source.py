@@ -116,7 +116,7 @@ def summarize(jsonl: bytes, labels_raw: bytes) -> dict[str, object]:
                 empty_fields[key] += 1
         sentence = row[sent_key]
         one_blank += sentence.count("_") == 1
-        normalized_questions.append(" ".join((sentence, row["option1"], row["option2"]).casefold().split()))
+        normalized_questions.append(" ".join(" ".join((sentence, row["option1"], row["option2"])).casefold().split()))
     label_counts = Counter(labels)
     return {
         "rows": len(rows), "labels": len(labels), "schema": schema, "identifier_field": id_field,
