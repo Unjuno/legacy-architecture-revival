@@ -112,7 +112,6 @@ def audit(train,confirmation,predictions,metrics,runtime_samples,model_dir):
     gate_mean=float(np.mean([gate_recalc[s]['query_accuracy'] for s in SEEDS]))
     gate_min=float(min(gate_recalc[s]['query_accuracy'] for s in SEEDS))
     gate_pass=gate_mean>=.95 and gate_min>=.90
-    if not gate_pass:errors.append('inadequacy_gate_should_not_be_scored')
     compare(gate_recalc,metrics['adequacy_gate']['per_seed'],'adequacy',errors)
     if metrics['adequacy_gate']['pass']!=gate_pass:errors.append('adequacy_decision')
     scored=metrics.get('status')=='SCORED_NEEDS_INDEPENDENT_REPLAY'

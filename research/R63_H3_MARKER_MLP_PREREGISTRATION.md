@@ -50,3 +50,7 @@ The 20% train-held-out adequacy gate is implemented by grouping train-row indice
 ## Clarification 002 (2026-12-05, before model fit)
 
 Feature vector indices are fixed as follows: adjacency flattened in NumPy C order with relation index order `contains, precedes, assigned_to, derived_from` and sorted entity index for both node axes; then three consecutive 4-value rule one-hots (`body1`, `body2`, `head`); then 4-value query-predicate one-hot; then 14-value query-source one-hot; then 14-value query-target one-hot. Values are float32. Each training row contributes query vectors in the stored `row['queries']` order. The MLP uses only these vectors and boolean answer labels. No H1 development rows, text fields, or H1 outcomes enter the H3 fit or adequacy split.
+
+## Analysis correction 001 (2026-12-05, before corrected independent replay)
+
+H3 run 001's preregistered train-held-out MLP adequacy gate did not pass: mean query accuracy 48.50%, with seed scores 48.23%, 49.17%, and 48.10%, below the registered 95% mean / 90% per-seed floors. The runner produced no confirmation predictions or serving timings and records `NOT_RUN_INADEQUATE_MLP`. Independent verifier attempt 001 reproduced the gate values but incorrectly treated an expected inadequate-comparator outcome as an error. The failure record is saved in the run archive. The correction removes that erroneous verifier condition only; it does not change the model, split, gate, or outcome. Corrected replay attempt 002 must independently verify the `NOT_RUN` disposition.
