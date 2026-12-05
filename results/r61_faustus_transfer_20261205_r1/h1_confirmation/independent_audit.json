@@ -1,0 +1,14 @@
+{
+  "confirmation_accessed": true,
+  "prediction_mismatches": 0,
+  "prediction_rows": 20000,
+  "raw_text_saved": false,
+  "replayed_accuracies": {
+    "A": 0.51325,
+    "B": 0.9945,
+    "O": 1.0
+  },
+  "replayed_rows": 20000,
+  "status": "PASS_R61_H1_CONFIRMATION_REPLAY",
+  "summary_hash_and_metric_checks_pass": true
+}
