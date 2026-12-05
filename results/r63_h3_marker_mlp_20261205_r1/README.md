@@ -8,3 +8,7 @@ Status: **CONFIRMATION DATA PASS; MODEL SCORING NOT YET RUN.** H3 was preregiste
 - No model has been fit and no confirmation prediction has been produced. The next step is implementation fixture checks, then run the fixed train-only MLP adequacy gate. If the gate passes, score the confirmation once; if it fails, preserve `H3=NOT_RUN` without changing settings.
 
 The H1 result remains independently verified H1 FAIL; it is a separate claim. H3 uses only structured graph inputs and cannot establish language extraction quality or historical causation. Overall goal remains ACTIVE.
+
+## Runner preparation
+
+The preregistered runner and independent result verifier are implemented at `experiments/r63_text_to_graph/run_h3_marker_mlp_v1.py` and `scripts/verify_r63_h3_marker_mlp_v1.py`. Before model fitting, implementation mechanics checks passed on 100 train-only graph rows: marker propagation reproduced every stored answer and the graph/query encoding had the registered 828 features. These checks did not train a model or read confirmation outcomes. The independent confirmation data audit was strengthened to verify the schema-ID mapping and exactly 14 unique entities per graph; it still passes with zero errors.

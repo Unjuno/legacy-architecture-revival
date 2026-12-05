@@ -3,7 +3,8 @@
 import argparse,collections,hashlib,itertools,json
 from pathlib import Path
 REL=('contains','precedes','assigned_to','derived_from')
-SCHEMAS=set(itertools.permutations(REL,3))
+SCHEMA_LIST=tuple(itertools.permutations(REL,3))
+SCHEMAS=set(SCHEMA_LIST)
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def read(p):return [json.loads(x) for x in Path(p).read_text().splitlines() if x.strip()]
 def closure(facts,rule):
@@ -23,9 +24,11 @@ def audit(train,dev,confirm,manifest):
   if row['split']!='confirmation' or row['seed']!=6310:errors.append(f'split_seed:{i}')
   schema=(row['rule']['body1'],row['rule']['body2'],row['rule']['head'])
   if schema not in SCHEMAS:errors.append(f'schema:{i}')
+  if row['schema_id']>=len(SCHEMA_LIST) or schema!=SCHEMA_LIST[row['schema_id']]:errors.append(f'schema_id_mapping:{i}')
   cell=(row['schema_id'],row['path_orientation']);cells[cell]+=1
   if (row['schema_id']>=24 or row['path_orientation'] not in ('forward','reverse')):errors.append(f'cell_key:{i}')
   r=row['rule'];rt=r['template_id'];templates['rule'][rt]+=1
+  if len(row['entities'])!=14 or len(set(row['entities']))!=14:errors.append(f'entity_cardinality:{i}')
   if rt not in range(12,16):errors.append(f'rule_template:{i}')
   if manifest['rule_templates'][rt].format(p1=r['body1'],p2=r['body2'],p3=r['head'])!=r['text']:errors.append(f'rule_render:{i}')
   edges=[]

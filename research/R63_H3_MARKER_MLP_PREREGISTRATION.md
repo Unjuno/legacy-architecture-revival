@@ -39,6 +39,14 @@ An independent verifier must check all rendered text/structured fields, template
 
 Exact commands will be added to the immutable result report after generation and run. No confirmation data or outcomes exist at registration time.
 
+## Clarification 003 (2026-12-05, before model fit)
+
+For the MLP runtime path, relation adjacency and rule one-hots are constructed once per cluster and reused for its paired queries; query-specific predicate/source/target one-hots are then appended. The seven pass method/seed order is independently shuffled for each pass by random.Random(631013 + pass_index). These details make the complete-path timing reproducible. No model has been fit and no confirmation prediction exists at this point.
+
 ## Clarification 001 (2026-12-05, before model fit)
 
 The 20% train-held-out adequacy gate is implemented by grouping train-row indices by `(schema_id, path_orientation)`, sorting the 48 keys, seeding one `random.Random(631011)`, shuffling each cell's ascending row-index list in sorted-key order, and taking exactly the first 50 indices per cell as held out. The remaining 200 per cell fit the gate models. This makes the gate split exact and reproducible; no confirmation outputs had been produced. The already generated confirmation corpus passed the independent row/render/template/closure/entity-disjointness audit (4,800 rows; 4,800 TRUE/4,800 UNKNOWN; 0 errors). Its data and report are immutable; this clarification changes neither data nor model settings.
+
+## Clarification 002 (2026-12-05, before model fit)
+
+Feature vector indices are fixed as follows: adjacency flattened in NumPy C order with relation index order `contains, precedes, assigned_to, derived_from` and sorted entity index for both node axes; then three consecutive 4-value rule one-hots (`body1`, `body2`, `head`); then 4-value query-predicate one-hot; then 14-value query-source one-hot; then 14-value query-target one-hot. Values are float32. Each training row contributes query vectors in the stored `row['queries']` order. The MLP uses only these vectors and boolean answer labels. No H1 development rows, text fields, or H1 outcomes enter the H3 fit or adequacy split.
