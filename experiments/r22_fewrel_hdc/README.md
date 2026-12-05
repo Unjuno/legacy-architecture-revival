@@ -2,7 +2,7 @@
 
 Frozen study plan: [`research/R22_FEWREL_HDC_PLAN.md`](../../research/R22_FEWREL_HDC_PLAN.md). Source and rights audit: [`research/R22_FEWREL_HDC_CANDIDATE_AUDIT.md`](../../research/R22_FEWREL_HDC_CANDIDATE_AUDIT.md). Pinned author files and license notes are in [`source_manifest.json`](source_manifest.json).
 
-No examples have been accessed yet. First install the pinned environment. Retrieve only `data/train_wiki.json` from the pinned author commit; the download endpoint is `https://raw.githubusercontent.com/thunlp/FewRel/278a2315d2138810a379cd8d5718914dc56e2582/data/train_wiki.json`. Do not retrieve the hidden test. The training run checks Git blob SHA-1 before parsing and makes the deterministic episode manifest:
+The train split has been accessed only after the protocol, runner, verifier and source manifest were committed. It was used for the registered train-only feasibility screen; public validation and hidden test were not accessed. Retrieve only `data/train_wiki.json` from the pinned author commit; the download endpoint is `https://raw.githubusercontent.com/thunlp/FewRel/278a2315d2138810a379cd8d5718914dc56e2582/data/train_wiki.json`. Do not retrieve the hidden test. The training run checks Git blob SHA-1 before parsing and makes the deterministic episode manifest:
 
 ```bash
 python -m pip install -r experiments/r22_fewrel_hdc/requirements.txt

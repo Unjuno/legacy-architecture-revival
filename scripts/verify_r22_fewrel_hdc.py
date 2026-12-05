@@ -14,7 +14,7 @@ def load(path):
  for r,items in sorted(d.items()):
   out[r]=[]
   for i,x in enumerate(items):
-   h=x['h'][2][0];t=x['t'][2][0];tok=x['tokens']; pieces=[]
+   hp=x['h'][2][0];tp=x['t'][2][0];h=(min(hp),max(hp)+1);t=(min(tp),max(tp)+1);tok=x['tokens']; pieces=[]
    if max(h[0],t[0])<min(h[1],t[1]): raise ValueError('overlapping spans')
    for j,w in enumerate(tok):
     if j==h[0]:pieces.append('[HEAD]')

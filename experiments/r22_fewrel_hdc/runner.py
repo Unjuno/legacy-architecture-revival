@@ -29,7 +29,7 @@ def load_instances(path):
   for i,x in enumerate(items):
    if not all(k in x for k in ('tokens','h','t')): raise ValueError(f'{rel}/{i}: missing tokens/h/t')
    tok=x['tokens']; h=x['h']; t=x['t']
-   hs,he=h[2][0]; ts,te=t[2][0]
+   hpos=h[2][0]; tpos=t[2][0]; hs,he=min(hpos),max(hpos)+1; ts,te=min(tpos),max(tpos)+1
    if not (0<=hs<he<=len(tok) and 0<=ts<te<=len(tok)): raise ValueError(f'{rel}/{i}: invalid spans')
    if max(he,te)>len(tok): raise ValueError('entity span out of bounds')
    out[rel].append({'source_index':i,'tokens':tok,'h':h,'t':t,'text':render(tok,(hs,he),(ts,te))})
