@@ -38,3 +38,7 @@ An independent verifier must check all rendered text/structured fields, template
 ## Reproduction
 
 Exact commands will be added to the immutable result report after generation and run. No confirmation data or outcomes exist at registration time.
+
+## Clarification 001 (2026-12-05, before model fit)
+
+The 20% train-held-out adequacy gate is implemented by grouping train-row indices by `(schema_id, path_orientation)`, sorting the 48 keys, seeding one `random.Random(631011)`, shuffling each cell's ascending row-index list in sorted-key order, and taking exactly the first 50 indices per cell as held out. The remaining 200 per cell fit the gate models. This makes the gate split exact and reproducible; no confirmation outputs had been produced. The already generated confirmation corpus passed the independent row/render/template/closure/entity-disjointness audit (4,800 rows; 4,800 TRUE/4,800 UNKNOWN; 0 errors). Its data and report are immutable; this clarification changes neither data nor model settings.
