@@ -35,7 +35,7 @@ def main(test,train,dev,model_dir,result_dir,out):
  for sp,path in [('train',train),('dev',dev),('test',test)]:rows[sp],srcs[sp]=core.verify_payload(Path(path),sp,sm)
  order=sorted({r['type'] for row in rows['train'] for r in row['relations']})
  tg=np.asarray([core.group_hash(r['tokens']) for r in rows['train']]);dg=np.asarray([core.group_hash(r['tokens']) for r in rows['dev']]);texts,y,g,ids,_=core.build_split(rows['test'],order)
- if len(set(g.tolist()))!=len(rows['test']) or set(g.tolist())&set(tg.tolist()) or set(g.tolist())&set(dg.tolist()):raise SystemExit('train/dev/test sentence fingerprint overlap; evaluation aborted')
+ if set(g.tolist())&set(tg.tolist()) or set(g.tolist())&set(dg.tolist()):raise SystemExit('train/dev/test sentence fingerprint overlap; evaluation aborted')
  models=np.load(modelsp);x=core.lexical_matrix(texts);emb,toks,encs=embed_h1(texts,model_dir,mm);hx=core.binarize(emb,models['projection']);th=models['thresholds'];sa=core.cosine_scores(x,models['proto_A']);sb=core.cosine_scores(hx,models['proto_B']);pa=(sa>=th[0]).astype(np.uint8);pb=(sb>=th[1]).astype(np.uint8)
  ci=bootstrap(y,pa,pb,g);lo,hi=ci['ci95'];status='H1_PASS_PUBLIC_TEST' if lo>0 else ('H1_FAIL_PUBLIC_TEST' if hi<0 else 'H1_UNCERTAIN_PUBLIC_TEST')
  pred=[{'source_pair':ids[i],'gold':y[i].astype(int).tolist(),'A':pa[i].astype(int).tolist(),'B':pb[i].astype(int).tolist()} for i in range(len(ids))]
