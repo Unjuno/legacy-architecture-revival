@@ -1,0 +1,7 @@
+# R26 Task 18 train audit history
+
+1. **r1 candidate parser (invalid; preserved as `attempt_r1_full_world_two_hop.json`).** It materialized the full world before scoring queries and called a query true only when the shortest path in that full graph had length exactly two. It reported 84.62% accuracy (1,538/10,000 errors), all false negatives. This is not a model result. It imposes shortest-path depth semantics that conflict with released train labels and uses later facts before earlier questions.
+2. **Initial independent verifier (failed; no report emitted).** It streamed story lines at query time and disagreed with r1 on six predictions; one inspected case has a positive query before a later direct relation. This exposed future-fact leakage in r1. The later train-only prefix-closure diagnostic exactly matched all 10,000 labels, motivating r2. No validation/test was accessed.
+3. **Source/data semantics caveat.** The pinned repository generator `Size.lua` sets `steps=2`, yet the released train member includes positives with two-fact support despite a direct relation in the same prefix. The released data and the naive shortest-path interpretation of this source do not coincide. r2 therefore audits transitive entailment over only facts preceding the query, as encoded by the released training labels; it does not claim exact reproduction of the generator's shortest-path routine.
+
+The r1 output was not overwritten. r2 uses a separate versioned runner and independent closure verifier, both frozen before its execution. Test remains closed.
