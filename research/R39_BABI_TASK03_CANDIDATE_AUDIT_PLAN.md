@@ -1,6 +1,6 @@
 # R39 bAbI Task 3 train-only candidate audit
 
-Status: **PREREGISTERED — NOT_RUN** (2026-12-05). Candidate selection follows R38's source/schema park. This is a train-only mechanics and candidate-feasibility audit, not a model experiment. The official test member is closed.
+Status: **ADAPTIVE TRAIN-ONLY FEASIBILITY PASS — CANDIDATE ONLY** (2026-12-05). Candidate selection follows R38's source/schema park. This is not a model experiment or confirmatory result. The official test member is closed.
 
 Status note after execution: the first schema-valid run found all 900 questions/support references but zero template regex matches because trailing spaces remained in tab-delimited fields. After inspecting one train question, field-level whitespace trimming was committed and the same template gate was rerun. The gate itself was not changed; this corrected parser run is an adaptive feasibility result, while the original output remains preserved. It must not be treated as a fully preregistered confirmatory result.
 
