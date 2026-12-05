@@ -314,7 +314,7 @@ def main():
    for sys_name in ('A','F','B','O'):
     keys=('deterministic',) if sys_name=='A' else ('gold',) if sys_name=='O' else tuple(str(s) for s in SEEDS)
     for skey in keys:
-     tm=timed_path(dev,sys_name,skey,timing_models if sys_name!='A' else {},Df if sys_name=='F' else Db,session,tokenizer,cue,direction,rule_patterns,query_patterns,limit=200)
+     tm=timed_path(dev,sys_name,skey,timing_models[sys_name] if sys_name not in ('A','O') else {},Df if sys_name=='F' else Db,session,tokenizer,cue,direction,rule_patterns,query_patterns,limit=200)
      runtime[f'{sys_name}:{skey}']={k:v for k,v in tm.items() if k!='answers'}
   except Exception as e:
    runtime={'status':'TIMING_FAILED','error':repr(e),'scored_predictions_preserved':True}

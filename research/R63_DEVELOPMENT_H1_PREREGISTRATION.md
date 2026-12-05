@@ -86,3 +86,7 @@ Verifier correction 002: independent replay attempt 002 reached outcome aggregat
 ## Runtime correction 001 (2026-12-05, before run 005)
 
 Run 004 score replay passed independently (`H1=FAIL`, zero mismatches), but optional descriptive timing failed because the timing helper unpacked the two-value `mark_entities` return into three variables. Run 005 corrects this local unpacking error and reruns the same frozen evaluation unchanged to obtain the preregistered descriptive first-200-cluster timing. Run 004 predictions, metrics, score, and failed timing status remain preserved. This correction changes no model, data, threshold, or inference logic; no speed claim is authorized from the development timing.
+
+## Runtime correction 002 (2026-12-05, before run 006)
+
+Run 005 corrected the entity unpacking error and independently reproduced the run-004 metrics with zero replay mismatches, but descriptive timing stopped on `KeyError('wv')`: dispatch passed the combined timing-model map rather than the selected method's component dictionary. Run 006 passes only `timing_models[sys_name]` to the timer. This does not affect scoring or model fitting; the correction exists solely to complete the preregistered development timing. Runs 004 and 005 remain preserved.
