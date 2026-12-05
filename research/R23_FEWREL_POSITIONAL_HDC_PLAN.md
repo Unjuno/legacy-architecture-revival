@@ -1,6 +1,6 @@
 # R23 FewRel train-only position-bound HDC feasibility
 
-Registered 2026-12-05. Status: **PREREGISTERED / NOT_RUN**. This is a new train-only screen with a new representation and new source examples. It does not reopen R22 public validation or use the hidden test. Overall goal remains ACTIVE.
+Registered 2026-12-05. Status: **EXECUTED; independent audit PASS; H1 FAIL for registered representation**. This is a new train-only screen with a new representation and source examples disjoint from R22. It does not reopen public validation or use the hidden test. Overall goal remains ACTIVE.
 
 ## Motivation and scope
 
@@ -27,3 +27,8 @@ The independent verifier must verify pinned data blob, R22 excluded-ID set and h
 ## Stop rule
 
 If H1 fails, record the candidate-specific outcome and proceed to another historical mechanism or representation. Do not inspect FewRel validation to rescue R23; the validation remains a later independent candidate only under a new adequately preregistered plan. The overall research goal remains ACTIVE.
+
+
+## Post-run outcome (2026-12-05)
+
+The fixed train-only run evaluates 120 episodes / 6,000 query predictions on 8,165 unique source instances, excluding all 885 R22 episode IDs. A reaches 63.18% and B 29.98%; paired B−A = −33.20 pp, hierarchical 95% CI [−35.73, −30.50]. The frozen absolute and comparative H1 criteria fail. Independent replay passes all episode/source/prediction checks. Full details and boundaries are in [R23 result archive](../results/fewrel_positional_hdc_20261205_r1/README.md). The observed time (A/B encoding 6.89/4.12 s; episodic prototype/query 0.098/0.094 s) is one unpinned single-process measurement without warmup or batch sweep, and peak RSS is combined for both method feature maps and token cache; these numbers are descriptive only, not an efficiency decision. The runner did not collect similarity margins/tie counts, warmups, batch=1/128 sweeps or method-isolated RSS; these omissions are logged in the result report, and no speed/memory hypothesis is decided. A post-hoc class-wise analysis is descriptive and does not change H1. H2 and H3 remain NOT_RUN.

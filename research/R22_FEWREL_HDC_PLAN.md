@@ -12,7 +12,7 @@ Dataset license, pinned revision, author links, file sizes/blob IDs, source-retr
 - **H3:** Given identical contextual vectors, episodes and query set, the HDC projection/bundle/cosine classifier is at least competitive with a continuous cosine-prototype comparator. This is an H3 mechanism comparison only if comparator adequacy passes; it does not imply H2.
 - **H2:** NOT TESTED. Both contextual paths include MiniLM attention at input time. A separate compiled-runtime study is required.
 
-**Status amendment 2026-12-05:** the preregistered train-only lexical HDC screen was run after code commit and before validation access. It failed the adequacy gate (40.53% vs 50%); the no-validation-on-failure rule applies. The registered contextual/H3 continuation was therefore not executed. See the [r1 result](../results/fewrel_hdc_20261205_r1/README.md).
+**Status amendment 2026-12-05:** the preregistered train-only lexical HDC screen was run after code commit and before validation access. It failed the adequacy gate (40.53% vs 50%); the no-validation-on-failure rule applies. The registered contextual/H3 continuation was therefore not executed; R23 is a separately versioned train-only representation study and is not pooled with this result. See the [r1 result](../results/fewrel_hdc_20261205_r1/README.md).
 
 ## Data partition and locked evaluation
 
