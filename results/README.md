@@ -1,3 +1,4 @@
+- [R61 FAUSTUS-style relation transfer](r61_faustus_transfer_20261205_r1/README.md): fresh synthetic data audit PASS; H2 attempt 001 invalid implementation/no metrics; corrected development runner in progress; H1/H2/H3 and confirmation NOT_ADJUDICATED.
 - [R60 FLDx2 safe-Horn scope feasibility](fldx2_horn_scope_20261205_r1/README.md): train-only scope gate FAIL at 613/99,998 rows; independent Pratt-parser audit PASS; no validation/test or model access.
 # Evidence register
 

@@ -1,31 +1,16 @@
-# R61 pre-data feasibility and implementation record
+# R61 FAUSTUS-style relation-transfer cycle
 
-**Status: `PRE_DATA_FROZEN`; no generated examples or model outputs exist yet.** The objective is to follow the R18 FAUSTUS-style typed path task with new relation wording, while independently testing H1, H2 and H3. R18 and R19 outcomes were not reopened for model selection; only their frozen template manifests were used by the exact-overlap audit.
+**Status: ACTIVE; development screens in progress. No H1/H2/H3 finding yet.** This generated task family tests (H1) learned MiniLM features versus a frozen cue extractor under one typed-path executor, (H2) an attention-free sparse student versus the MiniLM teacher end to end, and (H3) classical typed-path inference versus an R-GCN on identical gold typed graphs. Synthetic examples do not establish open-domain language performance or explain historical failures.
 
-## Template audit
+## Data audit
 
-- 48 project-authored templates: 12 per directed relation label.
-- Split IDs are fixed: train 0–5, development 6–7, confirmation 8–11.
-- Normalized exact overlap with R18 and R19 template manifests: 0.
-- All new entity names use the `qv` prefix, absent from the R18 generator's name scheme; the independent data verifier will enforce no entity overlap across R61 partitions.
-- Confirmation examples have not been generated or accessed.
+The development-only release contains 6,000 train stories / 36,011 facts / 12,000 path queries and 600 development stories / 3,608 facts / 1,200 queries. Relations are balanced within the frozen 3 percentage point bound. Template IDs are disjoint by split; entities are fresh; exact normalized overlap against the R18/R19 template manifests is zero. Independent audit: `data_audit_dev.json` (`PASS_R61_DATA_AUDIT`). Confirmation examples have not been generated or accessed.
 
-The machine-readable aggregate is `template_audit.json`; its SHA-256 is in `SHA256SUMS`. It contains hashes and counts only.
+## H2 attempt history
 
-## Registered comparisons
+- [Attempt 001](h2_dev_attempt_001/README.md): **INVALID_IMPLEMENTATION_NO_METRICS**. A missing soft-fit timer variable raised `NameError` while writing the seed summary after feature construction and initial fitting. No model artifacts, predictions, or metrics were persisted. It is not an H2 failure or success.
+- Attempt 002 uses the corrected runner from commit `61b70f38e83e248471a8aacbbe5ae6a85b0fd513`, writes an integrity-bound feature cache under `/tmp/r61_h2_features_r1`, and uses only train/development data. Results and independent audit will be added after completion; no attempt is considered a scientific result until independently replayed.
 
-- **H1:** MiniLM relation features versus the fixed exact-cue parser, sharing the typed-path executor.
-- **H2:** Full MiniLM text-to-answer route versus an attention-free, sparse teacher-probability student; direct sparse supervision is an additional control.
-- **H3:** Exact typed-path execution versus a compact four-layer R-GCN on identical gold typed graph/query inputs. A pre-data amendment changed the comparator from raw text to gold graphs so that H3 isolates execution rather than conflating extraction with execution.
+## Frozen protocol and environment
 
-The exact development and confirmation gates, metrics, thresholds, input limits, and cost boundaries are in [the registered protocol](../../research/R61_FAUSTUS_R18_LIGHTWEIGHT_TRANSFER_PLAN.md).
-
-## Frozen artifacts and next step
-
-The template manifest, exact-overlap audit code, staged generator, and independent data verifier are committed. The separate development runners, model artifact integrity checks, and independent output replay verifiers are being frozen before any data are generated. Next: commit this runner/verifier set; create train/development data only; independently verify the data; then run the two adequacy screens. Confirmation data are generated only if a complete independent development gate passes.
-
-No H1, H2, H3, accuracy, speed, memory, or efficiency result is claimed by this pre-data record.
-
-## Development data audit (2026-12-05)
-
-The registered generator created 6,000 training stories and 600 development stories only (36,011 and 3,608 fact statements; 12,000 and 1,200 paired queries). An independently implemented structural verifier reports `PASS_R61_DATA_AUDIT`: all outputs match their frozen relation templates, the semantic path labels agree with direct typed reachability, fact/query counts and split template IDs match, all entity names are disjoint, and each relation's fact share is within 3 pp of 25%. No confirmation file was created or opened. No model has been fit yet. See `data_audit_dev.json` and the checksum inventory.
+See [R61 protocol](../../research/R61_FAUSTUS_R18_LIGHTWEIGHT_TRANSFER_PLAN.md) and [runner instructions](../../experiments/r61_faustus_transfer/README.md). The data audit manifest pins the generator, data, and templates. H1/H2/H3 decisions remain separate, and confirmation requires a passed development gate plus committed scorer/protocol hashes.
