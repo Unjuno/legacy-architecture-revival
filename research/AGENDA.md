@@ -1,5 +1,9 @@
 # Research agenda
 
+## R37: CLUTRR marker-passing representation-transfer candidate audit
+
+R37 is preregistered as a candidate/source/mechanics audit only. Primary sources identify a direct story-to-binary-relation graph mapping and controlled generalization splits; the official repository is CC BY-NC 4.0. The paper's results motivate representation separation but do not establish historical failure causes. No AMT template payload or generated example has been accessed in this cycle. H/T/D/C/U, source pins, rights constraints, the 100-row-per-depth independent mechanics gate, and no-test/no-model limits are in [R37 protocol](R37_CLUTRR_CANDIDATE_AUDIT_PLAN.md). **NOT_RUN.** Next: confirm pinned license and source hashes; then inspect template metadata and perform train-only generation/audit. Overall goal remains active.
+
 ## R36: fixed-size owner bitmap state comparison — complete
 
 R36 followed R35's measured latency and memory scaling with per-worker predicate-indexed hash sets. On 120 cells, sequential, hash-state async, and bitmap-state async were compared on identical inputs; independent audit passed all 184,320 answer rows. **H3 FAIL_NARROW:** sequential/bitmap speed ratio 0.40565 (95% CI 0.38341–0.43632), bitmap/sequential RSS ratio 3.58034 (CI 3.52846–3.62572). Bitmap is 1.298× faster and 0.958× the peak RSS of hash state, but still misses both sequential gates. Full report: [R36 archive](../results/shruti_bitmap_state_20261205_r1/README.md); registered protocol: [R36 plan](R36_SHRUTI_BITMAP_STATE_PLAN.md). This result is limited to this task/runtime and does not test H1/H2 or historical causation. Continue with a source-grounded representation-transfer task; overall goal remains active.
