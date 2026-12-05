@@ -14,6 +14,10 @@ The project does not assume that classical approaches are superior. Modern model
 
 These are independent hypotheses. A positive result for H1 does not establish H2 or H3.
 
+## Current program status (2026-12-05)
+
+The overall goal remains **ACTIVE**. R18 shows a large representation effect on one generated H1 task, while R19's separately preregistered FAUSTUS MiniLM validation gate failed; neither result establishes deployment efficiency or historical causation. These are candidate-specific outcomes, not completion of the research program. Norvig's 1989 conclusion says marker passing was not crucial if another search method found equivalent inferences; therefore, a fair revival study must compare against that named alternative rather than assume marker propagation itself is necessary. The next registered diagnostic is [R21: FAUSTUS marker passing vs. equivalent graph search](research/R21_FAUSTUS_SEARCH_COMPARATOR_PLAN.md), **NOT_RUN**. The natural-text SemEval/HDC candidate remains conditional because the official host returns HTTP 502 and the train archive/checksum have not been verified; no examples or test data were accessed. See the [live status](research/STATUS.md) and [agenda](research/AGENDA.md).
+
 ## Initial evidence
 
 An exploratory CPU experiment on sklearn's 8×8 handwritten digits (450 test examples, three training seeds) found:
