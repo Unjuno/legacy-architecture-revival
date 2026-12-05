@@ -6,7 +6,7 @@ from pathlib import Path
 
 ARCHIVE=Path('data/third_party/babi_v1.2/tasks_1-20_v1-2.tar.gz')
 ARCHIVE_SHA256='0364ebde659f14d11bc21744516c5ec49d3d06cb692733f66680771244998898'
-MEMBER='tasks_1-20_v1-2/en-valid/qa3_three-supporting-facts_train.txt'
+MEMBER='tasks_1-20_v1-2/en-valid/qa3_train.txt'
 OUT=Path('results/babi_task03_candidate_20261205_r1')
 QUESTION=re.compile(r'^Where was (?:the )?(.+?) before (?:the )?(.+?)\?$',re.I)
 

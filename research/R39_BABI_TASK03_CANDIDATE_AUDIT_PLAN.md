@@ -6,7 +6,7 @@ Status: **PREREGISTERED — NOT_RUN** (2026-12-05). Candidate selection follows 
 
 Weston et al. (2015), *Towards AI-Complete Question Answering: A Set of Prerequisite Toy Tasks*, arXiv [1502.05698](https://arxiv.org/abs/1502.05698), DOI [10.48550/arXiv.1502.05698](https://doi.org/10.48550/arXiv.1502.05698). §3, p. 4 and Table 1 describe Task 3 as requiring three supporting facts; the example asks where an object was before a location after pickup/movement/drop events. Table 3, p. 7 reports 7% for the n-gram classifier, 20% for LSTM, 17–20% for early MemNN variants, and 98–100% for later adaptive/nonlinear variants. The paper notes Task 3 needs more than two hops (§5, pp. 7–8), and warns that the tasks use a small vocabulary and synthetic simulation (§4, p. 6; §6, p. 9). The paper itself cautions these tasks complement, not substitute for, real data.
 
-The archived bAbI v1.2 source is retained with Facebook attribution under CC BY 3.0; provenance and source archive checksum are in `data/third_party/babi_v1.2/README.md`. Only `tasks_1-20_v1-2/en-valid/qa3_three-supporting-facts_train.txt` may be extracted in this audit. No validation/test member is to be read.
+The archived bAbI v1.2 source is retained with Facebook attribution under CC BY 3.0; provenance and source archive checksum are in `data/third_party/babi_v1.2/README.md`. Only `tasks_1-20_v1-2/en-valid/qa3_train.txt` may be extracted in this audit. The initial filename guess `qa3_three-supporting-facts_train.txt` was rejected by the archive API before payload access; the corrected exact path is based only on the tar member listing. No validation/test member is to be read.
 
 ## H/T/D/C/U
 
