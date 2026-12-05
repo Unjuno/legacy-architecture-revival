@@ -7,7 +7,7 @@ for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NU
 import joblib, numpy as np, onnxruntime as ort
 from scipy.optimize import minimize
 from scipy.special import logsumexp, softmax
-from scipy.sparse import hstack
+from scipy.sparse import hstack, save_npz, load_npz
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.feature_extraction.text import HashingVectorizer
 from sklearn.linear_model import LogisticRegression
@@ -82,7 +82,7 @@ def exact_cue(stories,templates,ids):
   rows.append(pred)
  return rows
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--data-dir',type=Path,required=True);ap.add_argument('--model-dir',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--registered-commit',required=True);a=ap.parse_args()
+ ap=argparse.ArgumentParser();ap.add_argument('--data-dir',type=Path,required=True);ap.add_argument('--model-dir',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--feature-cache',type=Path,required=True);ap.add_argument('--registered-commit',required=True);a=ap.parse_args()
  head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip();dirty=subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip()
  if head!=a.registered_commit or dirty:raise SystemExit('CLEAN_REGISTERED_COMMIT_REQUIRED')
  if a.out.exists() and any(a.out.iterdir()):raise SystemExit('REFUSE_NONEMPTY_OUTPUT')
@@ -93,12 +93,21 @@ def main():
   if sha(a.data_dir/f'{n}.jsonl')!=dm['splits'][f'{n}.jsonl']['sha256']:raise SystemExit('DATA_HASH_MISMATCH')
  train,dev=read(a.data_dir/'train.jsonl'),read(a.data_dir/'development.jsonl');tmp=json.loads(TEMPLATE.read_text())['templates']
  flat_train=[f for s in train for f in s['facts']];flat_dev=[f for s in dev for f in s['facts']];texts=[f['text'] for f in flat_train+flat_dev];labels=np.array([REL.index(f['relation']) for f in flat_train]);ntr=len(flat_train)
- a.out.mkdir(parents=True,exist_ok=False);t0=time.perf_counter();emb,token_s,encoder_s,session,tokenizer=embed(texts,a.model_dir);encode_total=time.perf_counter()-t0
- X=sparse(texts);Xtr,Xdv=X[:ntr],X[ntr:];Ytr=labels;Ydv=np.array([REL.index(f['relation']) for f in flat_dev]);report={'status':'R61_H1_H2_DEVELOPMENT_SCREEN','registered_commit':head,'runner_sha256':sha(SCRIPT),'verifier_sha256':sha(ROOT/'scripts/verify_r61_h2_dev.py'),'generator_sha256':sha(ROOT/'experiments/r61_faustus_transfer/generate_data.py'),'source_manifest_sha256':sha(a.data_dir/'data_manifest.json'),'train_sha256':sha(a.data_dir/'train.jsonl'),'development_sha256':sha(a.data_dir/'development.jsonl'),'template_manifest_sha256':sha(TEMPLATE),'model_manifest_sha256':sha(MODEL_MANIFEST),'model_artifacts':{z['path']:z['sha256'] for z in json.loads(MODEL_MANIFEST.read_text())['artifacts']},'python':sys.version.split()[0],'platform':platform.platform(),'numpy':np.__version__,'scikit_learn':__import__('sklearn').__version__,'onnxruntime':ort.__version__,'tokenizers':__import__('tokenizers').__version__,'cpu_model':next((x.split(':',1)[1].strip() for x in Path('/proc/cpuinfo').read_text().splitlines() if x.startswith('model name')),'unknown'),'threads':1,'encoder_total_seconds':encode_total,'tokenization_seconds':token_s,'encoder_forward_seconds':encoder_s,'seed_results':[],'access_boundary':{'confirmation_created':False,'confirmation_scored':False,'raw_text_saved':False}}
+ cache_meta={'train_sha256':sha(a.data_dir/'train.jsonl'),'development_sha256':sha(a.data_dir/'development.jsonl'),'template_manifest_sha256':sha(TEMPLATE),'model_manifest_sha256':sha(MODEL_MANIFEST),'model_artifacts':{z['path']:z['sha256'] for z in json.loads(MODEL_MANIFEST.read_text())['artifacts']},'runner_sha256':sha(SCRIPT),'feature_spec':'minilm-v1+word-char-hashing-v1'}
+ if a.feature_cache.exists():
+  cm=json.loads((a.feature_cache/'metadata.json').read_text())
+  if {k:v for k,v in cm.items() if k not in ('encoder_total_seconds','tokenization_seconds','encoder_forward_seconds')}!=cache_meta:raise SystemExit('FEATURE_CACHE_METADATA_MISMATCH')
+  emb=np.load(a.feature_cache/'embeddings.npy',mmap_mode='r');X=load_npz(a.feature_cache/'sparse_features.npz');encode_total=float(cm['encoder_total_seconds']);token_s=float(cm['tokenization_seconds']);encoder_s=float(cm['encoder_forward_seconds'])
+ else:
+  a.feature_cache.mkdir(parents=True,exist_ok=False);t0=time.perf_counter();emb,token_s,encoder_s,session,tokenizer=embed(texts,a.model_dir);encode_total=time.perf_counter()-t0
+  X=sparse(texts);np.save(a.feature_cache/'embeddings.npy',emb);save_npz(a.feature_cache/'sparse_features.npz',X,compressed=True)
+  cache_meta.update({'encoder_total_seconds':encode_total,'tokenization_seconds':token_s,'encoder_forward_seconds':encoder_s})
+  (a.feature_cache/'metadata.json').write_text(json.dumps(cache_meta,indent=2,sort_keys=True)+'\n')
+ Xtr,Xdv=X[:ntr],X[ntr:];Ytr=labels;Ydv=np.array([REL.index(f['relation']) for f in flat_dev]);a.out.mkdir(parents=True,exist_ok=False);report={'status':'R61_H1_H2_DEVELOPMENT_SCREEN','registered_commit':head,'runner_sha256':sha(SCRIPT),'verifier_sha256':sha(ROOT/'scripts/verify_r61_h2_dev.py'),'generator_sha256':sha(ROOT/'experiments/r61_faustus_transfer/generate_data.py'),'source_manifest_sha256':sha(a.data_dir/'data_manifest.json'),'train_sha256':sha(a.data_dir/'train.jsonl'),'development_sha256':sha(a.data_dir/'development.jsonl'),'template_manifest_sha256':sha(TEMPLATE),'model_manifest_sha256':sha(MODEL_MANIFEST),'model_artifacts':{z['path']:z['sha256'] for z in json.loads(MODEL_MANIFEST.read_text())['artifacts']},'feature_cache_metadata_sha256':sha(a.feature_cache/'metadata.json'),'feature_cache_embeddings_sha256':sha(a.feature_cache/'embeddings.npy'),'feature_cache_sparse_sha256':sha(a.feature_cache/'sparse_features.npz'),'python':sys.version.split()[0],'platform':platform.platform(),'numpy':np.__version__,'scikit_learn':__import__('sklearn').__version__,'onnxruntime':ort.__version__,'tokenizers':__import__('tokenizers').__version__,'cpu_model':next((x.split(':',1)[1].strip() for x in Path('/proc/cpuinfo').read_text().splitlines() if x.startswith('model name')),'unknown'),'threads':1,'encoder_total_seconds':encode_total,'tokenization_seconds':token_s,'encoder_forward_seconds':encoder_s,'seed_results':[],'access_boundary':{'confirmation_created':False,'confirmation_scored':False,'raw_text_saved':False}}
  predrecords=[];factrecords=[]
  for seed in SEEDS:
   t=time.perf_counter();B=LogisticRegression(C=1.,max_iter=2000,solver='lbfgs',random_state=seed);B.fit(emb[:ntr],Ytr);fitb=time.perf_counter()-t
-  Tb=B.predict_proba(emb[:ntr]);pb=B.predict(emb[ntr:]);W,b,softinfo=softfit(Xtr,Tb);pc=sm_predict(Xdv,W,b)
+  Tb=B.predict_proba(emb[:ntr]);pb=B.predict(emb[ntr:]);t=time.perf_counter();W,b,softinfo=softfit(Xtr,Tb);soft_seconds=time.perf_counter()-t;pc=sm_predict(Xdv,W,b)
   t=time.perf_counter();Es=[]
   best=None
   for Cval in (1e-5,1e-4,1e-3):

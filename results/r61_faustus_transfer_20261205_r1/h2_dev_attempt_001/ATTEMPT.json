@@ -1,0 +1,15 @@
+{
+  "attempt": "R61 H2 development attempt 001",
+  "confirmed_evaluation": false,
+  "development_only": true,
+  "failure": "NameError: name soft_seconds is not defined, while assembling seed result after encoder extraction, sparse feature construction, teacher fit, and sparse soft-label fit.",
+  "feature_cache_persisted": false,
+  "interpretation": "Implementation/logging failure only. No H1/H2 metric or decision. Fixed data and confirmation boundary unchanged.",
+  "model_artifacts_persisted": false,
+  "old_output_directory": "results/r61_faustus_transfer_20261205_r1/h2_dev (empty after failure)",
+  "outputs_persisted": false,
+  "predictions_persisted": false,
+  "registered_commit": "53eb6dfa7ccbfe31f968a9499888cd03b622bdb8",
+  "status": "INVALID_IMPLEMENTATION_NO_METRICS",
+  "time_recorded_utc": "2026-12-05 (from execution log; exact wall-clock start/end not recorded)"
+}

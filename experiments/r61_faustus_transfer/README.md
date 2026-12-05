@@ -26,13 +26,14 @@ Commit the generated train/development files and audit before model runs. Then r
 /tmp/legacy_r18_venv/bin/python experiments/r61_faustus_transfer/h2_dev.py \
   --data-dir results/r61_faustus_transfer_20261205_r1/data \
   --model-dir /tmp/legacy_r18_minilm_model \
-  --out results/r61_faustus_transfer_20261205_r1/h2_dev \
+  --out results/r61_faustus_transfer_20261205_r1/h2_dev_attempt_002 \
+  --feature-cache /tmp/r61_h2_features_r1 \
   --registered-commit <COMMIT>
 /tmp/legacy_r18_venv/bin/python scripts/verify_r61_h2_dev.py \
   --data-dir results/r61_faustus_transfer_20261205_r1/data \
   --model-dir /tmp/legacy_r18_minilm_model \
-  --run results/r61_faustus_transfer_20261205_r1/h2_dev \
-  --output results/r61_faustus_transfer_20261205_r1/h2_dev/independent_audit.json
+  --run results/r61_faustus_transfer_20261205_r1/h2_dev_attempt_002 \
+  --output results/r61_faustus_transfer_20261205_r1/h2_dev_attempt_002/independent_audit.json
 
 .venv-r7/bin/python experiments/r61_faustus_transfer/h3_dev.py \
   --data-dir results/r61_faustus_transfer_20261205_r1/data \
@@ -45,3 +46,6 @@ Commit the generated train/development files and audit before model runs. Then r
 ```
 
 H2 uses the pinned R18 `requirements-lock.txt` environment and exact model revision/hash. H3 uses the CPU PyTorch 2.6.0 environment documented by the R26 lock. No online teacher call is made. After both independent audits pass, create separate gates with `scripts/prepare_r61_dev_gate.py`; confirmatory examples are generated only if at least one hypothesis passes its complete gate. Their scorer must be committed before confirmation data are created.
+
+
+The first H2 attempt stopped on a reporting-code `NameError` after feature extraction and initial model fitting; it produced no metrics. It is archived as `results/r61_faustus_transfer_20261205_r1/h2_dev_attempt_001/`. The corrected runner records soft-label fit time and writes an integrity-bound feature cache outside the repository so an interrupted fit can resume without repeating MiniLM extraction.
