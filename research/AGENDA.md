@@ -1,5 +1,9 @@
 # Research agenda
 
+## R35: backend-matched native runtime — preregistered
+
+R35 follows R34's independently audited H3 failure to separate Python/IPC overhead from owner-partitioned asynchronous execution. It uses ten fresh seed clusters and implements both the asynchronous and sequential mechanisms in the same C++20 binary, with identical inputs, complete-path timing, answer audit, closure hashes, event replay, and seed-cluster criteria. It does not reuse R34 inputs as confirmatory evidence. The complete H/T/D/C/U protocol is [here](R35_SHRUTI_NATIVE_RUNTIME_PLAN.md). **NOT_RUN** pending runner, C++ runtime, independent verifier and analysis implementation and clean freeze. Environment has g++ 14.2.0, OpenSSL 3.5.7, five affinity CPUs/four-CPU quota. A pass/fail is scoped to this native operationalization; overall objective remains active.
+
 ## R34: SHRUTI-CM5-inspired asynchronous runtime — preregistered
 
 R34 is complete as a narrow H3 runtime screen. The 120-cell asynchronous multiprocessing implementation was independently audited on all 122,880 answer rows, all 60 inputs and all event totals. It **FAILS** the registered speed criterion: sequential/asynchronous complete-path ratio 0.06942 (95% seed-cluster CI 0.06784–0.07101), while sampled peak-RSS ratio 0.9409 (CI 0.9321–0.9510) meets its gate. This rejects the tested project-defined runtime/workload only. The 1994 report's exact termination code and fallback threshold remain unavailable; no CM-5 replication, H1/H2, or historical-cause conclusion follows. See [R34 result](../results/shruti_async_runtime_20261205_r1/README.md), [plan](R34_SHRUTI_ASYNC_RUNTIME_PLAN.md), and [source audit](R3_SHRUTI_PRIMARY_SOURCE_AUDIT.md). Overall research goal remains active; next select a distinct source-grounded task/mechanism.
