@@ -1,6 +1,6 @@
 # R20 candidate audit: SemEval-2010 Task 8 for HDC/VSA
 
-Reviewed: 2026-12-05. Status: **CONDITIONAL CANDIDATE; no dataset examples downloaded or inspected; no R20 protocol registered.** This audit was initiated after R19's MiniLM adequacy gate failed on explicit project-authored link phrases. No R19 input is reused for selection.
+Reviewed: 2026-12-05. Status: **PARKED — source authentication blocked; no dataset examples downloaded or inspected; no R20 protocol registered.** This audit was initiated after R19's MiniLM adequacy gate failed on explicit project-authored link phrases. No R19 input is reused for selection.
 
 ## Primary-source task evidence
 
@@ -10,7 +10,7 @@ Reviewed: 2026-12-05. Status: **CONDITIONAL CANDIDATE; no dataset examples downl
 
 ### Additional official-source retry (2026-12-05)
 
-The official data page was retried through direct `curl --http1.1 -I`, a live Firecrawl scrape, and the web-open service. Direct HTTP/1.1 returned `502 Bad Gateway`; Firecrawl returned `ERR_HTTP2_PROTOCOL_ERROR`; web-open reported the URL inaccessible. Exa again returned a cached rendering showing separate train/test columns but no underlying href. The organizer call for participation, dated 2010-02-17, is readable and explicitly names train/development/test sizes for the planned release and CC BY 3.0, while the final 2010 task paper reports the final 8,000 train / 2,717 test split. These primary sources authenticate the task and general license terms, not the current archive bytes, exact train-only endpoint, or embedded README. No examples or test material were accessed; no mirror substituted. The candidate remains conditional.
+The official data page was retried through direct `curl --http1.1 -I`, a live Firecrawl scrape, and the web-open service. Direct HTTP/1.1 returned `502 Bad Gateway`; Firecrawl returned `ERR_HTTP2_PROTOCOL_ERROR`; web-open reported the URL inaccessible. Exa again returned a cached rendering showing separate train/test columns but no underlying href. The organizer call for participation, dated 2010-02-17, is readable and explicitly names train/development/test sizes for the planned release and CC BY 3.0, while the final 2010 task paper reports the final 8,000 train / 2,717 test split. These primary sources authenticate the task and general license terms, not the current archive bytes, exact train-only endpoint, or embedded README. No examples or test material were accessed; no mirror substituted. The candidate is now parked after repeated failures across distinct retrieval routes. Reactivate only if the official endpoint/archive or a verifiable official archival capture exposes the train-only URL, embedded license and bytes. This is a source-access decision, not a task or architecture rejection.
 
 ## Candidate fit
 
@@ -40,4 +40,4 @@ This is primarily a bounded H1/H3 relation-classification study; it does not exe
 
 ## Decision
 
-SemEval-2010 Task 8 remains a plausible **conditional natural-text H1/H3 candidate**, but repeated searches and current direct retrieval have not authenticated the official train URL or archive bytes. The page's search cache proves only that separate train/test links are present, not where they lead. Do not reject the candidate on one transient outage, and do not advance it to data inspection on a cached third-party copy. Retry source-only retrieval on a later cycle; if persistent official provenance cannot be verified after distinct transport/archive routes, formally park it and choose another rights-cleared task. If verified, register leakage-aware grouped train-only split, H/T/D/C/U, baseline adequacy and full-path measurement before any example-level access. Overall goal remains active.
+SemEval-2010 Task 8 remains a plausible **parked natural-text H1/H3 candidate**, but repeated searches and current direct retrieval have not authenticated the official train URL or archive bytes. The page's search cache proves only that separate train/test links are present, not where they lead. Do not reject the candidate on one transient outage, and do not advance it to data inspection on a cached third-party copy. Retry source-only retrieval on a later cycle; if persistent official provenance cannot be verified after distinct transport/archive routes, formally park it and choose another rights-cleared task. If verified, register leakage-aware grouped train-only split, H/T/D/C/U, baseline adequacy and full-path measurement before any example-level access. Overall goal remains active.
