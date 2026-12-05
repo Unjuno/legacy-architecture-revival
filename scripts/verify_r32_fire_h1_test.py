@@ -87,7 +87,7 @@ def main():
  if trainfit['status']!='TRAIN_ONLY_H1_FIT_COMPLETE_TEST_NOT_RUN':raise SystemExit('test scope differs from frozen train fit')
  train,train_src=source_rows(a.train,'train',sm);devrows,dev_src=source_rows(a.dev,'dev',sm);test,test_src=source_rows(a.test,'test',sm);order=sorted({r['type'] for row in train for r in row['relations']})
  gt={group(row['tokens']) for row in train};gd={group(row['tokens']) for row in devrows};txt,y,g,ids=pairs(test,order)
- if ids!=[q['source_pair'] for q in archive['predictions']] or set(g.tolist())&set(gt.tolist()) or set(g.tolist())&set(gd.tolist()):raise SystemExit('pair identity or split group audit failed')
+ if ids!=[q['source_pair'] for q in archive['predictions']] or set(g.tolist())&gt or set(g.tolist())&gd:raise SystemExit('pair identity or split group audit failed')
  model=np.load(modelpath);X=lexical_matrix(txt);E=encode(txt,a.model_dir,mm);H=np.where(E@model['projection']>=0,1,-1).astype(np.int8);th=model['thresholds'];predA=(X.astype(np.float32)@model['proto_A'].T/np.sqrt(DIM)>=th[0]).astype(np.uint8);predB=(H.astype(np.float32)@model['proto_B'].T/np.sqrt(DIM)>=th[1]).astype(np.uint8)
  mean,ci,ncluster,draws=cluster_boot(y,predA,predB,g);saved=archive['H1_B_minus_A'];
  if mean!=saved['mean_difference'] or ci!=saved['ci95'] or ncluster!=saved['clusters'] or draws.tolist()!=saved['bootstrap_differences']:raise SystemExit('bootstrap result mismatch')
