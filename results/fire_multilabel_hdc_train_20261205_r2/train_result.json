@@ -34,15 +34,15 @@
   "encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
   "environment": {
     "cpu_model": "AMD EPYC 9V74 80-Core Processor",
-    "elapsed_capture_status": "APPROXIMATE_PROCESS_MONITOR_RECONSTRUCTION",
-    "elapsed_s": 1817.6,
+    "elapsed_capture_status": "NOT_SAVED_BY_RUNNER_FINAL_SUMMARY_EXCEPTION",
+    "elapsed_s": null,
     "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
     "python": "3.12.12"
   },
   "memory": {
     "model_archive_bytes": 14520209,
-    "peak_fit_rss_kib": 596816,
-    "peak_rss_capture_status": "APPROXIMATE_PEAK_FROM_PROCESS_MONITOR"
+    "peak_fit_rss_kib": null,
+    "peak_rss_capture_status": "NOT_SAVED_BY_RUNNER_FINAL_SUMMARY_EXCEPTION"
   },
   "model_manifest_sha256": "ec578f13bc202a9697f53b5bbf3fbd34510a0f4b18b5f2290ef6f6ce2328aa86",
   "models_sha256": "82141ed3eecca272890cf6faedeaff8aa96163a9cefb45037b703388b9d59f89",
@@ -61,7 +61,7 @@
     },
     "B_minus_A_micro_f1": 0.023808836912767545
   },
-  "recovery_note": "Recovered JSON after runner exited in its final summary expression. The encoder/model fit and OOF arrays had been fully serialized first. Independent replay passes. Timing and peak memory are approximate from process monitoring, not internal instrumentation.",
+  "recovery_note": "Recovered JSON after runner exited in its final summary expression. The encoder/model fit and OOF arrays had been fully serialized first. Independent replay passes. Runtime, stage timing, and peak memory were not saved and are not reported.",
   "relation_label_order": [
     "ActionBuy",
     "ActionMerge",
@@ -82,7 +82,8 @@
     "ValueChangeIncreaseby",
     "Valuein"
   ],
-  "runner_sha256": "2ab58686368fccefe04e22cfafc45ad4c98363f84646364b30054c8e3583a624",
+  "runner_sha256": "e38fa228f55d9e44556e9b963341d89b46a34e3fd591b21fd80e4be6b5a83fb1",
+  "runner_snapshot": "runner_at_run.py",
   "source": {
     "bytes": 5445985,
     "git_blob_sha1": "342d7f02b88a86657610bffc5f72e2c18b23b7e4",
@@ -98,16 +99,12 @@
   },
   "timing": {
     "batch_size": 32,
-    "encoder_s": 1600.0,
+    "encoder_s": null,
     "ort_threads": 1,
-    "session_init_s": 0.3,
-    "threadpool_info": [
-      {
-        "capture_status": "not_preserved_before_final_summary_exception"
-      }
-    ],
-    "timing_capture_status": "APPROXIMATE_PROCESS_MONITOR_RECONSTRUCTION",
-    "tokenization_s": 15.0
+    "session_init_s": null,
+    "threadpool_info": [],
+    "timing_capture_status": "NOT_SAVED_BY_RUNNER_FINAL_SUMMARY_EXCEPTION",
+    "tokenization_s": null
   },
   "train_class_positive_counts": {
     "ActionBuy": 219,

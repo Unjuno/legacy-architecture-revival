@@ -10,7 +10,7 @@ This supports a relative representation benefit for this fixed HDC mechanism and
 
 This is a public split, not a hidden blind test. The task assumes gold entities and scores all ordered pairs; it does not measure entity recognition or end-to-end relation extraction. Dev labels were not used; only sentence fingerprints were checked for overlap. The test was opened once, only for this frozen A/B H1 comparison. H2 and H3 are `NOT_RUN`.
 
-On this CPU host, test MiniLM tokenization took 1.15 s and encoding 342.83 s; total evaluator time was 359.88 s and peak RSS 594,340 KiB. These figures include only the measured test evaluation path, not offline training/knowledge extraction. Since B still requires MiniLM at inference, this does not test lightweight deployment or end-to-end efficiency.
+On this CPU host, test MiniLM tokenization took 1.15 s and encoding 342.83 s; total evaluator time was 359.88 s and peak RSS 594,340 KiB. These figures include only the measured test evaluation path, not offline training/knowledge extraction; train-path runtime/timing/RSS were not saved. Since B still requires MiniLM at inference, this does not test lightweight deployment or end-to-end efficiency.
 
 The test source SHA-256 was pinned before parsing. `independent_audit.json` independently reproduces all 13,653 gold/prediction rows, all 10,000 bootstrap draws, and the H1 decision. Runner and verifier, source manifests, model artifacts, and raw predictions are preserved. No test tuning is permitted.
 

@@ -1,0 +1,5 @@
+R2 runner exited after serializing models.npz, before writing train_result.json:
+
+TypeError: micro_f1() missing 1 required positional argument: 'p'
+
+Failure occurred in the final JSON expression when computing B_minus_A_micro_f1 via core.micro_f1(predB) and core.micro_f1(predA). The fit arrays were already saved. The corrected code was committed separately; recovered metrics were independently re-derived and then fully replayed by scripts/verify_r32_h1_train.py. No runtime or peak-memory value was preserved by the original runner.

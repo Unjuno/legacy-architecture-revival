@@ -6,7 +6,7 @@
 
 The 5-fold sentence-grouped OOF micro-F1 is 0.95% for A and 3.33% for B, a +2.38 percentage-point difference. At the frozen threshold both methods overpredict labels heavily (1,242,342 A and 237,626 B predictions against 5,928 positive targets), and exact-set accuracy is 0% for A and 35.77% for B. This train-only result indicates a representation signal for H1, but the absolute scores make it inadequate as a useful relation extractor.
 
-The first R2 process completed embedding, fitting, and serialization of all model and OOF arrays, then exited with a `TypeError` in the final JSON summary expression (`micro_f1` called without targets). The archived JSON was reconstructed from the saved arrays and train payload. The independent verifier recomputed the full encoder representation and all fitted quantities and passed. Internal per-stage timing was not serialized before the exception; approximate process-monitor timing and peak RSS are explicitly marked as such in `train_result.json`.
+The first R2 process completed embedding, fitting, and serialization of all model and OOF arrays, then exited with a `TypeError` in the final JSON summary expression (`micro_f1` called without targets). The archived JSON was reconstructed from the saved arrays and train payload. The independent verifier recomputed the full encoder representation and all fitted quantities and passed. Runtime, per-stage timing, and peak RSS were not saved by the failed process and are not reported. The exact runner source is retained in `runner_at_run.py`; the exception is retained in `fit_failure.txt`.
 
 ## Independent audit
 
