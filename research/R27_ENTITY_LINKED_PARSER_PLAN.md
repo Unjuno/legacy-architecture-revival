@@ -1,6 +1,6 @@
 # R27 gold-entity-linked parser variant
 
-Status: **candidate protocol, NOT_RUN**. This is a separate task variant from the raw-NL screen and must not be pooled with it. It is intended to isolate query-structure parsing under the benchmark paper's gold entity-linking condition.
+Status: **SUPERSEDED BEFORE MODEL FIT; NOT_RUN**. The candidate definition below used an incomplete interpretation of the linked fields. See the amendment at the end and the replacement [slot-annotated structure plan](R27_SLOT_ANNOTATED_STRUCTURE_PLAN.md). No outcomes may be pooled with the raw-NL screen.
 
 ## Source basis
 
@@ -29,3 +29,9 @@ Input is `nl_gold_linked` only, from the pinned official train member. Target is
 ## Decision
 
 This plan is NOT_RUN and cannot replace the failed raw-NL contextual H1 screen. First perform the train-only source-column/profile audit and a finite slot-alphabet adequacy check; if the literal value mappings cannot be parsed deterministically from the official linked field and target AST, reject this variant before modeling. The overall research goal remains active.
+
+## Amendment — source-field interpretation correction (2026-12-05)
+
+The initial `nl_gold_linked` interpretation above is incomplete. A train-only inspection of records shows that `nl_gold_linked` prefixes `[Class] = grounded-value` lines; `entities` contains `xN.Class.property:value = surface-form`; and `nl_bracketed` embeds `[xN.Class.property:value]` slots inline. Both `entities` and `nl_bracketed` encode the exact distinct WHERE-slot set in all 2,905 train rows when audited against two independent Cypher parsers (4,099 distinct slots, 4,140 condition occurrences; 41 repeats). See the correction at [`zograscope_linked_field_audit_20261205_r2`](../results/zograscope_linked_field_audit_20261205_r2/CORRECTION.md).
+
+The candidate defined above remains **NOT_RUN** and should not use `entities` as an input if the goal is to avoid directly supplying the exact target filter slots. A more defensible conditional task is `nl_bracketed` → value-stripped AST skeleton, where gold slot alignment is explicitly given and only remaining query structure is predicted. That is a separate, oracle-conditioned structure task, not full natural-language semantic parsing. It needs a new protocol and no outcomes may be pooled with the raw-NL runs.

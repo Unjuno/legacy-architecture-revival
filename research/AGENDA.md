@@ -260,3 +260,11 @@ Frozen DistilBERT `[CLS]` plus linear readout fails on three train-only grouped 
 ### R27 distinct gold-linked task variant (candidate only)
 
 The raw-NL skeleton classifier is a narrow task with no value recovery; its frozen DistilBERT `[CLS]` feature screen failed H1. The paper's §4 says evaluations assume perfect entity linking by passing gold entities, while its no-gold condition is separately reported (Table 5). A separate protocol proposes a train-only `nl_gold_linked` → full Cypher AST study, but it is **NOT_RUN** and distinct from raw-NL results. Pole graph terms remain unresolved, so no execution accuracy can be claimed. First audit linked-field/AST value alignment and freeze a task-supervised slot representation; never pool with previous results. See [candidate plan](R27_ENTITY_LINKED_PARSER_PLAN.md).
+
+### R27 source-field correction and scoped next task
+
+The first linked-field interpretation was wrong. Correct audit: `entities` holds typed variable/property/value mappings; `nl_bracketed` embeds those exact slots; `nl_gold_linked` prefixes class/value lines. Two independent Cypher parsers and the field audit agree on all 2,905 train rows and all 4,099 distinct AST slots. The earlier note that alignment was unverified is superseded. `entities` must not be supplied to a full semantic parser if it directly leaks WHERE targets. A distinct explicitly oracle-conditioned structure task may use `nl_bracketed` to predict value-stripped AST skeletons. See [r2 correction](../results/zograscope_linked_field_audit_20261205_r2/CORRECTION.md).
+
+### R27 source-field correction and scoped next task
+
+The first linked-field interpretation was wrong. Correct audit: `entities` holds typed variable/property/value mappings; `nl_bracketed` embeds those slots; `nl_gold_linked` prefixes class/value lines. Two independent Cypher parsers and the field audit agree on all 2,905 train rows and all 4,099 distinct AST slots. The earlier note that alignment was unverified is superseded. `entities` must not be supplied to a full semantic parser if it directly leaks WHERE targets. A distinct explicitly oracle-conditioned structure task may use `nl_bracketed` to predict value-stripped AST skeletons. See [r2 correction](../results/zograscope_linked_field_audit_20261205_r2/CORRECTION.md) and [protocol](R27_SLOT_ANNOTATED_STRUCTURE_PLAN.md).
