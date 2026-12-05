@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Train-only lexical event/state mechanics screen for R40; never opens valid/test."""
 from __future__ import annotations
-import hashlib,json
+import hashlib,json,sys
 from collections import Counter
 from pathlib import Path
-from experiments.babi_task03_h1_h2_h3.core import answer_story,fixture_check,parse_stories
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from experiments.babi_task03_h1_h2_h3.core import answer_story,fixture_check,parse_stories
 TRAIN=ROOT/'results/babi_task03_candidate_20261205_r1/source/qa3_train.txt'
 CORE=ROOT/'experiments/babi_task03_h1_h2_h3/core.py'
 TRAIN_SHA='3177a5aa6de0b6a0f83a341f0929c5a0db85239cffa615dcf6fd36bd28e10258'
