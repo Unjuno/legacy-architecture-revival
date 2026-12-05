@@ -2,7 +2,7 @@
 """Independent replay of R63 development H1 labels, predictions, metrics, and gate."""
 from __future__ import annotations
 import argparse,hashlib,json,re
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 import numpy as np
 REL=('contains','precedes','assigned_to','derived_from')

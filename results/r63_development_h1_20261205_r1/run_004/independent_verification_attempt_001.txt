@@ -1,0 +1,1 @@
+Verifier attempt 001 failed before any replay calculation with NameError: defaultdict was not imported in scripts/verify_r63_development_h1_v1.py. No score validation occurred in attempt 001. This tooling failure is preserved; see the corrected independent_verification.json from attempt 002.
