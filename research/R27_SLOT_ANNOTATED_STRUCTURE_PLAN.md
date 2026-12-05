@@ -50,3 +50,8 @@ This task variant can evaluate H1 and H3 separately under an explicit gold-slot 
 ## Outcome (appended after the frozen protocol)
 
 The three-seed H3 screen failed its registered noninferiority and speed gates. The paired WFA−MLP exact accuracy difference is −1.56 pp (query-group bootstrap 95% CI −3.03 to −0.10); the WFA-compatible linear readout is about 160–178× slower end-to-end in the recorded CPU path and has 232.8 MB of inference parameters vs 67.6 MB for MLP. The independent audit passes all fold and prediction checks. Audit correction history is in the [result archive](../results/zograscope_slot_structure_h3_20261205_r1/README.md); the authoritative audit fixes an initial speed-ratio direction error and bootstrap statistic mismatch. H1 and H2 are NOT_RUN; no historical cause is established. Do not retune these folds and claim confirmation. Continue with a distinct fresh-task mechanism comparison.
+
+
+## H1 contextual representation outcome (separate experiment)
+
+Frozen DistilBERT `[CLS]` on the same oracle-slot inputs fails its separately registered H1 threshold: mean B−A micro accuracy −51.67 pp; all three query-group bootstrap 95% intervals are below zero. Independent audit passes. Contextual extraction and input latency are recorded, but this model still contains attention and H2 is NOT_RUN. This does not alter the separate H3 FAIL or establish a general representation limitation. Validation is viewed and must not be reused for confirmatory tuning. See [H1 plan](R27_SLOT_ANNOTATED_H1_PLAN.md) and [result](../results/zograscope_slot_contextual_h1_20261205_r1/README.md).

@@ -40,7 +40,7 @@ def main():
     manifests=json.loads((a.run/'run_manifest.json').read_text());base_manifest=json.loads((a.baseline/'run_manifest.json').read_text());base_audit=json.loads((a.baseline/'independent_audit.json').read_text())
     if base_audit.get('status')!='PASS_INDEPENDENT_SLOT_SCREEN_AUDIT' or base_audit.get('H3_screen_decision')!='FAIL':raise SystemExit('BASELINE_AUDIT_MISMATCH')
     if manifests['source']['sha256']!=SOURCE_SHA or manifests['fold_file_sha256']!=sha(a.folds.read_bytes()) or base_manifest['fold_file_sha256']!=sha(a.folds.read_bytes()):raise SystemExit('RUN_MANIFEST_MISMATCH')
-    groups_by_seed={};fold_audit=[];metrics=[];all_ok=True;rng=random.Random(20261205);boot=[]
+    groups_by_seed={};fold_audit=[];metrics=[];time_metrics=[];all_ok=True;rng=random.Random(20261205);boot=[]
     for f in folds['seeds']:
         seed=f['seed'];tr=set(f['train_row_ids']);va=set(f['validation_row_ids']);allids=set(idx)
         tq={rows[idx[x]]['mr'] for x in tr};vq={rows[idx[x]]['mr'] for x in va};ti={rows[idx[x]]['nl_bracketed'] for x in tr};vi={rows[idx[x]]['nl_bracketed'] for x in va}
@@ -64,8 +64,10 @@ def main():
         metrics.append({'seed':seed,'rows':len(recs),'eligible_classes':len(classes),'lexical_micro':float(np.mean(lex)),'contextual_micro':float(np.mean(ctx)),'lexical_macro':macro_lex,'contextual_macro':macro_ctx,'prediction_mismatches':predbad,'audit_status':'PASS' if len(recs)==len(va) and predbad==0 else 'FAIL'});all_ok &= len(recs)==len(va) and predbad==0
         ts=timings[seed];validids=set(f['validation_row_ids']);time_ok=len(ts)==30 and all(x['row_id'] in validids and x['latency_ms']>0 and x['prediction_matches_cached_batch'] for x in ts) and len({x['row_id'] for x in ts})==30
         all_ok &= time_ok
+        lat=np.asarray([x['latency_ms'] for x in ts],dtype=np.float64)
+        time_metrics.append({'seed':seed,'timed_rows':len(ts),'p50_ms':float(np.percentile(lat,50)),'p95_ms':float(np.percentile(lat,95)),'p99_ms':float(np.percentile(lat,99)),'prediction_checks_match':time_ok,'status':'PASS' if time_ok else 'FAIL'})
     mean_delta=float(np.mean([x['delta_contextual_minus_lexical'] for x in boot]));h1='NOT_DECIDED_AUDIT_FAIL' if not all_ok else ('PASS_TRAIN_ONLY_SCREEN' if mean_delta>=.03 and all(x['ci95'][0]>0 for x in boot) else 'FAIL_FROZEN_CLS_CANDIDATE')
-    out={'status':'PASS_INDEPENDENT_SLOT_H1_AUDIT' if all_ok else 'FAIL_INDEPENDENT_SLOT_H1_AUDIT','source_sha256':sha(raw),'fold_sha256':sha(a.folds.read_bytes()),'model_artifacts':ART,'folds':fold_audit,'seed_metrics':metrics,'paired_query_group_bootstrap':boot,'mean_seed_delta':mean_delta,'h1_screen_decision':h1,'bootstrap_seed':20261205,'bootstrap_resamples_per_seed':10000,'validation_previously_viewed_by_h3':True,'H2':'NOT_RUN','H3':'SEPARATE_R27_H3_FAIL'}
+    out={'status':'PASS_INDEPENDENT_SLOT_H1_AUDIT' if all_ok else 'FAIL_INDEPENDENT_SLOT_H1_AUDIT','source_sha256':sha(raw),'fold_sha256':sha(a.folds.read_bytes()),'model_artifacts':ART,'folds':fold_audit,'seed_metrics':metrics,'paired_query_group_bootstrap':boot,'mean_seed_delta':mean_delta,'batch1_contextual_full_path_latency':time_metrics,'h1_screen_decision':h1,'bootstrap_seed':20261205,'bootstrap_resamples_per_seed':10000,'validation_previously_viewed_by_h3':True,'H2':'NOT_RUN','H3':'SEPARATE_R27_H3_FAIL'}
     a.audit.parent.mkdir(parents=True,exist_ok=True);a.audit.write_text(json.dumps(out,indent=2,sort_keys=True)+'\n');print(json.dumps(out,indent=2));return 0 if all_ok else 1
 
 if __name__=='__main__':raise SystemExit(main())

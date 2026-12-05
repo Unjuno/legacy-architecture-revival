@@ -1,6 +1,6 @@
 # R27 slot-annotated contextual representation H1 screen
 
-Status: **frozen train-only exploratory follow-up; NOT_RUN**. The output labels and this validation split have been viewed in the completed R27 H3 screen. This is not a blind confirmation and must not be described as such.
+Status: **frozen train-only exploratory follow-up; H1 FAIL for this CLS candidate, independent audit PASS**. The output labels and this validation split had already been viewed in R27 H3. This is not a blind confirmation and must not be described as such.
 
 ## Scope and inherited condition
 
@@ -25,3 +25,8 @@ Implement a separate verifier that reads the pinned train CSV, frozen folds and 
 ## Interpretation boundary
 
 H1 concerns representation under a fixed light readout. It does not imply H2 transfer or H3 superiority. Since this validation split was used by H3, even a PASS remains exploratory. Continue with a fresh preregistered task for confirmation. Keep the overall research goal ACTIVE.
+
+
+## Outcome (appended after the frozen protocol)
+
+The independent audit passes, but the frozen H1 candidate fails decisively. Mean contextual-minus-lexical micro accuracy is −51.67 pp; seed-specific paired query-group 95% CIs are all below zero (−57.63 to −48.76 pp; −57.63 to −48.31 pp; −53.37 to −44.55 pp). The 268 MB DistilBERT checkpoint adds 154.89 s of offline extraction across the 2,905 source rows; measured single-row contextual input-path p50 is 48.58–50.89 ms. This fails H1 for fixed CLS features only; it is not an H2 result because serving still requires an attention-based transformer. See the [full report](../results/zograscope_slot_contextual_h1_20261205_r1/README.md). H3 remains a separate FAIL for the WFA-compatible linear mechanism versus MLP. The viewed folds are closed to tuning-as-confirmation.
