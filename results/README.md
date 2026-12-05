@@ -4,6 +4,9 @@
 - [R60 FLDx2 safe-Horn scope feasibility](fldx2_horn_scope_20261205_r1/README.md): train-only scope gate FAIL at 613/99,998 rows; independent Pratt-parser audit PASS; no validation/test or model access.
 # Evidence register
 
+| [R63 H1 development data and pre-score audit](r63_development_h1_20261205_r1/README.md) | 4,800 project-authored development clusters; 38,400 facts; independent entity/template/closure audit | **PASS_DEVELOPMENT_V1_AUDIT**: 100 per schema × orientation cell, 4,800 TRUE / 4,800 UNKNOWN, 0 mismatches; rule/query parser preflight 100% | H1 not scored yet; no model/efficiency result; confirmation closed. Initial verifier cell-count bug is retained; verification v2 and the later v3 entity-overlap audit pass. |
+
+
 | [R63 controlled text-to-graph train feasibility attempt 005](r63_train_feasibility_20261205_r5/README.md) | Project-authored train-only corpus; 12,000 clusters; complete independent closure/render/role/schema/template audit | **PASS_TRAIN_V5_AUDIT**: 96,000 facts, balanced relation direction, all eight rule templates 31–32 times in every schema × orientation cell, zero audit errors | Data-integrity result only; no model/H1/H2/H3, development/confirmation, runtime or efficiency result. Attempts 001–004 remain preserved failed/partial audits; one primary semantic reviewer only. |
 
 | [R63 controlled text-to-graph train feasibility attempt 004](r63_train_feasibility_20261205_r4/README.md) | Project-authored train-only corpus; full-closure row audit passes but factorial cross-tab fails | **FAIL_TEMPLATE_CROSSING**: all eight rule templates are used globally, yet rule-template identity is fixed by orientation within schema | Preserve; no model fitted. Attempt 005 corrects the schema × orientation crossing.
