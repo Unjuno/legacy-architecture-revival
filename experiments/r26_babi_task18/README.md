@@ -15,3 +15,21 @@ python scripts/verify_r26_babi_task18_train_v2.py \
 ```
 
 The first implementation uses BFS to reconstruct the generator's shortest two-edge relation. The independent verifier uses direct one-edge/two-edge reachability with a separately written parser. Results store only world/query IDs, labels, predictions and support-line references; no sentence text is serialized. The test stays unopened until an H3 protocol and confirmatory runner are committed.
+
+## R-GCN adequacy preregistration
+
+The prefix-aware train audit now independently passes 10,000/10,000 rows; it is a mechanics/oracle check only. The next stage is frozen in [R26 H3 plan](../../research/R26_BABI_TASK18_H3_PLAN.md): three two-layer attention-free R-GCNs trained on disjoint story groups (80% fit, 10% early stop, 10% score), with a fixed 95% mean / 90% per-seed adequacy gate. The runner reads the Task 18 train member only. Its independent verifier rebuilds train features and replays all saved score predictions. This screen cannot access the official test and does not itself establish H3.
+
+After the protocol and scripts are committed at a clean commit, reproduce with:
+
+```bash
+python experiments/r26_babi_task18/rgcn_adequacy.py \
+  --run results/babi_task18_rgcn_adequacy_20261205_r1 <REGISTERED_COMMIT>
+python scripts/verify_r26_babi_task18_rgcn.py \
+  --archive data/third_party/babi_v1.2/tasks_1-20_v1-2.tar.gz \
+  --run results/babi_task18_rgcn_adequacy_20261205_r1
+```
+
+The score holdout is viewed once by this fixed protocol. Preserve the full archive whether it passes or fails; do not tune on it. Only a pass plus a separately committed H3 protocol and resource-measurement harness can justify opening the official test.
+
+Runtime: Python 3.12.14, CPU PyTorch 2.6.0 and NumPy 2.5.5; see [`requirements-lock.txt`](requirements-lock.txt). This environment already exists as `.venv-r7` in the research workspace; no paid API or external compute is used.
