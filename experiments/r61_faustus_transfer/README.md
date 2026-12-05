@@ -49,3 +49,33 @@ H2 uses the pinned R18 `requirements-lock.txt` environment and exact model revis
 
 
 The first H2 attempt stopped on a reporting-code `NameError` after feature extraction and initial model fitting; it produced no metrics. It is archived as `results/r61_faustus_transfer_20261205_r1/h2_dev_attempt_001/`. The corrected runner records soft-label fit time and writes an integrity-bound feature cache outside the repository so an interrupted fit can resume without repeating MiniLM extraction.
+
+## Confirmation scorers (frozen before data generation)
+
+The audited development gate authorizes H1/H3 only; H2 is false. H2's sparse student is not advanced. The H1 scorer uses template ID 8 for exact-cue A, the three frozen train-fitted MiniLM relation heads for B, and gold typed edges for O. H3 has isolated batch-one workers for `classical` and `rgcn`, plus a fixed seed-cluster analysis script and independent prediction verifiers. See the confirmation lock in `research/R61_FAUSTUS_R18_LIGHTWEIGHT_TRANSFER_PLAN.md`.
+
+After committing all scorer/verifier code and `results/r61_faustus_transfer_20261205_r1/dev_gate.json`, generate confirmation once:
+
+```bash
+python experiments/r61_faustus_transfer/generate_data.py \
+  --stage confirmation \
+  --out results/r61_faustus_transfer_20261205_r1/data \
+  --dev-gate results/r61_faustus_transfer_20261205_r1/dev_gate.json
+python scripts/verify_r61_data.py \
+  --input-dir results/r61_faustus_transfer_20261205_r1/data \
+  --stage confirmation \
+  --output results/r61_faustus_transfer_20261205_r1/data_audit_confirmation.json
+```
+
+Commit the sealed data and audit before scoring. Use the resulting commit hash for both runners. `h1_confirm.py` runs in `/tmp/legacy_r18_venv`; H3 workers and analysis use `.venv-r7` / system Python as needed. H3 worker command pattern:
+
+```bash
+.venv-r7/bin/python experiments/r61_faustus_transfer/h3_confirm.py \
+  --method classical --data-dir results/r61_faustus_transfer_20261205_r1/data \
+  --checkpoints results/r61_faustus_transfer_20261205_r1/h3_dev_attempt_001 \
+  --gate results/r61_faustus_transfer_20261205_r1/dev_gate.json \
+  --out results/r61_faustus_transfer_20261205_r1/h3_confirmation/classical \
+  --registered-commit <SEALED_DATA_COMMIT>
+```
+
+Run the same command with `--method rgcn` and a separate output path. Analyze raw timing rows only with `scripts/analyze_r61_h3_confirmation.py`; verify predictions using the registered independent verifier scripts. Do not tune after seeing confirmation outcomes.

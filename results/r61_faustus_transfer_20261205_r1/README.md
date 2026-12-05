@@ -22,3 +22,7 @@ See [R61 protocol](../../research/R61_FAUSTUS_R18_LIGHTWEIGHT_TRANSFER_PLAN.md) 
 - **H3 adequacy PASS:** R-GCN is 100% for all three seeds and passes the frozen early-stop conditions. This does not establish classical efficiency; confirmation accuracy and full-path runtime/RSS are NOT_RUN.
 
 The next action is to commit separate H1/H3 confirmation scorers and the full-path timing/statistical protocol before generating the 2,000-story confirmation split.
+
+## Confirmation gate
+
+The frozen development gate is [`dev_gate.json`](dev_gate.json): **H1=true, H2=false, H3=true**. H1/H3 confirmation is allowed only after scorer code was fixed and committed; H2 is excluded. At this point no confirmation file has been created. The protocol addendum fixes both scorers, 100 warm-up queries, three timing passes, per-query timing boundaries, byte/RSS measurement, bootstrap statistic and seeds. See `research/R61_FAUSTUS_R18_LIGHTWEIGHT_TRANSFER_PLAN.md`.
