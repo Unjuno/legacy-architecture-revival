@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/legacy-architecture-revival/scripts/verify_r64_h1_v1.py", line 95, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/legacy-architecture-revival/scripts/verify_r64_h1_v1.py", line 78, in main
+    oq=rec['systems']['O']['gold']['answers'];rule=b.parse_rule(row['rule']['text'],rp);qs=[b.parse_query(q['text'],qp) for q in row['queries']];og=b.execute([(f['relation'],f['source'],f['target']) for f in row['facts']],rule,qs)
+       ~~~~~~~~~~~~~~^^^^^
+KeyError: 'O'
