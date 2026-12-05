@@ -1,0 +1,57 @@
+# R63 development H1 and readiness preregistration
+
+Registered: 2026-12-05, before any development corpus is generated or scored. Status: **FROZEN FOR DEVELOPMENT GENERATION** after this change is committed. This authorizes only development data generation and H1/readiness evaluation. Confirmation data remain closed.
+
+## Question and claim boundary
+
+Test H1 for this controlled task: with the same fixed one-step typed relation-composition executor, do frozen MiniLM sentence features and train-fitted linear heads improve exact relation-and-direction extraction over a frozen cue parser? Also compare a train-fitted sparse lexical model and a gold-structure diagnostic. This does not test H2, H3, a general architecture-family advantage, open-domain semantics, or historical causation.
+
+## Data boundary and design
+
+- Training source: only `results/r63_train_feasibility_20261205_r5/train.jsonl`; SHA-256 `056f0981de9c74792155abf47020761015b8acf2e9109a97c41c697adfcbd777`.
+- Development: generate exactly 4,800 graph clusters, seed `6304`, independent from the approved train seed `6306`. No confirmation output is written.
+- Templates: development lineage IDs 8–11 only for fact, rule, and query surfaces. Train lineage IDs 0–7 may not occur. Confirmation IDs 12–15 remain unused. Fact, rule, and query template IDs are assigned independently of each other and of rule schema.
+- Factorial cells: each of the 24 ordered schemas × 2 path orientations has exactly 100 clusters. Each row has eight facts and paired TRUE/UNKNOWN questions. Target: 38,400 fact sentences, 4,800 TRUE and 4,800 UNKNOWN queries.
+- Entities and graph RNG derive only from the development seed namespace. No train examples, entity IDs, or graph IDs are reused.
+- The current manifest/generator are frozen for this development build. Any semantic or generator correction requires a new version, new seed, and replacement preregistration before scoring.
+
+## Systems frozen before scoring
+
+1. **A — train-only cue parser:** use only train facts to create a relation-cue dictionary. Replace exact entity IDs by `ENT`, lowercase, retain alphabetic tokens, and lemmatize only by the fixed suffix map (`ies→y`, `ing` removal, `ed` removal, terminal `s` removal). Exclude a fixed stopword list (`a, an, the, in, on, at, of, for, as, by, to, from, and, or, is, are, was, were, be, been, being, this, that, it, its, with, within, according, record, records, table, data, entry, entries, relation, event, item, object, unit, artifact, result, output, source, ent`). Map a remaining cue to the relation with the greatest train-template occurrence count; discard ties. At inference, choose the relation with the greatest summed cue count; ties or no cues abstain and count wrong. Direction is the first/second entity order rule induced from training text by comparing exact source and target mention offsets, using majority vote; ties abstain. No development text may alter either dictionary.
+2. **F — sparse supervised baseline:** word and character TF-IDF features over the sentence after replacing the two entity strings, in order of mention, with `[E1]`/`[E2]`; train one multinomial logistic regression for the four relations and one binary logistic regression for whether source is the first mentioned entity. Fixed settings: word analyzer 1–2 grams, character analyzer `char` 2–5 grams, concatenate then L2-normalize the feature vectors, `C=1.0`, `max_iter=2000`, `class_weight=None`, `solver=lbfgs`, seeds 11/23/37.
+3. **B — contextual representation:** cached local `all-MiniLM-L6-v2` CPU ONNX asset, revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`, quantized AVX2 asset SHA-256 `b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21`, tokenizer SHA-256 `be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037`. Replace the two entity strings in order of mention with `[E1]`/`[E2]`; tokenize with the pinned tokenizer, truncate at 128 tokens, and use attention-mask mean-pooled final hidden states. Train labels use exact text offsets to mark whether the gold source is first or second. Fit separate L2 logistic heads for relation and source-first orientation. Fixed `C=1.0`, `max_iter=2000`, `solver=lbfgs`, seeds 11/23/37. Encoder frozen, no fine-tuning, no external service.
+4. **O — diagnostic:** gold relations and ordered endpoints supplied to the same executor; this is not a practical system or representation.
+
+A and F are implementation baselines for this registered task. If the frozen A implementation is defective, preserve its result and report the defect; do not repair it after viewing development outcomes. Any correction requires a new preregistration and fresh development generation.
+
+## Parsing and execution boundary
+
+Fact input is the complete fact sentence with exactly two known entity IDs. Each system must return relation and source-first/source-second orientation. Entity surface extraction uses a shared exact-ID matcher; its cost is included in serving-path time. The query and rule parsers are shared deterministic parsers over the explicit relation labels and ordered entity IDs in their controlled templates; their errors and costs are separately recorded and included. Every predicted edge is passed to the same one-step join executor that applies the single listed rule to the predicted fact graph. Exact query answers, edge exact-match, relation macro-F1, orientation accuracy, and query/rule parse accuracy are reported.
+
+## Training and evaluation procedure
+
+- Fit each learned head with three fixed seeds: 11, 23, and 37. No hyperparameter selection on development data.
+- Development is scored once after generator/verifier audit passes. Grouping unit for all uncertainty estimates is graph cluster; paired system differences use identical clusters.
+- Report per-seed metrics, equal-weight mean across seeds, and 10,000-resample paired graph-cluster bootstrap 95% percentile intervals for B−A final-answer accuracy. Also report intervals for B−F and B−O, without changing the primary comparison.
+- Do not filter examples after scoring. If pre-score integrity audit fails, archive the failed development build and stop model scoring; fix only in a new version/seed/preregistration.
+
+## Frozen gates
+
+- **Development data gate:** exactly 4,800 rows; 100 per schema-orientation cell; zero train template IDs; all eight approved train IDs used and excluded from dev; all four development IDs used for every template family; both labels 4,800 each; independent full-row renderer/closure verification; zero errors; required relation × role × direction counts reported.
+- **Model readiness:** O must be 100% exact. A must be below 90% exact answer accuracy; otherwise H1 is `NOT_RUN` because the registered room-for-improvement gate is not met. Any learned comparator below 90% mean answer accuracy is inadequate for a later H2/H3 plan.
+- **H1 PASS:** B−A ≥3 percentage points, primary paired cluster-bootstrap 95% lower bound >0, B edge macro-F1 ≥0.85 and B answer accuracy ≥0.90, with O=100%.
+- **H1 FAIL:** if adequate O=100%, but B−A is <3 pp, its interval is wholly ≤0, or B misses the registered edge/answer floor. Otherwise `UNCERTAIN`. A readiness miss is `NOT_RUN`, not H1 failure.
+- There is no H2/H3 or confirmation criterion in this phase. They require separate pre-data preregistrations after reviewing development results.
+
+## Runtime and environment reporting
+
+The development set is not a speed confirmation. Record feature extraction, classification, graph construction, query/rule parsing, execution, and decode as separate components and as complete raw-text-to-answer path. Use CPU only, at most three threads/process, batch size 1 for serving, report p50/p95 latency, throughput, model/artifact bytes, process peak RSS, backend/software versions, CPU model/governor and numeric precision. Distinguish offline corpus encoding/training from serving. Energy is `NOT_MEASURED` absent a physical meter. Do not claim speedup from framework comparison in this H1 phase.
+
+## Controls and limitations
+
+- The semantics are stipulated by a generated formal task, including odd cross-relation composition axioms.
+- MiniLM pretraining overlap with common vocabulary is unknown; no benchmark examples are sourced externally.
+- Four held-out template IDs per family provide limited paraphrase diversity and do not establish broad language generalization.
+- A's lexical dictionary is intentionally a simple classical extraction control; its result is task-specific.
+- Independent human review agreement is unavailable; retain that limitation.
+- Preserve all generated data, raw predictions, model artifacts/configuration, environment, hashes, analysis code and failures in a new immutable `results/r63_development_h1_20261205_r1/` archive.

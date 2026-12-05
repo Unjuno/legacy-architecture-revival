@@ -1,6 +1,14 @@
+
+
 - [R61 FAUSTUS-style relation transfer](r61_faustus_transfer_20261205_r1/README.md): fresh synthetic data audit PASS; H2 attempt 001 invalid implementation/no metrics; corrected development runner in progress; H1/H2/H3 and confirmation NOT_ADJUDICATED.
 - [R60 FLDx2 safe-Horn scope feasibility](fldx2_horn_scope_20261205_r1/README.md): train-only scope gate FAIL at 613/99,998 rows; independent Pratt-parser audit PASS; no validation/test or model access.
 # Evidence register
+
+| [R63 controlled text-to-graph train feasibility attempt 005](r63_train_feasibility_20261205_r5/README.md) | Project-authored train-only corpus; 12,000 clusters; complete independent closure/render/role/schema/template audit | **PASS_TRAIN_V5_AUDIT**: 96,000 facts, balanced relation direction, all eight rule templates 31–32 times in every schema × orientation cell, zero audit errors | Data-integrity result only; no model/H1/H2/H3, development/confirmation, runtime or efficiency result. Attempts 001–004 remain preserved failed/partial audits; one primary semantic reviewer only. |
+
+| [R63 controlled text-to-graph train feasibility attempt 004](r63_train_feasibility_20261205_r4/README.md) | Project-authored train-only corpus; full-closure row audit passes but factorial cross-tab fails | **FAIL_TEMPLATE_CROSSING**: all eight rule templates are used globally, yet rule-template identity is fixed by orientation within schema | Preserve; no model fitted. Attempt 005 corrects the schema × orientation crossing.
+
+| [R63 controlled text-to-graph train feasibility attempt 003](r63_train_feasibility_20261205_r3/README.md) | Project-authored train-only synthetic corpus; 12,000 clusters; independent row closure/render/coverage audit | **INITIAL ROW/CLOSURE PASS; FULL TEMPLATE-CROSSING GATE FAIL**: later cross-tab found only four of eight rule templates and schema confounding; no model was fit | Preserve unchanged as an audit correction. Superseded for training by attempt 005; no H1/H2/H3 result. |
 
 | [R59 FLDx2 train preflight](fldx2_train_preflight_20261205_r1/README.md) | Pinned author train shard only; 100,000 rows; two preview-matching rows excluded; validation/test unopened | **PREFLIGHT_FAIL; INDEPENDENT_AUDIT_PASS**: 5,776 bounded propositional rows vs 10,000 frozen minimum; null/delimiter/proof-list/fact-ID criteria all pass | Rejects the narrow R59 subset only. No model, prediction, H1/H2/H3, runtime, or historical-cause result. See [frozen protocol](../research/R59_FLDX2_TRAIN_PREFLIGHT_PLAN.md).
 
