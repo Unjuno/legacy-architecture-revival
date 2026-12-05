@@ -88,6 +88,7 @@ The result is consistent with a representation bottleneck in this particular HDC
 - [Marker passing synthetic pilots](results/marker_passing_pilot/README.md): non-confirmatory traversal mechanics and search diagnostics.
 - [FAUSTUS implementation specification](research/R1_FAUSTUS_IMPLEMENTATION_SPEC.md): source-transcribed mechanics and implementation limits.
 - [R19 FAUSTUS MiniLM H1 plan](research/R19_FAUSTUS_MINILM_H1_PLAN.md): newly preregistered, fresh generated eight-link-label representation study; validation adequacy and independent audit gate must pass before test generation. Synthetic H1 only; H2/H3 are not tested.
+
 - [Partial path recognizer](experiments/faustus_minimal/README.md): 1989 Figure 8/Table 2/3 recognition and collision-proposal fixtures.
 - [Partial agenda policy](experiments/faustus_minimal/AGENDA.md): caller-parameterized selection rules and limits.
 - [Agenda mechanics plans](research/R1_AGENDA_WIRING_PLAN.md): candidate grouping, state visibility, terminal draining and partial-agenda limits.
@@ -160,6 +161,10 @@ The [RETE/TREAT scale and locality sweep](results/rete_treat_update_sweep_202612
 ## R18 MiniLM relation representation result
 
 The independently audited R18 blind test passes **H1 on a project-generated synthetic relation task**: MiniLM embeddings plus a linear head yield 99.50% mean answer accuracy over three seeds, versus 56.60% for the frozen exact-cue parser, with +42.90 percentage-point difference (10-seed-cluster 95% CI +41.78 to +43.90) and 100% gold-oracle accuracy. The audit independently replayed embeddings, refit all heads, recomputed 1,000 test stories / 2,000 query answers, and found zero mismatches. This does not demonstrate complete-system efficiency: offline CPU embedding took 599 s for train facts and 149 s for test facts, and no matched teacher or lightweight neural baseline was evaluated. H2, H3, real-text generalization, and historical causes remain untested. See the [full report](results/r18_minilm_h1_20261204_r1/README.md), frozen [plan](research/R18_MINILM_RELATION_REPRESENTATION_PLAN.md), and raw [result register](results/README.md). The overall research goal remains active; next is a rights-cleared natural-text study with strong and lightweight baselines and full-path accounting.
+
+## R19 FAUSTUS validation result
+
+R19's independent validation audit passes with zero mismatches, but its frozen candidate gate fails: broad lexical rules score 100% on relation labels and graph targets, sparse TF-IDF reaches 87.5%/87.4%, and MiniLM reaches 68.6%/67.4%. MiniLM maps all filler relations to constraint and all identity relations to distinctness; positive graph-query accuracy is 2.2%. The test split was never generated, so confirmatory H1 is **NOT_RUN**. This rejects this candidate/task pairing at validation, not the fixed execution mechanism or the overall objective. See the [full result archive](results/faustus_r19_minilm_h1_20261205_r1/README.md). The overall research goal remains active.
 
 ## Current next study
 

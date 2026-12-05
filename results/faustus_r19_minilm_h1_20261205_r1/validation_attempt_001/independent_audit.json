@@ -1,0 +1,145 @@
+{
+  "analysis": {
+    "candidate_adequacy_gate_recomputed": false
+  },
+  "claim_boundary": [
+    "project-generated synthetic R19 task only",
+    "partial Figure-8 recognizer and Table-3 proposer only",
+    "H2/H3 not tested",
+    "no complete efficiency result",
+    "no historical-cause claim"
+  ],
+  "decision": "FAIL_R19_VALIDATION_ADEQUACY",
+  "embedding_replay": {
+    "atol": 1e-06,
+    "evaluation_rows": 4860,
+    "relation_rows": 800,
+    "rtol": 1e-05,
+    "train_rows": 1600,
+    "validation_rows": 800
+  },
+  "errors": [],
+  "independent_audit": "PASS",
+  "max_rss_kib": 401884,
+  "model_refit": [
+    {
+      "converged": true,
+      "n_iter": 41,
+      "selected_C": 10.0,
+      "system": "B_17",
+      "validation_macro_f1": 0.6126138319175223
+    },
+    {
+      "converged": true,
+      "n_iter": 11,
+      "selected_C": 0.1,
+      "system": "F_17",
+      "validation_macro_f1": 0.8333333333333333
+    },
+    {
+      "converged": true,
+      "n_iter": 41,
+      "selected_C": 10.0,
+      "system": "B_23",
+      "validation_macro_f1": 0.6126138319175223
+    },
+    {
+      "converged": true,
+      "n_iter": 11,
+      "selected_C": 0.1,
+      "system": "F_23",
+      "validation_macro_f1": 0.8333333333333333
+    },
+    {
+      "converged": true,
+      "n_iter": 41,
+      "selected_C": 10.0,
+      "system": "B_41",
+      "validation_macro_f1": 0.6126138319175223
+    },
+    {
+      "converged": true,
+      "n_iter": 11,
+      "selected_C": 0.1,
+      "system": "F_41",
+      "validation_macro_f1": 0.8333333333333333
+    }
+  ],
+  "n_facts": 4860,
+  "n_queries": 405,
+  "n_relation_items": 800,
+  "prediction_mismatches": 0,
+  "protocol": "R19 FAUSTUS MiniLM H1",
+  "provenance": {
+    "code_sha256": {
+      "engine_source": "c1fd5e3802f1752651b1f85ee18afe39bf85af83ec3a4ac300103019e61a1a2e",
+      "generator": "16be8cd887e08b0bf7fcb93fbc23f4bfc30b1e27593ea8cc6b1e4ac1dd839a49",
+      "runner": "d11de77e4c44972790abd8c60ed785afa3236a7011071b61862c55af275b3749",
+      "task_source": "ed4551d13d577c7ee15a49b0ca021b4a7b6b4e2ced8549ca6bea41123d627752",
+      "verifier": "756f7c4b9067310b7432e36cd0ee4439ac781df4241ccdb94a401db9517f78aa"
+    },
+    "data_manifest_sha256": "9f30463434934ff3b9520b0f27ea2fac7b713d5e52cdd429a316a23478c9b32a",
+    "evaluation_input_sha256": "27ec808dd46d1b6f89af8eaf397629f0b1132015b44cb7bf488bcbcccae3ad30",
+    "features_sha256": "a18dba9badefe973b31a03bd3440ee2d586bd1bf2d0e84628f3cea041ddf4cf4",
+    "metrics_sha256": "85f0b26f418b11e1e40d3269eaa191ea9b49b94bba134bd964cf2ce904a18a32",
+    "model_manifest_sha256": "ec578f13bc202a9697f53b5bbf3fbd34510a0f4b18b5f2290ef6f6ce2328aa86",
+    "predictions_sha256": "a27a3255503f2859e7be58dea2052ca955a0344548597f3abab35d0343469918",
+    "relation_evaluation_input_sha256": "ed1eba906e2721d8512413f848178f32b6668d295630ef7a7a99401bc16af388",
+    "relation_predictions_sha256": "6c4c625cf8a905eec616208437dda7f3bdc198ef0e2b39284821edc05c93f47f",
+    "template_manifest_sha256": "3c9904afd6eb3046360b0ff93533300792856d2600add4631968f86214118de5",
+    "train_validation_sha256": "ed1eba906e2721d8512413f848178f32b6668d295630ef7a7a99401bc16af388"
+  },
+  "relation_metrics": {
+    "A": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "micro_f1": 1.0
+    },
+    "B_17": {
+      "accuracy": 0.68625,
+      "macro_f1": 0.6126138319175223,
+      "micro_f1": 0.68625
+    },
+    "B_23": {
+      "accuracy": 0.68625,
+      "macro_f1": 0.6126138319175223,
+      "micro_f1": 0.68625
+    },
+    "B_41": {
+      "accuracy": 0.68625,
+      "macro_f1": 0.6126138319175223,
+      "micro_f1": 0.68625
+    },
+    "F_17": {
+      "accuracy": 0.875,
+      "macro_f1": 0.8333333333333333,
+      "micro_f1": 0.875
+    },
+    "F_23": {
+      "accuracy": 0.875,
+      "macro_f1": 0.8333333333333333,
+      "micro_f1": 0.875
+    },
+    "F_41": {
+      "accuracy": 0.875,
+      "macro_f1": 0.8333333333333333,
+      "micro_f1": 0.875
+    },
+    "O": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "micro_f1": 1.0
+    }
+  },
+  "split": "validation",
+  "target_accuracy": {
+    "A": 1.0,
+    "B_17": 0.674074074074074,
+    "B_23": 0.674074074074074,
+    "B_41": 0.674074074074074,
+    "F_17": 0.8740740740740741,
+    "F_23": 0.8740740740740741,
+    "F_41": 0.8740740740740741,
+    "O": 1.0
+  }
+}
