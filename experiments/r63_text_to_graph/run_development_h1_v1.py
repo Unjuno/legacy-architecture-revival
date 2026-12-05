@@ -239,13 +239,13 @@ def main():
   tf=time.perf_counter();tr=collect_facts(train);dv=collect_facts(dev);prep_seconds=time.perf_counter()-tf
   tr_text=[x['marked'] for x in tr];dv_text=[x['marked'] for x in dv]
   yrel=np.array([x['relation'] for x in tr]);ydir=np.array([x['source_first'] for x in tr],dtype=bool)
-  cue,direction,cue_meta=cue_fit(train,manifest)
+  cue,direction,cue_meta=cue_fit(train,manifest);model_paths=[]
   cuepath=out/'models'/'cue_parser.json';cuepath.parent.mkdir(parents=True,exist_ok=True)
   if cuepath.exists():raise FileExistsError(cuepath)
   cuepath.write_text(json.dumps(cue_meta,indent=2,sort_keys=True)+'\n');model_paths.append({'path':str(cuepath.relative_to(out)),'bytes':cuepath.stat().st_size,'sha256':sha(cuepath)})
   Xf,Df,wv,cv,sparse_seconds=sparse_features(tr_text,dv_text)
   Xt,dt,session,tokenizer=embed(tr_text+dv_text,a.model_dir,batch_size=32,thread_count=3);Xb=Xt[:len(tr)];Db=Xt[len(tr):]
-  systems={'A':{'deterministic':None},'F':{},'B':{}};raw=[];model_paths=[];fit_times={'F':{},'B':{}};fit_warnings={'F':{},'B':{}}
+  systems={'A':{'deterministic':None},'F':{},'B':{}};raw=[];fit_times={'F':{},'B':{}};fit_warnings={'F':{},'B':{}}
   # Flat fact offsets preserve the input row/fact order.
   for seed in SEEDS:
    fm_rel,fm_dir,ft,fw=fit_heads(Xf,yrel,ydir,seed);fit_times['F'][str(seed)]=ft;fit_warnings['F'][str(seed)]=fw

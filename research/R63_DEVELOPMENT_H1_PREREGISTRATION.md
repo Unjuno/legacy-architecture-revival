@@ -64,3 +64,7 @@ The development corpus had passed its independent integrity audit but no predict
 ## Implementation addendum 002 (2026-12-05, before model scoring)
 
 The cue parser lemmatization implementation follows the token-length thresholds and rule ordering stated in system A exactly. Model fitting captures and archives all scikit-learn warnings per model/seed, including convergence warnings. The development corpus remains unchanged; no predictions had been produced at this amendment.
+
+## Implementation addendum 003 (2026-12-05, after pre-fit launcher failure)
+
+Run attempt 001 aborted before feature encoding/model fit because of an uninitialized artifact-list variable; no predictions or metrics were produced. Preserve the partial artifact and error in `results/r63_development_h1_20261205_r1/run_001/`. The correction only moves list initialization before artifact recording. No data, feature choices, model settings, thresholds or seeds changed. The corrected execution must use a new output directory.

@@ -4,6 +4,9 @@
 - [R60 FLDx2 safe-Horn scope feasibility](fldx2_horn_scope_20261205_r1/README.md): train-only scope gate FAIL at 613/99,998 rows; independent Pratt-parser audit PASS; no validation/test or model access.
 # Evidence register
 
+| [R63 H1 run attempt 001](r63_development_h1_20261205_r1/run_001/README.md) | Frozen A/F/B/O runner launcher failure | **ABORTED_BEFORE_MODEL_FIT**: artifact-list initialization bug; no embeddings, predictions, metrics, or H1 result | Preserve partial cue-parser artifact; corrected launcher and preregistered settings are used in run 002. |
+
+
 | [R63 H1 development data and pre-score audit](r63_development_h1_20261205_r1/README.md) | 4,800 project-authored development clusters; 38,400 facts; independent entity/template/closure audit | **PASS_DEVELOPMENT_V1_AUDIT**: 100 per schema × orientation cell, 4,800 TRUE / 4,800 UNKNOWN, 0 mismatches; rule/query parser preflight 100% | H1 not scored yet; no model/efficiency result; confirmation closed. Initial verifier cell-count bug is retained; verification v2 and the later v3 entity-overlap audit pass. |
 
 

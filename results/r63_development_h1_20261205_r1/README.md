@@ -1,6 +1,6 @@
 # R63 development data and pre-score audit
 
-Status: **DEVELOPMENT DATA PASS; H1 NOT SCORED YET.** The development corpus was generated only after the H1 preregistration was committed. Model predictions, latency results, and H1 decision do not exist at this stage.
+Status: **DEVELOPMENT DATA PASS; H1 NOT SCORED YET.** The development corpus was generated only after the H1 preregistration was committed. Model predictions, latency results, and H1 decision do not exist yet. Launcher attempt 001 aborted before model fit; see its preserved partial artifact and error in [`run_001`](run_001/README.md). The corrected preregistered attempt is run 002.
 
 ## Frozen corpus
 

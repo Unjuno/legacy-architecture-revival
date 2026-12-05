@@ -3,7 +3,7 @@
   "manifest_sha256": "3b09e1bf93565b8235fab5e1d22c22eb93b93d26f76afaca144ec4b08204e19b",
   "models_scored": false,
   "parser_source": "experiments/r63_text_to_graph/run_development_h1_v1.py",
-  "parser_source_sha256": "df353bd31b745bd93a04f198d10363a235669918c0effd11afff1edd488ceea9",
+  "parser_source_sha256": "13e2298d6d9edae4cc3ad554613d8eb12277752f6b28db1b9d9afe1da74dc3cf",
   "queries_correct": 9600,
   "queries_total": 9600,
   "rules_correct": 4800,
