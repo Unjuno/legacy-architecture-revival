@@ -1,6 +1,6 @@
 # R36 SHRUTI-inspired owner-state representation comparison
 
-Status: **PREREGISTERED — NOT_RUN** (2026-12-05). R36 is motivated by R35's measured memory and latency scaling in the C++ owner-partitioned runtime. It changes the local duplicate-detection state representation only: per-predicate hash sets versus one fixed-size owner bitmap. Inference rules, owner mapping, event routing, agenda semantics, query set, compiler flags, and baseline stay fixed. This is a runtime-state layout experiment, not learned representation H1 or source-faithful SHRUTI.
+Status: **IMPLEMENTATION IN PROGRESS — NOT_RUN** (2026-12-05). R36 is motivated by R35's measured memory and latency scaling in the C++ owner-partitioned runtime. It changes the local duplicate-detection state representation only: per-predicate hash sets versus one fixed-size owner bitmap. Inference rules, owner mapping, event routing, agenda semantics, query set, compiler flags, and baseline stay fixed. This is a runtime-state layout experiment, not learned representation H1 or source-faithful SHRUTI.
 
 ## Source and boundary
 
@@ -16,7 +16,7 @@ The R3 primary-source audit documents that SHRUTI-like marker propagation assign
 +
 +## Freeze and continuation
 +
-+Commit this plan, the copied R36 runtime, runner, verifier, and analysis before generating any R36 inputs. Archive all raw outputs and immutable input/binary/source/environment/statistics under `results/shruti_bitmap_state_20261205_r1/`. Preserve implementation failures and audit problems. A negative result rejects this bitmap variant only; continue the broader research with another source-grounded classical mechanism or representation-transfer task. R36 completion cannot complete the overall goal.
++A hand-authored 512-query mechanics fixture already gives exact answer, closure-count, and event-counter parity across sequential, async-hash, and async-bitmap modes; this is only a smoke test and contains no R36 generated task. Commit this plan, the copied R36 runtime, runner, verifier, and analysis before generating any R36 inputs. Archive all raw outputs and immutable input/binary/source/environment/statistics under `results/shruti_bitmap_state_20261205_r1/`. Preserve implementation failures and audit problems. A negative result rejects this bitmap variant only; continue the broader research with another source-grounded classical mechanism or representation-transfer task. R36 completion cannot complete the overall goal.
 +
 +## Exact data generation and implementation
 +

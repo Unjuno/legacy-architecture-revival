@@ -2,7 +2,7 @@
 
 ## R36: fixed-size owner bitmap state comparison — preregistered
 
-R36 follows R35's measured latency and memory scaling with per-worker predicate-indexed hash sets. It holds the owner-partitioned asynchronous inference/event mechanism fixed and changes the worker's accepted-activation state to a dense 256×256 bitmap. Sequential, existing hash-set async, and bitmap async are run on identical fresh-seed inputs. H3 remains the primary decision; hash-vs-bitmap is a diagnostic ablation. The full H/T/D/C/U protocol is [here](R36_SHRUTI_BITMAP_STATE_PLAN.md). **NOT_RUN.** No R36 inputs have been generated; implementation must be frozen before generation. Overall objective remains active.
+R36 follows R35's measured latency and memory scaling with per-worker predicate-indexed hash sets. It holds the owner-partitioned asynchronous inference/event mechanism fixed and changes the worker's accepted-activation state to a dense 256×256 bitmap. Sequential, existing hash-set async, and bitmap async are run on identical fresh-seed inputs. H3 remains the primary decision; hash-vs-bitmap is a diagnostic ablation. The full H/T/D/C/U protocol is [here](R36_SHRUTI_BITMAP_STATE_PLAN.md). **NOT_RUN / IMPLEMENTATION IN PROGRESS.** Three-way hand-authored mechanics smoke passes; no R36 inputs have been generated. Implementation must be committed at a clean revision before generation. Overall objective remains active.
 
 ## R35: backend-matched native runtime — preregistered
 
