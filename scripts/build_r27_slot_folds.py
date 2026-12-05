@@ -47,7 +47,7 @@ def main():
   train=set(range(len(rows)))-val
   elig={label for label,qs in by_label.items() if len(qs)>=2}
   scored={sk[i] for i in val}
-  rec={'seed':seed,'train_row_ids':[rows[i]['id'] for i in sorted(train)],'validation_row_ids':[rows[i]['id'] for i in sorted(val)],'eligible_labels':len(elig),'scored_labels':len(scored),'excluded_validation_rows_due_input_group_support':sum(1 for i in train if sk[i] in elig),'train_rows':len(train),'validation_rows':len(val),'train_ids_sha256':h('\n'.join(rows[i]['id'] for i in sorted(train)).encode()),'validation_ids_sha256':h('\n'.join(rows[i]['id'] for i in sorted(val)).encode())}
+  rec={'seed':seed,'train_row_ids':[rows[i]['id'] for i in sorted(train)],'validation_row_ids':[rows[i]['id'] for i in sorted(val)],'eligible_labels':len(elig),'scored_labels':len(scored),'eligible_class_train_rows':sum(1 for i in train if sk[i] in elig),'train_only_class_rows':sum(1 for i in train if sk[i] not in elig),'train_rows':len(train),'validation_rows':len(val),'train_ids_sha256':h('\n'.join(rows[i]['id'] for i in sorted(train)).encode()),'validation_ids_sha256':h('\n'.join(rows[i]['id'] for i in sorted(val)).encode())}
   allfold.append(rec)
  out={'status':'FROZEN_TRAIN_ONLY_SLOT_FOLDS','source':{'sha256':h(raw),'git_blob':blob,'bytes':len(raw)},'input_column':'nl_bracketed','target':'value-stripped full AST skeleton','seeds':allfold,'access_boundary':{'official_evaluation_members_accessed':False,'graph_dump_accessed':False,'raw_text_archived':False}}
  a.out.parent.mkdir(parents=True,exist_ok=True)
