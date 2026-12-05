@@ -10,7 +10,7 @@
 - Every annotation has a class/class/property witness for the gold answer. But support IDs equal the complete set implied by the archived official generator in only 881/1,000 stories.
 - The referenced `Induction.lua` at Facebook archive commit `ccd8fd6af76d35346109e7bb5f7de9138d055e01` appears to assign one color per animal class and include all same-class actors as support. Source SHA-256: `03059ab19135b365e2c41ddf315e011e9c65090021d3ad69b642e010f4fa7e1f`.
 
-The released corpus and reference source therefore differ in semantics on train. This may reflect a generator revision or release/export difference; the audit cannot establish which. Task 16 is parked until the actual release generator/version and target semantics are authenticated. No validation/test member was accessed, and this is not evidence about any architecture.
+The released corpus and reference source therefore differ in semantics on train. The public generator history contains only initial release `d26e56c` and Torch-class migration `c14e4d5`; their `generate_story` logic is materially identical. The public history does not explain the mismatch. It may reflect another generator/release path or a data issue; the audit cannot establish which. Task 16 is parked until the actual release generator/version and target semantics are authenticated. No validation/test member was accessed, and this is not evidence about any architecture.
 
 ## Access history and provenance
 
