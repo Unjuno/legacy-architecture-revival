@@ -32,3 +32,23 @@ python scripts/verify_r32_fire_dev.py \
 ```
 
 Do not run this stage until the runner, verifier, lockfile, and source manifest are committed. Do not run either command with any test path. A dev output is not confirmatory and does not itself authorize test access; all selection and gates remain exactly as preregistered.
+
+## Frozen H1-only test evaluator
+
+Dev gates determine the test boundary. If the teacher is below 0.50 dev micro-F1, H2 is `NOT_RUN`; if the primary MLP does not converge or is below 0.50, H3 is `NOT_RUN`. Under the current frozen dev result both gates failed, so the one-time public test, if conducted, is **H1 A/B only**. `evaluate_h1_test.py` refuses test access until `test_sha256` is pinned and verifies train/dev/test group separation. The independent verifier recomputes all predictions and the 10,000-resample paired sentence-cluster interval (seed 3202512). Do not score D/C/E on test.
+
+```bash
+python experiments/r32_fire/evaluate_h1_test.py \
+  --train /path/to/fire_train.json --dev /path/to/fire_dev.json \
+  --test /path/to/fire_test.json --model-dir /path/to/r18-minilm-pinned \
+  --result-dir results/fire_multilabel_hdc_dev_20261205_r1 \
+  --out results/fire_multilabel_hdc_test_20261205_r1/test_result.json
+python scripts/verify_r32_fire_h1_test.py \
+  --train /path/to/fire_train.json --dev /path/to/fire_dev.json \
+  --test /path/to/fire_test.json --model-dir /path/to/r18-minilm-pinned \
+  --result-dir results/fire_multilabel_hdc_dev_20261205_r1 \
+  --archive results/fire_multilabel_hdc_test_20261205_r1/test_result.json \
+  --out results/fire_multilabel_hdc_test_20261205_r1/independent_audit.json
+```
+
+Run only after the dev artifacts and audit are committed, and after this test code, its verifier, and the test payload SHA-256 are committed. The test output is a single-use H1 confirmation; it does not establish absolute task adequacy, H2/H3, or project completion.
