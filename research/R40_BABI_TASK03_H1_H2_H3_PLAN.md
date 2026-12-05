@@ -1,6 +1,6 @@
 # R40 bAbI Task 3 representation and execution comparison
 
-Status: **PREREGISTERED DESIGN — IMPLEMENTATION NOT_FROZEN; NO VALIDATION/TEST ACCESS.** Candidate feasibility for Task 3 passed only in an adaptive train-only screen (R39). This protocol is a separate H1/H2/H3 study. Do not fit models, inspect validation, or open test until the runner, parser, independent verifier, dependencies, and split hashes are committed.
+Status: **AMENDED TRAIN-ONLY DESIGN — IMPLEMENTATION NOT_FROZEN; NO VALIDATION/TEST ACCESS.** Candidate feasibility for Task 3 passed only in an adaptive train-only screen (R39). This protocol is a separate H1/H2/H3 study. After train-only mechanics debugging, Q is clarified to use only facts preceding the query and the most recent carried-object transition into the queried destination before that query. Earlier implementations that read future facts or selected the first-ever destination crossing are preserved as invalid attempts. Do not fit learned models, inspect validation, or open test until the full runner, independent verifier, dependency lock and validation hash are committed.
 
 Resource snapshot on 2026-12-05: 5 logical CPU cores (`nproc`), 17 GiB RAM (16 GiB available), 16 GiB free workspace storage; PyTorch/Transformers/spaCy are not present in the active Python runtime and `nvidia-smi` is unavailable. Plan a CPU-only, pinned spaCy install and verify package/model hashes before any split access. Re-record actual hardware, clock policy and package inventory during the benchmark.
 
@@ -14,7 +14,7 @@ The experiment uses the archived CC BY 3.0 English `train` and official `valid` 
 
 ## Fixed mechanism and representation arms
 
-The common classical executor `Q` is a deterministic event-state store: process parsed pickup, actor-movement and drop events in story order; maintain current actor/object locations and carrying state; answer the “where before” query by returning the object's last location before its first transition to the queried location. The exact semantics, edge cases, and an independent finite-state oracle must be implemented and audited on project-authored fixtures before any validation access. Q is frozen across arms.
+The common classical executor `Q` is a deterministic event-state store: process parsed pickup, actor-movement and drop events in story order; maintain current actor/object locations and carrying state; answer “Where was the X before the Y?” by resolving the event chain immediately before the referenced destination arrival that supports the query. In this source, the support chain is the latest prior pickup of X and latest prior move to Y; the object answer is its location immediately before that move. Do not use any event after the query line. A's fixed lexical extractor also recognizes the source grammar's complete causal cue (`picked up`/`got`/`took` → carrier movement → destination arrival); parser Q is stateful and may not consult the support annotations. The train screen's destination-only matching is a coarse mechanics proxy, not the frozen semantic definition for H1/H2/H3. Implement and fixture-audit the explicit event-chain query semantics independently before any validation access. Q is frozen across arms.
 
 | Group | Representation/training | Runtime path | Role |
 |---|---|---|---|
@@ -54,4 +54,12 @@ Independent audit must reparse the official train/valid files, verify exact sour
 
 ## Freeze gate
 
-Before fetching spaCy/model packages or reading validation, commit (1) source split hashes, (2) event grammar and Q semantics, (3) A–O runner and dependency lock, (4) independent verifier and fixtures, (5) exact CPU benchmark harness and (6) this plan. First run only the preregistered train mechanics/fit pipeline and validation once per frozen screen. Keep the test closed. A separate confirmatory plan is required before any test access. Overall research goal remains active regardless of R40 outcomes.
+Before reading validation records, freeze (1) the archived source/train identity and validation member path, (2) event grammar and query-chain Q semantics, (3) A–O runner and pinned dependency/model artifact hashes, (4) independent verifier and fixtures, (5) exact CPU benchmark harness and (6) this amended plan. Then compute and commit the validation-member SHA-256 in a metadata-only step before parsing its contents or fitting/benchmarking any model. First run only the preregistered train mechanics/fit pipeline and validation once per frozen screen. Keep the test closed. A separate confirmatory plan is required before any test access. Overall research goal remains active regardless of R40 outcomes.
+
+
+## Post-screen semantic audit amendment (2026-12-05)
+
+The archived A+Q train screen is exploratory and remains unchanged. A separate read-only diagnostic over its 900 questions found exactly one annotated support event moving to the queried destination per question (900/900); in all 900, the gold location occurs among locations in the support set, and 711 support sets contain a target-object drop event. This is consistent with a deterministic location-state task but does not establish that the chosen Q exactly reconstructs the generator's intended proof path, nor that A has a representation advantage. The support annotations were not exposed to A or Q. Any H1/H2/H3 continuation must use query-time event state, preserve these diagnostics as non-evaluative, and add fixtures for repeated visits, first visit, dropped/reacquired object, and same-destination distractor events. No validation/test rows have been read.
+
+
+The prior instruction in this plan to compute a validation-member digest is superseded until the runner, independent verifier, all registered arms and exact dependencies are implemented and frozen. Hashing metadata alone does not reveal examples, but the current priority is to complete and review the freezeable experiment before any validation access.

@@ -1,8 +1,8 @@
 # Research agenda
 
-## R40: bAbI Task 3 H1/H2/H3 comparison — protocol registered, implementation pending
+## R40: bAbI Task 3 H1/H2/H3 comparison — train mechanics audited, evaluation code pending
 
-R40 keeps the event-state executor fixed for lexical A vs spaCy-based B (H1), evaluates a compact attention-free event student against B's complete teacher path (H2), and requires an adequate raw-text MLP comparator before H3 is decided. Three seeds, story-cluster intervals, full input-to-answer timing, model bytes and peak memory are registered. The test remains closed; do not fit/open validation until runner, independent verifier, dependency lock and split hashes are committed. See [R40 plan](R40_BABI_TASK03_H1_H2_H3_PLAN.md). Overall goal remains active.
+The adaptive train-only lexical A+Q screen scores 900/900 (100%) on 180 stories and independently reproduces every prediction; four earlier attempts and the future-fact leakage correction are preserved. This is training mechanics only and can overfit its source templates. A diagnostic found one support move to the query destination for all 900 questions; the result indicates a highly regular state-tracking task, not a representation bottleneck. R40 keeps Q fixed for lexical A vs spaCy B (H1), compact attention-free event student C vs teacher D (H2), and an adequacy-gated raw-text MLP F (H3). Validation/test remain unopened; role-student draft is unaudited; direct MLP, complete A–O runner, full-path verifier, benchmark and exact dependency/model lock are not complete. Validation remains closed until these are frozen. See [train archive](../results/r40_task3_train_mechanics_20261205_r1/README.md) and [R40 plan](R40_BABI_TASK03_H1_H2_H3_PLAN.md). Overall goal remains active.
 
 ## R39: bAbI Task 3 train-only candidate audit — ADVANCE_CANDIDATE
 
