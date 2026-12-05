@@ -35,3 +35,22 @@ The score holdout is viewed once by this fixed protocol. Preserve the full archi
 The fixed run now **passes comparator adequacy**: all three score splits are 100.00% (997/993/996 questions); the independent checkpoint replay has zero mismatches. Full outputs and the exact seed-11 checkpoint digest are preserved in [`results/babi_task18_rgcn_adequacy_20261205_r1`](../../results/babi_task18_rgcn_adequacy_20261205_r1/README.md). The Task 18 test remains unopened; no H3 claim has been tested.
 
 Runtime: Python 3.12.14, CPU PyTorch 2.6.0 and NumPy 2.5.5; see [`requirements-lock.txt`](requirements-lock.txt). This environment already exists as `.venv-r7` in the research workspace; no paid API or external compute is used.
+
+## Frozen test confirmation
+
+The candidate gate passed and the separate [H3 confirmation protocol](../../research/R26_BABI_TASK18_H3_CONFIRMATION_PLAN.md) is now frozen with a seed-11 checkpoint hash, three isolated one-thread workers, 7 paired passes, story-cluster confidence intervals, and `/proc/self/status` peak RSS. The runner refuses a dirty checkout, a different commit, changed source archive or changed checkpoint and refuses to overwrite nonempty output. **Do not run the coordinator until this plan, runner and independent verifier are committed and `git status` is clean.** The committed run command is:
+
+```bash
+.venv-r7/bin/python experiments/r26_babi_task18/h3_confirm.py \
+  --run results/babi_task18_h3_20261205_r1 --registered-commit <FULL_COMMIT_SHA>
+```
+
+After the run, independently replay it with:
+
+```bash
+.venv-r7/bin/python scripts/verify_r26_babi_task18_h3.py \
+  --archive data/third_party/babi_v1.2/tasks_1-20_v1-2.tar.gz \
+  --run results/babi_task18_h3_20261205_r1
+```
+
+Before freezing, the paired parsers, marker/BFS/oracle and R-GCN checkpoint passed a three-query synthetic fixture; see [`R26 mechanics preflight`](../../results/babi_task18_h3_mechanics_20261205_r1/README.md). The fixture does not open a bAbI member.
