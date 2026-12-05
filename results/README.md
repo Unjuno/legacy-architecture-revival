@@ -258,3 +258,7 @@ The official ProofWriter dataset ZIP was inspected at metadata/README level only
 **R61 confirmation update:** H1 PASS (+48.125 pp; 95% cluster CI +47.75 to +48.50), H3 PASS_NARROW_SYNTHETIC_TASK (169.29× classical speedup; same 100% accuracy, lower RSS/weights), H2 FAIL development adequacy (student −24.92 pp). See [cycle archive](r61_faustus_transfer_20261205_r1/README.md).
 
 R61 final status: H1 PASS, H2 development FAIL, H3 PASS_NARROW_SYNTHETIC_TASK; independent prediction audits pass. The overall program remains active for broader natural-language and implementation-matched follow-up.
+
+## R63 typed marker passing vs R-GCN H3 confirmation
+
+Fresh pre-structured synthetic graph confirmation: H3 **PASS, narrow scope**. Marker passing and all three adequate width-16 R-GCN seeds score 100% on 4,800 clusters / 9,600 queries. Complete-path R-GCN/marker ratio 15.029× (paired cluster bootstrap 95% CI 14.911–15.150); isolated worker RSS ties at 636,924 KiB. Confirmation structure audit and independent outcome replay pass. No language extraction, H1/H2, broad OOD or historical-cause claim. See [report](r63_h3_marker_rgcn_20261205_r1/README.md), [registered protocol](../research/R63_H3_MARKER_RGCN_CONFIRMATION_PLAN.md), and [raw run](r63_h3_marker_rgcn_20261205_r1/run_002/).

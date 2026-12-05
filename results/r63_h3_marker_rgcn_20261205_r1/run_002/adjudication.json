@@ -1,0 +1,15 @@
+{
+  "status": "H3_PASS_NARROW",
+  "metrics_status_at_scoring": "SCORED_NEEDS_INDEPENDENT_REPLAY",
+  "independent_replay": "PASS",
+  "structural_confirmation_audit": "PASS",
+  "scope": "Synthetic, pre-structured typed graphs only; no language extraction, H1, H2, broad OOD, or historical cause.",
+  "rss_interpretation": "The registered no-greater-than condition is met by a tie at 636924 KiB per worker. This run establishes no memory reduction; the common process baseline may dominate.",
+  "criteria": {
+    "marker_accuracy_100_percent": true,
+    "paired_accuracy_lower_bound_greater_than_minus_1pp": true,
+    "speed_ratio_lower_bound_greater_than_2x": true,
+    "marker_worker_peak_rss_no_greater_than_rgcn": true,
+    "marker_learned_weights_zero_bytes": true
+  }
+}

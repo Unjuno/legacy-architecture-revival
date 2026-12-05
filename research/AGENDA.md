@@ -1,5 +1,9 @@
 # Research agenda
 
+## Latest R63 H3 result — PASS, narrow structured task
+
+Fresh confirmation scored once after all three train-only adequacy models achieved 100%. Typed marker passing and all three 2-layer width-16 R-GCN seeds score 100% on 4,800 clusters / 9,600 queries; paired accuracy CI [0, 0] pp. Complete-path R-GCN/marker ratio is 15.029x (paired-cluster bootstrap 95% CI 14.911–15.150). Peak isolated-worker RSS ties at 636,924 KiB; marker has zero learned weights vs 41,103 bytes for the three R-GCN checkpoints. Confirmation structure and independent outcome replay pass with zero errors. This establishes a narrow H3 advantage on supplied synthetic graphs only; it says nothing about NLP extraction, H1/H2, broad generalization or historical causes. Next: prioritize an H1/H2 representation-transfer study in FAUSTUS-style semantic inference or another rights-cleared proof-bearing task; keep the R63 confirmation closed. Overall objective remains active. See [R63 H3 report](../results/r63_h3_marker_rgcn_20261205_r1/README.md) and [protocol](R63_H3_MARKER_RGCN_CONFIRMATION_PLAN.md).
+
 
 ## Latest R63 result — H1 FAIL (2026-12-05)
 
