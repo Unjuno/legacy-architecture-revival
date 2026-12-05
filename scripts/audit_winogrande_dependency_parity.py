@@ -53,7 +53,7 @@ def main():
                 inds=overlap_tokens(doc,start,end)
                 if inds: r45.append(inds); h45.append(span_head(doc,inds))
             c['r44_span_occurrences']+=len(r44); c['r45_raw_char_occurrences']+=len(raw_char)
-            c['r45_spacy_sequence_occurrences']+=len(raw); c['r45_mapped_char_occurrences']+=len(r45)
+            c['r45_spacy_sequence_occurrences']+=len(seq_spans); c['r45_mapped_char_occurrences']+=len(r45)
             candidate_eq['same_spacy_sequence_span_count']+=len(r44)==len(seq_spans)
             candidate_eq['same_presence']+=bool(r44)==bool(r45)
             candidate_eq['r44_present_r45_absent']+=bool(r44) and not bool(r45)
@@ -72,7 +72,6 @@ def main():
             categories['both_path_same_distance']+=f44[-1] is not None and f45[-1] is not None and f44[-1]==f45[-1]
             categories['both_path_different_distance']+=f44[-1] is not None and f45[-1] is not None and f44[-1]!=f45[-1]
             if eligible:
-                
                 head_eq['eligible_same_head_multiset']+=sorted(h44)==sorted(h45)
         n44=sum(x is not None for x in f44); n45=sum(x is not None for x in f45)
         c[f'r44_paths_{n44}']+=1; c[f'r45_paths_{n45}']+=1
