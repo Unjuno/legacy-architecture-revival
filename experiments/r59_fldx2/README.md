@@ -19,3 +19,7 @@ python scripts/verify_fldx2_train_profile.py --input /tmp/fldx2_train.parquet --
 ```
 
 Do not request validation or test as part of R59. The independent verifier rereads the same train-only shard and recomputes aggregates without importing the profiler. Full protocol and decision thresholds: [R59 plan](../../research/R59_FLDX2_TRAIN_PREFLIGHT_PLAN.md); source/rights audit: [R58](../../research/R58_FLDX2_CANDIDATE_AUDIT.md).
+
+## R60 follow-up
+
+R60 uses the same pinned train-only shard for a separately preregistered safe-Horn scope feasibility audit. See [R60 plan](../../research/R60_FLDX2_HORN_SCOPE_PLAN.md). It has its own profiler and independently implemented Pratt-parser verifier; it does not alter R59's failed threshold or access validation/test.
