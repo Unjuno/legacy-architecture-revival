@@ -38,6 +38,10 @@ AMD EPYC 9V74 (80-core host; 5 logical CPUs exposed to this execution), Linux x8
 
 The run is train-only and relation labels are known in both partitions. FewRel/MiniLM pretraining overlap is unknown. This result cannot establish unseen-relation performance, H1, H3, or historical failure causation. It tests one hashed sparse student and one teacher setup; the overall research goal remains **ACTIVE**.
 
+## Post-hoc error diagnostic (hypothesis-generating only)
+
+After the registered H2 decision was frozen, the already-viewed R25 held-out predictions were summarized by relation and paired correctness. This is not a new evaluation, does not change the pass/fail gates, and must not be used to select a model for this split. The serving teacher was correct while the distilled student was wrong on 989 examples; the reverse occurred on 251. The hard-label sparse diagnostic was correct where the distilled student was wrong on 604 examples and wrong where the distilled student was correct on 135. Thus the large student gap is not explained solely by examples the sparse feature map cannot represent: the target-transfer/training procedure is a plausible contributor, while classwise behavior is highly uneven. This motivates a fresh-data experiment comparing direct labels, soft targets, and structurally transferred teacher knowledge under a frozen protocol. The diagnostic also records off-diagonal confusion counts and distinguishes the original mixed-context teacher from the evaluation-only serving teacher. See [`posthoc_failure_analysis.json`](posthoc_failure_analysis.json) and [`analysis script`](../../scripts/analyze_r25_distillation_failures.py). It is post hoc and does not identify a causal mechanism.
+
 ## Reproduction
 
 Use the pinned [runner](../../experiments/r25_fewrel_distillation/README.md), [runner source](../../experiments/r25_fewrel_distillation/runner.py), source manifest and requirements lock. Re-run the independent verifier with the local author-distributed train payload and pinned R18 MiniLM assets. Raw archives include only IDs, predictions, outputs, metrics and timings; no sentence payload is committed.
