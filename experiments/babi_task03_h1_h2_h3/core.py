@@ -37,7 +37,7 @@ def norm(s: str) -> str:
 PICKUP = re.compile(r"^(.+?) (?:picked up|picked|grabbed|got|took) (?:(?:the|a|an) )?(.+?)\.$", re.I)
 MOVE = re.compile(r"^(.+?) (?:went|travelled|traveled|journeyed|moved) (?:back )?to (?:(?:the|a|an) )?(.+?)\.$", re.I)
 DROP = re.compile(r"^(.+?) (?:dropped|left|discarded) (?:(?:the|a|an) )?(.+?)\.$", re.I)
-PUT_DOWN = re.compile(r"^(.+?) put down (?:(?:the|a|an) )?(.+?)(?: there)?\.$", re.I)
+PUT_DOWN = re.compile(r"^(.+?) put down (?:(?:the|a|an) )?(.+?)\.$", re.I)
 QUESTION = re.compile(r"^Where was (?:(?:the|a|an) )?(.+?) before (?:(?:the|a|an) )?(.+?)\?$", re.I)
 
 

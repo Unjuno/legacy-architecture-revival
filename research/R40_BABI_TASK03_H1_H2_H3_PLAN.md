@@ -63,3 +63,7 @@ The archived A+Q train screen is exploratory and remains unchanged. A separate r
 
 
 The prior instruction in this plan to compute a validation-member digest is superseded until the runner, independent verifier, all registered arms and exact dependencies are implemented and frozen. Hashing metadata alone does not reveal examples, but the current priority is to complete and review the freezeable experiment before any validation access.
+
+## Train-only representation implementation audit (2026-12-05)
+
+A separate train-only parser parity run is archived at `results/r40_spacy_train_representation_20261205_r1/`: A and spaCy B each parse 13,242/13,242 facts and produce identical canonical tuples. This verifies implementation/schema parity only; it is not model fitting, held-out performance, an H1 decision, or a latency comparison. The first dependency pin (NumPy 2.0.2) produced a spaCy ABI import error; corrected NumPy 1.26.4 plus `click==8.1.8` and the complete captured environment lock now import successfully. The official model wheel digest matches the value above. Do not open validation until all registered arms, independent full-path audit, and benchmark are complete.

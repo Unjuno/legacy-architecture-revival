@@ -18,7 +18,8 @@ class SpacyEventParser:
     def __init__(self, nlp=None):
         if nlp is None:
             import spacy
-            nlp=spacy.load('en_core_web_sm',disable=['ner','senter','attribute_ruler'])
+            # attribute_ruler supplies POS/morphology used by the lemmatizer.
+            nlp=spacy.load('en_core_web_sm',disable=['ner','senter'])
         self.nlp=nlp
 
     def parse(self,sentence:str,line_id:int=-1)->Optional[Event]:
@@ -32,7 +33,10 @@ class SpacyEventParser:
         by_dep={t.dep_:t for t in children}
         object_token=next((t for t in children if t.dep_ in {'dobj','obj','attr','oprd'}),None)
         def prep_object(prep_lemma):
-            for child in children:
+            # spaCy attaches ``to`` under ``back`` in ``went back to X``.
+            # Search the root's descendants while retaining a deterministic
+            # grammatical-role decoder.
+            for child in root.subtree:
                 if child.dep_ in {'prep','agent','obl'} and child.lemma_.casefold()==prep_lemma:
                     got=next((t for t in child.children if t.dep_ in {'pobj','obj'}),None)
                     if got:return got
