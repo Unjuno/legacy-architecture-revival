@@ -23,3 +23,8 @@ python scripts/verify_r24_fewrel_minilm_hdc.py \
 ```
 
 The FewRel corpus is CC BY-SA 4.0; do not commit sentence payloads. R24 is a train-only development screen and cannot confirm performance on the official validation or hidden test.
+
+
+## Recorded outcome
+
+The independent train-only replay passes. H1 meets the registered training-screen thresholds (+12.38 pp B−A, 95% CI +9.47 to +15.25; B=74.40%). H3 fails its joint speed criterion: B−C is −1.58 pp (CI −2.58 to −0.55) and C/B full-path ratio is only 1.051× (CI 1.046–1.055). See [`results/fewrel_minilm_hdc_20261205_r1/README.md`](../../results/fewrel_minilm_hdc_20261205_r1/README.md). These are training-only development results; validation/test remain closed and H2 is NOT_RUN.

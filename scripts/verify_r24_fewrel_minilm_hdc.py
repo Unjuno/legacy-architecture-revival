@@ -119,7 +119,7 @@ def main():
   speed_samples.append(float(np.mean(ci)/np.mean(bi)))
  speed_ci=[float(np.quantile(speed_samples,.025)),float(np.quantile(speed_samples,.975))]
  dec1='PASS' if aB>=.5 and h1['mean']>=.03 and h1['ci95'][0]>0 else ('FAIL' if aB<.5 or h1['ci95'][1]<.03 else 'UNCERTAIN')
- h3diff=boot(pb,pc,20261207);dec3='NOT_RUN_COMPARATOR_INADEQUATE' if not Cadequate else ('PASS_NARROW' if h3diff['ci95'][0]>-.01 and speed_ci[0]>=2 else ('FAIL_NARROW' if h3diff['ci95'][1]<-.01 or speed_ci[1]<2 else 'UNCERTAIN'))
+ h3diff=boot(pc,pb,20261207);dec3='NOT_RUN_COMPARATOR_INADEQUATE' if not Cadequate else ('PASS_NARROW' if h3diff['ci95'][0]>-.01 and speed_ci[0]>=2 else ('FAIL_NARROW' if h3diff['ci95'][1]<-.01 or speed_ci[1]<2 else 'UNCERTAIN'))
  report={'audit':'PASS_R24_INDEPENDENT_REPLAY','episodes':len(eps),'queries':sum(x['n'] for x in pa),'unique_examples':len(used),'excluded_r22_ids':len(e22),'excluded_r23_ids':len(e23),'accuracy':{'A_lexical_hdc':float(aA),'B_minilm_hdc':float(aB),'C_logistic_same_hv':float(aC)},'H1_B_minus_A':h1,'H1_decision':dec1,'C_adequacy':Cadequate,'H3_B_minus_C':h3diff,'C_over_B_complete_path_time_ratio':{'mean':speed,'ci95':speed_ci,'resamples':10000,'seed':20261207},'H3_decision':dec3,'model_runtime_versions':{'onnxruntime':ortv,'tokenizers':tokv},'dataset_sha256':sha(a.data),'archive_sha256':sha(a.archive)}
  a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(report,indent=2,sort_keys=True)+'\n');print(json.dumps(report))
 if __name__=='__main__':main()

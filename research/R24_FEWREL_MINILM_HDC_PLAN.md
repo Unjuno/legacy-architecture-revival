@@ -1,6 +1,6 @@
 # R24 FewRel MiniLM representation transfer and HDC mechanism screen
 
-Registered 2026-12-05. Status: **PREREGISTERED / NOT_RUN**. Train-only, no FewRel validation or hidden test access. This is an exploratory development screen on authorized training examples; no blind generalization claim.
+Registered 2026-12-05. Status: **EXECUTED; independent audit PASS; H1 TRAIN_ONLY_SCREEN PASS; H3 FAIL_NARROW**. Train-only, no FewRel validation or hidden test access. This is an exploratory development screen on authorized training examples; no blind generalization claim.
 
 ## Motivation and objective
 
@@ -25,3 +25,8 @@ Use single-thread ORT CPU and threadpoolctl=1 for NumPy/BLAS and scikit-learn; r
 ## Reproducibility and boundaries
 
 Commit protocol, pinned source/model manifests, runner, verifier, dependency lock and commands before generating episodes or embedding text. Store raw episode IDs/predictions/metrics/timings/hashes, not FewRel sentence payloads. Verifier independently rebuilds episodes, tokenizes and embeds with its own code, rebuilds projection, refits logistic heads, and checks all predictions. Preserve every failed attempt. Since only train data are used, call results `TRAIN_ONLY_SCREEN`; H1/H3 results are not benchmark confirmation. Leave validation and hidden test closed. Overall objective remains ACTIVE.
+
+
+## Post-run outcome (2026-12-05)
+
+On 120 train-only episodes / 6,000 queries, A lexical HDC=62.02%, B MiniLM-to-HDC=74.40%, and C logistic regression on the exact same B vectors=75.98%. H1 B−A=+12.38 pp (hierarchical 95% CI +9.47 to +15.25): **PASS for this training-only screen**. H3 B−C=−1.58 pp (95% CI −2.58 to −0.55); the quality interval crosses its −1 pp noninferiority margin. The complete C/B time ratio is 1.051 (95% CI 1.046–1.055), below the registered 2× gate, so H3 is **FAIL_NARROW**. Independent audit was rerun after correcting a difference-label sign error and passes all episodes, embeddings, model fits and predictions. Full results and limits: [R24 archive](../results/fewrel_minilm_hdc_20261205_r1/README.md). Encoder+projection takes 200.41 s; full B path takes 200.50 s vs lexical A at 6.21 s, so this H1 result does not establish total efficiency. H2 remains NOT_RUN because runtime input encoding invokes MiniLM attention.

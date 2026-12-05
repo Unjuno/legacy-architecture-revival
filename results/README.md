@@ -135,3 +135,6 @@ The official ProofWriter dataset ZIP was inspected at metadata/README level only
 
 
 | [R23 FewRel position-bound HDC train-only screen](fewrel_positional_hdc_20261205_r1/README.md) | 120 fresh 5-way/5-shot episodes; 6,000 queries; 8,165 source examples; all 885 R22 IDs excluded | Independent replay PASS; lexical HDC 63.18%, position/role-bound HDC 29.98%; B−A −33.20 pp, hierarchical 95% CI [−35.73, −30.50] | **H1 FAIL for this registered representation**; no validation/test; H2/H3 NOT_RUN. Single-pass timings descriptive; 801.8 MB token-HV cache.
+
+
+| [R24 FewRel MiniLM-to-HDC train-only screen](fewrel_minilm_hdc_20261205_r1/README.md) | 120 fresh 5-way/5-shot episodes; 6,000 queries; 7,915 examples; R22/R23 IDs excluded | Independent audit PASS; A=62.02%, B=74.40%, C=75.98%; H1 B−A +12.38 pp (95% CI +9.47 to +15.25); H3 B−C −1.58 pp (CI −2.58 to −0.55), C/B full-path ratio 1.051× (CI 1.046–1.055) | **H1 TRAIN_ONLY_SCREEN PASS; H3 FAIL_NARROW**. MiniLM+projection 200.41 s, lexical A full path 6.21 s; no total efficiency win. Validation/test closed; H2 NOT_RUN.

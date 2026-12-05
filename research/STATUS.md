@@ -172,3 +172,8 @@ R23 completed with independent replay: the fixed position/role-bound encoder sco
 ### R24 preregistration (2026-12-05)
 
 A separate train-only study will compare lexical n-gram HDC, frozen MiniLM-to-bipolar-HDC, and logistic regression on the same transferred HDC vectors. It excludes all source IDs from R22/R23 and keeps FewRel validation and hidden test unopened. H1 (representation) and H3 (prototype mechanism vs lightweight fitted head) are independent; H2 is NOT_RUN because the new-input path uses MiniLM attention. Protocol, model/source manifests, lock file, runner and verifier are being committed before episode generation and embedding. See [R24 plan](R24_FEWREL_MINILM_HDC_PLAN.md).
+
+
+### R24 outcome (2026-12-05)
+
+Independent replay passes on 120 new train-only episodes, excluding all R22/R23 source IDs. A lexical HDC=62.02%, B MiniLM-to-HDC=74.40% (+12.38 pp; 95% hierarchical CI +9.47 to +15.25), meeting the registered **TRAIN_ONLY_SCREEN H1 PASS** threshold. C logistic regression on the same bipolar hypervectors=75.98%; B−C=−1.58 pp (CI −2.58 to −0.55), and the C/B full-path time ratio=1.051× (CI 1.046–1.055), so **H3 FAIL_NARROW**. MiniLM encoding + projection takes 200.41 s; full B is 200.50 s vs A's 6.21 s. This result does not establish a total efficiency advantage, blind/generalization performance, H2, or historical causation. Public validation and hidden test remain unopened. See [R24 report](../results/fewrel_minilm_hdc_20261205_r1/README.md). Overall goal remains ACTIVE.
