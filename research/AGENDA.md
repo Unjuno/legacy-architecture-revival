@@ -256,3 +256,7 @@ R27 has a frozen train-only H1 screen protocol using pinned DistilBERT `[CLS]` f
 ### R27 H1 screen outcome and next candidate
 
 Frozen DistilBERT `[CLS]` plus linear readout fails on three train-only grouped folds: 26.87–30.87% exact vs lexical 72.37–73.13%; all paired query-group bootstrap intervals are negative and the independent audit passes. This is a candidate-specific rejection, not a transformer/WFA-wide result. Do not tune on these folds. Next pursue a materially different, task-supervised representation/slot extraction design or park R27; H2 encoder-free transfer and H3 adequate comparator remain untested. Keep official test and graph closed. [Report](../results/zograscope_contextual_h1_20261205_r1/README.md).
+
+### R27 distinct gold-linked task variant (candidate only)
+
+The raw-NL skeleton classifier is a narrow task with no value recovery; its frozen DistilBERT `[CLS]` feature screen failed H1. The paper's §4 says evaluations assume perfect entity linking by passing gold entities, while its no-gold condition is separately reported (Table 5). A separate protocol proposes a train-only `nl_gold_linked` → full Cypher AST study, but it is **NOT_RUN** and distinct from raw-NL results. Pole graph terms remain unresolved, so no execution accuracy can be claimed. First audit linked-field/AST value alignment and freeze a task-supervised slot representation; never pool with previous results. See [candidate plan](R27_ENTITY_LINKED_PARSER_PLAN.md).
