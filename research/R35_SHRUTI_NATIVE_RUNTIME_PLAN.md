@@ -1,6 +1,6 @@
 # R35 backend-matched SHRUTI-inspired runtime comparison
 
-Status: **IMPLEMENTATION IN PROGRESS — NOT_RUN** (2026-12-05). R35 is a follow-up to the negative R34 Python result; it uses entirely fresh seed clusters and does not pool or retune R34. It tests a native implementation layer, not CM-5 reproduction or historical causation. A pre-run measurement amendment adds a `getrusage` peak-RSS cross-check to the original 5 ms `/proc` sampling protocol; no R35 inputs have been generated.
+Status: **COMPLETE — FAIL_NARROW_H3; INDEPENDENT AUDIT PASS** (2026-12-05). R35 followed the negative R34 Python result with fresh seeds and did not pool or retune R34. It tested a native implementation layer, not CM-5 reproduction or historical causation. Results and artifacts: [R35 archive](../results/shruti_native_runtime_20261205_r1/README.md).
 
 ## Motivation and primary-source boundary
 

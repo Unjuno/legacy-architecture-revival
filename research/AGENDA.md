@@ -1,5 +1,9 @@
 # Research agenda
 
+## R36: fixed-size owner bitmap state comparison — preregistered
+
+R36 follows R35's measured latency and memory scaling with per-worker predicate-indexed hash sets. It holds the owner-partitioned asynchronous inference/event mechanism fixed and changes the worker's accepted-activation state to a dense 256×256 bitmap. Sequential, existing hash-set async, and bitmap async are run on identical fresh-seed inputs. H3 remains the primary decision; hash-vs-bitmap is a diagnostic ablation. The full H/T/D/C/U protocol is [here](R36_SHRUTI_BITMAP_STATE_PLAN.md). **NOT_RUN.** No R36 inputs have been generated; implementation must be frozen before generation. Overall objective remains active.
+
 ## R35: backend-matched native runtime — preregistered
 
 R35 followed R34's independently audited H3 failure to separate Python/IPC overhead from owner-partitioned asynchronous execution. Its 120-cell C++20 run completed and independent audit passed. **H3 FAIL_NARROW:** sequential/asynchronous mean ratio 0.32469 (95% seed-cluster CI 0.31089–0.33909); async/sequential peak-RSS ratio 3.89684 (CI 3.85677–3.94998). Full report and exact artifacts: [R35 archive](../results/shruti_native_runtime_20261205_r1/README.md); preregistered H/T/D/C/U: [protocol](R35_SHRUTI_NATIVE_RUNTIME_PLAN.md). The backend match makes Python-only overhead an insufficient explanation for this implementation's failure, but does not establish a general SHRUTI limit or historical failure cause. Next: profile message/dedup storage costs or test another classical computation with a suitable modern representation task. Overall goal remains active.
