@@ -1,6 +1,6 @@
 # R25 FewRel attention-free sparse distillation screen
 
-Registered 2026-12-05 before R25 split generation, MiniLM embedding, or training. Status: **PREREGISTERED / NOT_RUN**. This is a train-only development experiment using the author-distributed FewRel training split. Do not access the public validation or hidden test for this screen.
+Registered 2026-12-05 before R25 split generation, MiniLM embedding, or training. Status: **EXECUTED; independent deployment-path replay PASS; H2 FAIL for this student/task screen**. This is a train-only development experiment using the author-distributed FewRel training split. Do not access the public validation or hidden test for this screen.
 
 ## Question and hypotheses
 
@@ -54,3 +54,9 @@ Commit the runner, independent verifier, requirements lock, manifests, and proto
 - Weinberger, Kilian et al. “Feature Hashing for Large Scale Multitask Learning.” *ICML 2009*. DOI: [10.5555/1553374.1553516](https://dl.acm.org/doi/10.5555/1553374.1553516). Sparse hashed feature mapping reference; not evidence of this model's performance.
 
 Overall research goal remains **ACTIVE** regardless of this screen's outcome.
+
+## Post-run result and recorded deviations (2026-12-05)
+
+The full train-only screen produced 22,245 train and 5,590 held-out instances. The soft student converged and all saved student predictions replay. On the actual evaluation-only deployment batch path, the MiniLM teacher is 49.91%, distilled sparse student 36.71%, and directly supervised sparse diagnostic 45.10%. Student−teacher is −13.20 pp (95% CI −14.28 to −12.13), below the −1 pp frozen accuracy floor, so H2 **FAILS** for this student. Student is much faster (teacher/student complete-path ratio 26.26×, paired-run 95% CI 25.57–26.99) and smaller (7.86 MB vs 23.62 MB), but accuracy is not preserved.
+
+Post-run audit deviation: evaluation-only teacher batches differ from the original runner's concatenated train+holdout embedding batches for 214 of 5,590 examples. The deployment-path output is independently reproduced and matches each of the five cold workers; both teacher accuracies and the mismatch count are preserved in the report. The original `ru_maxrss` values from cold workers are invalid for method comparison: every child reported the parent's identical 1,584,160 KiB high-water mark, inconsistent with live RSS and a standalone worker. RSS is excluded from the decision. The accuracy gate alone decisively rejects H2 here. Initial failed verifier attempt, correction and RSS caveat are preserved in [audit history](../results/fewrel_sparse_distillation_20261205_r1/AUDIT_HISTORY.md); all raw predictions and timings remain archived.

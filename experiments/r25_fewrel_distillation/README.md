@@ -1,6 +1,6 @@
 # R25: attention-free FewRel distillation
 
-**Status: preregistered, runner and independent verifier frozen before execution. NOT_RUN.** This is a train-only held-out-source screen. FewRel validation and hidden test remain closed.
+**Status: executed; deployment-path replay passes; H2 FAIL for this student/task screen.** The runner and original verifier were committed before execution. A post-run verifier correction and inference-context deviation are preserved in the result archive. This is a train-only held-out-source screen. FewRel validation and hidden test remain closed.
 
 Read the [protocol](../../research/R25_FEWREL_SPARSE_DISTILLATION_PLAN.md) before running. It defines the source-ID split, excluded prior IDs, model families, H2 thresholds, uncertainties, and no-test boundary. Dataset provenance is pinned in [`source_manifest.json`](source_manifest.json); sentences must not be committed.
 

@@ -99,11 +99,14 @@ def main():
  for kind in ('student_distilled','student_hard'):
   m=np.load(a.result_dir/f'{kind}.npz');preds[kind]=np.argmax(np.asarray(X@m['coef'].T)+m['intercept'],axis=1)
  Et=embed_independent(texts,a.model_dir);m=np.load(a.result_dir/'teacher_head.npz');preds['teacher']=np.argmax(Et@m['coef'].T+m['intercept'],axis=1)
- checks={k:bool(v.tolist()==res['predictions'][k]) for k,v in preds.items()}
- if not all(checks.values()):raise RuntimeError(f'prediction mismatch {checks}')
- ydiff=hierarchical_bootstrap(y,preds['teacher'],preds['student_distilled'],rel)
  bench=json.loads((a.result_dir/'cold_benchmark.json').read_text());bt={x['replicate']:x for x in bench if x['kind']=='teacher'};bs={x['replicate']:x for x in bench if x['kind']=='student_distilled'}
  if sorted(bt)!=list(range(5)) or sorted(bs)!=list(range(5)):raise RuntimeError('missing cold benchmark replicates')
+ online_teacher=np.asarray(bt[0]['predictions'],dtype=np.int64)
+ if any(x['predictions']!=online_teacher.tolist() for x in bt.values()):raise RuntimeError('teacher cold-run predictions are not deterministic')
+ checks={'student_distilled':bool(preds['student_distilled'].tolist()==res['predictions']['student_distilled']),'student_hard':bool(preds['student_hard'].tolist()==res['predictions']['student_hard']),'teacher_online_vs_cold_worker':bool(preds['teacher'].tolist()==online_teacher.tolist()),'teacher_offline_train_output_matches_online':bool(online_teacher.tolist()==res['predictions']['teacher'])}
+ if not all(v for k,v in checks.items() if k!='teacher_offline_train_output_matches_online'):raise RuntimeError(f'prediction mismatch {checks}')
+ raw_teacher_mismatches=int(np.sum(online_teacher!=np.asarray(res['predictions']['teacher'],dtype=np.int64)))
+ ydiff=hierarchical_bootstrap(y,online_teacher,preds['student_distilled'],rel)
  for kind,prd in [('teacher',preds['teacher']),('student_distilled',preds['student_distilled'])]:
   for x in (bt if kind=='teacher' else bs).values():
    if x['predictions']!=prd.tolist():raise RuntimeError(f'cold-run output mismatch {kind}')
@@ -111,9 +114,11 @@ def main():
  speed={'mean':float(np.mean(ratios)),'ci95':[float(np.quantile(boot,.025)),float(np.quantile(boot,.975))],'paired_run_ratios':ratios.tolist(),'draws':10000,'seed':25012027,'bootstrap_clusters':5}
  md=(a.result_dir/'inference_metadata.json').stat().st_size
  teacher_bytes=sum(x['bytes'] for x in res['model_artifacts'].values())+(a.result_dir/'teacher_head.npz').stat().st_size+md;student_bytes=(a.result_dir/'student_distilled.npz').stat().st_size+md
- t_rss=max(x['peak_rss_kib'] for x in bt.values());s_rss=max(x['peak_rss_kib'] for x in bs.values())
  fitting_ok=bool(res['soft_optimizer']['success']) and not res['teacher_fit_warnings'] and not res['hard_fit_warnings'] and not any(f['warnings'] for f in res['fold_records'])
- decision='NOT_RUN_INVALID_FIT' if not fitting_ok else ('PASS' if ydiff['ci95'][0]>-.01 and speed['ci95'][0]>=2 and student_bytes<=teacher_bytes and s_rss<=t_rss else ('FAIL' if ydiff['ci95'][1]<-.01 or speed['ci95'][1]<2 or student_bytes>teacher_bytes or s_rss>t_rss else 'UNCERTAIN'))
- report={'audit':'PASS_R25_INDEPENDENT_REPLAY','split_ids_and_exclusions':'PASS','fold_assignments':'PASS','heldout_predictions':checks,'fit_validity':fitting_ok,'accuracy':{'teacher':float(np.mean(preds['teacher']==y)),'student_distilled':float(np.mean(preds['student_distilled']==y)),'student_hard':float(np.mean(preds['student_hard']==y))},'student_minus_teacher':ydiff,'teacher_over_student_cold_path_speed_ratio':speed,'serialized_bytes':{'teacher_model_plus_head_plus_metadata':teacher_bytes,'student_distilled_plus_metadata':student_bytes},'isolated_peak_rss_kib':{'teacher_max_of_5':t_rss,'student_max_of_5':s_rss},'H2_decision':decision,'elapsed_seconds':time.perf_counter()-start}
+ if not fitting_ok:decision='NOT_RUN_INVALID_FIT'
+ elif ydiff['ci95'][1]<=-.01 or speed['ci95'][1]<2 or student_bytes>teacher_bytes:decision='FAIL'
+ elif ydiff['ci95'][0]>-.01 and speed['ci95'][0]>=2:decision='UNCERTAIN_RSS_NOT_VALIDLY_MEASURED'
+ else:decision='UNCERTAIN'
+ report={'audit':'PASS_ONLINE_REPLAY_WITH_RAW_BATCH_CONTEXT_DIVERGENCE' if raw_teacher_mismatches else 'PASS_R25_INDEPENDENT_REPLAY','verifier_sha256':sha(Path(__file__).read_bytes()),'split_ids_and_exclusions':'PASS','fold_assignments':'PASS','heldout_predictions':checks,'teacher_online_minus_raw_prediction_count':raw_teacher_mismatches,'teacher_accuracy_raw_mixed_train_eval_batches':float(np.mean(np.asarray(res['predictions']['teacher'])==y)),'teacher_accuracy_deployment_eval_batches':float(np.mean(online_teacher==y)),'fit_validity':fitting_ok,'accuracy':{'teacher_deployment_eval_batches':float(np.mean(online_teacher==y)),'student_distilled':float(np.mean(preds['student_distilled']==y)),'student_hard':float(np.mean(preds['student_hard']==y))},'student_minus_teacher':ydiff,'teacher_over_student_cold_path_speed_ratio':speed,'serialized_bytes':{'teacher_model_plus_head_plus_metadata':teacher_bytes,'student_distilled_plus_metadata':student_bytes},'rss_measurement_status':'INVALID_INHERITED_RUSAGE_SELF_HIGHWATER; identical values in independent children contradicted observed worker RSS; excluded from H2 decision','H2_decision':decision,'H2_failure_basis':'accuracy noninferiority upper 95% bound is below -1 pp' if decision=='FAIL' and ydiff['ci95'][1]<=-.01 else None,'elapsed_seconds':time.perf_counter()-start}
  a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(report,indent=2,sort_keys=True)+'\n');print(json.dumps(report))
 if __name__=='__main__':main()
