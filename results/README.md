@@ -1,5 +1,7 @@
 # Evidence register
 
+| [QUITE R51 train-only group feasibility](quite_train_group_feasibility_20261205_r1/README.md) | Pinned official-train JSON and ProbLog only; 13 subnetworks across 8 source groups; no official validation/test or reserved custom-test payloads | **FAIL**: premise/QE blocks align 13/13; fit 555 premises/215 questions, feasibility validation 143/23 (minimum 25); 10/238 finite answers outside [0,1] | Feasibility only; no model, predictions, H1/H2/H3, accuracy or runtime. Thresholds unchanged; answer encoding diagnosis is next.
+
 Candidate audits and preflights are also recorded in `research/STATUS.md`; a candidate advance is not an experiment result.
 
 | [QUITE probabilistic-reasoning candidate audit](quite_candidate_audit_20261205_r1/README.md) | Primary paper, official repository license/provenance and pinned `Metadata.csv` only; no example/answer/ProbLog payload | **CONDITIONAL**: 30 subnetworks, 14 original BNs; 7/14 original networks span multiple official splits, including 5 shared between train and test | Published source-network-disjoint evaluation claim is not reproduced. Official CC BY 4.0 corpus grant is stated but referenced `LICENSE_CORPUS` is absent. No H1/H2/H3, predictions, runtime or historical-cause result. Next: train-only group-disjoint feasibility audit.

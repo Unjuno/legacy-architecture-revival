@@ -1,5 +1,9 @@
 # Legacy Architecture Revival
 
+## Current research status (2026-12-05)
+
+R51's preregistered QUITE train-only source-group feasibility screen **FAILED**: all 13 selected subnetworks aligned numeric premise and QE counts with their ProbLog blocks, but feasibility validation had 23 questions against a frozen minimum of 25, and 10/238 numeric answers were outside [0,1]. No model was trained, no accuracy/runtime was measured, and no H1/H2/H3 claim is made. Official validation/test and reserved custom-test payloads remain unopened. Next: diagnose answer encoding using aggregate-only train data without relaxing R51's criteria. See the [R51 result](results/quite_train_group_feasibility_20261205_r1/README.md), [status](research/STATUS.md), and [agenda](research/AGENDA.md).
+
 ## Latest candidate audit: QUITE (R50)
 
 QUITE is a promising probabilistic-graphical-model candidate because the corpus provides natural-language probability premises, corresponding ProbLog programs and posterior-probability answers. R50 used only the primary paper, license/provenance pages and pinned official metadata; no example, answer, ProbLog, validation or test payload was accessed. The metadata contradicts the paper's source-network-disjoint split claim: 7/14 source networks span partitions, five across train and test. The corpus is stated CC BY 4.0 in official materials, though the README-referenced `LICENSE_CORPUS` is absent; code is AGPL-3.0 and is not used. QUITE stays conditional pending a train-only grouped-split feasibility audit. See [R50 report](results/quite_candidate_audit_20261205_r1/README.md) and [current research status](research/STATUS.md). The overall goal remains active.

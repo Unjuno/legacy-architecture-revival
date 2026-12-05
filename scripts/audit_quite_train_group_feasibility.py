@@ -72,7 +72,8 @@ def main() -> None:
         g["premise_aligned"]+=int(len(numeric)==len(pblocks))
         g["qe_aligned"]+=int(len(qes)==len(qblocks))
         for kind,content in raw.items():
-            g[f"{kind}_bytes"]+=len(content)
+            size_key={"json":"json_bytes","premises":"premise_bytes","qe":"qe_bytes"}[kind]
+            g[size_key]+=len(content)
             digesters[f"{part}_{kind}"].update(len(content).to_bytes(8,"big")); digesters[f"{part}_{kind}"].update(content)
         fetched_paths.extend(urls.values())
     parts={}
