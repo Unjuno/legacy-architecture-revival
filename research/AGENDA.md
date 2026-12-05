@@ -1,5 +1,9 @@
 # Research agenda
 
+## R58 candidate decision and R59 preflight
+
+R58 selected FLDx2 for its author-provided CC BY 4.0 notice, official proof/formula fields, multi-step synthetic logic tasks and CPU-sized release. This is controlled formal reasoning, not open-domain semantics. The two example pairs shown in the search preview are excluded because their split attribution was not visible. R59 freezes a train-only aggregate preflight on the pinned train shard, with validation/test untouched; its runner and independent verifier are committed before any data fetch. See [R58 source/rights audit](R58_FLDX2_CANDIDATE_AUDIT.md) and [R59 plan](R59_FLDX2_TRAIN_PREFLIGHT_PLAN.md). After R59, if the fixed coverage gate passes, preregister a separate formal-input classical/neural H3 adequacy study. Keep text-to-formula H1 and lightweight full-path H2 independent. Overall goal remains active.
+
 ## R57 complete: HDC audited; next prioritize FAUSTUS-style semantics
 
 R0 digits exactly reproduces; FewRel R22–R25 independent replays pass; R30 and R32 evaluation artifacts were integrity-checked without reopening their one-time splits. H1 representation benefits recur, but H2/H3 do not meet the combined efficiency target: R24's encoder path is costly and misses 2× speed, R25's fast student loses 13.20 pp, and R0's distilled MLP is faster/smaller. Continue HDC as a baseline, not the active hypothesis. Next, literature-search and screen a proof-bearing, openly licensed, CPU-bounded semantic inference task suitable for marker passing/FAUSTUS, then preregister H1/H2/H3 separately. See [R57 audit](R57_HDC_REPRODUCIBILITY_AUDIT.md) and [results](../results/hdc_reproducibility_audit_20261205_r1/README.md).

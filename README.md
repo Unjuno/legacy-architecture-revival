@@ -2,6 +2,12 @@
 
 ## Current research status (2026-12-05)
 
+**R58 advanced FLDx2 to a preregistered train-only structure preflight; R59 has not run yet.** The authors' FLDx2 release is CC BY 4.0, includes formal facts/hypotheses, proof traces, three-valued labels and official 100k/5k/5k splits. The corpus is synthetic and template-generated; it supports a controlled proof-reasoning study, not open-domain semantic understanding. Two abbreviated rows appeared in a search-result preview with unknown split attribution; the R59 plan excludes every matching hypothesis/formula pair from any use. R59 is frozen to the pinned train shard only; no train shard has been fetched, and validation/test remain unopened. H1/H2/H3 are not run. See [R58 audit](research/R58_FLDX2_CANDIDATE_AUDIT.md) and [R59 plan](research/R59_FLDX2_TRAIN_PREFLIGHT_PLAN.md).
+
+R57 independently audited existing HDC results: digits exactly reproduce, FewRel R22–R25 replay independently, and R30/R32 artifacts pass integrity checks without reopening one-time splits. Representation gains recur, but no complete HDC light-runtime advantage is established: R24 misses the 2× speed gate and R25 loses 13.20 points despite its speedup. HDC remains a baseline. See the [R57 report](results/hdc_reproducibility_audit_20261205_r1/README.md).
+
+## Prior cycle log (R51–R56)
+
 R51's preregistered QUITE train-only source-group feasibility screen **FAILED**: all 13 selected subnetworks aligned numeric premise and QE counts with their ProbLog blocks, but feasibility validation had 23 questions against a frozen minimum of 25, and 10/238 numeric answers were outside [0,1]. No model was trained, no accuracy/runtime was measured, and no H1/H2/H3 claim is made. Official validation/test and reserved custom-test payloads remain unopened. Next: diagnose answer encoding using aggregate-only train data without relaxing R51's criteria. See the [R51 result](results/quite_train_group_feasibility_20261205_r1/README.md), [status](research/STATUS.md), and [agenda](research/AGENDA.md).
 
 R52 rejects a percentage-scale explanation: all 10 out-of-range answers are negative; none are greater than 1. The primary paper and official repo define them as probabilities and document no negative sentinel. An undocumented sentinel versus label error remains unresolved. See the [R52 diagnostic](results/quite_answer_range_diagnostic_20261205_r1/README.md). The next registered step checks whether negative values share one exact value, without retaining it.
@@ -16,9 +22,7 @@ The active R56 design check uses verified R51–R55 aggregate archives only: fit
 
 R56 passes the revised, explicitly sentinel-aware feasibility gate: fit has 430 numeric premises, 153 QE parse targets (147 answerable); HAILFINDER validation has 125 premises, 62 targets (60 answerable); all 11 subnetworks align. This is only a development-split readiness result. No model, prediction, accuracy or runtime experiment has yet been run. See [R56 report](results/quite_sentinel_aware_feasibility_20261205_r1/README.md); next freeze the distinct H1/H2/H3 parser comparisons and then execute within CPU limits.
 
-R57 audited existing HDC work: the digits run exactly reproduces; FewRel R22–R25 independent replays pass, retaining R23 H1 FAIL, R24 H1 train-screen PASS/H3 narrow FAIL, and R25 H2 FAIL; R30/R32 one-time evaluation artifacts were checksum-audited without reopening them. HDC has repeated representation gains but no verified end-to-end light-runtime win. Active priority now moves to a source-grounded FAUSTUS-style semantic-inference candidate with proof traces. See [R57 report](results/hdc_reproducibility_audit_20261205_r1/README.md).
-
-## Latest candidate audit: QUITE (R50)
+## Earlier candidate audit: QUITE (R50)
 
 QUITE is a promising probabilistic-graphical-model candidate because the corpus provides natural-language probability premises, corresponding ProbLog programs and posterior-probability answers. R50 used only the primary paper, license/provenance pages and pinned official metadata; no example, answer, ProbLog, validation or test payload was accessed. The metadata contradicts the paper's source-network-disjoint split claim: 7/14 source networks span partitions, five across train and test. The corpus is stated CC BY 4.0 in official materials, though the README-referenced `LICENSE_CORPUS` is absent; code is AGPL-3.0 and is not used. QUITE stays conditional pending a train-only grouped-split feasibility audit. See [R50 report](results/quite_candidate_audit_20261205_r1/README.md) and [current research status](research/STATUS.md). The overall goal remains active.
 

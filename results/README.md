@@ -1,5 +1,9 @@
 # Evidence register
 
+| [R58 FLDx2 candidate audit](../research/R58_FLDX2_CANDIDATE_AUDIT.md) | Author-controlled primary-paper, corpus/generator repository, license, and Hub metadata audit only | **ADVANCE_TO_TRAIN_ONLY_PREFLIGHT**: author corpus CC BY 4.0; 100k/5k/5k; formula/proof fields confirmed | No split file or model; two abbreviated search-preview rows have unknown split attribution and are excluded by R59. Synthetic logic language limits natural-text claims. H1/H2/H3 NOT_RUN.
+
+| [R59 FLDx2 train preflight registration](../research/R59_FLDX2_TRAIN_PREFLIGHT_PLAN.md) | Pinned train shard only; fixed SHA/size; validation/test forbidden in this cycle | **PREREGISTERED / NOT_RUN** | Profiler and independent verifier committed before data access; no result or architecture claim yet.
+
 | [R57 HDC reproducibility audit](hdc_reproducibility_audit_20261205_r1/README.md) | Exact digits rerun; independent FewRel R22–R25 train replay; R30/R32 archive integrity only | **REPRODUCIBILITY AUDIT PASS** for the verifiers and archived manifests; preserves R23 H1 FAIL, R24 H1 train-screen PASS/H3 FAIL, R25 H2 FAIL | No complete HDC light-runtime advantage found; do not reopen R30/R32 one-time splits. Next priority: FAUSTUS-style proof-bearing semantic inference.
 
 | [QUITE R56 sentinel-aware group feasibility](quite_sentinel_aware_feasibility_20261205_r1/README.md) | Verified R51/R52/R53/R55 aggregates only; no new payloads | **PASS_FEASIBILITY_AFTER_SENTINEL_HANDLING**: fit 430 premises/153 QE (147 answerable), HAILFINDER validation 125/62 (60 answerable), alignment 11/11 | Feasibility only. R51 original FAIL preserved; no model/H1/H2/H3/accuracy/runtime. Development split is exploratory; DIABETES/HEPAR2 unopened.
