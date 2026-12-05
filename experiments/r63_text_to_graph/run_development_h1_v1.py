@@ -123,8 +123,9 @@ def embed(texts,model_dir,batch_size=32,thread_count=3):
  opts=ort.SessionOptions();opts.intra_op_num_threads=thread_count;opts.inter_op_num_threads=1;opts.execution_mode=ort.ExecutionMode.ORT_SEQUENTIAL
  t=time.perf_counter();session=ort.InferenceSession(str(model),sess_options=opts,providers=['CPUExecutionProvider']);tok=Tokenizer.from_file(str(tokpath));tok.enable_truncation(max_length=128);init=time.perf_counter()-t
  names={x.name:x.type for x in session.get_inputs()};outname=session.get_outputs()[0].name;parts=[];token_s=run_s=0.
- for start in range(0,len(texts),batch_size):
-  batch=texts[start:start+batch_size];t=time.perf_counter();enc=tok.encode_batch(batch);mx=max(len(x.ids) for x in enc)
+ unique_texts=list(dict.fromkeys(texts));unique_index={text:i for i,text in enumerate(unique_texts)}
+ for start in range(0,len(unique_texts),batch_size):
+  batch=unique_texts[start:start+batch_size];t=time.perf_counter();enc=tok.encode_batch(batch);mx=max(len(x.ids) for x in enc)
   ids=np.zeros((len(enc),mx),np.int64);mask=np.zeros_like(ids);types=np.zeros_like(ids)
   for i,e in enumerate(enc):ids[i,:len(e.ids)]=e.ids;mask[i,:len(e.ids)]=e.attention_mask;types[i,:len(e.ids)]=e.type_ids
   token_s+=time.perf_counter()-t;feed={}
@@ -134,7 +135,8 @@ def embed(texts,model_dir,batch_size=32,thread_count=3):
   if z.ndim!=3:raise RuntimeError(f'Expected token states, got {z.shape}')
   mk=mask[:,:,None].astype(z.dtype);pooled=(z*mk).sum(1)/np.maximum(mk.sum(1),1e-9)
   parts.append(pooled.astype(np.float32))
- return np.concatenate(parts),{'tokenizer_seconds':token_s,'onnx_seconds':run_s,'session_tokenizer_init_seconds':init},session,tok
+ unique_embeddings=np.concatenate(parts);inverse=np.fromiter((unique_index[text] for text in texts),dtype=np.int64,count=len(texts))
+ return unique_embeddings[inverse],{'tokenizer_seconds':token_s,'onnx_seconds':run_s,'session_tokenizer_init_seconds':init,'input_text_count':len(texts),'unique_text_count':len(unique_texts)},session,tok
 
 def sparse_features(train_texts,dev_texts):
  t=time.perf_counter();wv=TfidfVectorizer(analyzer='word',ngram_range=(1,2),dtype=np.float32);cv=TfidfVectorizer(analyzer='char',ngram_range=(2,5),dtype=np.float32)
