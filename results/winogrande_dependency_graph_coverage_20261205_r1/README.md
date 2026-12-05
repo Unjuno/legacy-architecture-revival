@@ -27,4 +27,4 @@ Reproduce from repository root:
 
 ## Next step
 
-R45 is a separate train-only diagnostic to break down parser failure causes: dependency annotation coverage, number of sentence roots, blank-to-root connectivity, exact option anchoring before/after spaCy tokenization, and within-sentence versus cross-sentence component paths. It will not alter R44's failed gate, inspect labels, or access dev/test. If the source has broad multi-root/parser gaps, choose a different graph construction or park this task pairing before dev.
+R45 and R46 are complete and archived separately. R45 found complete blank-to-own-sentence-root connectivity but exposed a difference between spaCy-token-sequence and raw-character option span methods. R46 exactly reproduces this report's R44 counts and confirms the method mismatch; it does not change this frozen gate or claim semantic adequacy. Next: R47 should classify span disagreements with aggregate-only diagnostics before deciding whether to redesign or park the route. Dev/test remain unopened.

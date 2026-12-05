@@ -22,4 +22,4 @@ R45 plan and code were committed before the train-only rerun. The runner request
 (cd results/winogrande_dependency_breakdown_20261205_r1 && sha256sum -c SHA256SUMS)
 ```
 
-Next: R46 should independently reproduce R44's exact metric from the frozen source functions and compare both path calculations on the same rows. Until this parity audit resolves the discrepancy, no graph-schema adequacy claim follows.
+R46 reproduced R44 exactly and isolated the mismatch to different option-span operationalizations. Next: a separately preregistered R47 aggregate-only audit should classify where these span methods diverge. No graph-schema adequacy claim follows from either screen.
