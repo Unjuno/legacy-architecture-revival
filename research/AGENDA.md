@@ -1,5 +1,10 @@
 # Research agenda
 
+## R61 next: fresh FAUSTUS-style transfer test
+
+R18 independently supports H1 on its generated typed-relation task (99.50% answers vs 56.60% for the narrow cue parser), while H2/H3 were not tested and its teacher feature path cost hundreds of CPU seconds offline. R19's different MiniLM candidate failed and is preserved. R25 further shows sparse distillation can trade away too much accuracy, so R61 will test this on entirely new relation wording and entities, with separate H1/H2/H3 decisions, an attention-free sparse teacher-distilled student, a gold-label sparse control, and an adequate raw-text MLP comparator. R60 FLDx2 fragments are parked after fixed train-only coverage failures. R61 is preregistered and NOT_RUN; confirmation is gated on source/template audit, a frozen independent verifier, and development adequacy. [Plan](R61_FAUSTUS_R18_LIGHTWEIGHT_TRANSFER_PLAN.md).
+
+
 ## R60 result; next return to FAUSTUS semantic inference
 
 R60 safely widened the formal scope but only 613/99,998 train records met the frozen bounded safe-Horn conditions (222 PROVED, 215 DISPROVED, 176 UNKNOWN), failing the 10,000 total and 1,000-per-label gates. The independent parser/verifier matched the aggregate and tree-fingerprint checks after a preserved verifier implementation failure was corrected. No validation/test or models were accessed. Do not loosen the gate post hoc. This rejects the fragment as a feasible benchmark slice, not the corpus or mechanism. Resume the FAUSTUS semantic inference line and audit prior experiments for the next actual H1/H2/H3 result. [R60 result](../results/fldx2_horn_scope_20261205_r1/README.md), [protocol](R60_FLDX2_HORN_SCOPE_PLAN.md).
