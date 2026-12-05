@@ -32,7 +32,7 @@ def marked(tokens,head,tail):
  for pos in range(len(tokens)+1):
   out.extend(x for _,x in sorted(before.get(pos,[])))
   if pos<len(tokens):out.append(str(tokens[pos]))
-  out.extend(x for _,x in sorted(after.get(pos,[])))
+  out.extend(x for _,x in sorted(after.get(pos+1,[])))
  return ' '.join(out)
 def build_split(rows,relation_order):
  ri={x:i for i,x in enumerate(relation_order)};texts=[];ys=[];groups=[];ids=[];bad=0
