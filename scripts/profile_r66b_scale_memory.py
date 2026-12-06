@@ -3,6 +3,7 @@
 import argparse,hashlib,json,os,resource,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def main():
  p=argparse.ArgumentParser();p.add_argument('--route',choices=['teacher','student'],required=True);p.add_argument('--seed',type=int,required=True);p.add_argument('--data',required=True);p.add_argument('--config',default='experiments/r65_neural_to_rule/r66b_scale_config.json');p.add_argument('--teacher-dir',default='results/r65_neural_to_rule_h2_20261206_r3/teacher');p.add_argument('--extraction',default='results/r65_neural_to_rule_h2_20261206_r3/extraction/extracted_rules.json');a=p.parse_args();cfg=json.loads(Path(a.config).read_text())

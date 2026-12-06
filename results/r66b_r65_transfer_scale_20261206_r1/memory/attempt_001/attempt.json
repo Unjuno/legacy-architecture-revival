@@ -1,0 +1,15 @@
+{
+  "accuracy_or_latency_outputs_changed": false,
+  "action": "Preserve this partial diagnostic, add the workspace root to the student route import path, freeze the correction, then rerun all six isolated route/seed processes into a fresh canonical file.",
+  "attempt": 1,
+  "completed_route": "teacher seed 41",
+  "failed_route": "student seed 41",
+  "failure": "ModuleNotFoundError importing experiments.r65_neural_to_rule.runtime; occurred before a student RSS value was written.",
+  "memory_audit_complete": false,
+  "partial_measurements_file": "partial_measurements.jsonl",
+  "partial_measurements_lines": 1,
+  "partial_measurements_sha256": "eb17760bcf66cf8e5c6e7fc007d9fc2c0fd02e077c71c39b3d309e637cd8363d",
+  "profiler_source_sha256": "1108b091ec4b39b5ca8976cfe5498ad6c8aa86140bfd731e77d81ba51aae1e2e",
+  "status": "PARTIAL_DIAGNOSTIC_ABORTED",
+  "study_id": "R66b"
+}
