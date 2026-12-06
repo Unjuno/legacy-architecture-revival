@@ -21,26 +21,26 @@ def main():
    for row in block:
     with torch.no_grad():logits=model(*collate_queries([row])[:-1]).detach().cpu().numpy()
     t=[float(z)>=0 for z in logits];qs=[(q['source'],q['relation'],q['target']) for q in row['queries']];s=answer_queries(row['edges'],rules,qs);o=answer_queries(row['edges'],oracle_rules,qs);g=[q['answer']=='TRUE' for q in row['queries']];ct=sum(x==y for x,y in zip(t,g));cs=sum(x==y for x,y in zip(s,g));co=sum(x==y for x,y in zip(o,g));tc+=ct;sc+=cs;oc+=co;total+=len(g);diff.append(ct/len(g)-cs/len(g));teacher_cluster.append(ct/len(g));student_cluster.append(cs/len(g))
-    got=met['per_seed'][key][str(n)]
-    for name,val in [('teacher_accuracy',tc/total),('student_accuracy',sc/total),('oracle_accuracy',oc/total)]:
-     if not np.isclose(got[name],val,atol=1e-12):errors.append(f'metric:{seed}:{n}:{name}')
-    if oc!=total:errors.append(f'oracle:{seed}:{n}')
-    if not np.allclose(got['teacher_cluster_accuracy'],teacher_cluster,atol=1e-12) or not np.allclose(got['student_cluster_accuracy'],student_cluster,atol=1e-12):errors.append(f'cluster_metrics:{seed}:{n}')
-    for route in ('teacher','student'):
-     timing=got['timing'][route];samples=timing['samples_ms']
-     if len(samples)!=cfg['rows_per_size']*cfg['runtime']['timing_repeats']:errors.append(f'timing_count:{seed}:{n}:{route}')
-     if not np.isclose(timing['throughput_clusters_s'],1000/np.mean(samples),rtol=1e-10):errors.append(f'timing_mean:{seed}:{n}:{route}')
-     if not np.isclose(timing['p50_ms'],np.quantile(samples,.5),rtol=1e-10) or not np.isclose(timing['p95_ms'],np.quantile(samples,.95),rtol=1e-10):errors.append(f'timing_quantile:{seed}:{n}:{route}')
-    # Every saved row is checked against the independently recomputed prediction.
-    cluster_diffs=[]
-    for row in block:
-     with torch.no_grad():z=model(*collate_queries([row])[:-1]).detach().cpu().numpy()
-     t=[float(x)>=0 for x in z];s=answer_queries(row['edges'],rules,[(q['source'],q['relation'],q['target']) for q in row['queries']]);gold=[q['answer']=='TRUE' for q in row['queries']];cluster_diffs.append(sum(x==y for x,y in zip(t,gold))/len(gold)-sum(x==y for x,y in zip(s,gold))/len(gold))
-     for q,tv,sv in zip(row['queries'],t,s):
-      x=lookup.get((seed,q['query_id']))
-      ov=answer_queries(row['edges'],oracle_rules,[(q['source'],q['relation'],q['target'])])[0]
-      if x is None or x['cluster_id']!=row['cluster_id'] or x['entity_count']!=n or x['gold']!=q['answer'] or x['teacher']!=('TRUE' if tv else 'FALSE') or x['student']!=('TRUE' if sv else 'FALSE') or x['oracle']!=('TRUE' if ov else 'FALSE'):errors.append(f'prediction:{seed}:{q["query_id"]}')
-    replayed[(seed,n)]=cluster_diffs
+   got=met['per_seed'][key][str(n)]
+   for name,val in [('teacher_accuracy',tc/total),('student_accuracy',sc/total),('oracle_accuracy',oc/total)]:
+    if not np.isclose(got[name],val,atol=1e-12):errors.append(f'metric:{seed}:{n}:{name}')
+   if oc!=total:errors.append(f'oracle:{seed}:{n}')
+   if not np.allclose(got['teacher_cluster_accuracy'],teacher_cluster,atol=1e-12) or not np.allclose(got['student_cluster_accuracy'],student_cluster,atol=1e-12):errors.append(f'cluster_metrics:{seed}:{n}')
+   for route in ('teacher','student'):
+    timing=got['timing'][route];samples=timing['samples_ms']
+    if len(samples)!=cfg['rows_per_size']*cfg['runtime']['timing_repeats']:errors.append(f'timing_count:{seed}:{n}:{route}')
+    if not np.isclose(timing['throughput_clusters_s'],1000/np.mean(samples),rtol=1e-10):errors.append(f'timing_mean:{seed}:{n}:{route}')
+    if not np.isclose(timing['p50_ms'],np.quantile(samples,.5),rtol=1e-10) or not np.isclose(timing['p95_ms'],np.quantile(samples,.95),rtol=1e-10):errors.append(f'timing_quantile:{seed}:{n}:{route}')
+   # Every saved row is checked against the independently recomputed prediction.
+   cluster_diffs=[]
+   for row in block:
+    with torch.no_grad():z=model(*collate_queries([row])[:-1]).detach().cpu().numpy()
+    t=[float(x)>=0 for x in z];s=answer_queries(row['edges'],rules,[(q['source'],q['relation'],q['target']) for q in row['queries']]);gold=[q['answer']=='TRUE' for q in row['queries']];cluster_diffs.append(sum(x==y for x,y in zip(t,gold))/len(gold)-sum(x==y for x,y in zip(s,gold))/len(gold))
+    for q,tv,sv in zip(row['queries'],t,s):
+     x=lookup.get((seed,q['query_id']))
+     ov=answer_queries(row['edges'],oracle_rules,[(q['source'],q['relation'],q['target'])])[0]
+     if x is None or x['cluster_id']!=row['cluster_id'] or x['entity_count']!=n or x['gold']!=q['answer'] or x['teacher']!=('TRUE' if tv else 'FALSE') or x['student']!=('TRUE' if sv else 'FALSE') or x['oracle']!=('TRUE' if ov else 'FALSE'):errors.append(f'prediction:{seed}:{q["query_id"]}')
+   replayed[(seed,n)]=cluster_diffs
  # Recompute all stratified percentile draws with one continuously advancing RNG.
  rng=np.random.default_rng(cfg['bootstrap']['seed'])
  for seed in cfg['teacher_seeds']:
