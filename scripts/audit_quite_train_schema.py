@@ -46,8 +46,9 @@ def skeleton(target: str) -> str:
 def scan(target: str) -> tuple[bool, str, int, int]:
     """Recognize only the conservative ProbLog construct inventory used here."""
     text = target.strip()
-    if not text or "\n" in text or "\r" in text:
-        return False, "empty_or_multiline", 0, 0
+    if not text:
+        return False, "empty", 0, 0
+    text = re.sub(r"\s+", " ", text).strip()
     if text.count("::") != len(PROB.findall(text)):
         return False, "unsupported_probability_syntax", len(PROB.findall(text)), 0
     probs = len(PROB.findall(text))
@@ -60,7 +61,7 @@ def scan(target: str) -> tuple[bool, str, int, int]:
         return False, "missing_period_terminator", probs, rules
     if text.count(";") and text.count("::") < 2:
         return False, "single_probability_disjunction", probs, rules
-    allowed = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.'(),;:%- >\n\t")
+    allowed = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.'(),;:%- >")
     if any(ch not in allowed for ch in text):
         return False, "unclassified_punctuation", probs, rules
     family = "conditional_annotated_disjunction" if rules and ";" in text else \
@@ -91,22 +92,33 @@ def main() -> None:
     lengths = Counter()
     family_counts = Counter()
     target_hashes = set()
-    history_presence = Counter()
+    block_count_alignment = 0
+    target_text_sha = hashlib.sha256()
+    group_prolog_hash = defaultdict(hashlib.sha256)
     raw_bytes = 0
     row_count = 0
     for group, filename in selected:
         raw = fetch(f"{ROOT}/data/{filename}.json")
-        raw_bytes += len(raw)
+        prolog = fetch(f"{ROOT}/problog_data/premises/{filename}.pl")
+        raw_bytes += len(raw) + len(prolog)
         group_hash[group].update(len(raw).to_bytes(8, "big"))
         group_hash[group].update(raw)
+        group_prolog_hash[group].update(len(prolog).to_bytes(8, "big"))
+        group_prolog_hash[group].update(prolog)
         payload = json.loads(raw.decode("utf-8"))
         rows = payload.get("numeric_premises", [])
+        blocks = prolog.decode("utf-8").split("\n\n")
         per_group[group]["subnetworks"] += 1
         per_group[group]["rows"] += len(rows)
-        for row in rows:
+        per_group[group]["problog_blocks"] += len(blocks)
+        per_group[group]["json_problog_count_aligned"] += int(len(rows) == len(blocks))
+        block_count_alignment += int(len(rows) == len(blocks))
+        if len(rows) != len(blocks):
+            continue
+        for index, row in enumerate(rows):
             row_count += 1
-            text = row.get("input")
-            target = row.get("target")
+            text = row.get("content")
+            target = blocks[index].replace(f"% Premise {index}\n", "", 1).strip()
             if not isinstance(text, str) or not text.strip() or not isinstance(target, str) or not target.strip():
                 total["missing_input_or_target"] += 1
                 per_group[group]["missing_input_or_target"] += 1
@@ -114,13 +126,6 @@ def main() -> None:
             total["nonempty_input_target"] += 1
             per_group[group]["nonempty_input_target"] += 1
             target_hashes.add(sha(target.encode("utf-8")))
-            history = row.get("history")
-            history_presence["present_nonempty"] += int(bool(history))
-            history_presence["present_empty_or_null"] += int(not history)
-            if isinstance(history, list):
-                history_presence["history_items"] += len(history)
-            elif isinstance(history, str):
-                history_presence["history_items"] += int(bool(history.strip()))
             ok, family, probs, rules = scan(target)
             total["scanner_supported"] += int(ok)
             total["probability_literals"] += probs
@@ -138,11 +143,13 @@ def main() -> None:
             token_overlap_bins["(.5,1]"] += int(.5 < overlap < 1)
             token_overlap_bins["1"] += int(overlap == 1)
             lengths[str(min(len(target), 2048) // 128 * 128)] += 1
+            target_text_sha.update(target.encode("utf-8"))
+            target_text_sha.update(b"\0")
 
     unique_skeletons = len(all_skeletons)
     report = {
         "run": "R78 QUITE numeric-premise train schema audit",
-        "status": "PASS_SCHEMA_FEASIBILITY" if row_count >= 100 and total["nonempty_input_target"] == row_count and total["scanner_supported"] / max(1, row_count) >= .95 else "FAIL_SCHEMA_FEASIBILITY",
+        "status": "PASS_SCHEMA_FEASIBILITY" if len(selected) == 8 and block_count_alignment == 8 and row_count >= 100 and total["nonempty_input_target"] == row_count and total["scanner_supported"] / max(1, row_count) >= .95 else "FAIL_SCHEMA_FEASIBILITY",
         "source_commit": COMMIT,
         "metadata_git_blob_sha1": blob,
         "metadata_sha256": sha(metadata),
@@ -154,6 +161,7 @@ def main() -> None:
         "reserved_groups_requested": False,
         "reserved_groups": ["DIABETES", "HEPAR2"],
         "rows": row_count,
+        "json_problog_aligned_subnetworks": block_count_alignment,
         "subnetwork_profiles": {g: dict(per_group[g]) for g in sorted(FIT)},
         "aggregate": {"nonempty_input_target": total["nonempty_input_target"],
                       "missing_input_or_target": total["missing_input_or_target"],
@@ -164,11 +172,12 @@ def main() -> None:
                       "normalized_skeleton_types_with_frequency_ge_2": sum(n >= 2 for n in all_skeletons.values()),
                       "unique_exact_target_hashes": len(target_hashes),
                       "exact_target_duplicate_excess_count": row_count - len(target_hashes),
-                      "history_presence": dict(history_presence),
                       "token_overlap_bins": dict(sorted(token_overlap_bins.items())),
                       "target_length_bins_128_chars": dict(sorted(lengths.items()))},
         "scanner_family_counts": dict(sorted(family_counts.items())),
         "source_payload_sha256_by_group": {g: group_hash[g].hexdigest() for g in sorted(FIT)},
+        "problog_payload_sha256_by_group": {g: group_prolog_hash[g].hexdigest() for g in sorted(FIT)},
+        "problog_block_text_digest_sha256": target_text_sha.hexdigest(),
         "payload_bytes": raw_bytes,
         "retained_text_targets_or_example_ids": False,
         "model_fit_or_prediction": False,
