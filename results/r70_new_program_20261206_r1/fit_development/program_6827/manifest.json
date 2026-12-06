@@ -1,0 +1,17 @@
+{
+  "clusters": 1200,
+  "config_sha256": "1b5c91b195c8c5996ff4203b50483345a309e75e65ca1f8deddf21455389d9b5",
+  "data_file": "program_6827_fit_development.jsonl",
+  "data_sha256": "5af45ec419bdbc8fe2200c025f109d10836aa51914e5ea8fb06c87966d16362e",
+  "generator_sha256": "c274e4c9171413a861b3a49454bfba3e2cd58bbdf253711495ad3d99fcf39295",
+  "oracle_rule_table_sha256": null,
+  "oracle_use": "audit-only; fitting and inference routes receive the JSONL data and trained artifacts, never this table",
+  "program_seed": 6827,
+  "queries_per_cluster": 8,
+  "rng": "PCG64",
+  "seed": 68272,
+  "source_generator_sha256": "bb81b8bd3119015923b45f33197986b80c658a377be69720cbd0cc1e3df35bee",
+  "stage": "fit_development",
+  "study_id": "R70",
+  "teacher_config_sha256": null
+}
