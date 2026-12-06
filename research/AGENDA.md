@@ -2,6 +2,10 @@
 
 ## Active next cycle: fresh semantic structure acquisition; R75 FAUSTUS relation-structure H1 remains implementation-ready but gated on independent semantic review
 
+## R77 ATOMIC 2020 candidate (2026-12-06)
+
+**CONDITIONAL ADVANCE to task-design/metadata preflight only; payload unopened.** Official paper/repo/card identify CC-BY data, an official three-way split, and held-out normalized heads. COMET evaluates `(head, relation) → natural-language tail` generation, so it is not itself a multi-hop classical-inference benchmark and its published scores cannot be directly compared with marker passing. Potential route: independently define a train-only-derived, head-disjoint bounded path-query task over a small causal/temporal relation subset, only if those defeasible commonsense edges admit defensible composition semantics. Do not open official dev/test or run COMET yet. See [R77 audit](R77_ATOMIC2020_CANDIDATE_AUDIT.md). Overall goal ACTIVE.
+
 ## R76 NARS candidate audit (2026-12-06)
 
 The `NARS-Reasoning-v0.1` candidate is **PARKED as confirmatory evidence; metadata-only review complete**. Its paper presents supplied FOL/Narsese targets and filters examples to gold-label agreement after a fixed 20-cycle ONA run; its Phi-2 LoRA predicts labels directly and does not generate executable structures. Scoring the supplied gold programs would therefore be circular for accuracy. Composite-conclusion fallback can query a subformula. The dataset's CC-BY-SA card does not resolve ProverQA upstream licensing: ProverQA's paper discusses licensed source name/keyword lists but gives no dataset grant; the current Hub card omits a license and the observed ProverGen root has no LICENSE file. No examples were read. Keep as a compiler/runtime lead only; do not use payload absent rights clarification and an independent semantic/split audit. See [R76 candidate audit](R76_NARS_REASONING_CANDIDATE_AUDIT.md). R75 remains gated on human review. Overall objective remains ACTIVE.

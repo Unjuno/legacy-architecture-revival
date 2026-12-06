@@ -8,6 +8,8 @@
 
 **Latest LogicBench result: R72c `UNRESOLVED_PARSE`.** A frozen truth-table audit of all 600 commutation Aug questions parsed 271; all 271 labels agreed with `(P OR Q) entails (A OR B)`. It could not map 329 negative forms to atoms, so the family gate remains unresolved. Independent row-level verification passes. No parser tuning or Eval access occurred. R72b's grouped sparse baseline separately failed adequacy at 88.65% (95% group-bootstrap CI 86.30–90.69%). These are dataset/baseline findings, not H1/H2/H3 evidence. The overall objective remains ACTIVE. See [R72c archive](results/r72c_commutation_semantics_20261206_r1/README.md), [R72b archive](results/r72b_logicbench_aug_adequacy_20261206_r1/README.md), and [R72c protocol](research/R72C_LOGICBENCH_AUG_SEMANTICS_AUDIT.md).
 
+**R77 ATOMIC 2020 candidate: metadata-only conditional advance.** Rights are clearer and official splits are head-disjoint, but the paper evaluates one-hop tail generation rather than multi-step classical inference. A separate path-query task may be designed if relation composition can be independently justified. No corpus rows were opened. See [R77 audit](research/R77_ATOMIC2020_CANDIDATE_AUDIT.md).
+
 **R76 NARS candidate audit: PARKED before payload access.** The paper's NARS-Reasoning-v0.1 corpus supplies FOL/Narsese and filters examples to ONA agreement with inherited labels; its Phi-2 LoRA performs direct label classification, not executable structure generation. Upstream ProverQA rights remain unresolved. No examples were opened and no H1/H2/H3 result was produced. See [R76 audit](research/R76_NARS_REASONING_CANDIDATE_AUDIT.md). Overall objective remains ACTIVE.
 
 ## Current research status (2026-12-06)
