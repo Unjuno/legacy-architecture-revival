@@ -1,0 +1,282 @@
+{
+  "aggregate": {
+    "abstentions": 0,
+    "direction_accuracy_all_rows": 0.9,
+    "exact_edge_accuracy_all_rows": 0.9,
+    "label_accuracy_covered": 0.9166666666666666,
+    "label_confusion_matrix_labels_gold_rows_predicted_columns": {
+      "counts": [
+        [
+          11,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          12,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          10
+        ]
+      ],
+      "labels": [
+        "I",
+        "D",
+        "S",
+        "C",
+        "F"
+      ]
+    },
+    "label_coverage": 1.0,
+    "rows": 60
+  },
+  "argument_role_cues": {
+    "C": {
+      "source": [
+        "\\bslot\\b",
+        "\\brelation\\b",
+        "\\bfield\\b"
+      ],
+      "target": [
+        "\\btype\\b",
+        "\\bclass\\b",
+        "\\bcategory\\b"
+      ]
+    },
+    "D": {
+      "source": [
+        "\\bsubclass\\b",
+        "\\bnarrower\\b",
+        "\\bchild\\b",
+        "\\bspecific\\b",
+        "\\bspeciali[sz]ed?\\b",
+        "\\brefine\\w*\\b"
+      ],
+      "target": [
+        "\\bsuperclass\\b",
+        "\\bbroader\\b",
+        "\\bparent\\b",
+        "\\bgeneral\\b",
+        "\\bmore\\s+inclusive\\b"
+      ]
+    },
+    "F": {
+      "source": [
+        "\\bslot\\b",
+        "\\brelation\\b",
+        "\\bfield\\b"
+      ],
+      "target": [
+        "\\bobject\\b",
+        "\\bfiller\\b",
+        "\\bvalue\\b",
+        "\\bcontent\\b",
+        "\\bitem\\b"
+      ]
+    },
+    "I": {
+      "source": [
+        "\\bindividual\\b",
+        "\\bobject\\b",
+        "\\binstance\\b",
+        "\\bmember\\b",
+        "\\bexemplar\\b"
+      ],
+      "target": [
+        "\\bclass\\b",
+        "\\btype\\b",
+        "\\bcategory\\b",
+        "\\bconcept\\b"
+      ]
+    },
+    "S": {
+      "source": [
+        "\\bframe\\b",
+        "\\bclass\\b",
+        "\\bschema\\b",
+        "\\brecord\\s+type\\b",
+        "\\bstructure\\b"
+      ],
+      "target": [
+        "\\bslot\\b",
+        "\\brelation\\b",
+        "\\bfield\\b",
+        "\\bposition\\b"
+      ]
+    }
+  },
+  "fold_protocol": "fixed parser rules; GroupKFold(n_splits=5) by whole training lineage; v2 is a separately versioned train-only revision after v1 found role-context contamination and C/F cue ties",
+  "folds": [
+    {
+      "abstentions": 0,
+      "direction_accuracy_all_rows": 0.9333333333333333,
+      "exact_edge_accuracy_all_rows": 0.9333333333333333,
+      "fold": 1,
+      "heldout_lineages": [
+        "L002",
+        "L007",
+        "L012"
+      ],
+      "label_accuracy_covered": 0.9333333333333333,
+      "label_coverage": 1.0,
+      "n": 15
+    },
+    {
+      "abstentions": 0,
+      "direction_accuracy_all_rows": 0.7333333333333333,
+      "exact_edge_accuracy_all_rows": 0.7333333333333333,
+      "fold": 2,
+      "heldout_lineages": [
+        "L001",
+        "L006",
+        "L011"
+      ],
+      "label_accuracy_covered": 0.7333333333333333,
+      "label_coverage": 1.0,
+      "n": 15
+    },
+    {
+      "abstentions": 0,
+      "direction_accuracy_all_rows": 1.0,
+      "exact_edge_accuracy_all_rows": 1.0,
+      "fold": 3,
+      "heldout_lineages": [
+        "L005",
+        "L010"
+      ],
+      "label_accuracy_covered": 1.0,
+      "label_coverage": 1.0,
+      "n": 10
+    },
+    {
+      "abstentions": 0,
+      "direction_accuracy_all_rows": 0.9,
+      "exact_edge_accuracy_all_rows": 0.9,
+      "fold": 4,
+      "heldout_lineages": [
+        "L004",
+        "L009"
+      ],
+      "label_accuracy_covered": 1.0,
+      "label_coverage": 1.0,
+      "n": 10
+    },
+    {
+      "abstentions": 0,
+      "direction_accuracy_all_rows": 1.0,
+      "exact_edge_accuracy_all_rows": 1.0,
+      "fold": 5,
+      "heldout_lineages": [
+        "L003",
+        "L008"
+      ],
+      "label_accuracy_covered": 1.0,
+      "label_coverage": 1.0,
+      "n": 10
+    }
+  ],
+  "interpretation_limit": "The rule set is a pre-evaluation prototype, not a validated competent parser or an H1 result. Training-template cross-validation does not estimate held-out validation performance, and no rule may be adjusted using confirmation data.",
+  "label_cues": {
+    "C": [
+      "\\badmissible\\b",
+      "\\bpermitted\\b",
+      "\\ballow(?:ed|able)?\\b",
+      "\\bpossible\\s+(?:filler|value)\\w*\\b",
+      "\\brange\\s+(?:type|restriction|condition)\\b",
+      "\\bconstraint\\b",
+      "\\brestrict\\w*\\b",
+      "\\brequire\\w*\\b",
+      "\\bevery\\b",
+      "\\ball\\s+(?:possible|admissible|allowable)\\b"
+    ],
+    "D": [
+      "\\bsubclass\\b",
+      "\\bsuperclass\\b",
+      "\\bnarrower\\b",
+      "\\bbroader\\b",
+      "\\bhierarch\\w*\\b",
+      "\\btaxonom\\w*\\b",
+      "\\bspeciali[sz]\\w*\\b",
+      "\\bparent\\b",
+      "\\bchild\\b",
+      "\\bdescendant\\b",
+      "\\bsubtype\\b",
+      "\\bgeneraliz\\w*\\b",
+      "\\brefin\\w*\\b"
+    ],
+    "F": [
+      "\\bactual\\b",
+      "\\brecorded\\b",
+      "\\bspecific\\b",
+      "\\bparticular\\b",
+      "\\bconcrete\\b",
+      "\\bfiller\\b",
+      "\\boccup\\w*\\b",
+      "\\bvalue\\b",
+      "\\bcontent\\b"
+    ],
+    "I": [
+      "\\bindividual\\b",
+      "\\bmember\\w*\\b",
+      "\\binstance\\w*\\b",
+      "\\binstantiat\\w*\\b",
+      "\\bextension\\b",
+      "\\bexemplar\\b"
+    ],
+    "S": [
+      "\\bframe\\b",
+      "\\bschema\\b",
+      "\\bstructure\\b",
+      "\\bslot\\b",
+      "\\bfield\\b",
+      "\\brelation\\s+inventory\\b",
+      "\\bframe\\s+specification\\b",
+      "\\bclass\\s+description\\b"
+    ]
+  },
+  "registry_path": "/workspace/legacy-architecture-revival/experiments/faustus_r75/template_registry_candidate_v8_r7.json",
+  "registry_sha256": "3e9e1ddca1e0c41dbea473c2459bd5e96409d539ebe9f81420d7e041ca78dd50",
+  "scope": "60 authored training templates only; candidate validation/confirmation surfaces are not accessed; no corpus rows or labels generated",
+  "script_sha256": "9eaf838107604e5874275c6238d75ee44a9d71deaeffa86775db1b45f95d4d10",
+  "software": {
+    "python": "3.12.14"
+  },
+  "status": "TRAIN_TEMPLATE_PARSER_DIAGNOSTIC_ONLY",
+  "train_lineages": [
+    "L001",
+    "L002",
+    "L003",
+    "L004",
+    "L005",
+    "L006",
+    "L007",
+    "L008",
+    "L009",
+    "L010",
+    "L011",
+    "L012"
+  ]
+}
