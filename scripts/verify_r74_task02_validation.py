@@ -3,7 +3,7 @@
 import argparse,collections,hashlib,json,pickle,re,sys,tarfile
 from pathlib import Path
 import numpy as np
-ROOT=Path(__file__).resolve().parents[1];ARCHIVE=ROOT/"data/third_party/babi_v1.2/tasks_1-20_v1-2.tar.gz";ARCHIVE_SHA="0364ebde659f14d11bc21744516c5ec49d3d06cb692733f66680771244998898";MEMBER="tasks_1-20_v1-2/en-valid/qa2_valid.txt";MODEL_ROOT=ROOT/"results/r40_babi_task03_h1_h2_h3_20261205_r1";MODEL_SHA={4101:"8f9fca5ee733878bd32a78ceba2e2ae4448a43dcae73323a5299010003e30a79",4102:"0f7549b9c1fe07f0533e8b21e207e1973e626bfaba7a45b49312882ede1061e2",4103:"d063f92ec6bf16cd3cb0a987692f5a8fb73f9941d4a4e431d377010e04ee893c"};D_BYTES=15241693;SEED=7302;DRAWS=10000
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT));ARCHIVE=ROOT/"data/third_party/babi_v1.2/tasks_1-20_v1-2.tar.gz";ARCHIVE_SHA="0364ebde659f14d11bc21744516c5ec49d3d06cb692733f66680771244998898";MEMBER="tasks_1-20_v1-2/en-valid/qa2_valid.txt";MODEL_ROOT=ROOT/"results/r40_babi_task03_h1_h2_h3_20261205_r1";MODEL_SHA={4101:"8f9fca5ee733878bd32a78ceba2e2ae4448a43dcae73323a5299010003e30a79",4102:"0f7549b9c1fe07f0533e8b21e207e1973e626bfaba7a45b49312882ede1061e2",4103:"d063f92ec6bf16cd3cb0a987692f5a8fb73f9941d4a4e431d377010e04ee893c"};D_BYTES=15241693;SEED=7302;DRAWS=10000
 def sha(b):return hashlib.sha256(b).hexdigest()
 def norm(s):
  s=re.sub(r"\s+"," ",s.strip().rstrip(".,?!")).casefold()
@@ -56,13 +56,14 @@ def main():
  for rel,h in manifest.get("code_sha256",{}).items():
   if sha((ROOT/rel).read_bytes())!=h:errors.append("code_hash:"+rel)
  entries={}
+ audit_outputs={"independent_verification.json","independent_verification_r2.json","independent_verification_r3.json"}
  for line in (out/"SHA256SUMS").read_text().splitlines():
   h,rel=line.split("  ",1);p=(ROOT/rel).resolve()
   try:p.relative_to(out.resolve())
   except ValueError:errors.append("checksum_escape");continue
   if not p.is_file() or sha(p.read_bytes())!=h:errors.append("checksum:"+rel)
   entries[rel]=h
- expected={p.relative_to(ROOT).as_posix() for p in out.rglob("*") if p.is_file() and p.name!="SHA256SUMS"}
+ expected={p.relative_to(ROOT).as_posix() for p in out.rglob("*") if p.is_file() and p.name not in ({"SHA256SUMS"}|audit_outputs)}
  if set(entries)!=expected:errors.append("checksum_coverage")
  labels=("A","D","C_seed4101","C_seed4102","C_seed4103");preds={};lats={};workers={}
  for label in labels:
