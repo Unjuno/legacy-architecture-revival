@@ -74,3 +74,8 @@ The registered three R-GCN seeds score 78.792%, 79.500%, and 79.250% exact devel
 ## V3 preregistration boundary (2026-12-06)
 
 After v2's teacher adequacy gate failed (78.792–79.500% versus 95%), v3 tests the explicit candidate that endpoint identities were introduced too late. A new two-layer query-marked R-GCN marks each query's source/target nodes before message passing; every query is a separate disjoint graph component. New seeds 6530–6532 and training seeds 41/53/67 are frozen in `configuration_v3.json`; v2 dev is closed and will not be reused. The v3 hypothesis is teacher adequacy only. If the gate passes, proceed with the frozen H2 extraction/evaluation gates; if it fails, record `NOT_RUN_TEACHER_INADEQUATE` and diagnose without confirmation data. See `R65_V3_QUERY_MARKED_TEACHER_PREREGISTRATION.md`.
+
+
+### V3 data audit outcome (2026-12-06)
+
+After preregistration commit `d4f6e72`, fresh v3 train/development data were generated with rule/train/dev seeds 6530/6531/6532. Independent v3 audit passes with zero errors on 6,000 train and 1,200 development clusters, validates edge/query/closure/split constraints and hashes, and confirms no confirmation data. Exact data and source digests plus audit are in `results/r65_neural_to_rule_h2_20261206_r3/`. Teacher fitting is next; adequacy and H2 remain NOT_RUN.

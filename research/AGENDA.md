@@ -439,4 +439,4 @@ The design-only R63 audit now passes all 24 schema permutations and the adversar
 
 ## Active next step: R65 v3
 
-Run only after the preregistration commit. Generate fresh v3 train/development data, independently audit, then fit the frozen query-marked R-GCN teacher on CPU. Apply the existing >=95% per-seed adequacy gate. If adequate, continue with frozen extraction and student comparisons; if inadequate, preserve `NOT_RUN_TEACHER_INADEQUATE` and register a new diagnostic before touching any additional held-out data. Do not open confirmation before the gate.
+The fresh v3 train/development data have passed the independent audit. Next fit the frozen query-marked R-GCN teacher on CPU. Apply the existing >=95% per-seed adequacy gate. If adequate, continue with frozen extraction and student comparisons; if inadequate, preserve `NOT_RUN_TEACHER_INADEQUATE` and register a new diagnostic before touching any additional held-out data. Do not open confirmation before the gate.

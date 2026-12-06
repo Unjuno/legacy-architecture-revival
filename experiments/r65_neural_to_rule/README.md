@@ -61,7 +61,7 @@ python scripts/bootstrap_r65_teacher_adequacy_v2.py \
 
 ## V3 query-marked teacher (preregistered)
 
-V3 is a new teacher adequacy study, not a rerun or tuning pass on v2 development. Each query gets an independent copy of its graph with one-hot source and target markers present before both R-GCN layers. Fresh rule/train/development seeds are 6530/6531/6532; confirmation seed 6533 remains sealed. The protocol, config, generator, v3 teacher, and auditor are committed before generating any v3 data. The registered gate remains at least 95% exact development accuracy for each of three teacher seeds. If it fails, no student extraction, speed claim, or confirmation data.
+V3 is a new teacher adequacy study, not a rerun or tuning pass on v2 development. Each query gets an independent copy of its graph with one-hot source and target markers present before both R-GCN layers. Fresh rule/train/development seeds are 6530/6531/6532; confirmation seed 6533 remains sealed. The protocol, config, generator, v3 teacher, and auditor were committed before v3 data generation. The v3 train/dev data now pass the independent audit with zero errors; result data and source hashes are in `results/r65_neural_to_rule_h2_20261206_r3/`. No v3 teacher has been fitted yet. The registered gate remains at least 95% exact development accuracy for each of three teacher seeds. If it fails, no student extraction, speed claim, or confirmation data.
 
 Run the mechanics fixture with `/tmp/r65env/bin/python scripts/verify_r65_fixture_v3.py`. Generate and audit v3 only after its preregistration commit:
 
