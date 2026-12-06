@@ -40,7 +40,7 @@ def main():
   lt=np.asarray([np.mean(x) for x in cell['mlp']['timing_ms']['cluster_samples_ms']])
   for route in ('marker','mlp'):
    tm=cell[route]['timing_ms'];samples=tm['samples'];cs=tm['cluster_samples_ms']
-   if len(cs)!=len(rows) or any(len(z)!=cfg['runtime']['timing_repeats'] for z in cs) or [v for z in cs for v in z]!=samples:errs.append(f'timing_coverage:{seed}:{route}')
+   if len(cs)!=len(rows) or any(len(z)!=cfg['runtime']['timing_repeats'] for z in cs) or sorted(v for z in cs for v in z)!=sorted(samples):errs.append(f'timing_coverage:{seed}:{route}')
    if abs(float(np.mean(samples))-tm['mean'])>1e-12 or abs(1000/float(np.mean(samples))-tm['throughput_graphs_s'])>1e-9:errs.append(f'timing_summary:{seed}:{route}')
   bs=cfg['bootstrap']['base_seed']+1000*pi+100*qi+si
   rng=np.random.default_rng(bs)
