@@ -1,6 +1,6 @@
 # R66b R65 transfer scale screen
 
-**Status: PREREGISTERED / NOT_RUN.** The earlier R66 scale attempt is archived as invalid and will not be used. R66b holds the hidden rule program fixed at the R65 teacher's seed 6530, uses fresh graph/data seed 8666 and entity namespace `r66bscale_`, and corrects the prediction writer with an exact count-and-uniqueness guard. A pre-data program-match check independently reconstructed seed 6530 and matched all three R65 extracted tables (PASS; see `program_match_preflight.json`). No R66b data have been generated and no R66b score has been inspected.
+**Status: PASS_DATA_AUDIT / SCORES_NOT_RUN.** Protocol/code commit `cffb6ac` preceded data generation. R66b holds the hidden rule program fixed at the R65 teacher's seed 6530, uses fresh graph/data seed 8666 and entity namespace `r66bscale_`, and corrects the prediction writer with an exact count-and-uniqueness guard. The pre-data program-match check independently reconstructed seed 6530 and matched all three R65 extracted tables. The generated corpus contains 600 clusters / 4,800 queries / 201,600 unique entities; independent audit passes with zero errors and confirms no entity overlap with R65 train/dev/confirmation. Raw data, audit, manifest, provenance and hashes must be committed before scoring. No model predictions, timing or memory measurements have been generated.
 
 ## Question
 

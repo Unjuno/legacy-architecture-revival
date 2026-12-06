@@ -1,0 +1,37 @@
+{
+  "clusters": 600,
+  "config_sha256": "4024883801b1ef944d00b53e778badd85e642a3b3efb611c8159a1bb9268cbc6",
+  "data_audit_errors": 0,
+  "data_audit_sha256": "42c428bbe5b9c362e65da1d2075638a8e852083b592aeab0ee7c5c8a65eff01c",
+  "data_audit_status": "PASS",
+  "data_auditor_sha256": "f20a42aff05815c879bbd753094c7bdf2f218409312102cf0b2b1f8625f594bc",
+  "data_manifest_sha256": "faac6129a6dfc257a5873d2a097d831e5fcb052480797e5044dd5770c058f800",
+  "data_sha256": "6ed5d231a922936072bd177528e53844e38092e24d92d3dfdec11b2bd078a193",
+  "entity_counts": [
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "extracted_rules_sha256": "de24257ce4b955ab69d087d9217aa855758ba94c21d6c86eeed01ce3fe7ade1e",
+  "generator_sha256": "c47c5b505a4613d196481ddca65067e20da0d03bd61ca798756b9fe66239070d",
+  "hidden_program_seed": 6530,
+  "oracle_sha256": "90c2e9cbb3bc60bad8c0bad6337a570306b3058b0f3363073feb192d189e6bac",
+  "program_match_preflight_sha256": "ed8597866c4db6aa7eccb20918752b61227861817118bbe2ae3a9e81bf96cb76",
+  "program_match_preflight_status": "PASS",
+  "protocol_commit": "cffb6ac",
+  "queries": 4800,
+  "r66_data_reused": false,
+  "scoring_started": false,
+  "stage": "fresh_data_audited_not_scored",
+  "study_id": "R66b",
+  "teacher_checkpoint_sha256": {
+    "41": "84ce570c7a1e223a2f86d4b7bbe150e3d3feba096c4195a9cbe6d24bc060aafd",
+    "53": "ea8fced7250bcf650e7eedd3de23811d7dcfcc453320caf32007b6484431d2c9",
+    "67": "6ee2e2edc4ac8a83d7e20b7c3f303294bde40f74443eb4b997362f94e2b84650"
+  },
+  "teacher_program_seed": 6530,
+  "unique_entities": 201600
+}
