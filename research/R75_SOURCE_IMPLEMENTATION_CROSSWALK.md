@@ -4,13 +4,13 @@ Reviewed 2026-12-06 against Norvig (1989), *Marker Passing as a Weak Method for 
 
 ## Source link meanings and R75 use
 
-| Primitive | Norvig Table 1 meaning (paraphrased) | Partial implementation path use | R75 decision |
+| Primitive | Norvig Table 1 form and meaning | Partial implementation path use | R75 decision |
 |---|---|---|---|
-| `I` | instance/member link | starts Ref, Elaboration, and Filler halves | Include |
-| `D` | subclass link; path may repeat zero or more times | loop in Ref/Elaboration/Filler halves | Include |
-| `S` | slot/property link | Elaboration and Constraint halves; inverse in Filler half | Include |
-| `C` | constraint link | Elaboration/View half and inverse Constraint use | Include |
-| `F` | filler/value link | inverse start of Filler half; required with Elaboration for Concretion | Include |
+| `I` | `X-I-Y`: X is an element of class Y | starts Ref, Elaboration, and Filler halves | Include |
+| `D` | `X-D-Y`: class X is a subclass of Y; path may repeat zero or more times | loop in Ref/Elaboration/Filler halves | Include |
+| `S` | `X-S-R`: every X has at least one R relation | Elaboration and Constraint halves; inverse in Filler half | Include |
+| `C` | `R-C-Y`: every filler of relation R is a Y | Elaboration/View half and inverse Constraint use | Include |
+| `F` | `R-F-Y`: value of relation R is Y | inverse start of Filler half; required with Elaboration for Concretion | Include |
 | `V` | view link | View Application path only | Exclude; R75 will not evaluate View Application |
 | `=` | coreferential/same-referent link | absent from the registered Table-2 automaton and Table-3 collision set in this repository implementation | Exclude; not needed for the chosen target class |
 | `#` | non-coreferential/different-referent link | absent from the registered Table-2 automaton and Table-3 collision set in this repository implementation | Exclude; not needed for the chosen target class |
@@ -38,5 +38,6 @@ R75 will exercise those two half types and the Concretion pairing only. Its prim
 ## Primary source record
 
 - Norvig, Peter (1989), “Marker Passing as a Weak Method for Text Inferencing,” *Artificial Intelligence* 41(1), 55–67. DOI: [10.1016/0364-0213(89)90024-4](https://doi.org/10.1016/0364-0213(89)90024-4).
-- Relevant exact locations for this bounded crosswalk: Table 1, printed p. 595 (primitive links); Table 2, printed p. 599 (path halves); Table 3, printed p. 600 (collisions/classes); Figure 8 and §8.2, printed p. 601 (combined recognizer/collision pairing).
+- Author-hosted PDF checked 2026-12-06 at https://www.norvig.com/marker-passing.pdf; downloaded local source SHA-256 `b764cbe6deaf82120c6e19acc61640bf9c9968850166e03976f6fd1c51fb9686`. `pdftotext -layout` confirmed the printed page references below; the PDF itself is not redistributed here.
+- Relevant exact locations for this bounded crosswalk: Table 1, printed p. 595 (including the `X-I-Y`, `X-D-Y`, `X-S-R`, `R-C-Y`, and `R-F-Y` notation); Table 2, printed p. 599 (path halves); Table 3, printed p. 600 (collisions/classes); Figure 8 and §8.2, printed p. 601 (combined recognizer/collision pairing).
 - The implementation uses the repository transcription at `experiments/faustus_minimal/marker_states.py`; the crosswalk is rechecked against that code by the R75 pre-data audit. Any source-code mismatch blocks R75 data generation.
