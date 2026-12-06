@@ -39,7 +39,38 @@ def main() -> None:
             raise SystemExit(f"VERIFICATION_DATA_PROVENANCE_MISMATCH:{key}")
         cells[key] = {"summary": summary, "verification_sha256": sha(p.read_bytes())}
     if set(cells) != EXPECTED:
-        raise SystemExit("ALL_SIX_ROUTE_SEEDS_REQUIRED")
+        missing = sorted(EXPECTED - set(cells))
+        # The gate is conjunctive: any observed B seed below its validity
+        # threshold makes DEVELOPMENT_ADEQUACY_PASS impossible. Preserve the
+        # partial evidence explicitly rather than requiring wasteful runs.
+        failed_b = {str(seed): summary["solver_validity"] for (method, seed), cell in cells.items()
+                    if method == "B_typed_ir"
+                    for summary in [cell["summary"]]
+                    if summary.get("solver_validity") is not None and summary["solver_validity"] < 0.95}
+        if failed_b:
+            partial = {
+                "study": "R82 tokenizer-compatible typed-record diagnostic",
+                "stage": "DEVELOPMENT_ONLY",
+                "status": "FAIL_ADEQUACY",
+                "gate_scope": "PARTIAL_DEVELOPMENT_SCREEN; full six-cell aggregate not run",
+                "reason": "A frozen conjunctive per-B-seed validity criterion has failed; no additional seed can reverse the observed failed seed.",
+                "observed_B_seed_solver_validity": failed_b,
+                "missing_cells": [[m, s] for m, s in missing],
+                "H1_confirmation": "NOT_RUN", "H2": "NOT_TESTED", "H3": "NOT_TESTED",
+                "confirmation_created": False, "confirmation_scored": False,
+                "data_manifest_sha256": expected_data_hash,
+                "verification_sha256": {f"{m}_{s}": cell["verification_sha256"]
+                                         for (m, s), cell in sorted(cells.items())},
+                "partial_cells": {f"{m}_{s}": cell["summary"] for (m, s), cell in sorted(cells.items())},
+                "interpretation_limit": "synthetic-only partial development gate; no confirmation or architecture-wide claim",
+            }
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            tmp = args.output.with_suffix(args.output.suffix + ".tmp")
+            tmp.write_text(json.dumps(partial, indent=2, sort_keys=True) + "\n")
+            tmp.replace(args.output)
+            print(json.dumps(partial, indent=2, sort_keys=True))
+            return
+        raise SystemExit(f"ALL_SIX_ROUTE_SEEDS_REQUIRED; missing={missing}")
 
     seeds = (17, 23, 41)
     a = [cells[("A_direct", s)]["summary"] for s in seeds]
