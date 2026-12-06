@@ -1,0 +1,98 @@
+{
+  "audit_script_sha256": "85dfb4bf44b208bca13715ecff651795ec10984f5bd460cbe98773d95a098d1f",
+  "environment": {
+    "avx2_available": true,
+    "cpu0_scaling_governor": null,
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "expected_versions": {
+      "numpy": "2.3.5",
+      "onnxruntime": "1.32.0",
+      "scikit_learn": "1.8.0",
+      "tokenizers": "0.23.3"
+    },
+    "hypervisor_vendor": "KVM",
+    "logical_cpu_count": 5,
+    "package_versions": {
+      "numpy": "2.3.5",
+      "onnxruntime": "1.32.0",
+      "scikit_learn": "1.8.0",
+      "tokenizers": "0.23.3"
+    },
+    "pip_check_output": "No broken requirements found.",
+    "pip_check_pass": true,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "requirements_lock": "experiments/r18_minilm_h1/requirements-lock.txt",
+    "requirements_lock_has_hashes": true,
+    "requirements_lock_sha256": "97cf71ed627963a5ee4cf14aac6a044baa55768cd64458320789056c3fb38879",
+    "requirements_lock_version_match": true,
+    "requirements_lock_versions": {
+      "numpy": "2.3.5",
+      "onnxruntime": "1.32.0",
+      "scikit_learn": "1.8.0",
+      "tokenizers": "0.23.3"
+    },
+    "runtime_providers": [
+      "CPUExecutionProvider"
+    ],
+    "version_match": true
+  },
+  "interpretation_limits": [
+    "This is not an H1 model fit, validation result, or performance benchmark.",
+    "The executor CPU and local environment do not by themselves freeze the future benchmark environment.",
+    "AVX2 is reported because the pinned ONNX artifact is AVX2-specific; different hardware requires a pre-registered artifact change."
+  ],
+  "model": {
+    "artifact_results": {
+      "onnx/model_quint8_avx2.onnx": {
+        "bytes": 23046789,
+        "exists": true,
+        "expected_sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+        "sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21"
+      },
+      "tokenizer.json": {
+        "bytes": 466247,
+        "exists": true,
+        "expected_sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+        "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      }
+    },
+    "id": "sentence-transformers/all-MiniLM-L6-v2",
+    "local_model_dir": "/tmp/r64_minilm_model",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  },
+  "scope": "pinned-artifact integrity and one neutral-string CPU inference; no R75 templates or benchmark rows loaded or generated",
+  "smoke_inference": {
+    "finite_output": true,
+    "output_shapes": [
+      [
+        1,
+        128,
+        384
+      ]
+    ],
+    "session_inter_op_threads": 1,
+    "session_intra_op_threads": 1
+  },
+  "status": "RUNTIME_SMOKE_PASS_DATA_FREE",
+  "tokenization": {
+    "active_token_count": 13,
+    "configured_padding": {
+      "direction": "right",
+      "length": 128,
+      "pad_id": 0,
+      "pad_to_multiple_of": null,
+      "pad_token": "[PAD]",
+      "pad_type_id": 0
+    },
+    "configured_truncation": {
+      "direction": "right",
+      "max_length": 128,
+      "strategy": "longest_first",
+      "stride": 0
+    },
+    "input_sequence_length": 128,
+    "neutral_sample": "A source entity has a relation to a target entity.",
+    "note": "the pinned tokenizer JSON statically pads short inputs to 128 tokens; count this work in the complete B path"
+  }
+}

@@ -30,3 +30,7 @@ Amendment 003 clarifies that the endpoint is candidate-collision target accuracy
 - Candidate, exact rendered-form manifest, source hashes, reviewer protocol, overlap audit, and analysis commands must be versioned.
 - Preserve all prior drafts and diagnostic archives; write a new immutable result archive.
 - Do not generate train, validation, confirmation, model-output, or evaluation rows before the registry, semantic review, and implementation gate are approved.
+
+## Data-free runtime preflight
+
+The [runtime readiness audit r1](../results/r75_runtime_readiness_20261206_r1/README.md) confirms that the pinned ONNX/tokenizer hashes and R18-compatible locked package versions are available in a local CPU environment. It also finds static tokenizer padding to 128 tokens (13 active tokens in the neutral smoke input), five exposed logical CPUs under KVM, and no readable CPU frequency governor. This does not freeze the future H1 environment or measure benchmark performance. The next runner must account for the full 128-token B path and record the same hardware limits; do not silently switch tokenization or model artifacts after registration.
