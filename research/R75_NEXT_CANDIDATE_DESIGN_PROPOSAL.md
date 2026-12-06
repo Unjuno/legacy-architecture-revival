@@ -1,0 +1,32 @@
+# R75 next candidate design proposal
+
+Status: **PROPOSAL / NOT PREREGISTERED / NO DATA GENERATED** (2026-12-06).
+
+## Decision from the v7 pre-data audit
+
+Do not generate corpus examples from v7. It has 140 templates with all semantic reviews pending, and its I/D/S/C wording was inherited from the rejected v1 candidate. This is sufficient to keep the freeze gate closed.
+
+The grouped lexical diagnostic (90.0% word-unigram and 93.3% character 3–5gram accuracy on the 60 training templates) shows that label identity is recoverable from the authored wording. It does **not** establish leakage or invalidate the task: I/D/S/C/F denote different relations, and their meanings necessarily have lexical realizations. The diagnostic is not a preregistered numeric gate. In particular, it does not show whether the frozen parser A will exceed the 99.5% ceiling criterion on held-out lineages, nor whether MiniLM B will improve over A. Those questions require the registered development experiment, which is not yet admissible under the current freeze gate.
+
+## Proposed next step
+
+Create a new candidate under a new pre-data amendment, rather than edit v7 in place. Preserve the five Norvig Table 1 edge definitions, current sample totals, lineages, model seeds, query grammar, H1 gates, and cost boundary unless a new amendment states a source-grounded reason to change them.
+
+1. Write exact paired lineage families from the edge truth conditions, not by copying v1/v7 sentences. Pair I/D and C/F with the same entity names where their argument roles permit it; explicitly type individual, class, relation slot, filler type, and actual filler in the scenario metadata.
+2. Vary syntactic constructions across lineages while keeping each relation's directed arguments and single-edge truth condition explicit. Avoid assigning one label a unique document frame, subject position, or punctuation pattern. Do not force identical wording where that would change the truth conditions.
+3. Require an independent reviewer to annotate each of the 140 exact forms for entailment, extra implied edges, direction, ordinary-language naturalness, and non-entailments. Preserve disagreements and revisions. The project-author review remains separate and cannot satisfy this gate.
+4. Run registered overlap, near-duplicate, label-cue, and train-only grouped lexical diagnostics only after a full candidate is assembled. Report them descriptively; do not add a numeric cutoff after seeing candidate scores. The already viewed v1/v7 drafts cannot be reused as held-out confirmation material.
+5. Before validation generation, freeze the registry and parser A, then use only the preregistered development procedure to decide whether A is below its ceiling, B meets its adequacy floors, and O is correct. A failure leaves confirmation ungenerated.
+
+The paired word-level classifier is a useful indication that the relation meanings are visible in the sentence forms; it is not a substitute for the registered parser A or a reason by itself to alter an H1 threshold. The material threat to the current candidate is the missing independent semantic review and inherited rejected wording. If an independent reviewer is unavailable, keep the data-generation gate closed and continue with source or implementation work that does not depend on that review.
+
+## Hypothesis and status boundary
+
+This proposal changes no hypothesis or threshold. R75 remains H1-only. H2 and H3 remain NOT_RUN; no result here establishes a historical failure cause or an efficiency advantage. The overall Legacy Architecture Revival objective remains **ACTIVE**.
+
+## Reproducibility requirements before registration
+
+- Amendment must be committed before candidate text is evaluated.
+- Candidate, exact rendered-form manifest, source hashes, reviewer protocol, overlap audit, and analysis commands must be versioned.
+- Preserve all prior drafts and diagnostic archives; write a new immutable result archive.
+- Do not generate train, validation, confirmation, model-output, or evaluation rows before the registry, semantic review, and implementation gate are approved.
