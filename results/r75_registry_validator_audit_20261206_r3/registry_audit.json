@@ -1,0 +1,76 @@
+{
+  "bound_document_sha256": {
+    "amendment_001": "30937d3716b5882712796bb67694dafe47d82094260fc796d0bd3f8ee745ec1d",
+    "amendment_002": "cf3335a11c19921575f128a7f48f4f04074bdcbe0c4e7077d306e62008575f0e",
+    "audit_spec": "f599cbed433d8389e35bd5de7da709dee33057d843072fda1d1ea31cd85b360b",
+    "r75_plan": "39635b3845e6afbb4124daae9270eced7fa4d0bb8cb741306b575504f6dcb1b5",
+    "source_crosswalk": "df9e60e548f0836dd7b1d1a4172a130150713cfd0151b98dfeac3a24de611b59"
+  },
+  "errors": [
+    "schema must be lar-r75-template-registry-v1",
+    "registry status is not FROZEN_BEFORE_DATA_GENERATION",
+    "source_hashes must bind plan, amendments, source crosswalk, and audit spec",
+    "lineages must be a list",
+    "expected 28 unique lineages, got 0",
+    "train: expected 12 lineages, got 0",
+    "train/I: expected 12 forms, got 0",
+    "train/D: expected 12 forms, got 0",
+    "train/S: expected 12 forms, got 0",
+    "train/C: expected 12 forms, got 0",
+    "train/F: expected 12 forms, got 0",
+    "validation: expected 8 lineages, got 0",
+    "validation/I: expected 8 forms, got 0",
+    "validation/D: expected 8 forms, got 0",
+    "validation/S: expected 8 forms, got 0",
+    "validation/C: expected 8 forms, got 0",
+    "validation/F: expected 8 forms, got 0",
+    "confirmation: expected 8 lineages, got 0",
+    "confirmation/I: expected 8 forms, got 0",
+    "confirmation/D: expected 8 forms, got 0",
+    "confirmation/S: expected 8 forms, got 0",
+    "confirmation/C: expected 8 forms, got 0",
+    "confirmation/F: expected 8 forms, got 0"
+  ],
+  "label_exclusive_word_count": 0,
+  "limits": [
+    "String and metadata checks do not establish natural-language entailment.",
+    "A normalized-string similarity ratio of 0.90 is a conservative near-duplicate review trigger; it requires a human DISTINCT rationale, not automatic acceptance.",
+    "Lexical exclusivity is descriptive; human semantic review is required."
+  ],
+  "lineage_counts": {},
+  "near_duplicate_pairs_at_0_90_descriptive_only": [],
+  "normalized_unique_templates": 0,
+  "prior_cue_overlap_count": 0,
+  "prior_cue_overlaps": [],
+  "registry_path": "experiments/faustus_r75/template_manifest_candidate_v1.json",
+  "registry_sha256": "ef8425cecc2e6371cdf5ca0abcf633e52fdb2740f0865603db4ba6463520572e",
+  "review_errors": [],
+  "row_totals": {
+    "confirmation": {
+      "C": 0,
+      "D": 0,
+      "F": 0,
+      "I": 0,
+      "S": 0
+    },
+    "train": {
+      "C": 0,
+      "D": 0,
+      "F": 0,
+      "I": 0,
+      "S": 0
+    },
+    "validation": {
+      "C": 0,
+      "D": 0,
+      "F": 0,
+      "I": 0,
+      "S": 0
+    }
+  },
+  "scope": "registry metadata/review/overlap checks only; no corpus generation",
+  "status": "FAIL_DO_NOT_GENERATE",
+  "template_count": 0,
+  "validator_sha256": "9a3e362f500ebe3ce986a98f7001a3fa681df71687acb6a362ccb87b65a77451",
+  "warnings": []
+}

@@ -37,11 +37,11 @@ This preserves row totals and balances template lineage across labels. The exact
 
 ## Per-template semantic review fields
 
-The machine registry must store, for every exact surface form:
+The frozen machine registry must bind the current R75 plan, Amendments 001/002, Norvig source crosswalk, and this audit specification by SHA-256. It must store, for every exact surface form:
 
 - immutable `template_id`, `lineage_id`, split, label, and source citation to Norvig Table 1;
 - exact sentence template and unique argument placeholders;
-- source and target role types from the table above, plus grammatical argument spans/order;
+- source and target role types from the table above, plus the exact surface order of `{a}` and `{b}` (these placeholders always map to graph source and target respectively, even when `{b}` appears first);
 - a plain-language truth condition and a statement of what the form does **not** entail;
 - its paired C/F and I/D contrast IDs where applicable;
 - word order/voice/negation/relative-clause/modifier tags;
@@ -54,12 +54,14 @@ Reviewers must flag existential presupposition, generic readings, class/individu
 The independent registry verifier must fail closed on any of the following:
 
 1. Not exactly 28 lineages × 5 labels, or the split counts are not 12/8/8.
-2. Missing/duplicate IDs, non-unique placeholders, split/lineage mismatch, or an unregistered template alteration.
+2. Missing/duplicate IDs, non-unique placeholders, split/lineage mismatch, stale/missing registered-document hashes, or a mismatch between declared and actual surface argument order.
 3. Argument roles or edge orientation contradict the role table, especially C/F target roles.
 4. A paired contrast does not use a shared relation slot where required, or mistakenly reuses a type target as an F value target.
 5. Exact or normalized duplicate form; exact/near-duplicate or registered cue-string overlap with prior R1/R18/R19/R61/R63 project templates. Read template registries/cue manifests only for this audit, not their closed generated result data. Report cross-split primary-trigger reuse separately; shared function words and unavoidable role vocabulary need semantic adjudication rather than automatic rejection.
 6. Lineage row allocations do not sum to the registered per-label totals, or any label differs in its high-count lineage set.
 7. Entity substitution round-trips to the declared source/target spans without changing roles. An independently implemented graph generator/verifier recomputes structural gold labels without calling the sentence renderer. Natural-language entailment is a separate documented human review; code cannot certify it from string matching alone.
+
+For the implementation, normalized-template `SequenceMatcher` ratio ≥0.90 is a conservative near-duplicate review trigger, not an automatic semantic judgment. Each flagged pair needs a human reviewer decision `DISTINCT` with rationale or must be rewritten; otherwise the registry freeze gate fails. This diagnostic rule is fixed before the replacement registry is created.
 
 Lexical cue statistics (label-exclusive tokens, train-only unigram and simple TF-IDF baselines, per-lineage generalization) are design diagnostics. They must be reported before validation generation and interpreted with the semantic review: a word can be unique because it names an essential relation meaning, so counts alone do not prove leakage. If the project chooses a numeric shortcut cutoff, register it before computing those candidate statistics; no threshold is created by this specification.
 
