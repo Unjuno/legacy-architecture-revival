@@ -1,6 +1,6 @@
 # R82: tokenizer-compatible typed records for controlled ProbLog parsing
 
-Status: **PREREGISTRATION DRAFT — NO R82 CORPUS OR MODEL RUN EXISTS.** R81 attempt 001 was inadequate because the pinned FLAN-T5 tokenizer maps JSON braces to `<unk>`. That result is a serialization implementation defect; it neither supports nor rejects the typed-IR hypothesis. R82 proposes a fresh test with a text-only record grammar that round-trips through the exact same pinned tokenizer. R81 attempt 001 remains immutable and closed to tuning.
+Status: **MECHANICS FIXTURES PASS; CORPUS AND MODEL RUNS NOT_RUN; PROTOCOL FREEZE PENDING COMMIT.** R81 attempt 001 was inadequate because the pinned FLAN-T5 tokenizer maps JSON braces to `<unk>`. That result is a serialization implementation defect; it neither supports nor rejects the typed-IR hypothesis. R82 proposes a fresh test with a text-only record grammar that round-trips through the exact same pinned tokenizer. R81 attempt 001 remains immutable and closed to tuning.
 
 ## Scope and question
 
@@ -27,7 +27,7 @@ type:cpt; child:summit; parents:cloud=false,root=true; p:true=0.80
 
 Field order is fixed. Evidence and parents are ordered by the node order in the source network. Values are exactly `true` or `false`; an empty list is `none`. Probabilities use two decimal places. Fields are separated by semicolon plus one ASCII space; key/value uses colon; pairs use comma; a parent alias/value uses `=`. The parser rejects duplicate, missing, extra or unknown fields, aliases, values, probabilities and parents. A small parser/compiler must be frozen and independently checked against literal ProbLog programs before any corpus generation. B input contains the same network schema as A. The full path charges tokenization, generation, parsing, schema lookup, compilation, inference and answer extraction.
 
-Data-free tokenizer preflight on the pinned snapshot verified four representative CPT/QE forms (including empty and nonempty parent/evidence lists): each example re-encodes without the unknown token and decodes byte-for-byte to the original record. This mechanics-only result is archived in [R82 tokenizer fixture r1](../results/r82_tokenizer_grammar_fixture_20261206_r1/README.md); no corpus or model result exists. Rerun its exact check after the parser format is implemented and before generating any fit/development data.
+Data-free tokenizer preflight on the pinned snapshot verified four representative CPT/QE forms (including empty and nonempty parent/evidence lists): each example re-encodes without the unknown token and decodes byte-for-byte to the original record. This mechanics-only result is archived in [R82 tokenizer fixture r1](../results/r82_tokenizer_grammar_fixture_20261206_r1/README.md). The strict parser/compiler then passed four compiler fixtures and rejected four malformed forms; a verifier that does not import it independently replayed four literal ProbLog programs with maximum posterior error `1.39e-17`. See [R82 mechanics fixture r1](../results/r82_typed_ir_mechanics_fixture_20261206_r1/README.md). These are code mechanics only. No corpus or model result exists.
 
 ## Proposed fresh split identities and controls
 
@@ -37,8 +37,8 @@ Run A and B with identical fit rows and paired epoch permutations, seeds `{17,23
 
 ## Execution order
 
-1. Commit this protocol, the compact-record parser/compiler, an independent literal-source oracle fixture, and a tokenizer encode/decode fixture.
-2. Confirm all fixture strings are unknown-free and round-trip exactly under the pinned tokenizer.
+1. Commit this protocol, the compact-record parser/compiler, independent literal-source oracle fixture, and tokenizer encode/decode fixture as one clean freeze.
+2. Re-run both fixtures from that commit and verify the recorded hashes. Do not edit the grammar after data generation begins.
 3. Generate only fit/development data with new identifiers; independently audit disjointness, schema, targets, answer isolation and gold ProbLog replay.
 4. Run paired A/B seeds and O replay; independently verify every prediction and full-path cost.
 5. Apply the frozen adequacy gate. If it passes, only then register a fresh confirmation code path; if not, preserve results and leave confirmation unopened.
