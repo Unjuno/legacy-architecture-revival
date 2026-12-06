@@ -1,0 +1,582 @@
+{
+  "analyzer_sha256": "28429822158443862b2da2199f41262520cc717207a91f5376082dd8e8df4fa6",
+  "development_rows": 187,
+  "development_sha256": "33094aaf48939741095d1bf6dd0d1ef3d1170d9c61ad3448cb7527f84f175ace",
+  "fit_predicate_symbol_types": 51,
+  "gold_development": {
+    "premise": {
+      "gold_occurrence_rate_unseen_in_fit": 1.0,
+      "gold_occurrences_unseen_in_fit": 759,
+      "gold_predicate_occurrences": 759,
+      "gold_unique_predicate_symbols": 14,
+      "rows": 125
+    },
+    "qe": {
+      "gold_occurrence_rate_unseen_in_fit": 0.5,
+      "gold_occurrences_unseen_in_fit": 194,
+      "gold_predicate_occurrences": 388,
+      "gold_unique_predicate_symbols": 15,
+      "rows": 62
+    }
+  },
+  "interpretation_limit": "Predicate-symbol overlap does not measure semantic equivalence or parse validity. The source-network split intentionally holds out network vocabularies. This posthoc profile is descriptive and was not part of the R80 gate.",
+  "per_model_seed": [
+    {
+      "method": "A_random_t5",
+      "prediction_file": "/tmp/r80_h1_development_run_20261206_r1/predictions_A_random_t5_17.jsonl",
+      "prediction_sha256": "394453537e2dd1414e17b06986b48b77dd0434ebe987833a78e856429609cf72",
+      "premise": {
+        "exact_program_match_rate": 0.0,
+        "exact_program_matches": 0,
+        "gold_occurrence_rate_unseen_in_fit": 1.0,
+        "gold_occurrences_unseen_in_fit": 759,
+        "gold_predicate_occurrences": 759,
+        "gold_unique_predicate_symbols": 14,
+        "macro_row_predicate_symbol_precision_vs_gold": 0.0,
+        "macro_row_predicate_symbol_recall_vs_gold": 0.0,
+        "predicted_occurrence_rate_unseen_in_fit": 0.38782816229116945,
+        "predicted_occurrences_unseen_in_fit": 325,
+        "predicted_predicate_occurrences": 838,
+        "predicted_unique_predicate_symbols": 93,
+        "rows": 125,
+        "rows_with_any_gold_predicate_symbol": 0,
+        "top_predicted_predicate_symbols": [
+          [
+            "hypoxia",
+            333
+          ],
+          [
+            "middle_finish",
+            62
+          ],
+          [
+            "other_finish",
+            47
+          ],
+          [
+            "cushioning",
+            45
+          ],
+          [
+            "vehicle_finish",
+            23
+          ],
+          [
+            "car_value",
+            23
+          ],
+          [
+            "super_finish",
+            21
+          ],
+          [
+            "car_mixing",
+            20
+          ],
+          [
+            "car_mileage",
+            16
+          ],
+          [
+            "super_type",
+            16
+          ],
+          [
+            "vehicle_year",
+            15
+          ],
+          [
+            "stolen",
+            11
+          ]
+        ]
+      },
+      "qe": {
+        "exact_program_match_rate": 0.0,
+        "exact_program_matches": 0,
+        "gold_occurrence_rate_unseen_in_fit": 0.5,
+        "gold_occurrences_unseen_in_fit": 194,
+        "gold_predicate_occurrences": 388,
+        "gold_unique_predicate_symbols": 15,
+        "macro_row_predicate_symbol_precision_vs_gold": 0.458026113671275,
+        "macro_row_predicate_symbol_recall_vs_gold": 0.39953917050691246,
+        "predicted_occurrence_rate_unseen_in_fit": 0.30014025245441794,
+        "predicted_occurrences_unseen_in_fit": 214,
+        "predicted_predicate_occurrences": 713,
+        "predicted_unique_predicate_symbols": 76,
+        "rows": 62,
+        "rows_with_any_gold_predicate_symbol": 62,
+        "top_predicted_predicate_symbols": [
+          [
+            "query",
+            268
+          ],
+          [
+            "evidence",
+            111
+          ],
+          [
+            "medical_cost",
+            51
+          ],
+          [
+            "has_airbag",
+            36
+          ],
+          [
+            "s_theft",
+            32
+          ],
+          [
+            "stolen",
+            17
+          ],
+          [
+            "has_anti_theft",
+            12
+          ],
+          [
+            "senior_class",
+            12
+          ],
+          [
+            "has_location",
+            9
+          ],
+          [
+            "seriously",
+            9
+          ],
+          [
+            "s_value",
+            8
+          ],
+          [
+            "car_class",
+            8
+          ]
+        ]
+      },
+      "seed": 17
+    },
+    {
+      "method": "A_random_t5",
+      "prediction_file": "/tmp/r80_h1_development_run_20261206_r1/predictions_A_random_t5_23.jsonl",
+      "prediction_sha256": "a425877d0300678e505b5aaceb455a17b3c63f182bf55b7e076d2b87ac54243d",
+      "premise": {
+        "exact_program_match_rate": 0.0,
+        "exact_program_matches": 0,
+        "gold_occurrence_rate_unseen_in_fit": 1.0,
+        "gold_occurrences_unseen_in_fit": 759,
+        "gold_predicate_occurrences": 759,
+        "gold_unique_predicate_symbols": 14,
+        "macro_row_predicate_symbol_precision_vs_gold": 0.0,
+        "macro_row_predicate_symbol_recall_vs_gold": 0.0,
+        "predicted_occurrence_rate_unseen_in_fit": 0.11531611754229741,
+        "predicted_occurrences_unseen_in_fit": 259,
+        "predicted_predicate_occurrences": 2246,
+        "predicted_unique_predicate_symbols": 60,
+        "rows": 125,
+        "rows_with_any_gold_predicate_symbol": 0,
+        "top_predicted_predicate_symbols": [
+          [
+            "accident",
+            1049
+          ],
+          [
+            "hypoxia",
+            351
+          ],
+          [
+            "pressure",
+            338
+          ],
+          [
+            "age",
+            138
+          ],
+          [
+            "distribution",
+            75
+          ],
+          [
+            "car_value",
+            64
+          ],
+          [
+            "lower_distribution",
+            39
+          ],
+          [
+            "home_location",
+            20
+          ],
+          [
+            "vehicle_mileage",
+            17
+          ],
+          [
+            "vehicle_value",
+            14
+          ],
+          [
+            "disease",
+            13
+          ],
+          [
+            "risk_value",
+            13
+          ]
+        ]
+      },
+      "qe": {
+        "exact_program_match_rate": 0.0,
+        "exact_program_matches": 0,
+        "gold_occurrence_rate_unseen_in_fit": 0.5,
+        "gold_occurrences_unseen_in_fit": 194,
+        "gold_predicate_occurrences": 388,
+        "gold_unique_predicate_symbols": 15,
+        "macro_row_predicate_symbol_precision_vs_gold": 0.6887096774193548,
+        "macro_row_predicate_symbol_recall_vs_gold": 0.28721198156682026,
+        "predicted_occurrence_rate_unseen_in_fit": 0.2200488997555012,
+        "predicted_occurrences_unseen_in_fit": 90,
+        "predicted_predicate_occurrences": 409,
+        "predicted_unique_predicate_symbols": 35,
+        "rows": 62,
+        "rows_with_any_gold_predicate_symbol": 62,
+        "top_predicted_predicate_symbols": [
+          [
+            "grunting",
+            115
+          ],
+          [
+            "query",
+            113
+          ],
+          [
+            "evidence",
+            77
+          ],
+          [
+            "utilizatorilorting",
+            25
+          ],
+          [
+            "utilizatoriloro_class",
+            14
+          ],
+          [
+            "utilizatorilor_class",
+            12
+          ],
+          [
+            "accident",
+            7
+          ],
+          [
+            "aptitude",
+            7
+          ],
+          [
+            "blunt",
+            4
+          ],
+          [
+            "age",
+            4
+          ],
+          [
+            "either",
+            3
+          ],
+          [
+            "utilizatorilor_dis",
+            3
+          ]
+        ]
+      },
+      "seed": 23
+    },
+    {
+      "method": "A_random_t5",
+      "prediction_file": "/tmp/r80_h1_development_run_20261206_r1/predictions_A_random_t5_41.jsonl",
+      "prediction_sha256": "8aade7b6a67cc10bfd8848c6969f4fbdfef35450ec9f02a3d60a1b6fba1b899d",
+      "premise": {
+        "exact_program_match_rate": 0.0,
+        "exact_program_matches": 0,
+        "gold_occurrence_rate_unseen_in_fit": 1.0,
+        "gold_occurrences_unseen_in_fit": 759,
+        "gold_predicate_occurrences": 759,
+        "gold_unique_predicate_symbols": 14,
+        "macro_row_predicate_symbol_precision_vs_gold": 0.0,
+        "macro_row_predicate_symbol_recall_vs_gold": 0.0,
+        "predicted_occurrence_rate_unseen_in_fit": 0.145979020979021,
+        "predicted_occurrences_unseen_in_fit": 167,
+        "predicted_predicate_occurrences": 1144,
+        "predicted_unique_predicate_symbols": 61,
+        "rows": 125,
+        "rows_with_any_gold_predicate_symbol": 0,
+        "top_predicted_predicate_symbols": [
+          [
+            "pressure",
+            508
+          ],
+          [
+            "disease",
+            167
+          ],
+          [
+            "age",
+            147
+          ],
+          [
+            "accident",
+            76
+          ],
+          [
+            "other_cost",
+            49
+          ],
+          [
+            "medical_cost",
+            24
+          ],
+          [
+            "model_type",
+            19
+          ],
+          [
+            "insurance_liddle_type",
+            17
+          ],
+          [
+            "insurance_cost",
+            9
+          ],
+          [
+            "other_car_cost",
+            9
+          ],
+          [
+            "distribution",
+            8
+          ],
+          [
+            "duct_s",
+            8
+          ]
+        ]
+      },
+      "qe": {
+        "exact_program_match_rate": 0.0,
+        "exact_program_matches": 0,
+        "gold_occurrence_rate_unseen_in_fit": 0.5,
+        "gold_occurrences_unseen_in_fit": 194,
+        "gold_predicate_occurrences": 388,
+        "gold_unique_predicate_symbols": 15,
+        "macro_row_predicate_symbol_precision_vs_gold": 0.5156682027649769,
+        "macro_row_predicate_symbol_recall_vs_gold": 0.3694700460829493,
+        "predicted_occurrence_rate_unseen_in_fit": 0.21238938053097345,
+        "predicted_occurrences_unseen_in_fit": 168,
+        "predicted_predicate_occurrences": 791,
+        "predicted_unique_predicate_symbols": 26,
+        "rows": 62,
+        "rows_with_any_gold_predicate_symbol": 62,
+        "top_predicted_predicate_symbols": [
+          [
+            "stolen",
+            388
+          ],
+          [
+            "sis",
+            137
+          ],
+          [
+            "evidence",
+            89
+          ],
+          [
+            "query",
+            62
+          ],
+          [
+            "age",
+            41
+          ],
+          [
+            "car_mileage",
+            17
+          ],
+          [
+            "car_anti_theft",
+            15
+          ],
+          [
+            "car_s",
+            11
+          ],
+          [
+            "grunting",
+            6
+          ],
+          [
+            "car_value",
+            5
+          ],
+          [
+            "pleasing",
+            3
+          ],
+          [
+            "grunting_reported",
+            2
+          ]
+        ]
+      },
+      "seed": 41
+    },
+    {
+      "method": "B_pretrained_flan_t5",
+      "prediction_file": "/tmp/r80_h1_development_run_20261206_r1/predictions_B_pretrained_flan_t5_17.jsonl",
+      "prediction_sha256": "bf3c1b290f832e3e78ab853d689e0505b09532e4ccb4b47dd426ed5dc38b9cac",
+      "premise": {
+        "exact_program_match_rate": 0.0,
+        "exact_program_matches": 0,
+        "gold_occurrence_rate_unseen_in_fit": 1.0,
+        "gold_occurrences_unseen_in_fit": 759,
+        "gold_predicate_occurrences": 759,
+        "gold_unique_predicate_symbols": 14,
+        "macro_row_predicate_symbol_precision_vs_gold": 0.07,
+        "macro_row_predicate_symbol_recall_vs_gold": 0.04533333333333333,
+        "predicted_occurrence_rate_unseen_in_fit": 0.9515151515151515,
+        "predicted_occurrences_unseen_in_fit": 1256,
+        "predicted_predicate_occurrences": 1320,
+        "predicted_unique_predicate_symbols": 74,
+        "rows": 125,
+        "rows_with_any_gold_predicate_symbol": 15,
+        "top_predicted_predicate_symbols": [
+          [
+            "vertical_movement",
+            511
+          ],
+          [
+            "outflow",
+            90
+          ],
+          [
+            "stolen",
+            64
+          ],
+          [
+            "vertical",
+            62
+          ],
+          [
+            "downward_movement",
+            61
+          ],
+          [
+            "instability",
+            53
+          ],
+          [
+            "cloud_scenario",
+            43
+          ],
+          [
+            "convection",
+            38
+          ],
+          [
+            "movement",
+            30
+          ],
+          [
+            "downward",
+            29
+          ],
+          [
+            "propensity_to_convection",
+            26
+          ],
+          [
+            "anticipation",
+            25
+          ]
+        ]
+      },
+      "qe": {
+        "exact_program_match_rate": 0.0,
+        "exact_program_matches": 0,
+        "gold_occurrence_rate_unseen_in_fit": 0.5,
+        "gold_occurrences_unseen_in_fit": 194,
+        "gold_predicate_occurrences": 388,
+        "gold_unique_predicate_symbols": 15,
+        "macro_row_predicate_symbol_precision_vs_gold": 0.4811827956989247,
+        "macro_row_predicate_symbol_recall_vs_gold": 0.4407450076804916,
+        "predicted_occurrence_rate_unseen_in_fit": 0.6126760563380281,
+        "predicted_occurrences_unseen_in_fit": 348,
+        "predicted_predicate_occurrences": 568,
+        "predicted_unique_predicate_symbols": 76,
+        "rows": 62,
+        "rows_with_any_gold_predicate_symbol": 62,
+        "top_predicted_predicate_symbols": [
+          [
+            "evidence",
+            122
+          ],
+          [
+            "str",
+            118
+          ],
+          [
+            "query",
+            97
+          ],
+          [
+            "result",
+            32
+          ],
+          [
+            "movement",
+            15
+          ],
+          [
+            "cloud_scenario",
+            13
+          ],
+          [
+            "outflow",
+            12
+          ],
+          [
+            "wind_hodograph",
+            11
+          ],
+          [
+            "severity",
+            9
+          ],
+          [
+            "intl",
+            8
+          ],
+          [
+            "intl_instruction",
+            7
+          ],
+          [
+            "convectiveinhibition",
+            6
+          ]
+        ]
+      },
+      "seed": 17
+    }
+  ],
+  "python": "3.12.14",
+  "scope": "fit and HAILFINDER development predicate-symbol vocabulary only; no confirmation/test data",
+  "status": "POSTHOC_DESCRIPTIVE_ONLY_NO_TUNING",
+  "train_rows": 583,
+  "train_sha256": "c5e57edb750d9103b89753e08c495d35beec595643afb289b39b4ceba9a88f9d"
+}
