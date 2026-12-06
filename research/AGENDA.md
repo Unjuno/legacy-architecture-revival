@@ -1,10 +1,12 @@
 # Research agenda
 
-## Active next cycle: R69 query-density scaling of marker passing (H3)
+## Latest cycle: R69 query-density H3 — MIXED
 
-R68's frozen family criterion is **FAIL**: marker passing and a 5,569-parameter MLP both score 100% on all nine cells, with paired accuracy CIs [0,0] pp. The table is only 1.235–1.289× faster than the complete MLP path, below the 2× gate. It does use smaller artifacts (498 vs 24,998 bytes) and less isolated peak RSS (~47 vs ~202 MiB). This is a meaningful negative H3 result at eight queries per graph and does not invalidate the storage/memory advantage or reject marker passing generally. See [R68 report](../results/r68_classical_mlp_h3_20261206_r1/REPORT.md); all raw predictions, independent replays, bootstrap draws, route RSS, and failed setup attempts are retained.
+R69 confirms a condition under which the fixed marker-passing executor outperforms a small path-feature MLP. Both routes score 100% on fresh graphs for all three registered programs at Q=8/32/128/256. The frozen 2× speed gate fails at Q=8 and Q=32, while all nine program×seed cells pass at Q=128 (3.65–3.79×) and Q=256 (4.36–4.83×). Marker tables remain 498 bytes vs 24,998-byte MLP checkpoints, and isolated peak RSS is 18.7–45.6 MiB vs 228 MiB. Lowest passing level: Q=128. The result is conditional on the three known programs, fixed 62-node graph and one CPU backend. See the [R69 report](../results/r69_query_density_20261206_r1/REPORT.md); all confirmation inputs/outputs, replays, memory records, attempt logs and SHA256 inventories are retained. Overall goal remains ACTIVE.
 
-Next, execute [R69](R69_QUERY_DENSITY_H3_PREREGISTRATION.md): hold each graph at 62 entities, reuse all R68 models/tables without retraining, and evaluate fresh data at 8/32/128/256 balanced queries per graph. Report each query-count regime separately, including paired accuracy and latency intervals; a mixed outcome identifies the workload conditions under which closure amortization helps. Do not reuse R68 confirmation graphs. In parallel, start the FAUSTUS semantic line with a primary-source, licensing and task-provenance audit before accessing any benchmark payload. Overall goal remains ACTIVE.
+## Active next task: preregister R70 on fresh programs
+
+R69's most important open limitation is that its rule tables and MLP checkpoints were trained on these same three program definitions. The next H3 replication should use three previously unused program seeds, fit/extract artifacts from independent train data, then evaluate only the registered passing workloads Q=128/256 on fresh graphs. Freeze and audit the training/extraction pipeline, program/data seeds, model adequacy gates, full-path timing, bootstrap, memory workers and adjudicator before generating data. This tests whether the query-density condition replicates across program variation; it does not pool H2 into H3 or change R69's result. In parallel, advance the FAUSTUS semantic-inference candidate only after a primary-source, licensing and task-provenance audit. No benchmark payload should be accessed before its task/rights gate passes.
 
 ## Latest R65 H2 result — confirmation PASS
 
