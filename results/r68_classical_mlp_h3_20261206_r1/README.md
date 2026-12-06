@@ -1,6 +1,6 @@
 # R68 marker-passing versus MLP H3
 
-**Status: all three development gates PASS; audited confirmation data are generated; confirmatory scoring has not started.** R68 compares an extracted 16-rule marker-passing executor with a small 5,569-parameter MLP on three new synthetic one-step rule programs. Protocol: [R68 H3 preregistration](../../research/R68_CLASSICAL_VS_MLP_H3_PREREGISTRATION.md). This is H3 only; no historical-cause inference.
+**Status: all three development gates PASS; confirmation-data audit PASS; confirmatory scoring not started.** R68 compares an extracted 16-rule marker-passing executor with a small 5,569-parameter MLP on three new synthetic one-step rule programs. Protocol: [R68 H3 preregistration](../../research/R68_CLASSICAL_VS_MLP_H3_PREREGISTRATION.md). This is H3 only; no historical-cause inference.
 
 ## Frozen design and development gates
 
@@ -10,7 +10,7 @@ Three independently sampled programs (6713, 6733, 6761) each have 6,000 train an
 
 ## Confirmation status
 
-Fresh confirmation data have been generated only after all dev gates passed and have passed the independent structural/closure/split auditor with zero errors. No confirmation predictions, model scores, runtime comparisons, or RSS results have been produced. The scorer, replay auditor, bootstrap, memory profiler, and adjudicators were committed in the source freeze before confirmation generation. Confirmation status is reported separately; development results are not H3 confirmation evidence.
+Fresh confirmation data contain 14,400 graph clusters (4,800 per program), generated only after all dev gates passed; the independent structural/closure/split auditor passed with zero errors and no entity overlap. No confirmation predictions, model scores, runtime comparisons, or RSS results have been produced. The scorer, replay auditor, bootstrap, memory profiler, and adjudicators were committed in the source freeze before confirmation generation. Confirmation status is reported separately; development results are not H3 confirmation evidence.
 
 ## Limits
 
