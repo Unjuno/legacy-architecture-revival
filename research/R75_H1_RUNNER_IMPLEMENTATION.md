@@ -16,7 +16,7 @@ Date: 2026-12-06. R75 remains **NOT_RUN**. No R75 corpus rows, fitted heads, or 
 
 A code review caught and corrected a macro-F1 bug before any scored execution: the source/target heads are binary and must use the two observed role labels in group CV rather than averaging over the five relation labels. Training-side token lengths were also added to the output record. These changes have not touched a generated R75 dataset because none exists.
 
-`scripts/verify_faustus_r75_h1.py` is a separate replay implementation. It checks saved-file checksums and source hashes, binds the run to the archive manifest, verifies prediction/story/fact/query IDs and embedded gold values, independently interprets relation paths without importing the marker DFA, and recomputes per-story/aggregate metrics, H1 status, and the seeded cluster bootstrap from archived predictions. It checks byte counts for saved learned artifacts and the arithmetic used to summarize per-route timings. It cannot independently reproduce wall-clock durations or OS peak RSS from saved outputs; those remain environment measurements requiring a clean rerun. Its direct path-answer fixture passes. **The full preregistered verifier has not been exercised against a real, authorized archive**, and timing measurement reproducibility still needs that replay. Therefore any future scored output must remain provisional until the audit is run against a real archive.
+`scripts/verify_faustus_r75_h1.py` is a separate replay implementation. It requires the run, evaluation archive, development archive, registry, and model asset directory. It checks run/source/registry/model hashes; verifies development/evaluation archive manifests and `SHA256SUMS`; binds the saved corpus audit reports to those archive and registry digests; verifies prediction/story/fact/query IDs and embedded gold values; independently interprets relation paths without importing the marker DFA; and recomputes per-story/aggregate metrics, H1 status, and the seeded cluster bootstrap from archived predictions. It checks byte counts for saved learned artifacts and the arithmetic used to summarize per-route timings. It cannot independently reproduce wall-clock durations or OS peak RSS from saved outputs; those remain environment measurements requiring a clean rerun. The five pre-existing hand-authored path fixtures (including cycles, duplicates, missing paths, wrong constraints, and two collision targets) all match the independent relational oracle across every fixture target. **The full preregistered verifier has not been exercised against a real, authorized archive**, and timing measurement reproducibility still needs that replay. Therefore any future scored output must remain provisional until the audit is run against a real archive.
 
 The current v8 r6 registry audit is still `FAIL_DO_NOT_GENERATE` because all 140 independent semantic review decisions are pending. The runner was explicitly exercised against that registry: it stopped at the freeze gate, exited nonzero, and created no output. No evaluation data were accessed. The H1 run status remains `NOT_RUN`, not FAIL and not PASS.
 
@@ -29,7 +29,18 @@ Independent direct-path replay vs relational oracle: 5 authored fixtures, all gr
 R75 r6 frozen-registry gate check                                                                 BLOCKED as expected; no output created
 ```
 
-No full benchmark command is currently authorized by the repository gates. Once the registry is independently reviewed and frozen, first generate the development archive and pass `scripts/verify_faustus_r75_corpus.py`; then run the development stage and independently replay it with `scripts/verify_faustus_r75_h1.py`. Confirmation generation and scoring require the registered development gate and a fresh confirmation archive. Preserve all attempts in new immutable result directories.
+No full benchmark command is currently authorized by the repository gates. Once the registry is independently reviewed and frozen, first generate the development archive and pass `scripts/verify_faustus_r75_corpus.py`; then run the development stage and independently replay it with all source artifacts explicitly supplied:
+
+```bash
+python scripts/verify_faustus_r75_h1.py \
+  --run results/r75_h1_development_YYYYMMDD_r1/run_001 \
+  --archive results/r75_development_YYYYMMDD_r1 \
+  --development results/r75_development_YYYYMMDD_r1 \
+  --registry experiments/faustus_r75/template_registry_candidate_v8_r6.json \
+  --model-dir /path/to/pinned-minilm-assets
+```
+
+Confirmation generation and scoring require the registered development gate and a fresh confirmation archive. Preserve all attempts in new immutable result directories.
 
 ## Next research action
 

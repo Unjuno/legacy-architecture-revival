@@ -189,7 +189,34 @@ def adjudicate(stage: str, pooled: dict[str, dict[str, Any]], bootstrap: dict[st
             "B_minus_A_ci95": [lower, upper], "A_target_accuracy": a["target_accuracy_conditional"]}
 
 
-def verify(run: Path, archive: Path) -> dict[str, Any]:
+def verify_archive_manifest(archive: Path, expected_stage: str) -> dict[str, Any]:
+    manifest_path = archive / "manifest.json"
+    manifest = json.loads(manifest_path.read_text())
+    if manifest.get("stage") != expected_stage:
+        raise ValueError(f"archive stage mismatch: expected {expected_stage}")
+    files = manifest.get("file_sha256")
+    if not isinstance(files, dict) or not files:
+        raise ValueError("archive manifest lacks file hash map")
+    if expected_stage == "development":
+        expected_files = {"train_inputs.jsonl", "train_gold.jsonl", "validation_inputs.jsonl", "validation_gold.jsonl"}
+        expected_counts = {"train_inputs": 10000, "train_gold": 10000, "validation_inputs": 100, "validation_gold": 100}
+    else:
+        expected_files = {"confirmation_inputs.jsonl", "confirmation_gold.jsonl"}
+        expected_counts = {"confirmation_inputs": 200, "confirmation_gold": 200}
+    if set(files) != expected_files or manifest.get("counts") != expected_counts:
+        raise ValueError(f"archive inventory/count mismatch for {expected_stage}")
+    for name, expected in files.items():
+        path = (archive / name).resolve()
+        if archive.resolve() not in path.parents or not path.is_file() or sha(path) != expected:
+            raise ValueError(f"archive file hash mismatch: {name}")
+    expected_sum_names = sorted([*files, "manifest.json"])
+    expected_sums = "".join(f"{sha(archive / name)}  {name}\n" for name in expected_sum_names)
+    if (archive / "SHA256SUMS").read_text() != expected_sums:
+        raise ValueError("archive SHA256SUMS mismatch")
+    return manifest
+
+
+def verify(run: Path, archive: Path, development: Path, registry: Path, model_dir: Path) -> dict[str, Any]:
     metrics_path = run / "metrics.json"
     metrics = json.loads(metrics_path.read_text())
     root = Path(__file__).resolve().parents[1]
@@ -207,6 +234,59 @@ def verify(run: Path, archive: Path) -> dict[str, Any]:
     for key, path in source_hashes.items():
         if metrics.get(key) != sha(path):
             raise ValueError(f"source hash mismatch: {key}")
+    registry_sha = sha(registry)
+    if metrics.get("registry_sha256") != registry_sha:
+        raise ValueError("template registry hash mismatch")
+    stage = metrics["stage"]
+    if stage not in ("development", "confirmation"):
+        raise ValueError("unknown H1 run stage")
+    dev_manifest = verify_archive_manifest(development, "development")
+    eval_manifest = verify_archive_manifest(archive, "development" if stage == "development" else "confirmation")
+    if stage == "development" and development.resolve() != archive.resolve():
+        raise ValueError("development run must evaluate the development archive")
+    if metrics.get("development_manifest_sha256") != sha(development / "manifest.json"):
+        raise ValueError("development archive manifest hash mismatch")
+    if metrics.get("evaluation_manifest_sha256") != sha(archive / "manifest.json"):
+        raise ValueError("evaluation archive manifest hash mismatch")
+    for report_key, manifest, path in (("development_corpus_audit", dev_manifest, development),
+                                       ("evaluation_corpus_audit", eval_manifest, archive)):
+        audit = metrics.get(report_key, {})
+        if (audit.get("status") != "INDEPENDENT_CORPUS_AUDIT_PASS"
+                or audit.get("archive_manifest_sha256") != sha(path / "manifest.json")
+                or audit.get("registry_sha256") != registry_sha
+                or audit.get("stage") != manifest.get("stage")):
+            raise ValueError(f"run does not bind a passing corpus audit: {report_key}")
+    model_manifest = json.loads((root / "experiments/r18_minilm_h1/model_manifest_v1.json").read_text())
+    model_record = metrics.get("model", {})
+    if (model_record.get("id") != model_manifest["model_id"]
+            or model_record.get("revision") != model_manifest["immutable_revision"]
+            or model_record.get("tokenizer_padding_length") != 128
+            or model_record.get("tokenizer_truncation_length") != 128
+            or model_record.get("tokenizer_padding_direction") != "right"
+            or model_record.get("pooling") != "attention-mask mean; L2 normalization"):
+        raise ValueError("reported model/tokenizer configuration differs from registered setup")
+    training = metrics.get("training", {})
+    if (training.get("rows") != 10000 or training.get("seeds") != [7511, 7512, 7513]
+            or training.get("C_grid") != [0.1, 1.0, 10.0]
+            or training.get("lineages") != [f"L{i:03d}" for i in range(1, 13)]):
+        raise ValueError("training data/model selection protocol mismatch")
+    env = metrics.get("environment", {})
+    if env.get("packages") != {"numpy": "2.3.5", "scikit-learn": "1.8.0", "onnxruntime": "1.32.0", "tokenizers": "0.23.3"}:
+        raise ValueError("recorded packages differ from locked R75 environment")
+    if "CPUExecutionProvider" not in env.get("providers", []):
+        raise ValueError("recorded inference backend is not ONNX Runtime CPU")
+    required_model_assets = {"tokenizer.json", "onnx/model_quint8_avx2.onnx"}
+    assets = {item["path"]: item for item in model_manifest["artifacts"]}
+    for relative in required_model_assets:
+        item = assets.get(relative)
+        path = (model_dir / relative).resolve()
+        if (item is None or model_dir.resolve() not in path.parents or not path.is_file()
+                or path.stat().st_size != item["size_bytes"] or sha(path) != item["sha256"]):
+            raise ValueError(f"pinned model asset mismatch: {relative}")
+    expected_encoder_bytes = sum(item["size_bytes"] for item in model_manifest["artifacts"]
+                                 if item["path"] in required_model_assets)
+    if metrics.get("model_capacity", {}).get("pinned_minilm_asset_bytes") != expected_encoder_bytes:
+        raise ValueError("pinned encoder capacity mismatch")
     sums = {}
     for line in (run / "SHA256SUMS").read_text().splitlines():
         digest, name = line.split("  ", 1)
@@ -216,8 +296,6 @@ def verify(run: Path, archive: Path) -> dict[str, Any]:
     for required in ("predictions.jsonl", "bootstrap_draws.npz", "fitted_models.npz", "f_tfidf_vocabularies.json", "metrics.json"):
         if required not in sums:
             raise ValueError(f"missing checksummed artifact {required}")
-    if metrics["evaluation_manifest_sha256"] != sha(archive / "manifest.json"):
-        raise ValueError("evaluation archive manifest hash mismatch")
     split = "validation" if metrics["stage"] == "development" else "confirmation"
     gold_rows = jsonl(archive / f"{split}_gold.jsonl")
     input_rows = jsonl(archive / f"{split}_inputs.jsonl")
@@ -236,33 +314,46 @@ def verify(run: Path, archive: Path) -> dict[str, Any]:
     if not close(pooled, metrics["metrics_by_route"]):
         raise ValueError("independently replayed aggregate metrics differ")
     bootstrap_meta = metrics.get("bootstrap")
-    if bootstrap_meta:
-        by_story = []
-        for prediction, truth, input_story in zip(predictions, gold_rows, input_rows):
-            b, a = [], []
-            for qpred, qgold, qinput in zip(prediction["queries"], truth["queries"], input_story["queries"]):
-                match = QUERY_RE.fullmatch(qinput["text"])
-                valid = match is not None and match.groups() == (qgold["elaboration_origin"], qgold["filler_origin"], qgold["target_id"])
-                if valid:
-                    b.extend(float(qpred["predictions"][f"B_{seed}"]["correct"]) for seed in (7511, 7512, 7513))
-                    a.append(float(qpred["predictions"]["A"]["correct"]))
-            if len(b) != 3 * len(a) or not a:
-                raise ValueError("bootstrap query pairing invalid")
-            b = np.asarray(b).reshape(-1, 3).mean(axis=1)
-            by_story.append((float(b.mean()), float(np.mean(a))))
-        differences = np.asarray([b - a for b, a in by_story])
-        observed = float(differences.mean())
-        rng = np.random.Generator(np.random.PCG64(int(bootstrap_meta["seed"])))
-        draws = np.empty(int(bootstrap_meta["replicates"]))
-        for i in range(len(draws)):
-            draws[i] = float(np.mean(differences[rng.integers(0, len(differences), size=len(differences))]))
-        interval = [float(np.quantile(draws, .025)), float(np.quantile(draws, .975))]
-        saved = np.load(run / "bootstrap_draws.npz")["difference_draws"]
-        if not close(observed, bootstrap_meta["observed_B_minus_A"]) or not close(interval, bootstrap_meta["ci95_percentile"]) or not np.array_equal(draws, saved):
-            raise ValueError("bootstrap replay mismatch")
-        replayed_bootstrap = {"observed_B_minus_A": observed, "ci95_percentile": interval}
-    else:
-        replayed_bootstrap = None
+    if not bootstrap_meta:
+        raise ValueError("scored run lacks its preregistered bootstrap")
+    if bootstrap_meta.get("seed") != 7501 or bootstrap_meta.get("replicates") != 10000 or bootstrap_meta.get("unit") != "story_cluster":
+        raise ValueError("bootstrap configuration differs from preregistration")
+    by_story = []
+    for prediction, truth, input_story in zip(predictions, gold_rows, input_rows):
+        b, a = [], []
+        for qpred, qgold, qinput in zip(prediction["queries"], truth["queries"], input_story["queries"]):
+            match = QUERY_RE.fullmatch(qinput["text"])
+            valid = match is not None and match.groups() == (qgold["elaboration_origin"], qgold["filler_origin"], qgold["target_id"])
+            if valid:
+                b.extend(float(qpred["predictions"][f"B_{seed}"]["correct"]) for seed in (7511, 7512, 7513))
+                a.append(float(qpred["predictions"]["A"]["correct"]))
+        if len(b) != 3 * len(a) or not a:
+            raise ValueError("bootstrap query pairing invalid")
+        b = np.asarray(b).reshape(-1, 3).mean(axis=1)
+        by_story.append((float(b.mean()), float(np.mean(a))))
+    differences = np.asarray([b - a for b, a in by_story])
+    observed = float(differences.mean())
+    rng = np.random.Generator(np.random.PCG64(int(bootstrap_meta["seed"])))
+    draws = np.empty(int(bootstrap_meta["replicates"]))
+    for i in range(len(draws)):
+        draws[i] = float(np.mean(differences[rng.integers(0, len(differences), size=len(differences))]))
+    interval = [float(np.quantile(draws, .025)), float(np.quantile(draws, .975))]
+    saved = np.load(run / "bootstrap_draws.npz")["difference_draws"]
+    if not close(observed, bootstrap_meta["observed_B_minus_A"]) or not close(interval, bootstrap_meta["ci95_percentile"]) or not np.array_equal(draws, saved):
+        raise ValueError("bootstrap replay mismatch")
+    replayed_bootstrap = {"observed_B_minus_A": observed, "ci95_percentile": interval}
+    train_encoder = metrics["timing"]["train_embedding"]
+    eval_encoder = metrics["timing"]["evaluation_embedding"]
+    expected_eval_facts = 25 * len(gold_rows)
+    for record, count, name in ((train_encoder, 10000, "train"), (eval_encoder, expected_eval_facts, "evaluation")):
+        if len(record.get("active_tokens", [])) != count or len(record.get("sequence_tokens", [])) != count:
+            raise ValueError(f"{name} token-length record count mismatch")
+        if any(x < 1 or x > 128 for x in record["active_tokens"]) or any(x != 128 for x in record["sequence_tokens"]):
+            raise ValueError(f"{name} token-length/padding record mismatch")
+        if any(record.get(k, -1) < 0 for k in ("tokenization_seconds", "forward_pooling_seconds")):
+            raise ValueError(f"{name} encoder timing is invalid")
+    if metrics["timing"].get("peak_rss_kib", 0) <= 0:
+        raise ValueError("missing process peak RSS measurement")
     adjudicated = adjudicate(metrics["stage"], pooled, replayed_bootstrap)
     if not close(adjudicated, metrics["decision"]) or metrics["status"] != adjudicated["status"]:
         raise ValueError("independent H1 adjudication differs")
@@ -290,16 +381,22 @@ def verify(run: Path, archive: Path) -> dict[str, Any]:
         if not close(summary, expected_summary):
             raise ValueError(f"timing summary arithmetic mismatch: {route}")
     return {"status": "INDEPENDENT_H1_REPLAY_PASS", "stage": metrics["stage"], "stories": len(gold_rows),
-            "routes": pooled, "archive_sha256": sha(archive / "manifest.json"), "run_sha256": sha(metrics_path)}
+            "routes": pooled, "development_manifest_sha256": sha(development / "manifest.json"),
+            "evaluation_manifest_sha256": sha(archive / "manifest.json"), "registry_sha256": registry_sha,
+            "run_sha256": sha(metrics_path)}
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", type=Path, required=True)
-    ap.add_argument("--archive", type=Path, required=True, help="independently audited archive used by this run")
+    ap.add_argument("--archive", type=Path, required=True, help="evaluation archive used by this run")
+    ap.add_argument("--development", type=Path, required=True, help="development training archive used by this run")
+    ap.add_argument("--registry", type=Path, required=True)
+    ap.add_argument("--model-dir", type=Path, required=True, help="pinned MiniLM asset directory")
     ap.add_argument("--output", type=Path)
     args = ap.parse_args()
-    result = verify(args.run.resolve(), args.archive.resolve())
+    result = verify(args.run.resolve(), args.archive.resolve(), args.development.resolve(),
+                    args.registry.resolve(), args.model_dir.resolve())
     text = json.dumps(result, indent=2, sort_keys=True) + "\n"
     if args.output:
         path = args.output.resolve()
