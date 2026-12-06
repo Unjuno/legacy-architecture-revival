@@ -1,13 +1,17 @@
 # R68 marker-passing versus MLP H3
 
-**Status: development data audit PASS; fitting in progress.** R68 compares an extracted 16-rule marker-passing executor with a small 5,569-parameter MLP on three new synthetic one-step rule programs. Protocol: [R68 H3 preregistration](../../research/R68_CLASSICAL_VS_MLP_H3_PREREGISTRATION.md). No confirmation corpus has been generated or scored.
+**Status: all three development gates PASS; audited confirmation data are generated; confirmatory scoring has not started.** R68 compares an extracted 16-rule marker-passing executor with a small 5,569-parameter MLP on three new synthetic one-step rule programs. Protocol: [R68 H3 preregistration](../../research/R68_CLASSICAL_VS_MLP_H3_PREREGISTRATION.md). This is H3 only; no historical-cause inference.
 
-## Frozen design and data gate
+## Frozen design and development gates
 
-The source/config freeze is [R68 source manifest](../../research/R68_SOURCE_SHA256SUMS.txt), committed before registered data generation. The MLP receives a 20-feature vector per query: 16 directed two-edge path indicators and four derived-relation bits; path-feature work is included in full serving time. The classical table is compiled from 16 fixed teacher probes. The MLP and teacher fit only on train rows. Development requires teacher ≥95%, marker ≥99%, MLP ≥95%, and independently audited extraction before confirmation generation.
+The source/config freeze is [R68 source manifest](../../research/R68_SOURCE_SHA256SUMS.txt), committed before registered data generation. The MLP receives a 20-feature vector per query: 16 directed two-edge path indicators and four derived-relation bits; feature generation is included in end-to-end serving cost. The classical table is compiled from 16 fixed teacher probes. Teacher and MLP fit only on train rows. Development requires teacher ≥95%, marker ≥99%, MLP ≥95%, and independently audited extraction.
 
-Three independently sampled programs (6713, 6733, 6761) have 6,000 train and 1,200 development clusters each. Independent generation/closure/entity audit passed with zero errors and zero train/dev entity overlap. Train/dev corpora and auditor-only oracle tables are committed in `data/`; hashes are in `DATA_SHA256SUMS.txt`. Confirmations remain unopened and ungenerated.
+Three independently sampled programs (6713, 6733, 6761) each have 6,000 train and 1,200 development clusters. Independent generation/closure/entity audit passed with zero errors and zero train/dev entity overlap. For every seed, teachers were 99.9167–100%, tables 100%, and MLPs 100%. All three extraction audits and dev gates passed. Detailed fitting outputs, predictions, checkpoints, and hashes are preserved under `teacher/`, `mlp/`, `extraction/`, `development_evaluation/`, and `TRAINING_DEV_SHA256SUMS.txt`.
 
-## Status of inference claims
+## Confirmation status
 
-No H3 result exists yet. Training, extraction, development adequacy, and confirmation scoring remain ahead. The temporary MLP mechanics score in `../r68_classical_mlp_preflight_20261206_r1/` is not evidence and must not be substituted for R68 development. See the research agenda for the next gates.
+Fresh confirmation data have been generated only after all dev gates passed and have passed the independent structural/closure/split auditor with zero errors. No confirmation predictions, model scores, runtime comparisons, or RSS results have been produced. The scorer, replay auditor, bootstrap, memory profiler, and adjudicators were committed in the source freeze before confirmation generation. Confirmation status is reported separately; development results are not H3 confirmation evidence.
+
+## Limits
+
+All data are generated and nonrecursive. The task supplies relational edges and relation IDs; it does not evaluate natural-language extraction, recursive reasoning, open-domain/OOD semantics, or historical failure causes. One CPU host only; energy and frequency/governor are not available. Temporary preflight fixture scores are documented separately and are not study results.
