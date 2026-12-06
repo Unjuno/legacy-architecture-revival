@@ -34,8 +34,12 @@ def main():
   for route in ('marker','mlp'):
    vals=acc[str(seed)][route];stored=m['per_seed'][str(seed)][route]
    if vals!=stored['cluster_accuracy'] or abs(float(np.mean(vals))-stored['accuracy'])>1e-12:errs.append(f'metric_replay:{seed}:{route}')
-  dif=np.asarray(acc[str(seed)]['mlp'])-np.asarray(acc[str(seed)]['marker']);cell=m['per_seed'][str(seed)]; mt=np.asarray([np.mean(x) for x in cell['marker']['timing_ms']['cluster_samples_ms']]);lt=np.asarray([np.mean(x) for x in cell['mlp']['timing_ms']['cluster_samples_ms']]);bs=cfg['bootstrap']['base_seed']+1000*pi+100*qi+si;rng=np.random.default_rng(bs);ix=rng.integers(0,len(dif),size=(cfg['bootstrap']['resamples'],len(dif)));ad=dif[ix].mean(axis=1)*100;sd=lt[ix].mean(axis=1)/mt[ix].mean(axis=1);sv=boot['bootstrap'][str(seed)]
-  if ad.tolist()!=sv['accuracy_draws_pp'] or sd.tolist()!=sv['speed_ratio_draws']:errs.append(f'bootstrap_replay:{seed}')
+  dif=np.asarray(acc[str(seed)]['mlp'])-np.asarray(acc[str(seed)]['marker']);cell=m['per_seed'][str(seed)]; mt=np.asarray([np.mean(x) for x in cell['marker']['timing_ms']['cluster_samples_ms']]);lt=np.asarray([np.mean(x) for x in cell['mlp']['timing_ms']['cluster_samples_ms']]);
+  for route in ('marker','mlp'):
+   tm=cell[route]['timing_ms'];samples=tm['samples'];cs=tm['cluster_samples_ms']
+   if len(cs)!=len(rows) or any(len(z)!=cfg['runtime']['timing_repeats'] for z in cs) or [v for z in cs for v in z]!=samples:errs.append(f'timing_coverage:{seed}:{route}')
+   if abs(float(np.mean(samples))-tm['mean'])>1e-12 or abs(1000/float(np.mean(samples))-tm['throughput_graphs_s'])>1e-9:errs.append(f'timing_summary:{seed}:{route}')bs=cfg['bootstrap']['base_seed']+1000*pi+100*qi+si;rng=np.random.default_rng(bs);ix=rng.integers(0,len(dif),size=(cfg['bootstrap']['resamples'],len(dif)));ad=dif[ix].mean(axis=1)*100;sd=lt[ix].mean(axis=1)/mt[ix].mean(axis=1);sv=boot['bootstrap'][str(seed)]
+  if sv.get('bootstrap_seed')!=bs or sv.get('resamples')!=cfg['bootstrap']['resamples'] or sv.get('accuracy_ci95_pp')!=[float(np.quantile(ad,.025)),float(np.quantile(ad,.975))] or sv.get('speed_ci95')!=[float(np.quantile(sd,.025)),float(np.quantile(sd,.975))] or abs(sv.get('accuracy_mlp_minus_marker_pp',1e9)-float(dif.mean()*100))>1e-12 or abs(sv.get('speed_mlp_over_marker',-1)-float(lt.mean()/mt.mean()))>1e-12:errs.append(f'bootstrap_replay:{seed}')
  out={'study_id':'R69','program_seed':m['program_seed'],'query_count':m['query_count'],'status':'PASS' if not errs else 'FAIL','error_count':len(errs),'first_errors':errs[:100],'prediction_rows':len(saved),'data_sha256':sha(a.data),'metrics_sha256':sha(a.metrics),'predictions_sha256':sha(a.predictions),'bootstrap_sha256':sha(a.bootstrap)};dest=Path(a.output)
  if dest.exists():raise FileExistsError(dest)
  dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(json.dumps(out,indent=2,sort_keys=True)+'\n');print(json.dumps(out,sort_keys=True))

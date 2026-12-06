@@ -16,6 +16,6 @@ def main():
   bs=cfg['bootstrap']['base_seed']+1000*pi+100*qi+si;rng=np.random.default_rng(bs);idx=rng.integers(0,len(ma),size=(res,len(ma)))
   acc=(la[idx]-ma[idx]).mean(axis=1)*100
   ratio=mlp_t[idx].mean(axis=1)/marker_t[idx].mean(axis=1)
-  results[str(seed)]={'accuracy_mlp_minus_marker_pp':float((la-ma).mean()*100),'accuracy_ci95_pp':[float(np.quantile(acc,.025)),float(np.quantile(acc,.975))],'speed_mlp_over_marker':float(mlp_t.mean()/marker_t.mean()),'speed_ci95':[float(np.quantile(ratio,.025)),float(np.quantile(ratio,.975))],'bootstrap_seed':bs,'resamples':res,'accuracy_draws_pp':acc.tolist(),'speed_ratio_draws':ratio.tolist()}
+  results[str(seed)]={'accuracy_mlp_minus_marker_pp':float((la-ma).mean()*100),'accuracy_ci95_pp':[float(np.quantile(acc,.025)),float(np.quantile(acc,.975))],'speed_mlp_over_marker':float(mlp_t.mean()/marker_t.mean()),'speed_ci95':[float(np.quantile(ratio,.025)),float(np.quantile(ratio,.975))],'bootstrap_seed':bs,'resamples':res}
  obj={'study_id':'R69','stage':m['stage'],'program_seed':m['program_seed'],'query_count':m['query_count'],'metrics_sha256':sha(a.metrics),'bootstrap':results,'status':'PASS'};out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(obj,indent=2,sort_keys=True)+'\n');print(json.dumps({'study_id':'R69','program_seed':m['program_seed'],'query_count':m['query_count'],'status':'PASS'},sort_keys=True))
 if __name__=='__main__':main()
