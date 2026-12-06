@@ -1,0 +1,25 @@
+{
+  "schema": "lar-r75-paired-template-prototypes-v1",
+  "status": "DRAFT_PROTOTYPES_NOT_FROZEN_NO_DATA_GENERATED",
+  "license": "CC0-1.0",
+  "source": "Norvig 1989 Table 1; DOI 10.1016/0364-0213(89)90024-4",
+  "notes": [
+    "Each pair expresses a proposed minimal distinction and requires semantic review.",
+    "These are design probes only: no entity substitution, benchmark examples, graph rows, labels for training, or model scores are created.",
+    "No prototype is approved for the planned 140-template registry."
+  ],
+  "pairs": [
+    {"id":"cf_01","contrast":"C_vs_F","C":"Every possible filler of slot {a} belongs to type {b}.","F":"The recorded filler of slot {a} belongs to type {b}.","review_question":"Does C assert a type restriction on all possible fillers while F asserts one actual filler?"},
+    {"id":"cf_02","contrast":"C_vs_F","C":"Any object that can occupy relation {a} must be of type {b}.","F":"The object occupying relation {a} is of type {b}.","review_question":"Is the modal universal in C distinct from the actual assignment in F?"},
+    {"id":"cf_03","contrast":"C_vs_F","C":"For slot {a}, all permitted values fall within category {b}.","F":"For slot {a}, the stored value falls within category {b}.","review_question":"Does 'permitted' in C imply only admissibility and does 'stored' in F imply an actual edge?"},
+    {"id":"cf_04","contrast":"C_vs_F","C":"Whatever fills field {a} has to belong to class {b}.","F":"The item filling field {a} belongs to class {b}.","review_question":"Does 'whatever' express the full range and does the definite item denote a concrete value?"},
+    {"id":"id_01","contrast":"I_vs_D","I":"Individual {a} is included among the members of class {b}.","D":"Class {a} is included beneath broader class {b}.","review_question":"Does the first sentence assert individual membership and the second a directed subclass relation?"},
+    {"id":"id_02","contrast":"I_vs_D","I":"The catalog lists object {a} within category {b} as one instance.","D":"The taxonomy lists category {a} within category {b} as a narrower class.","review_question":"Are the roles and direction unambiguous, and is 'narrower' necessary to disambiguate class inclusion?"},
+    {"id":"id_03","contrast":"I_vs_D","I":"The record places {a}, an individual, in class {b}.","D":"The record places {a}, a class, below class {b}.","review_question":"Does the appositive make the source type clear without encoding more than one relation?"},
+    {"id":"id_04","contrast":"I_vs_D","I":"Class {b} contains individual {a} as a member.","D":"Class {b} contains class {a} as a subordinate class.","review_question":"Does containment of a class clearly denote subclassing rather than membership?"}
+  ],
+  "slot_controls": [
+    {"id":"s_01","label":"S","text":"Frame {a} declares relation slot {b}.","review_question":"Does this assert slot existence only?"},
+    {"id":"s_02","label":"S","text":"The schema for {a} includes field {b} as a named relation.","review_question":"Does this avoid asserting a value or a value-type constraint?"}
+  ]
+}

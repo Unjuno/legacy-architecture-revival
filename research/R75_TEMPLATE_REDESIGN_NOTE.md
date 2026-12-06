@@ -31,3 +31,7 @@ These examples are not accepted templates. Several may still expose direct lexic
 Build a new candidate registry from explicitly paired lineage families. Audit exact/near-duplicate/cue overlap against prior template manifests and report per-label lexical cues. Have a human semantic reviewer inspect all rendered forms and truth-condition pairs. If adequate paired wording cannot be produced without making the relation labels explicit, stop R75 before data and reconsider whether this is a meaningful representation-learning task; keep H1/H2/H3 and the overall project status separate.
 
 This note does not alter Amendment 002's sample counts, hypotheses, or gates. No candidate data, model outputs, validation rows, or confirmation rows exist.
+
+## Paired prototype audit
+
+A small set of eight C/F and I/D wording pairs plus two S controls is stored at [`paired_template_prototypes_v1.json`](../experiments/faustus_r75/paired_template_prototypes_v1.json). A data-free word-overlap and old-cue scan found zero prior R1 cue substring hits after revising two forms; pairwise word-set Jaccard ranges 0.27–0.60 for C/F and 0.30–0.57 for I/D. This only measures text overlap. The provisional project-author semantic review and unresolved definite-value/metaphorical-containment concerns are in the [audit archive](../results/r75_paired_template_prototype_audit_20261206_r1/README.md). No forms are approved and no rows have been generated.
