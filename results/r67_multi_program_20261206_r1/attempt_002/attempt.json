@@ -1,0 +1,9 @@
+{
+  "study_id": "R67",
+  "attempt": 2,
+  "status": "FIXTURE_RUNTIME_CONTRACT_ABORTED",
+  "data_generated": false,
+  "model_fit": false,
+  "failure": "The runtime fixture supplied one rule, but the fixed relation-table executor requires exactly a complete 16-pair table and indexed a missing body pair.",
+  "action": "Preserve the failed fixture, amend its setup to provide all 16 relation pairs, then commit before retry."
+}
