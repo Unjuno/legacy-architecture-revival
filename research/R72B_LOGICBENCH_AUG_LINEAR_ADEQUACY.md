@@ -1,6 +1,6 @@
 # R72b LogicBench(Aug) grouped linear-baseline adequacy screen
 
-Registered 2026-12-06 after the successful R72a preflight and before fitting any model. Status: **PREREGISTERED / NOT_RUN**. This is a train-only baseline adequacy screen, not an H1/H2/H3 experiment. No `LogicBench(Eval)` bytes may be accessed by this protocol.
+Registered 2026-12-06 after the successful R72a preflight and before fitting any model. Status: **EXECUTED / FAIL_ADEQUACY**. This is a train-only baseline adequacy screen, not an H1/H2/H3 experiment. No `LogicBench(Eval)` bytes were accessed.
 
 ## H / T / D / C / U
 
@@ -28,3 +28,9 @@ python scripts/verify_r72b_aug_adequacy.py --output results/r72b_logicbench_aug_
 ```
 
 The independent verifier checks split grouping, source and artifact hashes, prediction identity/coverage, accuracy, and bootstrap intervals. It must not access the official human-verified evaluation files. The overall research objective remains **ACTIVE** regardless of this screen.
+
+## Outcome
+
+The fixed model scored **88.65%** over 960 held-out QA rows in 239 held-out context groups; the 10,000-draw context-cluster bootstrap 95% CI is **86.30–90.69%**. It failed the frozen 95% overall gate and its interval gate. The family results are: bidirectional dilemma 100.0% (152 rows), commutation 100.0% (92), constructive dilemma 100.0% (128), destructive dilemma 98.28% (116), disjunctive syllogism 72.50% (120), hypothetical syllogism 81.45% (124), material implication 85.16% (128), and modus tollens 68.00% (100). Independent verification passes with zero discrepancies. No tuning or second fit was performed. The persisted model and prediction rows contain no raw question/context strings. See [the immutable run archive](../results/r72b_logicbench_aug_adequacy_20261206_r1/README.md).
+
+This result establishes only that this sparse linear model is inadequate under this split and gate. The concentration of errors in several negation/implication/disjunction families motivates an independent label-semantics audit before selecting a rule-executor experiment; it does not establish a mechanism-specific weakness or validate the authors' labels.
