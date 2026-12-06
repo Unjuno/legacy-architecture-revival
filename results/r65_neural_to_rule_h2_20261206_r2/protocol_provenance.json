@@ -1,0 +1,10 @@
+{
+  "pre_generation_commit": "4f5789889facf9007c7b8e323c39fadef234eeae",
+  "protocol_snapshot": "protocol_v2_as_run.md",
+  "protocol_sha256": "e467f0cc23b505449de1c66d736540ef241236b9d739cb54ff2662a25b65556a",
+  "config_v2_sha256": "62a245e3f0ac03139e9444e26bc46bd5b90194fc5146205f2edb8eeb46a0ff0e",
+  "generator_v2_sha256": "583581331db91b991f1b9dc6b50fa54a7feef7f98135e7854eeeb5d4e09a5713",
+  "auditor_v2_sha256": "a80a1f359f93195411a332146fb9bf2b54b9954532b074200b7fd84de716c7de",
+  "data_were_generated_after_commit": true,
+  "confirmation_generated": false
+}
