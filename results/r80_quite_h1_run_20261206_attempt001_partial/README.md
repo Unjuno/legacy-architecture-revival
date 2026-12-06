@@ -1,6 +1,6 @@
 # R80 attempt 001: partial seed result
 
-**Status: PARTIAL_ATTEMPT; overall H1 NOT_RUN.** This archive contains one of six planned model/seed runs: random-initialized T5-small, seed 17. The complete run did not finish, so this is not the preregistered H1 result and does not authorize confirmation data access.
+**Status: PARTIAL_ATTEMPT; overall H1 NOT_RUN.** This archive contains per-seed records for five of six planned model/seed runs: random-initialized T5-small seeds 17, 23 and 41, plus pretrained FLAN-T5-small seeds 17 and 23. The complete run did not finish, so this is not the preregistered H1 result and does not authorize confirmation data access.
 
 ## Observed seed
 
@@ -48,3 +48,12 @@ B17 fit took 1,579.72 s (730 optimizer steps; mean train loss 1.06555); generati
 
 
 A separate [posthoc predicate-symbol overlap diagnostic](../r80_output_vocabulary_diagnostic_20261206_r1/README.md) found all 759 HAILFINDER premise predicate occurrences unseen in the five-network fit targets. B17's generated premise identifiers have only 0.070 macro per-row symbol precision and 0.045 recall against gold, despite 0.481/0.441 QE symbol precision/recall; QE syntax and exact match remain 0/62. This is descriptive lexical overlap, not semantic accuracy or a cause determination, and did not alter the gate. The [analyzer](../../scripts/analyze_r80_output_vocabulary.py) and hashed JSON are archived separately.
+
+
+## Second pretrained seed update
+
+B/pretrained seed23 completed in the original one-thread process. It scored 0/60 numeric answers, 0/60 solver-valid numeric QEs and 0/2 undefined cases correctly; all 62 generated routes failed syntax (44 `ParseError`, 18 `UnmatchedCharacter`). Premise, QE and combined exact-match rates were 0.0. Independent ProbLog replay matched all 62 generated routes and reproduced every gold answer (zero oracle mismatches). The predicted-premise/gold-QE substitution also failed all 62 routes (44 `ParseError`, 18 `UnmatchedCharacter`); gold-premise/predicted-QE failed all 62 (19 `ParseError`, 27 `UnknownClause`, 16 `UnmatchedCharacter`). This remains a descriptive localization, not a cause finding.
+
+Seed23 fit took 1550.33 s (730 optimizer steps; mean training loss 1.06645); generation over 187 inputs took 436.92 s and tokenization 0.091 s. Model state hash: `2c7a115856f1b499f77a6dae0935bff86ca5c1ec8c89a762ad5118be34b14197`. End-to-end development query time was 437.10 s, including 0.0864 s ProbLog inference. These are single-thread descriptive timings. Predictions, fit summary, independent verification, component audit and hashes are stored alongside seed17.
+
+The registered gate is already `FAIL_ADEQUACY` due to B17. B/pretrained seed41 continues only for the planned seed-variability record and cannot reverse the gate. H1 confirmation remains `NOT_RUN`; H2/H3 remain `NOT_TESTED`; no confirmation or official-test data were accessed.

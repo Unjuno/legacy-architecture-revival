@@ -1,20 +1,22 @@
 {
   "attempt": "001",
   "attempt_started_utc": "2026-12-06T13:15:00Z (approx; shell start time)",
-  "bootstrap_amendment_003_replay_status": "INDEPENDENT_PROBLOG_REPLAY_MATCH_PARTIAL (A seeds 17,23,41; B seed17)",
+  "bootstrap_amendment_003_replay_status": "INDEPENDENT_PROBLOG_REPLAY_MATCH_PARTIAL (A seeds 17,23,41; B seeds 17,23)",
   "completed_models": [
     "A_random_t5 seed 17",
     "A_random_t5 seed 23",
     "A_random_t5 seed 41",
-    "B_pretrained_flan_t5 seed 17"
+    "B_pretrained_flan_t5 seed 17",
+    "B_pretrained_flan_t5 seed 23"
   ],
   "confirmation_created": false,
   "confirmation_scored": false,
-  "currently_in_progress_model": "B_pretrained_flan_t5 seed 23, original one-thread process",
+  "currently_in_progress_model": "B_pretrained_flan_t5 seed 41, original one-thread process",
   "data_manifest_sha256": "8b8c0b1d274086227b2cb65fc9340a955666a340fb920eb30655aba1a7092c38",
   "development_continuation_gate_status": "FAILED_B_SEED_17_SOLVER_VALIDITY; one of three B seeds is required to reach >=0.95 valid numeric QE programs and seed17 is 0/60. Other B seeds continue only to characterize registered seed variability; confirmation remains prohibited.",
   "development_data_sha256": "33094aaf48939741095d1bf6dd0d1ef3d1170d9c61ad3448cb7527f84f175ace",
   "failure_component_audit_B_pretrained_flan_t5_seed_17_sha256": "c45632f87b38afac77f09e4879841a8160528ca012b82510071527eb9441b9af",
+  "failure_component_audit_B_pretrained_flan_t5_seed_23_sha256": "9c33a779d79130bbb41d84cc6fd338c84cc6863eabe3a78acab40fb76566f4b9",
   "failure_component_audit_seed_23_sha256": "4c8bd5940db486bf0f8e258da748a683e7aaa81601e3f3f5ea1d73d470fb12aa",
   "failure_component_audit_seed_41_sha256": "c6c97cc55d47baa51d115188b6ea262e06bdb1c3753fb3095eb734b6012a89df",
   "failure_component_audit_sha256": "bdfdabfc99b5908ac7e43b8eae8b8cdcacc46ab76b0e38e8e75526c6ccfb456f",
@@ -54,17 +56,29 @@
       "solver_valid": 0,
       "undefined_correct": 0,
       "undefined_total": 2
+    },
+    "B_pretrained_flan_t5_seed_23": {
+      "gold_oracle_mismatches": 0,
+      "numeric_correct": 0,
+      "numeric_total": 60,
+      "predicted_solver_errors": {
+        "solver_error:ParseError": 44,
+        "solver_error:UnmatchedCharacter": 18
+      },
+      "solver_valid": 0,
+      "undefined_correct": 0,
+      "undefined_total": 2
     }
   },
   "intermediate_summary_sha256": "55465e1b998683aed932573c1bddee8ff98a7a3ff1d23791046e0f8948f40971",
-  "latest_partial_verification_sha256": "84190a4c9b93e7cf519034ac7d562e78c9a8da424bdbb5b07f41089570df5170",
-  "latest_partial_verifier_sha256": "0b322f33d5683a505020e7ac6a2a84c4353aa80482e88c4829c8996d07117ff2",
+  "latest_partial_verification_sha256": "9415fbe72a53ff0cd7e15f1ad301fc85846418d7cbcb0de035499820698dfa69",
+  "latest_partial_verifier_sha256": "10b29691834bfc50b302a17a87cfbaddb0ecec8a16a8fdd0a791b84f9eca5d8d",
   "limitations": [
-    "four of six planned model-seed runs complete; three A/random and one B/pretrained",
-    "B/pretrained seed17 has 0/60 numeric accuracy and 0/60 solver-valid QEs; the frozen requirement that every B seed reach at least 95% solver validity is therefore already impossible, and confirmation is prohibited",
+    "five of six planned model-seed runs complete; three A/random and two B/pretrained",
+    "B/pretrained seed17 has 0/60 numeric accuracy and 0/60 solver-valid QEs; frozen gate requires every B seed >=95%, so candidate FAIL_ADEQUACY and confirmation prohibited",
+    "B/pretrained seed23 also has 0/60 numeric accuracy and 0/60 solver-valid QEs; B seed41 continues only to characterize registered seed variability and cannot reverse gate",
     "neural model checkpoints not saved; generation cannot be independently reproduced from output alone",
-    "full runner has not completed; consolidated six-seed metrics and hierarchical bootstrap are not available",
-    "remaining B seeds continue to measure preregistered seed variability; they cannot reverse the failed per-seed gate",
+    "full runner has not completed; consolidated six-seed metrics and hierarchical bootstrap are unavailable",
     "H1 confirmation remains NOT_RUN; no confirmation or official test accessed"
   ],
   "metric_audit_verification_sha256": "57ffd428da06ad40b9dea3b473802ffb2071e2d524e5bda16383cc88985235db",
@@ -74,8 +88,8 @@
   "model_revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
   "official_test_requested": false,
   "parameters_bytes": 439440896,
-  "partial_verification_sha256": "c363c2e9275020f47a42238395d2b11c59bcaf4d5e79a12d797b18efdce381f0",
-  "partial_verifier_sha256": "9af32be535b275a0de1797abf31a170446ed5c9b9e9656ed564d76e1e93dc464",
+  "partial_verification_sha256": "9415fbe72a53ff0cd7e15f1ad301fc85846418d7cbcb0de035499820698dfa69",
+  "partial_verifier_sha256": "10b29691834bfc50b302a17a87cfbaddb0ecec8a16a8fdd0a791b84f9eca5d8d",
   "per_seed_metrics": {
     "A_random_t5_seed_17": {
       "all_program_exact_match": 0.0,
@@ -172,6 +186,34 @@
       "undefined_correct": 0,
       "verification_sha256": "84190a4c9b93e7cf519034ac7d562e78c9a8da424bdbb5b07f41089570df5170",
       "verifier_sha256": "10b29691834bfc50b302a17a87cfbaddb0ecec8a16a8fdd0a791b84f9eca5d8d"
+    },
+    "B_pretrained_flan_t5_seed_23": {
+      "all_program_exact_match_rate": 0.0,
+      "end_to_end_query_seconds": 437.0957606929369,
+      "failure_component_audit_sha256": "9c33a779d79130bbb41d84cc6fd338c84cc6863eabe3a78acab40fb76566f4b9",
+      "fit_seconds": 1550.3303937230012,
+      "inference_generation_seconds": 436.91880884698185,
+      "inference_tokenization_seconds": 0.0905463349990896,
+      "mean_train_loss": 1.0664512486082234,
+      "model_parameter_bytes": 439440896,
+      "model_state_sha256": "2c7a115856f1b499f77a6dae0935bff86ca5c1ec8c89a762ad5118be34b14197",
+      "numeric_accuracy": 0.0,
+      "optimizer_steps": 730,
+      "oracle_numeric_accuracy": 1.0,
+      "prediction_sha256": "ac35be8ab7ce70d17838aad8df2c25b32722124d631bdab78db2d3e722bf843c",
+      "premise_program_exact_match_rate": 0.0,
+      "premise_tokenization_generation_seconds": 362.9834270369902,
+      "prob_log_inference_seconds": 0.08640551095595583,
+      "qe_program_exact_match_rate": 0.0,
+      "rmse_numeric_valid": null,
+      "solver_status_counts": {
+        "solver_error:ParseError": 44,
+        "solver_error:UnmatchedCharacter": 18
+      },
+      "solver_valid_rate": 0.0,
+      "undefined_correct": 0,
+      "verification_sha256": "9415fbe72a53ff0cd7e15f1ad301fc85846418d7cbcb0de035499820698dfa69",
+      "verifier_sha256": "10b29691834bfc50b302a17a87cfbaddb0ecec8a16a8fdd0a791b84f9eca5d8d"
     }
   },
   "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
@@ -182,7 +224,7 @@
   "python": "3.12.14",
   "registered_commit": "d49051d978a82e17342ca6be458434a1c00b3985",
   "remaining_models": [
-    "B_pretrained_flan_t5 seeds 23,41"
+    "B_pretrained_flan_t5 seed 41"
   ],
   "runner_sha256": "d36f37958ddbf753cdc792f15007d2542756460dcfbe5584e1b77e1ad58d6a30",
   "safetensors": "0.4.5",
@@ -210,6 +252,12 @@
       "intermediate": "intermediate_B_pretrained_flan_t5_17.json",
       "predictions": "predictions_B_pretrained_flan_t5_17.jsonl",
       "verification": "verification_B_pretrained_flan_t5_17.json"
+    },
+    "B_pretrained_flan_t5_23": {
+      "failure_component_audit": "failure_component_audit_B_pretrained_flan_t5_23.json",
+      "intermediate": "intermediate_B_pretrained_flan_t5_23.json",
+      "predictions": "predictions_B_pretrained_flan_t5_23.jsonl",
+      "verification": "verification_B_pretrained_flan_t5_23.json"
     }
   },
   "seed_state_sha256": "9eb7e61c54e21c6ff6f9e5ddef11527cc3ded1046a85bff4b5879de3a8c46d67",
