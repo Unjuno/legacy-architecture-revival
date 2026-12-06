@@ -4,7 +4,9 @@
 
 The failed sparse soft-label transfer is not a uniform deficit: on seed 17's archived development predictions, C is near-perfect on six of eight held-out relation/template strata, but falls to 0.2% for `part_of` template 7 and 0% for `located_in` template 6. Teacher accuracy on those same cells is 99.6% and 89.9%. This pattern is consistent with surface-form transfer failure under the registered held-out-template split, but generator/label alignment and template-specific semantics remain alternatives. It is descriptive only; no R61 tuning, confirmation, or historical-cause claim follows. See [diagnostic](../results/r61_faustus_transfer_20261205_r1/H2_POSTHOC_ERROR_LOCALIZATION.md). A future H2 study needs a new preregistered transfer representation and fresh template/seed clusters; do not revisit the opened R61 development data for model selection.
 
-## Active next cycle: fresh semantic structure acquisition; R75 FAUSTUS relation-structure H1 remains implementation-ready but gated on independent semantic review
+## Active next cycle: QUITE numeric premise parser protocol (R78 schema feasibility PASS); R75 FAUSTUS H1 remains ready but gated on independent semantic review
+
+R78's amended train-only schema audit passes on 430 numeric premise rows from five frozen fit networks: all eight JSON/ProbLog subnetwork counts align, and the conservative syntax inventory covers 424/430 rows (98.6%). This is only schema feasibility; it is not semantic parsing accuracy or H1/H2/H3. The first attempt's wrong JSON-field assumption and the clean-commit refusal are preserved. Next freeze a parser/executor development protocol before reading HAILFINDER examples for model scoring. Official validation/test, WEP, QE, and reserved DIABETES/HEPAR2 remain unopened. See [R78 result](../results/quite_train_schema_audit_20261206_r1/README.md) and [protocol/amendment](R78_QUITE_TRAIN_SCHEMA_AUDIT.md). Overall goal ACTIVE.
 
 ## R77 ATOMIC 2020 candidate (2026-12-06)
 
