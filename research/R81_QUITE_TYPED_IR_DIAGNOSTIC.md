@@ -1,6 +1,6 @@
 # R81: controlled typed-IR diagnostic for probabilistic program parsing
 
-Status: **PREREGISTERED / NOT_RUN.** R81 is a synthetic, mechanics-focused follow-up to the failed R80 development screen. It tests whether a structured intermediate representation can improve the usability of a fixed classical ProbLog executor when program identifiers and syntax are generated from text. It does not test natural-language generalization, attention-free serving, H2/H3, or historical failure causation.
+Status: **MECHANICS FIXTURE PASS; MODEL SCREEN NOT_RUN.** The four-case data-free compiler/oracle fixture passed; see [r1 archive](../results/r81_typed_ir_mechanics_20261206_r1/README.md). The registered synthetic model screen remains not run. R81 is a synthetic, mechanics-focused follow-up to the failed R80 development screen. It tests whether a structured intermediate representation can improve the usability of a fixed classical ProbLog executor when program identifiers and syntax are generated from text. It does not test natural-language generalization, attention-free serving, H2/H3, or historical failure causation.
 
 ## Rationale and boundary
 
@@ -27,3 +27,8 @@ Before any model run, implement deterministic generation, schema validation, the
 ## Next action
 
 Implement and independently review the generator, typed schema, fixed ProbLog oracle, compiler and small mechanics fixture. Freeze their hashes before producing the registered development corpus. R80's HAILFINDER data and predictions remain closed to tuning. R75 FAUSTUS remains pre-data pending independent human review of its frozen semantic templates.
+
+
+### Mechanics fixture update (2026-12-06)
+
+The initial four-query fixture is archived at [`results/r81_typed_ir_mechanics_20261206_r1/`](../results/r81_typed_ir_mechanics_20261206_r1/README.md). An independently implemented literal-program verifier replayed the ProbLog 2.3.0 oracle and matched all four hand-calculated posteriors (0.8, 0.1, 0.59, 0.7) within `1e-12`. This validates only this tiny compiler/executor path. It does not validate a corpus generator, learned model, split, or any registered H1 threshold. The R81 model screen remains `NOT_RUN`; next implement and freeze the multi-network synthetic generator and complete evaluation runner before producing development data.
