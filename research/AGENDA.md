@@ -1,5 +1,9 @@
 # Research agenda
 
+## Active next cycle: R75 fresh FAUSTUS relation-structure transfer
+
+R73 was invalid for H1/H2 because its Task 3 actor-location runtime did not implement Task 2 object-location semantics. R74 repaired the runtime but used already-opened validation as development and is `EXPLORATORY_ONLY / AUDIT FAIL`: predictions were 100% on all routes, A was at ceiling, and a post-run runner hash mismatch prevents validated claims. Task 2 test remains unopened. R19's independent audit found validation adequacy FAIL and no test data were generated; its inputs stay closed. Next is R75 on entirely new project-authored text and splits, targeting source-grounded relation-to-marker execution. Before any examples, complete the source-semantic crosswalk, template review, numeric H/T/D/C/U preregistration, dependency/model lock, independent verifier, and generation gate. H1 representation, H2 compilation/transfer and H3 mechanism comparison remain independent. [R75 plan](R75_FAUSTUS_RELATION_STRUCTURE_TRANSFER.md). Overall objective ACTIVE.
+
 ## Latest cycle: R72c commutation semantics — UNRESOLVED_PARSE
 
 The amended audit covered 600 LogicBench(Aug) commutation questions. The fixed truth-table parser resolved 271 rows, all matching `(P OR Q) entails (A OR B)`; 329 surface-negation forms were unresolved. Independent verification of parsed IDs, mappings, labels and counts passes. This is neither a family-wide semantics pass nor a model result. No parser tuning or Eval access occurred. Next, use a separate rights-cleared, formally specified task or source to test the actual representation-to-runtime question; do not tune on these opened Aug rows. See [R72c archive](../results/r72c_commutation_semantics_20261206_r1/README.md), [protocol](R72C_LOGICBENCH_AUG_SEMANTICS_AUDIT.md), and [scope amendment](R72C_AMENDMENT_001.md). Overall goal remains ACTIVE.
