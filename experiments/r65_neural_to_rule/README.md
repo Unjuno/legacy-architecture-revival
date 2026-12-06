@@ -2,7 +2,9 @@
 
 ## R66b fixed-program graph-size screen
 
-R66 attempt 001 failed before inference; attempt 002 is invalid because its prediction archive duplicated rows and its data used a different rule program than the frozen teacher. Preserve those artifacts; do not reuse the opened R66 corpus. R66b is a separate preregistered run with hidden program seed 6530 matching R65, fresh data seed 8666 and namespace `r66bscale_`. It has distinct `generate_r66b_scale.py` / `evaluate_r66b_scale.py` code. The evaluator asserts the exact unique prediction count before writing. See `research/R66B_R65_RULE_SCALE_PREREGISTRATION.md` and `results/r66b_r65_transfer_scale_20261206_r1/README.md`. Generate no data until the R66b protocol commit is pushed.
+R66b is complete: data, outcome replay and RSS audits passed, and the frozen scale screen passed all 18 program-seed-size cells. Summary and limits are in `results/r66b_r65_transfer_scale_20261206_r1/REPORT.md`; the full raw artifacts and attempts are preserved in that directory. R66 remains invalid and its opened data are retired; never reuse them. R66b itself tests only one hidden program and is not broad H2 evidence.
+
+The next registered extension is the multi-program H2 study in `research/R67_MULTI_PROGRAM_H2_PREREGISTRATION.md`. Freeze and review its complete implementation before generating any R67 data.
 
 ## R66 frozen graph-size sensitivity screen
 
