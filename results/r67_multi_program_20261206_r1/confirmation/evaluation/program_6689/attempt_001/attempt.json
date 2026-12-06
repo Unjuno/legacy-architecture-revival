@@ -1,0 +1,9 @@
+{
+  "study_id": "R67",
+  "attempt": 1,
+  "status": "OUTCOME_AUDITOR_ABORTED_BEFORE_REPLAY",
+  "bootstrap_written": true,
+  "audit_scoring_performed": false,
+  "failure": "Independent replay auditor indexed R67 global config as cfg.teacher.seeds although the preregistered config stores teacher_seeds at top level. It stopped before replaying any predictions.",
+  "action": "Preserve the first program bootstrap, fix auditor config lookups to the registered global schema, commit before rerunning independent outcome audits."
+}

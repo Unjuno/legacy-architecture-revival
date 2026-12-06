@@ -10,15 +10,15 @@ from model_v1 import QueryMarkedRGCN,collate_queries
 from runtime import answer_queries
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def main():
- p=argparse.ArgumentParser();p.add_argument('--config',required=True);p.add_argument('--program-seed',type=int,required=True);p.add_argument('--data',required=True);p.add_argument('--data-audit',required=True);p.add_argument('--teacher-dir',required=True);p.add_argument('--extraction',required=True);p.add_argument('--runtime-table-dir',required=True);p.add_argument('--extraction-audit',required=True);p.add_argument('--metrics',required=True);p.add_argument('--predictions',required=True);p.add_argument('--bootstrap',required=True);p.add_argument('--report',required=True);a=p.parse_args();cfg=json.loads(Path(a.config).read_text());data=Path(a.data);audit=json.loads(Path(a.data_audit).read_text());xa=json.loads(Path(a.extraction_audit).read_text());m=json.loads(Path(a.metrics).read_text());preds=[json.loads(x) for x in Path(a.predictions).read_text().splitlines() if x];boot=json.loads(Path(a.bootstrap).read_text());rows=[json.loads(x) for x in data.read_text().splitlines() if x];errs=[];cluster_diffs={};torch.set_num_threads(1);torch.set_num_interop_threads(1);torch.use_deterministic_algorithms(True)
+ p=argparse.ArgumentParser();p.add_argument('--config',required=True);p.add_argument('--teacher-config',required=True);p.add_argument('--program-seed',type=int,required=True);p.add_argument('--data',required=True);p.add_argument('--data-audit',required=True);p.add_argument('--teacher-dir',required=True);p.add_argument('--extraction',required=True);p.add_argument('--runtime-table-dir',required=True);p.add_argument('--extraction-audit',required=True);p.add_argument('--metrics',required=True);p.add_argument('--predictions',required=True);p.add_argument('--bootstrap',required=True);p.add_argument('--report',required=True);a=p.parse_args();cfg=json.loads(Path(a.config).read_text());teacher_cfg=json.loads(Path(a.teacher_config).read_text());data=Path(a.data);audit=json.loads(Path(a.data_audit).read_text());xa=json.loads(Path(a.extraction_audit).read_text());m=json.loads(Path(a.metrics).read_text());preds=[json.loads(x) for x in Path(a.predictions).read_text().splitlines() if x];boot=json.loads(Path(a.bootstrap).read_text());rows=[json.loads(x) for x in data.read_text().splitlines() if x];errs=[];cluster_diffs={};torch.set_num_threads(1);torch.set_num_interop_threads(1);torch.use_deterministic_algorithms(True)
  if audit.get('status')!='PASS' or audit.get('data_hashes',{}).get(str(a.program_seed),{}).get('confirmation')!=sha(data):errs.append('data_audit')
  if xa.get('status')!='PASS' or xa.get('program_seed')!=a.program_seed:errs.append('extraction_audit')
  if m.get('study_id')!='R67' or m.get('split')!='confirmation' or m.get('data_sha256')!=sha(data):errs.append('metric_identity')
  if boot.get('status')!='PASS' or boot.get('program_seed')!=a.program_seed or boot.get('prediction_sha256')!=sha(a.predictions):errs.append('bootstrap_identity')
  if set(m.get('per_seed',{}))!={'41','53','67'} or set(boot.get('bootstrap',{}))!={'41','53','67'}:errs.append('seed_coverage')
- expected={};per={str(s):{'t':[],'s':[]} for s in cfg['teacher']['seeds']}
- for seed in cfg['teacher']['seeds']:
-  model=QueryMarkedRGCN(hidden=cfg['teacher']['width']);model.load_state_dict(torch.load(Path(a.teacher_dir)/'models'/f'rgcn_seed{seed}.pt',map_location='cpu',weights_only=True));model.eval();runtime_file=Path(a.runtime_table_dir)/f'rules_seed{seed}.json';rules=[(int(x['body1']),int(x['body2']),int(x['head'])) for x in json.loads(runtime_file.read_text())];
+ expected={};per={str(s):{'t':[],'s':[]} for s in cfg['teacher_seeds']}
+ for seed in cfg['teacher_seeds']:
+  model=QueryMarkedRGCN(hidden=teacher_cfg['teacher']['width']);model.load_state_dict(torch.load(Path(a.teacher_dir)/'models'/f'rgcn_seed{seed}.pt',map_location='cpu',weights_only=True));model.eval();runtime_file=Path(a.runtime_table_dir)/f'rules_seed{seed}.json';rules=[(int(x['body1']),int(x['body2']),int(x['head'])) for x in json.loads(runtime_file.read_text())];
   if m.get('runtime_table_sha256',{}).get(str(seed))!=sha(runtime_file) or xa.get('runtime_table_sha256',{}).get(str(seed))!=sha(runtime_file):errs.append(f'runtime_table_hash:{seed}')
   cluster_diffs[(seed,)]={}
   for row in rows:
@@ -35,7 +35,7 @@ def main():
  for k,v in expected.items():
   if seen.get(k)!=v:errs.append(f'prediction_mismatch:{k}')
   if k not in seen:continue
- for seed in cfg['teacher']['seeds']:
+ for seed in cfg['teacher_seeds']:
   key=str(seed);tc=float(np.mean(per[key]['t']));sc=float(np.mean(per[key]['s']));saved=m.get('per_seed',{}).get(key,{})
   if abs(tc-float(saved.get('teacher_accuracy',-1)))>1e-12 or abs(sc-float(saved.get('student_accuracy',-1)))>1e-12:errs.append(f'metric_accuracy:{seed}')
   if saved.get('teacher_cluster_accuracy')!=[float(np.mean([v['teacher']==v['gold'] for v in expected.values() if v['seed']==seed and v['cluster_id']==f'r67_p{a.program_seed}_confirmation_{i:05d}'])) for i in range(len(rows))]:errs.append(f'teacher_cluster_metrics:{seed}')
