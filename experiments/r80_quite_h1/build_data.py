@@ -63,7 +63,7 @@ def main():
      ex["answer_status"]="undefined_posterior" if ans<0 else "numeric"
      if ans>=0:ex["answer"]=float(ans)
     all_rows[part].append(ex)
- out=a.out;out.mkdir(parents=True,exist_ok=False)
+ out=a.out;out.mkdir(parents=True,exist_ok=True)
  for part,rows in all_rows.items():
   (out/f"{part}.jsonl").write_text("".join(json.dumps(x,sort_keys=True,ensure_ascii=False)+"\n" for x in rows))
  split_meta={}

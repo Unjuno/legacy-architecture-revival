@@ -2,7 +2,7 @@
 """R80 train/dev H1 runner; no confirmation input is accepted."""
 from __future__ import annotations
 import argparse,hashlib,json,os,platform,subprocess,sys,time
-from collections import defaultdict
+from collections import Counter,defaultdict
 from pathlib import Path
 for key in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS"):os.environ[key]="1"
 import numpy as np
@@ -84,6 +84,7 @@ def main():
  if a.out.exists() and any(a.out.iterdir()):raise SystemExit("REFUSE_NONEMPTY_OUTPUT")
  dm=json.loads((a.data_dir/"data_manifest.json").read_text())
  if dm.get("stage")!="DEVELOPMENT_ONLY" or dm.get("confirmation_created"):raise SystemExit("DEV_ONLY_RUNNER_REFUSES_CONFIRMATION")
+ if dm.get("builder_sha256")!=file_sha(ROOT/"experiments/r80_quite_h1/build_data.py") or dm.get("protocol_sha256")!=file_sha(ROOT/"research/R80_QUITE_H1_PRETRAINED_PGM_PROTOCOL.md"):raise SystemExit("DATA_BUILDER_OR_PROTOCOL_HASH_MISMATCH")
  for name in ("train.jsonl","development.jsonl"):
   if file_sha(a.data_dir/name)!=dm["splits"][name]["sha256"]:raise SystemExit("DATA_HASH_MISMATCH")
  if dm.get("runner_sha256")!=file_sha(Path(__file__).resolve()) or dm.get("verifier_sha256")!=file_sha(ROOT/"experiments/r80_quite_h1/verify_h1.py"):raise SystemExit("RUNNER_VERIFIER_HASH_MISMATCH")
@@ -139,7 +140,9 @@ def main():
    num=[r for r in q_answer if r["answer_status"]=="numeric"]
    valid_count=sum(r["predicted_solver"]["status"]=="numeric" for r in num)
    errors=[(r["predicted_solver"]["probability"]-r["gold_answer"]) for r in num if r["predicted_solver"]["status"]=="numeric"]
-   overall={"method":method,"seed":seed,"answerable_qe":len(num),"numeric_accuracy":sum(r["predicted_correct"] for r in num)/max(1,len(num)),"rmse_numeric_valid":float(np.sqrt(np.mean(np.square(errors)))) if errors else None,"solver_valid_rate":valid_count/max(1,len(num)),"solver_valid_count":valid_count,"undefined_qe":sum(r["answer_status"]=="undefined_posterior" for r in q_answer),"undefined_correct":sum(r["predicted_correct"] for r in q_answer if r["answer_status"]=="undefined_posterior"),"oracle_numeric_accuracy":sum(r["gold_program_correct"] for r in num)/max(1,len(num)),"gold_undefined_exact":all(r["gold_program_correct"] for r in q_answer if r["answer_status"]=="undefined_posterior"),"query_results":q_answer,"premise_compile_seconds":sum(prem_compile),"prob_log_inference_seconds":sum(r["predicted_solver"]["solver_seconds"] for r in q_answer),"end_to_end_query_seconds":sum((index_gen["tokenization_seconds"]+index_gen["generation_seconds"] for index_gen in preds if index_gen["kind"]=="qe"),0.0)+sum(prem_compile)+sum(r["predicted_solver"]["solver_seconds"] for r in q_answer)}
+   pp=[x for x in preds if x["kind"]=="premise"];qp=[x for x in preds if x["kind"]=="qe"]
+   premise_parser_s=sum(x["tokenization_seconds"]+x["generation_seconds"] for x in pp);qe_parser_s=sum(x["tokenization_seconds"]+x["generation_seconds"] for x in qp)
+   overall={"method":method,"seed":seed,"answerable_qe":len(num),"numeric_accuracy":sum(r["predicted_correct"] for r in num)/max(1,len(num)),"rmse_numeric_valid":float(np.sqrt(np.mean(np.square(errors)))) if errors else None,"solver_valid_rate":valid_count/max(1,len(num)),"solver_valid_count":valid_count,"solver_status_counts":dict(Counter(r["predicted_solver"]["status"] for r in q_answer)),"undefined_qe":sum(r["answer_status"]=="undefined_posterior" for r in q_answer),"undefined_correct":sum(r["predicted_correct"] for r in q_answer if r["answer_status"]=="undefined_posterior"),"oracle_numeric_accuracy":sum(r["gold_program_correct"] for r in num)/max(1,len(num)),"gold_undefined_exact":all(r["gold_program_correct"] for r in q_answer if r["answer_status"]=="undefined_posterior"),"premise_program_exact_match_rate":sum(x["program_exact_match"] for x in pp)/max(1,len(pp)),"qe_program_exact_match_rate":sum(x["program_exact_match"] for x in qp)/max(1,len(qp)),"all_program_exact_match_rate":sum(x["program_exact_match"] for x in preds)/max(1,len(preds)),"query_results":q_answer,"premise_parser_tokenization_generation_seconds":premise_parser_s,"qe_parser_tokenization_generation_seconds":qe_parser_s,"prob_log_inference_seconds":sum(r["predicted_solver"]["solver_seconds"] for r in q_answer),"oracle_prob_log_inference_seconds":sum(r["gold_solver"]["solver_seconds"] for r in q_answer),"end_to_end_all_qe_seconds":qe_parser_s+premise_parser_s+sum(r["predicted_solver"]["solver_seconds"] for r in q_answer)}
    route_metrics.append(overall);model_runs.append({"method":method,"seed":seed,**fit_info,"inference_pairs":len(dev),"inference_generation_seconds":sum(x["generation_seconds"] for x in preds),"inference_tokenization_seconds":sum(x["tokenization_seconds"] for x in preds),"model_artifact_bytes":fit_info["model_parameter_bytes"],"model_directory_sha256":__import__('hashlib').sha256(''.join(sorted(file_sha(p) for p in a.model_dir.iterdir() if p.is_file())).encode()).hexdigest()})
    seed_path=a.out/f"predictions_{method}_{seed}.jsonl"
    seed_path.write_text("".join(json.dumps(r,sort_keys=True,ensure_ascii=False)+"\n" for r in preds))

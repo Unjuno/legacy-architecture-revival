@@ -32,6 +32,8 @@
     "training progress is emitted only after each model finishes; this attempt took 33m14s wall time through its first seed result",
     "H1 status is NOT_RUN, no confirmation or official test accessed"
   ],
+  "metric_audit_verification_sha256": "57ffd428da06ad40b9dea3b473802ffb2071e2d524e5bda16383cc88985235db",
+  "metric_audit_verifier_sha256": "10b29691834bfc50b302a17a87cfbaddb0ecec8a16a8fdd0a791b84f9eca5d8d",
   "model_artifact_sha256": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749",
   "model_id": "google/flan-t5-small",
   "model_revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
@@ -39,6 +41,20 @@
   "parameters_bytes": 439440896,
   "partial_verification_sha256": "c363c2e9275020f47a42238395d2b11c59bcaf4d5e79a12d797b18efdce381f0",
   "partial_verifier_sha256": "9af32be535b275a0de1797abf31a170446ed5c9b9e9656ed564d76e1e93dc464",
+  "per_seed_metrics": {
+    "all_program_exact_match": 0.0,
+    "end_to_end_all_qe_seconds": 344.0391918809328,
+    "numeric_accuracy": 0.0,
+    "premise_exact_match": 0.0,
+    "premise_parser_tokenization_generation_seconds": 231.71299566095695,
+    "prob_log_inference_seconds": 0.06483012798707932,
+    "qe_exact_match": 0.0,
+    "qe_parser_tokenization_generation_seconds": 112.26136609198875,
+    "solver_status_counts": {
+      "solver_error:UnmatchedCharacter": 62
+    },
+    "valid_solver_rate": 0.0
+  },
   "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
   "predictions_file": "predictions_A_random_t5_17.jsonl",
   "predictions_sha256": "394453537e2dd1414e17b06986b48b77dd0434ebe987833a78e856429609cf72",
