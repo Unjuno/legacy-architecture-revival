@@ -99,6 +99,56 @@ def main() -> None:
     finite = bool(np.isfinite(output).all())
     if not finite:
         raise SystemExit("ONNX smoke inference produced non-finite output")
+    static_mask = attention_mask[:, :, None].astype(output.dtype)
+    static_pooled = (output * static_mask).sum(axis=1) / np.maximum(static_mask.sum(axis=1), 1e-9)
+
+    dynamic_tokenizer = Tokenizer.from_file(str(model_dir / "tokenizer.json"))
+    dynamic_tokenizer.no_padding()
+    dynamic_tokenizer.enable_truncation(max_length=128)
+    dynamic_encoding = dynamic_tokenizer.encode(sample)
+    dynamic_arrays = {
+        "input_ids": np.asarray([dynamic_encoding.ids], dtype=np.int64),
+        "attention_mask": np.asarray([dynamic_encoding.attention_mask], dtype=np.int64),
+        "token_type_ids": np.asarray([dynamic_encoding.type_ids], dtype=np.int64),
+    }
+    dynamic_feed = {
+        name: values if "int64" in names[name] else values.astype(np.int32)
+        for name, values in dynamic_arrays.items() if name in names
+    }
+    dynamic_output = np.asarray(session.run(None, dynamic_feed)[0])
+    dynamic_mask = dynamic_arrays["attention_mask"][:, :, None].astype(dynamic_output.dtype)
+    dynamic_pooled = (dynamic_output * dynamic_mask).sum(axis=1) / np.maximum(dynamic_mask.sum(axis=1), 1e-9)
+    if not np.isfinite(dynamic_output).all():
+        raise SystemExit("dynamic-shape ONNX smoke inference produced non-finite output")
+
+    pad_id = dynamic_tokenizer.token_to_id("[PAD]")
+    if pad_id is None:
+        raise SystemExit("pinned tokenizer has no [PAD] token")
+    pad_count = len(token_ids) - len(dynamic_encoding.ids)
+    manual_padded_ids = dynamic_encoding.ids + [pad_id] * pad_count
+    manual_padded_attention = dynamic_encoding.attention_mask + [0] * pad_count
+    manual_padded_types = dynamic_encoding.type_ids + [0] * pad_count
+    manual_pooled_inputs = {
+        "input_ids": np.asarray([manual_padded_ids], dtype=np.int64),
+        "attention_mask": np.asarray([manual_padded_attention], dtype=np.int64),
+        "token_type_ids": np.asarray([manual_padded_types], dtype=np.int64),
+    }
+    manual_feed = {
+        name: values if "int64" in names[name] else values.astype(np.int32)
+        for name, values in manual_pooled_inputs.items() if name in names
+    }
+    manual_output = np.asarray(session.run(None, manual_feed)[0])
+    manual_mask = manual_pooled_inputs["attention_mask"][:, :, None].astype(manual_output.dtype)
+    manual_pooled = (manual_output * manual_mask).sum(axis=1) / np.maximum(manual_mask.sum(axis=1), 1e-9)
+
+    def comparison(left: np.ndarray, right: np.ndarray) -> dict:
+        left_flat, right_flat = left.ravel(), right.ravel()
+        denominator = np.linalg.norm(left_flat) * np.linalg.norm(right_flat)
+        return {
+            "max_abs_difference": float(np.max(np.abs(left - right))),
+            "mean_abs_difference": float(np.mean(np.abs(left - right))),
+            "cosine_similarity": float(np.dot(left_flat, right_flat) / denominator),
+        }
 
     try:
         lscpu = subprocess.run(["lscpu"], capture_output=True, text=True, check=False).stdout
@@ -178,11 +228,22 @@ def main() -> None:
             "active_token_count": int(sum(attention)),
             "configured_padding": tokenizer.padding,
             "configured_truncation": tokenizer.truncation,
-            "note": "the pinned tokenizer JSON statically pads short inputs to 128 tokens; count this work in the complete B path",
+            "dynamic_sequence_length": len(dynamic_encoding.ids),
+            "same_active_token_ids": token_ids[:sum(attention)] == dynamic_encoding.ids,
+            "same_tensor_after_manual_dynamic_padding": (
+                np.array_equal(input_ids, manual_pooled_inputs["input_ids"])
+                and np.array_equal(attention_mask, manual_pooled_inputs["attention_mask"])
+                and np.array_equal(token_type_ids, manual_pooled_inputs["token_type_ids"])
+            ),
+            "static_vs_dynamic_pooled_output": comparison(static_pooled, dynamic_pooled),
+            "static_vs_manual_repadding_pooled_output": comparison(static_pooled, manual_pooled),
+            "note": "the pinned tokenizer JSON statically pads short inputs to 128 tokens; dynamic sequence length changes this quantized encoder output even with identical active token IDs, so preserve and record the padding policy",
         },
         "smoke_inference": {
             "output_shapes": [list(np.asarray(value).shape) for value in outputs],
             "finite_output": finite,
+            "dynamic_output_shape": list(dynamic_output.shape),
+            "dynamic_output_finite": bool(np.isfinite(dynamic_output).all()),
             "session_intra_op_threads": options.intra_op_num_threads,
             "session_inter_op_threads": options.inter_op_num_threads,
         },

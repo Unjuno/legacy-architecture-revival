@@ -37,7 +37,7 @@ This preserves row totals and balances template lineage across labels. The exact
 
 ## Per-template semantic review fields
 
-The frozen machine registry must bind the current R75 plan, Amendments 001/002/003, Norvig source crosswalk, and this audit specification by SHA-256. It must store, for every exact surface form:
+The frozen machine registry must bind the current R75 plan, Amendments 001–004, Norvig source crosswalk, and this audit specification by SHA-256. It must store, for every exact surface form:
 
 - immutable `template_id`, `lineage_id`, split, label, and source citation to Norvig Table 1;
 - exact sentence template and unique argument placeholders;
