@@ -1,0 +1,111 @@
+{
+  "eligible_comparisons": {
+    "H2": "PASS_DEV_GATES",
+    "H3": "PASS_DEV_GATES"
+  },
+  "generated_before_scoring": true,
+  "inputs": [
+    {
+      "audit_errors": 0,
+      "audit_file": "confirmation/program_6803_q128/audit.json",
+      "audit_sha256": "d2cdf4e9a69abfe0b06f4babab5fedbb4c7bc928b256368d38e7003cc05097a2",
+      "audit_status": "PASS",
+      "clusters": 600,
+      "data_file": "confirmation/program_6803_q128/program_6803_confirmation_q128.jsonl",
+      "data_sha256": "b37b2c8b30b5b4c3569ca941f3803799cfbe7f771633391b42768b10d8781cbb",
+      "generator_sha256": "c274e4c9171413a861b3a49454bfba3e2cd58bbdf253711495ad3d99fcf39295",
+      "manifest_sha256": "f6660bfd080c9bb484fb66d989a742b0d46d1665cd7b59c6946a88833dbfe32c",
+      "program_seed": 6803,
+      "queries": 76800,
+      "query_count": 128,
+      "seed": 680393
+    },
+    {
+      "audit_errors": 0,
+      "audit_file": "confirmation/program_6803_q256/audit.json",
+      "audit_sha256": "2e21f9ef62544402d7c50f927661ffcae18c407539af3c2e326d06debfa315bc",
+      "audit_status": "PASS",
+      "clusters": 600,
+      "data_file": "confirmation/program_6803_q256/program_6803_confirmation_q256.jsonl",
+      "data_sha256": "93d6766b75971a16ca46833099d96fee7efd71464c2b3cd1cb1ea73cc2003792",
+      "generator_sha256": "c274e4c9171413a861b3a49454bfba3e2cd58bbdf253711495ad3d99fcf39295",
+      "manifest_sha256": "bfef93f296d19ba91ec6d59d2a18546dcda08612e6cf8b7a04d2bfd0e03a7e55",
+      "program_seed": 6803,
+      "queries": 153600,
+      "query_count": 256,
+      "seed": 680393
+    },
+    {
+      "audit_errors": 0,
+      "audit_file": "confirmation/program_6827_q128/audit.json",
+      "audit_sha256": "255088e3d06f9b16a7f13b8772348f43123b4c47da64f0f3c92d04ddc32bd920",
+      "audit_status": "PASS",
+      "clusters": 600,
+      "data_file": "confirmation/program_6827_q128/program_6827_confirmation_q128.jsonl",
+      "data_sha256": "669d4a165dd99c5ffcb63e4e7c9ee9d7d9aec5db608d9a29134044481054d68c",
+      "generator_sha256": "c274e4c9171413a861b3a49454bfba3e2cd58bbdf253711495ad3d99fcf39295",
+      "manifest_sha256": "da3eaa95379daa12489c6853f283555a6092024905c513de779fa6e628a9c104",
+      "program_seed": 6827,
+      "queries": 76800,
+      "query_count": 128,
+      "seed": 682793
+    },
+    {
+      "audit_errors": 0,
+      "audit_file": "confirmation/program_6827_q256/audit.json",
+      "audit_sha256": "c5cd4d66b440ea2ce2fd10b768692ec2aecdc1c0f912c91ee6cb83bf50fd4cdc",
+      "audit_status": "PASS",
+      "clusters": 600,
+      "data_file": "confirmation/program_6827_q256/program_6827_confirmation_q256.jsonl",
+      "data_sha256": "73b80d734355a2053741cdeaf60c4af49b508ee887ed8ff21056af391bc4f8ee",
+      "generator_sha256": "c274e4c9171413a861b3a49454bfba3e2cd58bbdf253711495ad3d99fcf39295",
+      "manifest_sha256": "26c6e54573f63ff5dfc64e9bc52f5da3345693091df40ca54a08822a973d3829",
+      "program_seed": 6827,
+      "queries": 153600,
+      "query_count": 256,
+      "seed": 682793
+    },
+    {
+      "audit_errors": 0,
+      "audit_file": "confirmation/program_6841_q128/audit.json",
+      "audit_sha256": "e8e1a0c34e1189b8a18ddd43c06e12850c5353419d5aaa40a9248942e6e9473d",
+      "audit_status": "PASS",
+      "clusters": 600,
+      "data_file": "confirmation/program_6841_q128/program_6841_confirmation_q128.jsonl",
+      "data_sha256": "cabb2f126c18b54ff063487ce52cd962537dedf5aba0e146d51e91ef7609cce6",
+      "generator_sha256": "c274e4c9171413a861b3a49454bfba3e2cd58bbdf253711495ad3d99fcf39295",
+      "manifest_sha256": "d99f4743fae5dceb4d10cd4230b9d595e48f74b44acbe9b44d33702283446056",
+      "program_seed": 6841,
+      "queries": 76800,
+      "query_count": 128,
+      "seed": 684193
+    },
+    {
+      "audit_errors": 0,
+      "audit_file": "confirmation/program_6841_q256/audit.json",
+      "audit_sha256": "0205ea33ce3b4bccb62606f50849d23ecb3c1f72810b1b057985cce0294b0f70",
+      "audit_status": "PASS",
+      "clusters": 600,
+      "data_file": "confirmation/program_6841_q256/program_6841_confirmation_q256.jsonl",
+      "data_sha256": "b5f5adbcebfb462229a966b54e14b18e42caecce149c1750dc0e9ca75353fb01",
+      "generator_sha256": "c274e4c9171413a861b3a49454bfba3e2cd58bbdf253711495ad3d99fcf39295",
+      "manifest_sha256": "f53469307dd7ec93ab6aefba6a5dcbad3e94d2335add9ba059108cab87b9cd60",
+      "program_seed": 6841,
+      "queries": 153600,
+      "query_count": 256,
+      "seed": 684193
+    }
+  ],
+  "policy": "Commit all confirmation inputs and audits before the first confirmation evaluation. Do not use these files for model or source changes.",
+  "program_seeds": [
+    6803,
+    6827,
+    6841
+  ],
+  "query_counts": [
+    128,
+    256
+  ],
+  "status": "CONFIRMATION_INPUTS_AUDITED_NOT_SCORED",
+  "study_id": "R70"
+}
