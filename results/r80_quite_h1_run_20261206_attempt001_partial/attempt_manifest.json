@@ -1,17 +1,19 @@
 {
   "attempt": "001",
   "attempt_started_utc": "2026-12-06T13:15:00Z (approx; shell start time)",
-  "bootstrap_amendment_003_replay_status": "INDEPENDENT_PROBLOG_REPLAY_MATCH_PARTIAL",
+  "bootstrap_amendment_003_replay_status": "INDEPENDENT_PROBLOG_REPLAY_MATCH_PARTIAL (A seeds 17,23,41)",
   "completed_models": [
     "A_random_t5 seed 17",
-    "A_random_t5 seed 23"
+    "A_random_t5 seed 23",
+    "A_random_t5 seed 41"
   ],
   "confirmation_created": false,
   "confirmation_scored": false,
-  "currently_in_progress_model": "A_random_t5 seed 41, original one-thread process",
+  "currently_in_progress_model": "B_pretrained_flan_t5 seed 17, original one-thread process",
   "data_manifest_sha256": "8b8c0b1d274086227b2cb65fc9340a955666a340fb920eb30655aba1a7092c38",
   "development_data_sha256": "33094aaf48939741095d1bf6dd0d1ef3d1170d9c61ad3448cb7527f84f175ace",
   "failure_component_audit_seed_23_sha256": "4c8bd5940db486bf0f8e258da748a683e7aaa81601e3f3f5ea1d73d470fb12aa",
+  "failure_component_audit_seed_41_sha256": "c6c97cc55d47baa51d115188b6ea262e06bdb1c3753fb3095eb734b6012a89df",
   "failure_component_audit_sha256": "bdfdabfc99b5908ac7e43b8eae8b8cdcacc46ab76b0e38e8e75526c6ccfb456f",
   "gold_oracle_exact": true,
   "independent_probLog_replay": {
@@ -25,14 +27,28 @@
     "undefined_correct": 0,
     "undefined_total": 2
   },
+  "independent_probLog_replay_by_seed": {
+    "A_random_t5_seed_41": {
+      "gold_oracle_mismatches": 0,
+      "numeric_correct": 0,
+      "numeric_total": 60,
+      "predicted_solver_errors": {
+        "solver_error:ParseError": 38,
+        "solver_error:UnmatchedCharacter": 24
+      },
+      "solver_valid": 0,
+      "undefined_correct": 0,
+      "undefined_total": 2
+    }
+  },
   "intermediate_summary_sha256": "55465e1b998683aed932573c1bddee8ff98a7a3ff1d23791046e0f8948f40971",
-  "latest_partial_verification_sha256": "b3b16593b8100233e432cd6afca95eb9d2878a48ff708430d9f669c45e49152f",
+  "latest_partial_verification_sha256": "e2cac57ae0b5c475f5e9aaebb0dce6785c624cb9415498a766bcf99d545fae43",
   "latest_partial_verifier_sha256": "0b322f33d5683a505020e7ac6a2a84c4353aa80482e88c4829c8996d07117ff2",
   "limitations": [
-    "one of six planned model-seed runs only",
+    "three of six planned model-seed runs only; all completed runs are A/random initialization",
     "neural model checkpoints not saved; generation cannot be independently reproduced from output alone",
     "full runner has not completed; no consolidated metrics or preregistered gate",
-    "training progress is emitted only after each model finishes; this attempt took 33m14s wall time through its first seed result",
+    "training progress is emitted only after each model finishes; each seed takes about 32-36 minutes on the observed shared CPU",
     "H1 status is NOT_RUN, no confirmation or official test accessed"
   ],
   "metric_audit_verification_sha256": "57ffd428da06ad40b9dea3b473802ffb2071e2d524e5bda16383cc88985235db",
@@ -84,6 +100,34 @@
       "undefined_correct": 0,
       "verification_sha256": "c7593acb8a5b9a0edac285109df7358e32f7178555bb07f438e75bf8f82f4bf9",
       "verifier_sha256": "10b29691834bfc50b302a17a87cfbaddb0ecec8a16a8fdd0a791b84f9eca5d8d"
+    },
+    "A_random_t5_seed_41": {
+      "all_program_exact_match_rate": 0.0,
+      "end_to_end_query_seconds": 316.08192922292073,
+      "failure_component_audit_sha256": "c6c97cc55d47baa51d115188b6ea262e06bdb1c3753fb3095eb734b6012a89df",
+      "fit_seconds": 1597.3642841389956,
+      "inference_generation_seconds": 315.86855367795215,
+      "inference_tokenization_seconds": 0.14499527496809606,
+      "mean_train_loss": 13.738486407880913,
+      "model_parameter_bytes": 439440896,
+      "model_state_sha256": "458440a511c372f8e5221264f74c9cf5de91f142d7b3fcfb2989cba53b56634b",
+      "numeric_accuracy": 0.0,
+      "optimizer_steps": 730,
+      "oracle_numeric_accuracy": 1.0,
+      "prediction_sha256": "8aade7b6a67cc10bfd8848c6969f4fbdfef35450ec9f02a3d60a1b6fba1b899d",
+      "premise_program_exact_match_rate": 0.0,
+      "premise_tokenization_generation_seconds": 245.90781190291455,
+      "prob_log_inference_seconds": 0.06838027000048896,
+      "qe_program_exact_match_rate": 0.0,
+      "rmse_numeric_valid": null,
+      "solver_status_counts": {
+        "solver_error:ParseError": 38,
+        "solver_error:UnmatchedCharacter": 24
+      },
+      "solver_valid_rate": 0.0,
+      "undefined_correct": 0,
+      "verification_sha256": "e2cac57ae0b5c475f5e9aaebb0dce6785c624cb9415498a766bcf99d545fae43",
+      "verifier_sha256": "10b29691834bfc50b302a17a87cfbaddb0ecec8a16a8fdd0a791b84f9eca5d8d"
     }
   },
   "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
@@ -94,7 +138,6 @@
   "python": "3.12.14",
   "registered_commit": "d49051d978a82e17342ca6be458434a1c00b3985",
   "remaining_models": [
-    "A_random_t5 seed 41",
     "B_pretrained_flan_t5 seeds 17,23,41"
   ],
   "runner_sha256": "d36f37958ddbf753cdc792f15007d2542756460dcfbe5584e1b77e1ad58d6a30",
@@ -111,6 +154,12 @@
       "intermediate": "intermediate_A_random_t5_23.json",
       "predictions": "predictions_A_random_t5_23.jsonl",
       "verification": "verification_A_random_t5_23.json"
+    },
+    "A_random_t5_41": {
+      "failure_component_audit": "failure_component_audit_A_random_t5_41.json",
+      "intermediate": "intermediate_A_random_t5_41.json",
+      "predictions": "predictions_A_random_t5_41.jsonl",
+      "verification": "verification_A_random_t5_41.json"
     }
   },
   "seed_state_sha256": "9eb7e61c54e21c6ff6f9e5ddef11527cc3ded1046a85bff4b5879de3a8c46d67",
