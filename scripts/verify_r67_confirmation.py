@@ -36,6 +36,7 @@ def main():
    for prior in read(devroot/f'program_{ps}'/f'{split}.jsonl'):prior_entities.update(prior['entities'])
  for ps in eligible:
   data=root/f'program_{ps}'/'confirmation.jsonl';oracle=root/f'program_{ps}'/'oracle_rule_table.json';rows=read(data);rules=expected_rules(ps);data_hashes[str(ps)]={'confirmation':sha(data)}
+  item=listed.get(ps,{})
   if dev_audit.get('data_hashes',{}).get(str(ps),{}).get('train')!=sha(devroot/f'program_{ps}'/'train.jsonl') or dev_audit.get('data_hashes',{}).get(str(ps),{}).get('development')!=sha(devroot/f'program_{ps}'/'development.jsonl'):errs.append(f'development_hash:{ps}')
   dev_entities=set();dev_clusters=set()
   for split in ('train','development'):
@@ -43,7 +44,6 @@ def main():
     dev_entities.update(prior['entities']);dev_clusters.add(prior['cluster_id'])
   if item.get('program_config_sha256')!=sha(devroot/f'program_{ps}'/'teacher_config.json'):errs.append(f'program_config_hash:{ps}')
   if len(rows)!=cfg['split_clusters']['confirmation']:errs.append(f'row_count:{ps}')
-  item=listed.get(ps,{})
   if item.get('data_sha256')!=sha(data) or item.get('oracle_sha256')!=sha(oracle):errs.append(f'hash:{ps}')
   oracle_rows=json.loads(oracle.read_text())['rules'];oracle_table={(int(x['body1']),int(x['body2'])):int(x['head']) for x in oracle_rows}
   if oracle_table!=rules:errs.append(f'oracle_table:{ps}')
