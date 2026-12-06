@@ -62,3 +62,15 @@ Before regenerating any R65 data, protocol/configuration v2 changes the hidden-r
 ## V2 data audit outcome (2026-12-06)
 
 The even-node v2 generator was committed before execution. It produced 6,000 training and 1,200 development clusters; the independent v2 auditor reports PASS with zero errors and zero train/development entity overlap. All 16 rule pairs and balanced heads, the `2N+8` edge count, per-head query balance, and direct one-step closure labels pass. Confirmation was not generated. No teacher has been fitted; the next step is the registered 3-seed adequacy run on v2 only. Full hashes and audit are in `results/r65_neural_to_rule_h2_20261206_r2/`.
+
+## V2 teacher adequacy outcome (2026-12-06)
+
+The registered three R-GCN seeds score 78.792%, 79.500%, and 79.250% exact development query accuracy; train scores are 83.317%, 85.010%, and 85.210%. Each misses the frozen 95% teacher adequacy boundary. A supplemental 10,000-resample graph-cluster bootstrap gives per-seed intervals [77.948%,79.583%], [78.688%,80.281%], and [78.438%,80.042%]; the gate itself remains the preregistered per-seed point threshold. Independent replay of 28,800 saved development logits/predictions has zero mismatches. The R65 v2 outcome is `NOT_RUN_TEACHER_INADEQUATE`: no student extraction, retention comparison, serving benchmark, or confirmation generation occurred. These results and raw outputs are in `results/r65_neural_to_rule_h2_20261206_r2/`.
++
++## Next version boundary
++
++The current teacher uses graph-level relation aggregation without query-conditioned source/target marker features; inadequate endpoint discrimination is a plausible, not proven, explanation. A query-marked teacher must be preregistered as a new configuration with fresh oracle/train/development seeds and a new development set before fitting. R65 v2 development is closed to further architecture or optimizer selection. The R65 H2 objective remains active; teacher inadequacy is not an H2 failure and is not evidence against the marker-passing student.
+
+## V3 preregistration boundary (2026-12-06)
+
+After v2's teacher adequacy gate failed (78.792–79.500% versus 95%), v3 tests the explicit candidate that endpoint identities were introduced too late. A new two-layer query-marked R-GCN marks each query's source/target nodes before message passing; every query is a separate disjoint graph component. New seeds 6530–6532 and training seeds 41/53/67 are frozen in `configuration_v3.json`; v2 dev is closed and will not be reused. The v3 hypothesis is teacher adequacy only. If the gate passes, proceed with the frozen H2 extraction/evaluation gates; if it fails, record `NOT_RUN_TEACHER_INADEQUATE` and diagnose without confirmation data. See `R65_V3_QUERY_MARKED_TEACHER_PREREGISTRATION.md`.
