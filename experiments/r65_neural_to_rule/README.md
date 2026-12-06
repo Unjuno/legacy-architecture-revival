@@ -1,5 +1,9 @@
 # R65 neural-to-rule H2 study
 
+## R66b fixed-program graph-size screen
+
+R66 attempt 001 failed before inference; attempt 002 is invalid because its prediction archive duplicated rows and its data used a different rule program than the frozen teacher. Preserve those artifacts; do not reuse the opened R66 corpus. R66b is a separate preregistered run with hidden program seed 6530 matching R65, fresh data seed 8666 and namespace `r66bscale_`. It has distinct `generate_r66b_scale.py` / `evaluate_r66b_scale.py` code. The evaluator asserts the exact unique prediction count before writing. See `research/R66B_R65_RULE_SCALE_PREREGISTRATION.md` and `results/r66b_r65_transfer_scale_20261206_r1/README.md`. Generate no data until the R66b protocol commit is pushed.
+
 ## R66 frozen graph-size sensitivity screen
 
 R66 carries the fixed v3 R-GCN checkpoints and extracted tables to six fresh graph sizes. Its preregistration, configuration, rejection-sampling generator, independent data audit, complete-route evaluator, independent output replay, stratified bootstrap, memory profiler, and gate adjudicator are registered in `research/R66_R65_RULE_SCALE_PREREGISTRATION.md`. No R66 data have been generated yet. Follow the ordered commands and data commit gate in `results/r66_r65_transfer_scale_20261206_r1/README.md`; do not train, retune, or reopen any R65 split.
