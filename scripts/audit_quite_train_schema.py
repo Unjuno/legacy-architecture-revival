@@ -10,6 +10,7 @@ import json
 import math
 import platform
 import re
+import subprocess
 import sys
 import urllib.request
 from collections import Counter, defaultdict
@@ -35,6 +36,10 @@ def fetch(url: str) -> bytes:
 
 def sha(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
+
+
+def sha_file(path: Path) -> str:
+    return sha(path.read_bytes())
 
 
 def skeleton(target: str) -> str:
@@ -73,7 +78,13 @@ def scan(target: str) -> tuple[bool, str, int, int]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--output", type=Path, required=True)
+    ap.add_argument("--registered-commit", required=True)
     args = ap.parse_args()
+    root = Path(__file__).resolve().parents[1]
+    head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+    dirty = subprocess.check_output(["git", "status", "--porcelain"], cwd=root, text=True).strip()
+    if head != args.registered_commit or dirty:
+        raise SystemExit("CLEAN_REGISTERED_COMMIT_REQUIRED")
     metadata = fetch(f"{ROOT}/Metadata.csv")
     blob = hashlib.sha1(b"blob " + str(len(metadata)).encode() + b"\0" + metadata).hexdigest()
     if blob != META_BLOB:
@@ -151,6 +162,9 @@ def main() -> None:
         "run": "R78 QUITE numeric-premise train schema audit",
         "status": "PASS_SCHEMA_FEASIBILITY" if len(selected) == 8 and block_count_alignment == 8 and row_count >= 100 and total["nonempty_input_target"] == row_count and total["scanner_supported"] / max(1, row_count) >= .95 else "FAIL_SCHEMA_FEASIBILITY",
         "source_commit": COMMIT,
+        "registered_commit": head,
+        "runner_sha256": sha_file(Path(__file__).resolve()),
+        "protocol_sha256": sha_file(root / "research/R78_QUITE_TRAIN_SCHEMA_AUDIT.md"),
         "metadata_git_blob_sha1": blob,
         "metadata_sha256": sha(metadata),
         "official_train_groups_requested": sorted(FIT),
