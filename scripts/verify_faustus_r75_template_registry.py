@@ -28,6 +28,7 @@ BOUND_DOCS = {
     "r75_plan": ROOT / "research/R75_FAUSTUS_RELATION_STRUCTURE_TRANSFER.md",
     "amendment_001": ROOT / "research/R75_PREREGISTRATION_AMENDMENT_001.md",
     "amendment_002": ROOT / "research/R75_PREREGISTRATION_AMENDMENT_002.md",
+    "amendment_003": ROOT / "research/R75_PREREGISTRATION_AMENDMENT_003.md",
     "source_crosswalk": ROOT / "research/R75_SOURCE_IMPLEMENTATION_CROSSWALK.md",
     "audit_spec": ROOT / "research/R75_TEMPLATE_REGISTRY_AUDIT_SPEC.md",
 }

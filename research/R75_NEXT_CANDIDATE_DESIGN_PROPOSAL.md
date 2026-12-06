@@ -1,6 +1,6 @@
 # R75 next candidate design proposal
 
-Status: **PROPOSAL / NOT PREREGISTERED / NO DATA GENERATED** (2026-12-06).
+Status: **DESIGN PROPOSAL / SOURCE-SCOPE CLARIFICATION REGISTERED / NO DATA GENERATED** (2026-12-06). See [Amendment 003](R75_PREREGISTRATION_AMENDMENT_003.md).
 
 ## Decision from the v7 pre-data audit
 
@@ -10,9 +10,9 @@ The grouped lexical diagnostic (90.0% word-unigram and 93.3% character 3–5gram
 
 ## Proposed next step
 
-Create a new candidate under a new pre-data amendment, rather than edit v7 in place. Preserve the five Norvig Table 1 edge definitions, current sample totals, lineages, model seeds, query grammar, H1 gates, and cost boundary unless a new amendment states a source-grounded reason to change them.
+Create a new candidate under the already registered source-scope amendment and any additional pre-data amendment needed for changes, rather than edit v7 in place. Preserve the five Norvig Table 1 edge definitions, current sample totals, lineages, model seeds, H1 gates, and cost boundary unless a new amendment states a source-grounded reason to change them. Before freeze, replace the fixed query's “as Concretion?” wording with a generic candidate-collision question or explicitly document the phrase as shorthand: Table 3 assigns both Concretion and Relation Concretion to the same Elaboration/Filler path pairing, and this study does not rank or choose between them.
 
-1. Write exact paired lineage families from the edge truth conditions, not by copying v1/v7 sentences. Pair I/D and C/F with the same entity names where their argument roles permit it; explicitly type individual, class, relation slot, filler type, and actual filler in the scenario metadata.
+1. Do not use the legacy v2–v7 builder, which copies I/D/S/C wording from rejected v1. Write exact paired lineage families from the edge truth conditions, not by copying v1/v7 sentences. Pair I/D and C/F with the same entity names where their argument roles permit it; explicitly type individual, class, relation slot, filler type, and actual filler in the scenario metadata.
 2. Vary syntactic constructions across lineages while keeping each relation's directed arguments and single-edge truth condition explicit. Avoid assigning one label a unique document frame, subject position, or punctuation pattern. Do not force identical wording where that would change the truth conditions.
 3. Require an independent reviewer to annotate each of the 140 exact forms for entailment, extra implied edges, direction, ordinary-language naturalness, and non-entailments. Preserve disagreements and revisions. The project-author review remains separate and cannot satisfy this gate.
 4. Run registered overlap, near-duplicate, label-cue, and train-only grouped lexical diagnostics only after a full candidate is assembled. Report them descriptively; do not add a numeric cutoff after seeing candidate scores. The already viewed v1/v7 drafts cannot be reused as held-out confirmation material.
@@ -22,7 +22,7 @@ The paired word-level classifier is a useful indication that the relation meanin
 
 ## Hypothesis and status boundary
 
-This proposal changes no hypothesis or threshold. R75 remains H1-only. H2 and H3 remain NOT_RUN; no result here establishes a historical failure cause or an efficiency advantage. The overall Legacy Architecture Revival objective remains **ACTIVE**.
+Amendment 003 clarifies that the endpoint is candidate-collision target accuracy, not accepted-inference quality, and that the target set is shared by both Table 3 suggestion-class names. It changes no numerical threshold or sample count. R75 remains H1-only. H2 and H3 remain NOT_RUN; no result here establishes a historical failure cause or an efficiency advantage. The overall Legacy Architecture Revival objective remains **ACTIVE**.
 
 ## Reproducibility requirements before registration
 
