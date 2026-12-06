@@ -8,12 +8,12 @@
 - Model state: 439,440,896 parameter bytes; SHA-256 in `attempt_manifest.json`. The checkpoint itself is not archived.
 - HAILFINDER development: numeric posterior accuracy 0/60; solver-valid 0/60; undefined-posterior correctness 0/2.
 - All 62 QE executions failed with `UnmatchedCharacter` in the generated ProbLog, while gold programs reproduced all 60 numeric answers and both inconsistent-evidence cases.
-- An independent replay of saved text generations through ProbLog matched those counts exactly with zero gold oracle mismatches.
+- The committed partial-capable verifier independently replayed all 62 QE programs through ProbLog, matched those counts exactly, and reproduced all gold answers with zero oracle mismatches; its output and SHA are archived.
 
 This one-seed failure diagnoses that random initialization under this fixed training recipe did not learn a usable parser in the observed run. It cannot establish the three-seed development gate, a general historical failure cause, or a classical mechanism limit. H1/H2/H3 remain unproven. No confirmation or official-test payload was requested.
 
 ## Reproduction and limitations
 
-The exact runner, source data hashes, model revision/artifact hash, environment versions, output hashes, fit time and remaining planned runs are in `attempt_manifest.json`. The per-example generated and gold programs are in `predictions_A_random_t5_17.jsonl`; the seed metrics and model-state hash are in `intermediate_A_random_t5_17.json`.
+The exact runner, source data hashes, model revision/artifact hash, environment versions, output hashes, fit time and remaining planned runs are in `attempt_manifest.json`. The verifier report is `verification_A_random_t5_17.json`. The per-example generated and gold programs are in `predictions_A_random_t5_17.jsonl`; the seed metrics and model-state hash are in `intermediate_A_random_t5_17.json`.
 
 The neural checkpoint was not saved, so an independent reproduction of generation requires retraining from the pinned revision, frozen data and committed code. This archive verifies answer-path replay from the saved generations, not neural generation. The original process continued with seed 23 after this attempt was archived; any later results belong in a separate append-only attempt record.

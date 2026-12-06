@@ -8,6 +8,7 @@
   "confirmation_scored": false,
   "data_manifest_sha256": "8b8c0b1d274086227b2cb65fc9340a955666a340fb920eb30655aba1a7092c38",
   "development_data_sha256": "33094aaf48939741095d1bf6dd0d1ef3d1170d9c61ad3448cb7527f84f175ace",
+  "gold_oracle_exact": true,
   "independent_probLog_replay": {
     "gold_oracle_mismatches": 0,
     "numeric_correct": 0,
@@ -32,6 +33,8 @@
   "model_revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
   "official_test_requested": false,
   "parameters_bytes": 439440896,
+  "partial_verification_sha256": "c363c2e9275020f47a42238395d2b11c59bcaf4d5e79a12d797b18efdce381f0",
+  "partial_verifier_sha256": "9af32be535b275a0de1797abf31a170446ed5c9b9e9656ed564d76e1e93dc464",
   "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
   "predictions_file": "predictions_A_random_t5_17.jsonl",
   "predictions_sha256": "394453537e2dd1414e17b06986b48b77dd0434ebe987833a78e856429609cf72",
