@@ -28,6 +28,18 @@
     "one_positive_and_one_negative_per_derived_relation": true,
     "fresh_entity_namespace_per_split": true
   },
+  "generator": {
+    "rng": "numpy PCG64 through numpy.random.default_rng",
+    "rule_table_sampling": "permute all 16 ordered base-relation pairs with seed 6517; assign four pairs each to derived relation IDs 4, 5, 6, 7 in permuted order",
+    "entity_count_sampling": "uniform integer over the configured half-open range",
+    "witnesses": "for each derived relation, choose one of its four body pairs and create one length-2 path using three distinct entities; use disjoint entity triples for the four witnesses",
+    "distractors": "sample exactly N/2 unique non-self-loop edges per base relation, excluding witness edges; total 2N random distractor edges",
+    "positive_query_sampling": "one uniformly sampled source-target pair from the one-step closure for each derived relation",
+    "negative_query_sampling": "one uniformly sampled ordered non-self pair absent from the one-step closure for each derived relation",
+    "entity_ids": "split prefix, cluster index, node index",
+    "edge_order": "shuffle with the split RNG after construction",
+    "query_order": "shuffle with the split RNG after construction"
+  },
   "teacher": {
     "architecture": "2-layer directed R-GCN with relation-specific neighbor transforms, mean aggregation, root transform, and ReLU",
     "width": 64,

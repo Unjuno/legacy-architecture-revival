@@ -10,7 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "experiments/r65_neural_to_rule"))
 from runtime import answer_queries, compile_table
 from model import RGCNTeacher, collate_clusters
+from generate_data_v1 import make_rule_table, sample_cluster
 import torch
+import numpy as np
 
 
 def main():
@@ -62,7 +64,20 @@ def main():
     loss.backward()
     if not all(p.grad is None or torch.isfinite(p.grad).all() for p in model.parameters()):
         raise AssertionError("non-finite R-GCN gradients")
-    hashed = [ROOT / "experiments/r65_neural_to_rule/configuration_v1.json", ROOT / "experiments/r65_neural_to_rule/model.py", ROOT / "experiments/r65_neural_to_rule/runtime.py", ROOT / "experiments/r65_neural_to_rule/train_teacher.py", ROOT / "research/R65_NEURAL_TO_RULE_KNOWLEDGE_TRANSFER_PLAN.md", Path(__file__)]
+    generated_rules = make_rule_table(6517)
+    generated_row = sample_cluster("fixture", "r65fx", 0, 16, np.random.default_rng(18), generated_rules)
+    if len(generated_row["edges"]) != 40 or len(generated_row["queries"]) != 8:
+        raise AssertionError("generator fixture has unexpected graph/query size")
+    generated_closure = set()
+    for s, r1, middle in generated_row["edges"]:
+        for m, r2, t in generated_row["edges"]:
+            if middle == m:
+                generated_closure.add((s, generated_rules[(int(r1), int(r2))], t))
+    for query in generated_row["queries"]:
+        actual = (query["source"], int(query["relation"]), query["target"]) in generated_closure
+        if actual != (query["answer"] == "TRUE"):
+            raise AssertionError("generated fixture query disagrees with independent closure")
+    hashed = [ROOT / "experiments/r65_neural_to_rule/configuration_v1.json", ROOT / "experiments/r65_neural_to_rule/model.py", ROOT / "experiments/r65_neural_to_rule/runtime.py", ROOT / "experiments/r65_neural_to_rule/train_teacher.py", ROOT / "experiments/r65_neural_to_rule/generate_data_v1.py", ROOT / "scripts/verify_r65_data_v1.py", ROOT / "research/R65_NEURAL_TO_RULE_KNOWLEDGE_TRANSFER_PLAN.md", Path(__file__)]
     hashes = {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest() for path in hashed}
     print(json.dumps({"status": "PASS", "scope": "implementation_fixture_only", "rules": len(rules), "queries": len(queries), "answers": got, "rgcn_output_shape": list(logits.shape), "python": sys.version, "platform": platform.platform(), "torch": torch.__version__, "source_sha256": hashes}, sort_keys=True))
 
