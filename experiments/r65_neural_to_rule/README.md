@@ -1,5 +1,9 @@
 # R65 neural-to-rule H2 study
 
+## R66 frozen graph-size sensitivity screen
+
+R66 carries the fixed v3 R-GCN checkpoints and extracted tables to six fresh graph sizes. Its preregistration, configuration, rejection-sampling generator, independent data audit, complete-route evaluator, independent output replay, stratified bootstrap, memory profiler, and gate adjudicator are registered in `research/R66_R65_RULE_SCALE_PREREGISTRATION.md`. No R66 data have been generated yet. Follow the ordered commands and data commit gate in `results/r66_r65_transfer_scale_20261206_r1/README.md`; do not train, retune, or reopen any R65 split.
+
 The registered question is whether a trained relation-aware GNN's behavior on minimal two-edge probes can be compiled into a 16-row relation-composition table and used by a typed marker-passing runtime. The exact preregistered H2 plan is `research/R65_NEURAL_TO_RULE_KNOWLEDGE_TRANSFER_PLAN.md`; v1 is preserved and v2 is the active data/model configuration.
 
 **Status: v1 FAIL_DATA_AUDIT; v2 DATA_AUDIT_PASS; teacher adequacy FAIL; H2 `NOT_RUN_TEACHER_INADEQUATE`.** The v1 audit failure is preserved under `results/r65_neural_to_rule_h2_20261205_r1/attempt_001/`. V2 uses even entity counts and fresh seeds; its independent audit reports zero errors. The frozen three-seed R-GCN scores 78.792–79.500% dev accuracy, below its registered ≥95% adequacy gate. The 28,800 raw dev query outputs replay independently with zero errors. No rule table was extracted; H2 quality retention and efficiency remain unmeasured. The implementation fixture checks a hand-enumerated two-edge closure, teacher-output-to-table selection, CPU R-GCN forward/backward tensor shapes, and finite gradients.

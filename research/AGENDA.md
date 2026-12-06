@@ -1,8 +1,12 @@
 # Research agenda
 
-## Latest R65 H2 result — confirmation PASS; continue to a separate scale-up test
+## Active next cycle: R66 R65-transfer scale screen — preregistered
 
-R65 v3 H2 confirmation is PASS on the frozen synthetic one-step relation-composition task: three query-marked R-GCN teachers score 99.945–99.964%; extracted marker-passing students and O score 100%; student/teacher complete-request throughput is 12.08–12.58×; 129-byte rule tables replace 530,469 aggregate checkpoint bytes; isolated worker RSS is 9,600 KiB vs 224,616–224,880 KiB. Independent audit/replay pass on 4,800 confirmation clusters and 115,200 route outputs. R65 v2 remains `NOT_RUN_TEACHER_INADEQUATE`; no causal ablation or historical-cause inference. Next: preregister a fresh scale-up test for graph-size sensitivity; keep v3 splits closed. H1, MLP-H3, natural-language extraction, and recursive proofs remain open. See [R65 confirmation](../results/r65_neural_to_rule_h2_20261206_r3/confirmation/README.md) and [R65 plan](R65_NEURAL_TO_RULE_KNOWLEDGE_TRANSFER_PLAN.md). Overall objective remains active.
+R65 v3 H2 confirmation is PASS on the frozen synthetic one-step relation-composition task (details below). R66 is now registered to measure how the fixed teacher-derived 16-rule runtime and its query-marked R-GCN teacher change across N={32,64,128,256,512,1024}, using 600 fresh graph clusters, three frozen seeds, independent data/output replay, per-size paired confidence intervals, full-request timing and isolated peak RSS at N=1024. No R66 data or model scores have been generated. The scale screen cannot establish H1, simple-MLP H3, natural-language extraction or historical causes. Next: commit and push the preregistration implementation before generating the fresh corpus; audit and commit data before scoring. See [R66 protocol](R66_R65_RULE_SCALE_PREREGISTRATION.md). The overall research objective remains active.
+
+## Latest R65 H2 result — confirmation PASS
+
+R65 v3 H2 confirmation is PASS on the frozen synthetic one-step relation-composition task: three query-marked R-GCN teachers score 99.945–99.964%; extracted marker-passing students and O score 100%; student/teacher complete-request throughput is 12.08–12.58×; 129-byte rule tables replace 530,469 aggregate checkpoint bytes; isolated worker RSS is 9,600 KiB vs 224,616–224,880 KiB. Independent audit/replay pass on 4,800 confirmation clusters and 115,200 route outputs. R65 v2 remains `NOT_RUN_TEACHER_INADEQUATE`; no causal ablation or historical-cause inference. R66 is the next registered graph-size sensitivity screen; keep v3 splits closed. H1, MLP-H3, natural-language extraction, and recursive proofs remain open. See [R65 confirmation](../results/r65_neural_to_rule_h2_20261206_r3/confirmation/README.md) and [R65 plan](R65_NEURAL_TO_RULE_KNOWLEDGE_TRANSFER_PLAN.md). Overall objective remains active.
 
 ## Latest R63 H3 result — PASS, narrow structured task
 

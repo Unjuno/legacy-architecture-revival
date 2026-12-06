@@ -1,0 +1,25 @@
+{
+  "study_id": "R66",
+  "version": 1,
+  "task": "fixed R65 v3 teacher-to-rule transfer across larger graph sizes",
+  "hidden_program_seed": 7650,
+  "data_seed": 7666,
+  "entity_counts": [32, 64, 128, 256, 512, 1024],
+  "rows_per_size": 100,
+  "queries_per_graph": 8,
+  "query_balance": "one TRUE and one FALSE per derived relation",
+  "edges_per_graph": "exactly 2N+8 unique directed base edges; four disjoint witness chains plus N/2 distractors per base relation",
+  "generator_rng": "NumPy PCG64 through default_rng",
+  "bootstrap": {"resamples": 10000, "seed": 7667, "unit": "graph cluster stratified by entity count"},
+  "teacher_seeds": [41, 53, 67],
+  "teacher_checkpoint_sha256": {
+    "41": "84ce570c7a1e223a2f86d4b7bbe150e3d3feba096c4195a9cbe6d24bc060aafd",
+    "53": "ea8fced7250bcf650e7eedd3de23811d7dcfcc453320caf32007b6484431d2c9",
+    "67": "6ee2e2edc4ac8a83d7e20b7c3f303294bde40f74443eb4b997362f94e2b84650"
+  },
+  "extracted_rules_sha256": "de24257ce4b955ab69d087d9217aa855758ba94c21d6c86eeed01ce3fe7ade1e",
+  "accuracy_retention_gate": "teacher >= 0.95; student >= teacher - 0.01; stratified paired graph-cluster bootstrap upper 95% CI of teacher minus student <= 0.01",
+  "throughput_gate": "student complete request path >= 2x teacher within each size and seed",
+  "runtime": {"batch_size": 1, "threads": 1, "torch": "2.6.0+cpu", "precision": "FP32", "warmup_requests": 20, "timing_repeats": 3},
+  "memory": "isolated streaming workers at N=1024, startup and artifact load included"
+}
