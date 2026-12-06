@@ -1,8 +1,8 @@
-# R80 attempt 001: partial seed result
+# R80 attempt 001: completed development screen
 
-**Status: PARTIAL_ATTEMPT; overall H1 NOT_RUN.** This archive contains per-seed records for five of six planned model/seed runs: random-initialized T5-small seeds 17, 23 and 41, plus pretrained FLAN-T5-small seeds 17 and 23. The complete run did not finish, so this is not the preregistered H1 result and does not authorize confirmation data access.
+**Status: `R80_H1_DEVELOPMENT_SCREEN_COMPLETE; FAIL_ADEQUACY; H1_CONFIRMATION_NOT_RUN`.** All six planned model/seed runs are archived: random-initialized T5-small and pretrained FLAN-T5-small, seeds 17, 23 and 41. The development gate fails and confirmation data were not created or accessed.
 
-## Observed seed
+## Initial A/random seed17 record
 
 - Fit: 583 examples, 5 epochs, 730 optimizer steps, 1,571.95 seconds training time, CPU one thread.
 - Model state: 439,440,896 parameter bytes; SHA-256 in `attempt_manifest.json`. The checkpoint itself is not archived.
@@ -44,7 +44,7 @@ Component substitution again isolates both parser outputs as unusable on this de
 
 B17 fit took 1,579.72 s (730 optimizer steps; mean train loss 1.06555); generation over all 187 inputs took 425.43 s and tokenization 0.094 s. The model had 439,440,896 parameter bytes. End-to-end development query execution was 425.59 s, of which ProbLog inference was 0.0617 s. These are one-thread descriptive measurements, not a performance comparison.
 
-**The frozen development continuation gate is now `FAIL_ADEQUACY` for this candidate**: every B seed must have at least 95% solver-valid numeric QEs, and seed17 is 0/60. The preregistered gate therefore cannot pass and confirmation is prohibited. The original process continues with B seed23 and then seed41 only to preserve the planned seed-level variability record; those outcomes cannot reverse this gate. H1 confirmation remains `NOT_RUN`; H2/H3 remain `NOT_TESTED`; no confirmation or official-test payload was accessed. The predictions, summary/state hash, independent replay, component audit, and updated manifest are archived in this directory.
+**The frozen development continuation gate is now `FAIL_ADEQUACY` for this candidate**: every B seed must have at least 95% solver-valid numeric QEs, and seed17 is 0/60. The preregistered gate therefore cannot pass and confirmation is prohibited. The remaining B seeds were completed only to preserve the planned seed-level variability record; all three B seeds fail the gate. H1 confirmation remains `NOT_RUN`; H2/H3 remain `NOT_TESTED`; no confirmation or official-test payload was accessed. The predictions, summary/state hash, independent replay, component audit, and updated manifest are archived in this directory.
 
 
 A separate [posthoc predicate-symbol overlap diagnostic](../r80_output_vocabulary_diagnostic_20261206_r1/README.md) found all 759 HAILFINDER premise predicate occurrences unseen in the five-network fit targets. B17's generated premise identifiers have only 0.070 macro per-row symbol precision and 0.045 recall against gold, despite 0.481/0.441 QE symbol precision/recall; QE syntax and exact match remain 0/62. This is descriptive lexical overlap, not semantic accuracy or a cause determination, and did not alter the gate. The [analyzer](../../scripts/analyze_r80_output_vocabulary.py) and hashed JSON are archived separately.
@@ -56,4 +56,15 @@ B/pretrained seed23 completed in the original one-thread process. It scored 0/60
 
 Seed23 fit took 1550.33 s (730 optimizer steps; mean training loss 1.06645); generation over 187 inputs took 436.92 s and tokenization 0.091 s. Model state hash: `2c7a115856f1b499f77a6dae0935bff86ca5c1ec8c89a762ad5118be34b14197`. End-to-end development query time was 437.10 s, including 0.0864 s ProbLog inference. These are single-thread descriptive timings. Predictions, fit summary, independent verification, component audit and hashes are stored alongside seed17.
 
-The registered gate is already `FAIL_ADEQUACY` due to B17. B/pretrained seed41 continues only for the planned seed-variability record and cannot reverse the gate. H1 confirmation remains `NOT_RUN`; H2/H3 remain `NOT_TESTED`; no confirmation or official-test data were accessed.
+The registered gate is already `FAIL_ADEQUACY` due to B17. B/pretrained seed41 is now complete and also cannot pass the gate. H1 confirmation remains `NOT_RUN`; H2/H3 remain `NOT_TESTED`; no confirmation or official-test data were accessed.
+
+
+## Third pretrained seed and full development screen
+
+B/pretrained seed41 completed in the original one-thread process at 16:35:33 UTC. It scored 0/60 numeric answers, 0/60 solver-valid numeric QEs, and 0/2 undefined cases correctly; all 62 generated routes failed syntax (20 `ParseError`, 42 `UnmatchedCharacter`). Premise, QE, and combined exact-match rates were 0.0. Independent ProbLog replay reproduced every predicted route and all gold outputs. Predicted premises with gold QEs failed all 62 routes (20 `ParseError`, 42 `UnmatchedCharacter`); gold premises with predicted QEs also failed all 62 (26 `ParseError`, 25 `UnknownClause`, 11 `UnmatchedCharacter`). This diagnoses invalid outputs in both parser components but does not identify the training cause.
+
+Seed41 fit took 1,550.44 s (730 optimizer steps; mean training loss 1.06496); generation over 187 inputs took 429.46 s and tokenization 0.099 s. Model state hash: `2e673a6002bdf4d9f987751992778faff8189bcafe6496406855c61ee67a5132`. End-to-end development query time was 429.67 s, including 0.1084 s ProbLog inference. These single-thread component timings are descriptive and are not a benchmark against another architecture.
+
+The complete six-seed development screen is now saved in `summary.json`, `predictions_all_six.jsonl`, and `verification_full_six_seeds.json`. Independent replay passes for 372 QEs across 1,122 prediction rows, with exact gold-oracle agreement. All six seeds have 0/60 numeric accuracy and 0/60 solver-valid QEs; every one of the 372 routes fails syntax (190 `ParseError`, 182 `UnmatchedCharacter`), and all premise/QE/all-program exact-match rates are zero. The independently recomputed seed means are A=0%, B=0%, B−A=0 pp; all B seeds fail the registered ≥95% solver-validity threshold, so `continue_to_confirmation=false`. The 10,000-draw development bootstrap is [0,0] pp, but it resamples only the single HAILFINDER source network and is a low-resolution diagnostic, not a confirmation interval.
+
+The first full verifier attempt replayed the predictions but exited at its final gate comparison because it expected flat `A_mean_numeric_accuracy`/`B_mean_numeric_accuracy` keys while the frozen runner stores nested method summaries. The failure is preserved in `verification_full_attempt_001_schema_failure.log`. A separate verifier, `experiments/r80_quite_h1/verify_h1_gate_schema_v2.py`, independently replays all rows and normalizes the two equivalent gate schemas without changing any metric or threshold; it passes. Its hash and full output are recorded in `attempt_manifest.json`. The development gate is `FAIL_ADEQUACY`; H1 confirmation remains `NOT_RUN`, H2/H3 remain `NOT_TESTED`, and no confirmation or official-test data were accessed.
