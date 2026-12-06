@@ -1,6 +1,6 @@
 # R66 R65 transfer scale screen
 
-**Status: PREREGISTERED / NOT_RUN.** No R66 corpus, model predictions, timing or memory measurements have been generated. This directory is the immutable run record; data and results will be added only after the protocol implementation is committed and the generated corpus passes its independent audit.
+**Status: DATA_AUDIT_PASS / SCORES_NOT_RUN.** Preregistration and implementation were committed/pushed first (`2b628c6`). The frozen generator then produced 600 graph clusters / 4,800 queries / 201,600 unique entities. The independent audit passes with zero errors across all six entity-count strata. Raw data, oracle diagnostic, manifest, audit and hashes are to be committed before any scoring. No model predictions, timing or memory measurements have been generated.
 
 ## Question
 
