@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Independent replay audit for a scored R75 H1 run.
 
-Uses only archived predictions, the audited evaluation gold archive, and the
-serialized bootstrap. It does not import the H1 runner or its metric helpers.
+Refits the B/F text-to-edge models from the development rows, replays all route
+predictions, and independently recomputes metrics and bootstrap. It does not
+import the H1 runner or its metric helpers.
 """
 from __future__ import annotations
 import argparse
@@ -10,14 +11,27 @@ import hashlib
 import json
 import math
 import re
+import importlib.metadata
+import importlib.util
 from pathlib import Path
 from typing import Any
 
 import numpy as np
+import onnxruntime as ort
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import f1_score
+from sklearn.model_selection import GroupKFold
+from sklearn.pipeline import FeatureUnion, Pipeline
+from threadpoolctl import threadpool_limits
+from tokenizers import Tokenizer
 
 LABELS = ("I", "D", "S", "C", "F")
 ROUTES = ("A", "O", "B_7511", "B_7512", "B_7513", "F_7511", "F_7512", "F_7513")
 QUERY_RE = re.compile(r"^Do markers from ([A-Z0-9]{10}) by Elaboration and from ([A-Z0-9]{10}) by Filler collide at ([A-Z0-9]{10}) as Concretion\?$")
+ID_RE = re.compile(r"(?<![A-Z0-9])[A-Z0-9]{10}(?![A-Z0-9])")
+C_GRID = (0.1, 1.0, 10.0)
+SEEDS = (7511, 7512, 7513)
 
 
 def sha(path: Path) -> str:
@@ -30,6 +44,214 @@ def sha(path: Path) -> str:
 
 def jsonl(path: Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+def mark_entities(text: str) -> tuple[str, list[str]]:
+    matches = list(ID_RE.finditer(text))
+    ids = [m.group(0) for m in matches]
+    if len(ids) != 2 or len(set(ids)) != 2:
+        raise ValueError("training/evaluation fact must have two distinct entity IDs")
+    normalized = text
+    for i in range(len(matches) - 1, -1, -1):
+        normalized = normalized[:matches[i].start()] + f"entity{i}" + normalized[matches[i].end():]
+    return normalized, ids
+
+
+def make_sparse_features() -> FeatureUnion:
+    return FeatureUnion([
+        ("word", TfidfVectorizer(analyzer="word", ngram_range=(1, 2), lowercase=True, sublinear_tf=True)),
+        ("char", TfidfVectorizer(analyzer="char", ngram_range=(2, 5), lowercase=True, sublinear_tf=True)),
+    ])
+
+
+def make_estimator(family: str, seed: int, c: float):
+    classifier = LogisticRegression(C=c, solver="lbfgs", max_iter=1000, random_state=seed)
+    if family == "B":
+        return classifier
+    return Pipeline([("features", make_sparse_features()), ("classifier", classifier)])
+
+
+def role_macro_f1(gold: list[str], predicted: list[str]) -> float:
+    labels = ("0", "1") if set(gold) <= {"0", "1"} else LABELS
+    return float(f1_score(gold, predicted, labels=labels, average="macro", zero_division=0))
+
+
+def encode_text(text: str, tokenizer: Tokenizer, session: ort.InferenceSession) -> np.ndarray:
+    encoded = tokenizer.encode(text)
+    ids = np.asarray([encoded.ids], dtype=np.int64)
+    mask = np.asarray([encoded.attention_mask], dtype=np.int64)
+    types = np.asarray([encoded.type_ids], dtype=np.int64)
+    accepted = {x.name: x.type for x in session.get_inputs()}
+    values = {"input_ids": ids, "attention_mask": mask, "token_type_ids": types}
+    feed = {name: value if "int64" in accepted[name] else value.astype(np.int32)
+            for name, value in values.items() if name in accepted}
+    hidden = np.asarray(session.run(None, feed)[0])
+    if hidden.ndim == 3:
+        weight = mask[..., None].astype(hidden.dtype)
+        pooled = np.sum(hidden * weight, axis=1) / np.maximum(weight.sum(axis=1), 1e-9)
+    elif hidden.ndim == 2:
+        pooled = hidden
+    else:
+        raise ValueError("unexpected ONNX output rank during independent encoder replay")
+    norm = np.linalg.norm(pooled, axis=1, keepdims=True)
+    vector = (pooled / np.maximum(norm, 1e-12)).astype(np.float32)[0]
+    if vector.shape != (384,) or not np.isfinite(vector).all():
+        raise ValueError("invalid MiniLM vector during independent replay")
+    return vector
+
+
+def load_replay_encoder(model_dir: Path) -> tuple[Tokenizer, ort.InferenceSession]:
+    tok = Tokenizer.from_file(str(model_dir / "tokenizer.json"))
+    tok.enable_truncation(max_length=128)
+    tok.enable_padding(direction="right", pad_id=0, pad_token="[PAD]", length=128)
+    options = ort.SessionOptions()
+    options.intra_op_num_threads = 1
+    options.inter_op_num_threads = 1
+    options.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
+    session = ort.InferenceSession(str(model_dir / "onnx/model_quint8_avx2.onnx"),
+                                   sess_options=options, providers=["CPUExecutionProvider"])
+    return tok, session
+
+
+def load_train_rows(development: Path) -> tuple[list[str], dict[str, list[str]], list[str]]:
+    inputs = jsonl(development / "train_inputs.jsonl")
+    gold = jsonl(development / "train_gold.jsonl")
+    by_id = {x["row_id"]: x for x in gold}
+    if len(by_id) != len(gold) or len(inputs) != len(gold):
+        raise ValueError("training input/gold rows do not align")
+    texts, groups = [], []
+    ys = {"label": [], "source_index": [], "target_index": []}
+    for row in inputs:
+        truth = by_id[row["row_id"]]
+        text, ids = mark_entities(row["text"])
+        if truth["label"] not in LABELS or truth["source_id"] not in ids or truth["target_id"] not in ids:
+            raise ValueError("training target incompatible with visible row")
+        texts.append(text)
+        groups.append(truth["lineage_id"])
+        ys["label"].append(truth["label"])
+        ys["source_index"].append(str(ids.index(truth["source_id"])))
+        ys["target_index"].append(str(ids.index(truth["target_id"])))
+    if set(groups) != {f"L{i:03d}" for i in range(1, 13)}:
+        raise ValueError("training archive does not contain the 12 registered lineages")
+    return texts, ys, groups
+
+
+def fit_and_replay(run: Path, development: Path, evaluation: Path, stage: str,
+                   model_dir: Path, predictions: list[dict[str, Any]]) -> dict[str, Any]:
+    """Refit all B/F heads from training rows, then independently replay fact predictions."""
+    train_texts, ys, groups = load_train_rows(development)
+    tokenizer, encoder = load_replay_encoder(model_dir)
+    x_b = np.asarray([encode_text(t, tokenizer, encoder) for t in train_texts], dtype=np.float32)
+    model_data = np.load(run / "fitted_models.npz")
+    fit_records = json.loads((run / "metrics.json").read_text())["training"]["models"]
+    saved_vocab = json.loads((run / "f_tfidf_vocabularies.json").read_text())
+    selected = {}
+    fitted: dict[str, dict[str, LogisticRegression]] = {}
+    splits = list(GroupKFold(n_splits=5).split(np.arange(len(train_texts)), ys["label"], groups))
+    for seed in SEEDS:
+        for family in ("B", "F"):
+            x_train = x_b if family == "B" else train_texts
+            route = f"{family}_{seed}"
+            fitted[route] = {}
+            for head in ("label", "source_index", "target_index"):
+                y = ys[head]
+                best: tuple[float, float] | None = None
+                cv_records = []
+                for c in C_GRID:
+                    gold_all, pred_all = [], []
+                    fold_scores = []
+                    for train_idx, held_idx in splits:
+                        clf = make_estimator(family, seed, c)
+                        fit_x = x_train[train_idx] if family == "B" else [x_train[i] for i in train_idx]
+                        held_x = x_train[held_idx] if family == "B" else [x_train[i] for i in held_idx]
+                        clf.fit(fit_x, [y[i] for i in train_idx])
+                        predicted = clf.predict(held_x).tolist()
+                        fold_gold = [y[i] for i in held_idx]
+                        fold_scores.append(role_macro_f1(fold_gold, predicted))
+                        gold_all.extend(fold_gold)
+                        pred_all.extend(predicted)
+                    score = role_macro_f1(gold_all, pred_all)
+                    cv_records.append({"C": c, "pooled_macro_f1": score, "fold_macro_f1": fold_scores})
+                    candidate = (score, -c)
+                    if best is None or candidate > best:
+                        best = candidate
+                assert best is not None
+                chosen = -best[1]
+                record = fit_records[route][head]
+                if chosen != record.get("selected_C"):
+                    raise ValueError(f"{route}/{head}: independently selected C mismatch")
+                for cv, stored in zip(cv_records, record.get("cv", [])):
+                    if (cv["C"] != stored["C"] or not close(cv["pooled_macro_f1"], stored["pooled_macro_f1"])
+                            or not close(cv["fold_macro_f1"], stored["fold_macro_f1"])):
+                        raise ValueError(f"{route}/{head}: independent CV record mismatch")
+                clf = make_estimator(family, seed, chosen)
+                clf.fit(x_train, y)
+                if family == "F" and seed == SEEDS[0] and head == "label":
+                    vocab = {branch: {token: int(index) for token, index in transformer.vocabulary_.items()}
+                             for branch, transformer in clf.named_steps["features"].transformer_list}
+                    if vocab != saved_vocab:
+                        raise ValueError("refitted TF-IDF vocabulary differs from saved vocabulary")
+                prefix = f"{route}_{head}"
+                fitted_classifier = clf if family == "B" else clf.named_steps["classifier"]
+                if not np.array_equal(fitted_classifier.classes_, model_data[f"{prefix}_classes"]):
+                    raise ValueError(f"{route}/{head}: fitted class order mismatch")
+                if not np.allclose(fitted_classifier.coef_, model_data[f"{prefix}_coef"], rtol=1e-7, atol=1e-8):
+                    raise ValueError(f"{route}/{head}: fitted coefficient replay mismatch")
+                if not np.allclose(fitted_classifier.intercept_, model_data[f"{prefix}_intercept"], rtol=1e-7, atol=1e-8):
+                    raise ValueError(f"{route}/{head}: fitted intercept replay mismatch")
+                fitted[route][head] = clf
+                selected[f"{route}/{head}"] = chosen
+
+    split = "validation" if stage == "development" else "confirmation"
+    eval_inputs = jsonl(evaluation / f"{split}_inputs.jsonl")
+    eval_gold = jsonl(evaluation / f"{split}_gold.jsonl")
+    if len(eval_inputs) != len(predictions):
+        raise ValueError("evaluation rows and prediction story counts differ")
+    parser_spec = importlib.util.spec_from_file_location("r75_parser_a_replay", Path(__file__).resolve().parents[1] / "scripts/audit_faustus_r75_parser_a_train_only_v2.py")
+    parser_module = importlib.util.module_from_spec(parser_spec)
+    parser_spec.loader.exec_module(parser_module)
+    for input_story, gold_story, saved_story in zip(eval_inputs, eval_gold, predictions):
+        if input_story["story_id"] != saved_story["story_id"]:
+            raise ValueError("evaluation story order differs during model replay")
+        gold_edges = {x["fact_id"]: x for x in gold_story["edges"]}
+        mentions = [mark_entities(fact["text"]) for fact in input_story["facts"]]
+        texts, ids = zip(*mentions)
+        x_b_eval = np.asarray([encode_text(text, tokenizer, encoder) for text in texts], dtype=np.float32)
+        saved_facts = saved_story["facts"]
+        for route in ("A", "O"):
+            if set(saved_facts[route][i]["fact_id"] for i in range(len(saved_facts[route]))) != set(gold_edges):
+                raise ValueError(f"{route}: saved fact inventory mismatch")
+            route_by_id = {x["fact_id"]: x for x in saved_facts[route]}
+            for fact in input_story["facts"]:
+                truth = gold_edges[fact["fact_id"]]
+                if route == "O":
+                    expected = {"predicted_label": truth["label"], "predicted_source": truth["source_id"], "predicted_target": truth["target_id"]}
+                else:
+                    parsed = parser_module.predict(fact["text"])
+                    expected = {"predicted_label": parsed["label"], "predicted_source": parsed["source"], "predicted_target": parsed["target"]}
+                if expected != {k: route_by_id[fact["fact_id"]][k] for k in expected}:
+                    raise ValueError(f"{route}/{fact['fact_id']}: Parser A or gold-structure replay mismatch")
+        for seed in SEEDS:
+            for family in ("B", "F"):
+                route = f"{family}_{seed}"
+                heads = fitted[route]
+                x_eval = x_b_eval if family == "B" else list(texts)
+                label_pred = heads["label"].predict(x_eval)
+                source_pred = heads["source_index"].predict(x_eval)
+                target_pred = heads["target_index"].predict(x_eval)
+                for i, fact in enumerate(input_story["facts"]):
+                    source_i, target_i = int(source_pred[i]), int(target_pred[i])
+                    valid = source_i in (0, 1) and target_i in (0, 1) and source_i != target_i
+                    actual = {"predicted_label": str(label_pred[i]),
+                              "predicted_source": ids[i][source_i] if valid else None,
+                              "predicted_target": ids[i][target_i] if valid else None}
+                    stored = saved_facts[route][i]
+                    if stored["fact_id"] != fact["fact_id"]:
+                        raise ValueError(f"{route}: saved fact order mismatch")
+                    if actual != {k: stored[k] for k in actual}:
+                        raise ValueError(f"{route}/{fact['fact_id']}: independently refitted text-to-edge prediction mismatch")
+    return {"refitted_routes": sorted(fitted), "selected_C": selected, "training_rows_refit": len(train_texts),
+            "evaluation_stories_replayed": len(predictions), "status": "PASS"}
 
 
 def close(a: Any, b: Any) -> bool:
@@ -302,6 +524,10 @@ def verify(run: Path, archive: Path, development: Path, registry: Path, model_di
     predictions = jsonl(run / "predictions.jsonl")
     if [x["story_id"] for x in predictions] != [x["story_id"] for x in gold_rows] or [x["story_id"] for x in input_rows] != [x["story_id"] for x in gold_rows]:
         raise ValueError("prediction/input/gold story IDs/order differ")
+    expected_versions = {"numpy": "2.3.5", "scikit-learn": "1.8.0", "onnxruntime": "1.32.0", "tokenizers": "0.23.3"}
+    if {name: importlib.metadata.version(name) for name in expected_versions} != expected_versions:
+        raise ValueError("independent replay environment package versions differ from lock")
+    model_replay = fit_and_replay(run, development, archive, stage, model_dir, predictions)
     story_scores = {route: [] for route in ROUTES}
     for truth, input_story, prediction in zip(gold_rows, input_rows, predictions):
         replayed = score_story(truth, input_story, prediction)
@@ -383,7 +609,7 @@ def verify(run: Path, archive: Path, development: Path, registry: Path, model_di
     return {"status": "INDEPENDENT_H1_REPLAY_PASS", "stage": metrics["stage"], "stories": len(gold_rows),
             "routes": pooled, "development_manifest_sha256": sha(development / "manifest.json"),
             "evaluation_manifest_sha256": sha(archive / "manifest.json"), "registry_sha256": registry_sha,
-            "run_sha256": sha(metrics_path)}
+            "text_to_edge_model_replay": model_replay, "run_sha256": sha(metrics_path)}
 
 
 def main() -> None:
@@ -395,8 +621,9 @@ def main() -> None:
     ap.add_argument("--model-dir", type=Path, required=True, help="pinned MiniLM asset directory")
     ap.add_argument("--output", type=Path)
     args = ap.parse_args()
-    result = verify(args.run.resolve(), args.archive.resolve(), args.development.resolve(),
-                    args.registry.resolve(), args.model_dir.resolve())
+    with threadpool_limits(limits=1):
+        result = verify(args.run.resolve(), args.archive.resolve(), args.development.resolve(),
+                        args.registry.resolve(), args.model_dir.resolve())
     text = json.dumps(result, indent=2, sort_keys=True) + "\n"
     if args.output:
         path = args.output.resolve()
