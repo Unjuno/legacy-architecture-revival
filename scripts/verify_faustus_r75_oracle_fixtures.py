@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Data-free comparison of R75's relational oracle with the fixed marker engine."""
+from __future__ import annotations
+
+import hashlib
+import json
+import platform
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from experiments.faustus_minimal.marker_states import propagate, propose_collisions
+from experiments.faustus_r75 import fixtures
+from experiments.faustus_r75.oracle import (
+    answer_concretion,
+    concretion_targets,
+    parse_query,
+)
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def marker_targets(edges, elab_origin, filler_origin):
+    graph = {}
+    for source, label, target in edges:
+        graph.setdefault(source, []).append((label, False, target))
+        graph.setdefault(target, []).append((label, True, source))
+    accepted = propagate(graph, {"m_elab": elab_origin, "m_filler": filler_origin})
+    proposals = propose_collisions(accepted)
+    return {
+        row["concept"]
+        for row in proposals
+        if row["suggestion_class"] == "Concretion"
+        and {row["marker_a"], row["marker_b"]} == {"m_elab", "m_filler"}
+    }
+
+
+def main():
+    parsed = parse_query(fixtures.QUERY)
+    assert parsed == ("origin_e", "origin_f", "target"), parsed
+    cases = {
+        "positive_with_two_D_steps_cycle_and_duplicate": (fixtures.POSITIVE_D_CYCLE_DUPLICATE, True),
+        "missing_F_edge": (fixtures.MISSING_FILLER, False),
+        "wrong_C_type": (fixtures.WRONG_CONSTRAINT, False),
+        "filler_ends_at_different_target": (fixtures.FILLER_OTHER_TARGET, False),
+    }
+    results = {}
+    for name, (edges, expected) in cases.items():
+        oracle_set = concretion_targets(edges, "origin_e", "origin_f")
+        oracle_answer = answer_concretion(edges, "origin_e", "origin_f", "target")
+        engine_set = marker_targets(edges, "origin_e", "origin_f")
+        assert oracle_answer is expected, (name, oracle_set, oracle_answer)
+        assert oracle_set == engine_set, (name, oracle_set, engine_set)
+        results[name] = {"expected_target_answer": expected, "oracle_targets": sorted(oracle_set), "marker_targets": sorted(engine_set)}
+
+    same_origin = concretion_targets(fixtures.POSITIVE_D_CYCLE_DUPLICATE, "origin_e", "origin_e")
+    assert same_origin == set(), same_origin
+    assert parse_query("Do marker origin_e and origin_f collide at target?") is None
+    report = {
+        "status": "PASS",
+        "scope": "hand-authored mechanics fixtures only; no R75 corpus rows generated",
+        "source_crosswalk": "Norvig 1989 Table 1-3, Fig. 8, §8.2",
+        "independent_oracle_uses": "relation joins and D-star fixed-point closure",
+        "existing_engine_uses": "nine-state marker propagation and Table-3 collision proposer",
+        "query_parser": "fixed registered grammar, exact parse",
+        "source_sha256": sha(ROOT / "research/R75_SOURCE_IMPLEMENTATION_CROSSWALK.md"),
+        "oracle_sha256": sha(ROOT / "experiments/faustus_r75/oracle.py"),
+        "fixture_sha256": sha(ROOT / "experiments/faustus_r75/fixtures.py"),
+        "marker_engine_sha256": sha(ROOT / "experiments/faustus_minimal/marker_states.py"),
+        "verifier_sha256": sha(__file__),
+        "environment": {"python": platform.python_version(), "platform": platform.platform()},
+        "same_marker_origin_answer": sorted(same_origin),
+        "cases": results,
+    }
+    print(json.dumps(report, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
