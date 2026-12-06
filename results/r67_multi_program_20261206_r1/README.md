@@ -1,17 +1,26 @@
 # R67 multi-program neural-to-rule transfer
 
-**Status: confirmation data audit PASS; confirmatory scoring in progress.** R67 asks whether R65's frozen query-marked R-GCN-to-16-rule-table compilation pipeline transfers across three independently sampled one-step rule programs. The protocol is [R67 preregistration](../../research/R67_MULTI_PROGRAM_H2_PREREGISTRATION.md). H2 is tested on synthetic relational programs; this is not evidence for natural-language extraction or general reasoning.
+**Status: CONFIRMATION PASS on all three preregistered synthetic programs.** R67 tests whether the frozen R65 query-marked R-GCN → 16-rule-table pipeline transfers across independently sampled one-step rule programs. This is H2 evidence for a small synthetic relational workload, not natural-language extraction or broad reasoning.
 
-## Development gate
+## Confirmatory results
 
-All three registered programs (6673, 6689, 6701) passed the preregistered development gate. Across three teacher seeds each, compiled tables scored 100% on 3,600 balanced development queries per program; teacher accuracy ranged from 99.8438% to 99.8958%. Independent extraction audits passed. The frozen dev-gate reports authorize confirmation data generation for all three programs.
+All 3 programs × 3 teacher seeds passed the registered accuracy-retention, 2× end-to-end throughput, artifact-size and isolated RSS gates. Each compiled table scored 100% on 38,400 confirmation queries per program/seed. Teacher scores ranged from 99.8880% to 99.9870%. The paired graph-cluster bootstrap intervals for teacher-minus-table accuracy were all below zero; the largest upper bound was −0.0026 percentage points. Independent replay covered 43,200 program/cluster-seed graph evaluations (14,400 per program), reproduced all 345,600 saved route predictions and bootstrap draws, and reported zero mismatches.
 
-## Confirmation data
+| Measure | R67 result |
+|---|---:|
+| Student / teacher full-path throughput | 10.36×–11.07× |
+| Rule table / teacher checkpoint | 498 B / 176,823 B per seed |
+| Isolated peak RSS, table / teacher | 47,488–47,616 / 213,004–213,280 KiB |
+| Independent prediction replay | PASS, 0 mismatches |
+| Confirmation data / extraction / memory audits | PASS, 0 errors |
+| Energy | NOT_MEASURED |
 
-The confirmation corpora contain 4,800 clusters per program (14,400 total), with 8 balanced queries per cluster and fresh graph entities. The independent auditor passed with zero errors, verifying data labels against the independently reconstructed rule programs, split separation, identities, schema, and hashes. Confirmation outcomes have not yet been scored. See `confirmation/data/confirmation_audit.json` and `confirmation/data/manifest.json`.
+Serving timing includes per-cluster JSON deserialization, query materialization, rule traversal/model inference, and answer materialization, with table/checkpoint load measured separately. RSS workers process all 4,800 clusters (38,400 queries) and include artifact load. The corrected student RSS worker does not import PyTorch. Runtime tables contain only 16 extracted rules; oracle tables are used only by auditors.
 
-## Registered method and limits
+## Scope and interpretation
 
-Each program has six thousand train and 1,200 development clusters. Three teacher seeds are trained independently per program; each extracted 16-rule table is separately audited. Runtime loads compact per-seed tables only; oracle tables are auditor-only. The confirmatory outcome requires full per-query replay, paired graph-cluster bootstrap, isolated RSS measurements, frozen per-program and family adjudication. Synthetic one-step programs do not settle H1, H3, natural-language knowledge extraction, OOD language generalization, or historical causes of past failures.
+This supports H2 for three independently sampled balanced, nonrecursive one-step synthetic relational programs. It shows that the R65 extraction pipeline's performance was not unique to one sampled program. It does not establish H1, H3 against a simple MLP, natural-language knowledge extraction, recursive proof scaling, open-domain/OOD generalization, or historical causes of past AI failures. The comparison is one CPU host (AMD EPYC 9V74, five visible CPUs, Python 3.12.14, Torch 2.6.0+cpu, FP32, batch 1); energy and frequency/governor were unavailable. These ratios are specific to this software/backend/workload and need replication on additional hardware and tasks.
 
-See [R67 preregistration](../../research/R67_MULTI_PROGRAM_H2_PREREGISTRATION.md), immutable amendments, `DEVELOPMENT_ARTIFACTS_SHA256SUMS.txt`, `DATA_SHA256SUMS.txt`, and attempt archives for full provenance.
+## Reproduction and provenance
+
+Protocol: [R67 preregistration](../../research/R67_MULTI_PROGRAM_H2_PREREGISTRATION.md). Immutable execution amendments 001–007 and all failed attempts are retained. `DEVELOPMENT_ARTIFACTS_SHA256SUMS.txt`, `DATA_SHA256SUMS.txt`, `PREREG_SOURCE_SHA256SUMS.txt`, and `AMENDMENT_*_SHA256SUMS.txt` document provenance. Corrected confirmation evidence is under `confirmation/`; the initial RSS attempt that incorrectly loaded PyTorch for both routes remains under `confirmation/memory_attempt_001/` and is excluded from adjudication. Commands are enumerated in the preregistration and run manifests; all tools use the repository Python environment at `/tmp/r65env` in this execution workspace.
