@@ -1,6 +1,6 @@
 # R67: multi-program neural-to-rule transfer confirmation
 
-Status: **REGISTERED DESIGN; CODE AND IMPLEMENTATION REVIEW NOT COMPLETE; NO DATA GENERATED.** This cycle extends the narrow R65/R66b H2 result across independently sampled one-step relation-composition programs. It does not reuse R65/R66b train, development, or confirmation graphs, predictions, checkpoints, or opened labels for fitting or selection. R66b's result remains a fixed-program screen only.
+Status: **REGISTERED DESIGN; complete source set committed before registered data generation; post-commit smoke review pending.** Temporary train-only implementation fixtures have run; their outcome is not research evidence and is documented separately. This cycle extends the narrow R65/R66b H2 result across independently sampled one-step relation-composition programs. It does not reuse R65/R66b train, development, or confirmation graphs, predictions, checkpoints, or opened labels for fitting or selection. R66b's result remains a fixed-program screen only.
 
 ## Question and scope
 
@@ -14,7 +14,7 @@ This tests **H2 across program variation**, not H1, H3 versus an MLP, natural-la
 - Teacher seeds: `{41, 53, 67}` per program, with the frozen R65 v3 query-marked, two-layer width-64 R-GCN architecture and optimizer/training schedule.
 - Per program, generate fresh train/dev/confirmation corpora of 6,000 / 1,200 / 4,800 graph clusters. Use unique PCG64 seeds `{66731,66891,67011}` for train, `{66732,66892,67012}` for development, and `{66733,66893,67013}` for confirmation, keyed by program seed order. Entity prefixes and cluster IDs must be distinct across all programs and splits. Split entity IDs must be disjoint. Confirmation uses entity counts 40–62 even, with fixed balanced eight-query structure. Data generation and all split audits must pass before fitting; confirmation data and labels remain unopened until per-program dev gates, source hashes, scorers, bootstrap and verifier are committed.
 - Oracle tables are auditor-only. Teacher training, probe extraction, student evaluation and student runtime may not read them. Extraction remains exactly 16 two-edge relation probes × four derived-relation logits per teacher. Compile by maximum logit using the frozen R65 `compile_table`; no oracle correction or rule editing.
-- No model, threshold, program, or seed may be selected from confirmation outcomes. All three programs are analyzed; no cherry-picking.
+- No model, threshold, program, or seed may be selected from confirmation outcomes. All three programs are analyzed; no cherry-picking. The runtime deployable artifact is a separate per-seed 16-rule JSON file; probe logits and extraction metadata are offline only and are not loaded by the student route.
 
 ## Hypotheses and decisions
 
@@ -43,9 +43,9 @@ This tests **H2 across program variation**, not H1, H3 versus an MLP, natural-la
 ## Implementation gates before data
 
 1. Port R65 v3 generator/trainer/extractor/evaluator to program-keyed directories without changing frozen model/training/extraction logic.
-2. Test the evaluator and auditor on hand-built fixtures and a small train-only subset; verify the oracle is inaccessible to runtime and extraction.
-3. Independently review cross-program split ID isolation, bootstrap substream determinism, exact row counts, table compiler behavior, and no overwrite behavior.
-4. Commit the complete runner and protocol source manifest; only then generate R67 train/dev data.
+2. Test model/runtime mechanics and a tiny temporary train-only pipeline fixture; do not treat fixture scores as R67 evidence.
+3. Independently review cross-program split ID isolation, bootstrap substream determinism, exact row counts, table compiler behavior, oracle isolation and no-overwrite behavior.
+4. Commit the complete runner and source hash manifest; only then generate registered R67 train/dev data.
 
 ## Next-cycle sequencing
 
