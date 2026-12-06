@@ -25,7 +25,7 @@ The current v8 r6 registry audit is still `FAIL_DO_NOT_GENERATE` because all 140
 ```text
 /tmp/r75env/bin/python -m py_compile scripts/run_faustus_r75_h1.py scripts/verify_faustus_r75_h1.py  PASS
 /tmp/r75env/bin/python scripts/run_faustus_r75_h1.py --self-check                              PASS
-Independent direct-path positive and negative fixture                                             PASS
+Independent direct-path replay vs relational oracle: 5 authored fixtures, all graph targets       PASS
 R75 r6 frozen-registry gate check                                                                 BLOCKED as expected; no output created
 ```
 
