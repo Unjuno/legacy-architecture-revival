@@ -3,7 +3,7 @@
 import argparse,hashlib,json
 from pathlib import Path
 def main():
- p=argparse.ArgumentParser();p.add_argument('--query-count',type=int,choices=[128,256],required=True);p.add_argument('--reports',nargs=9,required=True);p.add_argument('--output',required=True);a=p.parse_args();rows=[json.loads(Path(x).read_text()) for x in a.reports];expected={(p,s) for p in (6803,6827,6841) for s in ('41','53','67')};seen=set();errors=[];cells={'H2':[],'H3':[]}
+ p=argparse.ArgumentParser();p.add_argument('--query-count',type=int,choices=[128,256],required=True);p.add_argument('--reports',nargs=3,required=True,help='One corrected per-program adjudication report for each of the three program seeds; each contains all three model seeds');p.add_argument('--output',required=True);a=p.parse_args();rows=[json.loads(Path(x).read_text()) for x in a.reports];expected={(p,s) for p in (6803,6827,6841) for s in ('41','53','67')};seen=set();errors=[];cells={'H2':[],'H3':[]}
  for r in rows:
   if r.get('study_id')!='R70' or r.get('query_count')!=a.query_count or r.get('status')!='PASS': errors.append('identity_or_cell_integrity')
   prog=int(r['program_seed'])

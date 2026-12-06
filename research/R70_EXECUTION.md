@@ -67,3 +67,7 @@ Before generating any R70 data, this code freeze must be committed and its SHA25
 ### Confirmation adjudicator correction (2026-12-06)
 
 The first `program_6803_q128/adjudication.json` used seed-41 isolated-RSS reports for all three model seeds because the adjudicator accepted only one memory report per route. This was a reporting/adjudication implementation defect; it did not alter confirmation inputs, predictions, latency samples, or model artifacts. The corrected adjudicator reads each route's `memory_{route}_seed{seed}.json`, validates route/program/seed/data identity, and applies the same preregistered resource gates to the matching seed. All affected cell reports must be regenerated from already-scored metrics, bootstrap outputs and the nine archived RSS reports. No confirmation input may be rescored for this correction. The original incorrect adjudication is retained in Git history; the replacement JSON is a derived correction and is identified by the corrected code commit.
+
+### Family adjudicator correction (2026-12-06)
+
+The initial family-adjudicator interface incorrectly required nine report files even though each corrected per-program report already contains all three model-seed cells. A first invocation reused the three program reports three times; the script correctly rejected it for duplicate cells. That failed aggregate is preserved as `family_q128_invalid_duplicate_inputs.json`. The interface now accepts exactly the three program reports, then enforces the nine unique program×model-seed cells. No per-cell scores or gates changed.
