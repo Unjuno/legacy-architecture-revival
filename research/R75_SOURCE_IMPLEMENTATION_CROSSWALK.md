@@ -1,6 +1,6 @@
 # R75 Norvig source-to-runtime crosswalk
 
-Reviewed 2026-12-06 against Norvig (1989), *Marker Passing as a Weak Method for Text Inferencing*, DOI [10.1016/0364-0213(89)90024-4](https://doi.org/10.1016/0364-0213(89)90024-4). The source-to-implementation reading below uses Table 1 (printed p. 595), Tables 2–3 (printed pp. 599–600), Figure 8 and §8.2 (printed p. 601), as transcribed in the repository's `experiments/faustus_minimal/marker_states.py`. This is a bounded source-implementation crosswalk, not a claim to reconstruct all of FAUSTUS/KODIAK.
+Reviewed 2026-12-06 against Norvig (1989), *Marker Passing as a Weak Method for Text Inferencing*, *Cognitive Science* 13(4), 569–620, publisher DOI [10.1207/s15516709cog1304_4](https://doi.org/10.1207/s15516709cog1304_4) (with the alternate DOI record `10.1016/0364-0213(89)90024-4`). The source-to-implementation reading below uses Table 1 (printed p. 595), Tables 2–3 (printed pp. 599–600), Figure 8 and §8.2 (printed p. 601), as transcribed in the repository's `experiments/faustus_minimal/marker_states.py`. This is a bounded source-implementation crosswalk, not a claim to reconstruct all of FAUSTUS/KODIAK. See the [bibliography and limits audit](NORVIG_1989_BIBLIOGRAPHY_AND_LIMITS_AUDIT.md) for the source-stated parser, search, coherence, and mechanism limits.
 
 ## Source link meanings and R75 use
 
@@ -37,7 +37,7 @@ R75 will exercise those two half types and the Concretion pairing only. Its prim
 
 ## Primary source record
 
-- Norvig, Peter (1989), “Marker Passing as a Weak Method for Text Inferencing,” *Artificial Intelligence* 41(1), 55–67. DOI: [10.1016/0364-0213(89)90024-4](https://doi.org/10.1016/0364-0213(89)90024-4).
+- Norvig, Peter (1989), “Marker Passing as a Weak Method for Text Inferencing,” *Cognitive Science* 13(4), 569–620. Publisher DOI: [10.1207/s15516709cog1304_4](https://doi.org/10.1207/s15516709cog1304_4); alternate DOI metadata record: [10.1016/0364-0213(89)90024-4](https://doi.org/10.1016/0364-0213(89)90024-4).
 - Author-hosted PDF checked 2026-12-06 at https://www.norvig.com/marker-passing.pdf; downloaded local source SHA-256 `b764cbe6deaf82120c6e19acc61640bf9c9968850166e03976f6fd1c51fb9686`. `pdftotext -layout` confirmed the printed page references below; the PDF itself is not redistributed here.
 - Relevant exact locations for this bounded crosswalk: Table 1, printed p. 595 (including the `X-I-Y`, `X-D-Y`, `X-S-R`, `R-C-Y`, and `R-F-Y` notation); Table 2, printed p. 599 (path halves); Table 3, printed p. 600 (collisions/classes); Figure 8 and §8.2, printed p. 601 (combined recognizer/collision pairing).
 - The implementation uses the repository transcription at `experiments/faustus_minimal/marker_states.py`; the crosswalk is rechecked against that code by the R75 pre-data audit. Any source-code mismatch blocks R75 data generation.

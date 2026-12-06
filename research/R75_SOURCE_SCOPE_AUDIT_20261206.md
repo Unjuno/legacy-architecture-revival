@@ -4,7 +4,7 @@ Status: **SOURCE AUDIT / PRE-DATA SCOPE CLARIFICATION REQUIRED** (2026-12-06). N
 
 ## Primary-source check
 
-Source: Peter Norvig (1989), “Marker Passing as a Weak Method for Text Inferencing,” *Artificial Intelligence* 41(1), 55–67, DOI [10.1016/0364-0213(89)90024-4](https://doi.org/10.1016/0364-0213(89)90024-4). The author-hosted PDF at https://www.norvig.com/marker-passing.pdf was retrieved on 2026-12-06; SHA-256 `b764cbe6deaf82120c6e19acc61640bf9c9968850166e03976f6fd1c51fb9686`. Text extraction used `pdftotext -layout`.
+Source: Peter Norvig (1989), “Marker Passing as a Weak Method for Text Inferencing,” *Cognitive Science* 13(4), 569–620, publisher DOI [10.1207/s15516709cog1304_4](https://doi.org/10.1207/s15516709cog1304_4); Crossref also returns the same article metadata for DOI `10.1016/0364-0213(89)90024-4`. The author-hosted PDF at https://www.norvig.com/marker-passing.pdf was retrieved on 2026-12-06; SHA-256 `b764cbe6deaf82120c6e19acc61640bf9c9968850166e03976f6fd1c51fb9686`. Text extraction used `pdftotext -layout`. The prior venue/page-range string “*Artificial Intelligence* 41(1), 55–67” was incorrect; see the [bibliography and limits audit](NORVIG_1989_BIBLIOGRAPHY_AND_LIMITS_AUDIT.md).
 
 The source separates at least two operations relevant here, and Table 3 adds a second distinction:
 
