@@ -1,17 +1,15 @@
 # R68 marker-passing versus MLP H3
 
-**Status: all three development gates PASS; confirmation-data audit PASS; confirmatory scoring not started.** R68 compares an extracted 16-rule marker-passing executor with a small 5,569-parameter MLP on three new synthetic one-step rule programs. Protocol: [R68 H3 preregistration](../../research/R68_CLASSICAL_VS_MLP_H3_PREREGISTRATION.md). This is H3 only; no historical-cause inference.
+**Status: CONFIRMATION FAIL on the registered family criterion.** Accuracy was tied at 100% across all nine cells, and the marker table was smaller and used less peak RSS. Its full-path speed advantage was only 1.235–1.289×, below the preregistered 2× threshold. See [confirmatory report](REPORT.md).
 
-## Frozen design and development gates
+## Protocol and data
 
-The source/config freeze is [R68 source manifest](../../research/R68_SOURCE_SHA256SUMS.txt), committed before registered data generation. The MLP receives a 20-feature vector per query: 16 directed two-edge path indicators and four derived-relation bits; feature generation is included in end-to-end serving cost. The classical table is compiled from 16 fixed teacher probes. Teacher and MLP fit only on train rows. Development requires teacher ≥95%, marker ≥99%, MLP ≥95%, and independently audited extraction.
+R68 compares the R67-frozen extracted 16-rule marker-passing executor against a 5,569-parameter MLP on three fresh balanced, nonrecursive one-step programs (6713, 6733, 6761). The MLP receives 16 directed two-edge-path indicators plus four query-relation bits; path-feature construction is timed as part of its route. It was adequate at 100% on every development split, as were all compiled tables; query-marked teachers scored 99.880–99.992%. Independent train/dev and confirmation data audits passed with zero errors. Full outputs, checkpoints, hashes, failures, and attempt records are preserved in this directory.
 
-Three independently sampled programs (6713, 6733, 6761) each have 6,000 train and 1,200 development clusters. Independent generation/closure/entity audit passed with zero errors and zero train/dev entity overlap. For every seed, teachers were 99.9167–100%, tables 100%, and MLPs 100%. All three extraction audits and dev gates passed. Detailed fitting outputs, predictions, checkpoints, and hashes are preserved under `teacher/`, `mlp/`, `extraction/`, `development_evaluation/`, and `TRAINING_DEV_SHA256SUMS.txt`.
+The point estimate and confidence gates passed: marker and MLP both answered every confirmation query correctly, with paired cluster-bootstrap CIs [0, 0] pp. Size and RSS gates also passed: 498-byte marker tables versus 24,998-byte MLP checkpoints; approximately 47 MiB marker RSS versus 202 MiB MLP RSS. The 2× speed gate failed on every cell. The frozen adjudicator therefore reports R68 H3 FAIL. No post-hoc threshold change was made.
 
-## Confirmation status
+## Research limits and next work
 
-Fresh confirmation data contain 14,400 graph clusters (4,800 per program), generated only after all dev gates passed; the independent structural/closure/split auditor passed with zero errors and no entity overlap. No confirmation predictions, model scores, runtime comparisons, or RSS results have been produced. The scorer, replay auditor, bootstrap, memory profiler, and adjudicators were committed in the source freeze before confirmation generation. Confirmation status is reported separately; development results are not H3 confirmation evidence.
+This rejects a ≥2× speed claim for the current marker/MLP comparison at eight queries per graph. It does not reject the storage/memory advantage or the wider research program. A likely workload condition is query density: closure is shared across queries in marker passing, while the MLP computes path features for each query. Next test fresh graphs with varied queries per graph under a separately preregistered scaling study. R68 remains synthetic and one-step; it does not cover natural language, recursion, OOD semantics, other hardware, energy, or historical causes.
 
-## Limits
-
-All data are generated and nonrecursive. The task supplies relational edges and relation IDs; it does not evaluate natural-language extraction, recursive reasoning, open-domain/OOD semantics, or historical failure causes. One CPU host only; energy and frequency/governor are not available. Temporary preflight fixture scores are documented separately and are not study results.
+See [protocol](../../research/R68_CLASSICAL_VS_MLP_H3_PREREGISTRATION.md), [source hashes](../../research/R68_SOURCE_SHA256SUMS.txt), `TRAINING_DEV_SHA256SUMS.txt`, and `CONFIRMATION_DATA_SHA256SUMS.txt`.
