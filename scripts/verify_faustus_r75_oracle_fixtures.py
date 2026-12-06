@@ -44,6 +44,7 @@ def main():
     assert parsed == ("origin_e", "origin_f", "target"), parsed
     cases = {
         "positive_with_two_D_steps_cycle_and_duplicate": (fixtures.POSITIVE_D_CYCLE_DUPLICATE, True),
+        "two_distinct_collision_targets": (fixtures.TWO_COLLISION_TARGETS, True),
         "missing_F_edge": (fixtures.MISSING_FILLER, False),
         "wrong_C_type": (fixtures.WRONG_CONSTRAINT, False),
         "filler_ends_at_different_target": (fixtures.FILLER_OTHER_TARGET, False),
@@ -59,6 +60,8 @@ def main():
 
     same_origin = concretion_targets(fixtures.POSITIVE_D_CYCLE_DUPLICATE, "origin_e", "origin_e")
     assert same_origin == set(), same_origin
+    two_targets = concretion_targets(fixtures.TWO_COLLISION_TARGETS, "origin_e", "origin_f")
+    assert two_targets == {"target", "target_2"}, two_targets
     assert parse_query("Do marker origin_e and origin_f collide at target?") is None
     report = {
         "status": "PASS",

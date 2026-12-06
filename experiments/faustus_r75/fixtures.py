@@ -29,3 +29,8 @@ QUERY = (
     "Do markers from origin_e by Elaboration and from origin_f by Filler "
     "collide at target as Concretion?"
 )
+
+# A second, independently reachable terminal for both marker paths.
+TWO_COLLISION_TARGETS = POSITIVE_D_CYCLE_DUPLICATE + (
+    ("target", "D", "target_2"),
+)

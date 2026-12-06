@@ -1,6 +1,6 @@
 # R75 template semantic review — design contracts before template freeze
 
-Status: **DRAFT CONTRACT / NO R75 TEMPLATES OR DATA GENERATED** (2026-12-06). This document fixes the truth conditions a later machine-readable registry must express. It is not a claim that templates have been independently human-validated. The exact rendered sentence forms must be added and reviewed before code/data generation.
+Status: **DRAFT CONTRACT / NO R75 TEMPLATES OR DATA GENERATED** (2026-12-06). This document fixes the truth conditions a later machine-readable registry must express. It is not a claim that templates have been independently human-validated. The exact rendered sentence forms must be added and reviewed before code/data generation. The registry will contain 28 lineages / 140 templates under [Amendment 002](R75_PREREGISTRATION_AMENDMENT_002.md), which supersedes the 40/20/20 counts in Amendment 001.
 
 Primary source: Norvig (1989), DOI [10.1016/0364-0213(89)90024-4](https://doi.org/10.1016/0364-0213(89)90024-4), Table 1 printed p. 595; Table 2 printed p. 599; Table 3 printed p. 600; Figure 8 and §8.2 printed p. 601. The pinned source crosswalk is [`R75_SOURCE_IMPLEMENTATION_CROSSWALK.md`](R75_SOURCE_IMPLEMENTATION_CROSSWALK.md).
 
