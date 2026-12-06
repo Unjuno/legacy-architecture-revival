@@ -1,0 +1,13 @@
+{
+  "bootstrap_audit": "PASS",
+  "bootstrap_draws": 10000,
+  "expected_H2": "PASS",
+  "observed_H2": "PASS",
+  "per_seed_speed_lower_ci": {
+    "4101": 3.0,
+    "4102": 3.0,
+    "4103": 3.0
+  },
+  "scope": "three project-authored synthetic story rows; no bAbI test source read",
+  "status": "PASS_SYNTHETIC_ONLY"
+}

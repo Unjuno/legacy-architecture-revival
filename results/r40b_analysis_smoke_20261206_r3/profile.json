@@ -1,0 +1,63 @@
+{
+  "route_results": {
+    "C_seed4101": {
+      "metrics": {
+        "accuracy": 1.0
+      },
+      "model_bytes": 40445,
+      "predictions": 3,
+      "predictions_sha256": "a6e971f780cce57c53768cc7da816682237a05eb884237dd36b35cb89617350a",
+      "process_peak_rss_bytes": 110000000,
+      "runtime_modules": {
+        "spacy": false,
+        "torch": false,
+        "transformers": false
+      }
+    },
+    "C_seed4102": {
+      "metrics": {
+        "accuracy": 1.0
+      },
+      "model_bytes": 40445,
+      "predictions": 3,
+      "predictions_sha256": "d05b8c261d88c113451b347bdb11ce8c6336dad5322092545495a75d08e2f658",
+      "process_peak_rss_bytes": 110000000,
+      "runtime_modules": {
+        "spacy": false,
+        "torch": false,
+        "transformers": false
+      }
+    },
+    "C_seed4103": {
+      "metrics": {
+        "accuracy": 1.0
+      },
+      "model_bytes": 40445,
+      "predictions": 3,
+      "predictions_sha256": "cd9c5a475087d5b6d88df12f2b4c77de14b83249a6f0fe0d37b13b19443530dc",
+      "process_peak_rss_bytes": 110000000,
+      "runtime_modules": {
+        "spacy": false,
+        "torch": false,
+        "transformers": false
+      }
+    },
+    "D": {
+      "metrics": {
+        "accuracy": 1.0
+      },
+      "model_bytes": 15000000,
+      "predictions": 3,
+      "predictions_sha256": "02f7ee9d99b9db3f2b8f75f6d5374be1348358b08b2732f3909d835a756d457b",
+      "process_peak_rss_bytes": 150000000,
+      "runtime_modules": {
+        "spacy": true,
+        "torch": false,
+        "transformers": false
+      }
+    }
+  },
+  "split": "test",
+  "status": "CONFIRMATION_SCORED",
+  "study_id": "R40b"
+}
