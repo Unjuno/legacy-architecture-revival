@@ -35,7 +35,7 @@ def source_queries(raw):
             qi=query_index[sid];query_index[sid]+=1
             question=fields[0].strip();answer=norm(fields[1])
             row_key=f"{sid}\0{qi}\0{line_id}\0{question.casefold()}"
-            rows.append({"story_id":sid,"query_index":qi,"line_id":line_id,"question_sha256":sha(question.encode()),"answer":answer,"row_id":sha(row_key.encode())})
+            rows.append({"story_id":sid,"query_index":qi,"line_id":line_id,"question_sha256":sha(question.encode()),"gold":answer,"row_id":sha(row_key.encode())})
         elif len(fields)!=1:errors.append({"line":line_no,"why":"field_count"})
     return rows,errors
 
