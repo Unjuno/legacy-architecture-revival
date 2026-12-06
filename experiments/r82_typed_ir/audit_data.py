@@ -51,6 +51,9 @@ def read_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text().splitlines() if line]
 
 def compile_ir(ir: dict, schema: dict, kind: str) -> str:
+    role_by_alias = {alias: role for role, role_aliases in enumerate(ALIAS_BANK)
+                     for alias in role_aliases}
+    node_order = sorted(schema, key=lambda alias: role_by_alias.get(alias, 99))
     if kind == "cpt":
         if not isinstance(ir, dict) or set(ir) != {"type", "child", "parents", "p_true"} or ir["type"] != "cpt":
             raise ValueError("invalid CPT IR")
@@ -58,6 +61,7 @@ def compile_ir(ir: dict, schema: dict, kind: str) -> str:
         if child not in schema or not isinstance(parents, list) or isinstance(p, bool) or not isinstance(p, (int, float)) or not math.isfinite(p) or not 0 <= p <= 1:
             raise ValueError("invalid CPT fields")
         body, seen = [], set()
+        parent_order = []
         for pair in parents:
             if not isinstance(pair, list) or len(pair) != 2:
                 raise ValueError("invalid parent pair")
@@ -65,6 +69,9 @@ def compile_ir(ir: dict, schema: dict, kind: str) -> str:
             if name not in schema or name == child or name in seen or value not in ("true", "false"):
                 raise ValueError("invalid parent value")
             seen.add(name); body.append(schema[name][value])
+            parent_order.append(name)
+        if parent_order != sorted(parent_order, key=node_order.index):
+            raise ValueError("parent aliases are not in network node order")
         prob = float(p)
         return f"{prob:.2f}::{schema[child]['true']}; {1-prob:.2f}::{schema[child]['false']}" + (" :- " + ", ".join(body) if body else "") + "."
     if kind != "qe" or not isinstance(ir, dict) or set(ir) != {"type", "evidence", "query"} or ir["type"] != "qe":
@@ -72,11 +79,15 @@ def compile_ir(ir: dict, schema: dict, kind: str) -> str:
     evidence, query = ir["evidence"], ir["query"]
     if not isinstance(evidence, list): raise ValueError("invalid evidence")
     clauses, seen = [], set()
+    evidence_order = []
     for pair in evidence:
         if not isinstance(pair, list) or len(pair) != 2: raise ValueError("invalid evidence pair")
         name, value = pair
         if name not in schema or name in seen or value not in ("true", "false"): raise ValueError("invalid evidence value")
         seen.add(name); clauses.append(f"evidence({schema[name][value]}, true).")
+        evidence_order.append(name)
+    if evidence_order != sorted(evidence_order, key=node_order.index):
+        raise ValueError("evidence aliases are not in network node order")
     if (not isinstance(query, list) or len(query) != 2 or query[0] not in schema or
             query[0] in seen or query[1] not in ("true", "false")):
         raise ValueError("invalid query")
@@ -208,7 +219,11 @@ def main() -> None:
             raise SystemExit("FIT_NETWORK_SEED_NOT_REGISTERED")
         if row["split"] == "development" and row["network_seed"] not in DEV_SEEDS:
             raise SystemExit("DEVELOPMENT_NETWORK_SEED_NOT_REGISTERED")
-        for index, (alias, atoms) in enumerate(row["network_schema"].items()):
+        role_by_alias = {alias: role for role, role_aliases in enumerate(ALIAS_BANK)
+                         for alias in role_aliases}
+        node_aliases = sorted(aliases, key=lambda alias: role_by_alias[alias])
+        for index, alias in enumerate(node_aliases):
+            atoms = row["network_schema"][alias]
             if atoms != {"true": f"{row['network_id']}_v{index}_true",
                          "false": f"{row['network_id']}_v{index}_false"}:
                 raise SystemExit("NETWORK_SCHEMA_ATOM_MAPPING_MISMATCH")
