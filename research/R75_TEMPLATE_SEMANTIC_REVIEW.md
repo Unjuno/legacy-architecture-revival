@@ -1,6 +1,6 @@
 # R75 template semantic review — design contracts before template freeze
 
-Status: **DRAFT CONTRACT / NO R75 TEMPLATES OR DATA GENERATED** (2026-12-06). This document fixes the truth conditions a later machine-readable registry must express. It is not a claim that templates have been independently human-validated. The exact rendered sentence forms must be added and reviewed before code/data generation. The registry will contain 28 lineages / 140 templates under [Amendment 002](R75_PREREGISTRATION_AMENDMENT_002.md), which supersedes the 40/20/20 counts in Amendment 001.
+Status: **DRAFT CONTRACT / NO ACCEPTED REGISTRY OR CORPUS DATA** (2026-12-06). This document fixes the truth conditions a later machine-readable registry must express. It is not a claim that templates have been independently human-validated. Ten draft wording probes exist and have a separate provisional author review; exact forms for the planned 28 lineages / 140 templates still must be reviewed before code/data generation. The registry size is set by [Amendment 002](R75_PREREGISTRATION_AMENDMENT_002.md), which supersedes the 40/20/20 counts in Amendment 001.
 
 Primary source: Norvig (1989), DOI [10.1016/0364-0213(89)90024-4](https://doi.org/10.1016/0364-0213(89)90024-4), Table 1 printed p. 595; Table 2 printed p. 599; Table 3 printed p. 600; Figure 8 and §8.2 printed p. 601. The pinned source crosswalk is [`R75_SOURCE_IMPLEMENTATION_CROSSWALK.md`](R75_SOURCE_IMPLEMENTATION_CROSSWALK.md).
 
@@ -50,3 +50,5 @@ This single-review design is not independent human annotation. Record reviewer i
 ## Draft candidate audit outcome
 
 The first 140-form machine-readable candidate is [preserved as rejected](../experiments/faustus_r75/template_manifest_candidate_v1.json). Its data-free audit found six phrases matching prior R1 cue strings and 49 recurrent label-exclusive word types (D 15, C 20, S 8, F 5, I 1). It was rejected before generating any examples. The audit does not validate the semantic truth of individual forms. A replacement must reduce these surface shortcuts and receive an explicit human semantic review before it can be frozen. See the immutable [candidate audit archive](../results/r75_template_candidate_audit_20261206_r1/README.md).
+
+The current ten wording probes are not an accepted replacement registry. Their project-author semantic review is separate at [`R75_PROTOTYPE_SEMANTIC_REVIEW.md`](R75_PROTOTYPE_SEMANTIC_REVIEW.md); independent annotator agreement is unavailable and must remain an explicit limitation. See the [paired prototype audit r2](../results/r75_paired_template_prototype_audit_20261206_r2/README.md).
