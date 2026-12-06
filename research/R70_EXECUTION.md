@@ -8,6 +8,8 @@ The source/configuration freeze is recorded in `R70_SOURCE_SHA256SUMS.txt` and t
 
 Generate the 6,000-cluster fit set and the separate 1,200-cluster source-fit development set once per program. The latter is needed for the frozen teacher early-stopping rule and model adequacy; it is separate from the registered Q=128/256 query-density workloads.
 
+If a generator invocation fails, it leaves a timestamped `attempts/attempt_*.json` record under that output directory. Preserve that directory and use a new attempt-specific output path for any later rerun; never replace a failed attempt record.
+
 ```bash
 python experiments/r70_new_program/generate.py --stage train --program-seed 6803 --output results/r70_new_program_20261206_r1/train/program_6803
 python scripts/audit_r70_data.py --stage train --program-seed 6803 --data results/r70_new_program_20261206_r1/train/program_6803/program_6803_train.jsonl --manifest results/r70_new_program_20261206_r1/train/program_6803/manifest.json --report results/r70_new_program_20261206_r1/train/program_6803/audit.json

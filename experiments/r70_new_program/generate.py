@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate R70 training/development/confirmation data in isolated stages."""
 import argparse, hashlib, json, sys
+from datetime import datetime, timezone
 from pathlib import Path
 import numpy as np
 ROOT=Path(__file__).resolve().parents[2]; sys.path.insert(0,str(ROOT))
@@ -55,4 +56,17 @@ def main():
         dest=out/f'program_{a.program_seed}_{stage}_q{a.query_count}.jsonl'; write_rows(dest,rows)
         manifest={'study_id':'R70','stage':stage,'program_seed':a.program_seed,'query_count':a.query_count,'clusters':len(rows),'entities_per_graph':62,'edges_per_graph':132,'seed':a.program_seed*100+cfg['split_seed_offsets'][stage],'rng':'PCG64','config_sha256':sha(CFG),'generator_sha256':sha(Path(__file__)),'source_generator_sha256':sha(ROOT/'experiments/r65_neural_to_rule/generate_data_v3.py'),'data_file':dest.name,'data_sha256':sha(dest),'oracle_rule_table_sha256':None,'oracle_use':'generation only; auditor recreates truth from registered program seed'}
     (out/'manifest.json').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n'); print(json.dumps(manifest,sort_keys=True))
-if __name__=='__main__': main()
+if __name__=='__main__':
+    try:
+        main()
+    except BaseException as exc:
+        if isinstance(exc,SystemExit): raise
+        try:
+            ap=argparse.ArgumentParser(); ap.add_argument('--stage',required=True); ap.add_argument('--program-seed',type=int,required=True); ap.add_argument('--output',required=True); ap.add_argument('--query-count',type=int); args,_=ap.parse_known_args()
+            out=Path(args.output); out.mkdir(parents=True,exist_ok=True); attempt=out/'attempts'; attempt.mkdir(exist_ok=True)
+            stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'); dest=attempt/f'attempt_{stamp}.json'
+            record={'study_id':'R70','stage':args.stage,'program_seed':args.program_seed,'query_count':args.query_count,'status':'GENERATION_FAILED','command':sys.argv,'exception_type':type(exc).__name__,'error':str(exc),'config_sha256':hashlib.sha256(CFG.read_bytes()).hexdigest(),'generator_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'timestamp_utc':stamp}
+            dest.write_text(json.dumps(record,indent=2,sort_keys=True)+'\n')
+        except Exception:
+            pass
+        raise
