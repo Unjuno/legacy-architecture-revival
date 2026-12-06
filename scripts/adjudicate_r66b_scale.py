@@ -22,5 +22,5 @@ def main():
   if t is None or s is None or t.get('entity_count')!=1024 or s.get('entity_count')!=1024 or t.get('clusters')!=100 or s.get('clusters')!=100:warnings.append(f'memory_missing:{seed}')
  out={'study_id':'R66b','scale_screen_status':screen,'per_seed':seed_results,'memory_audit_status':ma.get('status'),'memory_measurements':memory,'errors':errors,'warnings':warnings,'scope':'one hidden synthetic relation-composition program; scale sensitivity only; not broad H2 confirmation, H1, H3 or historical-cause evidence','overall_goal_status':'ACTIVE'};report=Path(a.report)
  if report.exists():raise FileExistsError(f'refusing to overwrite adjudication: {report}')
-report.parent.mkdir(parents=True,exist_ok=True);report.write_text(json.dumps(out,indent=2,sort_keys=True)+'\n');print(json.dumps({'study_id':'R66b','scale_screen_status':screen,'errors':len(errors),'warnings':len(warnings)},sort_keys=True))
+ report.parent.mkdir(parents=True,exist_ok=True);report.write_text(json.dumps(out,indent=2,sort_keys=True)+'\n');print(json.dumps({'study_id':'R66b','scale_screen_status':screen,'errors':len(errors),'warnings':len(warnings)},sort_keys=True))
 if __name__=='__main__':main()
