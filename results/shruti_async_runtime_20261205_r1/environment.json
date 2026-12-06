@@ -1,0 +1,46 @@
+{
+  "commit": "94376f8f0aee712fe67fbc2787dddbfe5c7a2501",
+  "runner": "experiments/shruti_cm5/async_runtime.py",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "logical_cpus_reported": 5,
+  "affinity_cpus_used": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "worker_backend": "multiprocessing fork; standard library only",
+  "rss_method": "/proc process-tree VmRSS sampled every 5 ms",
+  "per_method_timeout_seconds": 300,
+  "cgroup_cpu_max": "400000 100000",
+  "cgroup_memory_max": "17179869184",
+  "seeds": [
+    101,
+    211,
+    307,
+    401,
+    503,
+    601,
+    701,
+    809,
+    907,
+    1009
+  ],
+  "sizes": [
+    1000,
+    10000
+  ],
+  "depths": [
+    4,
+    16
+  ],
+  "worker_counts": [
+    2,
+    4
+  ],
+  "cell_count": 120,
+  "whole_run_seconds_descriptive": 2523.3727022949897
+}

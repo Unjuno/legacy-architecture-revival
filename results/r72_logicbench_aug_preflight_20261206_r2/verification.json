@@ -1,0 +1,13 @@
+{
+  "errors": [],
+  "evaluation_payload_opened": false,
+  "files_checked": 25,
+  "models_fit": false,
+  "status": "PASS",
+  "study_id": "R72a",
+  "totals": {
+    "malformed": 0,
+    "queries": 12908,
+    "samples": 3752
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "study_id": "R69",
+  "version": 1,
+  "program_seeds": [6713, 6733, 6761],
+  "model_seeds": [41, 53, 67],
+  "query_counts": [8, 32, 128, 256],
+  "graph": {"entities": 62, "edges": 132},
+  "clusters": {"development": 300, "confirmation": 600},
+  "split_seed_offsets": {"development": 92, "confirmation": 93},
+  "generator_rng": "NumPy PCG64 through numpy.random.default_rng",
+  "balanced_queries": "equal per relation 4..7, equal TRUE/FALSE within relation, unique ordered non-self pairs",
+  "bootstrap": {"resamples": 10000, "base_seed": 691314, "seed_formula": "base + 1000*program_index + 100*query_count_index + model_seed_index", "unit": "graph_cluster"},
+  "runtime": {"batch_size": 1, "threads": 1, "precision": "FP32", "timing_repeats": 3, "warmup_requests": 20, "route_order": "alternating rotation marker/mlp"},
+  "criteria": {"route_accuracy_min": 0.95, "marker_margin_pp": 1.0, "accuracy_ci_upper_pp": 1.0, "speed_ratio_ci_lower": 2.0, "artifact_marker_le_mlp": true, "rss_marker_le_mlp": true},
+  "r68_artifacts": {
+    "6713": {"table_sha256": "72cda47e55d0c29bb4b17fcbb6375430d1f1eb1ef5664cbeb4d26394a07d0372", "mlp_sha256": {"41": "1c1c07fc088cf541e508ccdcbd919dff65bef7d1d982ad36c0dd181cde31679e", "53": "d79302f5a2b53b8201704314ef5a2a0b5b605c75171e1701dd4d72b27f39dc2b", "67": "cfac15094825229f8cd02d5955020698a4e4dce03e396244c79c30423e55f958"}},
+    "6733": {"table_sha256": "9fa0794742447792b0c252d36fb4f550d749fd5ab6d7fad1cc853d09a092d7cf", "mlp_sha256": {"41": "629794f3001285bf9a5d573b42d7c22d80424ae9ce0bb71b013a020d967d4cc9", "53": "d21db541c6290213ea8caf892bf7bb7f4749d3b71096b2fa692acc0a0ec5fd25", "67": "5bcad1f17bade7a12e123951f47f65f39f58094f4cc772a1d9ab3db57e525021"}},
+    "6761": {"table_sha256": "89ffd9f17d2aa96c74492b284db47d018f2d5d86ee65a7a4b19797efd72c284a", "mlp_sha256": {"41": "fdb3dce8ae49380de40dd63426817cbab5463543b5a4d1d3a75193d43422e7b7", "53": "7b37573a62c244a7e5f461da5f59a803cb574a88c1b3454e60e2e52f8983972e", "67": "24b7dca169c9bbb0f82f38ebd3cb06927e3febb1e5380d222948246554a7c2ec"}}
+  },
+  "warning": "No data have been scored. R69 tests query-density scaling on three known synthetic programs only; it is not transfer to new programs."
+}

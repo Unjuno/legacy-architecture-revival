@@ -1,0 +1,59 @@
+{
+  "confirmation": {
+    "bytes": 3136064,
+    "rows": 2000,
+    "seeds": [
+      20261220,
+      20261221,
+      20261222,
+      20261223,
+      20261224,
+      20261225,
+      20261226,
+      20261227,
+      20261228,
+      20261229,
+      20261230,
+      20261231,
+      20261232,
+      20261233,
+      20261234,
+      20261235,
+      20261236,
+      20261237,
+      20261238,
+      20261239
+    ],
+    "sha256": "5496d223cba3416c80513f17ed517521a98c06227e33cd759b377b2017db295f"
+  },
+  "confirmation_created": true,
+  "generator_sha256": "b4c86c4969955c6e27be4f45cc95cc9eb4f2bff2d612c060d869b033ec76befd",
+  "protocol": "R61 fresh FAUSTUS-style relation transfer",
+  "seeds": {
+    "development": [
+      20261214,
+      20261215,
+      20261216,
+      20261217,
+      20261218,
+      20261219
+    ],
+    "train": [
+      20261213
+    ]
+  },
+  "splits": {
+    "development.jsonl": {
+      "bytes": 926319,
+      "rows": 600,
+      "sha256": "6b89edeb9c0ba9c62d6f852ad505cb06be11fa40775e8af87e327724505c474f"
+    },
+    "train.jsonl": {
+      "bytes": 9270350,
+      "rows": 6000,
+      "sha256": "98c0684e1631cb36441f62c91e473e33ddcf6f1e4e44769385e3e87ad5c6987d"
+    }
+  },
+  "stage": "CONFIRMATION_CREATED",
+  "template_manifest_sha256": "9be387eb73214e178eb994bf42012710c62a9dee4d861a506476b67c0f8d578e"
+}

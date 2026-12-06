@@ -1,0 +1,23 @@
+{
+  "training_commit": "c6a7dd8ad5d421cb9e0484b2f3af980f4cf5bd7a",
+  "config_v2_sha256": "62a245e3f0ac03139e9444e26bc46bd5b90194fc5146205f2edb8eeb46a0ff0e",
+  "train_sha256": "cf1af576b9677d7bdd22bc517e57771871a49cf6ba0d86c490f821a81d537fe6",
+  "development_sha256": "02e8432596893a8b3d2ff72592513e39102a4b92f06018a32297b77ca2299953",
+  "trainer_sha256": "36dcf0f3559ddb2c240f38cd0fc2457c2285f5b99ebd0d1dc0868bdf9d3e37f9",
+  "model_sha256": "ac9efe6de9b307d19499e6821f825aa487301f53e02cf49edae2a89e0ce47f11",
+  "raw_prediction_archive": "prediction_replay/predictions.jsonl",
+  "archive_and_replay_scripts_post_fit": {
+    "archive_sha256": "e9934f68d06c5510a89cd16247a03436e71f6cb0a35c433deea25e5de7466260",
+    "verifier_sha256": "50692e45bd7da11b591b3e12dc2bc6fd28b03aff8444f6c91fa6e72cad8d5d4a",
+    "bootstrap_sha256": "883d8da230073325ec01033f0553751d4f0c6b97a2639c97b2aca0202c54b084"
+  },
+  "interpretation": "The archive/replay scripts were written after fitting solely to preserve and audit frozen development outputs; they did not alter training, checkpoint selection, or thresholds.",
+  "cpu_model": "NOT_AVAILABLE",
+  "torch_device": "CPU",
+  "torch_threads": 1,
+  "peak_rss": "NOT_MEASURED",
+  "energy": "NOT_MEASURED",
+  "confirmation_generated": false,
+  "rule_extraction_run": false,
+  "note": "The archive/replay/bootstrap scripts were written after teacher fitting only to preserve and audit frozen outputs and quantify uncertainty. They did not alter training, checkpoint selection, or the registered 95% adequacy threshold."
+}

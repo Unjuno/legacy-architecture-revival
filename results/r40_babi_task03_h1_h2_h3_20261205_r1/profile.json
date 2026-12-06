@@ -1,0 +1,494 @@
+{
+  "status": "SCREEN_COMPLETE",
+  "split": "eval",
+  "train_sha256": "3177a5aa6de0b6a0f83a341f0929c5a0db85239cffa615dcf6fd36bd28e10258",
+  "eval_member": "tasks_1-20_v1-2/en-valid/qa3_valid.txt",
+  "eval_sha256": "36964df287aa88afad243837d4fc87461e5fd0f51f5ab74be8c8688573b284ef",
+  "stories": 20,
+  "questions": 100,
+  "seeds": [
+    4101,
+    4102,
+    4103
+  ],
+  "offline_costs": {
+    "A_lexical_feature_generation_seconds": 0.07457859901478514,
+    "B_spacy_load_plus_feature_generation_seconds": 21.042651055002352,
+    "direct_input_generation_seconds": 0.0027974279946647584,
+    "D_train_teacher_inference_seconds": 68.35261313899537,
+    "fit_seconds_by_seed": {
+      "4101": {
+        "C": 1.9459731959796045,
+        "E": 1.105271791020641,
+        "F": 13.200397001026431,
+        "G": 13.495926946023246
+      },
+      "4102": {
+        "C": 1.1683565360144712,
+        "E": 1.083042946003843,
+        "F": 13.754234207008267,
+        "G": 12.77968072600197
+      },
+      "4103": {
+        "C": 1.1570522240072023,
+        "E": 1.0753478279802948,
+        "F": 13.370024275995092,
+        "G": 12.963183792977361
+      }
+    },
+    "fit_diagnostics_by_seed": {
+      "4101": {
+        "C": {
+          "event_warnings": [],
+          "role_warnings": [],
+          "event_n_iter": [
+            16
+          ],
+          "role_n_iter": [
+            10
+          ]
+        },
+        "E": {
+          "event_warnings": [],
+          "role_warnings": [],
+          "event_n_iter": [
+            16
+          ],
+          "role_n_iter": [
+            10
+          ]
+        },
+        "F": {
+          "n_iter": 150,
+          "final_loss": 1.5268385511520175,
+          "warnings": [
+            "Stochastic Optimizer: Maximum iterations (150) reached and the optimization hasn't converged yet."
+          ]
+        },
+        "G": {
+          "n_iter": 150,
+          "final_loss": 1.5268385511520175,
+          "warnings": [
+            "Stochastic Optimizer: Maximum iterations (150) reached and the optimization hasn't converged yet."
+          ]
+        }
+      },
+      "4102": {
+        "C": {
+          "event_warnings": [],
+          "role_warnings": [],
+          "event_n_iter": [
+            16
+          ],
+          "role_n_iter": [
+            10
+          ]
+        },
+        "E": {
+          "event_warnings": [],
+          "role_warnings": [],
+          "event_n_iter": [
+            16
+          ],
+          "role_n_iter": [
+            10
+          ]
+        },
+        "F": {
+          "n_iter": 150,
+          "final_loss": 1.474641304845386,
+          "warnings": [
+            "Stochastic Optimizer: Maximum iterations (150) reached and the optimization hasn't converged yet."
+          ]
+        },
+        "G": {
+          "n_iter": 150,
+          "final_loss": 1.474641304845386,
+          "warnings": [
+            "Stochastic Optimizer: Maximum iterations (150) reached and the optimization hasn't converged yet."
+          ]
+        }
+      },
+      "4103": {
+        "C": {
+          "event_warnings": [],
+          "role_warnings": [],
+          "event_n_iter": [
+            16
+          ],
+          "role_n_iter": [
+            10
+          ]
+        },
+        "E": {
+          "event_warnings": [],
+          "role_warnings": [],
+          "event_n_iter": [
+            16
+          ],
+          "role_n_iter": [
+            10
+          ]
+        },
+        "F": {
+          "n_iter": 150,
+          "final_loss": 1.3954599736434092,
+          "warnings": [
+            "Stochastic Optimizer: Maximum iterations (150) reached and the optimization hasn't converged yet."
+          ]
+        },
+        "G": {
+          "n_iter": 150,
+          "final_loss": 1.3954599736434092,
+          "warnings": [
+            "Stochastic Optimizer: Maximum iterations (150) reached and the optimization hasn't converged yet."
+          ]
+        }
+      }
+    }
+  },
+  "results": {
+    "A": {
+      "n": 100,
+      "accuracy": 1.0,
+      "mean_latency_ns": 190643.45,
+      "p50_latency_ns": 161118,
+      "p95_latency_ns": 414541,
+      "throughput_per_second": 5245.393954001567,
+      "coverage": {
+        "event_sentences_seen": 5262,
+        "events_extracted": 5262,
+        "coverage": 1.0
+      },
+      "fit_seconds": null,
+      "model_bytes": 22543,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 1.5720142982900143e-06,
+      "worker_wall_seconds": 1.894827628013445,
+      "runtime_modules": {
+        "spacy": true,
+        "torch": false,
+        "transformers": false
+      }
+    },
+    "B": {
+      "n": 100,
+      "accuracy": 1.0,
+      "mean_latency_ns": 87963334.69,
+      "p50_latency_ns": 74755234,
+      "p95_latency_ns": 203666944,
+      "throughput_per_second": 11.368373010461639,
+      "coverage": {
+        "event_sentences_seen": 5262,
+        "events_extracted": 5262,
+        "coverage": 1.0
+      },
+      "fit_seconds": null,
+      "model_bytes": 15242296,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.5258088200062048,
+      "worker_wall_seconds": 11.011354937014403,
+      "runtime_modules": {
+        "spacy": true,
+        "torch": false,
+        "transformers": false
+      }
+    },
+    "D": {
+      "n": 100,
+      "accuracy": 1.0,
+      "mean_latency_ns": 85935126.6,
+      "p50_latency_ns": 67998247,
+      "p95_latency_ns": 205747769,
+      "throughput_per_second": 11.636685015368325,
+      "coverage": {
+        "event_sentences_seen": 5262,
+        "events_extracted": 5262,
+        "coverage": 1.0
+      },
+      "fit_seconds": null,
+      "model_bytes": 15242296,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.3555862980138045,
+      "worker_wall_seconds": 10.619908501015743,
+      "runtime_modules": {
+        "spacy": true,
+        "torch": false,
+        "transformers": false
+      }
+    },
+    "O": {
+      "n": 100,
+      "accuracy": 1.0,
+      "mean_latency_ns": 0.0,
+      "p50_latency_ns": 0,
+      "p95_latency_ns": 0,
+      "throughput_per_second": null,
+      "coverage": null,
+      "fit_seconds": null,
+      "model_bytes": null,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 1.201988197863102e-06,
+      "worker_wall_seconds": 1.674422765005147,
+      "runtime_modules": {
+        "spacy": true,
+        "torch": false,
+        "transformers": false
+      }
+    },
+    "C_seed4101": {
+      "n": 100,
+      "accuracy": 1.0,
+      "mean_latency_ns": 26555366.12,
+      "p50_latency_ns": 22078230,
+      "p95_latency_ns": 61335479,
+      "throughput_per_second": 37.65717239525674,
+      "coverage": {
+        "event_sentences_seen": 5262,
+        "events_extracted": 5262,
+        "coverage": 1.0
+      },
+      "fit_seconds": 1.9459731959796045,
+      "model_bytes": 40445,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.3527771219960414,
+      "worker_wall_seconds": 4.75697978399694,
+      "runtime_modules": {
+        "spacy": true,
+        "torch": false,
+        "transformers": false
+      }
+    },
+    "E_seed4101": {
+      "n": 100,
+      "accuracy": 1.0,
+      "mean_latency_ns": 26905047.72,
+      "p50_latency_ns": 21860132,
+      "p95_latency_ns": 59089427,
+      "throughput_per_second": 37.167746751723655,
+      "coverage": {
+        "event_sentences_seen": 5262,
+        "events_extracted": 5262,
+        "coverage": 1.0
+      },
+      "fit_seconds": 1.105271791020641,
+      "model_bytes": 40445,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.3662425199872814,
+      "worker_wall_seconds": 4.854383586993208,
+      "runtime_modules": {
+        "spacy": true,
+        "torch": false,
+        "transformers": false
+      }
+    },
+    "F_seed4101": {
+      "n": 100,
+      "accuracy": 0.24,
+      "mean_latency_ns": 1883449.17,
+      "p50_latency_ns": 1689303,
+      "p95_latency_ns": 3824434,
+      "throughput_per_second": 530.9407951795163,
+      "coverage": null,
+      "fit_seconds": 13.200397001026431,
+      "model_bytes": 16792779,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.43113576297764666,
+      "worker_wall_seconds": 2.3223685400153045,
+      "runtime_modules": {
+        "spacy": true,
+        "torch": false,
+        "transformers": false
+      }
+    },
+    "G_seed4101": {
+      "n": 100,
+      "accuracy": 0.24,
+      "mean_latency_ns": 1974218.9,
+      "p50_latency_ns": 1722976,
+      "p95_latency_ns": 4082675,
+      "throughput_per_second": 506.52944311291924,
+      "coverage": null,
+      "fit_seconds": 13.495926946023246,
+      "model_bytes": 16792779,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.33201865101000294,
+      "worker_wall_seconds": 2.3281283540127333,
+      "runtime_modules": {
+        "spacy": true,
+        "torch": false,
+        "transformers": false
+      }
+    },
+    "C_seed4102": {
+      "n": 100,
+      "accuracy": 1.0,
+      "mean_latency_ns": 26255753.37,
+      "p50_latency_ns": 22059351,
+      "p95_latency_ns": 62448369,
+      "throughput_per_second": 38.086890362955906,
+      "coverage": {
+        "event_sentences_seen": 5262,
+        "events_extracted": 5262,
+        "coverage": 1.0
+      },
+      "fit_seconds": 1.1683565360144712,
+      "model_bytes": 40445,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.33032531701610424,
+      "worker_wall_seconds": 4.675947026000358,
+      "runtime_modules": {
+        "spacy": true,
+        "torch": false,
+        "transformers": false
+      }
+    },
+    "E_seed4102": {
+      "n": 100,
+      "accuracy": 1.0,
+      "mean_latency_ns": 31696596.73,
+      "p50_latency_ns": 22202186,
+      "p95_latency_ns": 91379305,
+      "throughput_per_second": 31.54912839754579,
+      "coverage": {
+        "event_sentences_seen": 5262,
+        "events_extracted": 5262,
+        "coverage": 1.0
+      },
+      "fit_seconds": 1.083042946003843,
+      "model_bytes": 40445,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.34110159901320003,
+      "worker_wall_seconds": 5.3892907179833855,
+      "runtime_modules": {
+        "spacy": true,
+        "torch": false,
+        "transformers": false
+      }
+    },
+    "F_seed4102": {
+      "n": 100,
+      "accuracy": 0.27,
+      "mean_latency_ns": 1861133.73,
+      "p50_latency_ns": 1595895,
+      "p95_latency_ns": 3975196,
+      "throughput_per_second": 537.3069027124666,
+      "coverage": null,
+      "fit_seconds": 13.754234207008267,
+      "model_bytes": 16792780,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.4522903249890078,
+      "worker_wall_seconds": 2.5059432930138428,
+      "runtime_modules": {
+        "spacy": true,
+        "torch": false,
+        "transformers": false
+      }
+    },
+    "G_seed4102": {
+      "n": 100,
+      "accuracy": 0.27,
+      "mean_latency_ns": 1873226.34,
+      "p50_latency_ns": 1705005,
+      "p95_latency_ns": 3696895,
+      "throughput_per_second": 533.8383187586397,
+      "coverage": null,
+      "fit_seconds": 12.77968072600197,
+      "model_bytes": 16792780,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.44140105301630683,
+      "worker_wall_seconds": 2.4112801470037084,
+      "runtime_modules": {
+        "spacy": true,
+        "torch": false,
+        "transformers": false
+      }
+    },
+    "C_seed4103": {
+      "n": 100,
+      "accuracy": 1.0,
+      "mean_latency_ns": 28650300.88,
+      "p50_latency_ns": 22078481,
+      "p95_latency_ns": 63199147,
+      "throughput_per_second": 34.90364740630256,
+      "coverage": {
+        "event_sentences_seen": 5262,
+        "events_extracted": 5262,
+        "coverage": 1.0
+      },
+      "fit_seconds": 1.1570522240072023,
+      "model_bytes": 40445,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.39239988298504613,
+      "worker_wall_seconds": 5.132566100015538,
+      "runtime_modules": {
+        "spacy": true,
+        "torch": false,
+        "transformers": false
+      }
+    },
+    "E_seed4103": {
+      "n": 100,
+      "accuracy": 1.0,
+      "mean_latency_ns": 27273925.42,
+      "p50_latency_ns": 21208866,
+      "p95_latency_ns": 65085761,
+      "throughput_per_second": 36.66505589498675,
+      "coverage": {
+        "event_sentences_seen": 5262,
+        "events_extracted": 5262,
+        "coverage": 1.0
+      },
+      "fit_seconds": 1.0753478279802948,
+      "model_bytes": 40445,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.3565874129999429,
+      "worker_wall_seconds": 4.945598153019091,
+      "runtime_modules": {
+        "spacy": true,
+        "torch": false,
+        "transformers": false
+      }
+    },
+    "F_seed4103": {
+      "n": 100,
+      "accuracy": 0.28,
+      "mean_latency_ns": 2070956.97,
+      "p50_latency_ns": 1732903,
+      "p95_latency_ns": 5164369,
+      "throughput_per_second": 482.86855520711276,
+      "coverage": null,
+      "fit_seconds": 13.370024275995092,
+      "model_bytes": 16792779,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.37131181699805893,
+      "worker_wall_seconds": 2.4187568119959906,
+      "runtime_modules": {
+        "spacy": true,
+        "torch": false,
+        "transformers": false
+      }
+    },
+    "G_seed4103": {
+      "n": 100,
+      "accuracy": 0.28,
+      "mean_latency_ns": 1868029.41,
+      "p50_latency_ns": 1617633,
+      "p95_latency_ns": 3955758,
+      "throughput_per_second": 535.3234775891457,
+      "coverage": null,
+      "fit_seconds": 12.963183792977361,
+      "model_bytes": 16792779,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.4425820499891415,
+      "worker_wall_seconds": 2.356164283992257,
+      "runtime_modules": {
+        "spacy": true,
+        "torch": false,
+        "transformers": false
+      }
+    }
+  },
+  "source_parse_scope": "query-time facts only; support ids are output diagnostics and are never model inputs",
+  "resource_limitations": "paired story-bootstrap intervals and energy are computed/not measured by separate frozen analysis; startup is reported apart from steady-state per-query latency"
+}

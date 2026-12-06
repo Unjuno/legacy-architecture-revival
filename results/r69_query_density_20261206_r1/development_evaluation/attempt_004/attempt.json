@@ -1,0 +1,11 @@
+{
+  "study_id": "R69",
+  "attempt": 4,
+  "status": "SOURCE_SYNTAX_CHECK_FAILED",
+  "command": "python -m py_compile experiments/r69_query_density/*.py scripts/*r69*.py",
+  "error": "SyntaxError on scripts/replay_r69.py line 41: missing newline before bootstrap seed computation",
+  "data_or_model_scoring": false,
+  "confirmation_data_generated_or_scored": false,
+  "detection": "The compile command reported the error; the enclosing shell did not stop before committing amendment 002.",
+  "remedy": "Separate timing validation and bootstrap replay statements, amend the source manifest, and require set -e in source-freeze command sequences."
+}

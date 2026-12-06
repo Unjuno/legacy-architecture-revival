@@ -1,0 +1,51 @@
+{
+  "status": "PASS_SYNTHETIC_IMPLEMENTATION_SMOKE",
+  "scope": "project-authored fixtures only; benchmark train/valid/test not opened; no performance claim",
+  "event_student_seeds": [
+    4101,
+    4102
+  ],
+  "event_fixture_count": 6,
+  "direct_mlp_fit_predict_serialization": "PASS",
+  "runtime_question_support_isolation": "PASS",
+  "future_fact_exclusion": "PASS",
+  "fit_diagnostics": {
+    "event_student_seed_4101": {
+      "event_warnings": [],
+      "role_warnings": [],
+      "event_n_iter": [
+        6
+      ],
+      "role_n_iter": [
+        12
+      ]
+    },
+    "event_student_seed_4102": {
+      "event_warnings": [],
+      "role_warnings": [],
+      "event_n_iter": [
+        6
+      ],
+      "role_n_iter": [
+        12
+      ]
+    },
+    "direct_mlp_seed_4101": {
+      "n_iter": 150,
+      "final_loss": 0.5095702960332235,
+      "warnings": [
+        "Got `batch_size` less than 1 or larger than sample size. It is going to be clipped",
+        "Stochastic Optimizer: Maximum iterations (150) reached and the optimization hasn't converged yet."
+      ]
+    },
+    "direct_mlp_seed_4102": {
+      "n_iter": 150,
+      "final_loss": 0.6808015642166138,
+      "warnings": [
+        "Got `batch_size` less than 1 or larger than sample size. It is going to be clipped",
+        "Stochastic Optimizer: Maximum iterations (150) reached and the optimization hasn't converged yet."
+      ]
+    }
+  },
+  "smoke_script_sha256": "049a3e97a76697e4be4a13988e2c23cb67d12cd6363969aa76cd7c673c497060"
+}

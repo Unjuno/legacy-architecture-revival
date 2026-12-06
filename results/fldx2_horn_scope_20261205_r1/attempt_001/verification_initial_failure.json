@@ -1,0 +1,7 @@
+{
+  "status": "VERIFIER_IMPLEMENTATION_ERROR",
+  "stage": "first independent audit attempt",
+  "error": "IndexError in verifier variable extraction when a ground atom had no variable match",
+  "effect": "No conclusion was drawn from this attempt. The aggregate profile had already been written; verifier was corrected and rerun over the same pinned train shard.",
+  "preserved": true
+}

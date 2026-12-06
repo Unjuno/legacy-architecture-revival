@@ -1,0 +1,33 @@
+{
+  "initial_interpretation_error": "Initially described as three minibatch steps, but the source script constructed one batch of 12 examples and repeated it three times. Preserve the measurements; superseded for selecting the thread count used in R80 formal attempts.",
+  "measurement_validity": "valid for batch size 12, not representative of preregistered batch size 4",
+  "model_revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+  "records": [
+    {
+      "batch_size": 12,
+      "loss": 4.518282413482666,
+      "optimizer_updates": 3,
+      "seconds": 7.218832790997112,
+      "seconds_per_update": 2.4062775969990375,
+      "threads": 1
+    },
+    {
+      "batch_size": 12,
+      "loss": 4.5576581954956055,
+      "optimizer_updates": 3,
+      "seconds": 5.06975610399968,
+      "seconds_per_update": 1.6899187013332266,
+      "threads": 2
+    },
+    {
+      "batch_size": 12,
+      "loss": 4.533328056335449,
+      "optimizer_updates": 3,
+      "seconds": 4.856445741002972,
+      "seconds_per_update": 1.6188152470009907,
+      "threads": 4
+    }
+  ],
+  "script_sha256": "4aef223b96bb22b2abff1942267ca0d553fc230f83445bf7a139b52e36ebce5c",
+  "status": "NON_CONFIRMATORY_MECHANICS_ONLY"
+}

@@ -1,0 +1,78 @@
+{
+  "status": "H3_PASS_NARROW_SYNTHETIC_TASK",
+  "primary_method": "marker",
+  "accuracy": {
+    "marker": 1.0,
+    "bfs": 1.0,
+    "rgcn": 1.0
+  },
+  "oracle_accuracy": 1.0,
+  "classical_semantic_integrity": true,
+  "marker_minus_rgcn_accuracy_story_bootstrap_95ci": [
+    0.0,
+    0.0
+  ],
+  "rgcn_over_marker_complete_path_speedup": 236.1829188492165,
+  "speedup_story_bootstrap_95ci": [
+    228.44394935182282,
+    243.0782675563665
+  ],
+  "marker_peak_rss_kib": 28672,
+  "rgcn_peak_rss_kib": 214616,
+  "marker_model_bytes": 0,
+  "rgcn_checkpoint_bytes": 138416,
+  "quality_gate": true,
+  "speed_gate": true,
+  "storage_gate": true,
+  "memory_gate": true,
+  "method_mean_complete_path_ms_per_question": {
+    "marker": 0.00571396882670732,
+    "bfs": 0.0052942317540458006,
+    "rgcn": 1.3495418357051676
+  },
+  "method_pass_mean_ms_per_question": {
+    "marker": [
+      0.006330700154649094,
+      0.005738671097788028,
+      0.005587923704297282,
+      0.005498484359122813,
+      0.005562648628256284,
+      0.005546362051973119,
+      0.005732991790864617
+    ],
+    "bfs": [
+      0.005591437977273017,
+      0.005227627087151632,
+      0.005121030000736937,
+      0.005169306910829619,
+      0.005572023699642159,
+      0.0052190356072969735,
+      0.005159160995390266
+    ],
+    "rgcn": [
+      1.3553679340257077,
+      1.3515939117060043,
+      1.3450335634261137,
+      1.3459019289148273,
+      1.3498720147326821,
+      1.3488180922577158,
+      1.3502054048731225
+    ]
+  },
+  "method_throughput_qps": {
+    "marker": 175009.7052202945,
+    "bfs": 188884.81775203923,
+    "rgcn": 740.9922193908693
+  },
+  "test_questions": 1000,
+  "test_stories": 199,
+  "criteria": {
+    "absolute_accuracy_minimum": 0.95,
+    "noninferiority_margin": -0.01,
+    "minimum_speedup_lower_95ci": 2.0,
+    "bootstrap_reps": 10000,
+    "quality_seed": 20261209,
+    "speed_seed": 20261210
+  },
+  "h1_h2_energy_historical_causation": "NOT_TESTED"
+}

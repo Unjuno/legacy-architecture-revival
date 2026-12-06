@@ -1,0 +1,5 @@
+# R9 Task 17 run r2 — invalid positional oracle
+
+Status: **INVALID SEMANTICS / MODEL METRICS EXCLUDED**. Runner outputs and runtime probes were generated, but the oracle treated vertical and horizontal relations as separate transitive predicates. It scored only 465/600 expected answers (77.5%) on train-derived diagnostic stories. A counterexample shows that Task 17 preserves relative coordinates across mixed axes: `pink rectangle right of triangle` plus `triangle above blue square` entails the rectangle is above the square. A corrected vector oracle obtains 200/200 on the same subset.
+
+The original r2 predictions/metrics are retained and must not be used for H1/H2 claims. A train-only plumbing smoke later used the same first 20 train stories with the r2 head: A/B/C each completed 1,000 full-story paths (8,000 query-answer operations) with no inconsistent graphs. These stories overlap training, so the smoke is not evidence and its timing/predictions are excluded. Full smoke output is in `preflight_smoke.json`. No official test member was accessed. Attempts and correction are recorded in `runner_attempts.jsonl`; raw runner checksums remain in `SHA256SUMS`.

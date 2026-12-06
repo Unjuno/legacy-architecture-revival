@@ -1,0 +1,21 @@
+{
+  "attempt": "development-evaluation-q128-program-6841-run1",
+  "command": "scripts/evaluate_r70.py for program 6841, Q=128, output results/r70_new_program_20261206_r1/development_evaluation/program_6841_q128/metrics.json",
+  "decision": "Preserve this attempt unchanged. Repeat only after all training jobs finish, into a fresh run2 output directory; do not treat this partial shard as a score.",
+  "missing_artifacts": [
+    "metrics.json",
+    "route_predictions_seed53.jsonl",
+    "route_predictions_seed67.jsonl",
+    "bootstrap.json"
+  ],
+  "partial_artifacts": {
+    "route_predictions_seed41.jsonl": {
+      "bytes": 6931224,
+      "sha256": "578cc4a7652c6ade39c21b570a721a4fa39b6e81ba1fc81f05a72c801e798189"
+    }
+  },
+  "reason": "The evaluator was started while two R-GCN training jobs were still running on the same five-core CPU host. It was interrupted during timing collection. These timings are not used.",
+  "status": "INTERRUPTED_TIMING_INVALID_COSCHEDULED_TRAINING",
+  "study_id": "R70",
+  "timestamp_utc": "2026-12-06T05:51:38.071056+00:00"
+}

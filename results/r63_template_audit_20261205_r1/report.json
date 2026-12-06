@@ -1,0 +1,38 @@
+{
+  "counts": {
+    "facts": {
+      "assigned_to": 16,
+      "contains": 16,
+      "derived_from": 16,
+      "precedes": 16
+    },
+    "queries": 16,
+    "rules": 16
+  },
+  "data_generated": false,
+  "errors": [],
+  "manifest_sha256": "75a88b4a41e7b672515121eb3ff3ef650b47e811f7b44317ad488e310f70289c",
+  "prior": [
+    {
+      "exact_normalized_overlaps": 0,
+      "overlap_hashes": [],
+      "path": "experiments/r18_minilm_h1/template_manifest_v1.json",
+      "sha256": "4dd98fd07e861da051758975e51fadbca195e9e8bbe04ebac70f7d8a7ca33a56"
+    },
+    {
+      "exact_normalized_overlaps": 0,
+      "overlap_hashes": [],
+      "path": "experiments/faustus_r19/template_manifest_v1.json",
+      "sha256": "3c9904afd6eb3046360b0ff93533300792856d2600add4631968f86214118de5"
+    },
+    {
+      "exact_normalized_overlaps": 0,
+      "overlap_hashes": [],
+      "path": "experiments/r61_faustus_transfer/template_manifest_v1.json",
+      "sha256": "9be387eb73214e178eb994bf42012710c62a9dee4d861a506476b67c0f8d578e"
+    }
+  ],
+  "semantic_validity": "NOT_ESTABLISHED_BY_SCRIPT",
+  "status": "PASS_PRE_DATA_TEMPLATE_AUDIT",
+  "template_count": 96
+}

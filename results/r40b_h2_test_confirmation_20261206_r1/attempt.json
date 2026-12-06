@@ -1,0 +1,20 @@
+{
+  "completed_utc": "2026-12-06T07:27:06.497818+00:00",
+  "planned_routes": [
+    "D",
+    "C_seed4101",
+    "C_seed4102",
+    "C_seed4103"
+  ],
+  "rescore_permitted": false,
+  "routes": [
+    "C_seed4101",
+    "C_seed4102",
+    "C_seed4103",
+    "D"
+  ],
+  "started_utc": "2026-12-06T07:24:26.450241+00:00",
+  "status": "SCORING_COMPLETE",
+  "study_id": "R40b",
+  "test_member_sha256": "17795c977100baf8188f386522ae301b62d6c1a13efc01b3aea781e588b4d57f"
+}

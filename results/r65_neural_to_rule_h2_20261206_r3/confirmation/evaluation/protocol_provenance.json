@@ -1,0 +1,29 @@
+{
+  "clock_governor_and_frequency": "UNAVAILABLE; CLOCKS_UNPINNED",
+  "config_sha256": "50675275b0ae777327efe983b631a046a23a639d5d291e56988a12342a8a51e3",
+  "confirmation_data_commit": "ec9b120",
+  "confirmation_score_replay": "PASS; 115200 rows; zero errors",
+  "confirmation_sha256": "d6632ff179af681db32c20113942741b76d33a2c5c7b23b591f81badf092c1af",
+  "energy": "NOT_MEASURED",
+  "evaluation_source_sha256": "456c25c073f8071f2a28849b9cf0bc550f88c96c8e7265fad1269f203f45a7ea",
+  "frozen_adjudicator_source_sha256": "e2fb2de0f46262e65a290136bebd87b23c244f7847b67fe98fdf3f3363e69dce",
+  "frozen_training_checkpoints": {
+    "41": "teacher/models/rgcn_seed41.pt",
+    "53": "teacher/models/rgcn_seed53.pt",
+    "67": "teacher/models/rgcn_seed67.pt"
+  },
+  "independent_outcome_verifier_sha256": "bc2573d0be1be310072b31b30220a26a6872092de08b0a2127eb5d5128703481",
+  "isolated_memory_audit": "PASS; six route/seed workers; zero errors",
+  "memory_profiler_source_sha256": "ffd4e1f37b011eeea21aa5aa981bed49e5a9c6e6c52e01847a56a0e1d3208743",
+  "memory_verifier_source_sha256": "8c084e8fd508dd6854b77d2cb088531df5c65042e66b6ae2406c50b1a89dfc33",
+  "offline_training_seconds": 701.6142828040001,
+  "paired_bootstrap_source_sha256": "c1e18aa25e6722b8af4bb5465bc82f8cb6aa8d13f070ce7b1338c69db18ec220",
+  "preregistration_commit": "81e6b83",
+  "protocol": "R65_V3_CONFIRMATION_PROTOCOL",
+  "status": "H2_CONFIRMATION_PASS",
+  "student_attention_or_external_model_at_runtime": false,
+  "study_id": "R65",
+  "teacher_seed_adequacy_pass": true,
+  "threshold_changes_after_protocol": false,
+  "training_on_confirmation": false
+}

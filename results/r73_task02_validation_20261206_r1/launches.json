@@ -1,0 +1,83 @@
+[
+  {
+    "command": [
+      "/tmp/r40b-venv/bin/python",
+      "/workspace/legacy-architecture-revival/scripts/run_r73_task02_worker.py",
+      "--method",
+      "D",
+      "--output",
+      "/workspace/legacy-architecture-revival/results/r73_task02_validation_20261206_r1/D"
+    ],
+    "label": "D",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "{\"accuracy\": 0.0, \"method\": \"D\", \"peak_rss_bytes\": 140644352, \"queries\": 100, \"seed\": null, \"unparsed_facts\": 0}\n",
+    "wall_seconds": 4.106004446999577
+  },
+  {
+    "command": [
+      "/tmp/r40b-venv/bin/python",
+      "/workspace/legacy-architecture-revival/scripts/run_r73_task02_worker.py",
+      "--method",
+      "C",
+      "--output",
+      "/workspace/legacy-architecture-revival/results/r73_task02_validation_20261206_r1/C_seed4101",
+      "--seed",
+      "4101"
+    ],
+    "label": "C_seed4101",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "{\"accuracy\": 0.0, \"method\": \"C\", \"peak_rss_bytes\": 106483712, \"queries\": 100, \"seed\": 4101, \"unparsed_facts\": 0}\n",
+    "wall_seconds": 2.089227642001788
+  },
+  {
+    "command": [
+      "/tmp/r40b-venv/bin/python",
+      "/workspace/legacy-architecture-revival/scripts/run_r73_task02_worker.py",
+      "--method",
+      "A",
+      "--output",
+      "/workspace/legacy-architecture-revival/results/r73_task02_validation_20261206_r1/A"
+    ],
+    "label": "A",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "{\"accuracy\": 0.0, \"method\": \"A\", \"peak_rss_bytes\": 47755264, \"queries\": 100, \"seed\": null, \"unparsed_facts\": 0}\n",
+    "wall_seconds": 0.4646670539987099
+  },
+  {
+    "command": [
+      "/tmp/r40b-venv/bin/python",
+      "/workspace/legacy-architecture-revival/scripts/run_r73_task02_worker.py",
+      "--method",
+      "C",
+      "--output",
+      "/workspace/legacy-architecture-revival/results/r73_task02_validation_20261206_r1/C_seed4102",
+      "--seed",
+      "4102"
+    ],
+    "label": "C_seed4102",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "{\"accuracy\": 0.0, \"method\": \"C\", \"peak_rss_bytes\": 106708992, \"queries\": 100, \"seed\": 4102, \"unparsed_facts\": 0}\n",
+    "wall_seconds": 1.8631075539997255
+  },
+  {
+    "command": [
+      "/tmp/r40b-venv/bin/python",
+      "/workspace/legacy-architecture-revival/scripts/run_r73_task02_worker.py",
+      "--method",
+      "C",
+      "--output",
+      "/workspace/legacy-architecture-revival/results/r73_task02_validation_20261206_r1/C_seed4103",
+      "--seed",
+      "4103"
+    ],
+    "label": "C_seed4103",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "{\"accuracy\": 0.0, \"method\": \"C\", \"peak_rss_bytes\": 106856448, \"queries\": 100, \"seed\": 4103, \"unparsed_facts\": 0}\n",
+    "wall_seconds": 1.66055853600119
+  }
+]

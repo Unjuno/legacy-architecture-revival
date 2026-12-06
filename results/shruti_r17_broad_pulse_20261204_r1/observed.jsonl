@@ -1,0 +1,4 @@
+{"case_id": "R17-short", "observed": {"emit": false}}
+{"case_id": "R17-full", "observed": {"emit": true, "first_emission_tick": 12}}
+{"case_id": "R17-width-pi", "observed": {"n_periods": 3, "output_period": 12, "output_width": 12}}
+{"case_id": "R17-width-comparable", "observed": {"n_periods": 3, "output_period": 12, "output_width": 9}}

@@ -1,0 +1,10 @@
+{
+  "study_id": "R67",
+  "attempt": 1,
+  "status": "AUDITOR_ABORTED_BEFORE_ADJUDICATION",
+  "confirmation_generated": true,
+  "confirmation_scored": false,
+  "failure": "The independent confirmation auditor raised UnboundLocalError because it reads item.program_config_sha256 before assigning item from the manifest's program list.",
+  "data_changed_after_generation": false,
+  "action": "Fix auditor statement ordering only, preserve generated confirmation bytes, commit correction and this attempt before rerunning audit."
+}

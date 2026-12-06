@@ -1,0 +1,13 @@
+{
+  "study_id": "R67",
+  "status": "TEMPORARY_IMPLEMENTATION_SMOKE_ONLY",
+  "registered_r67_data_created": false,
+  "confirmation_data_created": false,
+  "temporary_clusters_per_split": 2,
+  "smoke_teacher_seeds": [41, 53, 67],
+  "epochs_per_teacher": 1,
+  "compiled_rules_per_teacher": 16,
+  "runtime_table_files": 3,
+  "research_result": false,
+  "interpretation": "Generation, independent audit, minimal trainer invocation, probe extraction, and runtime-table file creation executed in an ephemeral temporary directory. Tiny-fixture model accuracy is not H2 evidence and was not evaluated against gates. All temporary data and weights were removed by automatic temporary-directory cleanup."
+}

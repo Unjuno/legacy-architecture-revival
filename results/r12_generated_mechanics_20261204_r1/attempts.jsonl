@@ -1,0 +1,3 @@
+{"attempt":1,"status":"VERIFIER_FAIL_FALSE_POSITIVE","error_count":16240,"defect":"Verifier treated each paraphrase for the same directed edge as a duplicate fact.","impact":"No model output existed; the generated train/validation rows were preserved."}
+{"attempt":2,"status":"VERIFIER_FAIL_FALSE_POSITIVE","error_count":200,"defect":"After adding template IDs to fact identity, verifier counted each template variant as a separate graph edge.","impact":"No model output existed; edge coverage check was corrected to collapse template variants."}
+{"attempt":3,"status":"MECHANICS_PASS","independent_error_count":0,"train_stories":200,"validation_stories":400,"test_generated_or_accessed":false}

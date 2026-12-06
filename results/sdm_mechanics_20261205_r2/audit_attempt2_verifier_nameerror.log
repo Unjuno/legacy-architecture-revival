@@ -1,0 +1,8 @@
+Command: python scripts/verify_sdm_r28.py --run results/sdm_mechanics_20261205_r2
+Outcome: NOT_RUN; verifier exited before processing predictions.
+Traceback (excerpt):
+  File "scripts/verify_sdm_r28.py", line 110, in main
+    q = regen_corrupt(...)
+NameError: name 'regen_corrupt' is not defined
+Cause: a mechanical rename had produced the function name regen_regen_corrupt.
+Disposition: retained as verifier-only failure; corrected function name, recompiled, and reran the independent audit successfully. No input, prediction, or method run was changed.

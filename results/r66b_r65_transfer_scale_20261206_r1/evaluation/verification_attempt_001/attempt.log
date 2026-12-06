@@ -1,0 +1,10 @@
+Command: /tmp/r65env/bin/python scripts/verify_r66b_scale_outcomes.py --data results/r66b_r65_transfer_scale_20261206_r1/data/scale.jsonl --data-audit results/r66b_r65_transfer_scale_20261206_r1/data_audit.json --predictions results/r66b_r65_transfer_scale_20261206_r1/evaluation/predictions.jsonl --metrics results/r66b_r65_transfer_scale_20261206_r1/evaluation/metrics.json --bootstrap results/r66b_r65_transfer_scale_20261206_r1/evaluation/paired_bootstrap.json --report results/r66b_r65_transfer_scale_20261206_r1/evaluation/independent_verification.json
+
+Traceback (most recent call last):
+  File "scripts/verify_r66b_scale_outcomes.py", line 57, in <module>
+    if __name__=='__main__':main()
+  File "scripts/verify_r66b_scale_outcomes.py", line 28, in main
+    if not np.allclose(got['teacher_cluster_accuracy'],teacher_cluster,atol=1e-12) or not np.allclose(got['student_cluster_accuracy'],student_cluster,atol=1e-12):errors.append(...)
+ValueError: operands could not be broadcast together with shapes (100,) (2,)
+
+No independent verification report was written. The frozen data, metrics, predictions and bootstrap files were not modified. Performance values were not opened.

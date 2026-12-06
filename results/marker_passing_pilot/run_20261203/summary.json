@@ -1,0 +1,12 @@
+{
+  "marker_state_bfs": {
+    "accuracy": 1.0,
+    "median_edge_examinations": 17.0,
+    "median_latency_ns": 1753.0
+  },
+  "layered_bfs": {
+    "accuracy": 1.0,
+    "median_edge_examinations": 17.0,
+    "median_latency_ns": 1201.5
+  }
+}

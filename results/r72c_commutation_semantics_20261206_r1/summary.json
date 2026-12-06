@@ -1,0 +1,18 @@
+{
+  "contexts": 150,
+  "evaluation_payload_accessed": false,
+  "inconsistent_premises": 0,
+  "label_mismatches": 0,
+  "models_fit": false,
+  "parsed_queries": 271,
+  "scope": "LogicBench(Aug) propositional commutation only",
+  "semantics": "sole premise P OR Q; question asks whether at least one option A OR B must always be true",
+  "source_path": "results/r72_logicbench_aug_preflight_20261206_r2/source/propositional_logic/commutation/data_instances.json",
+  "source_sha256": "c59038c38801b88661f003a07bb41380e987914a4603679fa99da4c47c84a7d0",
+  "status": "UNRESOLVED_PARSE",
+  "study_id": "R72c",
+  "total_queries": 600,
+  "unresolved": {
+    "question_or_atom_match": 329
+  }
+}

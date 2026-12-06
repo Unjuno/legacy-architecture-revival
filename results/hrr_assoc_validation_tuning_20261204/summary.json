@@ -1,0 +1,75 @@
+{
+  "status": "VALIDATION_ONLY_TUNING",
+  "confirmatory": false,
+  "test_split_generated_or_read": false,
+  "input_train_sha256": "af3db73ae1afb73cd814cfbd5ef7faa050d614f909857f783bbd03522ff9f866",
+  "input_validation_sha256": "95c097e832d42610a34a508d9dc52784d94c8431e9e2614e207c001fa7862576",
+  "train_episodes": 12000,
+  "validation_episodes": 6000,
+  "primary_fact_count": 16,
+  "selected_by": "highest validation accuracy at 16 facts; ties choose smaller hidden width",
+  "candidates": [
+    {
+      "hidden": 512,
+      "seed": 11,
+      "max_iter": 120,
+      "n_iter_": 120,
+      "final_loss": 0.002685127278316945,
+      "validation_accuracy_all": 0.7595263157894737,
+      "validation_accuracy_16facts": 0.611,
+      "validation_accuracy_by_fact_count": {
+        "1": 1.0,
+        "2": 1.0,
+        "4": 0.997,
+        "8": 0.9,
+        "16": 0.611,
+        "32": 0.34975
+      },
+      "elapsed_fit_s": 65.44941080900026,
+      "warning_count": 1,
+      "warnings": [
+        "Stochastic Optimizer: Maximum iterations (120) reached and the optimization hasn't converged yet."
+      ],
+      "parameter_bytes": 2263104,
+      "serialized_model_bytes": 6800576,
+      "model_sha256": "7ab55ee6c58a02d7f4ecf6cc5e1b15867151a7df27bb7d3ecc1da0f7b4b7cde2"
+    },
+    {
+      "hidden": 1024,
+      "seed": 11,
+      "max_iter": 120,
+      "n_iter_": 120,
+      "final_loss": 0.0029016917385675327,
+      "validation_accuracy_all": 0.8104210526315789,
+      "validation_accuracy_16facts": 0.7245,
+      "validation_accuracy_by_fact_count": {
+        "1": 1.0,
+        "2": 1.0,
+        "4": 0.99975,
+        "8": 0.96225,
+        "16": 0.7245,
+        "32": 0.413
+      },
+      "elapsed_fit_s": 144.29499218800265,
+      "warning_count": 1,
+      "warnings": [
+        "Stochastic Optimizer: Maximum iterations (120) reached and the optimization hasn't converged yet."
+      ],
+      "parameter_bytes": 4526144,
+      "serialized_model_bytes": 13589696,
+      "model_sha256": "e53b4a64462c1ed238a0495ac1d9a08c941892199d55494cc792d00c8611fbd6"
+    }
+  ],
+  "best_validation_candidate": 1024,
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "threads": 1,
+    "entities": 16,
+    "relations": 4
+  }
+}

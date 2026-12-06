@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "meaning": "archive reproducibility and divergence classification verified; QWA study itself FAIL",
+  "training_sequences": 50000,
+  "fit_records": 20,
+  "predictions": 0,
+  "all_20_fits_nonconvergent": true,
+  "checksums": {
+    "training_sequences.jsonl": "5791f15969065fbefaf88fd65f115c70aa83c016452fc058ffc4b6b80e628799",
+    "predictions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fit_metrics.jsonl": "4d46c78aa7ea432a2cfd40c2c50c44fec6e2357f49c65505fa3f758a31042213",
+    "summary.json": "2a8e7563277cd55a039976f9986dced60bde273fdc03a642f4066b8896d9a4b3"
+  }
+}

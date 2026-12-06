@@ -1,0 +1,142 @@
+{
+  "status": "MECHANICS_PASS",
+  "performance_claim": false,
+  "confirmatory_h1_h2_h3": false,
+  "test_data": "none; project-generated synthetic theories",
+  "protocol": "research/R3_SHRUTI_CM5_MARKER_MECHANICS_PLAN.md",
+  "candidate": "restricted integer-marker backward frontier abstraction",
+  "scope_warning": "single-process logical reconstruction; no oscillatory units, CM-5, active-message backend, multiple instantiation switch, type hierarchy, multi-antecedent rules or full SHRUTI semantics",
+  "max_depth": 6,
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "partition_counts": [
+    1,
+    2,
+    4
+  ],
+  "total_queries": 9792,
+  "total_correct": 9792,
+  "overall_accuracy": 1.0,
+  "seed_summaries": [
+    {
+      "seed": 101,
+      "facts": 40,
+      "rules": 120,
+      "queries_per_partition": 1088,
+      "oracle_derived_facts_within_depth": 809,
+      "oracle_wall_seconds_descriptive": 0.0045691520026593935,
+      "all_partition_answers_match": true,
+      "mismatch_count": 0,
+      "partitions": [
+        {
+          "partitions": 1,
+          "queries": 1088,
+          "correct": 1088,
+          "accuracy": 1.0,
+          "wall_seconds_descriptive": 0.20492274799835286
+        },
+        {
+          "partitions": 2,
+          "queries": 1088,
+          "correct": 1088,
+          "accuracy": 1.0,
+          "wall_seconds_descriptive": 0.2623064990002604
+        },
+        {
+          "partitions": 4,
+          "queries": 1088,
+          "correct": 1088,
+          "accuracy": 1.0,
+          "wall_seconds_descriptive": 0.2553648359971703
+        }
+      ],
+      "total_states_expanded": 50157,
+      "total_messages": 170538,
+      "total_duplicate_suppressed": 69876
+    },
+    {
+      "seed": 202,
+      "facts": 43,
+      "rules": 120,
+      "queries_per_partition": 1088,
+      "oracle_derived_facts_within_depth": 560,
+      "oracle_wall_seconds_descriptive": 0.0030782020003243815,
+      "all_partition_answers_match": true,
+      "mismatch_count": 0,
+      "partitions": [
+        {
+          "partitions": 1,
+          "queries": 1088,
+          "correct": 1088,
+          "accuracy": 1.0,
+          "wall_seconds_descriptive": 0.4354616939999687
+        },
+        {
+          "partitions": 2,
+          "queries": 1088,
+          "correct": 1088,
+          "accuracy": 1.0,
+          "wall_seconds_descriptive": 0.36826498300069943
+        },
+        {
+          "partitions": 4,
+          "queries": 1088,
+          "correct": 1088,
+          "accuracy": 1.0,
+          "wall_seconds_descriptive": 0.4122274209985335
+        }
+      ],
+      "total_states_expanded": 52899,
+      "total_messages": 205089,
+      "total_duplicate_suppressed": 112788
+    },
+    {
+      "seed": 303,
+      "facts": 44,
+      "rules": 120,
+      "queries_per_partition": 1088,
+      "oracle_derived_facts_within_depth": 777,
+      "oracle_wall_seconds_descriptive": 0.0036649879984906875,
+      "all_partition_answers_match": true,
+      "mismatch_count": 0,
+      "partitions": [
+        {
+          "partitions": 1,
+          "queries": 1088,
+          "correct": 1088,
+          "accuracy": 1.0,
+          "wall_seconds_descriptive": 0.17357121799796005
+        },
+        {
+          "partitions": 2,
+          "queries": 1088,
+          "correct": 1088,
+          "accuracy": 1.0,
+          "wall_seconds_descriptive": 0.43359220499769435
+        },
+        {
+          "partitions": 4,
+          "queries": 1088,
+          "correct": 1088,
+          "accuracy": 1.0,
+          "wall_seconds_descriptive": 0.16608194799846387
+        }
+      ],
+      "total_states_expanded": 51126,
+      "total_messages": 165561,
+      "total_duplicate_suppressed": 68484
+    }
+  ],
+  "whole_process_wall_seconds_descriptive": 3.523737785002595,
+  "whole_process_peak_rss_kib": 309888,
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpus": 5
+  },
+  "attribution": "Mechanics screen based on Mani & Shastri (1994), MS-CIS-94-10 / ICSI TR-94-031; no source code or original KB data incorporated."
+}

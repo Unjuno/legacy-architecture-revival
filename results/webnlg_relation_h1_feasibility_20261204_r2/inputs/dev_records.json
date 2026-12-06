@@ -1,0 +1,2444 @@
+[
+  {
+    "category": "Artist",
+    "comment": "good",
+    "eid": "Id31",
+    "entities": [
+      "Blues",
+      "Jazz"
+    ],
+    "entry_key": "Artist:1:Id31",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Jazz",
+        "subject": "Blues",
+        "text": "[OBJ]Jazz[/OBJ] originated its style from [SUBJ]Blues[/SUBJ] music."
+      },
+      {
+        "gold_relations": [
+          "stylisticOrigin"
+        ],
+        "object": "Blues",
+        "subject": "Jazz",
+        "text": "[SUBJ]Jazz[/SUBJ] originated its style from [OBJ]Blues[/OBJ] music."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Jazz originated its style from Blues music.",
+    "triples": [
+      [
+        "Jazz",
+        "stylisticOrigin",
+        "Blues"
+      ]
+    ]
+  },
+  {
+    "category": "Artist",
+    "comment": "good",
+    "eid": "Id31",
+    "entities": [
+      "Blues",
+      "Jazz"
+    ],
+    "entry_key": "Artist:1:Id31",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Jazz",
+        "subject": "Blues",
+        "text": "The stylistic origins of [OBJ]Jazz[/OBJ] come from [SUBJ]Blues[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "stylisticOrigin"
+        ],
+        "object": "Blues",
+        "subject": "Jazz",
+        "text": "The stylistic origins of [SUBJ]Jazz[/SUBJ] come from [OBJ]Blues[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "The stylistic origins of Jazz come from Blues.",
+    "triples": [
+      [
+        "Jazz",
+        "stylisticOrigin",
+        "Blues"
+      ]
+    ]
+  },
+  {
+    "category": "Artist",
+    "comment": "good",
+    "eid": "Id31",
+    "entities": [
+      "Blues",
+      "Jazz"
+    ],
+    "entry_key": "Artist:1:Id31",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Jazz",
+        "subject": "Blues",
+        "text": "[OBJ]Jazz[/OBJ] style originates from the [SUBJ]Blues[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "stylisticOrigin"
+        ],
+        "object": "Blues",
+        "subject": "Jazz",
+        "text": "[SUBJ]Jazz[/SUBJ] style originates from the [OBJ]Blues[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Jazz style originates from the Blues.",
+    "triples": [
+      [
+        "Jazz",
+        "stylisticOrigin",
+        "Blues"
+      ]
+    ]
+  },
+  {
+    "category": "Building",
+    "comment": "good",
+    "eid": "Id7",
+    "entities": [
+      "300_North_LaSalle",
+      "60"
+    ],
+    "entry_key": "Building:1:Id7",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "floorCount"
+        ],
+        "object": "60",
+        "subject": "300_North_LaSalle",
+        "text": "There are [OBJ]60[/OBJ] floors at [SUBJ]300 North LaSalle[/SUBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "300_North_LaSalle",
+        "subject": "60",
+        "text": "There are [SUBJ]60[/SUBJ] floors at [OBJ]300 North LaSalle[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "There are 60 floors at 300 North LaSalle.",
+    "triples": [
+      [
+        "300_North_LaSalle",
+        "floorCount",
+        "60"
+      ]
+    ]
+  },
+  {
+    "category": "Building",
+    "comment": "good",
+    "eid": "Id7",
+    "entities": [
+      "300_North_LaSalle",
+      "60"
+    ],
+    "entry_key": "Building:1:Id7",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "floorCount"
+        ],
+        "object": "60",
+        "subject": "300_North_LaSalle",
+        "text": "[SUBJ]300 North LaSalle[/SUBJ] has [OBJ]60[/OBJ] floors."
+      },
+      {
+        "gold_relations": [],
+        "object": "300_North_LaSalle",
+        "subject": "60",
+        "text": "[OBJ]300 North LaSalle[/OBJ] has [SUBJ]60[/SUBJ] floors."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "300 North LaSalle has 60 floors.",
+    "triples": [
+      [
+        "300_North_LaSalle",
+        "floorCount",
+        "60"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id34",
+    "entities": [
+      "Jorge_Orosmán_da_Silva",
+      "Peñarol"
+    ],
+    "entry_key": "Athlete:1:Id34",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Peñarol",
+        "subject": "Jorge_Orosmán_da_Silva",
+        "text": "The manager of [OBJ]Peñarol[/OBJ] is [SUBJ]Jorge Orosmán da Silva[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "manager"
+        ],
+        "object": "Jorge_Orosmán_da_Silva",
+        "subject": "Peñarol",
+        "text": "The manager of [SUBJ]Peñarol[/SUBJ] is [OBJ]Jorge Orosmán da Silva[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "The manager of Peñarol is Jorge Orosmán da Silva.",
+    "triples": [
+      [
+        "Peñarol",
+        "manager",
+        "Jorge_Orosmán_da_Silva"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id34",
+    "entities": [
+      "Jorge_Orosmán_da_Silva",
+      "Peñarol"
+    ],
+    "entry_key": "Athlete:1:Id34",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Peñarol",
+        "subject": "Jorge_Orosmán_da_Silva",
+        "text": "[SUBJ]Jorge Orosmán da Silva[/SUBJ] is the manager of [OBJ]Peñarol[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "manager"
+        ],
+        "object": "Jorge_Orosmán_da_Silva",
+        "subject": "Peñarol",
+        "text": "[OBJ]Jorge Orosmán da Silva[/OBJ] is the manager of [SUBJ]Peñarol[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Jorge Orosmán da Silva is the manager of Peñarol.",
+    "triples": [
+      [
+        "Peñarol",
+        "manager",
+        "Jorge_Orosmán_da_Silva"
+      ]
+    ]
+  },
+  {
+    "category": "Airport",
+    "comment": "good",
+    "eid": "Id12",
+    "entities": [
+      "\"18R/36L\"",
+      "Allama_Iqbal_International_Airport"
+    ],
+    "entry_key": "Airport:1:Id12",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Allama_Iqbal_International_Airport",
+        "subject": "\"18R/36L\"",
+        "text": "[SUBJ]18R/36L[/SUBJ] is the runway name at [OBJ]Allama Iqbal International airport[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "runwayName"
+        ],
+        "object": "\"18R/36L\"",
+        "subject": "Allama_Iqbal_International_Airport",
+        "text": "[OBJ]18R/36L[/OBJ] is the runway name at [SUBJ]Allama Iqbal International airport[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "18R/36L is the runway name at Allama Iqbal International airport.",
+    "triples": [
+      [
+        "Allama_Iqbal_International_Airport",
+        "runwayName",
+        "\"18R/36L\""
+      ]
+    ]
+  },
+  {
+    "category": "Airport",
+    "comment": "good",
+    "eid": "Id12",
+    "entities": [
+      "\"18R/36L\"",
+      "Allama_Iqbal_International_Airport"
+    ],
+    "entry_key": "Airport:1:Id12",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Allama_Iqbal_International_Airport",
+        "subject": "\"18R/36L\"",
+        "text": "[OBJ]Allama Iqbal International Airport[/OBJ] has a runway named [SUBJ]18R/36L[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "runwayName"
+        ],
+        "object": "\"18R/36L\"",
+        "subject": "Allama_Iqbal_International_Airport",
+        "text": "[SUBJ]Allama Iqbal International Airport[/SUBJ] has a runway named [OBJ]18R/36L[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Allama Iqbal International Airport has a runway named 18R/36L.",
+    "triples": [
+      [
+        "Allama_Iqbal_International_Airport",
+        "runwayName",
+        "\"18R/36L\""
+      ]
+    ]
+  },
+  {
+    "category": "CelestialBody",
+    "comment": "good",
+    "eid": "Id10",
+    "entities": [
+      "107_Camilla",
+      "N._R._Pogson"
+    ],
+    "entry_key": "CelestialBody:1:Id10",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "discoverer"
+        ],
+        "object": "N._R._Pogson",
+        "subject": "107_Camilla",
+        "text": "[SUBJ]107 Camilla[/SUBJ] was discovered by [OBJ]N.R. Pogson[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "107_Camilla",
+        "subject": "N._R._Pogson",
+        "text": "[OBJ]107 Camilla[/OBJ] was discovered by [SUBJ]N.R. Pogson[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "107 Camilla was discovered by N.R. Pogson.",
+    "triples": [
+      [
+        "107_Camilla",
+        "discoverer",
+        "N._R._Pogson"
+      ]
+    ]
+  },
+  {
+    "category": "CelestialBody",
+    "comment": "good",
+    "eid": "Id10",
+    "entities": [
+      "107_Camilla",
+      "N._R._Pogson"
+    ],
+    "entry_key": "CelestialBody:1:Id10",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "discoverer"
+        ],
+        "object": "N._R._Pogson",
+        "subject": "107_Camilla",
+        "text": "[OBJ]N.R. Pogson[/OBJ] was the discoverer of [SUBJ]107 Camilla[/SUBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "107_Camilla",
+        "subject": "N._R._Pogson",
+        "text": "[SUBJ]N.R. Pogson[/SUBJ] was the discoverer of [OBJ]107 Camilla[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "N.R. Pogson was the discoverer of 107 Camilla.",
+    "triples": [
+      [
+        "107_Camilla",
+        "discoverer",
+        "N._R._Pogson"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id20",
+    "entities": [
+      "Aleksander_Barkov,_Jr.",
+      "National_Hockey_League"
+    ],
+    "entry_key": "Athlete:1:Id20",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "league"
+        ],
+        "object": "National_Hockey_League",
+        "subject": "Aleksander_Barkov,_Jr.",
+        "text": "[SUBJ]Aleksander Barkov Jr[/SUBJ] played in the [OBJ]National Hockey League[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Aleksander_Barkov,_Jr.",
+        "subject": "National_Hockey_League",
+        "text": "[OBJ]Aleksander Barkov Jr[/OBJ] played in the [SUBJ]National Hockey League[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Aleksander Barkov Jr played in the National Hockey League.",
+    "triples": [
+      [
+        "Aleksander_Barkov,_Jr.",
+        "league",
+        "National_Hockey_League"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id20",
+    "entities": [
+      "Aleksander_Barkov,_Jr.",
+      "National_Hockey_League"
+    ],
+    "entry_key": "Athlete:1:Id20",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "league"
+        ],
+        "object": "National_Hockey_League",
+        "subject": "Aleksander_Barkov,_Jr.",
+        "text": "[SUBJ]Aleksander Barkov Jr[/SUBJ]. plays in the [OBJ]National Hockey League[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Aleksander_Barkov,_Jr.",
+        "subject": "National_Hockey_League",
+        "text": "[OBJ]Aleksander Barkov Jr[/OBJ]. plays in the [SUBJ]National Hockey League[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Aleksander Barkov Jr. plays in the National Hockey League.",
+    "triples": [
+      [
+        "Aleksander_Barkov,_Jr.",
+        "league",
+        "National_Hockey_League"
+      ]
+    ]
+  },
+  {
+    "category": "City",
+    "comment": "good",
+    "eid": "Id1",
+    "entities": [
+      "325",
+      "Abilene,_Texas"
+    ],
+    "entry_key": "City:1:Id1",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Abilene,_Texas",
+        "subject": "325",
+        "text": "[SUBJ]325[/SUBJ] is the area code for [OBJ]Abilene, Texas[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "areaCode"
+        ],
+        "object": "325",
+        "subject": "Abilene,_Texas",
+        "text": "[OBJ]325[/OBJ] is the area code for [SUBJ]Abilene, Texas[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "325 is the area code for Abilene, Texas.",
+    "triples": [
+      [
+        "Abilene,_Texas",
+        "areaCode",
+        "325"
+      ]
+    ]
+  },
+  {
+    "category": "WrittenWork",
+    "comment": "good",
+    "eid": "Id23",
+    "entities": [
+      "Cornell_Big_Red",
+      "Cornell_University"
+    ],
+    "entry_key": "WrittenWork:1:Id23",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Cornell_University",
+        "subject": "Cornell_Big_Red",
+        "text": "[SUBJ]Cornell Big Red[/SUBJ] is the nickname of [OBJ]Cornell University[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "nickname"
+        ],
+        "object": "Cornell_Big_Red",
+        "subject": "Cornell_University",
+        "text": "[OBJ]Cornell Big Red[/OBJ] is the nickname of [SUBJ]Cornell University[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Cornell Big Red is the nickname of Cornell University.",
+    "triples": [
+      [
+        "Cornell_University",
+        "nickname",
+        "Cornell_Big_Red"
+      ]
+    ]
+  },
+  {
+    "category": "WrittenWork",
+    "comment": "good",
+    "eid": "Id23",
+    "entities": [
+      "Cornell_Big_Red",
+      "Cornell_University"
+    ],
+    "entry_key": "WrittenWork:1:Id23",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Cornell_University",
+        "subject": "Cornell_Big_Red",
+        "text": "[SUBJ]Cornell Big Red[/SUBJ] is the nickname for [OBJ]Cornell University[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "nickname"
+        ],
+        "object": "Cornell_Big_Red",
+        "subject": "Cornell_University",
+        "text": "[OBJ]Cornell Big Red[/OBJ] is the nickname for [SUBJ]Cornell University[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Cornell Big Red is the nickname for Cornell University.",
+    "triples": [
+      [
+        "Cornell_University",
+        "nickname",
+        "Cornell_Big_Red"
+      ]
+    ]
+  },
+  {
+    "category": "WrittenWork",
+    "comment": "good",
+    "eid": "Id19",
+    "entities": [
+      "78771100",
+      "Alcatraz_Versus_the_Evil_Librarians"
+    ],
+    "entry_key": "WrittenWork:1:Id19",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Alcatraz_Versus_the_Evil_Librarians",
+        "subject": "78771100",
+        "text": "[OBJ]Alcatraz Versus the Evil Librarians[/OBJ] OCLC number is [SUBJ]78771100[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "oclcNumber"
+        ],
+        "object": "78771100",
+        "subject": "Alcatraz_Versus_the_Evil_Librarians",
+        "text": "[SUBJ]Alcatraz Versus the Evil Librarians[/SUBJ] OCLC number is [OBJ]78771100[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Alcatraz Versus the Evil Librarians OCLC number is 78771100.",
+    "triples": [
+      [
+        "Alcatraz_Versus_the_Evil_Librarians",
+        "oclcNumber",
+        "78771100"
+      ]
+    ]
+  },
+  {
+    "category": "WrittenWork",
+    "comment": "good",
+    "eid": "Id19",
+    "entities": [
+      "78771100",
+      "Alcatraz_Versus_the_Evil_Librarians"
+    ],
+    "entry_key": "WrittenWork:1:Id19",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Alcatraz_Versus_the_Evil_Librarians",
+        "subject": "78771100",
+        "text": "[OBJ]Alcatraz Versus the Evil Librarians[/OBJ] has an OCLC number of [SUBJ]78771100[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "oclcNumber"
+        ],
+        "object": "78771100",
+        "subject": "Alcatraz_Versus_the_Evil_Librarians",
+        "text": "[SUBJ]Alcatraz Versus the Evil Librarians[/SUBJ] has an OCLC number of [OBJ]78771100[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Alcatraz Versus the Evil Librarians has an OCLC number of 78771100.",
+    "triples": [
+      [
+        "Alcatraz_Versus_the_Evil_Librarians",
+        "oclcNumber",
+        "78771100"
+      ]
+    ]
+  },
+  {
+    "category": "Artist",
+    "comment": "good",
+    "eid": "Id13",
+    "entities": [
+      "Aleksandra_Kovač",
+      "Kornelije_Kovač"
+    ],
+    "entry_key": "Artist:1:Id13",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "associatedBand/associatedMusicalArtist"
+        ],
+        "object": "Kornelije_Kovač",
+        "subject": "Aleksandra_Kovač",
+        "text": "[SUBJ]Aleksandra Kovač[/SUBJ] is in same band with [OBJ]Kornelije Kovač[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Aleksandra_Kovač",
+        "subject": "Kornelije_Kovač",
+        "text": "[OBJ]Aleksandra Kovač[/OBJ] is in same band with [SUBJ]Kornelije Kovač[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Aleksandra Kovač is in same band with Kornelije Kovač.",
+    "triples": [
+      [
+        "Aleksandra_Kovač",
+        "associatedBand/associatedMusicalArtist",
+        "Kornelije_Kovač"
+      ]
+    ]
+  },
+  {
+    "category": "Artist",
+    "comment": "good",
+    "eid": "Id13",
+    "entities": [
+      "Aleksandra_Kovač",
+      "Kornelije_Kovač"
+    ],
+    "entry_key": "Artist:1:Id13",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [
+          "associatedBand/associatedMusicalArtist"
+        ],
+        "object": "Kornelije_Kovač",
+        "subject": "Aleksandra_Kovač",
+        "text": "[SUBJ]Aleksandra Kovač[/SUBJ] is associated with the musical artist [OBJ]Kornelije Kovač[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Aleksandra_Kovač",
+        "subject": "Kornelije_Kovač",
+        "text": "[OBJ]Aleksandra Kovač[/OBJ] is associated with the musical artist [SUBJ]Kornelije Kovač[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Aleksandra Kovač is associated with the musical artist Kornelije Kovač.",
+    "triples": [
+      [
+        "Aleksandra_Kovač",
+        "associatedBand/associatedMusicalArtist",
+        "Kornelije_Kovač"
+      ]
+    ]
+  },
+  {
+    "category": "Company",
+    "comment": "good",
+    "eid": "Id5",
+    "entities": [
+      "GMA_New_Media",
+      "Media_company"
+    ],
+    "entry_key": "Company:1:Id5",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "type"
+        ],
+        "object": "Media_company",
+        "subject": "GMA_New_Media",
+        "text": "[SUBJ]GMA New Media[/SUBJ], Inc. is a [OBJ]media company[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "GMA_New_Media",
+        "subject": "Media_company",
+        "text": "[OBJ]GMA New Media[/OBJ], Inc. is a [SUBJ]media company[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "GMA New Media, Inc. is a media company.",
+    "triples": [
+      [
+        "GMA_New_Media",
+        "type",
+        "Media_company"
+      ]
+    ]
+  },
+  {
+    "category": "Company",
+    "comment": "good",
+    "eid": "Id5",
+    "entities": [
+      "GMA_New_Media",
+      "Media_company"
+    ],
+    "entry_key": "Company:1:Id5",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "type"
+        ],
+        "object": "Media_company",
+        "subject": "GMA_New_Media",
+        "text": "[SUBJ]GMA New Media[/SUBJ] is a [OBJ]media company[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "GMA_New_Media",
+        "subject": "Media_company",
+        "text": "[OBJ]GMA New Media[/OBJ] is a [SUBJ]media company[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "GMA New Media is a media company.",
+    "triples": [
+      [
+        "GMA_New_Media",
+        "type",
+        "Media_company"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id18",
+    "entities": [
+      "Aleksander_Barkov,_Jr.",
+      "Finland"
+    ],
+    "entry_key": "Athlete:1:Id18",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "birthPlace"
+        ],
+        "object": "Finland",
+        "subject": "Aleksander_Barkov,_Jr.",
+        "text": "[SUBJ]Aleksander Barkov Jr[/SUBJ] was born in [OBJ]Finland[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Aleksander_Barkov,_Jr.",
+        "subject": "Finland",
+        "text": "[OBJ]Aleksander Barkov Jr[/OBJ] was born in [SUBJ]Finland[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Aleksander Barkov Jr was born in Finland.",
+    "triples": [
+      [
+        "Aleksander_Barkov,_Jr.",
+        "birthPlace",
+        "Finland"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id18",
+    "entities": [
+      "Aleksander_Barkov,_Jr.",
+      "Finland"
+    ],
+    "entry_key": "Athlete:1:Id18",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "birthPlace"
+        ],
+        "object": "Finland",
+        "subject": "Aleksander_Barkov,_Jr.",
+        "text": "[SUBJ]Aleksander Barkov Jr[/SUBJ]. was born in [OBJ]Finland[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Aleksander_Barkov,_Jr.",
+        "subject": "Finland",
+        "text": "[OBJ]Aleksander Barkov Jr[/OBJ]. was born in [SUBJ]Finland[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Aleksander Barkov Jr. was born in Finland.",
+    "triples": [
+      [
+        "Aleksander_Barkov,_Jr.",
+        "birthPlace",
+        "Finland"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id35",
+    "entities": [
+      "Point_Fortin",
+      "Trinidad"
+    ],
+    "entry_key": "Athlete:1:Id35",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "country"
+        ],
+        "object": "Trinidad",
+        "subject": "Point_Fortin",
+        "text": "[SUBJ]Point Fortin[/SUBJ] is in [OBJ]Trinidad[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Point_Fortin",
+        "subject": "Trinidad",
+        "text": "[OBJ]Point Fortin[/OBJ] is in [SUBJ]Trinidad[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Point Fortin is in Trinidad.",
+    "triples": [
+      [
+        "Point_Fortin",
+        "country",
+        "Trinidad"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id35",
+    "entities": [
+      "Point_Fortin",
+      "Trinidad"
+    ],
+    "entry_key": "Athlete:1:Id35",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "country"
+        ],
+        "object": "Trinidad",
+        "subject": "Point_Fortin",
+        "text": "[SUBJ]Point Fortin[/SUBJ] is located in [OBJ]Trinidad[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Point_Fortin",
+        "subject": "Trinidad",
+        "text": "[OBJ]Point Fortin[/OBJ] is located in [SUBJ]Trinidad[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Point Fortin is located in Trinidad.",
+    "triples": [
+      [
+        "Point_Fortin",
+        "country",
+        "Trinidad"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id35",
+    "entities": [
+      "Point_Fortin",
+      "Trinidad"
+    ],
+    "entry_key": "Athlete:1:Id35",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [
+          "country"
+        ],
+        "object": "Trinidad",
+        "subject": "Point_Fortin",
+        "text": "[SUBJ]Point Fortin[/SUBJ] is located in the country of [OBJ]Trinidad[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Point_Fortin",
+        "subject": "Trinidad",
+        "text": "[OBJ]Point Fortin[/OBJ] is located in the country of [SUBJ]Trinidad[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Point Fortin is located in the country of Trinidad.",
+    "triples": [
+      [
+        "Point_Fortin",
+        "country",
+        "Trinidad"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id7",
+    "entities": [
+      "Adam_Maher",
+      "Diemen"
+    ],
+    "entry_key": "Athlete:1:Id7",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "birthPlace"
+        ],
+        "object": "Diemen",
+        "subject": "Adam_Maher",
+        "text": "[OBJ]Diemen[/OBJ] is the birth place of [SUBJ]Adam Maher[/SUBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Adam_Maher",
+        "subject": "Diemen",
+        "text": "[SUBJ]Diemen[/SUBJ] is the birth place of [OBJ]Adam Maher[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Diemen is the birth place of Adam Maher.",
+    "triples": [
+      [
+        "Adam_Maher",
+        "birthPlace",
+        "Diemen"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id7",
+    "entities": [
+      "Adam_Maher",
+      "Diemen"
+    ],
+    "entry_key": "Athlete:1:Id7",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [
+          "birthPlace"
+        ],
+        "object": "Diemen",
+        "subject": "Adam_Maher",
+        "text": "[SUBJ]Adam Maher[/SUBJ] was born in [OBJ]Diemen[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Adam_Maher",
+        "subject": "Diemen",
+        "text": "[OBJ]Adam Maher[/OBJ] was born in [SUBJ]Diemen[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Adam Maher was born in Diemen.",
+    "triples": [
+      [
+        "Adam_Maher",
+        "birthPlace",
+        "Diemen"
+      ]
+    ]
+  },
+  {
+    "category": "CelestialBody",
+    "comment": "good",
+    "eid": "Id14",
+    "entities": [
+      "1099_Figneria",
+      "2.7 (kilograms)"
+    ],
+    "entry_key": "CelestialBody:1:Id14",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "mass"
+        ],
+        "object": "2.7 (kilograms)",
+        "subject": "1099_Figneria",
+        "text": "[SUBJ]1099 Figneria[/SUBJ] has a mass of [OBJ]2.7 kilograms[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "1099_Figneria",
+        "subject": "2.7 (kilograms)",
+        "text": "[OBJ]1099 Figneria[/OBJ] has a mass of [SUBJ]2.7 kilograms[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "1099 Figneria has a mass of 2.7 kilograms.",
+    "triples": [
+      [
+        "1099_Figneria",
+        "mass",
+        "2.7 (kilograms)"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id11",
+    "entities": [
+      "Akeem_Ayers",
+      "Linebacker"
+    ],
+    "entry_key": "Athlete:1:Id11",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "position"
+        ],
+        "object": "Linebacker",
+        "subject": "Akeem_Ayers",
+        "text": "[SUBJ]Akeem Ayers[/SUBJ] plays as a [OBJ]linebacker[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Akeem_Ayers",
+        "subject": "Linebacker",
+        "text": "[OBJ]Akeem Ayers[/OBJ] plays as a [SUBJ]linebacker[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Akeem Ayers plays as a linebacker.",
+    "triples": [
+      [
+        "Akeem_Ayers",
+        "position",
+        "Linebacker"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id11",
+    "entities": [
+      "Akeem_Ayers",
+      "Linebacker"
+    ],
+    "entry_key": "Athlete:1:Id11",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "position"
+        ],
+        "object": "Linebacker",
+        "subject": "Akeem_Ayers",
+        "text": "[SUBJ]Akeem Ayers[/SUBJ]' position is [OBJ]linebacker[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Akeem_Ayers",
+        "subject": "Linebacker",
+        "text": "[OBJ]Akeem Ayers[/OBJ]' position is [SUBJ]linebacker[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Akeem Ayers' position is linebacker.",
+    "triples": [
+      [
+        "Akeem_Ayers",
+        "position",
+        "Linebacker"
+      ]
+    ]
+  },
+  {
+    "category": "MeanOfTransportation",
+    "comment": "good",
+    "eid": "Id31",
+    "entities": [
+      "Cape_Canaveral_Air_Force_Station",
+      "Delta_II"
+    ],
+    "entry_key": "MeanOfTransportation:1:Id31",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Delta_II",
+        "subject": "Cape_Canaveral_Air_Force_Station",
+        "text": "The [OBJ]Delta II[/OBJ] was launched at the [SUBJ]Cape Canaveral Air Force Station[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "launchSite"
+        ],
+        "object": "Cape_Canaveral_Air_Force_Station",
+        "subject": "Delta_II",
+        "text": "The [SUBJ]Delta II[/SUBJ] was launched at the [OBJ]Cape Canaveral Air Force Station[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "The Delta II was launched at the Cape Canaveral Air Force Station.",
+    "triples": [
+      [
+        "Delta_II",
+        "launchSite",
+        "Cape_Canaveral_Air_Force_Station"
+      ]
+    ]
+  },
+  {
+    "category": "MeanOfTransportation",
+    "comment": "good",
+    "eid": "Id31",
+    "entities": [
+      "Cape_Canaveral_Air_Force_Station",
+      "Delta_II"
+    ],
+    "entry_key": "MeanOfTransportation:1:Id31",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Delta_II",
+        "subject": "Cape_Canaveral_Air_Force_Station",
+        "text": "The [OBJ]Delta II[/OBJ] was launched at [SUBJ]Cape Canaveral Air Force Station[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "launchSite"
+        ],
+        "object": "Cape_Canaveral_Air_Force_Station",
+        "subject": "Delta_II",
+        "text": "The [SUBJ]Delta II[/SUBJ] was launched at [OBJ]Cape Canaveral Air Force Station[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "The Delta II was launched at Cape Canaveral Air Force Station.",
+    "triples": [
+      [
+        "Delta_II",
+        "launchSite",
+        "Cape_Canaveral_Air_Force_Station"
+      ]
+    ]
+  },
+  {
+    "category": "ComicsCharacter",
+    "comment": "good",
+    "eid": "Id11",
+    "entities": [
+      "\"Hugh Hazzard\"",
+      "Bozo_the_Iron_Man"
+    ],
+    "entry_key": "ComicsCharacter:1:Id11",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Bozo_the_Iron_Man",
+        "subject": "\"Hugh Hazzard\"",
+        "text": "The full name of [OBJ]Bozo the Iron Man[/OBJ] is \"[SUBJ]Hugh Hazzard[/SUBJ]\"."
+      },
+      {
+        "gold_relations": [
+          "fullName"
+        ],
+        "object": "\"Hugh Hazzard\"",
+        "subject": "Bozo_the_Iron_Man",
+        "text": "The full name of [SUBJ]Bozo the Iron Man[/SUBJ] is \"[OBJ]Hugh Hazzard[/OBJ]\"."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "The full name of Bozo the Iron Man is \"Hugh Hazzard\".",
+    "triples": [
+      [
+        "Bozo_the_Iron_Man",
+        "fullName",
+        "\"Hugh Hazzard\""
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id2",
+    "entities": [
+      "Aaron_Boogaard",
+      "Canada"
+    ],
+    "entry_key": "Athlete:1:Id2",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "birthPlace"
+        ],
+        "object": "Canada",
+        "subject": "Aaron_Boogaard",
+        "text": "[SUBJ]Aaron Boogaard[/SUBJ] was born in [OBJ]Canada[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Aaron_Boogaard",
+        "subject": "Canada",
+        "text": "[OBJ]Aaron Boogaard[/OBJ] was born in [SUBJ]Canada[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Aaron Boogaard was born in Canada.",
+    "triples": [
+      [
+        "Aaron_Boogaard",
+        "birthPlace",
+        "Canada"
+      ]
+    ]
+  },
+  {
+    "category": "Politician",
+    "comment": "good",
+    "eid": "Id37",
+    "entities": [
+      "Poland",
+      "Romani_people"
+    ],
+    "entry_key": "Politician:1:Id37",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "ethnicGroup"
+        ],
+        "object": "Romani_people",
+        "subject": "Poland",
+        "text": "The [OBJ]Romani people[/OBJ] are an ethnic group in [SUBJ]Poland[/SUBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Poland",
+        "subject": "Romani_people",
+        "text": "The [SUBJ]Romani people[/SUBJ] are an ethnic group in [OBJ]Poland[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "The Romani people are an ethnic group in Poland.",
+    "triples": [
+      [
+        "Poland",
+        "ethnicGroup",
+        "Romani_people"
+      ]
+    ]
+  },
+  {
+    "category": "Politician",
+    "comment": "good",
+    "eid": "Id37",
+    "entities": [
+      "Poland",
+      "Romani_people"
+    ],
+    "entry_key": "Politician:1:Id37",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [
+          "ethnicGroup"
+        ],
+        "object": "Romani_people",
+        "subject": "Poland",
+        "text": "An ethnic group in [SUBJ]Poland[/SUBJ] is the [OBJ]Romani people[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Poland",
+        "subject": "Romani_people",
+        "text": "An ethnic group in [OBJ]Poland[/OBJ] is the [SUBJ]Romani people[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "An ethnic group in Poland is the Romani people.",
+    "triples": [
+      [
+        "Poland",
+        "ethnicGroup",
+        "Romani_people"
+      ]
+    ]
+  },
+  {
+    "category": "MeanOfTransportation",
+    "comment": "good",
+    "eid": "Id20",
+    "entities": [
+      "18.52",
+      "Alhambra"
+    ],
+    "entry_key": "MeanOfTransportation:1:Id20",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Alhambra",
+        "subject": "18.52",
+        "text": "The [OBJ]Alhambra[/OBJ] had a top speed of [SUBJ]18.52[/SUBJ] km/h."
+      },
+      {
+        "gold_relations": [
+          "topSpeed"
+        ],
+        "object": "18.52",
+        "subject": "Alhambra",
+        "text": "The [SUBJ]Alhambra[/SUBJ] had a top speed of [OBJ]18.52[/OBJ] km/h."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "The Alhambra had a top speed of 18.52 km/h.",
+    "triples": [
+      [
+        "Alhambra",
+        "topSpeed",
+        "18.52"
+      ]
+    ]
+  },
+  {
+    "category": "MeanOfTransportation",
+    "comment": "good",
+    "eid": "Id20",
+    "entities": [
+      "18.52",
+      "Alhambra"
+    ],
+    "entry_key": "MeanOfTransportation:1:Id20",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Alhambra",
+        "subject": "18.52",
+        "text": "The [OBJ]Alhambra[/OBJ] has a top speed of [SUBJ]18.52[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "topSpeed"
+        ],
+        "object": "18.52",
+        "subject": "Alhambra",
+        "text": "The [SUBJ]Alhambra[/SUBJ] has a top speed of [OBJ]18.52[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "The Alhambra has a top speed of 18.52.",
+    "triples": [
+      [
+        "Alhambra",
+        "topSpeed",
+        "18.52"
+      ]
+    ]
+  },
+  {
+    "category": "MeanOfTransportation",
+    "comment": "good",
+    "eid": "Id20",
+    "entities": [
+      "18.52",
+      "Alhambra"
+    ],
+    "entry_key": "MeanOfTransportation:1:Id20",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Alhambra",
+        "subject": "18.52",
+        "text": "The top speed of the [OBJ]Alhambra[/OBJ] is [SUBJ]18.52[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "topSpeed"
+        ],
+        "object": "18.52",
+        "subject": "Alhambra",
+        "text": "The top speed of the [SUBJ]Alhambra[/SUBJ] is [OBJ]18.52[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "The top speed of the Alhambra is 18.52.",
+    "triples": [
+      [
+        "Alhambra",
+        "topSpeed",
+        "18.52"
+      ]
+    ]
+  },
+  {
+    "category": "CelestialBody",
+    "comment": "good",
+    "eid": "Id12",
+    "entities": [
+      "1097_Vicia",
+      "95040.0"
+    ],
+    "entry_key": "CelestialBody:1:Id12",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "rotationPeriod"
+        ],
+        "object": "95040.0",
+        "subject": "1097_Vicia",
+        "text": "The rotation period of [SUBJ]1097 Vicia[/SUBJ] is [OBJ]95040.0[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "1097_Vicia",
+        "subject": "95040.0",
+        "text": "The rotation period of [OBJ]1097 Vicia[/OBJ] is [SUBJ]95040.0[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "The rotation period of 1097 Vicia is 95040.0.",
+    "triples": [
+      [
+        "1097_Vicia",
+        "rotationPeriod",
+        "95040.0"
+      ]
+    ]
+  },
+  {
+    "category": "CelestialBody",
+    "comment": "good",
+    "eid": "Id12",
+    "entities": [
+      "1097_Vicia",
+      "95040.0"
+    ],
+    "entry_key": "CelestialBody:1:Id12",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "rotationPeriod"
+        ],
+        "object": "95040.0",
+        "subject": "1097_Vicia",
+        "text": "[SUBJ]1097 Vicia[/SUBJ] has a rotation period of [OBJ]95040.0[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "1097_Vicia",
+        "subject": "95040.0",
+        "text": "[OBJ]1097 Vicia[/OBJ] has a rotation period of [SUBJ]95040.0[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "1097 Vicia has a rotation period of 95040.0.",
+    "triples": [
+      [
+        "1097_Vicia",
+        "rotationPeriod",
+        "95040.0"
+      ]
+    ]
+  },
+  {
+    "category": "SportsTeam",
+    "comment": "good",
+    "eid": "Id7",
+    "entities": [
+      "2014–15_A_EPSTH,_Greece",
+      "A.E_Dimitra_Efxeinoupolis"
+    ],
+    "entry_key": "SportsTeam:1:Id7",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "A.E_Dimitra_Efxeinoupolis",
+        "subject": "2014–15_A_EPSTH,_Greece",
+        "text": "[OBJ]A.E Dimitra Efxeinoupolis[/OBJ] were in the [SUBJ]2014–15 A EPSTH. Greece[/SUBJ] season."
+      },
+      {
+        "gold_relations": [
+          "season"
+        ],
+        "object": "2014–15_A_EPSTH,_Greece",
+        "subject": "A.E_Dimitra_Efxeinoupolis",
+        "text": "[SUBJ]A.E Dimitra Efxeinoupolis[/SUBJ] were in the [OBJ]2014–15 A EPSTH. Greece[/OBJ] season."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "A.E Dimitra Efxeinoupolis were in the 2014–15 A EPSTH. Greece season.",
+    "triples": [
+      [
+        "A.E_Dimitra_Efxeinoupolis",
+        "season",
+        "2014–15_A_EPSTH,_Greece"
+      ]
+    ]
+  },
+  {
+    "category": "SportsTeam",
+    "comment": "good",
+    "eid": "Id7",
+    "entities": [
+      "2014–15_A_EPSTH,_Greece",
+      "A.E_Dimitra_Efxeinoupolis"
+    ],
+    "entry_key": "SportsTeam:1:Id7",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "A.E_Dimitra_Efxeinoupolis",
+        "subject": "2014–15_A_EPSTH,_Greece",
+        "text": "[OBJ]A.E Dimitra Efxeinoupolis[/OBJ] were in the [SUBJ]2014-15 A EPSTH, Greece[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "season"
+        ],
+        "object": "2014–15_A_EPSTH,_Greece",
+        "subject": "A.E_Dimitra_Efxeinoupolis",
+        "text": "[SUBJ]A.E Dimitra Efxeinoupolis[/SUBJ] were in the [OBJ]2014-15 A EPSTH, Greece[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "A.E Dimitra Efxeinoupolis were in the 2014-15 A EPSTH, Greece.",
+    "triples": [
+      [
+        "A.E_Dimitra_Efxeinoupolis",
+        "season",
+        "2014–15_A_EPSTH,_Greece"
+      ]
+    ]
+  },
+  {
+    "category": "Food",
+    "comment": "good",
+    "eid": "Id12",
+    "entities": [
+      "Bakewell_tart",
+      "Frangipane"
+    ],
+    "entry_key": "Food:1:Id12",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "ingredient"
+        ],
+        "object": "Frangipane",
+        "subject": "Bakewell_tart",
+        "text": "An ingredient of [SUBJ]bakewell tart[/SUBJ] is [OBJ]frangipane[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Bakewell_tart",
+        "subject": "Frangipane",
+        "text": "An ingredient of [OBJ]bakewell tart[/OBJ] is [SUBJ]frangipane[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "An ingredient of bakewell tart is frangipane.",
+    "triples": [
+      [
+        "Bakewell_tart",
+        "ingredient",
+        "Frangipane"
+      ]
+    ]
+  },
+  {
+    "category": "Food",
+    "comment": "good",
+    "eid": "Id12",
+    "entities": [
+      "Bakewell_tart",
+      "Frangipane"
+    ],
+    "entry_key": "Food:1:Id12",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "ingredient"
+        ],
+        "object": "Frangipane",
+        "subject": "Bakewell_tart",
+        "text": "[OBJ]Frangipane[/OBJ] is an ingredient in a [SUBJ]Bakewell tart[/SUBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Bakewell_tart",
+        "subject": "Frangipane",
+        "text": "[SUBJ]Frangipane[/SUBJ] is an ingredient in a [OBJ]Bakewell tart[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Frangipane is an ingredient in a Bakewell tart.",
+    "triples": [
+      [
+        "Bakewell_tart",
+        "ingredient",
+        "Frangipane"
+      ]
+    ]
+  },
+  {
+    "category": "Food",
+    "comment": "good",
+    "eid": "Id12",
+    "entities": [
+      "Bakewell_tart",
+      "Frangipane"
+    ],
+    "entry_key": "Food:1:Id12",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [
+          "ingredient"
+        ],
+        "object": "Frangipane",
+        "subject": "Bakewell_tart",
+        "text": "[OBJ]Frangipane[/OBJ] is an ingredient of [SUBJ]Bakewell tart[/SUBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Bakewell_tart",
+        "subject": "Frangipane",
+        "text": "[SUBJ]Frangipane[/SUBJ] is an ingredient of [OBJ]Bakewell tart[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Frangipane is an ingredient of Bakewell tart.",
+    "triples": [
+      [
+        "Bakewell_tart",
+        "ingredient",
+        "Frangipane"
+      ]
+    ]
+  },
+  {
+    "category": "SportsTeam",
+    "comment": "good",
+    "eid": "Id26",
+    "entities": [
+      "AZ_Alkmaar",
+      "John_van_den_Brom"
+    ],
+    "entry_key": "SportsTeam:1:Id26",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "John_van_den_Brom",
+        "subject": "AZ_Alkmaar",
+        "text": "[OBJ]John van den Brom[/OBJ] plays at the [SUBJ]AZ Alkmaar[/SUBJ] club."
+      },
+      {
+        "gold_relations": [
+          "club"
+        ],
+        "object": "AZ_Alkmaar",
+        "subject": "John_van_den_Brom",
+        "text": "[SUBJ]John van den Brom[/SUBJ] plays at the [OBJ]AZ Alkmaar[/OBJ] club."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "John van den Brom plays at the AZ Alkmaar club.",
+    "triples": [
+      [
+        "John_van_den_Brom",
+        "club",
+        "AZ_Alkmaar"
+      ]
+    ]
+  },
+  {
+    "category": "SportsTeam",
+    "comment": "good",
+    "eid": "Id26",
+    "entities": [
+      "AZ_Alkmaar",
+      "John_van_den_Brom"
+    ],
+    "entry_key": "SportsTeam:1:Id26",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "John_van_den_Brom",
+        "subject": "AZ_Alkmaar",
+        "text": "[OBJ]John van den Brom[/OBJ] plays for [SUBJ]AZ Alkmaar[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "club"
+        ],
+        "object": "AZ_Alkmaar",
+        "subject": "John_van_den_Brom",
+        "text": "[SUBJ]John van den Brom[/SUBJ] plays for [OBJ]AZ Alkmaar[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "John van den Brom plays for AZ Alkmaar.",
+    "triples": [
+      [
+        "John_van_den_Brom",
+        "club",
+        "AZ_Alkmaar"
+      ]
+    ]
+  },
+  {
+    "category": "Building",
+    "comment": "good",
+    "eid": "Id19",
+    "entities": [
+      "Chicago",
+      "DuPage_County,_Illinois"
+    ],
+    "entry_key": "Building:1:Id19",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "isPartOf"
+        ],
+        "object": "DuPage_County,_Illinois",
+        "subject": "Chicago",
+        "text": "[SUBJ]Chicago[/SUBJ] is part of [OBJ]DuPage County Illinois[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Chicago",
+        "subject": "DuPage_County,_Illinois",
+        "text": "[OBJ]Chicago[/OBJ] is part of [SUBJ]DuPage County Illinois[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Chicago is part of DuPage County Illinois.",
+    "triples": [
+      [
+        "Chicago",
+        "isPartOf",
+        "DuPage_County,_Illinois"
+      ]
+    ]
+  },
+  {
+    "category": "City",
+    "comment": "good",
+    "eid": "Id18",
+    "entities": [
+      "Antioch,_California",
+      "California's_11th_State_Assembly_district"
+    ],
+    "entry_key": "City:1:Id18",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "leaderTitle"
+        ],
+        "object": "California's_11th_State_Assembly_district",
+        "subject": "Antioch,_California",
+        "text": "The leader title of [SUBJ]Antioch, California[/SUBJ], is [OBJ]California's 11th State Assembly district[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Antioch,_California",
+        "subject": "California's_11th_State_Assembly_district",
+        "text": "The leader title of [OBJ]Antioch, California[/OBJ], is [SUBJ]California's 11th State Assembly district[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "The leader title of Antioch, California, is California's 11th State Assembly district.",
+    "triples": [
+      [
+        "Antioch,_California",
+        "leaderTitle",
+        "California's_11th_State_Assembly_district"
+      ]
+    ]
+  },
+  {
+    "category": "City",
+    "comment": "good",
+    "eid": "Id18",
+    "entities": [
+      "Antioch,_California",
+      "California's_11th_State_Assembly_district"
+    ],
+    "entry_key": "City:1:Id18",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "leaderTitle"
+        ],
+        "object": "California's_11th_State_Assembly_district",
+        "subject": "Antioch,_California",
+        "text": "The leader title of [SUBJ]Antioch California[/SUBJ] is [OBJ]California's 11th State Assembly district[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Antioch,_California",
+        "subject": "California's_11th_State_Assembly_district",
+        "text": "The leader title of [OBJ]Antioch California[/OBJ] is [SUBJ]California's 11th State Assembly district[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "The leader title of Antioch California is California's 11th State Assembly district.",
+    "triples": [
+      [
+        "Antioch,_California",
+        "leaderTitle",
+        "California's_11th_State_Assembly_district"
+      ]
+    ]
+  },
+  {
+    "category": "Food",
+    "comment": "good",
+    "eid": "Id29",
+    "entities": [
+      "Lemon",
+      "Rosids"
+    ],
+    "entry_key": "Food:1:Id29",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "order"
+        ],
+        "object": "Rosids",
+        "subject": "Lemon",
+        "text": "[SUBJ]Lemon[/SUBJ] is under the order of [OBJ]Rosids[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Lemon",
+        "subject": "Rosids",
+        "text": "[OBJ]Lemon[/OBJ] is under the order of [SUBJ]Rosids[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Lemon is under the order of Rosids.",
+    "triples": [
+      [
+        "Lemon",
+        "order",
+        "Rosids"
+      ]
+    ]
+  },
+  {
+    "category": "Politician",
+    "comment": "good",
+    "eid": "Id4",
+    "entities": [
+      "Abdul_Taib_Mahmud",
+      "University_of_Adelaide"
+    ],
+    "entry_key": "Politician:1:Id4",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "almaMater"
+        ],
+        "object": "University_of_Adelaide",
+        "subject": "Abdul_Taib_Mahmud",
+        "text": "The [OBJ]University of Adelaide[/OBJ] is the alma mater of [SUBJ]Abdul Taib Mahmud[/SUBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Abdul_Taib_Mahmud",
+        "subject": "University_of_Adelaide",
+        "text": "The [SUBJ]University of Adelaide[/SUBJ] is the alma mater of [OBJ]Abdul Taib Mahmud[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "The University of Adelaide is the alma mater of Abdul Taib Mahmud.",
+    "triples": [
+      [
+        "Abdul_Taib_Mahmud",
+        "almaMater",
+        "University_of_Adelaide"
+      ]
+    ]
+  },
+  {
+    "category": "Airport",
+    "comment": "good",
+    "eid": "Id26",
+    "entities": [
+      "Copenhagen",
+      "Denmark"
+    ],
+    "entry_key": "Airport:1:Id26",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Denmark",
+        "subject": "Copenhagen",
+        "text": "The capital of [OBJ]Denmark[/OBJ] is [SUBJ]Copenhagen[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "capital"
+        ],
+        "object": "Copenhagen",
+        "subject": "Denmark",
+        "text": "The capital of [SUBJ]Denmark[/SUBJ] is [OBJ]Copenhagen[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "The capital of Denmark is Copenhagen.",
+    "triples": [
+      [
+        "Denmark",
+        "capital",
+        "Copenhagen"
+      ]
+    ]
+  },
+  {
+    "category": "Airport",
+    "comment": "good",
+    "eid": "Id26",
+    "entities": [
+      "Copenhagen",
+      "Denmark"
+    ],
+    "entry_key": "Airport:1:Id26",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Denmark",
+        "subject": "Copenhagen",
+        "text": "[SUBJ]Copenhagen[/SUBJ] is the capital of [OBJ]Denmark[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "capital"
+        ],
+        "object": "Copenhagen",
+        "subject": "Denmark",
+        "text": "[OBJ]Copenhagen[/OBJ] is the capital of [SUBJ]Denmark[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Copenhagen is the capital of Denmark.",
+    "triples": [
+      [
+        "Denmark",
+        "capital",
+        "Copenhagen"
+      ]
+    ]
+  },
+  {
+    "category": "Politician",
+    "comment": "good",
+    "eid": "Id10",
+    "entities": [
+      "Abner_W._Sibal",
+      "World_War_II"
+    ],
+    "entry_key": "Politician:1:Id10",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "battle"
+        ],
+        "object": "World_War_II",
+        "subject": "Abner_W._Sibal",
+        "text": "[SUBJ]Abner W. Sibal[/SUBJ] fought in [OBJ]World War II[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Abner_W._Sibal",
+        "subject": "World_War_II",
+        "text": "[OBJ]Abner W. Sibal[/OBJ] fought in [SUBJ]World War II[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Abner W. Sibal fought in World War II.",
+    "triples": [
+      [
+        "Abner_W._Sibal",
+        "battle",
+        "World_War_II"
+      ]
+    ]
+  },
+  {
+    "category": "Politician",
+    "comment": "good",
+    "eid": "Id12",
+    "entities": [
+      "Adam_Koc",
+      "Cross_of_Valour_(Poland)"
+    ],
+    "entry_key": "Politician:1:Id12",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "award"
+        ],
+        "object": "Cross_of_Valour_(Poland)",
+        "subject": "Adam_Koc",
+        "text": "[SUBJ]Adam Koc[/SUBJ] was awarded the [OBJ]Cross of Valour (Poland[/OBJ])."
+      },
+      {
+        "gold_relations": [],
+        "object": "Adam_Koc",
+        "subject": "Cross_of_Valour_(Poland)",
+        "text": "[OBJ]Adam Koc[/OBJ] was awarded the [SUBJ]Cross of Valour (Poland[/SUBJ])."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Adam Koc was awarded the Cross of Valour (Poland).",
+    "triples": [
+      [
+        "Adam_Koc",
+        "award",
+        "Cross_of_Valour_(Poland)"
+      ]
+    ]
+  },
+  {
+    "category": "City",
+    "comment": "good",
+    "eid": "Id20",
+    "entities": [
+      "Atlantic_County,_New_Jersey",
+      "United_States"
+    ],
+    "entry_key": "City:1:Id20",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "country"
+        ],
+        "object": "United_States",
+        "subject": "Atlantic_County,_New_Jersey",
+        "text": "[SUBJ]Atlantic County, New Jersey[/SUBJ] is located in the [OBJ]United States[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Atlantic_County,_New_Jersey",
+        "subject": "United_States",
+        "text": "[OBJ]Atlantic County, New Jersey[/OBJ] is located in the [SUBJ]United States[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "Atlantic County, New Jersey is located in the United States.",
+    "triples": [
+      [
+        "Atlantic_County,_New_Jersey",
+        "country",
+        "United_States"
+      ]
+    ]
+  },
+  {
+    "category": "Airport",
+    "comment": "good",
+    "eid": "Id7",
+    "entities": [
+      "\"14R/32L\"",
+      "Adolfo_Suárez_Madrid–Barajas_Airport"
+    ],
+    "entry_key": "Airport:1:Id7",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Adolfo_Suárez_Madrid–Barajas_Airport",
+        "subject": "\"14R/32L\"",
+        "text": "[SUBJ]14R/32L[/SUBJ] is the name of the runway for [OBJ]Adolfo Suárez Madrid–Barajas Airport[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "runwayName"
+        ],
+        "object": "\"14R/32L\"",
+        "subject": "Adolfo_Suárez_Madrid–Barajas_Airport",
+        "text": "[OBJ]14R/32L[/OBJ] is the name of the runway for [SUBJ]Adolfo Suárez Madrid–Barajas Airport[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "14R/32L is the name of the runway for Adolfo Suárez Madrid–Barajas Airport.",
+    "triples": [
+      [
+        "Adolfo_Suárez_Madrid–Barajas_Airport",
+        "runwayName",
+        "\"14R/32L\""
+      ]
+    ]
+  },
+  {
+    "category": "Airport",
+    "comment": "good",
+    "eid": "Id7",
+    "entities": [
+      "\"14R/32L\"",
+      "Adolfo_Suárez_Madrid–Barajas_Airport"
+    ],
+    "entry_key": "Airport:1:Id7",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Adolfo_Suárez_Madrid–Barajas_Airport",
+        "subject": "\"14R/32L\"",
+        "text": "[SUBJ]14R/32L[/SUBJ] is the runway name of [OBJ]Adolfo Suárez Madrid-Barajas Airport[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "runwayName"
+        ],
+        "object": "\"14R/32L\"",
+        "subject": "Adolfo_Suárez_Madrid–Barajas_Airport",
+        "text": "[OBJ]14R/32L[/OBJ] is the runway name of [SUBJ]Adolfo Suárez Madrid-Barajas Airport[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "14R/32L is the runway name of Adolfo Suárez Madrid-Barajas Airport.",
+    "triples": [
+      [
+        "Adolfo_Suárez_Madrid–Barajas_Airport",
+        "runwayName",
+        "\"14R/32L\""
+      ]
+    ]
+  },
+  {
+    "category": "Building",
+    "comment": "good",
+    "eid": "Id8",
+    "entities": [
+      "\"HOK SVE\"",
+      "3Arena"
+    ],
+    "entry_key": "Building:1:Id8",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "3Arena",
+        "subject": "\"HOK SVE\"",
+        "text": "[SUBJ]HOK SVE[/SUBJ] was the architect of [OBJ]3Arena[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "architect"
+        ],
+        "object": "\"HOK SVE\"",
+        "subject": "3Arena",
+        "text": "[OBJ]HOK SVE[/OBJ] was the architect of [SUBJ]3Arena[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "HOK SVE was the architect of 3Arena.",
+    "triples": [
+      [
+        "3Arena",
+        "architect",
+        "\"HOK SVE\""
+      ]
+    ]
+  },
+  {
+    "category": "Building",
+    "comment": "good",
+    "eid": "Id8",
+    "entities": [
+      "\"HOK SVE\"",
+      "3Arena"
+    ],
+    "entry_key": "Building:1:Id8",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "3Arena",
+        "subject": "\"HOK SVE\"",
+        "text": "[SUBJ]HOK SVE[/SUBJ] was the architect of the [OBJ]3Arena[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "architect"
+        ],
+        "object": "\"HOK SVE\"",
+        "subject": "3Arena",
+        "text": "[OBJ]HOK SVE[/OBJ] was the architect of the [SUBJ]3Arena[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "HOK SVE was the architect of the 3Arena.",
+    "triples": [
+      [
+        "3Arena",
+        "architect",
+        "\"HOK SVE\""
+      ]
+    ]
+  },
+  {
+    "category": "Building",
+    "comment": "good",
+    "eid": "Id26",
+    "entities": [
+      "English_language",
+      "Republic_of_Ireland"
+    ],
+    "entry_key": "Building:1:Id26",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Republic_of_Ireland",
+        "subject": "English_language",
+        "text": "The [SUBJ]English language[/SUBJ] is the main language of the [OBJ]Republic of Ireland[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "language"
+        ],
+        "object": "English_language",
+        "subject": "Republic_of_Ireland",
+        "text": "The [OBJ]English language[/OBJ] is the main language of the [SUBJ]Republic of Ireland[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "The English language is the main language of the Republic of Ireland.",
+    "triples": [
+      [
+        "Republic_of_Ireland",
+        "language",
+        "English_language"
+      ]
+    ]
+  },
+  {
+    "category": "Airport",
+    "comment": "good",
+    "eid": "Id21",
+    "entities": [
+      "Ardmore_Airport_(New_Zealand)",
+      "Auckland"
+    ],
+    "entry_key": "Airport:1:Id21",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "location"
+        ],
+        "object": "Auckland",
+        "subject": "Ardmore_Airport_(New_Zealand)",
+        "text": "The [SUBJ]Ardmore Airport, New Zealand[/SUBJ] is in [OBJ]Auckland[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Ardmore_Airport_(New_Zealand)",
+        "subject": "Auckland",
+        "text": "The [OBJ]Ardmore Airport, New Zealand[/OBJ] is in [SUBJ]Auckland[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "dev",
+    "text": "The Ardmore Airport, New Zealand is in Auckland.",
+    "triples": [
+      [
+        "Ardmore_Airport_(New_Zealand)",
+        "location",
+        "Auckland"
+      ]
+    ]
+  }
+]

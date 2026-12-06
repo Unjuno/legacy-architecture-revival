@@ -1,0 +1,5 @@
+# R67 execution amendment 003 — dev evaluator runtime-config source
+
+Date: 2026-12-06. The first program's development evaluator reached the warmup stage after calculating predictions in process memory, then raised `KeyError: 'runtime'`. Program-specific teacher configs intentionally preserve the R65 v3 training schema; R67 warmup/repeat/backend settings are frozen in `experiments/r67_multi_program/config.json`. The evaluator stopped before writing metrics or predictions. Preserve the attempt at `results/r67_multi_program_20261206_r1/development_evaluation/program_6673/attempt_001/`.
+
+Add a separate `--runtime-config` input (defaulting to the frozen R67 global config) and use only its registered warmup, repeats and measurement metadata. Keep the program teacher config for architecture and seed metadata. No data, fitted weights, extraction output, thresholds, timing order, or development gates change. Commit this correction before re-running all three program evaluations under the same evaluator source.

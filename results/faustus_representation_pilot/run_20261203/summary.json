@@ -1,0 +1,28 @@
+[
+  {
+    "representation": "complete_graph",
+    "n": 300,
+    "accuracy": 1.0,
+    "positive_recall": 1.0,
+    "negative_specificity": 1.0,
+    "edge_recall": 1.0,
+    "edge_precision": 1.0,
+    "tp": 150,
+    "tn": 150,
+    "fp": 0,
+    "fn": 0
+  },
+  {
+    "representation": "degraded_graph",
+    "n": 300,
+    "accuracy": 0.53,
+    "positive_recall": 0.06,
+    "negative_specificity": 1.0,
+    "edge_recall": 0.6232804232804232,
+    "edge_precision": 0.6449844877344877,
+    "tp": 9,
+    "tn": 150,
+    "fp": 0,
+    "fn": 141
+  }
+]

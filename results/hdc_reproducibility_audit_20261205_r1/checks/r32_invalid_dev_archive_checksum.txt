@@ -1,0 +1,8 @@
+$ sha256sum -c results/fire_multilabel_hdc_dev_20261205_r1/SHA256SUMS
+results/fire_multilabel_hdc_dev_20261205_r1/README.md: OK
+results/fire_multilabel_hdc_dev_20261205_r1/independent_audit_failure.json: OK
+results/fire_multilabel_hdc_dev_20261205_r1/source_manifest_fit_snapshot.json: OK
+results/fire_multilabel_hdc_dev_20261205_r1/dev_result.json: OK
+results/fire_multilabel_hdc_dev_20261205_r1/models.npz: OK
+results/fire_multilabel_hdc_dev_20261205_r1/student_deploy.npz: OK
+results/fire_multilabel_hdc_dev_20261205_r1/student_deploy_manifest.json: OK

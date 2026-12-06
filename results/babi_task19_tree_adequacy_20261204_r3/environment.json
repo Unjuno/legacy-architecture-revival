@@ -1,0 +1,9 @@
+{
+  "registered_commit": "068c3d4256e893476e82388d1aa00096779c6903",
+  "runner": "experiments/babi_task19/tree_adequacy.py",
+  "archive_sha256": "0364ebde659f14d11bc21744516c5ec49d3d06cb692733f66680771244998898",
+  "train_member_sha256": "59854cc0f60642e16f5c8d887dd4d4b1a44b072e2499f1605119f0f88309097d",
+  "only_train_member_extracted": true,
+  "validation_member_extracted": false,
+  "test_member_extracted": false
+}

@@ -1,0 +1,20 @@
+{
+  "commit": "b106cba36a7929358af86111123df6b18e21efb9",
+  "runner": "experiments/shruti_cm5/query_confirmation.py",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "logical_cpus": 5,
+  "backend": "isolated Python 3 standard-library workers; no accelerator",
+  "seed_values": [
+    107,
+    211,
+    307,
+    401,
+    503
+  ],
+  "cells": 40,
+  "queries": 20000,
+  "whole_run_wall_seconds_descriptive": 4.347247603000142,
+  "worker_startup_included_in_latency": false
+}

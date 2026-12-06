@@ -1,0 +1,28 @@
+{
+  "coverage": {
+    "coverage": 1.0,
+    "event_sentences_seen": 50968,
+    "events_extracted": 50968
+  },
+  "init_seconds": 0.37627172700013034,
+  "metrics": {
+    "accuracy": 1.0,
+    "latency_p50_ns": 21049843,
+    "latency_p95_ns": 56554901,
+    "n": 1000,
+    "throughput_per_second": 39.70445121101872
+  },
+  "model_bytes": 40445,
+  "predictions": 1000,
+  "predictions_sha256": "92fa4f0c692316d14cf4b30e7890d6f2e49b3df8613006c90c0daab047d32645",
+  "process_peak_rss_bytes": 116027392,
+  "route": "C_seed4102",
+  "runtime_modules": {
+    "spacy": false,
+    "torch": false,
+    "transformers": false
+  },
+  "split": "test",
+  "stories": 200,
+  "study_id": "R40b"
+}

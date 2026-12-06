@@ -1,0 +1,48 @@
+{
+  "model_file_sha256": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749",
+  "model_revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "records": [
+    {
+      "batch_size": 4,
+      "last_loss": 3.0546486377716064,
+      "optimizer_steps": 15,
+      "repeat_cycles": 5,
+      "seconds": 17.586810360000527,
+      "seconds_per_step": 1.1724540240000352,
+      "threads": 1
+    },
+    {
+      "batch_size": 4,
+      "last_loss": 3.0546486377716064,
+      "optimizer_steps": 15,
+      "repeat_cycles": 5,
+      "seconds": 11.242654432004201,
+      "seconds_per_step": 0.7495102954669467,
+      "threads": 2
+    },
+    {
+      "batch_size": 4,
+      "last_loss": 3.0546486377716064,
+      "optimizer_steps": 15,
+      "repeat_cycles": 5,
+      "seconds": 12.56506545800221,
+      "seconds_per_step": 0.8376710305334806,
+      "threads": 4
+    }
+  ],
+  "scope_limit": "5 repetitions of three fixed batches; mechanics only, not predictive performance or serving benchmark",
+  "status": "NON_CONFIRMATORY_MECHANICS_ONLY",
+  "study": "R80 CPU thread feasibility probe",
+  "thread_environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "tokenizers": "0.20.3",
+  "torch": "2.6.0+cpu",
+  "train_jsonl_sha256": "c5e57edb750d9103b89753e08c495d35beec595643afb289b39b4ceba9a88f9d",
+  "transformers": "4.46.3"
+}

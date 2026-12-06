@@ -1,0 +1,123 @@
+{
+  "status": "AGGREGATE_SPAN_DIAGNOSTIC",
+  "rows": 9248,
+  "option_span_totals": {
+    "option_slots": 18496,
+    "sequence_occurrences": 18498,
+    "raw_char_occurrences": 17944,
+    "raw_mapped_occurrences": 17944,
+    "exact_interval_matches": 17915,
+    "sequence_only_intervals": 583,
+    "raw_only_intervals": 29
+  },
+  "by_option_lexical_token_count": {
+    "1": {
+      "option_slots": 17994,
+      "sequence_occurrences": 18002,
+      "raw_char_occurrences": 17445,
+      "exact_interval_matches": 17423,
+      "sequence_only_intervals": 579,
+      "raw_only_intervals": 22,
+      "both_methods_present": 17317,
+      "sequence_only_slot": 577,
+      "raw_only_slot": 21
+    },
+    "2": {
+      "option_slots": 474,
+      "sequence_occurrences": 469,
+      "raw_char_occurrences": 472,
+      "exact_interval_matches": 465,
+      "sequence_only_intervals": 4,
+      "raw_only_intervals": 7,
+      "both_methods_present": 465,
+      "sequence_only_slot": 2,
+      "raw_only_slot": 7
+    },
+    "3": {
+      "option_slots": 26,
+      "sequence_occurrences": 25,
+      "raw_char_occurrences": 25,
+      "exact_interval_matches": 25,
+      "sequence_only_intervals": 0,
+      "raw_only_intervals": 0,
+      "both_methods_present": 25,
+      "sequence_only_slot": 0,
+      "raw_only_slot": 0
+    },
+    "4+": {
+      "option_slots": 2,
+      "sequence_occurrences": 2,
+      "raw_char_occurrences": 2,
+      "exact_interval_matches": 2,
+      "sequence_only_intervals": 0,
+      "raw_only_intervals": 0,
+      "both_methods_present": 2,
+      "sequence_only_slot": 0,
+      "raw_only_slot": 0
+    }
+  },
+  "parser_owner_and_mapping_counts": {
+    "one_owner_token": 18002,
+    "multiple_owner_tokens": 496,
+    "raw_span_multiple_tokens": 520,
+    "raw_span_unmapped": 0
+  },
+  "raw_span_token_boundary_counts": {
+    "both_token_boundaries": 17943,
+    "start_only": 1
+  },
+  "slot_parity_counts": {
+    "same_occurrence_count": 17886,
+    "same_presence": 17889,
+    "sequence_only_path_slot": 579,
+    "raw_only_path_slot": 28
+  },
+  "train_member": "winogrande_1.1/train_debiased.jsonl",
+  "train_member_sha256": "c6d40c05ee57ee9ca6c101afd6429b134b779e10bfaf2c3b89109d5f8ea75b89",
+  "requested_ranges": [
+    {
+      "range": [
+        3395470,
+        3395491
+      ],
+      "bytes": 22,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 3395470-3395491/3395492"
+    },
+    {
+      "range": [
+        3393309,
+        3395469
+      ],
+      "bytes": 2161,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 3393309-3395469/3395492"
+    },
+    {
+      "range": [
+        2792428,
+        2792457
+      ],
+      "bytes": 30,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 2792428-2792457/3395492"
+    },
+    {
+      "range": [
+        2792525,
+        3387485
+      ],
+      "bytes": 594961,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 2792525-3387485/3395492"
+    }
+  ],
+  "answer_field_used": false,
+  "separate_label_file_requested": false,
+  "dev_or_test_payload_requested": false,
+  "text_or_ids_saved": false,
+  "spacy_version": "3.8.0",
+  "model_version": "3.8.0",
+  "model_tree_sha256": "c76f66236c59b15d4845365d5a2471d427317b9474dd1e8f68a9ef9165c54bab",
+  "script_sha256": "c31f6ae3d0f40b30d85b467a8a1623709a1af05d614aec85a651bb1724c13eb9"
+}

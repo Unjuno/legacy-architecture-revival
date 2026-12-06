@@ -1,0 +1,124 @@
+{
+  "HAILFINDER_requested": false,
+  "aggregate": {
+    "exact_target_duplicate_excess_count": 4,
+    "missing_input_or_target": 0,
+    "nonempty_input_target": 430,
+    "normalized_skeleton_types_with_frequency_ge_2": 29,
+    "probability_literals": 1270,
+    "rules": 405,
+    "scanner_supported": 424,
+    "scanner_unsupported": 6,
+    "target_length_bins_128_chars": {
+      "0": 151,
+      "128": 267,
+      "256": 12
+    },
+    "token_overlap_bins": {
+      "(.25,.5]": 185,
+      "(.5,1]": 175,
+      "(0,.25]": 56,
+      "0": 9,
+      "1": 5
+    },
+    "unique_exact_target_hashes": 426,
+    "unique_normalized_target_skeletons": 346
+  },
+  "interpretation": "A dependency-free syntactic inventory only; not a ProbLog parser or semantic validation.",
+  "json_problog_aligned_subnetworks": 8,
+  "metadata_git_blob_sha1": "0d568d0e7d92151994e374c2ffc55a6e6d3de55d",
+  "metadata_sha256": "19f9c3d23620f803f59d425f89f86c7a6875e84a8d1cf2a19831739b7f6d9818",
+  "model_fit_or_prediction": false,
+  "official_test_rows_requested": false,
+  "official_train_groups_requested": [
+    "ALARM",
+    "ASIA",
+    "CHILD",
+    "INSURANCE",
+    "MUNIN"
+  ],
+  "official_validation_rows_requested": false,
+  "payload_bytes": 462403,
+  "problog_block_text_digest_sha256": "1e5ee38c83f53f40f95f9102fc5368410127f062df07bf12cf361b04decad0f7",
+  "problog_payload_sha256_by_group": {
+    "ALARM": "ee42b08a9e07173a3b78a0277b98f968c19e3d46ca38bb4aca1caee888768a69",
+    "ASIA": "78a9dd59d87fb463f96b113001c0a4d14945e00a20eba41a30db879c4144bca6",
+    "CHILD": "84f7f2b9570771e487710b106dcfe26ab0d5cec19d5f664e4c3591b19c338079",
+    "INSURANCE": "64c9c9f39f4ea4eb2143394e328e25acb125166569b7f1c7ba134476c424211c",
+    "MUNIN": "25b0c3cbf268f9c5a5816c3d94ab1c7126b17e308d3585c7ec04d7c2914e02a2"
+  },
+  "protocol_sha256": "7cb6a015ca1357b026f03fe83bc22b36d8da29050738a6905bf0f4e146025fca",
+  "registered_commit": "96c2e91a087fb3ae7332f0a834fe8b5ab69da89a",
+  "reserved_groups": [
+    "DIABETES",
+    "HEPAR2"
+  ],
+  "reserved_groups_requested": false,
+  "retained_text_targets_or_example_ids": false,
+  "rows": 430,
+  "run": "R78 QUITE numeric-premise train schema audit",
+  "runner_sha256": "2d85b118b076c420698a4b94a288912738792c55c9244536e0718b5977e1355a",
+  "runtime": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "scanner_family_counts": {
+    "annotated_disjunction_fact": 20,
+    "conditional_annotated_disjunction": 265,
+    "conditional_probabilistic_fact": 134,
+    "probabilistic_fact": 5,
+    "unclassified_punctuation": 6
+  },
+  "selected_official_train_subnetworks": 8,
+  "source_commit": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+  "source_payload_sha256_by_group": {
+    "ALARM": "b514e54baac791221338f0bfb0a1e0af0ebe251cdff3bbdc024fa52658cba885",
+    "ASIA": "fb89bb32bd0aad6c65b66cb2e466d00ee0c272bbc62f2ef13bc02b4b10875cb8",
+    "CHILD": "7f23c4b943a6538961069766d9cd584e7c3453b9bc80a526c71631677c5a60bc",
+    "INSURANCE": "22f9456d949e7e74b3849f0e305764c6c5b1a8d5551b3278b22bf507431cca05",
+    "MUNIN": "b6065070d7263554ddabc20a85c6abb0ea924f3379e3075616e08e53499ddd3d"
+  },
+  "status": "PASS_SCHEMA_FEASIBILITY",
+  "subnetwork_profiles": {
+    "ALARM": {
+      "json_problog_count_aligned": 1,
+      "nonempty_input_target": 39,
+      "problog_blocks": 39,
+      "rows": 39,
+      "scanner_supported": 39,
+      "subnetworks": 1
+    },
+    "ASIA": {
+      "json_problog_count_aligned": 1,
+      "nonempty_input_target": 18,
+      "problog_blocks": 18,
+      "rows": 18,
+      "scanner_supported": 18,
+      "subnetworks": 1
+    },
+    "CHILD": {
+      "json_problog_count_aligned": 2,
+      "nonempty_input_target": 73,
+      "problog_blocks": 73,
+      "rows": 73,
+      "scanner_supported": 67,
+      "subnetworks": 2
+    },
+    "INSURANCE": {
+      "json_problog_count_aligned": 3,
+      "nonempty_input_target": 286,
+      "problog_blocks": 286,
+      "rows": 286,
+      "scanner_supported": 286,
+      "subnetworks": 3
+    },
+    "MUNIN": {
+      "json_problog_count_aligned": 1,
+      "nonempty_input_target": 14,
+      "problog_blocks": 14,
+      "rows": 14,
+      "scanner_supported": 14,
+      "subnetworks": 1
+    }
+  }
+}

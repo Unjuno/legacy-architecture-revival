@@ -1,0 +1,18 @@
+{
+  "study_id": "R65",
+  "version": 3,
+  "state_at_archive": "DATA_AUDIT_PASS_TEACHER_NOT_RUN",
+  "preregistration_commit": "d4f6e72",
+  "data_generated_from_source_commit": "d4f6e72",
+  "config": "experiments/r65_neural_to_rule/configuration_v3.json",
+  "config_sha256": "50675275b0ae777327efe983b631a046a23a639d5d291e56988a12342a8a51e3",
+  "generator": "experiments/r65_neural_to_rule/generate_data_v3.py",
+  "generator_sha256": "bb81b8bd3119015923b45f33197986b80c658a377be69720cbd0cc1e3df35bee",
+  "auditor": "scripts/verify_r65_data_v3.py",
+  "auditor_sha256": "c6c7ca600dbd1e0d0d6cfb1084b1a0660f0386d82d787412eb7c944c867993f8",
+  "model": "experiments/r65_neural_to_rule/model_v3.py",
+  "trainer": "experiments/r65_neural_to_rule/train_teacher_v3.py",
+  "runtime": {"device": "CPU", "threads": 1, "peak_rss": "NOT_MEASURED", "energy": "NOT_MEASURED"},
+  "confirmation_generated": false,
+  "oracle_loaded_by_teacher": false
+}

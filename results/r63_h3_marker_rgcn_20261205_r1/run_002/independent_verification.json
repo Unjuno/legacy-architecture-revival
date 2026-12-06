@@ -1,0 +1,38 @@
+{
+  "confirmation_accuracy": {
+    "M": 1.0,
+    "N:11": 1.0,
+    "N:23": 1.0,
+    "N:37": 1.0
+  },
+  "confirmation_sha256": "7d9916ac375aabc4683b8cdf529ed7c3442cec8450c43b6087d7075b4d0ae44f",
+  "errors": 0,
+  "first_errors": [],
+  "gate_query_accuracy": {
+    "11": 1.0,
+    "23": 1.0,
+    "37": 1.0
+  },
+  "paired_delta": {
+    "ci95_percentile": [
+      0.0,
+      0.0
+    ],
+    "mean_delta": 0.0
+  },
+  "rows_replayed": 4800,
+  "speed_ratio": {
+    "ci95_percentile": [
+      14.911296734485326,
+      15.150081464629539
+    ],
+    "ratio": 15.029033216288617
+  },
+  "status": "PASS",
+  "timing_workers": 28,
+  "train_sha256": "056f0981de9c74792155abf47020761015b8acf2e9109a97c41c697adfcbd777",
+  "worker_peak_rss_kib": {
+    "M": 636924,
+    "N": 636924
+  }
+}

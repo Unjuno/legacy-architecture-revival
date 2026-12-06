@@ -1,0 +1,56 @@
+{
+  "protocol": "R15 source-bounded SHRUTI transition qualification",
+  "protocol_path": "research/R15_SHRUTI_SOURCE_BOUNDED_TRACE_PLAN.md",
+  "assertions_path": "research/R15_SOURCE_ASSERTIONS.md",
+  "manifest_version": 1,
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "source": {
+    "citation": "Mani & Shastri (1992), Multiple Instantiation of Predicates in a Connectionist Rule-Based Reasoner, MS-CIS-92-05 / LINC Lab 212",
+    "record": "https://repository.upenn.edu/cis_reports/376",
+    "pdf": "https://repository.upenn.edu/bitstreams/0b768910-4a92-43de-91f6-9ce9a88a7a2c/download",
+    "sha256": "4dcd57e057a198cd3833c99f0e4f8e1f45664a75bd3cbf3caaed9a5b0fa29613"
+  },
+  "parameters": {
+    "tau_ticks": 12,
+    "omega_ticks": 3,
+    "k_ensembles": 3,
+    "pulse_interval": "half-open [start, start + omega_ticks)",
+    "time_resolution": "one integer tick; project-defined",
+    "phase_convention": "pulse phase is start_tick modulo tau_ticks; project-defined",
+    "and_conjunction_rule": "joint input must remain continuously active for tau_ticks",
+    "and_output_train_period": "UNCERTAIN_SOURCE_TAU_SQUARED_LITERAL; not scored",
+    "or_rule": "any activating input enables output; exact pulse waveform not scored",
+    "inhibition": "suppress target pulse iff inhibitor interval overlaps it; exact-boundary overlap excluded",
+    "event_ties": "not scored; no universal tie-break assumed",
+    "switch_priority": "increasing ensemble index",
+    "duplicate_rule": "equal ordered tuple routes to its existing bank",
+    "overflow_rule": "fresh unique tuple ignored once k banks allocated"
+  },
+  "cases": [
+    {"id":"SA01-A", "assertion":"SA-01", "input_start":0, "expected_phase":0, "expected_width":3, "expected_period":12},
+    {"id":"SA01-B", "assertion":"SA-01", "input_start":5, "expected_phase":5, "expected_width":3, "expected_period":12},
+    {"id":"SA02-short", "assertion":"SA-02", "joint_intervals":[[0,11]], "expected_emit":false},
+    {"id":"SA02-full", "assertion":"SA-02", "joint_intervals":[[0,12]], "expected_emit":true},
+    {"id":"SA02-interrupted", "assertion":"SA-02", "joint_intervals":[[0,7],[8,20]], "expected_emit":false},
+    {"id":"SA03-any-first", "assertion":"SA-03", "active_input_offsets":[4], "expected_emit":true},
+    {"id":"SA03-any-second", "assertion":"SA-03", "active_input_offsets":[2,9], "expected_emit":true},
+    {"id":"SA04-overlap", "assertion":"SA-04", "target_interval":[3,6], "inhibitor_interval":[4,5], "expected_blocked":true},
+    {"id":"SA04-disjoint", "assertion":"SA-04", "target_interval":[3,6], "inhibitor_interval":[7,8], "expected_blocked":false},
+    {"id":"SA05-disabled", "assertion":"SA-05", "enabled_ensembles":[1], "target_ensemble":2, "expected_select":false},
+    {"id":"SA06-match", "assertion":"SA-06", "candidate_phases":[2,5], "selected_phase":2, "expected_survivors":[2]},
+    {"id":"SA06-mismatch", "assertion":"SA-06", "candidate_phases":[3,7], "selected_phase":1, "expected_survivors":[]},
+    {"id":"SA07-all-bound", "assertion":"SA-07", "input_bindings":[["a","b"]], "expected_selector_indices":[1,2]},
+    {"id":"SA07-first-unbound", "assertion":"SA-07", "input_bindings":[[null,"b"]], "expected_selector_indices":[]},
+    {"id":"SA07-mixed-first", "assertion":"SA-07", "input_bindings":[[null,"b"],["a","c"]], "expected_selector_indices":[1,2]},
+    {"id":"SA08-next-ensemble", "assertion":"SA-08", "completed_ensemble":1, "expected_enabled_ensemble":2},
+    {"id":"SA09-duplicate", "assertion":"SA-09", "allocated":[["A","B"]], "incoming":["A","B"], "expected_route":1},
+    {"id":"SA10-priority", "assertion":"SA-10", "incoming":[["A","B"],["C","D"],["E","F"],["G","H"]], "k":3, "expected_allocations":[[1,["A","B"]],[2,["C","D"]],[3,["E","F"]]], "expected_overflow":[["G","H"]]},
+    {"id":"SA11-duplicate-after-allocation", "assertion":"SA-11", "allocated":[["A","B"],["C","D"]], "incoming":["C","D"], "expected_route":2}
+  ],
+  "unscored": [
+    {"id":"SA02-output-period", "reason":"source prints tau-and output pulse period as tau squared; intended operational interpretation not resolved"},
+    {"id":"SA12-raster-node-states", "reason":"Appendix B low-resolution symbol map does not uniquely yield exact node activation labels"},
+    {"id":"boundary-pulse-ties", "reason":"source does not establish a universal exact-boundary event tie convention"}
+  ],
+  "claims_excluded": ["biological timing calibration", "full Appendix B simulation reproduction", "CM-5 reproduction", "runtime advantage", "H1", "H2", "H3", "historical failure causation"]
+}

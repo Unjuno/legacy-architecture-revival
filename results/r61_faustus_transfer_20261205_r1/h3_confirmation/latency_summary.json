@@ -1,0 +1,17 @@
+{
+  "classical": {
+    "mean_latency_us": 2.2705391666666666,
+    "median_latency_us": 1.923,
+    "p95_latency_us": 3.345,
+    "samples": 12000,
+    "single_worker_batch_one_throughput_qps": 440424.025571019
+  },
+  "interpretation": "Descriptive reciprocal mean batch-one latency; excludes process startup and input file parsing. H3 gate remains based on paired cluster-bootstrap latency ratio in analysis.json.",
+  "rgcn": {
+    "mean_latency_us": 381.66848419444443,
+    "median_latency_us": 373.781,
+    "p95_latency_us": 476.7779499999999,
+    "samples": 36000,
+    "single_worker_batch_one_throughput_qps": 2620.0748592344894
+  }
+}

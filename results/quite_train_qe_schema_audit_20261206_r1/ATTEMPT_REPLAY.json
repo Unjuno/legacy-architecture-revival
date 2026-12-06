@@ -1,0 +1,7 @@
+{
+  "status": "PASS_EXACT_REPLAY",
+  "registered_commit": "1fea5084f4b2649602f20fccd6756d236e9e8a71",
+  "replay_profile_saved_to": "/tmp/r79_profile_replay.json",
+  "comparison": "Every profile field except registered_commit matched the archived run, including all source file hashes and aggregate counts.",
+  "replay_profile_sha256": "c6155304599de7e2681bc991f41c48160c11312bcde2994976a70909f53e4c21"
+}

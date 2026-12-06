@@ -1,0 +1,22 @@
+{
+  "status": "INVALID_RUN_PRESERVED",
+  "audit_attempt": "FAILED_A_PROTOTYPE_MISMATCH",
+  "root_cause": "fit_dev.py placed span-closing markers at the token's exclusive end index before that token, rather than after the final included token. The independent reconstruction used the registered half-open [start,end) spans and did not reproduce lexical HDC prototype A.",
+  "impact": "All R1 fitted representations, model predictions, dev metrics, adequacy gates, threshold choices and primary-arm selection are invalid and excluded from H1/H2/H3 decisions. Do not select a model or change a threshold using these values.",
+  "preserved_runner_sha256": "06e3feeed9796e1adbba078a0e95c7016cd6a39272656f3deade26b34e45cad6",
+  "independent_verifier_sha256": "9d76fa814dae1f6f0231040f852e0ca258dd937ace733971082d53bdb047e90e",
+  "source_manifest_snapshot_sha256": "978195ec6b3b397b307e598a488080196b0efba0fdc202655942abc2675d01b5",
+  "source_manifest_snapshot_commit": "65250bd",
+  "dev_result_sha256": "f9d43e5741337d83357109172cfa2101512e3f77e10da10127cc1a169ee841a0",
+  "model_archive_sha256": "283702815ff8a55e622ecd3e65a6e8a28810eb1ff75115f9fce8e2660f8fae5f",
+  "student_artifact_sha256": "b439ecb6fa5fc1f99dec3dc507a6ef1b8b08e14b1f47ac229aee457141b0ef0b",
+  "training_wall_seconds": 2885.11404542299,
+  "independent_audit_elapsed_seconds_approximate": 2160,
+  "access_boundary": {
+    "train_opened": true,
+    "dev_opened": true,
+    "test_parsed_or_scored": false,
+    "dev_reusable_for_selection": false
+  },
+  "next_action": "Preserve R1 unchanged. Register and commit a corrected train-only H1 runner and independent verifier. Do not reuse dev for model selection; reserve the public test for the fixed H1 A/B comparison only after corrected train audit passes."
+}

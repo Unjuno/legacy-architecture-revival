@@ -1,0 +1,7 @@
+{
+  "study_id": "R67",
+  "attempt": 1,
+  "status": "ADJUDICATOR_ABORTED_BEFORE_GATE_STATUS",
+  "failure": "The frozen per-program adjudicator attempted to read timing from metrics.per_seed[seed].timing; the evaluator stores timing in metrics.timing[seed]. The memory audit completed PASS, but no per-program adjudication was written.",
+  "action": "Correct the adjudicator's timing lookup only, preserve this attempt, commit the correction before rerunning frozen adjudication."
+}

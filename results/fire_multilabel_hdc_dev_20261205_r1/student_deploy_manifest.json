@@ -1,0 +1,8 @@
+{
+  "artifact_bytes": 56033,
+  "artifact_sha256": "b439ecb6fa5fc1f99dec3dc507a6ef1b8b08e14b1f47ac229aee457141b0ef0b",
+  "dimension": 2048,
+  "feature": "deterministic hashed lexical n-gram bipolar vector",
+  "method": "A_lexical_hdc",
+  "runtime_attention": false
+}

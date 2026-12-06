@@ -1,0 +1,35 @@
+{
+  "audit": "PASS",
+  "errors": [],
+  "independent_summary": {
+    "all_skeletons_map_to_one_official_template_id": true,
+    "class_count_by_distinct_exact_query_groups": {
+      "1": 44,
+      "2": 31,
+      "3": 369
+    },
+    "classes_with_two_or_more_query_groups": 400,
+    "duplicate_nl_groups": 2,
+    "duplicate_nl_groups_cross_query_values": 0,
+    "duplicate_nl_groups_cross_skeleton": 0,
+    "official_template_ids_mapping_to_multiple_schema_preserving_skeletons": 85,
+    "output_skeleton_classes": 444,
+    "rows": 2905,
+    "rows_by_class_support": {
+      "1": 3,
+      "2": 24,
+      "3": 17,
+      "4": 13,
+      "5": 37,
+      "6": 69,
+      "7": 139,
+      "8": 99,
+      "9": 43
+    },
+    "rows_covered_by_groupable_classes": 2803,
+    "rows_excluded_from_grouped_holdout_if_requiring_seen_class": 102,
+    "skeletons_mapping_to_multiple_official_template_ids": 0
+  },
+  "profile_summary_matches": true,
+  "test_or_graph_accessed": false
+}

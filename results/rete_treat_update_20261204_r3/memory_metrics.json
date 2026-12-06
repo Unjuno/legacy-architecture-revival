@@ -1,0 +1,107 @@
+[
+  {
+    "max_serialized_state_bytes": 10712,
+    "method": "rete_style",
+    "platform": "Linux ru_maxrss KiB",
+    "process_peak_rss_kib": 14848,
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 6222,
+    "method": "treat_style",
+    "platform": "Linux ru_maxrss KiB",
+    "process_peak_rss_kib": 14720,
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 5002,
+    "method": "indexed_recompute",
+    "platform": "Linux ru_maxrss KiB",
+    "process_peak_rss_kib": 14720,
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 10256,
+    "method": "rete_style",
+    "platform": "Linux ru_maxrss KiB",
+    "process_peak_rss_kib": 14848,
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 6043,
+    "method": "treat_style",
+    "platform": "Linux ru_maxrss KiB",
+    "process_peak_rss_kib": 14720,
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 4995,
+    "method": "indexed_recompute",
+    "platform": "Linux ru_maxrss KiB",
+    "process_peak_rss_kib": 14720,
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 10780,
+    "method": "rete_style",
+    "platform": "Linux ru_maxrss KiB",
+    "process_peak_rss_kib": 14848,
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 6261,
+    "method": "treat_style",
+    "platform": "Linux ru_maxrss KiB",
+    "process_peak_rss_kib": 14720,
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 4987,
+    "method": "indexed_recompute",
+    "platform": "Linux ru_maxrss KiB",
+    "process_peak_rss_kib": 14720,
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 10698,
+    "method": "rete_style",
+    "platform": "Linux ru_maxrss KiB",
+    "process_peak_rss_kib": 14848,
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 6181,
+    "method": "treat_style",
+    "platform": "Linux ru_maxrss KiB",
+    "process_peak_rss_kib": 14720,
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 5016,
+    "method": "indexed_recompute",
+    "platform": "Linux ru_maxrss KiB",
+    "process_peak_rss_kib": 14720,
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 11231,
+    "method": "rete_style",
+    "platform": "Linux ru_maxrss KiB",
+    "process_peak_rss_kib": 14848,
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 6394,
+    "method": "treat_style",
+    "platform": "Linux ru_maxrss KiB",
+    "process_peak_rss_kib": 14720,
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 4983,
+    "method": "indexed_recompute",
+    "platform": "Linux ru_maxrss KiB",
+    "process_peak_rss_kib": 14720,
+    "seed": 59
+  }
+]

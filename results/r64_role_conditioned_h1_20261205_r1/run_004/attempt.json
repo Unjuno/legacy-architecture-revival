@@ -1,0 +1,9 @@
+{
+  "attempt": "run_004",
+  "status": "INTERRUPTED_NO_SCORE",
+  "date_utc": "2026-12-05",
+  "observed_artifacts": "All model artifacts were fitted and saved. Evaluation failed before predictions, metrics, or run metadata were emitted.",
+  "cause": "Confirmed runner bug in eval_method: predictions are a flattened per-fact list, but the function zipped one prediction item per cluster and treated each dictionary as the cluster's fact list. This raised TypeError: string indices must be integers, not 'str'.",
+  "interpretation": "No R64 score exists from this attempt. Retain artifacts and log as provenance only.",
+  "next_action": "Slice the flattened prediction list by each row's fact count, then continue under a new attempt ID."
+}

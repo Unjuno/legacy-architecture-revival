@@ -1,0 +1,11 @@
+Command: /tmp/r65env/bin/python scripts/evaluate_r66_scale.py --data results/r66_r65_transfer_scale_20261206_r1/data/scale.jsonl --output results/r66_r65_transfer_scale_20261206_r1/evaluation/metrics.json
+
+Observed failure before model loading or prediction:
+Traceback (most recent call last):
+  File "scripts/evaluate_r66_scale.py", line 49, in <module>
+    if __name__=='__main__':main()
+  File "scripts/evaluate_r66_scale.py", line 17, in main
+    oracle=json.loads(Path(a.data).parent/'oracle_rule_table.json').read_text()
+TypeError: the JSON object must be str, bytes or bytearray, not PosixPath
+
+No metrics or predictions were produced. The audited data remain unchanged.

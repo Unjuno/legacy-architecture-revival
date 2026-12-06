@@ -1,0 +1,17 @@
+{
+  "bootstrap_sha256": "d65e4be13317d29cf0f9d920d0bb0eb67b8ee61ff90fb8832310b4bada38d80b",
+  "data_sha256": "02e00ef34e2462d27368c6f62f636c060f6da9af439e1794b6f922eb51a760af",
+  "error_count": 0,
+  "first_errors": [],
+  "metrics_sha256": "3d3584acd935afeba8af7d705c100b5ec9c3ecfba3b407e229dd8ae00e72b84c",
+  "prediction_rows": 921600,
+  "predictions_sha256": {
+    "route_predictions_seed41.jsonl": "0679f05d0ddb9b77b1f2c843869075f2aa53ee5b0d4991eb5ca14c2f39e672a1",
+    "route_predictions_seed53.jsonl": "2b793280bed7ffd3b0bfdc1e6c33c6b115cfd92e76812e6adbd43f648b7a36e4",
+    "route_predictions_seed67.jsonl": "3b0780c371b26feaa30f2a50e673761719f41dbf57c9ae649f264ce81ba8b49b"
+  },
+  "program_seed": 6761,
+  "query_count": 256,
+  "status": "PASS",
+  "study_id": "R69"
+}

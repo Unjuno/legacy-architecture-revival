@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/legacy-architecture-revival/experiments/hdc_digits/hdc_revival.py",
+    "--out",
+    "/workspace/legacy-architecture-revival/results/hdc_digits_reproduction_20261204/run_02",
+    "--seeds",
+    "11",
+    "22",
+    "33"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 42.61588212700008,
+  "child_peak_rss_kib": 430324,
+  "platform": "linux",
+  "ru_maxrss_units": "KiB on Linux"
+}

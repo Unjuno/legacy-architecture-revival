@@ -1,0 +1,17 @@
+{
+  "attempt": 1,
+  "data_modified": false,
+  "failure": "Verifier compared each stratum-level 100-cluster accuracy vector inside the per-cluster loop; broadcast shape error stopped before independent audit report was written.",
+  "model_metrics_generated": true,
+  "next_action": "Freeze a narrow verifier indentation correction; rerun independent audit and bootstrap replay on the exact same immutable score outputs.",
+  "performance_values_inspected": false,
+  "score_artifacts_modified": false,
+  "scored_artifacts_sha256": {
+    "metrics.json": "05381be27555d49d640c786524ec50fd5e968721c3bbe826208e594f26db17e4",
+    "paired_bootstrap.json": "2226d99c414e23f7085de2a15452f3a646ae4ecc49a489a9f55afe8d3019bcb5",
+    "predictions.jsonl": "d94f0fbca2e17e11b6f45613bf7c56b7f683902d0be197b304e8957c0e24f4de"
+  },
+  "status": "AUDIT_ABORTED_IMPLEMENTATION_ERROR",
+  "study_id": "R66b",
+  "verifier_source_sha256": "744c890143b7edff7ac14824e9948516f20909c6e5250eb5598d8eb843e3d926"
+}

@@ -1,0 +1,70 @@
+{
+  "errors": [],
+  "overall_goal_status": "ACTIVE",
+  "overall_scope": "one of three independently sampled synthetic balanced one-step programs",
+  "per_seed": {
+    "41": {
+      "ci95_pp": [
+        -0.026041666666666668,
+        -0.002604166666666667
+      ],
+      "paired_ci_pass": true,
+      "point_retention_pass": true,
+      "rss_pass": true,
+      "size_pass": true,
+      "student_accuracy": 1.0,
+      "student_peak_rss_kib": 47616,
+      "table_bytes": 498,
+      "teacher_accuracy": 0.9998697916666667,
+      "teacher_accuracy_pass": true,
+      "teacher_checkpoint_bytes": 176823,
+      "teacher_minus_student_pp": -0.013020833333333334,
+      "teacher_peak_rss_kib": 213148,
+      "throughput_pass": true,
+      "throughput_ratio_student_over_teacher": 10.551982867501636
+    },
+    "53": {
+      "ci95_pp": [
+        -0.09375,
+        -0.04166666666666667
+      ],
+      "paired_ci_pass": true,
+      "point_retention_pass": true,
+      "rss_pass": true,
+      "size_pass": true,
+      "student_accuracy": 1.0,
+      "student_peak_rss_kib": 47616,
+      "table_bytes": 498,
+      "teacher_accuracy": 0.9993229166666666,
+      "teacher_accuracy_pass": true,
+      "teacher_checkpoint_bytes": 176823,
+      "teacher_minus_student_pp": -0.06770833333333334,
+      "teacher_peak_rss_kib": 213248,
+      "throughput_pass": true,
+      "throughput_ratio_student_over_teacher": 10.37168055096775
+    },
+    "67": {
+      "ci95_pp": [
+        -0.14583333333333334,
+        -0.08072916666666667
+      ],
+      "paired_ci_pass": true,
+      "point_retention_pass": true,
+      "rss_pass": true,
+      "size_pass": true,
+      "student_accuracy": 1.0,
+      "student_peak_rss_kib": 47616,
+      "table_bytes": 498,
+      "teacher_accuracy": 0.9988802083333334,
+      "teacher_accuracy_pass": true,
+      "teacher_checkpoint_bytes": 176823,
+      "teacher_minus_student_pp": -0.11197916666666667,
+      "teacher_peak_rss_kib": 213232,
+      "throughput_pass": true,
+      "throughput_ratio_student_over_teacher": 10.648166955254396
+    }
+  },
+  "program_seed": 6689,
+  "status": "PASS",
+  "study_id": "R67"
+}

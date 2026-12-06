@@ -1,0 +1,42 @@
+{
+  "generator_sha256": "e2e821480d6df0056b8328b3b300dbd8dc638022d6133b8669f9e2a0548af1c4",
+  "protocol": "R18 MiniLM relation representation feasibility/H1",
+  "relation_labels": [
+    "parent_of",
+    "part_of",
+    "located_in",
+    "works_for"
+  ],
+  "split_files": {
+    "test.jsonl": {
+      "bytes": 1463508,
+      "sha256": "9d324d1d59e0b029d9b3c26563681bec0ec6e9c8c2d555510836944c7a80ee24",
+      "stories": 1000
+    },
+    "train.jsonl": {
+      "bytes": 5840449,
+      "sha256": "ee160870d252597e21bc2a3358beed33e0a4855379956dc80276f208330ea035",
+      "stories": 4000
+    },
+    "validation.jsonl": {
+      "bytes": 306965,
+      "sha256": "b22d14ec5ba6978a07a9823e584f41f40e488c96ab9bb3cae155694be8e5fb7a",
+      "stories": 200
+    }
+  },
+  "template_manifest": "experiments/r18_minilm_h1/template_manifest_v1.json",
+  "template_manifest_sha256": "4dd98fd07e861da051758975e51fadbca195e9e8bbe04ebac70f7d8a7ca33a56",
+  "test_cluster_seeds": [
+    20261210,
+    20261211,
+    20261212,
+    20261213,
+    20261214,
+    20261215,
+    20261216,
+    20261217,
+    20261218,
+    20261219
+  ],
+  "test_evaluation_status": "SEALED_NOT_SCORED_BY_GENERATOR"
+}

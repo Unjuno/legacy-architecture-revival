@@ -1,0 +1,33 @@
+{
+  "batch_size": 32,
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 20261205,
+  "confirmation_scored": true,
+  "confirmation_sha256": "5496d223cba3416c80513f17ed517521a98c06227e33cd759b377b2017db295f",
+  "confirmation_stories": 2000,
+  "data_manifest_sha256": "8b1545060935e5ad051a5aa8f7febef202169195af6edbcba0666da995fc618d",
+  "encoder_forward_seconds": 287.0707773750046,
+  "encoder_total_seconds": 287.9780996650006,
+  "exact_cue_answer_accuracy": 0.51325,
+  "fact_predictions_sha256": "90f22d4526ef5846b5ee090268872d2ac15b8c29078a05305615d667595ec459",
+  "facts": 11975,
+  "gain_B_minus_A": 0.48125000000000007,
+  "gain_cluster_bootstrap_95ci": [
+    0.47750000000000015,
+    0.4849999999999999
+  ],
+  "gate_sha256": "25f3052b0701e78facf770eb27f8262a99d45320599a2d088d997210e121ee66",
+  "h1_pass": true,
+  "oracle_answer_accuracy": 1.0,
+  "provider": "ONNXRuntime CPUExecutionProvider",
+  "queries": 4000,
+  "query_predictions_sha256": "af3c2f6c7850b33336c855b065d110ef78aed7a67176267bfc7ab5d37c686912",
+  "raw_text_saved": false,
+  "registered_commit": "e5d110bb933567409ac212f9fe6d999405cdf642",
+  "scorer_sha256": "ad0d2935db714ce9f2c8c6dfb14026565427442055ac6d3aea75c8dddc0968e5",
+  "status": "R61_H1_CONFIRMATION",
+  "teacher_answer_accuracy": 0.9945,
+  "teacher_model_artifacts_sha256": "ec578f13bc202a9697f53b5bbf3fbd34510a0f4b18b5f2290ef6f6ce2328aa86",
+  "threads": 1,
+  "tokenization_seconds": 0.7685436139972808
+}

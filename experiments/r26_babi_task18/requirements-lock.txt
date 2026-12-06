@@ -1,0 +1,4 @@
+# CPU runtime used by the registered R26 R-GCN adequacy screen.
+# Python 3.12.14
+torch==2.6.0+cpu
+numpy==2.5.5

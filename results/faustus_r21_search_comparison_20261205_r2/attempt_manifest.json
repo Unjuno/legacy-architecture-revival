@@ -1,0 +1,17 @@
+{
+  "protocol": "research/R21_FAUSTUS_SEARCH_COMPARATOR_PLAN.md",
+  "status": "INCOMPLETE_BUDGET_STOP_NO_TIMING_DECISION",
+  "completed_instances": 9,
+  "planned_instances": 100,
+  "seed_clusters_seen": [
+    101
+  ],
+  "outputs_audited": "see verification.json",
+  "runtime_environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64"
+  },
+  "code_sha256": "6047fb4307813644c1f4a68013a38d2eabb8bd80a9b6154f46276c2505ef2391",
+  "note": "Runner was interrupted after 9 complete instances because candidate signature generation expanded up to 2,596,368 proposals per instance and no-progress time exceeded the available budget. No timing inference is made. The nine partial measurements are not confirmatory and are excluded from any later R21 variant."
+}

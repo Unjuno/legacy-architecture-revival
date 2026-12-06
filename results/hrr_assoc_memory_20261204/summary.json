@@ -1,0 +1,29 @@
+{
+  "status": "NOT_RUN",
+  "reason": "validation-selected MLP baseline below 95% or exact dictionary below 100% on the primary 16-fact condition; confirmatory test split was not generated or scored",
+  "mlp_selected_hidden": 256,
+  "mlp_validation_accuracy_by_hidden": {
+    "64": 0.4919298245614035,
+    "128": 0.601421052631579,
+    "256": 0.6791228070175439
+  },
+  "mlp_validation_accuracy_16facts_by_hidden": {
+    "64": 0.27266666666666667,
+    "128": 0.359,
+    "256": 0.4683333333333333
+  },
+  "exact_dict_validation_accuracy_16facts": 1.0,
+  "train_episodes": 12000,
+  "validation_episodes": 6000,
+  "test_generated": false,
+  "protocol_commit": "d164b73758696693a1e3466db548e0ffe9873143",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "threads": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "attempt": "r63_train_feasibility_20261205_r2",
+  "note": "Additive correction after review. Entity-ID ordering is not semantic edge direction and is not a valid direction-balance measure. The prior audit's direction_counts are descriptive only and cannot support an orientation claim.",
+  "fact_relation_counts": {
+    "assigned_to": 20000,
+    "contains": 20000,
+    "derived_from": 12000,
+    "precedes": 20000
+  },
+  "rule_role_counts": {
+    "assigned_to": {"body": 16000, "head": 0, "distractor": 4000},
+    "contains": {"body": 16000, "head": 4000, "distractor": 0},
+    "derived_from": {"body": 0, "head": 8000, "distractor": 4000},
+    "precedes": {"body": 16000, "head": 0, "distractor": 4000}
+  },
+  "decision": "FAIL_PREFLIGHT: relation role is confounded with rule schema; semantic orientation coverage is NOT_MEASURED"
+}

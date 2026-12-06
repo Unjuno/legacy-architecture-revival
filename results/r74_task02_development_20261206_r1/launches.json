@@ -1,0 +1,83 @@
+[
+  {
+    "command": [
+      "/tmp/r40b-venv/bin/python",
+      "/workspace/legacy-architecture-revival/scripts/run_r74_task02_worker.py",
+      "--method",
+      "D",
+      "--output",
+      "/workspace/legacy-architecture-revival/results/r74_task02_development_20261206_r1/D"
+    ],
+    "label": "D",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "{\"accuracy\": 1.0, \"method\": \"D\", \"missing_item_states\": 0, \"peak_rss_bytes\": 154578944, \"queries\": 100, \"seed\": null, \"unparsed_facts\": 0}\n",
+    "wall_seconds": 3.9327930819999892
+  },
+  {
+    "command": [
+      "/tmp/r40b-venv/bin/python",
+      "/workspace/legacy-architecture-revival/scripts/run_r74_task02_worker.py",
+      "--method",
+      "C",
+      "--output",
+      "/workspace/legacy-architecture-revival/results/r74_task02_development_20261206_r1/C_seed4101",
+      "--seed",
+      "4101"
+    ],
+    "label": "C_seed4101",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "{\"accuracy\": 1.0, \"method\": \"C\", \"missing_item_states\": 0, \"peak_rss_bytes\": 122511360, \"queries\": 100, \"seed\": 4101, \"unparsed_facts\": 0}\n",
+    "wall_seconds": 1.9126794429976144
+  },
+  {
+    "command": [
+      "/tmp/r40b-venv/bin/python",
+      "/workspace/legacy-architecture-revival/scripts/run_r74_task02_worker.py",
+      "--method",
+      "A",
+      "--output",
+      "/workspace/legacy-architecture-revival/results/r74_task02_development_20261206_r1/A"
+    ],
+    "label": "A",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "{\"accuracy\": 1.0, \"method\": \"A\", \"missing_item_states\": 0, \"peak_rss_bytes\": 48062464, \"queries\": 100, \"seed\": null, \"unparsed_facts\": 0}\n",
+    "wall_seconds": 0.44126400600362103
+  },
+  {
+    "command": [
+      "/tmp/r40b-venv/bin/python",
+      "/workspace/legacy-architecture-revival/scripts/run_r74_task02_worker.py",
+      "--method",
+      "C",
+      "--output",
+      "/workspace/legacy-architecture-revival/results/r74_task02_development_20261206_r1/C_seed4102",
+      "--seed",
+      "4102"
+    ],
+    "label": "C_seed4102",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "{\"accuracy\": 1.0, \"method\": \"C\", \"missing_item_states\": 0, \"peak_rss_bytes\": 122724352, \"queries\": 100, \"seed\": 4102, \"unparsed_facts\": 0}\n",
+    "wall_seconds": 1.548712659998273
+  },
+  {
+    "command": [
+      "/tmp/r40b-venv/bin/python",
+      "/workspace/legacy-architecture-revival/scripts/run_r74_task02_worker.py",
+      "--method",
+      "C",
+      "--output",
+      "/workspace/legacy-architecture-revival/results/r74_task02_development_20261206_r1/C_seed4103",
+      "--seed",
+      "4103"
+    ],
+    "label": "C_seed4103",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "{\"accuracy\": 1.0, \"method\": \"C\", \"missing_item_states\": 0, \"peak_rss_bytes\": 122769408, \"queries\": 100, \"seed\": 4103, \"unparsed_facts\": 0}\n",
+    "wall_seconds": 1.5441480130029959
+  }
+]
