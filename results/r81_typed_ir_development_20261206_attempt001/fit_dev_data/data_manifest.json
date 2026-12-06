@@ -1,0 +1,290 @@
+{
+  "builder_sha256": "b747158ec3bd1a18ab5e5c82269193b16ff61e57c2652f2e525b8ff125717490",
+  "common_sha256": "28911158b4d36fb699c57040f851b12bc26b4b6fe920bd15ccaf34ec98244bc8",
+  "confirmation_created": false,
+  "confirmation_scored": false,
+  "data_auditor_sha256": "05569e22768f136b042f36ca808c2c688af5c9817aeac8d5afd98e34e1a37dc2",
+  "development_finalizer_sha256": "d1a09acad9e6f501046a761d19233d93607af79ae32349e4c678b7e3eef40a90",
+  "development_network_seeds": [
+    2200,
+    2201,
+    2202,
+    2203
+  ],
+  "development_qe_factorial_cells": {
+    "heldout_development|heldout_development": 200,
+    "heldout_development|seen_fit": 200,
+    "seen_fit|heldout_development": 200,
+    "seen_fit|seen_fit": 200
+  },
+  "files": {
+    "development.jsonl": {
+      "bytes": 1335303,
+      "rows": 827,
+      "sha256": "5a9da4db077d0b2d4d50577f7868847f78fa8210bfb2f33adb9243e09f7ec6b9"
+    },
+    "development_oracle.jsonl": {
+      "bytes": 511058,
+      "rows": 800,
+      "sha256": "da80b92978412e0e4a56f612c0314c99520fa9b87d21b6ce142222caa0eaba7d"
+    },
+    "train.jsonl": {
+      "bytes": 2590312,
+      "rows": 2483,
+      "sha256": "466d6b18406de12f3378657b69b168316b62b1da41a6dad8ea1c7c0152645d18"
+    }
+  },
+  "fit_network_seeds": [
+    1100,
+    1101,
+    1102,
+    1103,
+    1104,
+    1105,
+    1106,
+    1107,
+    1108,
+    1109,
+    1110,
+    1111
+  ],
+  "independent_verifier_sha256": "4c3ba199677511b7a82e4f5495eccf255d9895a2743aa3b96f71ca4ebee1f8e1",
+  "networks": [
+    {
+      "alias_names": [
+        "copper",
+        "maple",
+        "meadow",
+        "comet"
+      ],
+      "cpt_rows": 6,
+      "network_id": "bn1100",
+      "network_seed": 1100,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "amber",
+        "birch",
+        "summit",
+        "meteor"
+      ],
+      "cpt_rows": 7,
+      "network_id": "bn1101",
+      "network_seed": 1101,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "amber",
+        "maple",
+        "valley",
+        "rocket"
+      ],
+      "cpt_rows": 6,
+      "network_id": "bn1102",
+      "network_seed": 1102,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "indigo",
+        "birch",
+        "valley",
+        "meteor"
+      ],
+      "cpt_rows": 9,
+      "network_id": "bn1103",
+      "network_seed": 1103,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "amber",
+        "willow",
+        "summit",
+        "comet"
+      ],
+      "cpt_rows": 6,
+      "network_id": "bn1104",
+      "network_seed": 1104,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "copper",
+        "cedar",
+        "summit",
+        "comet"
+      ],
+      "cpt_rows": 6,
+      "network_id": "bn1105",
+      "network_seed": 1105,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "indigo",
+        "birch",
+        "summit",
+        "comet"
+      ],
+      "cpt_rows": 5,
+      "network_id": "bn1106",
+      "network_seed": 1106,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "silver",
+        "birch",
+        "summit",
+        "meteor"
+      ],
+      "cpt_rows": 6,
+      "network_id": "bn1107",
+      "network_seed": 1107,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "silver",
+        "willow",
+        "valley",
+        "meteor"
+      ],
+      "cpt_rows": 9,
+      "network_id": "bn1108",
+      "network_seed": 1108,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "indigo",
+        "cedar",
+        "valley",
+        "comet"
+      ],
+      "cpt_rows": 8,
+      "network_id": "bn1109",
+      "network_seed": 1109,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "indigo",
+        "maple",
+        "harbor",
+        "comet"
+      ],
+      "cpt_rows": 11,
+      "network_id": "bn1110",
+      "network_seed": 1110,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "silver",
+        "maple",
+        "summit",
+        "meteor"
+      ],
+      "cpt_rows": 4,
+      "network_id": "bn1111",
+      "network_seed": 1111,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "copper",
+        "cypress",
+        "summit",
+        "lander"
+      ],
+      "cpt_rows": 8,
+      "network_id": "bn2200",
+      "network_seed": 2200,
+      "nodes": 4,
+      "qes": 200,
+      "split": "development"
+    },
+    {
+      "alias_names": [
+        "silver",
+        "aspen",
+        "valley",
+        "probe"
+      ],
+      "cpt_rows": 6,
+      "network_id": "bn2201",
+      "network_seed": 2201,
+      "nodes": 4,
+      "qes": 200,
+      "split": "development"
+    },
+    {
+      "alias_names": [
+        "amber",
+        "cypress",
+        "harbor",
+        "lander"
+      ],
+      "cpt_rows": 7,
+      "network_id": "bn2202",
+      "network_seed": 2202,
+      "nodes": 4,
+      "qes": 200,
+      "split": "development"
+    },
+    {
+      "alias_names": [
+        "indigo",
+        "aspen",
+        "meadow",
+        "probe"
+      ],
+      "cpt_rows": 6,
+      "network_id": "bn2203",
+      "network_seed": 2203,
+      "nodes": 4,
+      "qes": 200,
+      "split": "development"
+    }
+  ],
+  "no_external_or_paid_api": true,
+  "protocol_sha256": "25f9cab45a987de534d8e382a382a35ae076d785ad8029822f7ab92dcb0d6906",
+  "registered_commit": "4e10f99d0381d1d88371cc90149ea6322c280a6e",
+  "requirements_sha256": "a8a5bd6af3065c18f5076742ab875ee40caa8c96bd4602abb35012be5f646bf7",
+  "runner_sha256": "a33c88922bdd5286be853c1ff6b8badcb8d3efc1ae57ffadc202a778141141d8",
+  "runtime": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "problog": "2.3.0",
+    "python": "3.12.14"
+  },
+  "stage": "DEVELOPMENT_ONLY",
+  "study": "R81 controlled typed-IR diagnostic"
+}
