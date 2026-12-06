@@ -1,6 +1,6 @@
 # R80 QUITE H1: pretrained representation with fixed probabilistic inference
 
-Status: **PREREGISTERED / NOT_RUN.** R78 and R79 passed train-only schema checks. This is the first predictive QUITE study; it tests H1 only. H2 transfer and H3 executor comparisons remain separate future studies.
+Registration status: **FROZEN BEFORE SCORING.** Execution outcome: see amendment 007. This study tests H1 only; H2 transfer and H3 executor comparisons remain separate.
 
 ## Question and source boundary
 
@@ -68,3 +68,8 @@ For any subsequent attempt, make each model/seed a separately launched process w
 ### Execution amendment 006: correction to seed23 elapsed-time interpretation
 
 The initial amendment 005 incorrectly inferred that seed23 had run for more than an hour by comparing the whole-run process elapsed time with the last visible artifact. The timestamped files show B17 completed at 15:29:12 UTC and B23 completed at 16:02:27 UTC, a 33 min 15 s interval. The earlier status snapshot was at 15:57 UTC, only about 28 min 45 s into B23, within the same broad range as the other single-thread seeds. Seed23 then saved its prediction and intermediate files and passed independent replay. Thus there is no evidence that B23 stalled or ran abnormally slowly. What was observed is that its progress log could not be read from the detached pipe and no intermediate checkpoint existed; amendment 005 remains a valid future-run observability/resume recommendation, but its claim of an unusually prolonged silent interval is withdrawn. The first seed23 archive commit, `e30b927`, preserves its measured fit and generation durations. This correction does not change any score, gate, or confirmation boundary.
+
+
+### Execution amendment 007: attempt001 development screen adjudication
+
+The six registered A/B model-seed runs (seeds 17, 23 and 41) are complete and archived in [`results/r80_quite_h1_run_20261206_attempt001_partial/`](../results/r80_quite_h1_run_20261206_attempt001_partial/README.md). All six scored 0/60 numeric answers and 0/60 solver-valid numeric QEs on HAILFINDER; all 372 QE routes failed ProbLog syntax. Independent ProbLog replay v2 matched all 1,122 prediction rows, 372 QE executions, and gold oracle results. All three B seeds failed the frozen ≥95% solver-validity development gate; therefore the registered outcome is `FAIL_ADEQUACY`, H1 confirmation `NOT_RUN`, confirmation/test payload not accessed, and H2/H3 `NOT_TESTED`. The initial verifier's terminal gate-schema mismatch and corrected v2 verifier are both preserved in the archive. This outcome does not establish why training failed, a historical cause, or an architecture-wide limit. The immutable preregistration version is the file at commit `d49051d978a82e17342ca6be458434a1c00b3985`, SHA-256 `816d120e00cbd7d1e1995592d85a85c5008c1bf45e9f18c1c551dbaee720f066`, matching the protocol hash in the run manifest. This amendment records execution and does not alter any registered threshold or data boundary.
