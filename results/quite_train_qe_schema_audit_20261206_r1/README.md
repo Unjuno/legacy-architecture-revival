@@ -2,6 +2,8 @@
 
 **Status: PASS_SCHEMA_FEASIBILITY; no model fit, prediction, or evaluation.** This audit ran on official-train payloads from only the R56 fit networks: ALARM, ASIA, CHILD, INSURANCE, and MUNIN.
 
+A clean-commit replay matched every archived profile field except the registration commit itself, including all source file hashes and aggregate counts; its audit note is in [`ATTEMPT_REPLAY.json`](ATTEMPT_REPLAY.json).
+
 ## Result
 
 Across eight subnetworks, 153 evidence/query records align exactly with 153 ProbLog QE blocks. All 153 records contain a nonempty string `query` and a nonempty `evidences` array; the aggregate field-type inventory contains 391 evidence strings. The audit did not inspect, select, calculate, retain, or emit answer values. HAILFINDER, official validation/test, WEP, additional silver QE, and reserved DIABETES/HEPAR2 payloads were not requested.
