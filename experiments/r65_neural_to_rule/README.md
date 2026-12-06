@@ -61,7 +61,7 @@ python scripts/bootstrap_r65_teacher_adequacy_v2.py \
 
 ## V3 query-marked teacher (preregistered)
 
-V3 is a new teacher adequacy study, not a rerun or tuning pass on v2 development. Each query gets an independent copy of its graph with one-hot source and target markers present before both R-GCN layers. Fresh rule/train/development seeds are 6530/6531/6532; confirmation seed 6533 remains sealed. The protocol, config, generator, v3 teacher, and auditor were committed before v3 data generation. The v3 train/dev data now pass the independent audit with zero errors; result data and source hashes are in `results/r65_neural_to_rule_h2_20261206_r3/`. No v3 teacher has been fitted yet. The registered gate remains at least 95% exact development accuracy for each of three teacher seeds. If it fails, no student extraction, speed claim, or confirmation data.
+V3 is a new teacher adequacy study, not a rerun or tuning pass on v2 development. Each query gets an independent copy of its graph with one-hot source and target markers present before both R-GCN layers. Fresh rule/train/development seeds are 6530/6531/6532; confirmation seed 6533 remains sealed. The protocol, config, generator, v3 teacher, and auditor were committed before v3 data generation. The v3 train/dev data now pass the independent audit with zero errors; result data and source hashes are in `results/r65_neural_to_rule_h2_20261206_r3/`. The fixed v3 teachers now score 99.948–99.979% dev; all three 16-rule tables match the diagnostic oracle and achieve 100% dev accuracy. Full route student/teacher speed ratios are 14.08–15.30×, independently replayed with zero errors. The fresh confirmation protocol is separately registered; its data remain unopened.
 
 Run the mechanics fixture with `/tmp/r65env/bin/python scripts/verify_r65_fixture_v3.py`. Generate and audit v3 only after its preregistration commit:
 
@@ -69,3 +69,37 @@ Run the mechanics fixture with `/tmp/r65env/bin/python scripts/verify_r65_fixtur
 python experiments/r65_neural_to_rule/generate_data_v3.py --stage development --output results/r65_neural_to_rule_h2_20261206_r3/data
 python scripts/verify_r65_data_v3.py --data-dir results/r65_neural_to_rule_h2_20261206_r3/data --report results/r65_neural_to_rule_h2_20261206_r3/data_audit.json
 ```
+
+
+### Reproduce the frozen v3 confirmation only after protocol commit
+
+The v3 development gates passed. Confirmation protocol and its generator/auditor are frozen in `research/R65_V3_CONFIRMATION_PROTOCOL.md` and `generate_confirmation_v3.py`; confirmation seed 6533 remains sealed until that code is committed. Then run:
+
+```bash
+python experiments/r65_neural_to_rule/generate_confirmation_v3.py \
+  --stage confirmation \
+  --output results/r65_neural_to_rule_h2_20261206_r3/confirmation/data
+python scripts/verify_r65_confirmation_v3.py \
+  --data-dir results/r65_neural_to_rule_h2_20261206_r3/confirmation/data \
+  --prior-data results/r65_neural_to_rule_h2_20261206_r3/data \
+  --report results/r65_neural_to_rule_h2_20261206_r3/confirmation/data_audit.json
+```
+
+Commit raw confirmation data and its passing audit before scoring. Use only the already frozen checkpoints and extracted rule tables; do not train or alter rules. The confirmation commands use confirmation-specific evaluators and auditors, plus separate worker memory processes:
+
+```bash
+/tmp/r65env/bin/python scripts/evaluate_r65_confirmation_v3.py \
+  --confirmation results/r65_neural_to_rule_h2_20261206_r3/confirmation/data/confirmation.jsonl \
+  --teacher-dir results/r65_neural_to_rule_h2_20261206_r3/teacher \
+  --extraction results/r65_neural_to_rule_h2_20261206_r3/extraction/extracted_rules.json \
+  --config experiments/r65_neural_to_rule/configuration_v3.json \
+  --output results/r65_neural_to_rule_h2_20261206_r3/confirmation/evaluation/metrics.json \
+  --timing-repeats 3
+
+/tmp/r65env/bin/python scripts/bootstrap_r65_student_retention_v3.py \
+  --predictions results/r65_neural_to_rule_h2_20261206_r3/confirmation/evaluation/route_predictions.jsonl \
+  --output results/r65_neural_to_rule_h2_20261206_r3/confirmation/evaluation/paired_retention_bootstrap.json \
+  --seed 65321
+```
+
+Use `scripts/verify_r65_h2_confirmation_v3.py` for independent outcome replay, `scripts/profile_r65_confirmation_memory_v3.py` in isolated `teacher` and `student` modes, and `scripts/verify_r65_confirmation_memory_v3.py` for memory output coverage, and `scripts/adjudicate_r65_h2_confirmation_v3.py` for the frozen H2 gate decision. Keep confirmation status `NOT_RUN` until artifacts are audited and the result report is committed.

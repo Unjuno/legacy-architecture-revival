@@ -79,3 +79,8 @@ After v2's teacher adequacy gate failed (78.792–79.500% versus 95%), v3 tests 
 ### V3 data audit outcome (2026-12-06)
 
 After preregistration commit `d4f6e72`, fresh v3 train/development data were generated with rule/train/dev seeds 6530/6531/6532. Independent v3 audit passes with zero errors on 6,000 train and 1,200 development clusters, validates edge/query/closure/split constraints and hashes, and confirms no confirmation data. Exact data and source digests plus audit are in `results/r65_neural_to_rule_h2_20261206_r3/`. Teacher fitting is next; adequacy and H2 remain NOT_RUN.
+
+
+### V3 development H2 outcome (2026-12-06)
+
+The query-marked v3 teachers pass their ≥95% adequacy gate at 99.979%, 99.948%, 99.979% on the independently audited 1,200-cluster dev set. The 16-rule extracted tables from each seed exactly match the diagnostic oracle; extracted-table student and O accuracy are 100%. Paired cluster-bootstrap CIs for teacher-minus-student accuracy are [-0.052, 0.000], [-0.104, -0.010], [-0.052, 0.000] pp. Batch-1 full-request throughput ratios are 14.40×, 14.08×, 15.30×; serialized table 129 bytes vs 530,469 bytes for three teacher checkpoints. Independent replay passes 28,800 predictions and route outcomes with zero errors. These are development results only on this synthetic task. Route-isolated streaming-worker peak RSS is 228,316–228,552 KiB for teacher and 9,600 KiB for student across seeds; isolated route memory is lower for student. Energy remains unmeasured. Confirmation is preregistered separately. V3 source, outputs and results are in `results/r65_neural_to_rule_h2_20261206_r3/`.

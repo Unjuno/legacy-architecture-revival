@@ -437,6 +437,6 @@ The design-only R63 audit now passes all 24 schema permutations and the adversar
 **R63 in-memory draft 001:** retained as a mechanics-only precursor; superseded for corpus status by attempt 005. Its 48 paired fixtures are not data coverage or model evidence. See [draft archive](../results/r63_design_audit_20261205_r1/factorial_graph_draft_001_README.md).
 
 
-## Active next step: R65 v3
+## Active next step: R65 v3 confirmation
 
-The fresh v3 train/development data have passed the independent audit. Next fit the frozen query-marked R-GCN teacher on CPU. Apply the existing >=95% per-seed adequacy gate. If adequate, continue with frozen extraction and student comparisons; if inadequate, preserve `NOT_RUN_TEACHER_INADEQUATE` and register a new diagnostic before touching any additional held-out data. Do not open confirmation before the gate.
+The query-marked R-GCN teacher and extracted student tables pass all frozen development gates; full results and independent replay are archived. Confirmation is now separately preregistered in `R65_V3_CONFIRMATION_PROTOCOL.md`. Commit its generator and independent auditor before generating the fresh seed-6533, 4,800-cluster split; then audit and commit the data before scoring the fixed checkpoints/tables once. Do not tune on development or confirmation.

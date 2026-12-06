@@ -1,6 +1,6 @@
-# R65 v3 query-marked teacher — data audit
+# R65 v3 query-marked teacher — development H2 results
 
-**Data audit: PASS. Teacher adequacy: NOT RUN. H2: NOT RUN.** The v3 data were generated only after preregistration commit `d4f6e72`. V3 tests teacher adequacy with query-conditioned endpoint markers; it is not evidence for H1/H2/H3 or historical causes. V2 is closed and was not reused.
+**Development audit: PASS. Teacher adequacy: PASS. Development H2 gates: PASS. Confirmation: PREREGISTERED / NOT_RUN.** The v3 data were generated only after preregistration commit `d4f6e72`. V3 tests teacher adequacy with query-conditioned endpoint markers; this is bounded H2 evidence only; it does not test language extraction, H1, H3, or historical causes. V2 is closed and was not reused.
 
 ## Data and independent audit
 
@@ -24,4 +24,16 @@ python scripts/verify_r65_data_v3.py \
   --report results/r65_neural_to_rule_h2_20261206_r3/data_audit.json
 ```
 
-Fit the frozen v3 teacher only after reviewing this audit. The registered adequacy gate requires at least 95% exact development query accuracy for every seed 41/53/67. If it fails, do not extract student rules, measure speed, or generate confirmation. V3 runtime comparison is not yet run.
+## Teacher adequacy and development H2 result
+
+The fixed query-marked R-GCN trained for 701.614 s total on CPU, one thread, PyTorch 2.6.0+cpu, Python 3.12.14, on Linux 6.18.64 / x86_64, AMD EPYC 9V74 (5 visible vCPUs under KVM). CPU scaling governor/frequency were unavailable and clocks were not pinned. Selected epochs were 41/27/44 (seeds 41/53/67); train query accuracy was 100% for each. Development accuracy was 99.979%, 99.948%, and 99.979%. Per-seed 95% graph-cluster bootstrap intervals were [99.948%, 100.000%], [99.896%, 99.990%], and [99.948%, 100.000%] (10,000 resamples, seed 65321). All teacher seeds pass the registered ≥95% adequacy gate.
+
+Each teacher was queried on 16 minimal two-edge probes (four derived labels per ordered body-relation pair). All three compiled 16-rule tables match the hidden diagnostic table exactly. This is probe agreement; held-out graph performance is scored separately below. On the 1,200-cluster development set, all three extracted-table students and ideal O reach 100% exact query accuracy. Teacher accuracies are 99.979%, 99.948%, and 99.979%. Paired graph-cluster bootstrap 95% intervals for teacher-minus-student accuracy are [-0.052, 0.000] pp, [-0.104, -0.010] pp, and [-0.052, 0.000] pp; all meet the 1 pp retention margin.
+
+Full request timing used batch size 1, three complete passes over 1,200 requests per route and seed. Each request reparses its JSON row. Teacher includes query-graph tensorization, model forward and answer list; student includes edge traversal/join, query checking and answer list. Resident weights/table are excluded from per-request time; warmup and disk/model-loading are excluded. Student/teacher throughput ratios are 14.40×, 14.08× and 15.30× for seeds 41/53/67. Teacher p50/p95 were 1.149/1.426, 1.135/1.336, and 1.171/1.500 ms per cluster. Student p50/p95 were 0.079/0.108, 0.078/0.118, and 0.077/0.100 ms. Throughput was measured in the same process and is implementation-specific; CPU clocks were not pinned and frequency/governor were unavailable, so this does not isolate architecture effects across backends. The 129-byte JSON rule table is smaller than the aggregate three-checkpoint size of 530,469 bytes. Isolated streaming-worker peak RSS, including process start and loading model/table, was 228,316–228,552 KiB for teacher and 9,600 KiB for student (about 23.8× lower). Shared-process peak RSS for the combined evaluation was 284,116 KiB and is not route-specific. Energy was not measured. Offline teacher training took 701.614 s; rule extraction used 16 two-edge probes per seed, each with four candidate consequent queries (64 per seed; 192 total), but its wall-clock duration was not measured. Evaluation shared-process peak RSS is not route-specific.
+
+Independent replay recomputed 28,800 predictions with zero mismatches and validated extracted tables, bootstrap intervals, timing summaries and oracle outcomes. V3 passes the frozen development H2 gates. This v2-to-v3 comparison is not a controlled ablation: the task version, seeds, and data were all changed along with query marking. It supports query-conditioned representation as a plausible fix for this teacher, but does not prove why v2 underfit or explain any historical system failure. This result is not final confirmation: the fresh confirmation split remains unopened. No language extraction, H1, H3, natural-data, or historical-cause claim follows. See `evaluation/`, `teacher/`, `extraction/`, `memory/`, and `IMPLEMENTATION_NOTES.md` for raw outputs, timing/memory samples, bootstrap draws, checkpoints, probe logits, verifier history, and reproduction commands.
+
+## Next execution: sealed confirmation
+
+The development gate passed. Confirmation is separately preregistered in `research/R65_V3_CONFIRMATION_PROTOCOL.md`; the protocol now requires the same isolated-worker memory test. Fresh confirmation data must not be generated until its protocol, generator and independent auditor are committed. The confirmation score will use the same fixed checkpoints/tables and thresholds. Confirmation data are not yet generated.
