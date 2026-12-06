@@ -1,0 +1,60 @@
+{
+  "attempt": "001",
+  "attempt_started_utc": "2026-12-06T13:15:00Z (approx; shell start time)",
+  "completed_models": [
+    "A_random_t5 seed 17"
+  ],
+  "confirmation_created": false,
+  "confirmation_scored": false,
+  "data_manifest_sha256": "8b8c0b1d274086227b2cb65fc9340a955666a340fb920eb30655aba1a7092c38",
+  "development_data_sha256": "33094aaf48939741095d1bf6dd0d1ef3d1170d9c61ad3448cb7527f84f175ace",
+  "independent_probLog_replay": {
+    "gold_oracle_mismatches": 0,
+    "numeric_correct": 0,
+    "numeric_total": 60,
+    "predicted_solver_errors": {
+      "UnmatchedCharacter": 62
+    },
+    "solver_valid": 0,
+    "undefined_correct": 0,
+    "undefined_total": 2
+  },
+  "intermediate_summary_sha256": "55465e1b998683aed932573c1bddee8ff98a7a3ff1d23791046e0f8948f40971",
+  "limitations": [
+    "one of six planned model-seed runs only",
+    "neural model checkpoints not saved; generation cannot be independently reproduced from output alone",
+    "full runner has not completed; no consolidated metrics or preregistered gate",
+    "training progress is emitted only after each model finishes; this attempt took 33m14s wall time through its first seed result",
+    "H1 status is NOT_RUN, no confirmation or official test accessed"
+  ],
+  "model_artifact_sha256": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749",
+  "model_id": "google/flan-t5-small",
+  "model_revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+  "official_test_requested": false,
+  "parameters_bytes": 439440896,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "predictions_file": "predictions_A_random_t5_17.jsonl",
+  "predictions_sha256": "394453537e2dd1414e17b06986b48b77dd0434ebe987833a78e856429609cf72",
+  "problog": "2.3.0",
+  "protocol_sha256": "816d120e00cbd7d1e1995592d85a85c5008c1bf45e9f18c1c551dbaee720f066",
+  "python": "3.12.14",
+  "registered_commit": "d49051d978a82e17342ca6be458434a1c00b3985",
+  "remaining_models": [
+    "A_random_t5 seed 23",
+    "A_random_t5 seed 41",
+    "B_pretrained_flan_t5 seeds 17,23,41"
+  ],
+  "runner_sha256": "d36f37958ddbf753cdc792f15007d2542756460dcfbe5584e1b77e1ad58d6a30",
+  "safetensors": "0.4.5",
+  "seed_fit_optimizer_steps": 730,
+  "seed_fit_seconds": 1571.9480371720056,
+  "seed_state_sha256": "9eb7e61c54e21c6ff6f9e5ddef11527cc3ded1046a85bff4b5879de3a8c46d67",
+  "sentencepiece": "0.2.0",
+  "status": "PARTIAL_ATTEMPT; H1 overall NOT_RUN",
+  "study": "R80 QUITE pretrained representation H1",
+  "tokenizers": "0.20.3",
+  "torch": "2.6.0+cpu",
+  "training_data_sha256": "c5e57edb750d9103b89753e08c495d35beec595643afb289b39b4ceba9a88f9d",
+  "training_threads": 1,
+  "transformers": "4.46.3"
+}
