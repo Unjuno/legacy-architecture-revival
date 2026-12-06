@@ -18,7 +18,7 @@ A code review caught and corrected a macro-F1 bug before any scored execution: t
 
 `scripts/verify_faustus_r75_h1.py` is a separate replay implementation. It requires the run, evaluation archive, development archive, registry, and model asset directory. It checks run/source/registry/model hashes; verifies development/evaluation archive manifests and `SHA256SUMS`; binds the saved corpus audit reports to those archive and registry digests; independently rebuilds fixed-padding MiniLM embeddings and fold-fitted TF-IDF features, reselects C with the registered grouped folds, refits every B/F seed/head, compares fitted coefficients/vocabularies, and replays all A/O/B/F text-to-edge predictions. It then independently interprets relation paths without importing the marker DFA and recomputes per-story/aggregate metrics, H1 status, and the seeded cluster bootstrap. It checks saved artifact byte counts and timing-summary arithmetic. It cannot independently reproduce the historical wall-clock durations or OS peak RSS from saved outputs; those remain environment measurements requiring a clean timing replay. The five pre-existing hand-authored path fixtures (including cycles, duplicates, missing paths, wrong constraints, and two collision targets) all match the independent relational oracle across every fixture target. **This expanded verifier has not been exercised against a real, authorized archive**, so any future scored output must remain provisional until that replay passes.
 
-The current v8 r6 registry audit is still `FAIL_DO_NOT_GENERATE` because all 140 independent semantic review decisions are pending. The runner was explicitly exercised against that registry: it stopped at the freeze gate, exited nonzero, and created no output. No evaluation data were accessed. The H1 run status remains `NOT_RUN`, not FAIL and not PASS.
+The current v8 r7 registry refreshes the source-crosswalk binding without changing exact forms; its audit is `FAIL_DO_NOT_GENERATE` because all 140 independent semantic review decisions are pending. The runner was explicitly exercised against that registry: it stopped at the freeze gate, exited nonzero, and created no output. No evaluation data were accessed. The H1 run status remains `NOT_RUN`, not FAIL and not PASS.
 
 ## Reproduction checks completed
 
@@ -39,7 +39,7 @@ python scripts/verify_faustus_r75_h1.py \
   --run results/r75_h1_development_YYYYMMDD_r1/run_001 \
   --archive results/r75_development_YYYYMMDD_r1 \
   --development results/r75_development_YYYYMMDD_r1 \
-  --registry experiments/faustus_r75/template_registry_candidate_v8_r6.json \
+  --registry experiments/faustus_r75/template_registry_candidate_v8_r7.json \
   --model-dir /path/to/pinned-minilm-assets
 ```
 
