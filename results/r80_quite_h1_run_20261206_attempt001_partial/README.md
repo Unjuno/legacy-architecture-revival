@@ -14,6 +14,6 @@ This one-seed failure diagnoses that random initialization under this fixed trai
 
 ## Reproduction and limitations
 
-The exact runner, source data hashes, model revision/artifact hash, environment versions, output hashes, fit time and remaining planned runs are in `attempt_manifest.json`. The verifier report is `verification_A_random_t5_17.json`. The per-example generated and gold programs are in `predictions_A_random_t5_17.jsonl`; the seed metrics and model-state hash are in `intermediate_A_random_t5_17.json`.
+The exact runner, source data hashes, model revision/artifact hash, environment versions, output hashes, fit time and remaining planned runs are in `attempt_manifest.json`. The initial verifier report is `verification_A_random_t5_17.json`; after the seed-aware bootstrap amendment, the partial replay was repeated and is saved as `verification_A_random_t5_17_v2.json` (the partial route correctly emits no bootstrap or gate). The per-example generated and gold programs are in `predictions_A_random_t5_17.jsonl`; the seed metrics and model-state hash are in `intermediate_A_random_t5_17.json`.
 
 The neural checkpoint was not saved, so an independent reproduction of generation requires retraining from the pinned revision, frozen data and committed code. This archive verifies answer-path replay from the saved generations, not neural generation. The original process continued with seed 23 after this attempt was archived; any later results belong in a separate append-only attempt record.

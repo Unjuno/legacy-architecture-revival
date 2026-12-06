@@ -1,6 +1,7 @@
 {
   "attempt": "001",
   "attempt_started_utc": "2026-12-06T13:15:00Z (approx; shell start time)",
+  "bootstrap_amendment_003_replay_status": "INDEPENDENT_PROBLOG_REPLAY_MATCH_PARTIAL",
   "completed_models": [
     "A_random_t5 seed 17"
   ],
@@ -21,6 +22,8 @@
     "undefined_total": 2
   },
   "intermediate_summary_sha256": "55465e1b998683aed932573c1bddee8ff98a7a3ff1d23791046e0f8948f40971",
+  "latest_partial_verification_sha256": "b3b16593b8100233e432cd6afca95eb9d2878a48ff708430d9f669c45e49152f",
+  "latest_partial_verifier_sha256": "0b322f33d5683a505020e7ac6a2a84c4353aa80482e88c4829c8996d07117ff2",
   "limitations": [
     "one of six planned model-seed runs only",
     "neural model checkpoints not saved; generation cannot be independently reproduced from output alone",

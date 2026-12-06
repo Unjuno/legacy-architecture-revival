@@ -23,28 +23,29 @@ def solve(program):
  if not math.isfinite(v) or not 0<=v<=1:return {"status":"invalid_probability","probability":None}
  return {"status":"numeric","probability":v}
 def hierarchical_bootstrap(a_rows,b_rows,draws=10000,seed=20261206):
- """Source-network -> subnetwork -> query paired resampling, fixed in protocol."""
+ """Paired seed -> source-network -> subnetwork -> query resampling."""
  def tree(rows):
-  out=defaultdict(lambda:defaultdict(list))
-  for x in rows:
-   if x['answer_status']=='numeric':out[x['group']][x['subnetwork']].append(x)
+  out=defaultdict(lambda:defaultdict(lambda:defaultdict(dict)))
+  for s,x in rows:
+   if x['answer_status']=='numeric':out[s][x['group']][x['subnetwork']][x['record_index']]=x
   return out
- at,bt=tree(a_rows),tree(b_rows);nets=sorted(set(at)&set(bt))
+ at,bt=tree(a_rows),tree(b_rows);seeds=sorted(set(at)&set(bt))
+ if not seeds:return {'draws':0,'seed':seed,'ci95_pp':None,'mean_pp':None}
+ nets=sorted(set.intersection(*(set(at[s])&set(bt[s]) for s in seeds)))
  if not nets:return {'draws':0,'seed':seed,'ci95_pp':None,'mean_pp':None}
  rng=np.random.default_rng(seed);deltas=[]
  for _ in range(draws):
-  sampled=rng.choice(nets,size=len(nets),replace=True);scores=[]
-  for tab in (at,bt):
-   correct=total=0
-   for net in sampled:
-    subnets=sorted(set(tab[net]));picked=rng.choice(subnets,size=len(subnets),replace=True)
-    for sub in picked:
-     qs=tab[net][sub];idx=rng.integers(0,len(qs),size=len(qs))
-     correct+=sum(qs[i]['predicted_correct'] for i in idx);total+=len(idx)
-   scores.append(correct/total if total else float('nan'))
-  deltas.append((scores[1]-scores[0])*100)
+  sampled_seeds=rng.choice(seeds,size=len(seeds),replace=True);sampled_nets=rng.choice(nets,size=len(nets),replace=True);correct=[0,0];total=0
+  for s in sampled_seeds:
+   for net in sampled_nets:
+    subs=sorted(set(at[s][net])&set(bt[s][net]));picked_subs=rng.choice(subs,size=len(subs),replace=True)
+    for sub in picked_subs:
+     qkeys=sorted(set(at[s][net][sub])&set(bt[s][net][sub]));picked_q=rng.choice(qkeys,size=len(qkeys),replace=True)
+     for q in picked_q:
+      correct[0]+=at[s][net][sub][q]['predicted_correct'];correct[1]+=bt[s][net][sub][q]['predicted_correct'];total+=1
+  deltas.append(((correct[1]-correct[0])/total)*100 if total else float('nan'))
  lo,hi=np.quantile(deltas,[.025,.975])
- return {'draws':draws,'seed':seed,'ci95_pp':[float(lo),float(hi)],'mean_pp':float(np.mean(deltas)),'network_count':len(nets),'low_resolution_note':'A single development source network cannot establish network-level uncertainty; confirmation uses the frozen 5-network split.'}
+ return {'draws':draws,'seed':seed,'ci95_pp':[float(lo),float(hi)],'mean_pp':float(np.mean(deltas)),'seed_count':len(seeds),'network_count':len(nets),'low_resolution_note':'A single development source network cannot establish network-level uncertainty; confirmation uses the frozen 5-network split.'}
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--data-dir',type=Path,required=True);ap.add_argument('--run-dir',type=Path,required=True);a=ap.parse_args()
  dm=json.loads((a.data_dir/'data_manifest.json').read_text());sp=a.run_dir/'summary.json';partial=not sp.exists();sm=json.loads((a.run_dir/('partial.json' if partial else 'summary.json')).read_text())
@@ -89,7 +90,7 @@ def main():
   b=[x for x in outputs if x['method']==METHODS[1]];a_rows=[x for x in outputs if x['method']==METHODS[0]]
   gate={'all_gold_oracle_exact':all_oracle,'all_B_seeds_solver_valid_ge_95pct':all(x['solver_valid_rate']>=.95 for x in b),'A_mean_numeric_accuracy':float(np.mean([x['numeric_accuracy'] for x in a_rows])),'B_mean_numeric_accuracy':float(np.mean([x['numeric_accuracy'] for x in b])),'B_minus_A_pp':float((np.mean([x['numeric_accuracy'] for x in b])-np.mean([x['numeric_accuracy'] for x in a_rows]))*100)}
   gate['continue_to_confirmation']=bool(gate['all_gold_oracle_exact'] and gate['all_B_seeds_solver_valid_ge_95pct'] and gate['B_mean_numeric_accuracy']>=.50 and gate['B_minus_A_pp']>=5)
-  bootstrap=hierarchical_bootstrap([r for o in outputs if o['method']==METHODS[0] for r in o['query_results']],[r for o in outputs if o['method']==METHODS[1] for r in o['query_results']])
+  bootstrap=hierarchical_bootstrap([(o['seed'],r) for o in outputs if o['method']==METHODS[0] for r in o['query_results']],[(o['seed'],r) for o in outputs if o['method']==METHODS[1] for r in o['query_results']])
   assert all(gate[k]==sm['development_gate'][k] for k in gate)
   report['development_gate']=gate;report['development_bootstrap_diagnostic']=bootstrap
  out=a.run_dir/'verification.json';out.write_text(json.dumps(report,indent=2,sort_keys=True)+'\n');print(json.dumps({k:v for k,v in report.items() if k!='per_seed'},indent=2,sort_keys=True))
