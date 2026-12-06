@@ -2,6 +2,8 @@
 
 **Status: DATA_AUDIT_PASS / SCORES_NOT_RUN.** Preregistration and implementation were committed/pushed first (`2b628c6`). The frozen generator then produced 600 graph clusters / 4,800 queries / 201,600 unique entities. The independent audit passes with zero errors across all six entity-count strata. Raw data, oracle diagnostic, manifest, audit and hashes are to be committed before any scoring. No model predictions, timing or memory measurements have been generated.
 
+**Attempt 001: ABORTED_BEFORE_SCORING.** The evaluator failed on a JSON `Path`/text read at startup before checkpoint loading or inference; it wrote no predictions or metrics and did not modify the audited data. The failure is preserved in [`attempt_001/`](attempt_001/). A pre-score [execution amendment](../../research/R66_EXECUTION_AMENDMENT_001.md) records the one-line correction, both source hashes and the unchanged decision criteria. Corrected evaluator must be pushed before scoring resumes.
+
 ## Question
 
 Does the fixed R65 v3 teacher-derived 16-rule table retain answer quality and complete-request throughput against its fixed query-marked R-GCN teacher as graph size increases from 32 to 1,024 entities?
@@ -35,15 +37,43 @@ After the audited-data commit, run the fixed routes, then independent replay, bo
   --data results/r66_r65_transfer_scale_20261206_r1/data/scale.jsonl \
   --output results/r66_r65_transfer_scale_20261206_r1/evaluation/metrics.json
 
+/tmp/r65env/bin/python scripts/bootstrap_r66_scale.py \
+  --predictions results/r66_r65_transfer_scale_20261206_r1/evaluation/predictions.jsonl \
+  --output results/r66_r65_transfer_scale_20261206_r1/evaluation/paired_bootstrap.json
+
 /tmp/r65env/bin/python scripts/verify_r66_scale_outcomes.py \
   --data results/r66_r65_transfer_scale_20261206_r1/data/scale.jsonl \
   --predictions results/r66_r65_transfer_scale_20261206_r1/evaluation/predictions.jsonl \
   --metrics results/r66_r65_transfer_scale_20261206_r1/evaluation/metrics.json \
+  --bootstrap results/r66_r65_transfer_scale_20261206_r1/evaluation/paired_bootstrap.json \
   --report results/r66_r65_transfer_scale_20261206_r1/evaluation/independent_verification.json
-
-/tmp/r65env/bin/python scripts/bootstrap_r66_scale.py \
-  --predictions results/r66_r65_transfer_scale_20261206_r1/evaluation/predictions.jsonl \
-  --output results/r66_r65_transfer_scale_20261206_r1/evaluation/paired_bootstrap.json
 ```
 
-Run the memory profiler once per route/seed and preserve each JSON line in `memory/measurements.jsonl`; adjudicate only after data, outcome and memory artifacts are independently validated. Record exact host, Python, PyTorch/NumPy versions, one-thread FP32 CPU backend, clock/governor state, commands and SHA256 manifests.
+Run the memory profiler once per route/seed and preserve each JSON line in `memory/measurements.jsonl`; then audit and adjudicate:
+
+```bash
+mkdir -p results/r66_r65_transfer_scale_20261206_r1/memory
+for seed in 41 53 67; do
+  for route in teacher student; do
+    /tmp/r65env/bin/python scripts/profile_r66_scale_memory.py \
+      --route "$route" --seed "$seed" \
+      --data results/r66_r65_transfer_scale_20261206_r1/data/scale.jsonl \
+      >> results/r66_r65_transfer_scale_20261206_r1/memory/measurements.jsonl
+  done
+done
+
+/tmp/r65env/bin/python scripts/verify_r66_scale_memory.py \
+  --measurements results/r66_r65_transfer_scale_20261206_r1/memory/measurements.jsonl \
+  --report results/r66_r65_transfer_scale_20261206_r1/memory/independent_verification.json
+
+/tmp/r65env/bin/python scripts/adjudicate_r66_scale.py \
+  --metrics results/r66_r65_transfer_scale_20261206_r1/evaluation/metrics.json \
+  --bootstrap results/r66_r65_transfer_scale_20261206_r1/evaluation/paired_bootstrap.json \
+  --data-audit results/r66_r65_transfer_scale_20261206_r1/data_audit.json \
+  --outcome-audit results/r66_r65_transfer_scale_20261206_r1/evaluation/independent_verification.json \
+  --memory-audit results/r66_r65_transfer_scale_20261206_r1/memory/independent_verification.json \
+  --memory results/r66_r65_transfer_scale_20261206_r1/memory/measurements.jsonl \
+  --report results/r66_r65_transfer_scale_20261206_r1/evaluation/adjudication.json
+```
+
+Record exact host, Python, PyTorch/NumPy versions, one-thread FP32 CPU backend, clock/governor state, commands and SHA256 manifests.

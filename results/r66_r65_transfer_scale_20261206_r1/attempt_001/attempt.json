@@ -1,0 +1,15 @@
+{
+  "attempt": 1,
+  "audited_data_commit": "2543b2a",
+  "data_modified": false,
+  "evaluation_source_sha256": "29a282ec91dbc6f8fea25bbdfe72d9d719d4e6c4e651046062d2867b021b7f60",
+  "failure": "TypeError: json.loads received a PosixPath when reading the oracle rule table; path .read_text() was parenthesized outside json.loads.",
+  "metrics_written": false,
+  "model_inference_started": false,
+  "next_action": "Record a narrow pre-score implementation amendment, fix the path read, freeze the corrected evaluator, then begin scoring once.",
+  "predictions_written": false,
+  "registered_source_commit": "2b628c6",
+  "status": "ABORTED_BEFORE_SCORING",
+  "study_id": "R66",
+  "thresholds_changed": false
+}
