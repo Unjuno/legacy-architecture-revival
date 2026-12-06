@@ -67,9 +67,15 @@ def main() -> None:
 
     pair_results = []
     errors: list[str] = []
+    expected_roles = {
+        "C_vs_F": {"C": ["relation_slot", "filler_type"], "F": ["relation_slot", "actual_filler"]},
+        "I_vs_D": {"I": ["individual", "class"], "D": ["subclass", "superclass"]},
+    }
     for pair in doc["pairs"]:
         left = words(pair[pair["contrast"].split("_vs_")[0]])
         right = words(pair[pair["contrast"].split("_vs_")[1]])
+        if pair.get("argument_roles") != expected_roles.get(pair["contrast"]):
+            errors.append(f"{pair['id']}: argument-role contract mismatch")
         union = left | right
         overlap = left & right
         sentence_forms = [pair[pair["contrast"].split("_vs_")[0]], pair[pair["contrast"].split("_vs_")[1]]]
@@ -101,6 +107,7 @@ def main() -> None:
         "script_sha256": sha(Path(__file__)),
         "pair_count": len(pair_results),
         "slot_control_count": len(doc["slot_controls"]),
+        "argument_role_contract": "PASS" if not errors else "FAIL",
         "old_manifest_counts": {p.name: len(find_strings(json.loads(p.read_text()))) for p in OLD_MANIFESTS},
         "R1_cue_count": len(get_r1_cues()),
         "pairs": pair_results,
