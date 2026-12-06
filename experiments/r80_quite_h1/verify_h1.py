@@ -47,16 +47,17 @@ def hierarchical_bootstrap(a_rows,b_rows,draws=10000,seed=20261206):
  return {'draws':draws,'seed':seed,'ci95_pp':[float(lo),float(hi)],'mean_pp':float(np.mean(deltas)),'network_count':len(nets),'low_resolution_note':'A single development source network cannot establish network-level uncertainty; confirmation uses the frozen 5-network split.'}
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--data-dir',type=Path,required=True);ap.add_argument('--run-dir',type=Path,required=True);a=ap.parse_args()
- dm=json.loads((a.data_dir/'data_manifest.json').read_text());sm=json.loads((a.run_dir/'summary.json').read_text())
+ dm=json.loads((a.data_dir/'data_manifest.json').read_text());sp=a.run_dir/'summary.json';partial=not sp.exists();sm=json.loads((a.run_dir/('partial.json' if partial else 'summary.json')).read_text())
  assert dm['stage']=='DEVELOPMENT_ONLY' and not dm['confirmation_created'] and not dm['official_test_requested']
  assert sha(a.run_dir/'predictions.jsonl')==sm['predictions_sha256']
  pred=rows(a.run_dir/'predictions.jsonl');train=rows(a.data_dir/'train.jsonl');dev=rows(a.data_dir/'development.jsonl')
- assert len(train)==583 and len(dev)==187 and len(pred)==len(dev)*len(METHODS)*len(SEEDS)
+ assert len(train)==583 and len(dev)==187
+ run_keys=sorted({(x['method'],x['seed']) for x in pred})
+ assert len(pred)==len(dev)*len(run_keys) and set(run_keys)<=set((m,s) for m in METHODS for s in SEEDS)
  index={(x['method'],x['seed'],x['group'],x['subnetwork'],x['kind'],x['record_index']):x for x in pred}
  assert len(index)==len(pred)
  outputs=[];all_oracle=True
- for method in METHODS:
-  for seed in SEEDS:
+ for method,seed in run_keys:
    by=defaultdict(list)
    for x in dev:by[(x['group'],x['subnetwork'])].append(x)
    ans=[]
@@ -78,16 +79,18 @@ def main():
    numeric=[x for x in ans if x['answer_status']=='numeric']
    valid=sum(x['predicted_solver']['status']=='numeric' for x in numeric)
    outputs.append({'method':method,'seed':seed,'answerable_qe':len(numeric),'numeric_accuracy':sum(x['predicted_correct'] for x in numeric)/len(numeric),'solver_valid_rate':valid/len(numeric),'solver_valid_count':valid,'undefined_qe':sum(x['answer_status']=='undefined_posterior' for x in ans),'undefined_correct':sum(x['predicted_correct'] for x in ans if x['answer_status']=='undefined_posterior'),'oracle_numeric_accuracy':sum(x['gold_program_correct'] for x in numeric)/len(numeric),'gold_undefined_exact':all(x['gold_program_correct'] for x in ans if x['answer_status']=='undefined_posterior'),'query_results':ans})
- assert len(outputs)==6
+ assert len(outputs)==len(run_keys)
  for x in outputs:
   registered=next(y for y in sm['query_results'] if y['method']==x['method'] and y['seed']==x['seed'])
   for metric in ('answerable_qe','numeric_accuracy','solver_valid_rate','solver_valid_count','undefined_qe','undefined_correct','oracle_numeric_accuracy','gold_undefined_exact'):
    assert x[metric]==registered[metric],(metric,x['method'],x['seed'],x[metric],registered[metric])
- b=[x for x in outputs if x['method']==METHODS[1]];a_rows=[x for x in outputs if x['method']==METHODS[0]]
- gate={'all_gold_oracle_exact':all_oracle,'all_B_seeds_solver_valid_ge_95pct':all(x['solver_valid_rate']>=.95 for x in b),'A_mean_numeric_accuracy':float(np.mean([x['numeric_accuracy'] for x in a_rows])),'B_mean_numeric_accuracy':float(np.mean([x['numeric_accuracy'] for x in b])),'B_minus_A_pp':float((np.mean([x['numeric_accuracy'] for x in b])-np.mean([x['numeric_accuracy'] for x in a_rows]))*100)}
- gate['continue_to_confirmation']=bool(gate['all_gold_oracle_exact'] and gate['all_B_seeds_solver_valid_ge_95pct'] and gate['B_mean_numeric_accuracy']>=.50 and gate['B_minus_A_pp']>=5)
- bootstrap=hierarchical_bootstrap([r for o in outputs if o['method']==METHODS[0] for r in o['query_results']],[r for o in outputs if o['method']==METHODS[1] for r in o['query_results']])
- assert all(gate[k]==sm['development_gate'][k] for k in gate)
- report={'status':'INDEPENDENT_PROBLOG_REPLAY_MATCH','python':sys.version.split()[0],'problog_replayed_qes':len(outputs)*62,'prediction_rows':len(pred),'predictions_sha256':sha(a.run_dir/'predictions.jsonl'),'gold_oracle_exact':all_oracle,'development_gate':gate,'development_bootstrap_diagnostic':bootstrap,'confirmation_scored':False,'per_seed':outputs}
+ report={'status':'INDEPENDENT_PROBLOG_REPLAY_MATCH_PARTIAL' if partial else 'INDEPENDENT_PROBLOG_REPLAY_MATCH','python':sys.version.split()[0],'problog_replayed_qes':len(outputs)*62,'prediction_rows':len(pred),'predictions_sha256':sha(a.run_dir/'predictions.jsonl'),'gold_oracle_exact':all_oracle,'confirmation_scored':False,'per_seed':outputs}
+ if len(outputs)==6:
+  b=[x for x in outputs if x['method']==METHODS[1]];a_rows=[x for x in outputs if x['method']==METHODS[0]]
+  gate={'all_gold_oracle_exact':all_oracle,'all_B_seeds_solver_valid_ge_95pct':all(x['solver_valid_rate']>=.95 for x in b),'A_mean_numeric_accuracy':float(np.mean([x['numeric_accuracy'] for x in a_rows])),'B_mean_numeric_accuracy':float(np.mean([x['numeric_accuracy'] for x in b])),'B_minus_A_pp':float((np.mean([x['numeric_accuracy'] for x in b])-np.mean([x['numeric_accuracy'] for x in a_rows]))*100)}
+  gate['continue_to_confirmation']=bool(gate['all_gold_oracle_exact'] and gate['all_B_seeds_solver_valid_ge_95pct'] and gate['B_mean_numeric_accuracy']>=.50 and gate['B_minus_A_pp']>=5)
+  bootstrap=hierarchical_bootstrap([r for o in outputs if o['method']==METHODS[0] for r in o['query_results']],[r for o in outputs if o['method']==METHODS[1] for r in o['query_results']])
+  assert all(gate[k]==sm['development_gate'][k] for k in gate)
+  report['development_gate']=gate;report['development_bootstrap_diagnostic']=bootstrap
  out=a.run_dir/'verification.json';out.write_text(json.dumps(report,indent=2,sort_keys=True)+'\n');print(json.dumps({k:v for k,v in report.items() if k!='per_seed'},indent=2,sort_keys=True))
 if __name__=='__main__':main()

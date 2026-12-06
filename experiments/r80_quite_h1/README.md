@@ -14,12 +14,13 @@ Then run the committed CPU model pipeline and independent ProbLog replay:
 ```sh
 python experiments/r80_quite_h1/run_h1.py --registered-commit <commit> \
   --data-dir results/r80_quite_h1_development_20261206_r1 \
-  --model-dir <local-pinned-model-snapshot> --out results/r80_quite_h1_run_20261206_r1
+  --model-dir <local-pinned-model-snapshot> --out results/r80_quite_h1_run_20261206_r1 \
+  --threads 4
 python experiments/r80_quite_h1/verify_h1.py \
   --data-dir results/r80_quite_h1_development_20261206_r1 \
   --run-dir results/r80_quite_h1_run_20261206_r1
 ```
 
-`<commit>` must be the clean commit containing these scripts and protocol. The data builder and runner refuse dirty or mismatched revisions. The runner writes per-example generations, seed summaries, full answer-path results, source/model digests and development-gate decision; the verifier independently replays each saved program through ProbLog and checks the reported metrics. The trained checkpoints are not archived; their deterministic reconstruction recipe, training configuration, base model revision and resulting state hashes are retained. This does not independently reproduce neural generation unless the training run is repeated.
+`<commit>` must be the clean commit containing these scripts and protocol. The data builder and runner refuse dirty or mismatched revisions. The runner writes per-example generations, seed summaries, full answer-path results, source/model digests and development-gate decision; the verifier independently replays each saved program through ProbLog and checks the reported metrics. For a multi-turn workflow, select one model/seed per clean output directory with `--method A_random_t5|B_pretrained_flan_t5 --seed 17|23|41`; the default runs the full six-cell screen. Epoch completion loss/time is printed. The trained checkpoints are not archived; their deterministic reconstruction recipe, training configuration, base model revision and resulting state hashes are retained. This does not independently reproduce neural generation unless the training run is repeated.
 
-See the protocol for exact groups, model revision, training parameters, metrics, cost path, and limits. At present the experiment is NOT_RUN; no performance or efficiency result is claimed.
+See the protocol for exact groups, model revision, training parameters, metrics, cost path, and limits. Attempt 001 produced one partial random-initialized seed result; overall H1 remains NOT_RUN and no performance or efficiency advantage is claimed.
