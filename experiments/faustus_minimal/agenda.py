@@ -61,6 +61,8 @@ def evaluate_agenda(suggestions, *, explicit_fillers=(), sentence_advanced=False
     def simple(item):
         if item.get("contradiction", False) or not item.get("valid", True):
             return _result(item, "REJECTED", "constraint contradiction or failed validation")
+        if item["class"] in VIEWS and not item.get("rectifies_violation", False):
+            return _result(item, "REJECTED", "candidate not marked as rectifying the initiating violation")
         reason = "deferred double elaboration; no explicit filler or contradiction supplied" if item["class"] == DOUBLE else "single valid suggestion"
         return _result(item, "ACCEPTED", reason)
 

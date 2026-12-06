@@ -13,6 +13,8 @@ Implemented rules:
 
 All `valid`, `contradiction`, `rectifies_violation`, feature match, recency, focus and specificity values are external inputs. Their extraction and the original KODIAK constraints are not implemented. The agenda module is a partial operationalization of reported criteria, not a full reproduction.
 
+The repair precondition applies to singleton View Application candidates as well as competing groups. The built-in agenda wiring fixture checks rejection of a non-repairing singleton, acceptance of a marked singleton, and filtering of a non-repairing view before specificity ranks a competition. This corrects a prior singleton-path omission; see the [dated correction archive](../../results/faustus_agenda_singleton_view_guard_20261206_r1/README.md).
+
 Run focused fixtures with:
 
 ```bash

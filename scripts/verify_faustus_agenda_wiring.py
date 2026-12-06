@@ -52,7 +52,29 @@ def main():
     out = evaluate_agenda(by_slot)
     decisions = {r["id"]: r["status"] for r in out}
     assert decisions == {"sa": "DEFERRED", "sb": "DEFERRED", "sc": "ACCEPTED"}, out
-    print("PASS: origin filtering, Table 3 provenance, shared-key competition, and singles-first agenda wiring")
+
+    # View Application's source-motivated violation-repair precondition applies
+    # to singleton candidates as well as competing groups.
+    lone_view = {"id": "view-alone", "class": "View Application",
+                 "decision_key": "view:v1", "candidate": "view:a",
+                 "rectifies_violation": False}
+    out = evaluate_agenda([lone_view])
+    assert len(out) == 1 and out[0]["status"] == "REJECTED", out
+    assert "not marked as rectifying" in out[0]["reason"], out
+    repaired_view = {**lone_view, "id": "view-repaired", "rectifies_violation": True}
+    out = evaluate_agenda([repaired_view])
+    assert len(out) == 1 and out[0]["status"] == "ACCEPTED", out
+
+    competing_views = [
+        {"id": "view-bad", "class": "View Application", "decision_key": "view:v2",
+         "candidate": "view:b", "specificity": 10, "rectifies_violation": False},
+        {"id": "view-good", "class": "View Application", "decision_key": "view:v2",
+         "candidate": "view:c", "specificity": 1, "rectifies_violation": True},
+    ]
+    out = evaluate_agenda(competing_views)
+    decisions = {row["id"]: row["status"] for row in out}
+    assert decisions == {"view-bad": "REJECTED", "view-good": "ACCEPTED"}, out
+    print("PASS: origin filtering, Table 3 provenance, shared-key competition, singleton/competing View repair checks, and singles-first agenda wiring")
     print("LIMIT: hand-authored paths and decision keys; no KODIAK semantics or key construction")
 
 
