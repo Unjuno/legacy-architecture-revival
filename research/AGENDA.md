@@ -1,6 +1,10 @@
 # Research agenda
 
-## Latest cycle: R72b LogicBench(Aug) adequacy — FAIL
+## Latest cycle: R72c commutation semantics — UNRESOLVED_PARSE
+
+The amended audit covered 600 LogicBench(Aug) commutation questions. The fixed truth-table parser resolved 271 rows, all matching `(P OR Q) entails (A OR B)`; 329 surface-negation forms were unresolved. Independent verification of parsed IDs, mappings, labels and counts passes. This is neither a family-wide semantics pass nor a model result. No parser tuning or Eval access occurred. Next, use a separate rights-cleared, formally specified task or source to test the actual representation-to-runtime question; do not tune on these opened Aug rows. See [R72c archive](../results/r72c_commutation_semantics_20261206_r1/README.md), [protocol](R72C_LOGICBENCH_AUG_SEMANTICS_AUDIT.md), and [scope amendment](R72C_AMENDMENT_001.md). Overall goal remains ACTIVE.
+
+## Prior LogicBench cycle: R72b Aug linear-baseline adequacy — FAIL
 
 The fixed context-grouped sparse TF-IDF logistic baseline scored 88.65% on 960 held-out questions across 239 context groups (bootstrap 95% CI 86.30–90.69%), missing the preregistered 95% adequacy gate. Four families scored 98.28–100%; disjunctive syllogism, hypothetical syllogism, material implication and modus tollens scored 72.50%, 81.45%, 85.16% and 68.00%. This is baseline inadequacy, not evidence against a classical executor. A corrected post-fit independent audit replays all model predictions and verifies the artifact manifest; its preserved earlier verifier defects do not change the FAIL. Eval remains unopened. Next registered step: R72c checks labels against formal entailment using a frozen limited grammar. See [R72b archive](../results/r72b_logicbench_aug_adequacy_20261206_r1/README.md) and [R72c plan](R72C_LOGICBENCH_AUG_SEMANTICS_AUDIT.md). Overall research goal remains ACTIVE.
 

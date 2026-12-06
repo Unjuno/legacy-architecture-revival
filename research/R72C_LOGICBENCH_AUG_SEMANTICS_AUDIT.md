@@ -1,6 +1,6 @@
 # R72c LogicBench(Aug) propositional label-semantics audit
 
-Registered 2026-12-06 after R72b failed its fixed sparse-linear adequacy gate. Status: **SCOPE AMENDED / NOT_RUN**. The original eight-family draft is narrowed by [amendment 001](R72C_AMENDMENT_001.md) to all 600 rows of the commutation family because this family has a minimal, explicit `(P OR Q)` premise and a disjunction-of-options question. Do not read `LogicBench(Eval)` or the HF mirror. No model fitting, answer-quality comparison, or tuning is permitted in this audit.
+Registered 2026-12-06 after R72b failed its fixed sparse-linear adequacy gate. Status: **EXECUTED / UNRESOLVED_PARSE**. The original eight-family draft was narrowed by [amendment 001](R72C_AMENDMENT_001.md) to all 600 rows of the commutation family because this family has a minimal, explicit `(P OR Q)` premise and a disjunction-of-options question. No `LogicBench(Eval)` or HF payload was accessed. No model was fit.
 
 ## H / T / D / C / U
 
@@ -22,3 +22,7 @@ For the amended scope, implement only exact atom matching and explicit `is/does/
 python scripts/run_r72c_commutation_audit.py --output results/r72c_commutation_semantics_20261206_r1
 python scripts/verify_r72c_commutation_audit.py --output results/r72c_commutation_semantics_20261206_r1
 ```
+
+## Outcome
+
+The runner resolved 271/600 rows; every resolved label matched the four-valuation entailment oracle. It could not map the remaining 329 negative surface forms to context atoms under the frozen narrow grammar, so the gate adjudication is `UNRESOLVED_PARSE`. The independent verifier reproduces all resolved row IDs, atom mappings, labels and counts with zero discrepancies (`PASS`). The result supports classical commutativity only on the parser-resolved 271 rows and leaves the 329 unresolved rows and all other LogicBench families undecided. The parser was not tuned or rerun. See [R72c archive](../results/r72c_commutation_semantics_20261206_r1/README.md).
