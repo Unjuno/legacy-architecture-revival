@@ -14,6 +14,7 @@ The frozen gate passed (≥100 rows, all rows paired, ≥95% scanner coverage, e
 - `attempt_002/profile.json`: successful exploratory execution after Amendment 001 corrected the source mapping. It is retained with its contemporaneous runner/protocol provenance in `ATTEMPT.json`.
 - `attempt_003/ATTEMPT.json`: the clean-commit runner guard refused execution while attempt 002 artifacts were uncommitted. No data access occurred.
 - `attempt_004/profile.json`: primary frozen reproduction, with registered commit, runner/protocol hashes, source hashes, runtime, counts, and restrictions recorded.
+- `attempt_005/profile.json`: fresh clean-commit replay. Every field except `registered_commit` exactly matches attempt 004, including source payload hashes and all aggregate counts.
 
 ## Reproduction
 
