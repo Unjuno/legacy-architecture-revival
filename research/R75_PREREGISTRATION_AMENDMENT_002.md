@@ -1,6 +1,6 @@
 # R75 preregistration amendment 002 — lineage counts before template freeze
 
-Registered 2026-12-06 before the R75 template registry, examples, model outputs or evaluation rows were created. It supersedes **only** the template-lineage counts and per-lineage row allocation in amendment 001. All source scope, H1 thresholds, split statement/query totals, model seeds, query grammar, bootstrap and environment criteria remain unchanged.
+Registered 2026-12-06 before the R75 template registry, examples, model outputs or evaluation rows were created. It supersedes the template-lineage counts and per-lineage row allocation in amendment 001 and clarifies the primary comparison boundary. All source scope, H1 thresholds, split statement/query totals, model seeds, query grammar, bootstrap and environment criteria remain unchanged.
 
 This amendment also clarifies the already-registered comparison boundary without changing a hypothesis or gate: the primary R75 H1 outcome is text-to-graph construction from the story's relation statements. The fixed query parser is a shared downstream component, its exact-match result is reported separately, and query-parse errors are excluded from the primary H1 answer metric (which conditions on the registered query parse); O remains a gold-structure executor diagnostic. No free-form query parsing claim is made. This avoids conflating story representation with the known trivial query grammar.
 
