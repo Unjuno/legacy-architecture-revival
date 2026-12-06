@@ -63,3 +63,7 @@ For each bootstrap cell, accuracy draws resample paired graph clusters (10,000 d
 ## Current execution state
 
 Before generating any R70 data, this code freeze must be committed and its SHA256 manifest verified. R70 confirmation is prohibited until the per-program development gate authorizes it. The overall research goal remains active regardless of the outcome of this cycle.
+
+### Confirmation adjudicator correction (2026-12-06)
+
+The first `program_6803_q128/adjudication.json` used seed-41 isolated-RSS reports for all three model seeds because the adjudicator accepted only one memory report per route. This was a reporting/adjudication implementation defect; it did not alter confirmation inputs, predictions, latency samples, or model artifacts. The corrected adjudicator reads each route's `memory_{route}_seed{seed}.json`, validates route/program/seed/data identity, and applies the same preregistered resource gates to the matching seed. All affected cell reports must be regenerated from already-scored metrics, bootstrap outputs and the nine archived RSS reports. No confirmation input may be rescored for this correction. The original incorrect adjudication is retained in Git history; the replacement JSON is a derived correction and is identified by the corrected code commit.
