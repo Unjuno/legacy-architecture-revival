@@ -1,0 +1,231 @@
+{
+  "H1_confirmation": "NOT_RUN",
+  "H2": "NOT_TESTED",
+  "H3": "NOT_TESTED",
+  "confirmation_created": false,
+  "confirmation_scored": false,
+  "data_manifest_sha256": "8ca7dafbc1f4b5d41a2c15e1a8b093676ecaf9b7980aff6fbb9c61484b260e07",
+  "gate_scope": "PARTIAL_DEVELOPMENT_SCREEN; full six-cell aggregate not run",
+  "interpretation_limit": "synthetic-only partial development gate; no confirmation or architecture-wide claim",
+  "missing_cells": [
+    [
+      "A_direct",
+      23
+    ],
+    [
+      "A_direct",
+      41
+    ],
+    [
+      "B_typed_ir",
+      23
+    ],
+    [
+      "B_typed_ir",
+      41
+    ]
+  ],
+  "observed_B_seed_solver_validity": {
+    "17": 0.68375
+  },
+  "partial_cells": {
+    "A_direct_17": {
+      "H1_confirmation": "NOT_RUN",
+      "H2": "NOT_TESTED",
+      "H3": "NOT_TESTED",
+      "assembly_seconds": 0.002616941768792458,
+      "by_network": {
+        "bn2300": {
+          "accuracy": 0.075,
+          "correct": 15,
+          "n": 200,
+          "solver_valid": 15
+        },
+        "bn2301": {
+          "accuracy": 0.075,
+          "correct": 15,
+          "n": 200,
+          "solver_valid": 15
+        },
+        "bn2302": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 200,
+          "solver_valid": 49
+        },
+        "bn2303": {
+          "accuracy": 0.15,
+          "correct": 30,
+          "n": 200,
+          "solver_valid": 127
+        }
+      },
+      "by_novelty_cell": {
+        "heldout_development|heldout_development": {
+          "accuracy": 0.01,
+          "correct": 2,
+          "n": 200,
+          "valid": 42
+        },
+        "heldout_development|seen_fit": {
+          "accuracy": 0.04,
+          "correct": 8,
+          "n": 200,
+          "valid": 40
+        },
+        "seen_fit|heldout_development": {
+          "accuracy": 0.135,
+          "correct": 27,
+          "n": 200,
+          "valid": 65
+        },
+        "seen_fit|seen_fit": {
+          "accuracy": 0.115,
+          "correct": 23,
+          "n": 200,
+          "valid": 59
+        }
+      },
+      "compile_seconds": 9.545886132400483e-05,
+      "confirmation_created": false,
+      "confirmation_scored": false,
+      "cpt_program_exact_count": 1,
+      "cpt_program_exact_rate": 0.04,
+      "data_manifest_sha256": "8ca7dafbc1f4b5d41a2c15e1a8b093676ecaf9b7980aff6fbb9c61484b260e07",
+      "end_to_end_serving_seconds": 709.3018370070931,
+      "end_to_end_throughput_qps": 1.1278696293465258,
+      "generation_seconds": 703.6595049071329,
+      "limitations": [
+        "synthetic only",
+        "one route/seed replay",
+        "no efficiency or historical-cause claim"
+      ],
+      "method": "A_direct",
+      "numeric_accuracy": 0.075,
+      "numeric_correct": 60,
+      "oracle_exact": true,
+      "oracle_numeric": 800,
+      "prediction_sha256": "5d1a03d36f907b45ff86ccccd3f32cd7847bac29e1b970b0253db74de67a8377",
+      "probabilistic_inference_seconds": 5.108223704359261,
+      "qe_program_exact_count": 198,
+      "qe_program_exact_rate": 0.2475,
+      "query_total": 800,
+      "rmse_valid_only": 0.3887167121581889,
+      "seed": 17,
+      "solver_status_counts": {
+        "numeric": 206,
+        "solver_error:InconsistentEvidenceError": 194,
+        "solver_error:InvalidValue": 315,
+        "solver_error:UnknownClause": 85
+      },
+      "solver_valid": 206,
+      "solver_validity": 0.2575,
+      "stage": "DEVELOPMENT_ONLY",
+      "status": "INDEPENDENT_ROUTE_REPLAY_COMPLETE",
+      "study": "R82 tokenizer-compatible typed-record diagnostic",
+      "tokenization_seconds": 0.5313959949708078
+    },
+    "B_typed_ir_17": {
+      "H1_confirmation": "NOT_RUN",
+      "H2": "NOT_TESTED",
+      "H3": "NOT_TESTED",
+      "assembly_seconds": 0.0025477468298049644,
+      "by_network": {
+        "bn2300": {
+          "accuracy": 0.62,
+          "correct": 124,
+          "n": 200,
+          "solver_valid": 126
+        },
+        "bn2301": {
+          "accuracy": 0.565,
+          "correct": 113,
+          "n": 200,
+          "solver_valid": 176
+        },
+        "bn2302": {
+          "accuracy": 0.66,
+          "correct": 132,
+          "n": 200,
+          "solver_valid": 132
+        },
+        "bn2303": {
+          "accuracy": 0.56,
+          "correct": 112,
+          "n": 200,
+          "solver_valid": 113
+        }
+      },
+      "by_novelty_cell": {
+        "heldout_development|heldout_development": {
+          "accuracy": 0.595,
+          "correct": 119,
+          "n": 200,
+          "valid": 142
+        },
+        "heldout_development|seen_fit": {
+          "accuracy": 0.645,
+          "correct": 129,
+          "n": 200,
+          "valid": 147
+        },
+        "seen_fit|heldout_development": {
+          "accuracy": 0.535,
+          "correct": 107,
+          "n": 200,
+          "valid": 120
+        },
+        "seen_fit|seen_fit": {
+          "accuracy": 0.63,
+          "correct": 126,
+          "n": 200,
+          "valid": 138
+        }
+      },
+      "compile_seconds": 0.0035818949691019952,
+      "confirmation_created": false,
+      "confirmation_scored": false,
+      "cpt_program_exact_count": 24,
+      "cpt_program_exact_rate": 0.96,
+      "data_manifest_sha256": "8ca7dafbc1f4b5d41a2c15e1a8b093676ecaf9b7980aff6fbb9c61484b260e07",
+      "end_to_end_serving_seconds": 527.367196400417,
+      "end_to_end_throughput_qps": 1.5169695905631937,
+      "generation_seconds": 522.5842105859483,
+      "limitations": [
+        "synthetic only",
+        "one route/seed replay",
+        "no efficiency or historical-cause claim"
+      ],
+      "method": "B_typed_ir",
+      "numeric_accuracy": 0.60125,
+      "numeric_correct": 481,
+      "oracle_exact": true,
+      "oracle_numeric": 800,
+      "prediction_sha256": "a906ea44ac41407d704dbd5a1453f9ab00c727ca2ce3cc88be335a240604309e",
+      "probabilistic_inference_seconds": 4.224195236893138,
+      "qe_program_exact_count": 746,
+      "qe_program_exact_rate": 0.9325,
+      "query_total": 800,
+      "rmse_valid_only": 0.07000342948580923,
+      "seed": 17,
+      "solver_status_counts": {
+        "numeric": 547,
+        "record_compile_error": 253
+      },
+      "solver_valid": 547,
+      "solver_validity": 0.68375,
+      "stage": "DEVELOPMENT_ONLY",
+      "status": "INDEPENDENT_ROUTE_REPLAY_COMPLETE",
+      "study": "R82 tokenizer-compatible typed-record diagnostic",
+      "tokenization_seconds": 0.5526609357766574
+    }
+  },
+  "reason": "A frozen conjunctive per-B-seed validity criterion has failed; no additional seed can reverse the observed failed seed.",
+  "stage": "DEVELOPMENT_ONLY",
+  "status": "FAIL_ADEQUACY",
+  "study": "R82 tokenizer-compatible typed-record diagnostic",
+  "verification_sha256": {
+    "A_direct_17": "1d012e771374f3bd9c0fdc2ced23cc9c79192a37fbc5ed8590e6f1e53465a688",
+    "B_typed_ir_17": "8a3d9a1c04115476b31c5c1698c6090eddf0e05e3b6c1abff8d5e4c723de63e5"
+  }
+}

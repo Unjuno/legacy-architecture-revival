@@ -1,0 +1,291 @@
+{
+  "builder_sha256": "179e584a34ac064fd3784dd690e4bb8ddbca9a5ef346da53511d62c0d106c492",
+  "confirmation_created": false,
+  "confirmation_scored": false,
+  "data_auditor_sha256": "4611b85c9751d2638b07c548ec49f25b9b2290a124568873ee9473ff3993d0b3",
+  "development_finalizer_sha256": "184f7e57f381331909b9c122d73137d130bc993980d62d957db812f339e738cc",
+  "development_network_seeds": [
+    2300,
+    2301,
+    2302,
+    2303
+  ],
+  "development_qe_factorial_cells": {
+    "heldout_development|heldout_development": 200,
+    "heldout_development|seen_fit": 200,
+    "seen_fit|heldout_development": 200,
+    "seen_fit|seen_fit": 200
+  },
+  "files": {
+    "development.jsonl": {
+      "bytes": 1250411,
+      "rows": 825,
+      "sha256": "d2498cbabf6acc3b0faf5d31f8b8ff582e9cf47616eb4a40e2d3c53948e4686a"
+    },
+    "development_oracle.jsonl": {
+      "bytes": 472588,
+      "rows": 800,
+      "sha256": "d30e9078ed5f3db9b325932bac534cbde76287a207b5b4a10778a0bd8f73cfa1"
+    },
+    "train.jsonl": {
+      "bytes": 2489061,
+      "rows": 2481,
+      "sha256": "66691ea903906c11ee68f5be48cd671f1e2a8edbc7da26664867b63c2dffda43"
+    }
+  },
+  "fit_network_seeds": [
+    1200,
+    1201,
+    1202,
+    1203,
+    1204,
+    1205,
+    1206,
+    1207,
+    1208,
+    1209,
+    1210,
+    1211
+  ],
+  "independent_verifier_sha256": "792202cb1edc70e13c1a262664e54905d2d0f2d27c8d35dffee6647ca0e6e4a7",
+  "networks": [
+    {
+      "alias_names": [
+        "quartz",
+        "sparrow",
+        "valve",
+        "orchid"
+      ],
+      "cpt_rows": 10,
+      "network_id": "bn1200",
+      "network_seed": 1200,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "marble",
+        "raven",
+        "pulley",
+        "tulip"
+      ],
+      "cpt_rows": 5,
+      "network_id": "bn1201",
+      "network_seed": 1201,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "quartz",
+        "robin",
+        "piston",
+        "tulip"
+      ],
+      "cpt_rows": 7,
+      "network_id": "bn1202",
+      "network_seed": 1202,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "marble",
+        "sparrow",
+        "lever",
+        "daisy"
+      ],
+      "cpt_rows": 7,
+      "network_id": "bn1203",
+      "network_seed": 1203,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "shale",
+        "robin",
+        "pulley",
+        "tulip"
+      ],
+      "cpt_rows": 6,
+      "network_id": "bn1204",
+      "network_seed": 1204,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "shale",
+        "robin",
+        "piston",
+        "daisy"
+      ],
+      "cpt_rows": 8,
+      "network_id": "bn1205",
+      "network_seed": 1205,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "quartz",
+        "robin",
+        "pulley",
+        "daisy"
+      ],
+      "cpt_rows": 9,
+      "network_id": "bn1206",
+      "network_seed": 1206,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "granite",
+        "falcon",
+        "pulley",
+        "tulip"
+      ],
+      "cpt_rows": 5,
+      "network_id": "bn1207",
+      "network_seed": 1207,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "granite",
+        "falcon",
+        "piston",
+        "violet"
+      ],
+      "cpt_rows": 7,
+      "network_id": "bn1208",
+      "network_seed": 1208,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "granite",
+        "sparrow",
+        "pulley",
+        "violet"
+      ],
+      "cpt_rows": 7,
+      "network_id": "bn1209",
+      "network_seed": 1209,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "granite",
+        "robin",
+        "valve",
+        "orchid"
+      ],
+      "cpt_rows": 5,
+      "network_id": "bn1210",
+      "network_seed": 1210,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "quartz",
+        "robin",
+        "piston",
+        "daisy"
+      ],
+      "cpt_rows": 5,
+      "network_id": "bn1211",
+      "network_seed": 1211,
+      "nodes": 4,
+      "qes": 200,
+      "split": "fit"
+    },
+    {
+      "alias_names": [
+        "granite",
+        "badger",
+        "pulley",
+        "peony"
+      ],
+      "cpt_rows": 7,
+      "network_id": "bn2300",
+      "network_seed": 2300,
+      "nodes": 4,
+      "qes": 200,
+      "split": "development"
+    },
+    {
+      "alias_names": [
+        "marble",
+        "otter",
+        "piston",
+        "poppy"
+      ],
+      "cpt_rows": 6,
+      "network_id": "bn2301",
+      "network_seed": 2301,
+      "nodes": 4,
+      "qes": 200,
+      "split": "development"
+    },
+    {
+      "alias_names": [
+        "quartz",
+        "rabbit",
+        "valve",
+        "clover"
+      ],
+      "cpt_rows": 6,
+      "network_id": "bn2302",
+      "network_seed": 2302,
+      "nodes": 4,
+      "qes": 200,
+      "split": "development"
+    },
+    {
+      "alias_names": [
+        "shale",
+        "heron",
+        "lever",
+        "iris"
+      ],
+      "cpt_rows": 6,
+      "network_id": "bn2303",
+      "network_seed": 2303,
+      "nodes": 4,
+      "qes": 200,
+      "split": "development"
+    }
+  ],
+  "no_external_or_paid_api": true,
+  "protocol_sha256": "c2c193564f42841884291539e711ff238005391044602f1b160235ca4b75f796",
+  "r81_common_sha256": "28911158b4d36fb699c57040f851b12bc26b4b6fe920bd15ccaf34ec98244bc8",
+  "record_parser_sha256": "78841f6b5bf4e124eedfffc87f74c305516a8ff0ae585e4bd197f7215251fbb7",
+  "registered_commit": "0ba20781e615cb2a39430331c2d7ec1db45ac0d4",
+  "requirements_sha256": "a8a5bd6af3065c18f5076742ab875ee40caa8c96bd4602abb35012be5f646bf7",
+  "runner_sha256": "843fb9b49ccf3411d027a1ee435a5fb408a329030d586d5a54c56ab486e246f6",
+  "runtime": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "problog": "2.3.0",
+    "python": "3.12.14"
+  },
+  "stage": "DEVELOPMENT_ONLY",
+  "study": "R82 tokenizer-compatible typed-record diagnostic"
+}
