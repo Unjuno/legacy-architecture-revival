@@ -35,3 +35,5 @@ This note does not alter Amendment 002's sample counts, hypotheses, or gates. No
 ## Paired prototype audit
 
 A small set of eight C/F and I/D wording pairs plus two S controls is stored at [`paired_template_prototypes_v1.json`](../experiments/faustus_r75/paired_template_prototypes_v1.json). A data-free word-overlap and old-cue scan found zero prior R1 cue substring hits after revising two forms; pairwise word-set Jaccard ranges 0.27–0.60 for C/F and 0.30–0.57 for I/D. This only measures text overlap. The provisional project-author semantic review and unresolved definite-value/metaphorical-containment concerns are in the [audit archive](../results/r75_paired_template_prototype_audit_20261206_r1/README.md). No forms are approved and no rows have been generated.
+
+The project-author semantic review is in [`R75_PROTOTYPE_SEMANTIC_REVIEW.md`](R75_PROTOTYPE_SEMANTIC_REVIEW.md). It changed `cf_04` to mark an actual recorded value and `id_01` to improve the D wording. The follow-up data-free scan remains a design diagnostic only; see [r2 archive](../results/r75_paired_template_prototype_audit_20261206_r2/README.md). Independent language review remains outstanding.

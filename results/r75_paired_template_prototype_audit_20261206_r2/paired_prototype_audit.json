@@ -1,0 +1,177 @@
+{
+  "R1_cue_count": 64,
+  "errors": [],
+  "interpretation": "Word overlap is a lexical diagnostic only. It cannot establish entailment, parser competence, label leakage in a trained model, or H1 performance.",
+  "old_manifest_counts": {
+    "template_manifest_r64_v1.json": 120,
+    "template_manifest_v1.json": 96
+  },
+  "pair_count": 8,
+  "pairs": [
+    {
+      "contrast": "C_vs_F",
+      "id": "cf_01",
+      "jaccard": 0.6,
+      "left_only_words": [
+        "every",
+        "possible"
+      ],
+      "old_cue_hits": [],
+      "right_only_words": [
+        "recorded",
+        "the"
+      ],
+      "semantic_review": "PENDING",
+      "shared_word_count": 6,
+      "union_word_count": 10
+    },
+    {
+      "contrast": "C_vs_F",
+      "id": "cf_02",
+      "jaccard": 0.3077,
+      "left_only_words": [
+        "any",
+        "be",
+        "can",
+        "must",
+        "occupy",
+        "that"
+      ],
+      "old_cue_hits": [],
+      "right_only_words": [
+        "is",
+        "occupying",
+        "the"
+      ],
+      "semantic_review": "PENDING",
+      "shared_word_count": 4,
+      "union_word_count": 13
+    },
+    {
+      "contrast": "C_vs_F",
+      "id": "cf_03",
+      "jaccard": 0.3333,
+      "left_only_words": [
+        "all",
+        "fall",
+        "permitted",
+        "values"
+      ],
+      "old_cue_hits": [],
+      "right_only_words": [
+        "falls",
+        "stored",
+        "the",
+        "value"
+      ],
+      "semantic_review": "PENDING",
+      "shared_word_count": 4,
+      "union_word_count": 12
+    },
+    {
+      "contrast": "C_vs_F",
+      "id": "cf_04",
+      "jaccard": 0.25,
+      "left_only_words": [
+        "belong",
+        "fills",
+        "has",
+        "whatever"
+      ],
+      "old_cue_hits": [],
+      "right_only_words": [
+        "belongs",
+        "filling",
+        "item",
+        "recorded",
+        "the"
+      ],
+      "semantic_review": "PENDING",
+      "shared_word_count": 3,
+      "union_word_count": 12
+    },
+    {
+      "contrast": "I_vs_D",
+      "id": "id_01",
+      "jaccard": 0.2308,
+      "left_only_words": [
+        "among",
+        "included",
+        "individual",
+        "members",
+        "of"
+      ],
+      "old_cue_hits": [],
+      "right_only_words": [
+        "beneath",
+        "broader",
+        "hierarchy",
+        "in",
+        "ordered"
+      ],
+      "semantic_review": "PENDING",
+      "shared_word_count": 3,
+      "union_word_count": 13
+    },
+    {
+      "contrast": "I_vs_D",
+      "id": "id_02",
+      "jaccard": 0.3846,
+      "left_only_words": [
+        "catalog",
+        "instance",
+        "object",
+        "one"
+      ],
+      "old_cue_hits": [],
+      "right_only_words": [
+        "a",
+        "class",
+        "narrower",
+        "taxonomy"
+      ],
+      "semantic_review": "PENDING",
+      "shared_word_count": 5,
+      "union_word_count": 13
+    },
+    {
+      "contrast": "I_vs_D",
+      "id": "id_03",
+      "jaccard": 0.4444,
+      "left_only_words": [
+        "an",
+        "in",
+        "individual"
+      ],
+      "old_cue_hits": [],
+      "right_only_words": [
+        "a",
+        "below"
+      ],
+      "semantic_review": "PENDING",
+      "shared_word_count": 4,
+      "union_word_count": 9
+    },
+    {
+      "contrast": "I_vs_D",
+      "id": "id_04",
+      "jaccard": 0.5714,
+      "left_only_words": [
+        "individual",
+        "member"
+      ],
+      "old_cue_hits": [],
+      "right_only_words": [
+        "subordinate"
+      ],
+      "semantic_review": "PENDING",
+      "shared_word_count": 4,
+      "union_word_count": 7
+    }
+  ],
+  "prototype_sha256": "6f59e1c91879cbbbf23be76eebb2da741df2d9897ee796de89301b3306ef8649",
+  "scope": "draft wording probes only; no generated examples, models, or evaluation rows",
+  "script_sha256": "0168f22faea462120eb028c1031f7a49b3f3bd32eaefdbce17844ce0c454ada0",
+  "slot_control_count": 2,
+  "status": "DESIGN_DIAGNOSTIC_ONLY"
+}
