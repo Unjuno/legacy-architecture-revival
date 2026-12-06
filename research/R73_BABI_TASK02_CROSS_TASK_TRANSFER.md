@@ -49,3 +49,11 @@ First implement and commit the validation runner, worker, analyzer and independe
 ## Status and next research
 
 R73 tests H1/H2 only. Regardless of its outcome, the overall Legacy Architecture Revival goal remains **ACTIVE**. A future H3 will require a competent direct-answer neural baseline on the same Task 2 split and a separate adequacy/test protocol. If R73 is informative, continue with a distinct task/linguistic condition or broader transfer; do not present one bAbI result as overall completion.
+
+## R73 execution adjudication
+
+The Task 2 validation candidate was run, but its runtime queried actor location for `Where is X?` and omitted the required object-location state. All five routes returned null on all 100 validation questions; event-fact unparsed counts were zero. The teacher gate fails at 0%, so H1/H2 are `NOT_RUN_VALIDATION_GATE`, not negative architecture results. The Task 2 test member remains unopened. The post-run bootstrap serialization defect and audit-tool correction are documented in [amendment 002](R73_AMENDMENT_002.md), [r1 archive](../results/r73_task02_validation_20261206_r1/README.md), and [independent adjudication](../results/r73_task02_validation_20261206_r1_adjudication_r2/README.md). A distinct object-location runtime study needs new preregistration; any use of the already opened validation rows must be declared as development.
+
+## R73 post-run preservation note
+
+The R73 r1 analysis and empty `bootstrap_draws.jsonl` are retained exactly as written; its runner failed after the preliminary analysis due to a finalizer defect. The separate r2 adjudication checks the source rows, hashes and saved predictions, but does not reconstruct missing R73 bootstrap evidence. R74 is a separately preregistered development run on the already-opened validation rows; it is not a repair of R73 and does not convert R73's 0/100 caused by the Task 3/Task 2 semantic mismatch into evidence about H1/H2.
