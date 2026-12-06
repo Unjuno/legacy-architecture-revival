@@ -218,7 +218,7 @@ def main() -> None:
             if old.get(key) != run_manifest[key]: raise SystemExit("RESUME_MANIFEST_MISMATCH")
     write_json(args.output / "run_manifest.json", run_manifest)
     print(json.dumps({"event": "training_started", "method": args.method, "seed": args.seed,
-                      "fit_rows": len(data_rows), "dev_rows": len(dev_rows), "start_epoch": start_epoch}, flush=True))
+                      "fit_rows": len(data_rows), "dev_rows": len(dev_rows), "start_epoch": start_epoch}), flush=True)
     if not ckpt.exists():
         initial = {"model": model.state_dict(), "optimizer": optimizer.state_dict(),
                    "scheduler": scheduler.state_dict(), "next_epoch": 0,
@@ -260,10 +260,10 @@ def main() -> None:
                 print(json.dumps({"event": "training_heartbeat", "epoch": epoch + 1,
                                   "steps": len(losses), "total_steps": steps_per_epoch,
                                   "mean_recent_loss": float(np.mean(losses[-100:])),
-                                  "elapsed_seconds": time.perf_counter()-epoch_start}, flush=True))
+                                  "elapsed_seconds": time.perf_counter()-epoch_start}), flush=True)
         model.eval()
         epoch_seconds = time.perf_counter() - epoch_start
-        print(json.dumps({"event": "checkpoint_write_started", "epoch": epoch + 1}, flush=True))
+        print(json.dumps({"event": "checkpoint_write_started", "epoch": epoch + 1}), flush=True)
         state = {"model": model.state_dict(), "optimizer": optimizer.state_dict(),
                  "scheduler": scheduler.state_dict(), "next_epoch": epoch + 1,
                  "python_rng": random.getstate(), "numpy_rng": np.random.get_state(),
@@ -278,7 +278,7 @@ def main() -> None:
                "checkpoint_sha256": file_sha(ckpt)}
         with metrics_path.open("a") as f:
             f.write(json.dumps(rec, sort_keys=True) + "\n"); f.flush(); os.fsync(f.fileno())
-        print(json.dumps({"event": "epoch_complete", **rec}, flush=True))
+        print(json.dumps({"event": "epoch_complete", **rec}), flush=True)
 
     final_model_sha = model_digest(model)
     run_manifest.update({"status": "GENERATING", "final_model_state_sha256": final_model_sha,
@@ -328,7 +328,7 @@ def main() -> None:
             if (idx + 1) % 100 == 0:
                 os.fsync(partial.fileno())
                 print(json.dumps({"event": "generation_progress", "rows": idx + 1,
-                                  "total": len(dev_rows)}, flush=True))
+                                  "total": len(dev_rows)}), flush=True)
     partial.flush(); os.fsync(partial.fileno()); partial.close()
     pred_path = args.output / "predictions.jsonl"
     os.replace(partial_path, pred_path)
@@ -341,7 +341,7 @@ def main() -> None:
     write_json(args.output / "run_manifest.json", run_manifest)
     print(json.dumps({"event": "run_complete", "prediction_rows": len(predictions),
                       "predictions_sha256": run_manifest["predictions_sha256"],
-                      "model_state_sha256": final_model_sha}, flush=True))
+                      "model_state_sha256": final_model_sha}), flush=True)
     log_file.close()
 
 if __name__ == "__main__":
