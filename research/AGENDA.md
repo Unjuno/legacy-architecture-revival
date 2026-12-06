@@ -4,7 +4,7 @@
 
 ## R77 ATOMIC 2020 candidate (2026-12-06)
 
-**CONDITIONAL ADVANCE to task-design/metadata preflight only; payload unopened.** Official paper/repo/card identify CC-BY data, an official three-way split, and held-out normalized heads. COMET evaluates `(head, relation) → natural-language tail` generation, so it is not itself a multi-hop classical-inference benchmark and its published scores cannot be directly compared with marker passing. Potential route: independently define a train-only-derived, head-disjoint bounded path-query task over a small causal/temporal relation subset, only if those defeasible commonsense edges admit defensible composition semantics. Do not open official dev/test or run COMET yet. See [R77 audit](R77_ATOMIC2020_CANDIDATE_AUDIT.md). Overall goal ACTIVE.
+**CONDITIONAL ADVANCE to task-design/metadata preflight only; payload unopened.** Official paper/repo/card identify CC-BY data, an official three-way split, and held-out normalized heads. COMET evaluates `(head, relation) → natural-language tail` generation, so it is not itself a multi-hop classical-inference benchmark and its published scores cannot be directly compared with marker passing. The paper defines event relations as likely/defeasible and supplies no chain-composition axioms; raw causal-path chaining is not justified. First decide whether a separately human-reviewed bounded task can supply valid semantics, else park this as one-hop knowledge completion. Do not open payload or official dev/test yet. See [R77 audit](R77_ATOMIC2020_CANDIDATE_AUDIT.md). Overall goal ACTIVE.
 
 ## R76 NARS candidate audit (2026-12-06)
 
