@@ -15,7 +15,7 @@ Then run the committed CPU model pipeline and independent ProbLog replay:
 python experiments/r80_quite_h1/run_h1.py --registered-commit <commit> \
   --data-dir results/r80_quite_h1_development_20261206_r1 \
   --model-dir <local-pinned-model-snapshot> --out results/r80_quite_h1_run_20261206_r1 \
-  --threads 4
+  --threads 2
 python experiments/r80_quite_h1/verify_h1.py \
   --data-dir results/r80_quite_h1_development_20261206_r1 \
   --run-dir results/r80_quite_h1_run_20261206_r1

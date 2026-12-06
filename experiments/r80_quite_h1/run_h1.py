@@ -78,7 +78,7 @@ def solve(program):
  if not np.isfinite(v) or v<0 or v>1:return {"status":"invalid_probability","probability":None,"solver_seconds":time.perf_counter()-t}
  return {"status":"numeric","probability":v,"solver_seconds":time.perf_counter()-t}
 def main():
- ap=argparse.ArgumentParser();ap.add_argument("--data-dir",type=Path,required=True);ap.add_argument("--model-dir",type=Path,required=True);ap.add_argument("--out",type=Path,required=True);ap.add_argument("--registered-commit",required=True);ap.add_argument("--method",choices=["A_random_t5","B_pretrained_flan_t5"]);ap.add_argument("--seed",type=int,choices=SEEDS);ap.add_argument("--threads",type=int,default=4,choices=(1,2,4));a=ap.parse_args()
+ ap=argparse.ArgumentParser();ap.add_argument("--data-dir",type=Path,required=True);ap.add_argument("--model-dir",type=Path,required=True);ap.add_argument("--out",type=Path,required=True);ap.add_argument("--registered-commit",required=True);ap.add_argument("--method",choices=["A_random_t5","B_pretrained_flan_t5"]);ap.add_argument("--seed",type=int,choices=SEEDS);ap.add_argument("--threads",type=int,default=2,choices=(1,2,4));a=ap.parse_args()
  head=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip();dirty=subprocess.check_output(["git","status","--porcelain"],cwd=ROOT,text=True).strip()
  if head!=a.registered_commit or dirty:raise SystemExit("CLEAN_REGISTERED_COMMIT_REQUIRED")
  if a.out.exists() and any(a.out.iterdir()):raise SystemExit("REFUSE_NONEMPTY_OUTPUT")
