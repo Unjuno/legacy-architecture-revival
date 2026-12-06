@@ -26,7 +26,7 @@ This packet is for a qualified reviewer independent of the candidate author. Rev
 
 The data-free validator reports 140/140 normalized-unique strings, zero old cue substring overlaps, zero ≥0.90 cross-lineage similarity triggers, and 142 label-exclusive word types (descriptive only). The gate correctly returns `FAIL_DO_NOT_GENERATE`: all 140 independent human decisions remain pending. These checks do not establish entailment, naturalness, or model performance.
 
-Amendment 005 also records a source-semantic caveat in the proposed graph: `frame_f` is both an S-edge source and an I-edge source. If this role reuse is inconsistent with the intended Table 1 semantics, stop and register a corrected pre-data topology. No benchmark examples or labels have been generated.
+Amendment 005 notes that `frame_f` is both an S-edge source and an I-edge source. A later primary-source audit found this combination consistent with Norvig's representation when `frame_f` denotes a specific event/frame instance: the article's `HAVING.1` representation has type `HAVING` and named slot fillers in one internal structure (§7, printed p. 588); Table 2's Filler path uses the corresponding `F^- S^- I D*` composition (printed p. 599). See [source audit](R75_FRAME_INSTANCE_SLOT_MEMBERSHIP_SOURCE_AUDIT.md). This author-side topology clarification does not review or approve the 140 English statements. Reviewers should still reject wording that treats `frame_f` as a class while assigning it instance membership, or otherwise leaves the role ambiguous. The independent 140-row human gate remains open; no benchmark examples or labels have been generated.
 
 ## Review record
 
