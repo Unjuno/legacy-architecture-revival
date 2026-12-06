@@ -37,7 +37,7 @@ This preserves row totals and balances template lineage across labels. The exact
 
 ## Per-template semantic review fields
 
-The frozen machine registry must bind the current R75 plan, Amendments 001–004, Norvig source crosswalk, and this audit specification by SHA-256. It must store, for every exact surface form:
+The frozen machine registry must bind the current R75 plan, Amendments 001–005, Norvig source crosswalk, and this audit specification by SHA-256. It must store, for every exact surface form:
 
 - immutable `template_id`, `lineage_id`, split, label, and source citation to Norvig Table 1;
 - exact sentence template and unique argument placeholders;
@@ -67,4 +67,4 @@ Lexical cue statistics (label-exclusive tokens, train-only unigram and simple TF
 
 ## Current status
 
-The first 140-form candidate remains rejected. The ten current probes are not the 140-form registry and have not completed semantic or independent review. The C/F role audit corrected the prior F target error and the revised data-free scan reports no old R1 cue-string hits, but the probes remain provisional. No train, validation, confirmation, model-output, or evaluation rows exist. See [prototype semantic review](R75_PROTOTYPE_SEMANTIC_REVIEW.md) and [paired probe r3 audit](../results/r75_paired_template_prototype_audit_20261206_r3/README.md) once archived.
+The v8 r1/r2 registries remain historical draft candidates; r1's old-cue overlaps are preserved, and r2's four wording changes have not received independent semantic review. Amendment 005 freezes a proposed deterministic 25-edge validation/confirmation cluster topology, query subtype mix, split RNG seeds, label-order pool allocation and row allocation. v8 r3 is preserved with a stale Amendment 005 binding; v8 r4 is superseded after a protocol-document update; v8 r6 binds the current contract and remains draft with all 140 human reviews pending. No train, validation, confirmation, model-output, or evaluation rows exist. See [prototype semantic review](R75_PROTOTYPE_SEMANTIC_REVIEW.md) and [paired probe r3 audit](../results/r75_paired_template_prototype_audit_20261206_r3/README.md).

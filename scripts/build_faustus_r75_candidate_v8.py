@@ -9,7 +9,7 @@ import hashlib, json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "experiments/faustus_r75/template_registry_candidate_v8_r2.json"
+OUT = ROOT / "experiments/faustus_r75/template_registry_candidate_v8_r6.json"
 DOI = "10.1016/0364-0213(89)90024-4"
 SOURCE = "Table 1"
 ROLES = {
@@ -243,6 +243,7 @@ def main() -> None:
         "amendment_002": ROOT / "research/R75_PREREGISTRATION_AMENDMENT_002.md",
         "amendment_003": ROOT / "research/R75_PREREGISTRATION_AMENDMENT_003.md",
         "amendment_004": ROOT / "research/R75_PREREGISTRATION_AMENDMENT_004.md",
+        "amendment_005": ROOT / "research/R75_PREREGISTRATION_AMENDMENT_005.md",
         "source_crosswalk": ROOT / "research/R75_SOURCE_IMPLEMENTATION_CROSSWALK.md",
         "audit_spec": ROOT / "research/R75_TEMPLATE_REGISTRY_AUDIT_SPEC.md",
     }
