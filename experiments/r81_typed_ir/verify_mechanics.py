@@ -6,9 +6,9 @@ from pathlib import Path
 from problog import get_evaluatable
 from problog.program import PrologString
 
-RULES = """0.7::weather_true; 0.3::weather_false.
-0.8::road_true; 0.2::road_false :- weather_true.
-0.1::road_true; 0.9::road_false :- weather_false.
+RULES = """0.70::weather_true; 0.30::weather_false.
+0.80::road_true; 0.20::road_false :- weather_true.
+0.10::road_true; 0.90::road_false :- weather_false.
 """
 CASES = [
     ("evidence(weather_true, true).\nquery(road_true).\n", 0.8),
