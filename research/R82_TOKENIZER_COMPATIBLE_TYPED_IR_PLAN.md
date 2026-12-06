@@ -1,6 +1,6 @@
 # R82: tokenizer-compatible typed records for controlled ProbLog parsing
 
-Status: **MECHANICS FIXTURES PASS; CORPUS AND MODEL RUNS NOT_RUN; PROTOCOL FREEZE PENDING COMMIT.** R81 attempt 001 was inadequate because the pinned FLAN-T5 tokenizer maps JSON braces to `<unk>`. That result is a serialization implementation defect; it neither supports nor rejects the typed-IR hypothesis. R82 proposes a fresh test with a text-only record grammar that round-trips through the exact same pinned tokenizer. R81 attempt 001 remains immutable and closed to tuning.
+Status: **MECHANICS FIXTURES PASS; PIPELINE IMPLEMENTATION UNDER AUDIT; CORPUS AND MODEL RUNS NOT_RUN; PROTOCOL FREEZE PENDING COMMIT.** R81 attempt 001 was inadequate because the pinned FLAN-T5 tokenizer maps JSON braces to `<unk>`. That result is a serialization implementation defect; it neither supports nor rejects the typed-IR hypothesis. R82 proposes a fresh test with a text-only record grammar that round-trips through the exact same pinned tokenizer. R81 attempt 001 remains immutable and closed to tuning.
 
 ## Scope and question
 
@@ -27,20 +27,61 @@ type:cpt; child:summit; parents:cloud=false,root=true; p:true=0.80
 
 Field order is fixed. Evidence and parents are ordered by the node order in the source network. Values are exactly `true` or `false`; an empty list is `none`. Probabilities use two decimal places. Fields are separated by semicolon plus one ASCII space; key/value uses colon; pairs use comma; a parent alias/value uses `=`. The parser rejects duplicate, missing, extra or unknown fields, aliases, values, probabilities and parents. A small parser/compiler must be frozen and independently checked against literal ProbLog programs before any corpus generation. B input contains the same network schema as A. The full path charges tokenization, generation, parsing, schema lookup, compilation, inference and answer extraction.
 
-Data-free tokenizer preflight on the pinned snapshot verified four representative CPT/QE forms (including empty and nonempty parent/evidence lists): each example re-encodes without the unknown token and decodes byte-for-byte to the original record. This mechanics-only result is archived in [R82 tokenizer fixture r1](../results/r82_tokenizer_grammar_fixture_20261206_r1/README.md). The strict parser/compiler then passed four compiler fixtures and rejected four malformed forms; a verifier that does not import it independently replayed four literal ProbLog programs with maximum posterior error `1.39e-17`. See [R82 mechanics fixture r1](../results/r82_typed_ir_mechanics_fixture_20261206_r1/README.md). These are code mechanics only. No corpus or model result exists.
+Data-free tokenizer preflight on the pinned snapshot checked 92 strings: four representative typed records, every CPT and QE target form for all 32 aliases, and all 20 frozen language templates. Every string re-encodes without the unknown token and decodes byte-for-byte to its original text. This mechanics-only result is archived in [R82 tokenizer fixture r1](../results/r82_tokenizer_grammar_fixture_20261206_r1/README.md). The strict parser/compiler then passed four compiler fixtures and rejected four malformed forms; a verifier that does not import it independently replayed four literal ProbLog programs with maximum posterior error `1.39e-17`. See [R82 mechanics fixture r1](../results/r82_typed_ir_mechanics_fixture_20261206_r1/README.md). These are code mechanics only. No corpus or model result exists.
 
-## Proposed fresh split identities and controls
+## Frozen fresh split identities, aliases and language forms
 
-Use previously unused network seed ranges: fit `1200–1211`, development `2300–2303`, and reserve confirmation `3400–3407` without generating it. Use eight newly specified fit language templates, two new development templates and two held-out confirmation templates. Every development network has exactly 200 numeric QE items, evenly divided across the four alias/template novelty cells. Fit and development use independent graph seeds and template families. If any proposed seed/template identity is already present in project artifacts, stop before generation and select a new preregistered identity without opening evaluation outputs.
+Use previously unused network seed ranges: fit `1200–1211`, development `2300–2303`, and reserve confirmation `3400–3407` without generating it. Every development network has exactly 200 numeric QE items, evenly divided across the four alias/template novelty cells. Fit and development use independent graph seeds and template families. If any proposed seed/template identity is already present in project artifacts, stop before generation and select a new preregistered identity without opening evaluation outputs.
+
+Use the following four-role alias bank in this exact order; fit may sample indices 0–3 in each row, development's seen stratum uses indices 0–3 and held-out stratum indices 4–7. This keeps train/development alias factors disjoint within each semantic role while avoiding the R81 alias inventory:
+
+| Role | Ordered aliases |
+|---|---|
+| 0 | granite, marble, quartz, shale, basalt, gypsum, mica, slate |
+| 1 | falcon, raven, sparrow, robin, heron, badger, otter, rabbit |
+| 2 | valve, lever, pulley, piston, gasket, hinge, socket, spring |
+| 3 | orchid, tulip, daisy, violet, poppy, clover, iris, peony |
+
+Freeze these exact text templates. `{conditions}` is `no other condition` for root CPTs or an ` and `-joined list of alias states; `{evidence}` is the corresponding observation list or `no observations`; `{p}` is two-decimal probability. Fit has eight CPT and eight QE templates; each dev/confirmation set has two CPT and two QE templates.
+
+Fit CPT:
+
+1. `The true probability for {child} is {p} when {conditions}.`
+2. `When {conditions}, {child} is true with probability {p}.`
+3. `For {child} under {conditions}, the probability of true is {p}.`
+4. `Assign {child} probability {p} of being true if {conditions}.`
+5. `If {conditions}, the chance of {child} being true equals {p}.`
+6. `With {conditions}, true({child}) has probability {p}.`
+7. `Observed state {conditions} gives {child} a true likelihood of {p}.`
+8. `Set the likelihood for {child}=true to {p} given {conditions}.`
+
+Fit QE:
+
+1. `{evidence} Give P({query}=true).`
+2. `{evidence} Is {query} true, and with what probability?`
+3. `Compute the chance that {query} is true after {evidence}.`
+4. `Find the posterior probability of true {query} from {evidence}.`
+5. `{evidence} What posterior probability should be assigned to {query}=true?`
+6. `Using {evidence}, estimate P({query}=true).`
+7. `Report how likely {query} is true given {evidence}.`
+8. `Calculate the probability of true {query} conditional on {evidence}.`
+
+Development CPT: `For {conditions}, assess the probability that {child} is true: {p}.`; `The chance assigned to true {child}, given {conditions}, equals {p}.`
+
+Development QE: `Condition on {evidence}; return P({query}=true).`; `What is the true-state posterior of {query} with observations {evidence}?`
+
+Confirmation CPT: `Under assignment {conditions}, true {child} receives probability {p}.`; `Determine the true likelihood of {child} for state {conditions}; value {p}.`
+
+Confirmation QE: `Evaluate the posterior that {query} is true after {evidence}.`; `Given observations {evidence}, quantify the probability of true {query}.`
 
 Run A and B with identical fit rows and paired epoch permutations, seeds `{17,23,41}`, AdamW `5e-5`, weight decay `0.01`, batch 4, five epochs, linear 10% warmup, source/target caps 384/256, gradient norm cap 1.0, greedy decoding, deterministic algorithms, two CPU training threads and one CPU serving thread. Record hashes, package versions, CPU model/affinity/governor, backend, precision, per-query raw latency, model bytes, serialized program/record bytes, full-path process RSS, generation/compile/inference costs and offline training separately. Do not claim an architectural speed advantage from different backends or partial paths.
 
 ## Execution order
 
-1. Commit this protocol, the compact-record parser/compiler, independent literal-source oracle fixture, and tokenizer encode/decode fixture as one clean freeze.
-2. Re-run both fixtures from that commit and verify the recorded hashes. Do not edit the grammar after data generation begins.
-3. Generate only fit/development data with new identifiers; independently audit disjointness, schema, targets, answer isolation and gold ProbLog replay.
-4. Run paired A/B seeds and O replay; independently verify every prediction and full-path cost.
+1. Commit this protocol, compact-record parser/compiler, independent literal-source oracle fixture, tokenizer fixture, fit/development builder, tokenizer-aware independent data auditor, run route, replay verifier and gate finalizer as one clean freeze.
+2. Re-run mechanics/tokenizer fixtures from that commit and verify recorded hashes. Do not edit the grammar after data generation begins.
+3. Generate only fit/development data with new identifiers; independently audit disjointness, schema, targets, tokenizer round-trip, answer isolation and gold ProbLog replay. The runner must refuse to start without the independently passing audit.
+4. Run paired A/B seeds; independently verify every prediction and full-path cost.
 5. Apply the frozen adequacy gate. If it passes, only then register a fresh confirmation code path; if not, preserve results and leave confirmation unopened.
 
 Attempt 001 data are not reused, and its opened development set is not used to choose hyperparameters or select grammar variants. The tokenizer diagnostic may motivate this new representation, but R82 decisions are fixed here before R82 data generation. No paid API, remote inference or external compute is authorized.

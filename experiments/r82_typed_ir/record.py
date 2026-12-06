@@ -9,6 +9,26 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "r81_typed_ir"))
 from common import compile_cpt_ir, compile_qe_ir
 
 
+def _format_pairs(pairs: list[list[str]]) -> str:
+    if not pairs:
+        return "none"
+    return ",".join(f"{alias}={value}" for alias, value in pairs)
+
+
+def format_ir(ir: dict) -> str:
+    """Serialize a validated IR dict into the canonical one-line target."""
+    if ir.get("type") == "qe" and set(ir) == {"type", "evidence", "query"}:
+        return ("type:qe; evidence:" + _format_pairs(ir["evidence"])
+                + "; query:" + "=".join(ir["query"]))
+    if ir.get("type") == "cpt" and set(ir) == {"type", "child", "parents", "p_true"}:
+        p = float(ir["p_true"])
+        if not 0 <= p <= 1:
+            raise ValueError("probability must be in [0,1]")
+        return (f"type:cpt; child:{ir['child']}; parents:{_format_pairs(ir['parents'])}; "
+                f"p:true={p:.2f}")
+    raise ValueError("malformed typed IR")
+
+
 def _field(text: str, name: str) -> str:
     prefix = name + ":"
     if not text.startswith(prefix):
