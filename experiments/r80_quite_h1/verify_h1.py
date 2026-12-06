@@ -22,6 +22,29 @@ def solve(program):
  except Exception:return {"status":"non_numeric_result","probability":None}
  if not math.isfinite(v) or not 0<=v<=1:return {"status":"invalid_probability","probability":None}
  return {"status":"numeric","probability":v}
+def hierarchical_bootstrap(a_rows,b_rows,draws=10000,seed=20261206):
+ """Source-network -> subnetwork -> query paired resampling, fixed in protocol."""
+ def tree(rows):
+  out=defaultdict(lambda:defaultdict(list))
+  for x in rows:
+   if x['answer_status']=='numeric':out[x['group']][x['subnetwork']].append(x)
+  return out
+ at,bt=tree(a_rows),tree(b_rows);nets=sorted(set(at)&set(bt))
+ if not nets:return {'draws':0,'seed':seed,'ci95_pp':None,'mean_pp':None}
+ rng=np.random.default_rng(seed);deltas=[]
+ for _ in range(draws):
+  sampled=rng.choice(nets,size=len(nets),replace=True);scores=[]
+  for tab in (at,bt):
+   correct=total=0
+   for net in sampled:
+    subnets=sorted(set(tab[net]));picked=rng.choice(subnets,size=len(subnets),replace=True)
+    for sub in picked:
+     qs=tab[net][sub];idx=rng.integers(0,len(qs),size=len(qs))
+     correct+=sum(qs[i]['predicted_correct'] for i in idx);total+=len(idx)
+   scores.append(correct/total if total else float('nan'))
+  deltas.append((scores[1]-scores[0])*100)
+ lo,hi=np.quantile(deltas,[.025,.975])
+ return {'draws':draws,'seed':seed,'ci95_pp':[float(lo),float(hi)],'mean_pp':float(np.mean(deltas)),'network_count':len(nets),'low_resolution_note':'A single development source network cannot establish network-level uncertainty; confirmation uses the frozen 5-network split.'}
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--data-dir',type=Path,required=True);ap.add_argument('--run-dir',type=Path,required=True);a=ap.parse_args()
  dm=json.loads((a.data_dir/'data_manifest.json').read_text());sm=json.loads((a.run_dir/'summary.json').read_text())
@@ -63,7 +86,8 @@ def main():
  b=[x for x in outputs if x['method']==METHODS[1]];a_rows=[x for x in outputs if x['method']==METHODS[0]]
  gate={'all_gold_oracle_exact':all_oracle,'all_B_seeds_solver_valid_ge_95pct':all(x['solver_valid_rate']>=.95 for x in b),'A_mean_numeric_accuracy':float(np.mean([x['numeric_accuracy'] for x in a_rows])),'B_mean_numeric_accuracy':float(np.mean([x['numeric_accuracy'] for x in b])),'B_minus_A_pp':float((np.mean([x['numeric_accuracy'] for x in b])-np.mean([x['numeric_accuracy'] for x in a_rows]))*100)}
  gate['continue_to_confirmation']=bool(gate['all_gold_oracle_exact'] and gate['all_B_seeds_solver_valid_ge_95pct'] and gate['B_mean_numeric_accuracy']>=.50 and gate['B_minus_A_pp']>=5)
- assert gate==sm['development_gate']
- report={'status':'INDEPENDENT_PROBLOG_REPLAY_MATCH','python':sys.version.split()[0],'problog_replayed_qes':len(outputs)*62,'prediction_rows':len(pred),'predictions_sha256':sha(a.run_dir/'predictions.jsonl'),'gold_oracle_exact':all_oracle,'development_gate':gate,'confirmation_scored':False,'per_seed':outputs}
+ bootstrap=hierarchical_bootstrap([r for o in outputs if o['method']==METHODS[0] for r in o['query_results']],[r for o in outputs if o['method']==METHODS[1] for r in o['query_results']])
+ assert all(gate[k]==sm['development_gate'][k] for k in gate)
+ report={'status':'INDEPENDENT_PROBLOG_REPLAY_MATCH','python':sys.version.split()[0],'problog_replayed_qes':len(outputs)*62,'prediction_rows':len(pred),'predictions_sha256':sha(a.run_dir/'predictions.jsonl'),'gold_oracle_exact':all_oracle,'development_gate':gate,'development_bootstrap_diagnostic':bootstrap,'confirmation_scored':False,'per_seed':outputs}
  out=a.run_dir/'verification.json';out.write_text(json.dumps(report,indent=2,sort_keys=True)+'\n');print(json.dumps({k:v for k,v in report.items() if k!='per_seed'},indent=2,sort_keys=True))
 if __name__=='__main__':main()

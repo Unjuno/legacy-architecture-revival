@@ -40,17 +40,16 @@ def collate(batch,tokenizer):
 def construct_model(model_dir,pretrained,config):
  if pretrained:return AutoModelForSeq2SeqLM.from_pretrained(model_dir,local_files_only=True)
  return AutoModelForSeq2SeqLM.from_config(config)
-def fit_one(data,tokenizer,model_dir,pretrained,seed):
+def fit_one(data,tokenizer,model_dir,pretrained,seed,epoch_orders):
  set_seed(seed);config=AutoConfig.from_pretrained(model_dir,local_files_only=True)
  model=construct_model(model_dir,pretrained,config).cpu();model.train()
- gen=torch.Generator();gen.manual_seed(seed)
- loader=DataLoader(data,batch_size=4,shuffle=True,generator=gen,num_workers=0,collate_fn=lambda b:collate(b,tokenizer))
- steps=len(loader)*5;warmup=int(steps*.10)
+ steps=((len(data)+3)//4)*5;warmup=int(steps*.10)
  optimizer=torch.optim.AdamW(model.parameters(),lr=5e-5,weight_decay=.01)
  scheduler=get_linear_schedule_with_warmup(optimizer,num_warmup_steps=warmup,num_training_steps=steps)
  start=time.perf_counter();loss_sum=0.;steps_seen=0
  for epoch in range(5):
-  for batch in loader:
+  for start_idx in range(0,len(data),4):
+   batch=collate([data[i] for i in epoch_orders[epoch][start_idx:start_idx+4]],tokenizer)
    batch={k:v.cpu() for k,v in batch.items()};optimizer.zero_grad(set_to_none=True)
    loss=model(**batch).loss;loss.backward();torch.nn.utils.clip_grad_norm_(model.parameters(),1.0);optimizer.step();scheduler.step()
    loss_sum+=float(loss.detach());steps_seen+=1
@@ -94,9 +93,11 @@ def main():
  tokenizer=AutoTokenizer.from_pretrained(a.model_dir,local_files_only=True);config=AutoConfig.from_pretrained(a.model_dir,local_files_only=True)
  torch.set_num_threads(1);a.out.mkdir(parents=True,exist_ok=False);records=[];route_metrics=[];model_runs=[]
  dev_qe=[x for x in dev if x["kind"]=="qe"]
+ import random
+ seed_orders={s:[[int(i) for i in np.random.default_rng(s+epoch).permutation(len(train))] for epoch in range(5)] for s in SEEDS}
  for pretrained,method in ((False,"A_random_t5"),(True,"B_pretrained_flan_t5")):
   for seed in SEEDS:
-   model,fit_info=fit_one(train,tokenizer,a.model_dir,pretrained,seed)
+   model,fit_info=fit_one(train,tokenizer,a.model_dir,pretrained,seed,seed_orders[seed])
    t=time.perf_counter();preds=[]
    for row in dev:
     pred,ts,gs,src_tokens,out_tokens=generate_one(model,tokenizer,row["input"])
