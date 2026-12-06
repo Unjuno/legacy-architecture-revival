@@ -1,0 +1,16 @@
+{
+  "study_id": "R69",
+  "attempt": 3,
+  "stage": "development",
+  "program_seed": 6713,
+  "query_count": 8,
+  "command": "python scripts/evaluate_r69.py --stage development --program-seed 6713 --query-count 8 --data results/r69_query_density_20261206_r1/development/program_6713_q8/program_6713_q8.jsonl --audit results/r69_query_density_20261206_r1/development/program_6713_q8/audit.json --output-dir results/r69_query_density_20261206_r1/development_evaluation/program_6713_q8",
+  "status": "FAILED_DURING_DEVELOPMENT_EVALUATION",
+  "error": "RuntimeError: cannot set number of interop threads after parallel work has started or set_num_interop_threads called",
+  "cause": "The shared MLP loader reset PyTorch inter-op thread settings for each checkpoint in one process. The first seed had run through development evaluation in memory, but the evaluator writes only after the complete three-seed loop, so it emitted no metrics or predictions before the second-seed exception.",
+  "saved_metrics": false,
+  "saved_predictions": false,
+  "confirmation_data_generated_or_scored": false,
+  "remedy": "Configure deterministic CPU thread settings once per process; rerun the open development cell under a new output path. The first attempt remains recorded and is not used as evidence.",
+  "source_commit": "365cfc8"
+}
