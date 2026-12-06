@@ -1,0 +1,3603 @@
+{
+  "cross_split_overlap_by_label": {
+    "C": {
+      "train_vs_confirmation": {
+        "intersection": [
+          "all",
+          "allowed",
+          "every",
+          "type",
+          "value"
+        ],
+        "intersection_count": 5,
+        "jaccard": 1.0,
+        "left_unique_count": 5,
+        "right_unique_count": 5
+      },
+      "train_vs_validation": {
+        "intersection": [
+          "all",
+          "allowed",
+          "every",
+          "type",
+          "value"
+        ],
+        "intersection_count": 5,
+        "jaccard": 1.0,
+        "left_unique_count": 5,
+        "right_unique_count": 5
+      },
+      "validation_vs_confirmation": {
+        "intersection": [
+          "all",
+          "allowed",
+          "every",
+          "type",
+          "value"
+        ],
+        "intersection_count": 5,
+        "jaccard": 1.0,
+        "left_unique_count": 5,
+        "right_unique_count": 5
+      }
+    },
+    "D": {
+      "train_vs_confirmation": {
+        "intersection": [
+          "broader",
+          "class",
+          "hierarchy",
+          "subclass"
+        ],
+        "intersection_count": 4,
+        "jaccard": 1.0,
+        "left_unique_count": 4,
+        "right_unique_count": 4
+      },
+      "train_vs_validation": {
+        "intersection": [
+          "broader",
+          "class",
+          "hierarchy",
+          "subclass"
+        ],
+        "intersection_count": 4,
+        "jaccard": 1.0,
+        "left_unique_count": 4,
+        "right_unique_count": 4
+      },
+      "validation_vs_confirmation": {
+        "intersection": [
+          "broader",
+          "class",
+          "hierarchy",
+          "subclass"
+        ],
+        "intersection_count": 4,
+        "jaccard": 1.0,
+        "left_unique_count": 4,
+        "right_unique_count": 4
+      }
+    },
+    "F": {
+      "train_vs_confirmation": {
+        "intersection": [
+          "actual",
+          "object",
+          "recorded",
+          "specific",
+          "value"
+        ],
+        "intersection_count": 5,
+        "jaccard": 1.0,
+        "left_unique_count": 5,
+        "right_unique_count": 5
+      },
+      "train_vs_validation": {
+        "intersection": [
+          "actual",
+          "object",
+          "recorded",
+          "specific",
+          "value"
+        ],
+        "intersection_count": 5,
+        "jaccard": 1.0,
+        "left_unique_count": 5,
+        "right_unique_count": 5
+      },
+      "validation_vs_confirmation": {
+        "intersection": [
+          "actual",
+          "object",
+          "recorded",
+          "specific",
+          "value"
+        ],
+        "intersection_count": 5,
+        "jaccard": 1.0,
+        "left_unique_count": 5,
+        "right_unique_count": 5
+      }
+    },
+    "I": {
+      "train_vs_confirmation": {
+        "intersection": [
+          "class",
+          "individual",
+          "instance",
+          "member"
+        ],
+        "intersection_count": 4,
+        "jaccard": 1.0,
+        "left_unique_count": 4,
+        "right_unique_count": 4
+      },
+      "train_vs_validation": {
+        "intersection": [
+          "class",
+          "individual",
+          "instance",
+          "member"
+        ],
+        "intersection_count": 4,
+        "jaccard": 1.0,
+        "left_unique_count": 4,
+        "right_unique_count": 4
+      },
+      "validation_vs_confirmation": {
+        "intersection": [
+          "class",
+          "individual",
+          "instance",
+          "member"
+        ],
+        "intersection_count": 4,
+        "jaccard": 1.0,
+        "left_unique_count": 4,
+        "right_unique_count": 4
+      }
+    },
+    "S": {
+      "train_vs_confirmation": {
+        "intersection": [
+          "class",
+          "frame",
+          "relation",
+          "slot"
+        ],
+        "intersection_count": 4,
+        "jaccard": 1.0,
+        "left_unique_count": 4,
+        "right_unique_count": 4
+      },
+      "train_vs_validation": {
+        "intersection": [
+          "class",
+          "frame",
+          "relation",
+          "slot"
+        ],
+        "intersection_count": 4,
+        "jaccard": 1.0,
+        "left_unique_count": 4,
+        "right_unique_count": 4
+      },
+      "validation_vs_confirmation": {
+        "intersection": [
+          "class",
+          "frame",
+          "relation",
+          "slot"
+        ],
+        "intersection_count": 4,
+        "jaccard": 1.0,
+        "left_unique_count": 4,
+        "right_unique_count": 4
+      }
+    }
+  },
+  "interpretation_limit": "A surface-token mismatch does not prove a semantic trigger is absent; the declared field may be a broad label-level cue inventory. However, registry audit spec requires primary trigger(s) per form and cross-split reuse reporting. Exact/simple suffix matching is descriptive, not semantic adjudication.",
+  "lineage_counts": {
+    "confirmation": 8,
+    "train": 12,
+    "validation": 8
+  },
+  "per_form_surface_audit": [
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "individual",
+        "member"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "individual"
+      ],
+      "label": "I",
+      "lineage_id": "L001",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "instance"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "broader",
+        "class",
+        "hierarchy"
+      ],
+      "exact_surface_token_matches": [
+        "broader",
+        "class",
+        "hierarchy"
+      ],
+      "label": "D",
+      "lineage_id": "L001",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "subclass"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_surface_token_matches": [
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "label": "S",
+      "lineage_id": "L001",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "every",
+        "type",
+        "value"
+      ],
+      "label": "C",
+      "lineage_id": "L001",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "all",
+        "allowed"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "actual",
+        "object",
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "actual",
+        "object",
+        "value"
+      ],
+      "label": "F",
+      "lineage_id": "L001",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "recorded",
+        "specific"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "member"
+      ],
+      "exact_surface_token_matches": [
+        "class"
+      ],
+      "label": "I",
+      "lineage_id": "L002",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "individual",
+        "instance"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class"
+      ],
+      "exact_surface_token_matches": [
+        "class"
+      ],
+      "label": "D",
+      "lineage_id": "L002",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "broader",
+        "hierarchy",
+        "subclass"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_surface_token_matches": [
+        "frame",
+        "relation"
+      ],
+      "label": "S",
+      "lineage_id": "L002",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "all"
+      ],
+      "exact_surface_token_matches": [
+        "all"
+      ],
+      "label": "C",
+      "lineage_id": "L002",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "object",
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "object",
+        "value"
+      ],
+      "label": "F",
+      "lineage_id": "L002",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "actual",
+        "recorded",
+        "specific"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "instance"
+      ],
+      "exact_surface_token_matches": [
+        "instance"
+      ],
+      "label": "I",
+      "lineage_id": "L003",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "individual",
+        "member"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class"
+      ],
+      "exact_surface_token_matches": [
+        "class"
+      ],
+      "label": "D",
+      "lineage_id": "L003",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "broader",
+        "hierarchy",
+        "subclass"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "frame",
+        "relation"
+      ],
+      "exact_surface_token_matches": [
+        "frame",
+        "relation"
+      ],
+      "label": "S",
+      "lineage_id": "L003",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "slot"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "allowed",
+        "type",
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "allowed",
+        "type",
+        "value"
+      ],
+      "label": "C",
+      "lineage_id": "L003",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "all",
+        "every"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "label": "F",
+      "lineage_id": "L003",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "actual"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [],
+      "exact_surface_token_matches": [],
+      "label": "I",
+      "lineage_id": "L004",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "subclass"
+      ],
+      "exact_surface_token_matches": [
+        "subclass"
+      ],
+      "label": "D",
+      "lineage_id": "L004",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "broader",
+        "class",
+        "hierarchy"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "slot"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "slot"
+      ],
+      "label": "S",
+      "lineage_id": "L004",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "frame",
+        "relation"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [],
+      "exact_surface_token_matches": [],
+      "label": "C",
+      "lineage_id": "L004",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "recorded",
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "recorded",
+        "value"
+      ],
+      "label": "F",
+      "lineage_id": "L004",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "actual",
+        "object",
+        "specific"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "individual",
+        "member"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "individual",
+        "member"
+      ],
+      "label": "I",
+      "lineage_id": "L005",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "instance"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "hierarchy"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "hierarchy"
+      ],
+      "label": "D",
+      "lineage_id": "L005",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "broader",
+        "subclass"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "relation",
+        "slot"
+      ],
+      "exact_surface_token_matches": [
+        "relation",
+        "slot"
+      ],
+      "label": "S",
+      "lineage_id": "L005",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "frame"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "type",
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "type"
+      ],
+      "label": "C",
+      "lineage_id": "L005",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "all",
+        "allowed",
+        "every"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "actual",
+        "object",
+        "recorded"
+      ],
+      "exact_surface_token_matches": [
+        "actual",
+        "object",
+        "recorded"
+      ],
+      "label": "F",
+      "lineage_id": "L005",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "specific",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class"
+      ],
+      "exact_surface_token_matches": [
+        "class"
+      ],
+      "label": "I",
+      "lineage_id": "L006",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "individual",
+        "instance",
+        "member"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "broader",
+        "class"
+      ],
+      "exact_surface_token_matches": [
+        "broader",
+        "class"
+      ],
+      "label": "D",
+      "lineage_id": "L006",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "hierarchy",
+        "subclass"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "frame",
+        "relation"
+      ],
+      "exact_surface_token_matches": [
+        "frame",
+        "relation"
+      ],
+      "label": "S",
+      "lineage_id": "L006",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "slot"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "every",
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "every",
+        "value"
+      ],
+      "label": "C",
+      "lineage_id": "L006",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "all",
+        "allowed",
+        "type"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "object",
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "object",
+        "value"
+      ],
+      "label": "F",
+      "lineage_id": "L006",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "actual",
+        "recorded",
+        "specific"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "individual",
+        "instance"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "individual"
+      ],
+      "label": "I",
+      "lineage_id": "L007",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "member"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class"
+      ],
+      "exact_surface_token_matches": [
+        "class"
+      ],
+      "label": "D",
+      "lineage_id": "L007",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "broader",
+        "hierarchy",
+        "subclass"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "frame",
+        "slot"
+      ],
+      "exact_surface_token_matches": [
+        "frame",
+        "slot"
+      ],
+      "label": "S",
+      "lineage_id": "L007",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "relation"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "all",
+        "allowed",
+        "type"
+      ],
+      "exact_surface_token_matches": [
+        "all",
+        "allowed",
+        "type"
+      ],
+      "label": "C",
+      "lineage_id": "L007",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "every",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "value"
+      ],
+      "label": "F",
+      "lineage_id": "L007",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "actual",
+        "object",
+        "recorded",
+        "specific"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "member"
+      ],
+      "exact_surface_token_matches": [
+        "member"
+      ],
+      "label": "I",
+      "lineage_id": "L008",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "individual",
+        "instance"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class"
+      ],
+      "exact_surface_token_matches": [
+        "class"
+      ],
+      "label": "D",
+      "lineage_id": "L008",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "broader",
+        "hierarchy",
+        "subclass"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "frame",
+        "relation"
+      ],
+      "exact_surface_token_matches": [
+        "frame",
+        "relation"
+      ],
+      "label": "S",
+      "lineage_id": "L008",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "slot"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [],
+      "exact_surface_token_matches": [],
+      "label": "C",
+      "lineage_id": "L008",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "object"
+      ],
+      "exact_surface_token_matches": [
+        "object"
+      ],
+      "label": "F",
+      "lineage_id": "L008",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "actual",
+        "recorded",
+        "specific",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "individual"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "individual"
+      ],
+      "label": "I",
+      "lineage_id": "L009",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "instance",
+        "member"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class"
+      ],
+      "exact_surface_token_matches": [
+        "class"
+      ],
+      "label": "D",
+      "lineage_id": "L009",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "broader",
+        "hierarchy",
+        "subclass"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "relation",
+        "slot"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "relation",
+        "slot"
+      ],
+      "label": "S",
+      "lineage_id": "L009",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "frame"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "allowed",
+        "type"
+      ],
+      "exact_surface_token_matches": [
+        "allowed",
+        "type"
+      ],
+      "label": "C",
+      "lineage_id": "L009",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "all",
+        "every",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "recorded",
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "recorded",
+        "value"
+      ],
+      "label": "F",
+      "lineage_id": "L009",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "actual",
+        "object",
+        "specific"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "instance",
+        "member"
+      ],
+      "exact_surface_token_matches": [
+        "instance",
+        "member"
+      ],
+      "label": "I",
+      "lineage_id": "L010",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "individual"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "broader",
+        "subclass"
+      ],
+      "exact_surface_token_matches": [
+        "broader",
+        "subclass"
+      ],
+      "label": "D",
+      "lineage_id": "L010",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "hierarchy"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "relation"
+      ],
+      "exact_surface_token_matches": [
+        "relation"
+      ],
+      "label": "S",
+      "lineage_id": "L010",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "frame",
+        "slot"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "every",
+        "type",
+        "value"
+      ],
+      "label": "C",
+      "lineage_id": "L010",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "all",
+        "allowed"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "object",
+        "specific"
+      ],
+      "exact_surface_token_matches": [
+        "object",
+        "specific"
+      ],
+      "label": "F",
+      "lineage_id": "L010",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "actual",
+        "recorded",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "individual"
+      ],
+      "exact_surface_token_matches": [
+        "individual"
+      ],
+      "label": "I",
+      "lineage_id": "L011",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "instance",
+        "member"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "hierarchy"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "hierarchy"
+      ],
+      "label": "D",
+      "lineage_id": "L011",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "broader",
+        "subclass"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_surface_token_matches": [
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "label": "S",
+      "lineage_id": "L011",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "all"
+      ],
+      "exact_surface_token_matches": [
+        "all"
+      ],
+      "label": "C",
+      "lineage_id": "L011",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "actual",
+        "object",
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "actual",
+        "object",
+        "value"
+      ],
+      "label": "F",
+      "lineage_id": "L011",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "recorded",
+        "specific"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "individual",
+        "instance"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "individual"
+      ],
+      "label": "I",
+      "lineage_id": "L012",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "member"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class"
+      ],
+      "exact_surface_token_matches": [
+        "class"
+      ],
+      "label": "D",
+      "lineage_id": "L012",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "broader",
+        "hierarchy",
+        "subclass"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "slot"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "slot"
+      ],
+      "label": "S",
+      "lineage_id": "L012",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "frame",
+        "relation"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "type"
+      ],
+      "exact_surface_token_matches": [
+        "type"
+      ],
+      "label": "C",
+      "lineage_id": "L012",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "all",
+        "allowed",
+        "every",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "value"
+      ],
+      "label": "F",
+      "lineage_id": "L012",
+      "split": "train",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "actual",
+        "object",
+        "recorded",
+        "specific"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "instance"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "instance"
+      ],
+      "label": "I",
+      "lineage_id": "L013",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "individual",
+        "member"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "subclass"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "subclass"
+      ],
+      "label": "D",
+      "lineage_id": "L013",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "broader",
+        "hierarchy"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "frame",
+        "relation"
+      ],
+      "exact_surface_token_matches": [
+        "frame",
+        "relation"
+      ],
+      "label": "S",
+      "lineage_id": "L013",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "slot"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "allowed",
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "allowed",
+        "value"
+      ],
+      "label": "C",
+      "lineage_id": "L013",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "all",
+        "every",
+        "type"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [],
+      "exact_surface_token_matches": [],
+      "label": "F",
+      "lineage_id": "L013",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "member"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "member"
+      ],
+      "label": "I",
+      "lineage_id": "L014",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "individual",
+        "instance"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "broader",
+        "class"
+      ],
+      "exact_surface_token_matches": [
+        "broader",
+        "class"
+      ],
+      "label": "D",
+      "lineage_id": "L014",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "hierarchy",
+        "subclass"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "relation"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "relation"
+      ],
+      "label": "S",
+      "lineage_id": "L014",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "frame",
+        "slot"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "value"
+      ],
+      "label": "C",
+      "lineage_id": "L014",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "all",
+        "allowed",
+        "every",
+        "type"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "actual",
+        "object"
+      ],
+      "exact_surface_token_matches": [
+        "actual",
+        "object"
+      ],
+      "label": "F",
+      "lineage_id": "L014",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "recorded",
+        "specific",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "individual",
+        "member"
+      ],
+      "exact_surface_token_matches": [
+        "individual"
+      ],
+      "label": "I",
+      "lineage_id": "L015",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "instance"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "hierarchy"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "hierarchy"
+      ],
+      "label": "D",
+      "lineage_id": "L015",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "broader",
+        "subclass"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "relation"
+      ],
+      "exact_surface_token_matches": [],
+      "label": "S",
+      "lineage_id": "L015",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "frame",
+        "slot"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "type"
+      ],
+      "exact_surface_token_matches": [
+        "type"
+      ],
+      "label": "C",
+      "lineage_id": "L015",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "all",
+        "allowed",
+        "every",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "value"
+      ],
+      "label": "F",
+      "lineage_id": "L015",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "actual",
+        "object",
+        "recorded",
+        "specific"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "instance"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "instance"
+      ],
+      "label": "I",
+      "lineage_id": "L016",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "individual",
+        "member"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class"
+      ],
+      "exact_surface_token_matches": [
+        "class"
+      ],
+      "label": "D",
+      "lineage_id": "L016",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "broader",
+        "hierarchy",
+        "subclass"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_surface_token_matches": [
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "label": "S",
+      "lineage_id": "L016",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "every",
+        "type",
+        "value"
+      ],
+      "label": "C",
+      "lineage_id": "L016",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "all",
+        "allowed"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "value"
+      ],
+      "label": "F",
+      "lineage_id": "L016",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "actual",
+        "object",
+        "recorded",
+        "specific"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "individual",
+        "member"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "individual"
+      ],
+      "label": "I",
+      "lineage_id": "L017",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "instance"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class"
+      ],
+      "exact_surface_token_matches": [
+        "class"
+      ],
+      "label": "D",
+      "lineage_id": "L017",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "broader",
+        "hierarchy",
+        "subclass"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "frame",
+        "slot"
+      ],
+      "exact_surface_token_matches": [
+        "frame",
+        "slot"
+      ],
+      "label": "S",
+      "lineage_id": "L017",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "relation"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "all",
+        "allowed",
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "all",
+        "allowed"
+      ],
+      "label": "C",
+      "lineage_id": "L017",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "every",
+        "type"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "object",
+        "recorded"
+      ],
+      "exact_surface_token_matches": [
+        "object",
+        "recorded"
+      ],
+      "label": "F",
+      "lineage_id": "L017",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "actual",
+        "specific",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "member"
+      ],
+      "exact_surface_token_matches": [
+        "member"
+      ],
+      "label": "I",
+      "lineage_id": "L018",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "individual",
+        "instance"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [],
+      "exact_surface_token_matches": [],
+      "label": "D",
+      "lineage_id": "L018",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "relation"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "relation"
+      ],
+      "label": "S",
+      "lineage_id": "L018",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "frame",
+        "slot"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "every"
+      ],
+      "exact_surface_token_matches": [
+        "every"
+      ],
+      "label": "C",
+      "lineage_id": "L018",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "all",
+        "allowed",
+        "type",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "object"
+      ],
+      "exact_surface_token_matches": [
+        "object"
+      ],
+      "label": "F",
+      "lineage_id": "L018",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "actual",
+        "recorded",
+        "specific",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class"
+      ],
+      "exact_surface_token_matches": [
+        "class"
+      ],
+      "label": "I",
+      "lineage_id": "L019",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "individual",
+        "instance",
+        "member"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "broader",
+        "class"
+      ],
+      "exact_surface_token_matches": [
+        "broader",
+        "class"
+      ],
+      "label": "D",
+      "lineage_id": "L019",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "hierarchy",
+        "subclass"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "slot"
+      ],
+      "exact_surface_token_matches": [
+        "slot"
+      ],
+      "label": "S",
+      "lineage_id": "L019",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "frame",
+        "relation"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "type",
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "type"
+      ],
+      "label": "C",
+      "lineage_id": "L019",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "all",
+        "allowed",
+        "every"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "object",
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "object",
+        "value"
+      ],
+      "label": "F",
+      "lineage_id": "L019",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "actual",
+        "recorded",
+        "specific"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "individual"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "individual"
+      ],
+      "label": "I",
+      "lineage_id": "L020",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "instance",
+        "member"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "subclass"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "subclass"
+      ],
+      "label": "D",
+      "lineage_id": "L020",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "broader",
+        "hierarchy"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_surface_token_matches": [
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "label": "S",
+      "lineage_id": "L020",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "every"
+      ],
+      "exact_surface_token_matches": [
+        "every"
+      ],
+      "label": "C",
+      "lineage_id": "L020",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "all",
+        "allowed",
+        "type",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "actual",
+        "object",
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "actual",
+        "object",
+        "value"
+      ],
+      "label": "F",
+      "lineage_id": "L020",
+      "split": "validation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "recorded",
+        "specific"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class"
+      ],
+      "exact_surface_token_matches": [
+        "class"
+      ],
+      "label": "I",
+      "lineage_id": "L021",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "individual",
+        "instance",
+        "member"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "hierarchy"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "hierarchy"
+      ],
+      "label": "D",
+      "lineage_id": "L021",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "broader",
+        "subclass"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "relation"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "relation"
+      ],
+      "label": "S",
+      "lineage_id": "L021",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "frame",
+        "slot"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "type",
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "type"
+      ],
+      "label": "C",
+      "lineage_id": "L021",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "all",
+        "allowed",
+        "every"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "object",
+        "specific",
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "object",
+        "specific",
+        "value"
+      ],
+      "label": "F",
+      "lineage_id": "L021",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "actual",
+        "recorded"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "individual",
+        "instance"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "individual"
+      ],
+      "label": "I",
+      "lineage_id": "L022",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "member"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class"
+      ],
+      "exact_surface_token_matches": [
+        "class"
+      ],
+      "label": "D",
+      "lineage_id": "L022",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "broader",
+        "hierarchy",
+        "subclass"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [],
+      "exact_surface_token_matches": [],
+      "label": "S",
+      "lineage_id": "L022",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "value"
+      ],
+      "label": "C",
+      "lineage_id": "L022",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "all",
+        "allowed",
+        "every",
+        "type"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "value"
+      ],
+      "label": "F",
+      "lineage_id": "L022",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "actual",
+        "object",
+        "recorded",
+        "specific"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "member"
+      ],
+      "exact_surface_token_matches": [
+        "member"
+      ],
+      "label": "I",
+      "lineage_id": "L023",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "individual",
+        "instance"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class"
+      ],
+      "exact_surface_token_matches": [
+        "class"
+      ],
+      "label": "D",
+      "lineage_id": "L023",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "broader",
+        "hierarchy",
+        "subclass"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_surface_token_matches": [
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "label": "S",
+      "lineage_id": "L023",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "allowed"
+      ],
+      "exact_surface_token_matches": [
+        "allowed"
+      ],
+      "label": "C",
+      "lineage_id": "L023",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "all",
+        "every",
+        "type",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "actual"
+      ],
+      "exact_surface_token_matches": [
+        "actual"
+      ],
+      "label": "F",
+      "lineage_id": "L023",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "instance"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "instance"
+      ],
+      "label": "I",
+      "lineage_id": "L024",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "individual",
+        "member"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class"
+      ],
+      "exact_surface_token_matches": [
+        "class"
+      ],
+      "label": "D",
+      "lineage_id": "L024",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "broader",
+        "hierarchy",
+        "subclass"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "frame",
+        "slot"
+      ],
+      "exact_surface_token_matches": [
+        "frame",
+        "slot"
+      ],
+      "label": "S",
+      "lineage_id": "L024",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "relation"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "all",
+        "type"
+      ],
+      "exact_surface_token_matches": [
+        "all",
+        "type"
+      ],
+      "label": "C",
+      "lineage_id": "L024",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "allowed",
+        "every",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "object",
+        "recorded"
+      ],
+      "exact_surface_token_matches": [
+        "object",
+        "recorded"
+      ],
+      "label": "F",
+      "lineage_id": "L024",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "actual",
+        "specific",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "individual",
+        "member"
+      ],
+      "exact_surface_token_matches": [
+        "individual",
+        "member"
+      ],
+      "label": "I",
+      "lineage_id": "L025",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "instance"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "broader",
+        "class",
+        "subclass"
+      ],
+      "exact_surface_token_matches": [
+        "broader",
+        "class",
+        "subclass"
+      ],
+      "label": "D",
+      "lineage_id": "L025",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "hierarchy"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "relation"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "relation"
+      ],
+      "label": "S",
+      "lineage_id": "L025",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "frame",
+        "slot"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "allowed",
+        "every",
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "allowed",
+        "every",
+        "value"
+      ],
+      "label": "C",
+      "lineage_id": "L025",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "all",
+        "type"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [],
+      "exact_surface_token_matches": [],
+      "label": "F",
+      "lineage_id": "L025",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "instance"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "instance"
+      ],
+      "label": "I",
+      "lineage_id": "L026",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "individual",
+        "member"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [],
+      "exact_surface_token_matches": [],
+      "label": "D",
+      "lineage_id": "L026",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "frame",
+        "slot"
+      ],
+      "exact_surface_token_matches": [
+        "frame",
+        "slot"
+      ],
+      "label": "S",
+      "lineage_id": "L026",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "relation"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [],
+      "exact_surface_token_matches": [],
+      "label": "C",
+      "lineage_id": "L026",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "object",
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "object",
+        "value"
+      ],
+      "label": "F",
+      "lineage_id": "L026",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "actual",
+        "recorded",
+        "specific"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "individual"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "individual"
+      ],
+      "label": "I",
+      "lineage_id": "L027",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "instance",
+        "member"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "hierarchy"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "hierarchy"
+      ],
+      "label": "D",
+      "lineage_id": "L027",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "broader",
+        "subclass"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_surface_token_matches": [
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "label": "S",
+      "lineage_id": "L027",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "every",
+        "type"
+      ],
+      "exact_surface_token_matches": [
+        "every",
+        "type"
+      ],
+      "label": "C",
+      "lineage_id": "L027",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "all",
+        "allowed",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "object",
+        "specific"
+      ],
+      "exact_surface_token_matches": [
+        "object",
+        "specific"
+      ],
+      "label": "F",
+      "lineage_id": "L027",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "actual",
+        "recorded",
+        "value"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class",
+        "member"
+      ],
+      "exact_surface_token_matches": [
+        "class",
+        "member"
+      ],
+      "label": "I",
+      "lineage_id": "L028",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "individual",
+        "instance"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "class"
+      ],
+      "exact_surface_token_matches": [
+        "class"
+      ],
+      "label": "D",
+      "lineage_id": "L028",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "broader",
+        "hierarchy",
+        "subclass"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "relation"
+      ],
+      "exact_surface_token_matches": [
+        "relation"
+      ],
+      "label": "S",
+      "lineage_id": "L028",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "class",
+        "frame",
+        "slot"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "value"
+      ],
+      "label": "C",
+      "lineage_id": "L028",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "all",
+        "allowed",
+        "every",
+        "type"
+      ]
+    },
+    {
+      "declared_trigger_inventory": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "exact_or_simple_inflection_matches": [
+        "value"
+      ],
+      "exact_surface_token_matches": [
+        "value"
+      ],
+      "label": "F",
+      "lineage_id": "L028",
+      "split": "confirmation",
+      "unmatched_declared_triggers_under_simple_rule": [
+        "actual",
+        "object",
+        "recorded",
+        "specific"
+      ]
+    }
+  ],
+  "per_form_trigger_inventory_distinct_sets_by_label": {
+    "C": 1,
+    "D": 1,
+    "F": 1,
+    "I": 1,
+    "S": 1
+  },
+  "registry_path": "/workspace/legacy-architecture-revival/experiments/faustus_r75/template_registry_candidate_v8_r7.json",
+  "registry_sha256": "3e9e1ddca1e0c41dbea473c2459bd5e96409d539ebe9f81420d7e041ca78dd50",
+  "scope": "Candidate registry metadata and exact authored template strings only; no corpus rows or evaluation data",
+  "script_sha256": "4abc05d35c37528d36d8c42df7a92775451ac6b6c65c010e7f3e033f864bc6cf",
+  "split_trigger_inventories_by_label": {
+    "C": [
+      [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ]
+    ],
+    "D": [
+      [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ]
+    ],
+    "F": [
+      [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ]
+    ],
+    "I": [
+      [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ]
+    ],
+    "S": [
+      [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ],
+      [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ]
+    ]
+  },
+  "status": "METADATA_DIAGNOSTIC_ONLY",
+  "surface_match_summary": {
+    "forms_where_all_declared_terms_match_under_simple_rule": 0,
+    "forms_with_any_exact_or_simple_inflection_match": 131,
+    "forms_with_any_exact_trigger_token": 130,
+    "forms_with_no_match_under_simple_rule": 9
+  },
+  "template_rows": 140
+}
