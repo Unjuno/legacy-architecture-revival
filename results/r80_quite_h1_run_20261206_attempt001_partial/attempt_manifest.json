@@ -3,12 +3,15 @@
   "attempt_started_utc": "2026-12-06T13:15:00Z (approx; shell start time)",
   "bootstrap_amendment_003_replay_status": "INDEPENDENT_PROBLOG_REPLAY_MATCH_PARTIAL",
   "completed_models": [
-    "A_random_t5 seed 17"
+    "A_random_t5 seed 17",
+    "A_random_t5 seed 23"
   ],
   "confirmation_created": false,
   "confirmation_scored": false,
+  "currently_in_progress_model": "A_random_t5 seed 41, original one-thread process",
   "data_manifest_sha256": "8b8c0b1d274086227b2cb65fc9340a955666a340fb920eb30655aba1a7092c38",
   "development_data_sha256": "33094aaf48939741095d1bf6dd0d1ef3d1170d9c61ad3448cb7527f84f175ace",
+  "failure_component_audit_seed_23_sha256": "4c8bd5940db486bf0f8e258da748a683e7aaa81601e3f3f5ea1d73d470fb12aa",
   "failure_component_audit_sha256": "bdfdabfc99b5908ac7e43b8eae8b8cdcacc46ab76b0e38e8e75526c6ccfb456f",
   "gold_oracle_exact": true,
   "independent_probLog_replay": {
@@ -42,18 +45,46 @@
   "partial_verification_sha256": "c363c2e9275020f47a42238395d2b11c59bcaf4d5e79a12d797b18efdce381f0",
   "partial_verifier_sha256": "9af32be535b275a0de1797abf31a170446ed5c9b9e9656ed564d76e1e93dc464",
   "per_seed_metrics": {
-    "all_program_exact_match": 0.0,
-    "end_to_end_all_qe_seconds": 344.0391918809328,
-    "numeric_accuracy": 0.0,
-    "premise_exact_match": 0.0,
-    "premise_parser_tokenization_generation_seconds": 231.71299566095695,
-    "prob_log_inference_seconds": 0.06483012798707932,
-    "qe_exact_match": 0.0,
-    "qe_parser_tokenization_generation_seconds": 112.26136609198875,
-    "solver_status_counts": {
-      "solver_error:UnmatchedCharacter": 62
+    "A_random_t5_seed_17": {
+      "all_program_exact_match": 0.0,
+      "end_to_end_all_qe_seconds": 344.0391918809328,
+      "numeric_accuracy": 0.0,
+      "premise_exact_match": 0.0,
+      "premise_parser_tokenization_generation_seconds": 231.71299566095695,
+      "prob_log_inference_seconds": 0.06483012798707932,
+      "qe_exact_match": 0.0,
+      "qe_parser_tokenization_generation_seconds": 112.26136609198875,
+      "solver_status_counts": {
+        "solver_error:UnmatchedCharacter": 62
+      },
+      "valid_solver_rate": 0.0
     },
-    "valid_solver_rate": 0.0
+    "A_random_t5_seed_23": {
+      "all_program_exact_match_rate": 0.0,
+      "failure_component_audit_sha256": "4c8bd5940db486bf0f8e258da748a683e7aaa81601e3f3f5ea1d73d470fb12aa",
+      "fit_seconds": 1597.5167773239955,
+      "legacy_end_to_end_query_seconds": 586.7473250260664,
+      "legacy_named_premise_tokenization_generation_seconds": 530.9697580599895,
+      "mean_train_loss": 13.80425101894222,
+      "model_parameter_bytes": 439440896,
+      "model_state_sha256": "81c5ebd08fcf553ed1bb3d3acb59e604bc987aa758d2d42ac6b29b73a9e81238",
+      "numeric_accuracy": 0.0,
+      "optimizer_steps": 730,
+      "oracle_numeric_accuracy": 1.0,
+      "prediction_sha256": "a425877d0300678e505b5aaceb455a17b3c63f182bf55b7e076d2b87ac54243d",
+      "premise_program_exact_match_rate": 0.0,
+      "prob_log_inference_seconds": 0.07727121804782655,
+      "qe_program_exact_match_rate": 0.0,
+      "rmse_numeric_valid": null,
+      "solver_status_counts": {
+        "solver_error:ParseError": 44,
+        "solver_error:UnmatchedCharacter": 18
+      },
+      "solver_valid_rate": 0.0,
+      "undefined_correct": 0,
+      "verification_sha256": "c7593acb8a5b9a0edac285109df7358e32f7178555bb07f438e75bf8f82f4bf9",
+      "verifier_sha256": "10b29691834bfc50b302a17a87cfbaddb0ecec8a16a8fdd0a791b84f9eca5d8d"
+    }
   },
   "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
   "predictions_file": "predictions_A_random_t5_17.jsonl",
@@ -63,7 +94,6 @@
   "python": "3.12.14",
   "registered_commit": "d49051d978a82e17342ca6be458434a1c00b3985",
   "remaining_models": [
-    "A_random_t5 seed 23",
     "A_random_t5 seed 41",
     "B_pretrained_flan_t5 seeds 17,23,41"
   ],
@@ -71,6 +101,18 @@
   "safetensors": "0.4.5",
   "seed_fit_optimizer_steps": 730,
   "seed_fit_seconds": 1571.9480371720056,
+  "seed_prediction_files": {
+    "A_random_t5_17": {
+      "intermediate": "intermediate_A_random_t5_17.json",
+      "predictions": "predictions_A_random_t5_17.jsonl",
+      "verification": "verification_A_random_t5_17.json"
+    },
+    "A_random_t5_23": {
+      "intermediate": "intermediate_A_random_t5_23.json",
+      "predictions": "predictions_A_random_t5_23.jsonl",
+      "verification": "verification_A_random_t5_23.json"
+    }
+  },
   "seed_state_sha256": "9eb7e61c54e21c6ff6f9e5ddef11527cc3ded1046a85bff4b5879de3a8c46d67",
   "sentencepiece": "0.2.0",
   "status": "PARTIAL_ATTEMPT; H1 overall NOT_RUN",
