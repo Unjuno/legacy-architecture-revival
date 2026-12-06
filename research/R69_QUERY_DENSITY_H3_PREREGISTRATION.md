@@ -1,6 +1,6 @@
 # R69: query-density scaling of marker passing versus MLP (H3)
 
-Status: **PREREGISTERED DESIGN; source/config and development implementation pending.** No R69 data exist. R69 is a conditional follow-up to R68's H3 speed FAIL; it does not alter R68's frozen result.
+Status: **PREREGISTERED; implementation is complete and will be hash-locked in a commit before data generation.** No R69 data have been generated or scored. R69 is a conditional follow-up to R68's H3 speed FAIL; it does not alter R68's frozen result.
 
 ## Question and scope
 
