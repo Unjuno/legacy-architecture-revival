@@ -1,6 +1,7 @@
 {
-  "audit_script_sha256": "85dfb4bf44b208bca13715ecff651795ec10984f5bd460cbe98773d95a098d1f",
+  "audit_script_sha256": "69722aee58c9d273fac3f906d720606be8f87e22582dc49729725667a16367a5",
   "environment": {
+    "all_locked_packages_installed_at_exact_versions": true,
     "avx2_available": true,
     "cpu0_scaling_governor": null,
     "cpu_model": "AMD EPYC 9V74 80-Core Processor",
@@ -11,20 +12,20 @@
       "tokenizers": "0.23.3"
     },
     "hypervisor_vendor": "KVM",
+    "locked_package_version_mismatches": {},
     "logical_cpu_count": 5,
+    "missing_locked_packages": [],
     "package_versions": {
       "numpy": "2.3.5",
       "onnxruntime": "1.32.0",
       "scikit_learn": "1.8.0",
       "tokenizers": "0.23.3"
     },
-    "pip_check_output": "No broken requirements found.",
-    "pip_check_pass": true,
     "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
     "python": "3.12.14",
-    "requirements_lock": "experiments/r18_minilm_h1/requirements-lock.txt",
+    "requirements_lock": "experiments/faustus_r75/requirements-lock.txt",
     "requirements_lock_has_hashes": true,
-    "requirements_lock_sha256": "97cf71ed627963a5ee4cf14aac6a044baa55768cd64458320789056c3fb38879",
+    "requirements_lock_sha256": "f8ade0ee384b48233dc4dbbdb993c661016371608530dd954bf6469eebb8a4ef",
     "requirements_lock_version_match": true,
     "requirements_lock_versions": {
       "numpy": "2.3.5",

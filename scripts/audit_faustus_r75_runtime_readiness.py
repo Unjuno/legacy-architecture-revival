@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.metadata
 import json
 import os
 import platform
@@ -19,7 +20,7 @@ from tokenizers import Tokenizer
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "experiments/r18_minilm_h1/model_manifest_v1.json"
-LOCK = ROOT / "experiments/r18_minilm_h1/requirements-lock.txt"
+LOCK = ROOT / "experiments/faustus_r75/requirements-lock.txt"
 EXPECTED_VERSIONS = {
     "numpy": "2.3.5",
     "scikit_learn": "1.8.0",
@@ -124,11 +125,21 @@ def main() -> None:
     }
     lock_versions_match = lock_versions == EXPECTED_VERSIONS
     versions_match = versions == EXPECTED_VERSIONS
+    locked_packages = {
+        line.split("==", 1)[0].lower().replace("_", "-"): line.split("==", 1)[1].split()[0]
+        for line in lock_text.splitlines()
+        if "==" in line and not line.lstrip().startswith("#")
+    }
+    installed_versions = {name: importlib.metadata.version(name) for name in locked_packages if _distribution_exists(name)}
+    missing_packages = sorted(set(locked_packages) - set(installed_versions))
+    mismatched_packages = {
+        name: {"locked": locked_packages[name], "installed": installed_versions[name]}
+        for name in installed_versions if installed_versions[name] != locked_packages[name]
+    }
+    installed_lock_match = not missing_packages and not mismatched_packages
     providers = session.get_providers()
-    check = subprocess.run([str(Path(os.sys.executable)), "-m", "pip", "check"], capture_output=True, text=True, check=False)
-    pip_check_ok = check.returncode == 0
     avx2_available = "avx2" in cpu_flags()
-    if not versions_match or not lock_versions_match or "CPUExecutionProvider" not in providers or not avx2_available or not pip_check_ok:
+    if not versions_match or not lock_versions_match or not installed_lock_match or "CPUExecutionProvider" not in providers or not avx2_available:
         raise SystemExit("runtime readiness preflight failed: version/lock/provider/AVX2/dependency check mismatch")
     report = {
         "status": "RUNTIME_SMOKE_PASS_DATA_FREE",
@@ -157,8 +168,9 @@ def main() -> None:
             "requirements_lock_has_hashes": "--hash=sha256:" in lock_text,
             "requirements_lock_versions": lock_versions,
             "requirements_lock_version_match": lock_versions_match,
-            "pip_check_pass": pip_check_ok,
-            "pip_check_output": check.stdout.strip(),
+            "all_locked_packages_installed_at_exact_versions": installed_lock_match,
+            "missing_locked_packages": missing_packages,
+            "locked_package_version_mismatches": mismatched_packages,
         },
         "tokenization": {
             "neutral_sample": sample,
@@ -181,6 +193,14 @@ def main() -> None:
         ],
     }
     print(json.dumps(report, indent=2, sort_keys=True))
+
+
+def _distribution_exists(name: str) -> bool:
+    try:
+        importlib.metadata.version(name)
+        return True
+    except importlib.metadata.PackageNotFoundError:
+        return False
 
 
 if __name__ == "__main__":
