@@ -60,9 +60,9 @@ Generate confirmation only for comparisons whose development gates pass. Freeze 
 
 For each bootstrap cell, accuracy draws resample paired graph clusters (10,000 draws); latency draws resample graph clusters after averaging the three alternating-order full-path request timings. Seeds follow the R70 preregistered formula in `config.json`. Use `scripts/replay_r70.py` to recompute route predictions, accuracy, timing summaries and both sets of bootstrap intervals from frozen inputs. Keep environment, predictions, raw timings, model/table hashes, fitting costs, failed attempts and all negative results. Speed comparisons are valid only within this one CPU/backend configuration; energy is unmeasured.
 
-## Current execution state
+## Registration-time execution checklist (archived)
 
-Before generating any R70 data, this code freeze must be committed and its SHA256 manifest verified. R70 confirmation is prohibited until the per-program development gate authorizes it. The overall research goal remains active regardless of the outcome of this cycle.
+The following pre-execution requirements were completed before R70 data generation and confirmation scoring: commit the code/config/source freeze, verify its SHA256 manifest, and require the per-program development gate before generating each eligible confirmation. The preregistered study is complete and its outcomes are archived in [R70 report](../results/r70_new_program_20261206_r1/REPORT.md). The overall research goal remains active.
 
 ### Confirmation adjudicator correction (2026-12-06)
 

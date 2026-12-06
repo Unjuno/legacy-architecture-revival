@@ -22,7 +22,7 @@ The following costs are outside the timed online route and therefore remain unme
 - offline teacher fitting and rule extraction amortized over deployment volume;
 - refresh/recompilation cost when source knowledge changes.
 
-Teacher fit and extraction wall time are retained in training/extraction artifacts, but no break-even workload or total lifecycle cost is calculated. These omissions do not invalidate the registered structured-input comparison; they limit what H2 can mean beyond that interface.
+Per-seed teacher and MLP fit times are retained in the training artifacts. R70 did **not** retain rule-extraction wall time, despite that cost being described as retained in the first version of this audit; that statement is corrected here. A post-hoc diagnostic charges teacher fit to creating the marker table, compares it to direct MLP fitting, and sets the missing extraction time to zero. This yields only an optimistic lower bound: 169,600–435,684 graph-cluster requests at Q=128 and 83,767–216,413 at Q=256 (medians 245,944 and 122,664). Each cluster request contains Q query answers, so the median equivalents are about 31.5 million answers at either density. The analysis has no confidence intervals and does not revise R70's registered H2/H3 outcome. For H2, teacher fitting is common to both routes and cancels; without incremental extraction time, H2 lifecycle break-even remains not estimable. See the [lifecycle diagnostic](../results/r70_lifecycle_amortization_20261206_r2/README.md) and its [reproduction script](../scripts/analyze_r70_lifecycle_amortization.py).
 
 ## Replay and independence audit
 
