@@ -12,6 +12,8 @@
 
 This one-seed failure diagnoses that random initialization under this fixed training recipe did not learn a usable parser in the observed run. It cannot establish the three-seed development gate, a general historical failure cause, or a classical mechanism limit. H1/H2/H3 remain unproven. No confirmation or official-test payload was requested.
 
+A posthoc component audit isolates the syntax breakdown: predicted premises combined with gold QE blocks fail on all 62 QEs with `UnmatchedCharacter`; gold premises combined with predicted QE blocks also fail on all 62 (48 `UnmatchedCharacter`, 9 `ParseError`, 5 `UnknownClause`). Both parser components independently make the observed route unusable. This diagnostic does not identify why training failed and was not used to tune the run. See `failure_component_audit.json`.
+
 ## Reproduction and limitations
 
 The exact runner, source data hashes, model revision/artifact hash, environment versions, output hashes, fit time and remaining planned runs are in `attempt_manifest.json`. The initial verifier report is `verification_A_random_t5_17.json`; after the seed-aware bootstrap amendment, the partial replay was repeated and is saved as `verification_A_random_t5_17_v2.json` (the partial route correctly emits no bootstrap or gate). The per-example generated and gold programs are in `predictions_A_random_t5_17.jsonl`; the seed metrics and model-state hash are in `intermediate_A_random_t5_17.json`.

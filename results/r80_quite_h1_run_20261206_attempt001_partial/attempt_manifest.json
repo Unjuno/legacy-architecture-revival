@@ -9,6 +9,7 @@
   "confirmation_scored": false,
   "data_manifest_sha256": "8b8c0b1d274086227b2cb65fc9340a955666a340fb920eb30655aba1a7092c38",
   "development_data_sha256": "33094aaf48939741095d1bf6dd0d1ef3d1170d9c61ad3448cb7527f84f175ace",
+  "failure_component_audit_sha256": "bdfdabfc99b5908ac7e43b8eae8b8cdcacc46ab76b0e38e8e75526c6ccfb456f",
   "gold_oracle_exact": true,
   "independent_probLog_replay": {
     "gold_oracle_mismatches": 0,
