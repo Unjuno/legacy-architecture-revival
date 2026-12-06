@@ -1,6 +1,6 @@
 # R70 preregistration: new-program query-density replication (H2 and H3)
 
-Status: **PREREGISTERED DESIGN ONLY.** No R70 data, model fits, or confirmation scores exist. The next work is to freeze an implementation/config/source-hash bundle before generating any R70 training data.
+Registration-time status: **PREREGISTERED DESIGN ONLY** (2026-12-06, before R70 generation or model fitting). The original hypotheses, configurations, exclusions, and decision criteria below are the frozen preregistration. **Execution status: COMPLETE; narrow H2 and H3 PASS** under those registered criteria. See the dated outcome addendum at the end of this document and the immutable [R70 result archive](../results/r70_new_program_20261206_r1/REPORT.md).
 
 ## Rationale and scope
 
@@ -61,4 +61,10 @@ An H2 outcome cannot substitute for an H3 result, and vice versa.
 
 Before any R70 data generation, commit the exact config, program-seed exclusion check, generator, auditors, teacher/MLP trainers, extractor, full-path evaluator, H2/H3 bootstrap/replay, route-specific memory workers, per-Q adjudicators, environment capture, execution commands and SHA256 manifest. Record H1 as not tested. Preserve every failed attempt and all raw confirmation outcomes; never overwrite a prior result. If a task/seed/model criterion must change, amend and commit a new preregistration before touching the dependent data.
 
-R70 is the next registered test of whether the R69 query-density condition transfers across program variation. In parallel, the project should continue the primary-source/rights/task-provenance audit for the FAUSTUS semantic-inference line before accessing any external benchmark payload. Overall goal remains ACTIVE.
+At registration, R70 was the next test of whether the R69 query-density condition transfers across program variation. Its results and interpretation are recorded in the post-run addendum below. The broader program remains active; the next work should prioritize raw-text structure acquisition or document that no eligible rights-cleared task is available.
+
+## Post-run outcome addendum (2026-12-06)
+
+R70 was executed and independently replay-audited. On three newly sampled synthetic one-step relation-composition programs, compiled marker tables passed H2 against the query-marked R-GCN teachers and H3 against direct path-feature MLPs at Q=128 and Q=256. All nine program × model-seed cells passed at each query density. Marker and MLP accuracy was 100%; teacher accuracy ranged from 99.911% to 99.974%. The preregistered full-path speed-CI lower bounds were 43.33–46.88× versus teacher and 2.88–3.18× versus MLP at Q=128, and 69.37–75.05× / 4.07–4.23× at Q=256. Independent replay and seed-specific memory audits passed. Full details and raw artifacts are in the [R70 report](../results/r70_new_program_20261206_r1/REPORT.md).
+
+Scope remains narrow: requests begin with structured entity IDs and relation-labeled edges, use one CPU/backend, and implement one-step relation composition. The result does not test language parsing, recursive inference, multiple backends, historical causation, or offline break-even economics. A later scope audit notes that replay reuses the original model implementations and weights. See [R70 scope and replay audit](R70_SCOPE_AND_REPLAY_AUDIT.md). Preserve those limitations; do not infer a general architectural advantage from this result.
