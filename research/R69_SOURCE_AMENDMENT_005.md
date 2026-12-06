@@ -1,0 +1,5 @@
+# R69 source amendment 005
+
+R69 development Q=256 combined prediction JSONL files are 72.29 MB each. At the registered 600-cluster confirmation size, a combined three-seed prediction file is projected to exceed GitHub's 100 MB per-file hard limit; even the current development files exceed GitHub's 50 MB recommendation. The evaluator now writes one raw prediction JSONL per frozen model seed immediately after that seed completes. This preserves every prediction row, keeps confirmation shards near one-third of the combined size, and preserves partial completed-seed outputs if a later seed fails. Metrics record each shard's path, row count and SHA256. The replay accepts the three shards and checks complete prediction coverage.
+
+This is a result-file layout and failure-preservation change only. No route, data, timing, accuracy, bootstrap, or adjudication logic changed. Development results from the preceding frozen scorer remain immutable and valid; the sharded output path is checked on development data before confirmation generation.

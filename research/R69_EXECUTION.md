@@ -19,7 +19,7 @@ python scripts/audit_r69_data.py --stage development --program-seed 6713 --query
 
 Repeat for all registered program seeds and Q levels. Each standalone generator command replays and discards the earlier Q levels from the same PCG64 stream, so each level is identical to sequential generation in ascending Q order while receiving distinct graph/entity IDs.
 
-After committing audited development data, run `scripts/evaluate_r69.py` per cell, then `scripts/bootstrap_r69.py` and `scripts/gate_r69_development.py`. Only cells whose development gate passes may receive confirmation data. Confirmation generation uses the independent registered seed offset. Commit and audit all eligible confirmation data before scoring. Score once with the same evaluator, bootstrap accuracy and latency by graph cluster, independently replay predictions and bootstrap with `scripts/replay_r69.py`, and profile memory in separate processes:
+After committing audited development data, run `scripts/evaluate_r69.py` per cell, then `scripts/bootstrap_r69.py` and `scripts/gate_r69_development.py`. Only cells whose development gate passes may receive confirmation data. Confirmation generation uses the independent registered seed offset. Commit and audit all eligible confirmation data before scoring. Score once with the same evaluator, bootstrap accuracy and latency by graph cluster, independently replay predictions from `route_predictions_seed{41,53,67}.jsonl` and bootstrap with `scripts/replay_r69.py --predictions <seed41-file> <seed53-file> <seed67-file>`, and profile memory in separate processes:
 
 ```sh
 python scripts/profile_r69_memory.py --route marker --program-seed 6713 --seed 41 --query-count 8 --data <confirmation-jsonl> --audit <audit-json>

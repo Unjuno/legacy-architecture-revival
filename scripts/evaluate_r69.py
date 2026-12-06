@@ -13,7 +13,7 @@ def main():
  if any(out.glob('*')):raise FileExistsError(f'refusing overwrite {out}')
  if audit.get('status')!='PASS' or audit.get('data_sha256')!=sha(data) or audit.get('program_seed')!=a.program_seed or audit.get('query_count')!=a.query_count or audit.get('stage')!=a.stage:raise RuntimeError('requires passing exact R69 data audit')
  rows=[json.loads(x) for x in data.read_text().splitlines() if x];raw=data.read_text().splitlines();out.mkdir(parents=True,exist_ok=True)
- artifact=cfg['r68_artifacts'][str(a.program_seed)]; seed_metrics={};predictions=[];all_timing={}; torch_version=None
+ artifact=cfg['r68_artifacts'][str(a.program_seed)]; seed_metrics={};prediction_files={};all_timing={}; torch_version=None
  for si,seed in enumerate(cfg['model_seeds']):
   table_path=ART/f'extraction/program_{a.program_seed}/runtime_tables/rules_seed{seed}.json';mlp_path=ART/f'mlp/program_{a.program_seed}/models/mlp_seed{seed}.pt'
   if sha(table_path)!=artifact['table_sha256'] or sha(mlp_path)!=artifact['mlp_sha256'][str(seed)]:raise RuntimeError(f'R68 artifact hash mismatch: program {a.program_seed}, seed {seed}')
@@ -22,7 +22,7 @@ def main():
   try:
    import torch;torch_version=torch.__version__
   except Exception:torch_version='unavailable'
-  preds_by_route={'marker':[],'mlp':[]};cluster_acc={'marker':[],'mlp':[]}; timing={r:[] for r in ('marker','mlp')}; cluster_timing={r:[[] for _ in rows] for r in ('marker','mlp')}
+  seed_predictions=[];preds_by_route={'marker':[],'mlp':[]};cluster_acc={'marker':[],'mlp':[]}; timing={r:[] for r in ('marker','mlp')}; cluster_timing={r:[[] for _ in rows] for r in ('marker','mlp')}
   def call(route,line):
    row=json.loads(line)
    return marker(row['edges'],row['queries'],rules) if route=='marker' else mlp_predict(row,model)
@@ -39,14 +39,18 @@ def main():
      row=json.loads(line);gold=[q['answer']=='TRUE' for q in row['queries']]
      for route in order:
       pred=vals[route];preds_by_route[route].extend(pred);cluster_acc[route].append(float(np.mean(np.asarray(pred)==np.asarray(gold))))
-      for q,y in zip(row['queries'],pred):predictions.append({'seed':seed,'cluster_id':row['cluster_id'],'query_id':q['query_id'],'gold':q['answer'],'route':route,'prediction':'TRUE' if y else 'FALSE'})
+      for q,y in zip(row['queries'],pred):seed_predictions.append({'seed':seed,'cluster_id':row['cluster_id'],'query_id':q['query_id'],'gold':q['answer'],'route':route,'prediction':'TRUE' if y else 'FALSE'})
   # timing includes JSON parse + graph/entity/feature preparation + executor + answers for every query
   seed_metrics[str(seed)]={}
   for route in order:
    acc=float(np.mean(np.asarray(preds_by_route[route])==np.asarray([q['answer']=='TRUE' for row in rows for q in row['queries']])))
    xs=timing[route];seed_metrics[str(seed)][route]={'accuracy':acc,'cluster_accuracy':cluster_acc[route],'artifact_bytes':table_path.stat().st_size if route=='marker' else mlp_path.stat().st_size,'artifact_sha256':sha(table_path if route=='marker' else mlp_path),'artifact_load_ms':marker_load_ms if route=='marker' else mlp_load_ms,'timing_ms':{'samples':xs,'mean':float(np.mean(xs)),'p50':float(np.median(xs)),'p95':float(np.quantile(xs,.95)),'throughput_graphs_s':1000/float(np.mean(xs)),'cluster_samples_ms':cluster_timing[route]}}
   all_timing[str(seed)]={r:seed_metrics[str(seed)][r]['timing_ms'] for r in order}
- # Output raw predictions (one pass per model seed and query) plus metrics.
- report={'study_id':'R69','stage':a.stage,'program_seed':a.program_seed,'query_count':a.query_count,'data_sha256':sha(data),'audit_sha256':sha(a.audit),'config_sha256':sha(CFG),'evaluation_source_sha256':sha(Path(__file__)),'routes_source_sha256':sha(Path(__file__).parents[1]/'experiments/r69_query_density/routes.py'),'artifact_hashes':{str(s):{'table':cfg['r68_artifacts'][str(a.program_seed)]['table_sha256'],'mlp':cfg['r68_artifacts'][str(a.program_seed)]['mlp_sha256'][str(s)]} for s in cfg['model_seeds']},'rows':len(rows),'queries_per_graph':a.query_count,'predictions_per_route':len(rows)*a.query_count,'per_seed':seed_metrics,'timing_definition':'Per graph request with batch size one; JSON deserialization, graph indexing and full one-step closure plus answer materialization for marker; JSON deserialization, entity/query/path feature computation, MLP execution and answer materialization for MLP. Three alternating-order repeats, first 20 requests warmup excluded. Artifact loading time and bytes reported separately; no amortization of offline extraction/training cost.','python':sys.version,'platform':platform.platform(),'numpy':np.__version__,'torch':torch_version,'threads':1,'precision':'FP32','energy':'NOT_MEASURED'}
- (out/'metrics.json').write_text(json.dumps(report,indent=2,sort_keys=True)+'\n');(out/'route_predictions.jsonl').write_text(''.join(json.dumps(x,sort_keys=True,separators=(',',':'))+'\n' for x in predictions));print(json.dumps({'study_id':'R69','stage':a.stage,'program_seed':a.program_seed,'query_count':a.query_count,'scored_queries_per_model_seed':len(rows)*a.query_count,'accuracy':{s:{r:round(v[r]['accuracy'],6) for r in v} for s,v in seed_metrics.items()}},sort_keys=True))
+  pred_path=out/f'route_predictions_seed{seed}.jsonl'
+  if pred_path.exists():raise FileExistsError(pred_path)
+  pred_path.write_text(''.join(json.dumps(x,sort_keys=True,separators=(',',':'))+'\n' for x in seed_predictions))
+  prediction_files[str(seed)]={'path':pred_path.name,'rows':len(seed_predictions),'sha256':sha(pred_path)}
+ # Raw per-seed predictions are flushed before advancing to the next seed.
+ report={'study_id':'R69','stage':a.stage,'program_seed':a.program_seed,'query_count':a.query_count,'data_sha256':sha(data),'audit_sha256':sha(a.audit),'config_sha256':sha(CFG),'evaluation_source_sha256':sha(Path(__file__)),'routes_source_sha256':sha(Path(__file__).parents[1]/'experiments/r69_query_density/routes.py'),'artifact_hashes':{str(s):{'table':cfg['r68_artifacts'][str(a.program_seed)]['table_sha256'],'mlp':cfg['r68_artifacts'][str(a.program_seed)]['mlp_sha256'][str(s)]} for s in cfg['model_seeds']},'rows':len(rows),'queries_per_graph':a.query_count,'predictions_per_route':len(rows)*a.query_count,'prediction_shards':prediction_files,'total_prediction_rows':sum(x['rows'] for x in prediction_files.values()),'per_seed':seed_metrics,'timing_definition':'Per graph request with batch size one; JSON deserialization, graph indexing and full one-step closure plus answer materialization for marker; JSON deserialization, entity/query/path feature computation, MLP execution and answer materialization for MLP. Three alternating-order repeats, first 20 requests warmup excluded. Artifact loading time and bytes reported separately; no amortization of offline extraction/training cost.','python':sys.version,'platform':platform.platform(),'numpy':np.__version__,'torch':torch_version,'threads':1,'precision':'FP32','energy':'NOT_MEASURED'}
+ (out/'metrics.json').write_text(json.dumps(report,indent=2,sort_keys=True)+'\n');print(json.dumps({'study_id':'R69','stage':a.stage,'program_seed':a.program_seed,'query_count':a.query_count,'scored_queries_per_model_seed':len(rows)*a.query_count,'total_prediction_rows':report['total_prediction_rows'],'accuracy':{s:{r:round(v[r]['accuracy'],6) for r in v} for s,v in seed_metrics.items()}},sort_keys=True))
 if __name__=='__main__':main()

@@ -9,7 +9,7 @@ from routes import load_table,marker,load_mlp,mlp_predict
 CFG=ROOT/'experiments/r69_query_density/config.json';ART=ROOT/'results/r68_classical_mlp_h3_20261206_r1'
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def main():
- p=argparse.ArgumentParser();p.add_argument('--data',required=True);p.add_argument('--audit',required=True);p.add_argument('--metrics',required=True);p.add_argument('--predictions',required=True);p.add_argument('--bootstrap',required=True);p.add_argument('--output',required=True);a=p.parse_args();cfg=json.loads(CFG.read_text());m=json.loads(Path(a.metrics).read_text());au=json.loads(Path(a.audit).read_text());rows=[json.loads(x) for x in Path(a.data).read_text().splitlines() if x];saved=[json.loads(x) for x in Path(a.predictions).read_text().splitlines() if x];boot=json.loads(Path(a.bootstrap).read_text());errs=[];expected={};acc={str(s):{r:[] for r in ('marker','mlp')} for s in cfg['model_seeds']}
+ p=argparse.ArgumentParser();p.add_argument('--data',required=True);p.add_argument('--audit',required=True);p.add_argument('--metrics',required=True);p.add_argument('--predictions',nargs='+',required=True);p.add_argument('--bootstrap',required=True);p.add_argument('--output',required=True);a=p.parse_args();cfg=json.loads(CFG.read_text());m=json.loads(Path(a.metrics).read_text());au=json.loads(Path(a.audit).read_text());rows=[json.loads(x) for x in Path(a.data).read_text().splitlines() if x];prediction_paths=[Path(x) for x in a.predictions];saved=[json.loads(x) for path in prediction_paths for x in path.read_text().splitlines() if x];boot=json.loads(Path(a.bootstrap).read_text());errs=[];expected={};acc={str(s):{r:[] for r in ('marker','mlp')} for s in cfg['model_seeds']}
  if au.get('status')!='PASS' or au.get('data_sha256')!=sha(a.data):errs.append('audit_identity')
  if m.get('data_sha256')!=sha(a.data) or boot.get('metrics_sha256')!=sha(a.metrics):errs.append('artifact_identity')
  for seed in cfg['model_seeds']:
@@ -51,7 +51,7 @@ def main():
   acc_ci=[float(np.quantile(ad,.025)),float(np.quantile(ad,.975))]
   speed_ci=[float(np.quantile(sd,.025)),float(np.quantile(sd,.975))]
   if sv.get('bootstrap_seed')!=bs or sv.get('resamples')!=cfg['bootstrap']['resamples'] or sv.get('accuracy_ci95_pp')!=acc_ci or sv.get('speed_ci95')!=speed_ci or abs(sv.get('accuracy_mlp_minus_marker_pp',1e9)-float(dif.mean()*100))>1e-12 or abs(sv.get('speed_mlp_over_marker',-1)-float(lt.mean()/mt.mean()))>1e-12:errs.append(f'bootstrap_replay:{seed}')
- out={'study_id':'R69','program_seed':m['program_seed'],'query_count':m['query_count'],'status':'PASS' if not errs else 'FAIL','error_count':len(errs),'first_errors':errs[:100],'prediction_rows':len(saved),'data_sha256':sha(a.data),'metrics_sha256':sha(a.metrics),'predictions_sha256':sha(a.predictions),'bootstrap_sha256':sha(a.bootstrap)};dest=Path(a.output)
+ out={'study_id':'R69','program_seed':m['program_seed'],'query_count':m['query_count'],'status':'PASS' if not errs else 'FAIL','error_count':len(errs),'first_errors':errs[:100],'prediction_rows':len(saved),'data_sha256':sha(a.data),'metrics_sha256':sha(a.metrics),'predictions_sha256':{path.name:sha(path) for path in prediction_paths},'bootstrap_sha256':sha(a.bootstrap)};dest=Path(a.output)
  if dest.exists():raise FileExistsError(dest)
  dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(json.dumps(out,indent=2,sort_keys=True)+'\n');print(json.dumps(out,sort_keys=True))
  if errs:raise SystemExit(1)
