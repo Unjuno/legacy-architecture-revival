@@ -3,8 +3,10 @@
 import argparse,hashlib,json
 from pathlib import Path
 from collections import Counter
-from experiments.r65_neural_to_rule.generate_data_v3 import make_rule_table
 ROOT=Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0,str(ROOT))
+from experiments.r65_neural_to_rule.generate_data_v3 import make_rule_table
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def audit_closure(edges,rules):
     outgoing={}

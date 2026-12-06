@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Generate one frozen R69 split; confirmation generation is explicitly staged."""
-import argparse, hashlib, json
+import argparse, hashlib, json, sys
 from pathlib import Path
 import numpy as np
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 from experiments.r65_neural_to_rule.generate_data_v3 import make_rule_table, sample_cluster, one_step_closure
 
-ROOT = Path(__file__).resolve().parents[2]
 CFG = ROOT / 'experiments/r69_query_density/config.json'
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def write_rows(path, rows):
