@@ -1,0 +1,509 @@
+{
+  "confirmation_generated": false,
+  "programs": {
+    "6803": {
+      "Q": {
+        "128": {
+          "accuracy": {
+            "41": {
+              "marker": 1.0,
+              "mlp": 1.0,
+              "teacher": 0.9995572916666666
+            },
+            "53": {
+              "marker": 1.0,
+              "mlp": 1.0,
+              "teacher": 0.9997395833333333
+            },
+            "67": {
+              "marker": 1.0,
+              "mlp": 1.0,
+              "teacher": 0.9988802083333334
+            }
+          },
+          "bootstrap_status": "PASS",
+          "descriptive_marker_speedup_vs_mlp": {
+            "41": {
+              "ci95": [
+                3.1452577390229637,
+                3.284537315919002
+              ],
+              "mean": 3.217302226003426
+            },
+            "53": {
+              "ci95": [
+                2.7185314190737855,
+                3.3770690454345424
+              ],
+              "mean": 3.1173152510784363
+            },
+            "67": {
+              "ci95": [
+                3.2061663986737647,
+                3.381461937024058
+              ],
+              "mean": 3.3009629166054766
+            }
+          },
+          "descriptive_marker_speedup_vs_teacher": {
+            "41": {
+              "ci95": [
+                45.43711546952677,
+                47.256899997135676
+              ],
+              "mean": 46.393381678454936
+            },
+            "53": {
+              "ci95": [
+                40.40250123528246,
+                49.32014857966199
+              ],
+              "mean": 45.609670553273475
+            },
+            "67": {
+              "ci95": [
+                44.69100710708655,
+                47.11486133888342
+              ],
+              "mean": 45.998876098519695
+            }
+          },
+          "metrics_sha256": "6b0b829541b9bbbd5fb482ce90928e70e4bb99ab215c0f5f46aab280457ef94d",
+          "prediction_sha256": {
+            "41": "bcdb7a3a2e4792b8a984ca6b7df8a7b1ebb88713a8ef7ac149a95d7f575df1fc",
+            "53": "51e0d0f03fbd6a7ccbb543b3ddbf896d83147b19e4f5309cf61f52ca7772164a",
+            "67": "c41e76078603e9261a08e276e00f80a06c2188e462243b43d1f9b63009a2a52e"
+          },
+          "replay_status": "PASS"
+        },
+        "256": {
+          "accuracy": {
+            "41": {
+              "marker": 1.0,
+              "mlp": 1.0,
+              "teacher": 0.999609375
+            },
+            "53": {
+              "marker": 1.0,
+              "mlp": 0.9999869791666667,
+              "teacher": 0.9996223958333333
+            },
+            "67": {
+              "marker": 1.0,
+              "mlp": 1.0,
+              "teacher": 0.9988802083333334
+            }
+          },
+          "bootstrap_status": "PASS",
+          "descriptive_marker_speedup_vs_mlp": {
+            "41": {
+              "ci95": [
+                4.296133952078871,
+                4.490037687314735
+              ],
+              "mean": 4.375482118075508
+            },
+            "53": {
+              "ci95": [
+                4.193128372856534,
+                4.320808651135011
+              ],
+              "mean": 4.258110787985682
+            },
+            "67": {
+              "ci95": [
+                4.247978006561503,
+                4.3552723949561125
+              ],
+              "mean": 4.302354292189911
+            }
+          },
+          "descriptive_marker_speedup_vs_teacher": {
+            "41": {
+              "ci95": [
+                74.19091230069851,
+                75.66435928879433
+              ],
+              "mean": 74.93411713334281
+            },
+            "53": {
+              "ci95": [
+                71.39114414056446,
+                73.50429834125006
+              ],
+              "mean": 72.51252963037746
+            },
+            "67": {
+              "ci95": [
+                75.10362404646922,
+                76.7801738895399
+              ],
+              "mean": 75.94762651325418
+            }
+          },
+          "metrics_sha256": "ce6cc1d26c85e53cd202da7b5e1bb3ff6ac60b7584d4472375d15a8174b16e49",
+          "prediction_sha256": {
+            "41": "c2808e7a4ab01790b67d624f41ff8e2a683a492484ca7876aaaf1622f816fbce",
+            "53": "92c236cca62641467b92e0dd4d67b1207145ed7ef27a51cd757edb2b420a8650",
+            "67": "ac410c2a61581270383769b11701c3cfc885fc2578e924602fb0163fdd0ebbbd"
+          },
+          "replay_status": "PASS"
+        }
+      },
+      "development_gate_H2": "PASS_DEV_GATES",
+      "development_gate_H3": "PASS_DEV_GATES",
+      "eligible_for_confirmation_H2": true,
+      "eligible_for_confirmation_H3": true,
+      "extraction_audit": "PASS",
+      "mlp_fit_wall_seconds": 56.01742669500163,
+      "mlp_source_development_accuracy": {
+        "41": 1.0,
+        "53": 1.0,
+        "67": 1.0
+      },
+      "teacher_source_development_accuracy": {
+        "41": 0.9996875,
+        "53": 0.9997916666666666,
+        "67": 0.9991666666666666
+      },
+      "teacher_training_wall_seconds": 721.6256054650003
+    },
+    "6827": {
+      "Q": {
+        "128": {
+          "accuracy": {
+            "41": {
+              "marker": 1.0,
+              "mlp": 1.0,
+              "teacher": 0.9996354166666667
+            },
+            "53": {
+              "marker": 1.0,
+              "mlp": 1.0,
+              "teacher": 0.9996875
+            },
+            "67": {
+              "marker": 1.0,
+              "mlp": 1.0,
+              "teacher": 0.9995052083333333
+            }
+          },
+          "bootstrap_status": "PASS",
+          "descriptive_marker_speedup_vs_mlp": {
+            "41": {
+              "ci95": [
+                3.279751999266188,
+                3.377173626205955
+              ],
+              "mean": 3.3270025539369628
+            },
+            "53": {
+              "ci95": [
+                3.2858070313767778,
+                3.423465748591907
+              ],
+              "mean": 3.3555336989573625
+            },
+            "67": {
+              "ci95": [
+                3.249160033905288,
+                3.514253238987948
+              ],
+              "mean": 3.369780001370835
+            }
+          },
+          "descriptive_marker_speedup_vs_teacher": {
+            "41": {
+              "ci95": [
+                45.950481784943605,
+                46.95290065386424
+              ],
+              "mean": 46.461090327825254
+            },
+            "53": {
+              "ci95": [
+                46.118727234000886,
+                47.602169359671606
+              ],
+              "mean": 46.9014664686481
+            },
+            "67": {
+              "ci95": [
+                45.56066022660972,
+                47.40111528593581
+              ],
+              "mean": 46.56237263090364
+            }
+          },
+          "metrics_sha256": "4a35730438df057966381c4581ccaceea80f1c669198675e50c6dd425139a234",
+          "prediction_sha256": {
+            "41": "d57602caf2ac98424b73aeed06378592e32acc5a8cf637b31149f3f9554f105d",
+            "53": "91df5c636896a7a1a30c1c15b671c539c701c387794e58a73c791122fa179ad0",
+            "67": "bd5b59576b94806d145d1545e51c890ddb64e54c0079a432dd76a21aa814b0fe"
+          },
+          "replay_status": "PASS"
+        },
+        "256": {
+          "accuracy": {
+            "41": {
+              "marker": 1.0,
+              "mlp": 1.0,
+              "teacher": 0.9997135416666667
+            },
+            "53": {
+              "marker": 1.0,
+              "mlp": 1.0,
+              "teacher": 0.9995703125
+            },
+            "67": {
+              "marker": 1.0,
+              "mlp": 1.0,
+              "teacher": 0.9994791666666667
+            }
+          },
+          "bootstrap_status": "PASS",
+          "descriptive_marker_speedup_vs_mlp": {
+            "41": {
+              "ci95": [
+                4.435225417713408,
+                4.754657666241161
+              ],
+              "mean": 4.5652712910298145
+            },
+            "53": {
+              "ci95": [
+                4.230876530933896,
+                4.336759733207703
+              ],
+              "mean": 4.283264605603118
+            },
+            "67": {
+              "ci95": [
+                4.17034757632053,
+                4.364367791920077
+              ],
+              "mean": 4.274098459289716
+            }
+          },
+          "descriptive_marker_speedup_vs_teacher": {
+            "41": {
+              "ci95": [
+                81.3685493553264,
+                84.09147787810572
+              ],
+              "mean": 82.70773727562225
+            },
+            "53": {
+              "ci95": [
+                74.90855043476307,
+                76.62874368967124
+              ],
+              "mean": 75.76646880256463
+            },
+            "67": {
+              "ci95": [
+                76.68378060931457,
+                80.59338100253743
+              ],
+              "mean": 78.7600202318946
+            }
+          },
+          "metrics_sha256": "7478ec460b84d2ad62c82d70a191e312d6f80c619ffaee794abac51f496985df",
+          "prediction_sha256": {
+            "41": "e841396abcbb77e6acc6b2d873327f6d290203e469c75c062a5741c27cd9b95a",
+            "53": "3d9bf12efebad1a21d40eb4fe6b4af7dd613fe2d1a418b0d558abd018471bf14",
+            "67": "b5bfd201dc8b45365196e7ad415ff53b878a9ee973f553f209eece1f3af3d455"
+          },
+          "replay_status": "PASS"
+        }
+      },
+      "development_gate_H2": "PASS_DEV_GATES",
+      "development_gate_H3": "PASS_DEV_GATES",
+      "eligible_for_confirmation_H2": true,
+      "eligible_for_confirmation_H3": true,
+      "extraction_audit": "PASS",
+      "mlp_fit_wall_seconds": 84.70256978500038,
+      "mlp_source_development_accuracy": {
+        "41": 1.0,
+        "53": 1.0,
+        "67": 1.0
+      },
+      "teacher_source_development_accuracy": {
+        "41": 0.9997916666666666,
+        "53": 0.99875,
+        "67": 0.9990625
+      },
+      "teacher_training_wall_seconds": 768.7976811650005
+    },
+    "6841": {
+      "Q": {
+        "128": {
+          "accuracy": {
+            "41": {
+              "marker": 1.0,
+              "mlp": 1.0,
+              "teacher": 0.99921875
+            },
+            "53": {
+              "marker": 1.0,
+              "mlp": 1.0,
+              "teacher": 0.9993489583333334
+            },
+            "67": {
+              "marker": 1.0,
+              "mlp": 1.0,
+              "teacher": 0.9992447916666667
+            }
+          },
+          "bootstrap_status": "PASS",
+          "descriptive_marker_speedup_vs_mlp": {
+            "41": {
+              "ci95": [
+                3.215346946762353,
+                3.35033300916547
+              ],
+              "mean": 3.282767307747084
+            },
+            "53": {
+              "ci95": [
+                3.175134256779574,
+                3.3460811063421283
+              ],
+              "mean": 3.270109652530781
+            },
+            "67": {
+              "ci95": [
+                3.0998138458808517,
+                3.27143925795402
+              ],
+              "mean": 3.1946929277017375
+            }
+          },
+          "descriptive_marker_speedup_vs_teacher": {
+            "41": {
+              "ci95": [
+                46.4277308800582,
+                48.46742560896036
+              ],
+              "mean": 47.46263041585578
+            },
+            "53": {
+              "ci95": [
+                44.76077036470807,
+                47.0847663161391
+              ],
+              "mean": 46.07883552537702
+            },
+            "67": {
+              "ci95": [
+                44.11784900800914,
+                46.44285223320761
+              ],
+              "mean": 45.415956292433556
+            }
+          },
+          "metrics_sha256": "cd5944691263442d8bed2d5c2cd0741086b4354080d4204a8a0f182e2bea0af7",
+          "prediction_sha256": {
+            "41": "578cc4a7652c6ade39c21b570a721a4fa39b6e81ba1fc81f05a72c801e798189",
+            "53": "290f451c51a1724c7d94fa7b8cd3214d99a65ef8aa5351ed6e755c05aa637edf",
+            "67": "3bdf8dea9a1b854e740038c15581e30e4a25c56a28e12e1dcdf1bf5ce1d59651"
+          },
+          "replay_status": "PASS"
+        },
+        "256": {
+          "accuracy": {
+            "41": {
+              "marker": 1.0,
+              "mlp": 1.0,
+              "teacher": 0.9994661458333334
+            },
+            "53": {
+              "marker": 1.0,
+              "mlp": 1.0,
+              "teacher": 0.9996223958333333
+            },
+            "67": {
+              "marker": 1.0,
+              "mlp": 1.0,
+              "teacher": 0.9994140625
+            }
+          },
+          "bootstrap_status": "PASS",
+          "descriptive_marker_speedup_vs_mlp": {
+            "41": {
+              "ci95": [
+                4.130912199287258,
+                4.486548273641347
+              ],
+              "mean": 4.2973799739461915
+            },
+            "53": {
+              "ci95": [
+                4.167637522596019,
+                4.317039364954326
+              ],
+              "mean": 4.24427388064881
+            },
+            "67": {
+              "ci95": [
+                4.171250802667375,
+                4.544640964458464
+              ],
+              "mean": 4.334346814318093
+            }
+          },
+          "descriptive_marker_speedup_vs_teacher": {
+            "41": {
+              "ci95": [
+                76.57380163693887,
+                81.0505187970429
+              ],
+              "mean": 78.91170720621174
+            },
+            "53": {
+              "ci95": [
+                74.23011505250695,
+                76.43704977831769
+              ],
+              "mean": 75.37607954693144
+            },
+            "67": {
+              "ci95": [
+                77.26937067572068,
+                81.4691742561759
+              ],
+              "mean": 79.58691786898265
+            }
+          },
+          "metrics_sha256": "98555fc478e1c09f19cd5b33d95cab173c11c597771ab444d355c61ad57a362a",
+          "prediction_sha256": {
+            "41": "5f5c5453e1dba7e5cd89f9d4a8d7e0bd74270b6cf4a0feba419d199daf2ec78a",
+            "53": "ecb0fb0a71dd75a759407bbe47a80994fbc724169f8103828d091aac285f874d",
+            "67": "f0483658fe401e0d1cb14b78210b575999f2592c7347b18555a8d78eb5209f2e"
+          },
+          "replay_status": "PASS"
+        }
+      },
+      "development_gate_H2": "PASS_DEV_GATES",
+      "development_gate_H3": "PASS_DEV_GATES",
+      "eligible_for_confirmation_H2": true,
+      "eligible_for_confirmation_H3": true,
+      "extraction_audit": "PASS",
+      "mlp_fit_wall_seconds": 85.86626730200078,
+      "mlp_source_development_accuracy": {
+        "41": 1.0,
+        "53": 1.0,
+        "67": 1.0
+      },
+      "teacher_source_development_accuracy": {
+        "41": 0.9992708333333333,
+        "53": 0.9992708333333333,
+        "67": 0.9991666666666666
+      },
+      "teacher_training_wall_seconds": 540.269733961999
+    }
+  },
+  "scope": "query-density development adequacy only; speed ratios below are descriptive, not confirmation outcomes",
+  "status": "DEVELOPMENT_GATES_PASS_ALL_PROGRAMS_H2_H3",
+  "study_id": "R70"
+}

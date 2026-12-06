@@ -1,0 +1,40 @@
+{
+  "bootstrap_sha256": "83acbc7caa11b9a228cda250e35a2cc0b389f8f81646ba247c2357c8e870de85",
+  "data_sha256": "3a368a14916085356f3960e80179df474a446ea1037a88044f1b71076adf24ab",
+  "error_count": 0,
+  "errors": [],
+  "metrics_sha256": "cd5944691263442d8bed2d5c2cd0741086b4354080d4204a8a0f182e2bea0af7",
+  "per_seed": {
+    "41": {
+      "accuracy": {
+        "marker": 1.0,
+        "mlp": 1.0,
+        "teacher": 0.99921875
+      },
+      "replayed_clusters": 300,
+      "replayed_predictions": 38400
+    },
+    "53": {
+      "accuracy": {
+        "marker": 1.0,
+        "mlp": 1.0,
+        "teacher": 0.9993489583333334
+      },
+      "replayed_clusters": 300,
+      "replayed_predictions": 38400
+    },
+    "67": {
+      "accuracy": {
+        "marker": 1.0,
+        "mlp": 1.0,
+        "teacher": 0.9992447916666667
+      },
+      "replayed_clusters": 300,
+      "replayed_predictions": 38400
+    }
+  },
+  "program_seed": 6841,
+  "query_count": 128,
+  "status": "PASS",
+  "study_id": "R70"
+}
