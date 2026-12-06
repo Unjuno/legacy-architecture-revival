@@ -1,5 +1,9 @@
 # Research agenda
 
+## R61 H2 post-hoc localization (2026-12-06)
+
+The failed sparse soft-label transfer is not a uniform deficit: on seed 17's archived development predictions, C is near-perfect on six of eight held-out relation/template strata, but falls to 0.2% for `part_of` template 7 and 0% for `located_in` template 6. Teacher accuracy on those same cells is 99.6% and 89.9%. This pattern is consistent with surface-form transfer failure under the registered held-out-template split, but generator/label alignment and template-specific semantics remain alternatives. It is descriptive only; no R61 tuning, confirmation, or historical-cause claim follows. See [diagnostic](../results/r61_faustus_transfer_20261205_r1/H2_POSTHOC_ERROR_LOCALIZATION.md). A future H2 study needs a new preregistered transfer representation and fresh template/seed clusters; do not revisit the opened R61 development data for model selection.
+
 ## Active next cycle: fresh semantic structure acquisition; R75 FAUSTUS relation-structure H1 remains implementation-ready but gated on independent semantic review
 
 ## R77 ATOMIC 2020 candidate (2026-12-06)
