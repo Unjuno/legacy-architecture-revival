@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 
+import joblib
 import numpy as np
 
 SOURCE_COMMIT = "c014153303c98de4d5f09d41c3a235cd869be5c8"
@@ -31,9 +32,10 @@ def expected_split(rel, context):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--output", type=Path, required=True)
+    ap.add_argument("--verification-name", default="independent_verification.json")
     args = ap.parse_args()
     out = args.output.resolve()
-    dest = out / "independent_verification.json"
+    dest = out / args.verification_name
     if dest.exists():
         raise SystemExit("preserve existing verification output")
     root = Path(__file__).resolve().parents[1]
@@ -41,6 +43,24 @@ def main():
     errors = []
     if summary.get("source_commit") != SOURCE_COMMIT or summary.get("evaluation_payload_accessed") is not False:
         errors.append("source_or_eval_boundary")
+    manifest_path = out / "SHA256SUMS"
+    manifest_entries = {}
+    for line in manifest_path.read_text().splitlines():
+        digest, relpath = line.split("  ", 1)
+        candidate = (root / relpath).resolve()
+        try:
+            candidate.relative_to(out)
+        except ValueError:
+            errors.append("manifest_path_escape")
+            continue
+        if relpath in manifest_entries or not candidate.is_file() or sha(candidate.read_bytes()) != digest:
+            errors.append("manifest_digest_or_duplicate")
+        manifest_entries[relpath] = digest
+    required_manifest = {str((out / name).relative_to(root)) for name in (
+        "bootstrap_accuracy.npy", "model.joblib", "predictions.jsonl", "summary.json",
+    )}
+    if not required_manifest.issubset(manifest_entries):
+        errors.append("manifest_coverage")
     expected = {}
     source_records = []
     source_paths = sorted((root / SOURCE_ROOT).glob("*/data_instances.json"))
@@ -60,7 +80,7 @@ def main():
                 axiom = norm(sample.get("axiom", ""))
                 features = "axiom: " + axiom + " context: " + context + " question: " + q
                 key = (local.split("/")[0], rel, si, qi)
-                expected[key] = {"family": local.split("/")[0], "relative_path": rel, "sample_index": si, "query_index": qi, "group_id": group, "split": split, "input_hash": sha(features.encode()), "label": norm(qa.get("answer", ""))}
+                expected[key] = {"family": local.split("/")[0], "relative_path": rel, "sample_index": si, "query_index": qi, "group_id": group, "split": split, "input_hash": sha(features.encode()), "label": norm(qa.get("answer", "")), "features": features}
     if len(source_paths) != 8 or source_records != summary.get("source_files"):
         errors.append("source_manifest")
     rows = [json.loads(line) for line in (out / "predictions.jsonl").read_text().splitlines() if line]
@@ -74,7 +94,8 @@ def main():
             errors.append("unexpected_prediction")
             continue
         exp = expected[key]
-        if any(row.get(k) != exp[k] for k in exp):
+        identity_fields = ("family", "relative_path", "sample_index", "query_index", "group_id", "split", "input_hash", "label")
+        if any(row.get(k) != exp[k] for k in identity_fields):
             errors.append("prediction_identity_or_split")
         if row.get("split") != "validation":
             errors.append("nonvalidation_prediction")
@@ -107,10 +128,19 @@ def main():
         errors.append("bootstrap_ci")
     if not (out / "model.joblib").is_file():
         errors.append("model_missing")
+    try:
+        model = joblib.load(out / "model.joblib")
+        ordered = sorted(val_keys, key=lambda k: (k[1], k[2], k[3]))
+        replay = model.predict([expected[k]["features"] for k in ordered])
+        observed = {(r["family"], r["relative_path"], r["sample_index"], r["query_index"]): r["prediction"] for r in rows}
+        if any(str(pred) != observed.get(k) for k, pred in zip(ordered, replay, strict=True)):
+            errors.append("model_prediction_replay")
+    except Exception as exc:
+        errors.append("model_load_or_replay:" + type(exc).__name__)
     status_gate = acc >= .95 and len(families) == 8 and all(x["accuracy"] >= .90 for x in families.values()) and lower >= .95
     if (summary.get("status") == "PASS_ADEQUACY") != status_gate:
         errors.append("decision_gate")
-    result = {"study_id": "R72b", "status": "PASS" if not errors else "FAIL", "errors": errors, "source_files": len(source_paths), "validation_predictions": len(rows), "accuracy": acc, "bootstrap_ci95": [lower, upper], "eval_payload_opened": False}
+    result = {"study_id": "R72b", "audit_revision": 2, "status": "PASS" if not errors else "FAIL", "errors": errors, "source_files": len(source_paths), "validation_predictions": len(rows), "accuracy": acc, "bootstrap_ci95": [lower, upper], "model_reload_replay": "PASS" if "model_prediction_replay" not in errors else "FAIL", "manifest_file_count": len(manifest_entries), "eval_payload_opened": False}
     dest.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print(json.dumps({"study_id": "R72b", "status": result["status"], "errors": len(errors), "accuracy": acc, "ci95": [lower, upper]}, sort_keys=True))
     if errors:

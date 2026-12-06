@@ -132,6 +132,13 @@ def main():
         "environment": {"python": sys.version, "platform": platform.platform(), "numpy": np.__version__, "scipy": scipy.__version__, "scikit_learn": sklearn.__version__, "joblib": joblib.__version__, "cpu_count": os.cpu_count()},
     }
     (out / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
+    manifest_names = ("bootstrap_accuracy.npy", "model.joblib", "predictions.jsonl", "summary.json")
+    manifest = []
+    for name in manifest_names:
+        path = out / name
+        relpath = path.relative_to(root)
+        manifest.append(f"{sha(path.read_bytes())}  {relpath.as_posix()}")
+    (out / "SHA256SUMS").write_text("\n".join(manifest) + "\n")
     print(json.dumps({"study_id": STUDY, "status": status, "accuracy": acc, "ci95": [lower, upper], "families": per_family}, sort_keys=True))
 
 

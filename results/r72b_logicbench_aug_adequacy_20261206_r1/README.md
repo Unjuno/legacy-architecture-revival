@@ -19,7 +19,7 @@ The fixed word/character TF-IDF logistic classifier scored **88.6458%** on 960 v
 
 The failures concentrate in several implication, negation and disjunction patterns; that descriptive pattern motivates a data-semantics audit. It does not establish a classical-mechanism weakness. The dataset is generated and templates may be shared across random context groups, so this is not a template-OOD test.
 
-The independently recomputed verifier passes with zero errors. It validates the eight source hashes, deterministic context-group split, 960-row prediction coverage, all family/overall metrics, and the bootstrap draws/interval. `predictions.jsonl` stores hashes and labels only, with no text. `model.joblib` is the fitted model. `summary.json` records the Python/library/platform versions. Model bytes, predictions, bootstrap samples, and independent verification are retained in this immutable archive.
+The original independently recomputed verifier passes with zero errors. A later audit correction added manifest checks and reloaded-model prediction replay. Its first invocation (audit r2) failed because the verifier compared an internal feature string against the intentionally text-free prediction record; the reloaded model itself reproduced all 960 labels. That false audit failure is preserved. The corrected r3 verifier passes with zero errors, including model replay and six archive-file checksums. See [audit correction](INDEPENDENT_AUDIT_CORRECTION.md). `predictions.jsonl` stores hashes and labels only, with no text. `model.joblib` is the fitted model. `summary.json` records the Python/library/platform versions. Model bytes, predictions, bootstrap samples, and independent verification are retained in this immutable archive.
 
 ## Reproduction
 

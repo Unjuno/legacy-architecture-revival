@@ -1,6 +1,6 @@
 # R72c LogicBench(Aug) propositional label-semantics audit
 
-Registered 2026-12-06 after R72b failed its fixed sparse-linear adequacy gate. Status: **PREREGISTERED / NOT_RUN**. The input is limited to the eight pinned propositional `LogicBench(Aug)` files already archived in R72a r2. Do not read `LogicBench(Eval)` or the HF mirror. No model fitting, answer-quality comparison, or tuning is permitted in this audit.
+Registered 2026-12-06 after R72b failed its fixed sparse-linear adequacy gate. Status: **SCOPE AMENDED / NOT_RUN**. The original eight-family draft is narrowed by [amendment 001](R72C_AMENDMENT_001.md) to all 600 rows of the commutation family because this family has a minimal, explicit `(P OR Q)` premise and a disjunction-of-options question. Do not read `LogicBench(Eval)` or the HF mirror. No model fitting, answer-quality comparison, or tuning is permitted in this audit.
 
 ## H / T / D / C / U
 
@@ -15,3 +15,10 @@ Registered 2026-12-06 after R72b failed its fixed sparse-linear adequacy gate. S
 Before execution, commit the parser, fixed supported grammar, and independent verifier. Grammar may support atomic propositions; explicit negation; conjunction; disjunction; material implication; and natural-language question forms that ask whether a proposition follows from context. The parser must reject everything else. The implementation must not use label values to decide parsing or atom mapping. Atom identities are normalized from whole proposition spans, not learned from predictions. The support grammar, truth-table semantics, treatment of inconsistency, and audit gate must be frozen before any row-level output is generated.
 
 Use no external model, network call, or non-Aug source. Preserve source identities and output hashes. No correction, relabeling, filtering of mismatches, or subsequent fitting on these same rows is allowed under R72c.
+
+For the amended scope, implement only exact atom matching and explicit `is/does/has` negative forms with a small frozen inflection table; reject unsupported or ambiguous forms. Enumerate all four valuations of P and Q. The query is a disjunction because its fixed wording asks whether “at least one” of (a)/(b) must always be true, regardless of the surface conjunction used to list them. Freeze parser, oracle, and independent verifier before running:
+
+```bash
+python scripts/run_r72c_commutation_audit.py --output results/r72c_commutation_semantics_20261206_r1
+python scripts/verify_r72c_commutation_audit.py --output results/r72c_commutation_semantics_20261206_r1
+```
