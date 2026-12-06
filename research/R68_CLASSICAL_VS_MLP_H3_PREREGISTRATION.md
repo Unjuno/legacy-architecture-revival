@@ -42,3 +42,5 @@ Before data: define exact MLP inputs and path-feature computation, parameter cou
 ## Next-cycle sequencing
 
 Implement and review the path-feature MLP and exact end-to-end cost accounting before registering data. If it is not a competent baseline at the frozen dev gate, choose a different lightweight comparator and write a new preregistration before confirmation generation. In parallel, the FAUSTUS-style semantic line begins with a primary-source, rights and task-provenance audit; no benchmark payload is accessed until the rights/task gate passes. R68 does not complete the overall research goal.
+
+The frozen MLP contains **5,569 trainable parameters** (20×64 + 64, 64×64 + 64, and 64×1 + 1). The 16 path indicators are ordered lexicographically by `(body1, body2)` with IDs 0–3; the final four entries are one-hot for queried derived relation IDs 4–7. A flag is one iff at least one middle entity satisfies both directed edges `(source, body1, middle)` and `(middle, body2, target)`.
