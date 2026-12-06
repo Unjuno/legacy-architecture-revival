@@ -28,7 +28,7 @@ def audit_one(root, family):
         errors.append("sha256")
     if git_blob_sha(raw) != family["git_blob_sha1"]:
         errors.append("git_blob_sha1")
-    samples = data.get("samples")
+    samples = data.get("data_samples")
     if not isinstance(samples, list):
         return {"path": family["path"], "errors": errors + ["samples_schema"]}
     answers = collections.Counter()

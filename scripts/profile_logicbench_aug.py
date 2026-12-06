@@ -63,7 +63,9 @@ def normalize_text(value):
 def summarize_family(path, raw, obj):
     if not isinstance(obj, dict):
         raise ValueError("top-level JSON value is not an object")
-    samples = obj.get("samples")
+    # The author release uses `data_samples`; the README's example spells the
+    # conceptual field `samples`. Keep the implementation tied to the artifact.
+    samples = obj.get("data_samples")
     if not isinstance(samples, list):
         raise ValueError("top-level samples field is not an array")
     schema = collections.Counter()
