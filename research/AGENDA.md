@@ -439,4 +439,4 @@ The design-only R63 audit now passes all 24 schema permutations and the adversar
 
 ## Active next step: R65 v3 confirmation
 
-The query-marked R-GCN teacher and extracted student tables pass all frozen development gates; full results and independent replay are archived. Confirmation is now separately preregistered in `R65_V3_CONFIRMATION_PROTOCOL.md`. Commit its generator and independent auditor before generating the fresh seed-6533, 4,800-cluster split; then audit and commit the data before scoring the fixed checkpoints/tables once. Do not tune on development or confirmation.
+The query-marked R-GCN teacher and extracted student tables pass all frozen development gates; full results and independent replay are archived. Confirmation seed 6533 has been generated, independently audited (zero errors, no entity overlap) and committed. Next, score the frozen checkpoints/tables once with the committed evaluator, then independently replay and adjudicate the fixed gates. Do not tune on development or confirmation.

@@ -1,0 +1,25 @@
+{
+  "config_sha256": "50675275b0ae777327efe983b631a046a23a639d5d291e56988a12342a8a51e3",
+  "confirmation_generated": true,
+  "data_sha256": "d6632ff179af681db32c20113942741b76d33a2c5c7b23b591f81badf092c1af",
+  "errors": 0,
+  "first_errors": [],
+  "generator_sha256": "5a81b6835dfeccdbb77d9e2612aa9cb22e0ec03821b9a87fca32a15fef48f715",
+  "oracle_rule_table_sha256": "90c2e9cbb3bc60bad8c0bad6337a570306b3058b0f3363073feb192d189e6bac",
+  "prior_train_development_entity_overlap": 0,
+  "stage": "confirmation",
+  "status": "PASS",
+  "summary": {
+    "clusters": 4800,
+    "entity_ids": 244548,
+    "entity_max": 62,
+    "entity_min": 40,
+    "facts_max": 132,
+    "facts_min": 88,
+    "labels": {
+      "FALSE": 19200,
+      "TRUE": 19200
+    },
+    "queries": 38400
+  }
+}

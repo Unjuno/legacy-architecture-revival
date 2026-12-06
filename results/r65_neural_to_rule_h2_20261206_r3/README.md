@@ -36,4 +36,4 @@ Independent replay recomputed 28,800 predictions with zero mismatches and valida
 
 ## Next execution: sealed confirmation
 
-The development gate passed. Confirmation is separately preregistered in `research/R65_V3_CONFIRMATION_PROTOCOL.md`; the protocol now requires the same isolated-worker memory test. Fresh confirmation data must not be generated until its protocol, generator and independent auditor are committed. The confirmation score will use the same fixed checkpoints/tables and thresholds. Confirmation data are not yet generated.
+The development gate passed. Confirmation is separately preregistered in `research/R65_V3_CONFIRMATION_PROTOCOL.md`; the protocol now requires the same isolated-worker memory test. The confirmation protocol, generator and independent auditor are committed. Confirmation seed 6533 is generated, independently audited with zero errors, and archived without scores. The next step is a one-time evaluation using the same fixed checkpoints/tables and thresholds.
