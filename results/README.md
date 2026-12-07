@@ -294,3 +294,6 @@ Fresh pre-structured synthetic graph confirmation: H3 **PASS, narrow scope**. Ma
 # Latest additive FAUSTUS analysis
 
 R21b's saved counters and component times were analyzed by graph degree without rerunning the benchmark. BFS performs more counted expansions and edge attempts in all strata but is faster on the denser strata; this confirms that operation counts alone do not explain the observed crossover. The diagnostic is post-hoc and descriptive, with no causal attribution or new architecture claim. See [report](faustus_r21b_crossover_diagnostic_20261207_r1/README.md) and reproduction script `scripts/analyze_faustus_r21b_crossover.py`.
+# R21b fairness follow-up
+
+Static review found that the marker route retains path provenance discarded from measured outputs while the BFS route does not retain paths. Archived timing remains unchanged, but the impact is unknown. R21c is preregistered and NOT_RUN. See [audit](../research/R21B_PROVENANCE_COST_AUDIT_20261207.md) and [protocol](../research/R21C_PROVENANCE_SYMMETRY_PLAN.md).

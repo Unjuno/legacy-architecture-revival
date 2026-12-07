@@ -53,6 +53,10 @@ R21 r1 and r2 remain separate: r1 was invalid due to queue explosion; r2 has a n
 
 ## Reproduction
 
+### Retrospective implementation asymmetry found 2026-12-07
+
+A static follow-up audit found that the timed marker implementation carries and copies a path tuple on each recognized transition, although the registered R21b accepted-set and descriptor outputs immediately discard path provenance. The BFS implementation does not create paths. This does not change archived timings or output-equivalence results, but it limits attribution of the measured runtime crossover to the two search mechanisms themselves. The amount this asymmetry contributes is unknown. A follow-up path-symmetric comparison is preregistered in [R21c](../../research/R21C_PROVENANCE_SYMMETRY_PLAN.md); the source audit is [here](../../research/R21B_PROVENANCE_COST_AUDIT_20261207.md).
+
 From repository root:
 
 ```bash
