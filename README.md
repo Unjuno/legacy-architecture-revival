@@ -2,7 +2,7 @@
 
 ## Overall objective: ACTIVE — NOT COMPLETE
 
-**Program-level evidence synthesis (2026-12-07):** H1 is mixed and task-dependent; H2 is confirmed only for structured nonrecursive synthetic rule tasks; H3 shows conditional speed advantages once graphs/rules are supplied. HDC exact reproduction and R80 saved-prediction replay are audited, but no end-to-end rights-cleared text-to-knowledge system yet meets the project target. See [research synthesis](research/PROGRAM_SYNTHESIS_20261207.md). Overall objective remains ACTIVE.
+**Program-level evidence synthesis (2026-12-07):** H1 is mixed and task-dependent; H2 is confirmed only for structured nonrecursive synthetic rule tasks; H3 shows conditional speed advantages once graphs/rules are supplied. R61's H1 result is valid for its frozen task, but its symbolic cue baseline covers only two registered template IDs and is not a grammar-complete comparator. HDC exact reproduction and R80 saved-prediction replay are audited, but no end-to-end rights-cleared text-to-knowledge system yet meets the project target. See [research synthesis](research/PROGRAM_SYNTHESIS_20261207.md). Overall objective remains ACTIVE.
 
 **R75 implementation audit:** Static source review found no H1 gate/adjudication defect, but its per-request timings are component sums and the verifier cannot replay OS wall time/RSS. They are not evidence of architecture-level efficiency. No R75 data/model run has occurred; the human semantic-review gate stays closed. See [audit report](results/r75_runner_static_audit_20261207_r1/README.md).
 
