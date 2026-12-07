@@ -33,6 +33,10 @@ Amendment 005 notes that `frame_f` is both an S-edge source and an I-edge source
 
 The blank semantic workbook remains the primary record for entailment, edge direction, extra edges, naturalness, and revisions. An additive [trigger/tag worksheet](../results/r75_v8r7_trigger_tag_worksheet_20261207_r1/README.md) supplies separate blank cells for each form’s primary trigger phrase(s), voice, construction, negation, modifiers, reviewer role, date, and rationale. It is a reviewer aid only; label-level cue inventories and simple surface matches are shown as reference after the answer fields and are not adjudicated values. No review decision is prefilled, and the 140-item independent gate remains open.
 
+## Returned-sheet intake check
+
+After completing both the semantic workbook and supplemental trigger/tag sheet, run [`verify_faustus_r75_review_intake.py`](../scripts/verify_faustus_r75_review_intake.py) against the exact returned CSVs and this frozen registry. It checks row identity, unchanged candidate text/roles/truth-condition/reference fields, required responses, and revision presence for non-approval decisions. A structurally complete result still does not establish semantic correctness or reviewer independence, update the registry, or open the generation gate. Its mechanics-only smoke is [`smoke_faustus_r75_review_intake.py`](../scripts/smoke_faustus_r75_review_intake.py); synthetic fixture entries are not review judgments.
+
 ## Review record
 
 Reviewer: ____________________  Affiliation/role: ____________________  Date: __________  Conflict statement: ____________________
