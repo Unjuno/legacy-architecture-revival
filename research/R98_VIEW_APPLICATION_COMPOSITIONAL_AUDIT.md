@@ -6,7 +6,7 @@ Date: 2026-12-07. Status: **PRE-DATA DESIGN AUDIT; NO ROWS GENERATED; H1/H2/H3 N
 
 R87's formal mechanics and independent oracle are usable, but its A-v1 cue parser is exact on all 72 authored templates. Because the proposed generator substitutes opaque entities into those exact strings, its `A < 99.5%` adequacy condition is mathematically impossible. R87 was correctly rejected before any rows or model outputs. The immediate research question is whether a materially different *formal input representation* can retain the project-defined View Application semantics while preventing fixed lexical cues from recovering every typed link.
 
-This is not a claim that hardening a synthetic grammar proves natural-language ability. It is a bounded attempt to create an interpretable H1 diagnostic with held-out compositional structures, followed by an explicit decision to proceed or park before generation. R75's separate 140-item semantic-review gate and all previously viewed validation/test data remain closed.
+This is not a claim that hardening a synthetic grammar proves natural-language ability. It is a bounded attempt to create an interpretable H1 diagnostic with held-out compositional structures, followed by an explicit decision to proceed or park before generation. R75's separate 140-item semantic-review gate and all previously viewed validation/test data remain closed. The current branch status is **NOT_READY_FOR_H1**; see the immutable [r1 archive](../results/r98_view_application_design_audit_20261207_r1/README.md).
 
 ## Primary-source boundary
 

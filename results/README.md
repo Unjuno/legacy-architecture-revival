@@ -346,3 +346,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 - [R96 proof-structure candidate screen](semforge_candidate_audit_20261207_r1/README.md): paper and code metadata only; certified realized proof depth may support a distinct structured H3 workload if it is not plain reachability. No code/data/model run; H1/H2/H3 NOT_RUN.
 
 - [R97 RETE candidate screen correction](rete_candidate_audit_20261207_r1/README.md): redundant audit discovered after filing; RETE/TREAT implementation and R6/R6b evidence already exist. No new experiment.
+
+- [R98 View Application design audit](r98_view_application_design_audit_20261207_r1/README.md): 22 data-free authored grammar fixtures; A-v1 5/18 and diagnostic A-v2 13/18 exact single-edge outcomes. **NOT_READY_FOR_H1**: parser competence, semantic direction and independent composite-oracle gates unresolved; no rows/models/results.

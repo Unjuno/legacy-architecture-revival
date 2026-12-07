@@ -1,0 +1,29 @@
+# R98 FAUSTUS View Application design audit r1
+
+Date: 2026-12-07. Status: **PRE-DATA DESIGN ONLY; NOT_READY_FOR_H1; no train/dev/confirmation rows or model outputs. H1/H2/H3 NOT_RUN.** Overall research objective remains ACTIVE.
+
+## Purpose
+
+Continue the FAUSTUS View Application line without reopening R87's rejected task. R87's fixed templates gave the frozen A-v1 cue baseline 72/72 exact directed edges (100%), making its `A < 99.5%` development adequacy gate impossible by construction. That rejection and threshold remain unchanged.
+
+R98 adds a hand-authored grammar challenge solely to identify design requirements before any row generation. It contains 18 abstract single-edge constructions (three per `I,D,S,C,F,V`) and four multi-edge compositions of 6–7 typed edges each. The entity names are placeholders, not sampled ontology data. The artifact is not a data split and has no trained model.
+
+## Data-free diagnostic
+
+Command:
+
+```bash
+python scripts/audit_r98_grammar_challenge.py
+```
+
+Unchanged A-v1 recovers 5/18 single-edge relation+direction pairs exactly (27.78%). A first, outcome-blind cue expansion in `baseline_a.py` recovers 13/18 (72.22%). The latter is a parser design diagnostic, not a frozen baseline or an H1 result. The four compositions are not scored because neither single-edge parser composes proposition outputs.
+
+These scores reveal baseline/parser weakness and task specification issues together. They do not show a non-ceiling task is research-valid. Several errors concern direction or basic phrase coverage. A further semantic audit identified that surface word order does not uniquely define typed-edge source/target; “child x is below y” and related forms need explicit construction semantics. Each fixture now records intended semantic roles, but the intended semantics are not independently adjudicated. The composite rows currently carry per-edge placeholders with null clause spans, expressly preventing their use as parser gold.
+
+## Decision and next work
+
+`NOT_READY_FOR_H1`. Before considering data generation, independently review each construction's clause span, source, target, relation, quantifier/scope, and type/disjointness implications. Build a separately implemented parser/oracle from a written grammar specification, not by copying the fixture edge lists or A cue table. Demonstrate on a frozen minimal-contrast set that a competent A parser is below the preregistered ceiling for a substantive reason, while not giving B extra structured inputs. If this cannot be achieved without circular template memorization, arbitrary weakening of A, or ambiguous gold, park this synthetic branch and return to a rights-cleared independently annotated source. No confirmation split may be created until a new H1 preregistration and generation guard are committed.
+
+## Reproduction and scope
+
+The fixture is `experiments/faustus_r87_view_application/r98_grammar_challenge.json`; its data-free audit is `scripts/audit_r98_grammar_challenge.py`. The parser expansion is in `experiments/faustus_r87_view_application/baseline_a.py` as `predict_r98`; it is expressly diagnostic only. No trained model, corpus, performance, resource, H1/H2/H3, or historical-cause claim is made. The primary-source boundary and future H/T/D/C/U gates are recorded in [the R98 research memo](../../research/R98_VIEW_APPLICATION_COMPOSITIONAL_AUDIT.md).
