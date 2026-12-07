@@ -297,3 +297,6 @@ R21b's saved counters and component times were analyzed by graph degree without 
 # R21b fairness follow-up
 
 Static review found that the marker route retains path provenance discarded from measured outputs while the BFS route does not retain paths. Archived timing remains unchanged, but the impact is unknown. R21c is preregistered and NOT_RUN. See [audit](../research/R21B_PROVENANCE_COST_AUDIT_20261207.md) and [protocol](../research/R21C_PROVENANCE_SYMMETRY_PLAN.md).
+# FAUSTUS R21c mechanics fixture
+
+The path-free marker executor, path-retaining marker, and regex BFS produced exact accepted-set and descriptor parity on three 200-node fixtures; independent verifier PASS (3/3). Timing and full comparison NOT_RUN. Initial under-sized fixture failure is preserved. See [archive](faustus_r21c_mechanics_20261207_r1/README.md), runner `experiments/faustus_r21c/run.py`, and verifier `scripts/verify_faustus_r21c.py`.

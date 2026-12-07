@@ -1,0 +1,26 @@
+[
+  {
+    "path": "inputs/s71_n200_d2.json",
+    "seed": 71,
+    "nodes": 200,
+    "degree": 2,
+    "bytes": 11509,
+    "sha256": "3e0eebdf432b1c150945355c8a9d70150889dc76202ed8c6f13cc0f3a24774d1"
+  },
+  {
+    "path": "inputs/s72_n200_d8.json",
+    "seed": 72,
+    "nodes": 200,
+    "degree": 8,
+    "bytes": 33607,
+    "sha256": "718de49b6fb48acb880f6d80946cbd81554357fa62848c8efbc9162d43af2107"
+  },
+  {
+    "path": "inputs/s73_n200_d32.json",
+    "seed": 73,
+    "nodes": 200,
+    "degree": 32,
+    "bytes": 122476,
+    "sha256": "24fb49be845b3b549910174d76d0581592567270883f099321b716dfeb997ef3"
+  }
+]
