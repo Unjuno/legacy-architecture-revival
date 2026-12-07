@@ -6,7 +6,7 @@ The program remains **ACTIVE; no overall completion claim**. R80's six-seed repl
 
 ## R83 H1 protocol draft (2026-12-07)
 
-R83's LogicInference-style candidate has a first project-authored H1 protocol draft in [R83_H1_PROTOCOL.md](R83_H1_PROTOCOL.md). It defines text-to-proof-graph acquisition with a shared marker executor, an independent least-fixed-point oracle, separated lexical/proof-family splits, full-path cost accounting, and a development gate before confirmation. It is explicitly **not registered**: the model/readout and exact thresholds still need freezing. No corpus was generated and no H1/H2/H3 results were measured. Next: implement and independently inspect the generator/oracle and data-free classical-parser adequacy fixtures before registering or creating any corpus.
+R83's LogicInference-style candidate has a first project-authored H1 protocol draft in [R83_H1_PROTOCOL.md](R83_H1_PROTOCOL.md). It defines text-to-proof-graph acquisition with a shared marker executor, an independent least-fixed-point oracle, separated lexical/proof-family splits, full-path cost accounting, and a development gate before confirmation. A data-free mechanics fixture now passes six logic cases, three parser/renderer round trips, and three malformed-input rejections; the initial query-regex defect is recorded in [its archive](../results/r83_predata_mechanics_20261207_r1/README.md). The protocol is explicitly **not registered**: the model/readout and exact thresholds still need freezing. No corpus was generated and no H1/H2/H3 results were measured. Next: independently review the fragment and parser, then design a data-free classical-parser adequacy challenge before any corpus is created.
 
 ## R93 GUM RST/eRST candidate audit (2026-12-07)
 
