@@ -1,6 +1,6 @@
 # R97 RETE production-system candidate audit
 
-Reviewed 2026-12-07. Status: **ADVANCE TO DATA-FREE WORKLOAD DESIGN ONLY; NO ENGINE IMPLEMENTED; NO DATA OR MODEL RUN; H1/H2/H3 NOT_RUN.** This is a source audit and does not establish that RETE is generally superior.
+Reviewed 2026-12-07. Status: **DUPLICATE CANDIDATE SCREEN; SUPERSEDED BY EXISTING R6/R6b WORK. NO NEW EXPERIMENT.** This is a source audit and does not establish that RETE is generally superior.
 
 ## H / T / D / C / U
 
@@ -24,4 +24,8 @@ RETE is a 1982 production-system pattern-matching algorithm. It is not itself a 
 
 ## Candidate decision
 
-`ADVANCE_TO_DATA_FREE_WORKLOAD_DESIGN`. RETE is a promising historical candidate because its original target is an explicit recurring computation bottleneck and the paper gives concrete usage conditions that can be experimentally varied. The first study, if justified, should evaluate only exact structured pattern matching under update-rate and workload-size sweeps, with a strong indexed/nested-join algorithmic baseline as well as an adequate learned matcher. Any reasoning quality or text-to-rule acquisition claim would require separate experiments. No data or models are authorized by this source audit; the overall Legacy Architecture Revival objective remains ACTIVE.
+`DUPLICATE_OF_R6_RETE_TREAT_STUDIES`. The repository already has a preregistered RETE/TREAT incremental matcher study (R6) and a scale/update-locality sweep (R6b), including constrained implementations, exact independent conflict-set audits, time/state/RSS measurement, and conditional H3 decisions. R6 is `FAIL_NARROW_SCREEN` under its joint memory/time gate; R6b has six small-scale cell passes and all large-scale cells fail the memory conjunction. The paper-level source screen here adds no new experiment or evidence. Any future RETE work must be justified as a new question (for example, a strong neural matcher comparison or a source-faithful richer feature), not as another basic candidate audit. Overall objective remains ACTIVE.
+
+## Addendum 001: duplicate discovered after filing
+
+A repository-wide audit after this memo was drafted found [R6](R6_RETE_TREAT_UPDATE_PLAN.md) and [R6b](R6_RETE_TREAT_SWEEP_PLAN.md), plus their archived implementations/results. R97 was created without first discovering these existing artifacts. It is retained to preserve the audit trail, but is explicitly superseded as a new candidate. R6b already tests the main update-locality and scale dimensions proposed in the R97 H/T/D/C/U section.
