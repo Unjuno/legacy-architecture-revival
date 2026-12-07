@@ -312,3 +312,4 @@ The registered 60-graph path-symmetry comparison passed independent output verif
 # R75 pinned MiniLM assets
 
 All seven pinned revision artifacts match manifest byte sizes and SHA-256 values. Assets were fetched to `/tmp`, outside Git; no model inference or corpus access occurred. See [audit](r75_pinned_model_asset_audit_20261207_r1/README.md) and `scripts/audit_faustus_r75_model_assets.py`. R75's independent semantic-review gate remains closed.
+- [FrameNet license/split metadata audit](framenet_license_split_audit_20261207_r1/README.md): official request/terms app indicators, third-party NLTK/Hugging Face declarations, pinned mirror partition filenames, and metadata-only reproduction script. **PARKED**: upstream terms are undocumented, third-party CC BY declarations conflict (3.0 vs 2.0), and filenames cannot establish source-disjointness. No data payload accessed.
