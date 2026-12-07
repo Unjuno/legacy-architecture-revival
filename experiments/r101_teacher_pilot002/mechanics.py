@@ -42,7 +42,8 @@ def _component(head: int, depth: int, rules: dict[int, tuple[int, int]],
     return prior_edges | {(nodes[0], left, start)}, (nodes[0], end)
 
 
-def build_graph(program: dict, rng: np.random.Generator, *, omit_d0_depth1=False):
+def build_graph(program: dict, rng: np.random.Generator, *, omit_d0_depth1=False,
+                probe_pair: tuple[int,int] | None = None):
     rules = {int(row["head"]): tuple(map(int, row["body"])) for row in program["rules"]}
     if set(rules) != set(DERIVED):
         raise ValueError("program must contain exactly D0..D3 rules")
@@ -62,7 +63,10 @@ def build_graph(program: dict, rng: np.random.Generator, *, omit_d0_depth1=False
         # The probe component is three nodes/two edges and replaces (D0,1).
         probe_nodes = perm[cursor:cursor + 3]
         cursor += 3
-        a, b = map(int, rng.integers(0, 8, size=2))
+        if probe_pair is None:
+            raise ValueError('probe_pair must be supplied when omitting D0 depth-1 witness')
+        a, b = map(int, probe_pair)
+        if a not in range(8) or b not in range(8):raise ValueError('probe relation outside 0..7')
         probe_edges = {(probe_nodes[0], a, probe_nodes[1]),
                        (probe_nodes[1], b, probe_nodes[2])}
         witness_edges |= probe_edges
@@ -115,7 +119,7 @@ def closure_depth(edges, rules):
 def probe_graph(program: dict, pair: tuple[int, int], seed: int):
     """Probe uses the exact fixed D0-depth1 replacement from Amendment 002."""
     rng = np.random.Generator(np.random.PCG64(seed))
-    graph, meta = build_graph(program, rng, omit_d0_depth1=True)
+    graph, meta = build_graph(program, rng, omit_d0_depth1=True, probe_pair=pair)
     nodes = meta["endpoints"]["probe"]
     # Rewrite the random pair in the two-edge probe, preserving all node assignments.
     edges = [tuple(e) for e in graph["edges"]]

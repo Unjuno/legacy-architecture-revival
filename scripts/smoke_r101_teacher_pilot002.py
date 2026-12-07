@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Data-free schema audit and conservative CPU microprofile for pilot 002."""
 from __future__ import annotations
-import argparse, json, os, platform, resource, subprocess, sys, time
+import argparse, json, os, platform, resource, subprocess, sys, time, hashlib
 from pathlib import Path
 import numpy as np
 import torch
@@ -51,21 +51,42 @@ def cpu_profile():
         for j in range(20):
             h, d = STRATA[j // 2]
             queries.append((gi, (j % 5), h, (j % 5) + 10))
+    # Independent, deliberately unoptimized reference to certify collate equivalence.
+    nx=[];es=[];er=[];et=[];qs=[];qt=[];qh=[];offset=0
+    for gi,src,head,dst in queries:
+        edges=[tuple(map(int,e)) for e in graphs[gi]['edges']]
+        counts=np.zeros((64,16),dtype=np.float32)
+        for s,r,t in edges:counts[t,r]+=1.;counts[s,8+r]+=1.
+        base=np.concatenate((np.ones((64,1),np.float32),np.log1p(counts)),axis=1)
+        feat=np.concatenate((base,np.zeros((64,2),np.float32)),axis=1)
+        feat[src,-2]=1.;feat[dst,-1]=1.;nx.append(feat)
+        es.extend(offset+s for s,_,_ in edges);er.extend(r for _,r,_ in edges);et.extend(offset+t for _,_,t in edges)
+        qs.append(offset+src);qt.append(offset+dst);qh.append(head-4);offset+=64
+    naive=(torch.as_tensor(np.concatenate(nx),dtype=torch.float32),
+           torch.as_tensor(es,dtype=torch.long),torch.as_tensor(er,dtype=torch.long),
+           torch.as_tensor(et,dtype=torch.long),torch.as_tensor(qs,dtype=torch.long),
+           torch.as_tensor(qt,dtype=torch.long),torch.as_tensor(qh,dtype=torch.long))
+    optimized=collate(graphs,queries)
+    if any(not torch.equal(a,b) for a,b in zip(naive,optimized)):
+        raise AssertionError('optimized collator differs from independent reference tensors')
     model = QueryRelationalTeacher()
     opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)
-    batch = collate(graphs, queries)
     targets = torch.as_tensor(([0., 1.] * 10) * 8, dtype=torch.float32)
     rounds = 3
     t0 = time.process_time()
     for _ in range(rounds):
+        batch=collate(graphs,queries)
         opt.zero_grad(set_to_none=True)
         logits = model(*batch)
         loss = torch.nn.functional.binary_cross_entropy_with_logits(logits, targets)
         loss.backward(); opt.step()
+        if model.head_embedding.weight.grad is None or not torch.isfinite(model.head_embedding.weight.grad).all():
+            raise AssertionError('query-head embedding is not connected to the training loss')
     train_step = (time.process_time() - t0) / rounds
     t0 = time.process_time()
     with torch.inference_mode():
         for _ in range(rounds):
+            batch=collate(graphs,queries)
             model(*batch)
     eval_step = (time.process_time() - t0) / rounds
     updates = 9 * 60 * (800 // 8)
@@ -74,8 +95,15 @@ def cpu_profile():
             "profile_graphs": 8, "queries_per_graph": 20, "queries_per_batch": len(queries),
             "nodes_per_query": 64, "train_step_cpu_seconds": train_step,
             "development_step_cpu_seconds": eval_step, "projected_steps_each": updates,
-            "projected_total_cpu_seconds": projected, "cap_seconds": 14400,
+            "projected_total_cpu_seconds": projected, "collator_equivalence_checked": True,
+            "cap_seconds": 14400,
             "within_cap": projected <= 14400}
+
+def file_sha(path):
+    h=hashlib.sha256()
+    with open(path,'rb') as f:
+        for b in iter(lambda:f.read(1<<20),b''):h.update(b)
+    return h.hexdigest()
 
 
 def main():
@@ -87,6 +115,13 @@ def main():
         quota = None
     report = {"status": "PASS_DATA_FREE_SCHEMA_AND_BUDGET" if profile["within_cap"] else "NOT_RUN_INFEASIBLE_BUDGET",
               "schema": schema, "profile": profile,
+              "source": {"git_commit": subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+                         "working_tree_dirty": bool(subprocess.check_output(['git','status','--porcelain'],text=True).strip()),
+                         "sha256": {p:file_sha(p) for p in (
+                             'experiments/r101_teacher_pilot002/mechanics.py',
+                             'experiments/r101_teacher_pilot002/model.py',
+                             'scripts/audit_r101_teacher_pilot002_mechanics.py',
+                             'scripts/smoke_r101_teacher_pilot002.py')}},
               "environment": {"python": sys.version, "platform": platform.platform(),
                               "cpu_count_visible": os.cpu_count(), "cpu_quota": quota,
                               "torch": torch.__version__, "numpy": np.__version__,

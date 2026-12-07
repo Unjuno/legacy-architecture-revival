@@ -34,12 +34,24 @@ def audit_graph(graph, meta, program, *, probe=False):
     edges = [tuple(map(int, e)) for e in graph["edges"]]
     if graph.get("nodes") != 64 or len(edges) != 46 or len(set(edges)) != 46:
         raise AssertionError("expected 64 nodes and 46 distinct edges")
+    if any(len(e)!=3 or e[0] not in range(64) or e[2] not in range(64)
+           or e[1] not in range(8) or e[0]==e[2] for e in edges):
+        raise AssertionError("invalid edge tuple")
     rules = {int(x["head"]): tuple(map(int, x["body"])) for x in program["rules"]}
     if set(rules) != set(range(4, 8)):
         raise AssertionError("rule heads are not D0..D3")
     component_edges = {k: {tuple(map(int, e)) for e in v}
                        for k, v in meta["components"].items()}
     all_witness = set().union(*component_edges.values()) if component_edges else set()
+    component_nodes={k:set(n for e in es for n in (e[0],e[2])) for k,es in component_edges.items()}
+    for k,es in component_edges.items():
+        _,depth=map(int,k.split(':'))
+        if len(es)!=depth+1 or len(component_nodes[k])!=depth+2:
+            raise AssertionError(f"witness component size mismatch: {k}")
+    keys=list(component_nodes)
+    for i,k in enumerate(keys):
+        for other in keys[i+1:]:
+            if component_nodes[k]&component_nodes[other]:raise AssertionError('witness components share nodes')
     witness_nodes = set(map(int, meta["witness_nodes"]))
     distractor_nodes = set(map(int, meta["distractor_nodes"]))
     if len(witness_nodes) != 40 or len(distractor_nodes) != 24:
@@ -72,6 +84,9 @@ def audit_graph(graph, meta, program, *, probe=False):
     if len(distractors) != 16 or any(e[0] not in distractor_nodes or e[2] not in distractor_nodes
                                      for e in distractors):
         raise AssertionError("distractor edges must be 16 and isolated")
+    actual_nodes=set(n for e in all_witness for n in (e[0],e[2]))
+    if probe:actual_nodes|=set(n for e in probe_edges for n in (e[0],e[2]))
+    if actual_nodes!=witness_nodes:raise AssertionError('witness node manifest mismatch')
     rel_counts = defaultdict(int)
     for e in distractors:
         rel_counts[e[1]] += 1

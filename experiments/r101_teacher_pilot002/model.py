@@ -54,16 +54,19 @@ def collate(graphs, queries):
     """Graphs is a list of {nodes, edges}; queries contains graph index and IDs."""
     xs, srcs, rels, dsts, qsrc, qdst, qhead = [], [], [], [], [], [], []
     offset = 0
+    base_features=[]; edge_rows=[]
+    for graph in graphs:
+        n=int(graph['nodes']); edges=[tuple(map(int,e)) for e in graph['edges']]
+        counts=np.zeros((n,16),dtype=np.float32)
+        for s,r,d in edges:
+            counts[d,r]+=1;counts[s,8+r]+=1
+        base=np.concatenate((np.ones((n,1),np.float32),np.log1p(counts)),axis=1)
+        base_features.append(base);edge_rows.append(edges)
     for graph_index, source, relation, target in queries:
         graph = graphs[graph_index]
         n = int(graph["nodes"])
-        edges = [tuple(map(int, e)) for e in graph["edges"]]
-        counts = np.zeros((n, 16), dtype=np.float32)
-        for s, r, d in edges:
-            counts[d, r] += 1
-            counts[s, 8 + r] += 1
-        base = np.concatenate((np.ones((n, 1), np.float32), np.log1p(counts)), axis=1)
-        feat = np.concatenate((base, np.zeros((n, 2), np.float32)), axis=1)
+        edges=edge_rows[graph_index]
+        feat = np.concatenate((base_features[graph_index], np.zeros((n, 2), np.float32)), axis=1)
         feat[int(source), -2] = 1
         feat[int(target), -1] = 1
         xs.append(feat)
