@@ -1,0 +1,388 @@
+{
+  "status": "DATA_FREE_AUDIT_ONLY",
+  "fixture_count": 22,
+  "single_edge_fixture_count": 18,
+  "single_edge_exact_correct": 5,
+  "single_edge_exact_accuracy": 0.2777777777777778,
+  "per_relation_fixture_counts": {
+    "I": 3,
+    "D": 3,
+    "S": 3,
+    "C": 3,
+    "F": 3,
+    "V": 3
+  },
+  "composition_fixture_count": 4,
+  "composition_edge_counts": {
+    "X01": 6,
+    "X02": 6,
+    "X03": 6,
+    "X04": 7
+  },
+  "a_v1_errors": [
+    {
+      "id": "I01",
+      "pred": [
+        "V",
+        true
+      ],
+      "gold": [
+        "I",
+        true
+      ]
+    },
+    {
+      "id": "I02",
+      "pred": [
+        "V",
+        true
+      ],
+      "gold": [
+        "I",
+        false
+      ]
+    },
+    {
+      "id": "I03",
+      "pred": [
+        "I",
+        true
+      ],
+      "gold": [
+        "I",
+        false
+      ]
+    },
+    {
+      "id": "D01",
+      "pred": [
+        "D",
+        true
+      ],
+      "gold": [
+        "D",
+        false
+      ]
+    },
+    {
+      "id": "D03",
+      "pred": [
+        "V",
+        true
+      ],
+      "gold": [
+        "D",
+        false
+      ]
+    },
+    {
+      "id": "C01",
+      "pred": [
+        "S",
+        true
+      ],
+      "gold": [
+        "C",
+        true
+      ]
+    },
+    {
+      "id": "C02",
+      "pred": [
+        "S",
+        true
+      ],
+      "gold": [
+        "C",
+        false
+      ]
+    },
+    {
+      "id": "C03",
+      "pred": [
+        "S",
+        true
+      ],
+      "gold": [
+        "C",
+        true
+      ]
+    },
+    {
+      "id": "F01",
+      "pred": [
+        "S",
+        true
+      ],
+      "gold": [
+        "F",
+        true
+      ]
+    },
+    {
+      "id": "F02",
+      "pred": [
+        "S",
+        true
+      ],
+      "gold": [
+        "F",
+        false
+      ]
+    },
+    {
+      "id": "F03",
+      "pred": [
+        "S",
+        true
+      ],
+      "gold": [
+        "F",
+        true
+      ]
+    },
+    {
+      "id": "V02",
+      "pred": [
+        "V",
+        true
+      ],
+      "gold": [
+        "V",
+        false
+      ]
+    },
+    {
+      "id": "V03",
+      "pred": [
+        "V",
+        true
+      ],
+      "gold": [
+        "V",
+        false
+      ]
+    }
+  ],
+  "a_v2_diagnostic_correct": 13,
+  "a_v2_diagnostic_accuracy": 0.7222222222222222,
+  "a_v2_diagnostic_rows": [
+    {
+      "id": "I01",
+      "predicted": [
+        "I",
+        true
+      ],
+      "gold": [
+        "I",
+        true
+      ],
+      "exact": true
+    },
+    {
+      "id": "I02",
+      "predicted": [
+        "I",
+        false
+      ],
+      "gold": [
+        "I",
+        false
+      ],
+      "exact": true
+    },
+    {
+      "id": "I03",
+      "predicted": [
+        "I",
+        false
+      ],
+      "gold": [
+        "I",
+        false
+      ],
+      "exact": true
+    },
+    {
+      "id": "D01",
+      "predicted": [
+        "D",
+        true
+      ],
+      "gold": [
+        "D",
+        false
+      ],
+      "exact": false
+    },
+    {
+      "id": "D02",
+      "predicted": [
+        "D",
+        true
+      ],
+      "gold": [
+        "D",
+        true
+      ],
+      "exact": true
+    },
+    {
+      "id": "D03",
+      "predicted": [
+        "D",
+        true
+      ],
+      "gold": [
+        "D",
+        false
+      ],
+      "exact": false
+    },
+    {
+      "id": "S01",
+      "predicted": [
+        "S",
+        true
+      ],
+      "gold": [
+        "S",
+        true
+      ],
+      "exact": true
+    },
+    {
+      "id": "S02",
+      "predicted": [
+        "S",
+        false
+      ],
+      "gold": [
+        "S",
+        true
+      ],
+      "exact": false
+    },
+    {
+      "id": "S03",
+      "predicted": [
+        "S",
+        true
+      ],
+      "gold": [
+        "S",
+        true
+      ],
+      "exact": true
+    },
+    {
+      "id": "C01",
+      "predicted": [
+        "C",
+        true
+      ],
+      "gold": [
+        "C",
+        true
+      ],
+      "exact": true
+    },
+    {
+      "id": "C02",
+      "predicted": [
+        "C",
+        false
+      ],
+      "gold": [
+        "C",
+        false
+      ],
+      "exact": true
+    },
+    {
+      "id": "C03",
+      "predicted": [
+        "C",
+        true
+      ],
+      "gold": [
+        "C",
+        true
+      ],
+      "exact": true
+    },
+    {
+      "id": "F01",
+      "predicted": [
+        "F",
+        false
+      ],
+      "gold": [
+        "F",
+        true
+      ],
+      "exact": false
+    },
+    {
+      "id": "F02",
+      "predicted": [
+        "F",
+        false
+      ],
+      "gold": [
+        "F",
+        false
+      ],
+      "exact": true
+    },
+    {
+      "id": "F03",
+      "predicted": [
+        "F",
+        true
+      ],
+      "gold": [
+        "F",
+        true
+      ],
+      "exact": true
+    },
+    {
+      "id": "V01",
+      "predicted": [
+        "V",
+        true
+      ],
+      "gold": [
+        "V",
+        true
+      ],
+      "exact": true
+    },
+    {
+      "id": "V02",
+      "predicted": [
+        "V",
+        false
+      ],
+      "gold": [
+        "V",
+        false
+      ],
+      "exact": true
+    },
+    {
+      "id": "V03",
+      "predicted": [
+        "V",
+        true
+      ],
+      "gold": [
+        "V",
+        false
+      ],
+      "exact": false
+    }
+  ],
+  "scope": "hand-authored grammar audit only; no sampled rows, data split, model, or H1/H2/H3 result"
+}

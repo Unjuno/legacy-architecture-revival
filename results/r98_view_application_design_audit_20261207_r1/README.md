@@ -27,3 +27,5 @@ These scores reveal baseline/parser weakness and task specification issues toget
 ## Reproduction and scope
 
 The fixture is `experiments/faustus_r87_view_application/r98_grammar_challenge.json`; its data-free audit is `scripts/audit_r98_grammar_challenge.py`. The parser expansion is in `experiments/faustus_r87_view_application/baseline_a.py` as `predict_r98`; it is expressly diagnostic only. No trained model, corpus, performance, resource, H1/H2/H3, or historical-cause claim is made. The primary-source boundary and future H/T/D/C/U gates are recorded in [the R98 research memo](../../research/R98_VIEW_APPLICATION_COMPOSITIONAL_AUDIT.md).
+
+The exact R98 and inherited R87 mechanics stdout are archived as `audit_output.json` and `inherited_r87_mechanics_output.json`. `source_manifest.json` binds the memo, fixture, parser, and audit scripts by SHA-256; `environment.json` records Python/platform details. `SHA256SUMS` verifies every file in this archive and passed on 2026-12-07. The inherited R87 mechanics output only verifies the prior bounded typed-graph implementation; it does not validate R98 fixture semantics.
