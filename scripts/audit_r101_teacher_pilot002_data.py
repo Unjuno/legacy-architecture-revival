@@ -164,6 +164,10 @@ def audit_labels(root: Path, preaudit_path: Path):
         raise ValueError('source-review identity/timestamp missing before label audit')
     if not str(review.get('review_url','')).startswith('https://github.com/'):
         raise ValueError('source-review URL missing before label audit')
+    for file_row in freeze['files']:
+        path=Path(file_row['path'])
+        if not path.is_file() or sha(path)!=file_row['sha256']:
+            raise ValueError(f"frozen source hash mismatch before label audit: {file_row['path']}")
     if pre.get("status") != "PASS" or pre.get("errors") or pre.get("input_manifest_sha256") != sha(mp):
         raise ValueError("independent pre-label audit mismatch")
     if labels.get("stage") != "LABELED_AFTER_INPUT_AUDIT" or labels.get("input_manifest_sha256") != sha(mp):
