@@ -1,6 +1,6 @@
 # R101 worklist/BFS mechanics contract (draft)
 
-Date: 2026-12-07. Status: **DATA-FREE SPECIFICATION DRAFT; not implemented, not preregistered.** The examples below are hand-derived mechanics cases only. They are not generated benchmark records, model inputs, accuracy results, or evidence for H1/H2/H3.
+Date: 2026-12-07. Status: **DATA-FREE SPECIFICATION DRAFT; proposed C/G/O evaluators not implemented; not preregistered.** A separate literal-round script has recomputed all five hand-derived fixture closures and 17 query labels; see [attempt 001](../results/r101_mechanics_contract_audit_20261207_r1/README.md). That code-path cross-check is not a second-person review and is not an evaluation of the proposed C/G/O implementations. The examples are not generated benchmark records, model inputs, accuracy results, or evidence for H1/H2/H3.
 
 ## H / T / D / C / U
 
@@ -72,7 +72,7 @@ Use L's table and input facts `R1(p,q), R0(q,r)`. Since `(R1,R0)` is `NO_RULE`, 
 
 ## Required independent checks before any data generation
 
-1. Hand-calculate and freeze the fixture tables above in a machine-readable manifest; a second person/code path must review the expected closures before runner implementation.
+1. Hand-calculate and freeze the fixture tables above in a machine-readable manifest; obtain a second-person review or a non-shared code-path recomputation of the expected closures before runner implementation. The first literal-round recomputation is archived; it may be strengthened by an independent reviewer.
 2. Implement C, G, and O as separate modules with explicit import-boundary checks. C and O must agree on complete closure; G must agree on all ground query answers, including negatives, and on closure if exhaustive atom querying is enabled.
 3. Independently enumerate a tiny finite domain (e.g. two to three relations and entities) across all acyclic one-head-or-none rule tables and all input fact subsets below a frozen cap. Compare C/G/O against a separate literal enumerator; freeze the enumeration domain before running it.
 4. Check permutation invariance of fact input order, duplicate idempotence, monotonicity under adding facts, termination counters, empty graph, self-edge/cycle inputs, multiple proof paths, and no-rule pairs.

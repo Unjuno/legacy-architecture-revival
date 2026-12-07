@@ -64,7 +64,7 @@ This remains synthetic, symbolic-input work and cannot establish natural-languag
 ## Preregistration gate and next steps
 
 1. Audit R65/R67/R70 source and artifacts to identify reusable mechanics versus shared implementation risks; do not rerun opened results.
-2. Implement the data-free fixtures in the separate [R101 mechanics contract draft](R101_MECHANICS_CONTRACT_DRAFT.md); obtain independent review of expected closures before writing evaluators.
+2. The [mechanics contract draft](R101_MECHANICS_CONTRACT_DRAFT.md) now has a separate literal-round expected-output recomputation for five fixtures / 17 queries ([attempt 001](../results/r101_mechanics_contract_audit_20261207_r1/README.md)). Next implement C, G, and O separately and run the frozen fixtures plus tiny-domain enumeration; this audit does not substitute for those evaluator comparisons.
 3. Verify teacher receptive depth and extraction identifiability separately for every target rule shape; fail closed if probe responses do not uniquely determine the compiled program.
 4. Run a data-free compute projection on the authorized CPU environment and choose sample counts/power analysis before registration.
 5. Specify H2/H3 with identical input boundaries, comparator adequacy, independent auditing, multiple seeds and familywise confidence intervals. Keep the serialization-boundary diagnostic distinct from H1, and include the BFS/fixed-point comparator before any worklist-specific conclusion.
