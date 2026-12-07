@@ -22,7 +22,7 @@ The extraction boundary must be specified carefully. A source-style upper bound 
 
 ## Candidate decision and prospective H/T/D/C/U
 
-**Decision: `ADVANCE_TO_DATA_FREE_PROTOCOL_DESIGN_ONLY`.** A later package access decision requires a frozen task boundary and runtime-cost plan; no data have been downloaded or inspected here.
+**Decision: `ADVANCE_TO_DATA_FREE_PROTOCOL_DESIGN_ONLY`.** A later package access decision requires a frozen task boundary and runtime-cost plan; no data have been downloaded or inspected here. The design is now recorded in [RAMS H1 protocol design draft](RAMS_H1_PROTOCOL_DESIGN_DRAFT_20261207.md); it remains a draft and does not authorize scoring.
 
 - **H (prospective H1):** On held-out document clusters, improving the text-derived event-role graph while keeping a fixed graph-backed query executor increases exact answer accuracy over a competent lightweight symbolic graph-construction baseline.
 - **T:** Before data access, define an answerable query family from only the RAMS event-role schema, the precise input privilege (gold vs predicted triggers/types), document-level split and cluster policy, A/B/C/O and F/G comparators, multiple seeds, independent scoring, and full-path timing. Any executable query target must be independently derived from the annotations and must not introduce unsupported causal/event-composition rules.
