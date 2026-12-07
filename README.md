@@ -340,3 +340,5 @@ R75's pinned MiniLM assets are now available outside the repository and all seve
 # Latest R75 workflow audit (2026-12-07)
 
 Static review found and closed a confirmation-gate gap: the independent development-audit digest is now checked against the actual passing audit report and bound development manifest by both the generator and corpus verifier. Python compilation and data-free generator mechanics checks pass; they wrote **zero corpus rows**. This is not an H1/H2/H3 result. R75 remains pre-data pending independent semantic review of 140 templates. See [Amendment 006](research/R75_PREREGISTRATION_AMENDMENT_006.md) and [current status](research/STATUS.md).
+
+The gate smoke check accepted the valid fixture and rejected all four invalid bindings. See [raw output and environment](results/r75_confirmation_gate_smoke_20261207_r1/README.md); no corpus rows were written.

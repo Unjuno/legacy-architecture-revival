@@ -435,3 +435,5 @@ All seven public artifacts at the pinned immutable model revision were fetched t
 # R75 confirmation-gate audit (2026-12-07)
 
 Data-free source audit found a confirmation-gate weakness: the independent development-audit digest was only checked for 64-hex syntax, not matched to a passing report for the bound development manifest. Preregistration Amendment 006 now requires that report in both confirmation generation and archive verification, and binds its digest/status/stage/manifest. Python compilation plus the generator's in-memory self-check and smoke fixture pass; both report zero corpus rows written. These checks validate mechanics only. No R75 corpus or model run occurred, the 140-form review remains open, and H1/H2/H3 remain NOT_RUN. See [Amendment 006](R75_PREREGISTRATION_AMENDMENT_006.md).
+
+The gate-specific synthetic smoke accepts one valid report and rejects four invalid cases (digest mismatch, failed audit, wrong stage, stale manifest); its immutable output and environment hashes are in [the result archive](../results/r75_confirmation_gate_smoke_20261207_r1/README.md). No actual development audit or corpus data was used.
