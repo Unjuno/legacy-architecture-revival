@@ -1,0 +1,79 @@
+# R101 worklist/BFS mechanics contract (draft)
+
+Date: 2026-12-07. Status: **DATA-FREE SPECIFICATION DRAFT; proposed C/G/O evaluators not implemented; not preregistered.** A separate literal-round script has recomputed all five hand-derived fixture closures and 17 query labels; see [attempt 001](../results/r101_mechanics_contract_audit_20261207_r1/README.md). That code-path cross-check is not a second-person review and is not an evaluation of the proposed C/G/O implementations. The examples are not generated benchmark records, model inputs, accuracy results, or evidence for H1/H2/H3.
+
+## H / T / D / C / U
+
+- **H:** For a finite acyclic binary path-rule program with set semantics, (i) the forward worklist executor and (ii) the independently implemented bottom-up relational-join oracle return the same least closure, while (iii) query-directed BFS returns the same truth value for every ground query over the finite domain.
+- **T:** Implement each evaluator independently against this contract. Compare the exact closure set for C/O and all ground query answers for G on the fixtures below, plus exhaustive enumeration over a declared small graph/rule domain before any registered task data exist. Do not reuse a closure helper across routes.
+- **D:** `MECHANICS_PASS` only if C and O return exactly the listed closure sets; G matches every ground query answer including closed-world negatives; all three agree throughout the frozen exhaustive tiny-domain enumeration; and termination, input permutation invariance, and duplicate idempotence hold. Any mismatch is `MECHANICS_FAIL`; timeout/resource cutoff is `UNRESOLVED`, never a false answer. A pass validates only these formal mechanics.
+- **C:** Shared hidden helpers or a shared semantic bug can make multiple implementations agree incorrectly; hand-derived expected sets may contain author error; exhaustive small-domain agreement does not establish performance or trained-teacher extraction.
+- **U:** No code has been implemented or run. There is no teacher, dataset, latency result, resource profile, or architecture hypothesis outcome.
+
+## Common semantics
+
+Entities are opaque constants. An input graph is a finite **set** of ground directed facts `(relation, source, target)`; duplicate rows are semantically idempotent. There are no implicit inverse, symmetry, reflexivity, equality, or transitivity axioms. Closed-world query answers are true exactly when the queried fact is in the least fixed-point closure.
+
+A rule is `R_a(x,y) ∧ R_b(y,z) -> R_c(x,z)`. Each ordered body pair maps to at most one head relation or `NO_RULE`. The predicate dependency graph has an edge from each body relation to the head relation and must be acyclic. A rule can fire only when two facts share the middle entity with the specified order. New facts are set-inserted; repeated derivations do not create duplicate facts.
+
+For a graph with `n` entities and `|P|` relation symbols, at most `|P| n²` distinct ground facts exist. With set insertion, forward iteration terminates after at most that many successful fact insertions, even on cyclic entity graphs. Acyclic predicate dependencies additionally bound rule-derivation depth and rule strata. The implementation must expose counters for iterations, rule-pair joins, candidate facts, newly inserted facts, duplicates suppressed, and maximum worklist/frontier size.
+
+## Evaluator contracts
+
+### C: forward worklist
+
+Seed the fact store with input facts and index facts by relation and endpoint. Place each input fact in a worklist. For each newly asserted fact, join it as the first premise against compatible outgoing second-premise facts and as the second premise against compatible incoming first-premise facts. Apply only registered rules for the ordered relation pair. Insert unseen head facts and enqueue them. Stop when the worklist is empty. Return the complete fact set, including input facts.
+
+### G: query-directed BFS
+
+Each state is a canonical set of pending ground goals; duplicate goals in a conjunction collapse because facts use set semantics. A goal already present in the input-fact set is discharged. Otherwise, branch over every rule whose head matches that exact relation and every intermediate entity in the finite domain; replace the goal with its two ordered body subgoals. If no rule can expand a missing goal, that branch fails. Track a proof state until all goals are discharged, deduplicating canonical states. A query is true on the first complete proof state and false only after the finite frontier is exhausted. The evaluator must not call C or share its forward join/index-update routine. If G is asked to return the *entire closure*, it must independently query all possible ground atoms or return a separately defined proof set; query-answer parity alone is not closure equality.
+
+### O: independent bottom-up relational-join oracle
+
+Use a separate implementation and data representation to evaluate each rule as a relational join, union all new head facts into the current relation sets, and repeat until the relation sets stop changing. Do not import C's worklist, indexes, rule-application function, or G's search. The expected answer is the least fixed point, not one arbitrary proof.
+
+## Hand-derived fixture programs
+
+### L: linear depth-four chain
+
+Relation symbols are `{R0,R1,R2,R3,R4,R5}`. Rules are:
+
+| Ordered body pair | Head |
+|---|---|
+| `(R0,R1)` | `R2` |
+| `(R2,R0)` | `R3` |
+| `(R3,R0)` | `R4` |
+| `(R4,R0)` | `R5` |
+| all other pairs | `NO_RULE` |
+
+Input facts: `R0(0,1), R1(1,2), R0(2,3), R0(3,4), R0(4,5)`.
+
+Expected derived facts, with proof depth: `R2(0,2)` (1), `R3(0,3)` (2), `R4(0,4)` (3), `R5(0,5)` (4). Expected full closure is exactly those four facts plus the five input facts. Expected queries: `R5(0,5)=TRUE`, `R4(0,4)=TRUE`, `R5(0,4)=FALSE`, `R5(1,5)=FALSE`.
+
+### L-duplicate: set semantics
+
+Use the same L rule table and add duplicate input rows `R0(0,1)` and `R0(2,3)`. Expected closure and answers are identical to L; returned facts have no duplicates and repeat evaluation is idempotent.
+
+### L-cycle: cyclic entity graph, acyclic predicate program
+
+Use the same L rule table. Input facts: `R0(a,b), R1(b,a)`. Expected derived facts are exactly `R2(a,a)` (depth 1) and `R3(a,b)` (depth 2). Expected closure is exactly the two input plus those two derived facts. Expected queries: `R2(a,a)=TRUE`, `R3(a,b)=TRUE`, `R4(a,b)=FALSE`. This catches accidental infinite re-enqueueing and mistaken assumptions that entity cycles imply predicate recursion.
+
+### B: branching and duplicate derivations
+
+Relation symbols are `{A,B,C,D,E,X,Y}`. Rules are `(A,B)->X`, `(A,C)->X`, `(X,D)->Y`, `(X,E)->Y`; all other pairs map to `NO_RULE`. Input facts are:
+
+`A(s,u), B(u,m), A(s,v), C(v,m), D(m,t), E(m,t)`.
+
+Expected closure adds exactly `X(s,m)` and `Y(s,t)` to the six input facts. `X(s,m)` has two proofs; `Y(s,t)` has at least two rule-choice proofs over the deduplicated `X(s,m)` fact. Expected queries: `X(s,m)=TRUE`, `Y(s,t)=TRUE`, `Y(s,m)=FALSE`, `X(s,t)=FALSE`. This fixture checks branch completeness and fact deduplication independently of proof-count behavior.
+
+### N: explicit no-rule pair and distractor
+
+Use L's table and input facts `R1(p,q), R0(q,r)`. Since `(R1,R0)` is `NO_RULE`, expected closure equals the two input facts. Every derived-relation query `R2(p,r)` through `R5(p,r)` is false. This checks relation-pair order and closed-world negative handling.
+
+## Required independent checks before any data generation
+
+1. Hand-calculate and freeze the fixture tables above in a machine-readable manifest; obtain a second-person review or a non-shared code-path recomputation of the expected closures before runner implementation. The first literal-round recomputation is archived; it may be strengthened by an independent reviewer.
+2. Implement C, G, and O as separate modules with explicit import-boundary checks. C and O must agree on complete closure; G must agree on all ground query answers, including negatives, and on closure if exhaustive atom querying is enabled.
+3. Independently enumerate a tiny finite domain (e.g. two to three relations and entities) across all acyclic one-head-or-none rule tables and all input fact subsets below a frozen cap. Compare C/G/O against a separate literal enumerator; freeze the enumeration domain before running it.
+4. Check permutation invariance of fact input order, duplicate idempotence, monotonicity under adding facts, termination counters, empty graph, self-edge/cycle inputs, multiple proof paths, and no-rule pairs.
+5. Record commands, interpreter/dependency versions, raw outputs, hashes, and any failed attempts in an immutable mechanics archive. A mechanics pass authorizes only the next design review; it does not authorize teacher training or benchmark-data generation.
