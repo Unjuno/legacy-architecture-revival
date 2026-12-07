@@ -61,6 +61,10 @@ The author-hosted 1996 AAAI paper and 1997 technical report were downloaded and 
 
 The [R99 Prolog H1/H2/H3 draft](R99_PROLOG_H1_H2_H3_DESIGN_DRAFT.md) specifies candidate groups, answer-set-primary metrics, a grouped split proposal, full-path costs, and fail-closed task/executor gates. It is deliberately not preregistered: it depends on payload-level operator/AST coverage and cluster feasibility for the official `geoqueries880` variant. It authorizes no payload fetch, training, or scoring. H1, H2, and H3 remain `NOT_RUN`.
 
+## Addendum 006: official Prolog data access manifest (2026-12-07)
+
+Before fetching any payload, [manifest 001](R99_DATA_ACCESS_MANIFEST_001.md) froze the exact three UT Austin FTP files and limited the next step to local metadata/coverage/interpreter feasibility. The manifest relies on the official page's explicit GPL 2.0 statement for those named Prolog files and prohibits mirror substitution, model training, confirmation scoring, and publication of row-level content. The retrieval utility checks exact source hosts and records hashes/failure metadata. At this update, the manifest and utility are committed/pushed but **no payload has yet been fetched**.
+
 ## References and verification scope
 
 Primary references and their identifiers/URLs are recorded above. The AAAI and ACL PDFs were read via page-targeted paper retrieval; the official UT GeoQuery/WASP pages were read as metadata/source documentation. The CSL and ACL 2021 NQG split JSONs (index IDs only), pinned splitters/configs, README files and commit metadata were reviewed; no corpus XML, utterance, logical-form label, Geobase payload, or benchmark example was accessed. No local paper or dataset payload is retained. Exact Figure 6 point values are not transcribed. NQG manifest counts match the paper, but row identity/leakage and the separate WASP XML rights remain unresolved; the named official Prolog files are source-stated GPL 2.0 per Addendum 003. Candidate remains conditional; overall project goal remains **ACTIVE**.
