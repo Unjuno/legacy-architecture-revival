@@ -63,7 +63,13 @@ The [R99 Prolog H1/H2/H3 draft](R99_PROLOG_H1_H2_H3_DESIGN_DRAFT.md) specifies c
 
 ## Addendum 006: official Prolog data access manifest (2026-12-07)
 
-Before fetching any payload, [manifest 001](R99_DATA_ACCESS_MANIFEST_001.md) froze the exact three UT Austin FTP files and limited the next step to local metadata/coverage/interpreter feasibility. The manifest relies on the official page's explicit GPL 2.0 statement for those named Prolog files and prohibits mirror substitution, model training, confirmation scoring, and publication of row-level content. The retrieval utility checks exact source hosts and records hashes/failure metadata. At this update, the manifest and utility are committed/pushed but **no payload has yet been fetched**.
+Before fetching any payload, [manifest 001](R99_DATA_ACCESS_MANIFEST_001.md) froze the exact three UT Austin FTP files and limited the next step to local metadata/coverage/interpreter feasibility. The manifest relies on the official page's explicit GPL 2.0 statement for those named Prolog files and prohibits mirror substitution, model training, confirmation scoring, and publication of row-level content. The retrieval utility checks exact source hosts and records hashes/failure metadata. The first subsequent fetch attempt is preserved in Addendum 007 and failed before any payload bytes arrived.
+
+## Addendum 007: official endpoint fetch failure (2026-12-07)
+
+The frozen retrieval utility attempted the official `geoqueries880` FTP URL and received `URLError: [Errno 111] Connection refused` with zero partial bytes. Because the script stops on the first failed file, `geobase` and `geoquery` were not attempted. Same-owner HTTPS checks for the three named files returned 404; the HTTPS form of the FTP endpoint returned 503 Service Unavailable. No mirror, WASP XML, or NQG payload was substituted. The exact script, manifest, environment observations, failure manifest, and checksums are archived at [attempt 001](../results/geoquery_prolog_fetch_20261207_attempt001/README.md).
+
+This is a transport failure only. It says nothing about corpus contents or task feasibility. R99 corpus audit and all H1/H2/H3 claims remain `NOT_RUN`; candidate status is `BLOCKED_ON_OFFICIAL_ENDPOINT` pending endpoint availability or an authoritative official route. Continue independent work; do not treat this candidate-level blocker as completion of the overall objective.
 
 ## References and verification scope
 
