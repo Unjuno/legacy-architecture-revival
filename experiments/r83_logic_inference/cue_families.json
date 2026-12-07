@@ -11,7 +11,7 @@
   ],
   "development_heldout": [
     {"id": "dev_01", "template": "Provided that {x} is true, {y} must also be true.", "label": "X_TO_Y"},
-    {"id": "dev_02", "template": "Every model with {x} has {y}.", "label": "X_TO_Y"},
+    {"id": "dev_02", "template": "Every truth assignment satisfying {x} also satisfies {y}.", "label": "X_TO_Y"},
     {"id": "dev_03", "template": "There is no case in which {x} holds but {y} does not.", "label": "X_TO_Y"},
     {"id": "dev_04", "template": "When {x} is satisfied, {y} is necessarily satisfied.", "label": "X_TO_Y"}
   ],

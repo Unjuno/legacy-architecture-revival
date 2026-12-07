@@ -1,6 +1,6 @@
 # R83 H1 protocol: language-to-proof-graph transfer
 
-Status: **PRE-DATA PROTOCOL DRAFT; not registered, no corpus generated, no models fit.** This is a new project-authored follow-on to the R83 source audit. It does not reuse LogicInference records, R3 text/templates, R75 materials, or any closed validation data. Do not call this an experiment result.
+Status: **PRE-DATA PROTOCOL DRAFT; not registered, no corpus generated, no models fit.** This is a new project-authored follow-on to the R83 source audit. It does not reuse LogicInference records, R3 text/templates, R75 materials, or any closed validation data. Amendment 003 supersedes Amendment 002 for the dev_02 cue string only. Do not call this an experiment result.
 
 ## Question and scope
 
