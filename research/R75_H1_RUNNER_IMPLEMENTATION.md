@@ -32,6 +32,8 @@ R75 r6 frozen-registry gate check                                               
 
 The six-string B/F smoke only checks that the independent estimator factories fit and predict; it is not an R75 example or a model-quality result. The refit/replay verifier itself has not yet run end to end because the registry gate prevents creating the data it requires.
 
+On 2026-12-07, the seven already-pinned public MiniLM files were fetched to a temporary directory outside the repository and all sizes/SHA-256 digests matched the project manifest. This removes a later asset-availability step after human review, but it does not establish ONNX inference compatibility: the model was not loaded or invoked, and no R75 corpus/model run occurred. See the [asset audit](../results/r75_pinned_model_asset_audit_20261207_r1/README.md).
+
 No full benchmark command is currently authorized by the repository gates. Once the registry is independently reviewed and frozen, first generate the development archive and pass `scripts/verify_faustus_r75_corpus.py`; then run the development stage and independently replay it with all source artifacts explicitly supplied:
 
 ```bash

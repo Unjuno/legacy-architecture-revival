@@ -305,3 +305,6 @@ The path-free marker executor, path-retaining marker, and regex BFS produced exa
 # FAUSTUS R21c full comparison
 
 The registered 60-graph path-symmetry comparison passed independent output verification on all inputs. Primary Q0/M0=1.1383 (95% CI 1.1278–1.1477); secondary Mpath/M0=1.1022 (95% CI 1.0938–1.1106). Exploratory degree strata support retained-path overhead as a contributor to R21b's dense crossover, while all metrics remain specific to these Python implementations and synthetic graphs. This is not H1/H2/H3 or historical-cause evidence. See [report](faustus_r21c_provenance_symmetry_20261207_r1/README.md), runner `experiments/faustus_r21c/run.py`, and independent verifier `scripts/verify_faustus_r21c.py`.
+# R75 pinned MiniLM assets
+
+All seven pinned revision artifacts match manifest byte sizes and SHA-256 values. Assets were fetched to `/tmp`, outside Git; no model inference or corpus access occurred. See [audit](r75_pinned_model_asset_audit_20261207_r1/README.md) and `scripts/audit_faustus_r75_model_assets.py`. R75's independent semantic-review gate remains closed.
