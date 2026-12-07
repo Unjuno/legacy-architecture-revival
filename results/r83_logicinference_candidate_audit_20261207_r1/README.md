@@ -16,6 +16,8 @@ The paper describes five task forms spanning natural-language/formal-logic trans
 
 A project-authored controlled-language fragment could be useful because its proof structure can be independently checked and split by proof lineage. Before any generation, a protocol must define the logic fragment, independent oracle, no-leakage splits, and separate H1/H2/H3 criteria. Source-generator limitations (restricted unification, selected rules, templated language, contradiction semantics) are candidate risks, not proof that the project generator is wrong.
 
+**Prior-art gate:** the existing R3 72-theory mechanics scaffold was recovered exactly by parser A on all 72 rows. R83 therefore must not reuse its grammar or claim H1 from a parser-ceiling setup. Any continuation needs a fresh, proof-lineage-held-out development set where A is below its frozen ceiling threshold and the semantic oracle validates all answers; otherwise park this candidate.
+
 ## H/T/D/C/U decision
 
 - **H:** A project-authored bounded fragment can support an informative fixed-executor text-to-structure study.

@@ -6,14 +6,25 @@
   "models_or_predictions_accessed": false,
   "paper": {
     "title": "LogicInference: A New Dataset for Teaching Logical Inference to seq2seq Models",
-    "authors": ["Santiago Ontanon", "Joshua Ainslie", "Vaclav Cvicek", "Zachary Fisher"],
+    "authors": [
+      "Santiago Ontanon",
+      "Joshua Ainslie",
+      "Vaclav Cvicek",
+      "Zachary Fisher"
+    ],
     "venue": "ICLR 2022 Workshop on Objects, Structure and Causality",
     "arxiv": "2203.15099",
     "arxiv_url": "https://arxiv.org/abs/2203.15099",
     "openreview_pdf": "https://openreview.net/pdf?id=HAGeIS_Lcg9",
     "doi": null,
     "doi_note": "No DOI found in the audited arXiv/OpenReview records; none asserted.",
-    "audited_sections": ["2", "3", "Appendix A", "Appendix B", "Appendix C"],
+    "audited_sections": [
+      "2",
+      "3",
+      "Appendix A",
+      "Appendix B",
+      "Appendix C"
+    ],
     "arxiv_html_sha256": "5727195d078258a8ae5ac0216a035023b4154d99f49b7301c3cb53c25e43cabd",
     "arxiv_html_bytes": 150833
   },
@@ -30,32 +41,73 @@
     "dataset_license_note": "The audited directory README documents generation code and TFRecord output but does not state a separate generated-data license. No data payload was accessed."
   },
   "source_files": {
-    "README.md": {"bytes": 2424, "sha256": "801784c658ed0c13d0213f418f6fe62957de4e42894a6a217396dd6eff7a839b"},
-    "generate_dataset.py": {"bytes": 4692, "sha256": "16224c94389dcd3813c85b352e0b28bba25fc436a1a445e50b4dafa056580935"},
-    "splits.py": {"bytes": 5371, "sha256": "cc2a359051c6513fa53c97a5921b619ad73b925f193ffbc7e9a803848ea75961"},
-    "inference_problems.py": {"bytes": 17544, "sha256": "efa8735be2bb86b8dce708e1910af1d534e9a2b25b2c96a4e457c08cae04e98b"},
-    "example_generation.py": {"bytes": 27504, "sha256": "ffaa15257de2c2f90f5588ae8b53fb6e9b991a3c89d0caca515cec0e3f4652ae"},
-    "inference_methods.py": {"bytes": 19239, "sha256": "5d9c598bbffce0fd76f51432e2a25e52456b74c4f945643e1cae38e1f2bf6244"},
-    "logic_inference_lib.py": {"bytes": 3328, "sha256": "a4656cdd55eaa0064deb0fc679ceff46bb2deec739a631bd1bdb61f7bfab0176"},
-    "rules.py": {"bytes": 20027, "sha256": "590eb2a18d9c33f8be8709ca8e4cf41d5474316d0690ade0e568f5d62b32cdf7"},
-    "requirements.txt": {"bytes": 34, "sha256": "214dcb473272fcfe7acd047fd17e56cd5664c271470afc2bdabfc0d9ba5707ff"}
+    "README.md": {
+      "bytes": 2424,
+      "sha256": "801784c658ed0c13d0213f418f6fe62957de4e42894a6a217396dd6eff7a839b"
+    },
+    "generate_dataset.py": {
+      "bytes": 4692,
+      "sha256": "16224c94389dcd3813c85b352e0b28bba25fc436a1a445e50b4dafa056580935"
+    },
+    "splits.py": {
+      "bytes": 5371,
+      "sha256": "cc2a359051c6513fa53c97a5921b619ad73b925f193ffbc7e9a803848ea75961"
+    },
+    "inference_problems.py": {
+      "bytes": 17544,
+      "sha256": "efa8735be2bb86b8dce708e1910af1d534e9a2b25b2c96a4e457c08cae04e98b"
+    },
+    "example_generation.py": {
+      "bytes": 27504,
+      "sha256": "ffaa15257de2c2f90f5588ae8b53fb6e9b991a3c89d0caca515cec0e3f4652ae"
+    },
+    "inference_methods.py": {
+      "bytes": 19239,
+      "sha256": "5d9c598bbffce0fd76f51432e2a25e52456b74c4f945643e1cae38e1f2bf6244"
+    },
+    "logic_inference_lib.py": {
+      "bytes": 3328,
+      "sha256": "a4656cdd55eaa0064deb0fc679ceff46bb2deec739a631bd1bdb61f7bfab0176"
+    },
+    "rules.py": {
+      "bytes": 20027,
+      "sha256": "590eb2a18d9c33f8be8709ca8e4cf41d5474316d0690ade0e568f5d62b32cdf7"
+    },
+    "requirements.txt": {
+      "bytes": 34,
+      "sha256": "214dcb473272fcfe7acd047fd17e56cd5664c271470afc2bdabfc0d9ba5707ff"
+    }
   },
   "source_inventory_facts": {
-    "task_forms": ["natural_language_to_logic", "one_step_formal", "one_step_natural_language", "proof_chain_formal", "proof_chain_natural_language"],
+    "task_forms": [
+      "natural_language_to_logic",
+      "one_step_formal",
+      "one_step_natural_language",
+      "proof_chain_formal",
+      "proof_chain_natural_language"
+    ],
     "logic_scope": "propositional_logic_and_a_small_first_order_subset",
-    "split_families": ["IID rendered-example split", "OOD underlying-inference-problem split", "premise-count length split"],
+    "split_families": [
+      "IID rendered-example split",
+      "OOD underlying-inference-problem split",
+      "premise-count length split"
+    ],
     "default_generator_seed": 0,
     "default_n_problems": 5000,
     "default_n_variations": 25,
     "default_n_examples": 200000,
     "default_train_ratio": 0.9,
-    "dependencies_in_source_requirements": ["absl-py>=0.13.0", "tensorflow>=2.6.0"]
+    "dependencies_in_source_requirements": [
+      "absl-py>=0.13.0",
+      "tensorflow>=2.6.0"
+    ]
   },
   "decision_limits": [
     "Candidate design reference only; not an adopted external dataset.",
     "No source data were generated, read, or scored.",
     "Source code explicitly uses restricted unification and selected inference rules.",
     "Project-authored data, if pursued, must have independent semantics and CC0-1.0 terms.",
-    "No H1/H2/H3 or historical-cause result."
+    "No H1/H2/H3 or historical-cause result.",
+    "Existing R3 mechanics scaffold was parser-A ceiling at 72/72; R83 must use a distinct setup and demonstrate a non-ceiling fresh development condition before continuing."
   ]
 }

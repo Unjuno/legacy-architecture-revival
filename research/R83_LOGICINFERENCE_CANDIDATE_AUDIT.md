@@ -29,7 +29,9 @@ Source-file SHA-256 values, source commit, paper HTML fingerprint, and the metad
 
 ## Decision and next step
 
-LogicInference is a viable **task-design reference**, not an adopted external dataset. The next step is to preregister a project-authored narrow propositional fragment with mechanically generated controlled-language forms and a separately implemented semantic oracle. Prioritize proof-carrying multi-step cases and OOD proof-composition splits. Keep contradictions, quantifiers, and the full source rule inventory out until independently specified and audited. Fix the output object and runtime boundary before fitting any model.
+LogicInference is a **conditional task-design reference**, not an adopted external dataset. There is a material duplication risk: the existing R3 project-authored 72-theory mechanics scaffold recovered every structure with parser A (72/72), making representation H1 non-informative. R83 must not reuse the R3 grammar or examples. Before any model fitting, a new protocol must use independently defined proof-lineage/OOD conditions and an untouched development split where A is demonstrably below ceiling while the independent oracle validates every answer. If this condition cannot be met without weakening A or tuning on evaluation data, park R83.
+
+If that gate is met, the next step is to preregister a project-authored narrow propositional task with a separately implemented semantic oracle. Prioritize multi-step proof cases and OOD proof-composition splits. Keep contradictions, quantifiers, and the full source rule inventory out until independently specified and audited. Fix the output object and runtime boundary before fitting any model.
 
 The follow-on protocol must separate:
 
