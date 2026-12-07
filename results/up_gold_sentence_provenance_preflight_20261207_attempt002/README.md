@@ -1,6 +1,6 @@
 # UP/Tatoeba provenance preflight attempt 002
 
-Date: 2026-12-07. Status: **COMPLETE FOR LABEL-BLIND PROVENANCE LOOKUP; FULL-CORPUS RIGHTS GATE `UNCERTAIN_OR_FAIL`.** No role-label profiling, split construction, model fitting, or evaluation was performed.
+Date: 2026-12-07. Status: **COMPLETE FOR LABEL-BLIND PROVENANCE LOOKUP; FULL-CORPUS RIGHTS GATE `UNCERTAIN_OR_FAIL`.** No role-label profiling, split construction, model fitting, or evaluation was performed during this provenance attempt. A later, unplanned review of public repository issues exposed 18 issue examples; 17 rights-verified corpus rows and components were quarantined. See the [deviation record](../../../research/R89_UP_ISSUE_EXPOSURE_CONTAINMENT.md) and [containment result](../r89_issue_example_containment_20261207_r1/README.md).
 
 ## Protocol and outcome
 
