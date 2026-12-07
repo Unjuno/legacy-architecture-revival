@@ -40,4 +40,4 @@ python results/r32_independent_replay_20261207_r1/verify_r32_fire_h1_test_replay
   --out /tmp/r32-audit/replay.json
 ```
 
-The verifier copy changes its repository-root binding because it is stored under `results/`, and differs from the original at one substantive predicate only, documented above. Full audit output: [`independent_audit.json`](independent_audit.json). No new efficiency or runtime claim is made; the rerun's purpose was reproducibility.
+The verifier copy changes its repository-root binding because it is stored under `results/`, and differs from the original at one substantive predicate only, documented above. The exact executed temporary verifier (with the workspace's absolute root) has SHA-256 `42d894a1d0ce5b13b97d124cbd668e02b64fe9439ad57f78b24ddccb49b4d48f`; the committed portable copy (relative root) has SHA-256 `1325d1a42e4717db6eaa41f7691f30288292d0c5b563a46ec924a2d9188f007d`. The report's `test_verifier_sha256` binds to the executed temporary copy. Full audit output: [`independent_audit.json`](independent_audit.json). No new efficiency or runtime claim is made; the rerun's purpose was reproducibility.
