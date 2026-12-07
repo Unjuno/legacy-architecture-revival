@@ -1,6 +1,6 @@
 # R96 certified proof-structure candidate audit
 
-Reviewed 2026-12-07. Status: **ADVANCE TO A DATA-FREE TASK/DESIGN SCREEN ONLY; NO GENERATOR OR DATA PAYLOAD USED; H1/H2/H3 NOT_RUN.** Overall objective remains active. This paper/repository screen is not a reproduced result.
+Reviewed 2026-12-07. Status: **PARKED AS A STANDALONE ARCHITECTURE TASK; RETAINED AS A METHOD LEAD; NO GENERATOR OR DATA PAYLOAD USED; H1/H2/H3 NOT_RUN.** Overall objective remains active. This paper/repository screen is not a reproduced result.
 
 ## H / T / D / C / U
 
@@ -26,4 +26,10 @@ The code repository's license does not itself state a license for arbitrary gene
 
 ## Candidate decision
 
-`ADVANCE_TO_DATA_FREE_TASK_AND_SOURCE_CROSSWALK_ONLY`. This is a possible way to improve the diagnostic quality of a structured H3 workload by certifying realized rather than planted reasoning depth. It is not a direct FAUSTUS reproduction, and plain propositional entailment can collapse into generic graph reachability. The next gate is to write down a task that tests a source-relevant marker/rule mechanism beyond R63's one-edge relation reachability, specify a strong lightweight baseline, and audit proof/query cost asymmetry before generating any data. No source examples, benchmark splits, model outputs, or train/test rows are authorized by this audit. Overall goal remains ACTIVE.
+`PARK_SEMFORGE_AS_STANDALONE_H3_TASK_SOURCE`. It remains useful as a proof-structure method reference, but plain propositional paths duplicate R63 and conjunctive joins would require extending the current partial FAUSTUS mechanism. The next gate is an independent historical architecture/source audit for a matcher designed around conjunctive multi-rule matching, then a data-free workload crosswalk. No source examples, benchmark splits, model outputs, or train/test rows are authorized by this audit. Overall goal remains ACTIVE.
+
+## Addendum 001: project mechanism crosswalk (2026-12-07)
+
+A read-only comparison with the existing R63 confirmation shows that R63 already evaluates exact two-step relation-path reachability on structured graphs against an adequate R-GCN, with a narrow H3 PASS. Recasting semforge propositional chains as another graph path would duplicate that result. The potentially distinct case is multi-premise rule firing with conjunctive joins and repeated working-memory updates. The current partial FAUSTUS Figure-8 mechanism has no general AND-join operator for arbitrary rule antecedents, so adding such a join to marker propagation would no longer be the already-audited source mechanism. This makes generic semforge-propositional H3 a poor immediate fit.
+
+Decision refinement: `PARK_SEMFORGE_AS_STANDALONE_H3_TASK_SOURCE`; retain it only as a possible proof-structure generator/method reference. Before revisiting it, audit a historical production-system architecture designed for many-pattern/many-object matching and incremental updates (RETE is a candidate), verify an independent query workload with conjunctive rule matches, and show that this tests a distinct efficiency regime. No corpus was generated and no benchmark or model was run. This remains a candidate-selection decision, not evidence against semforge, RETE, FAUSTUS, or the overall hypothesis.

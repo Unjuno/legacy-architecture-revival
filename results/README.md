@@ -344,3 +344,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 - [R95 UCCA metadata screen](ucca_candidate_audit_20261207_r1/README.md) addendum: train/dev source overlap, 367 assigned IDs versus 368 metadata rows (ID 609 unassigned), and public test status make the published split unsuitable for project confirmation; any future split must group by source article.
 
 - [R96 proof-structure candidate screen](semforge_candidate_audit_20261207_r1/README.md): paper and code metadata only; certified realized proof depth may support a distinct structured H3 workload if it is not plain reachability. No code/data/model run; H1/H2/H3 NOT_RUN.
+
+- [R97 RETE source audit](rete_candidate_audit_20261207_r1/README.md): 1982 production-system matcher candidate for incremental many-pattern/many-object workloads; paper states suitability/limitations. Data-free design only; no code/data/model/timing, H1/H2/H3 NOT_RUN.
