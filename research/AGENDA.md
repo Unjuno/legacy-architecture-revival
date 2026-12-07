@@ -1,5 +1,9 @@
 # Research agenda
 
+## R85 pre-protocol audit (2026-12-07)
+
+R84 source inspection shows a flat 288-feature adjacency/fact/target encoding and an ordinary MLP, while graph node IDs are permuted. This motivates—but does not prove—a symmetry/representation explanation for the poor MLP development scores. Train fit was near-perfect, but no learning curves or comparator ablations were recorded, so causes remain unresolved. The audit uses source and existing aggregate reports only; R84 dev is closed. If continuing this line, first freeze an input-equivalent graph-aware comparator adequacy study on fresh split-isomorphic-disjoint synthetic data, with an exact BFS oracle, preregistered strata/seed gates, and training diagnostics. Passing it only establishes comparator adequacy, not H3. See [R85 audit](R85_R84_MLP_ADEQUACY_SOURCE_AUDIT.md).
+
 ## R84 outcome and next decision (2026-12-07)
 
 R84's fit/development data and three MLP seeds are complete and independently audited. The frozen adequacy gate failed (MLP dev accuracy 68.419–69.256% vs ≥95%); confirmation was not generated, so H3 was **NOT_RUN_INADEQUATE_BASELINE**. The marker's exact answers and the descriptive MLP accuracies do not yield a speed or efficiency comparison. Keep this dev split closed. Do not tune the comparator against it. Before any replacement attempt, first inspect the feature encoding and task definition for whether the MLP receives sufficient graph/query information, then preregister one revised comparator and fresh fit/dev corpus; preserve R84 unchanged as the failed screen. In parallel, continue the FAUSTUS primary-source/independent-review track (R75) only if its review gate can be resolved. H1/H2 and historical-cause claims remain untested; the overall goal remains ACTIVE. See [R84 result](../results/r84_fit_dev_20261207_r1/README.md) and [frozen protocol](R84_MULTISTEP_MARKER_H3_PLAN.md).
