@@ -111,7 +111,9 @@ def predict_b(data, head, encoder):
 def metrics_for(edge_predictions, query_predictions, gold):
     confusion = {truth: {pred: 0 for pred in (*CLASSES, "UNPARSED")} for truth in CLASSES}
     for row_id, truth in gold["premise_labels"].items():
-        confusion[truth][edge_predictions[row_id]] += 1
+        predicted = edge_predictions.get(row_id)
+        if predicted is not None:
+            confusion[truth][predicted] += 1
     per_class = {}
     for label in CLASSES:
         tp = confusion[label][label]
