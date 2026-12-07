@@ -71,3 +71,22 @@ This remains synthetic, symbolic-input work and cannot establish natural-languag
 6. Only after clean commit and source review may an implementation amendment/registering protocol authorize fit/development generation. Confirmation remains sealed until per-depth development gates pass.
 
 **Current decision:** R101 remains a candidate design, not a data/model experiment. Its finite mechanics pass is a prerequisite check only. H1/H2/H3 are `NOT_RUN`; no performance or representation-transfer evidence is added to program results. Continue the overall project regardless of this candidate's outcome.
+
+
+## R101 pre-registration gate: teacher depth-adequacy pilot
+
+Date: 2026-12-07. Status: **DESIGN ONLY / NOT_RUN**. This is a prerequisite proposal, not the R101 semantic H2/H3 benchmark and not a revival of FAUSTUS. No old split is reopened, and no R101 data/model training is authorized by this note.
+
+### H / T / D / C / U
+
+- **H:** A query-conditioned learned teacher trained only on fresh, project-generated synthetic rule graphs can answer exact binary-rule queries across held-out rule programs at proof depths 1–4, with exact accuracy ≥0.99 in every depth/program cell, and its probe predictions uniquely recover every allowed ordered body-pair rule without oracle correction.
+- **T:** First implement a data-free frozen schema/evaluator fixture. Then create a separate, minimal train/development pilot with new program and entity seeds, a depth-capable teacher (not the existing two-layer R65/R67 model without a new receptive-field argument), positive/negative balanced query clusters, and exact independent relational-join labels. Include chain depths 1–4, branching proofs, competing derivations, distractors, and no-rule controls. Use isolated two-edge pair probes to recover the finite one-head-or-none rule table. Independently audit all data and labels before fitting/scoring. Do not generate confirmation. Archive source hashes, examples, predictions, per-depth metrics, compute, and full environment.
+- **D:** Pilot is `PASS_ADEQUACY` only if every prespecified held-out program × proof-depth cell has exact query accuracy ≥0.99, all probe outputs recover the exact registered table with zero errors, and the independent audit has zero mismatches. Any failed cell/probe is `FAIL_ADEQUACY`; missing cells, audit issues, or underpowered cluster counts are `UNCERTAIN/INVALID` as preregistered. A pass only permits drafting the full R101 H2/H3 preregistration; it does not itself support H2/H3, efficiency, transfer, or generalization claims.
+- **C:** Failure may reflect model receptive depth, optimization, task encoding, positive/negative sampling, or the bounded synthetic schema; passing may reflect shortcut regularities or narrow one-head rules. The exact join oracle may share a task-specification error despite independent code. A fixed-depth teacher may fail for reasons unrelated to the compiled executor.
+- **U:** Project-generated symbolic graphs only; no text understanding, entity/relation extraction, external model calls, naturalistic semantics, or historical-cause inference. Depth 1–4 is a bounded pilot. The existing R65/R67 development numbers (≥99.84% on one-step tasks) do not qualify a teacher for deeper rules: those models have two message-passing layers and were trained/evaluated on one-step rule composition.
+
+### Stop/go and cost boundary
+
+Before data generation, freeze teacher architecture, exact proof-depth definition, rule/program split, per-cell cluster count justified by a data-free power/precision calculation, score metric, audit implementation, optimizer budget, and CPU cost cap. If a candidate teacher cannot have adequate receptive depth without making full-path serving implausibly expensive, stop this branch before emitting training data and record `NOT_RUN_INFEASIBLE_TEACHER`. If the pilot fails, do not proceed to compiler/H3 comparisons or inspect any held-out confirmation split. If it passes, write a separate full preregistration with independent C/G/O/F routes, H2/H3 gates, bootstrapping, complete serving-cost boundary, memory, artifact size, and offline compilation cost.
+
+The R101 design's current state remains **unregistered; H1/H2/H3 NOT_RUN**. Its exhaustive C/G/O mechanics pass validates finite evaluator behavior only and does not change this state. The proposed teacher-adequacy pilot is not preregistered or executed.
