@@ -33,6 +33,7 @@ BOUND_DOCS = {
     "amendment_004": ROOT / "research/R75_PREREGISTRATION_AMENDMENT_004.md",
     "amendment_005": ROOT / "research/R75_PREREGISTRATION_AMENDMENT_005.md",
     "amendment_007": ROOT / "research/R75_PREREGISTRATION_AMENDMENT_007.md",
+    "amendment_008": ROOT / "research/R75_PREREGISTRATION_AMENDMENT_008.md",
     "source_crosswalk": ROOT / "research/R75_SOURCE_IMPLEMENTATION_CROSSWALK.md",
     "audit_spec": ROOT / "research/R75_TEMPLATE_REGISTRY_AUDIT_SPEC.md",
 }
@@ -265,8 +266,8 @@ def validate(path: Path) -> dict:
                 bad_review.append(f"{lid}/{label}: decision is not APPROVED")
             else:
                 reviewer = str(review.get("reviewer_role", "")).lower()
-                if "human" not in reviewer:
-                    bad_review.append(f"{lid}/{label}: reviewer_role must identify a human reviewer")
+                if "human" not in reviewer or "independent" not in reviewer:
+                    bad_review.append(f"{lid}/{label}: reviewer_role must identify an independent human reviewer")
                 if not review.get("review_date") or not review.get("rationale"):
                     bad_review.append(f"{lid}/{label}: review_date and rationale are required")
             contrast_id = item.get("contrast_group_id")

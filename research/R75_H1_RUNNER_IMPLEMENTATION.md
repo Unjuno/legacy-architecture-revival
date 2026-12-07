@@ -59,3 +59,6 @@ The audit clarifies the descriptive timing boundary. Per-story route time is ass
 
 
 A follow-up static gate-hardening cycle added Amendment 007 and strengthened `verify_faustus_r75_template_registry.py` to require per-form reviewed trigger phrases and accepted adjudications for all exact cross-split phrase overlaps. Syntax compilation and whitespace checks passed, but no behavioral tests were run. Existing r7 remains pre-data and cannot pass the new amendment hash/field requirements; a new candidate with returned independent review is required. See [remediation record](../results/r75_trigger_freeze_gate_remediation_20261207_r1/README.md).
+
+
+Amendment 008 now requires an approved semantic-review role string to identify an independent human, and the registry verifier binds that amendment. This is only a self-declaration check; identity, affiliation, and conflict status must be verified from the external review record. Syntax compilation passed, but behavioral tests were not run. See [reviewer-role gate record](../results/r75_reviewer_role_gate_20261207_r1/README.md).
