@@ -1,0 +1,19 @@
+{
+  "checkpoint_sha256": "c6e678ffe8f1d54f00cc2b837d4d7584de4db37061b611434cc8563e685365cc",
+  "command": "python experiments/r86_marker_gnn_h3/mechanics_fixture.py",
+  "confirmation_data_created": false,
+  "environment_sha256": "af3311f12b52f0fdf42f530c353171290295c33d8abf17337e902b1c73aea813",
+  "notes": "Single deterministic mechanics fixture and disposable 32-MiB temporary file only; no confirmation corpus, route timing outputs, or scored H3 results.",
+  "source_commit_before_R86_lock": "ea6e4a987522ea41461b37280f72d5edcdffb26b",
+  "source_sha256": {
+    "experiments/r84_marker_reachability/marker_runtime.py": "ae8d14e5f2b150952003a4615c4de896d770b90671d8b62356ef27671f663845",
+    "experiments/r85_gnn_adequacy/generate_fit_dev.py": "48c1157ca38f7d399fa1eb969e44dca7a78948f9e9a84a00a666fea39d55cda8",
+    "experiments/r85_gnn_adequacy/model.py": "8bfb5864aed286e880e5e589edd2cbe14eded0b95b117159c26a863a2f247b56",
+    "experiments/r85_gnn_adequacy/verify_dev.py": "0a6a49052ec7755e67e1c2a21098875dc8975610a67d25be19ad4c192ca15907",
+    "experiments/r86_marker_gnn_h3/audit_confirm.py": "abd6c4d608d521c5c982d4514f8673e9c22e5d12a6e00f04251b52a218a3a033",
+    "experiments/r86_marker_gnn_h3/generate_confirm.py": "e6d0fdac1bebc28b9ae761553c77ad6b0dfdfc8e13c3a99b3cc03235d3d177fa",
+    "experiments/r86_marker_gnn_h3/mechanics_fixture.py": "a1fc8fa05cb454a1ae2a0ff878de3c432c219fdacf3c2d29c5c044e4f486229e",
+    "results/r85_graph_equivariant_adequacy_20261207_r1/models/seed_8517.pt": "c6e678ffe8f1d54f00cc2b837d4d7584de4db37061b611434cc8563e685365cc"
+  },
+  "status": "PRE_DATA_MECHANICS_ONLY_NOT_H3"
+}
