@@ -42,6 +42,10 @@ R81 model screen remains NOT_RUN; the mechanics fixture has passed. It responds 
 
 A read-only count of frozen predictions classifies all 253 invalid B17 QE records: 220 fail the parser’s required network order, 25 fail the one-query/disjoint-evidence condition, and 8 contain invalid or duplicate alias/value pairs. It changes no scores or thresholds and estimates no repair benefit. R82 remains `FAIL_ADEQUACY`; the development split remains closed to tuning and confirmation. See [classification archive](../results/r82_parse_error_classification_20261207_r1/README.md).
 
+## R82 attempt002 archive fingerprint (2026-12-07)
+
+A read-only recursive snapshot covers all 21 files (8,056,721 bytes) under attempt002 and is reproducible from the committed standard-library script. It fingerprints existing artifacts only and does not replay outcomes, reopen the development split, or change the `FAIL_ADEQUACY` status. See [snapshot archive](../results/r82_attempt002_integrity_snapshot_20261207_r1/README.md).
+
 ## R61 H2 post-hoc localization (2026-12-06)
 
 The failed sparse soft-label transfer is not a uniform deficit: on seed 17's archived development predictions, C is near-perfect on six of eight held-out relation/template strata, but falls to 0.2% for `part_of` template 7 and 0% for `located_in` template 6. Teacher accuracy on those same cells is 99.6% and 89.9%. This pattern is consistent with surface-form transfer failure under the registered held-out-template split, but generator/label alignment and template-specific semantics remain alternatives. It is descriptive only; no R61 tuning, confirmation, or historical-cause claim follows. See [diagnostic](../results/r61_faustus_transfer_20261205_r1/H2_POSTHOC_ERROR_LOCALIZATION.md). A future H2 study needs a new preregistered transfer representation and fresh template/seed clusters; do not revisit the opened R61 development data for model selection.
