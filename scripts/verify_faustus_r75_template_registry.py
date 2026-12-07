@@ -11,6 +11,7 @@ import ast
 import hashlib
 import json
 import re
+from datetime import date
 from collections import Counter, defaultdict
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -31,6 +32,7 @@ BOUND_DOCS = {
     "amendment_003": ROOT / "research/R75_PREREGISTRATION_AMENDMENT_003.md",
     "amendment_004": ROOT / "research/R75_PREREGISTRATION_AMENDMENT_004.md",
     "amendment_005": ROOT / "research/R75_PREREGISTRATION_AMENDMENT_005.md",
+    "amendment_007": ROOT / "research/R75_PREREGISTRATION_AMENDMENT_007.md",
     "source_crosswalk": ROOT / "research/R75_SOURCE_IMPLEMENTATION_CROSSWALK.md",
     "audit_spec": ROOT / "research/R75_TEMPLATE_REGISTRY_AUDIT_SPEC.md",
 }
@@ -59,6 +61,21 @@ def norm(text: str) -> str:
     text = text.lower().replace("’", "'")
     text = re.sub(r"\{[a-z][a-z0-9_]*\}", "argplaceholder", text)
     return re.sub(r"[^a-z0-9]+", " ", text).strip()
+
+
+def norm_trigger(text: str) -> str:
+    """Canonicalize exact trigger phrases for cross-split linkage checks."""
+    return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+
+
+def valid_review_date(value) -> bool:
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        return False
+    try:
+        date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
 
 
 def extract_strings(value) -> list[str]:
@@ -126,6 +143,9 @@ def validate(path: Path) -> dict:
     labels_per_split: Counter = Counter()
     lineages_per_split: Counter = Counter()
     pair_members: dict[tuple[str, str], list[str]] = defaultdict(list)
+    trigger_inventories: dict[str, dict[str, set[str]]] = {
+        split: {label: set() for label in LABELS} for split in SPLIT_COUNTS
+    }
     bad_review: list[str] = []
     split_by_lineage: dict[str, str] = {}
 
@@ -196,8 +216,46 @@ def validate(path: Path) -> dict:
                     errors.append(f"{lid}/{label}: declared surface order {surface_order} != rendered {actual_order}")
             if item.get("source_label") != "Table 1" or "10.1016/0364-0213(89)90024-4" not in str(item.get("source_doi", "")):
                 errors.append(f"{lid}/{label}: missing Norvig Table 1 source citation")
-            if not isinstance(item.get("primary_triggers"), list) or not item.get("primary_triggers"):
+            primary_triggers = item.get("primary_triggers")
+            if not isinstance(primary_triggers, list) or not primary_triggers:
                 errors.append(f"{lid}/{label}: primary_triggers must be a nonempty list")
+                primary_triggers = []
+            normalized_triggers = []
+            for phrase in primary_triggers:
+                if not isinstance(phrase, str) or not phrase.strip():
+                    errors.append(f"{lid}/{label}: primary_triggers entries must be nonempty strings")
+                    continue
+                normalized = norm_trigger(phrase)
+                if not normalized:
+                    errors.append(f"{lid}/{label}: primary trigger normalizes to empty")
+                    continue
+                normalized_triggers.append(normalized)
+                trigger_inventories[split][label].add(normalized)
+            if len(set(normalized_triggers)) != len(normalized_triggers):
+                errors.append(f"{lid}/{label}: duplicate normalized primary trigger")
+            trigger_review = item.get("trigger_review")
+            if not isinstance(trigger_review, dict):
+                errors.append(f"{lid}/{label}: missing trigger_review object")
+            else:
+                reviewed_phrases = trigger_review.get("phrases")
+                if not isinstance(reviewed_phrases, list) or not reviewed_phrases:
+                    errors.append(f"{lid}/{label}: trigger_review.phrases must be a nonempty list")
+                else:
+                    reviewed_normalized = [
+                        norm_trigger(value) for value in reviewed_phrases
+                        if isinstance(value, str) and value.strip()
+                    ]
+                    if len(reviewed_normalized) != len(reviewed_phrases):
+                        errors.append(f"{lid}/{label}: reviewed trigger phrases must be nonempty strings")
+                    if sorted(reviewed_normalized) != sorted(normalized_triggers):
+                        errors.append(f"{lid}/{label}: reviewed trigger phrases differ from primary_triggers")
+                trigger_reviewer = str(trigger_review.get("reviewer_role", "")).lower()
+                if "independent" not in trigger_reviewer or "human" not in trigger_reviewer:
+                    errors.append(f"{lid}/{label}: trigger reviewer role must identify an independent human")
+                if (not valid_review_date(trigger_review.get("review_date"))
+                        or not isinstance(trigger_review.get("rationale"), str)
+                        or not trigger_review["rationale"].strip()):
+                    errors.append(f"{lid}/{label}: trigger review date and rationale are required")
             if not isinstance(item.get("truth_condition"), str) or not item["truth_condition"].strip():
                 errors.append(f"{lid}/{label}: missing truth_condition")
             if not isinstance(item.get("non_entailments"), list) or not item["non_entailments"]:
@@ -291,6 +349,68 @@ def validate(path: Path) -> dict:
                 if len(old.split()) >= 3 and old in text:
                     cue_hits.append({"template": f"{lid}/{label}", "prior_source": source, "phrase": old})
 
+    expected_trigger_overlap: dict[tuple[str, str, tuple[str, str]], dict] = {}
+    split_order = ("train", "validation", "confirmation")
+    for label in LABELS:
+        for left_index, left_split in enumerate(split_order):
+            for right_split in split_order[left_index + 1:]:
+                for phrase in trigger_inventories[left_split][label] & trigger_inventories[right_split][label]:
+                    key = (label, phrase, (left_split, right_split))
+                    expected_trigger_overlap[key] = {
+                        "label": label,
+                        "phrase": phrase,
+                        "split_pair": [left_split, right_split],
+                    }
+    adjudications = doc.get("trigger_overlap_adjudications")
+    if not isinstance(adjudications, list):
+        errors.append("trigger_overlap_adjudications must be a list, including an empty list when no overlaps exist")
+        adjudications = []
+    found_trigger_overlap: dict[tuple[str, str, tuple[str, str]], dict] = {}
+    for adjudication in adjudications:
+        if not isinstance(adjudication, dict):
+            errors.append("trigger overlap adjudication entries must be objects")
+            continue
+        label = adjudication.get("label")
+        phrase = adjudication.get("phrase")
+        split_pair = adjudication.get("split_pair")
+        if (label not in LABELS or not isinstance(phrase, str) or not phrase.strip()
+                or not isinstance(split_pair, list) or len(split_pair) != 2
+                or not all(isinstance(value, str) for value in split_pair)
+                or tuple(split_pair) not in {
+                    ("train", "validation"),
+                    ("train", "confirmation"),
+                    ("validation", "confirmation"),
+                }):
+            errors.append("trigger overlap adjudication has an invalid label, phrase, or split_pair")
+            continue
+        key = (label, norm_trigger(phrase), tuple(split_pair))
+        if key not in expected_trigger_overlap:
+            errors.append(f"unexpected trigger overlap adjudication: {key}")
+        if key in found_trigger_overlap:
+            errors.append(f"duplicate trigger overlap adjudication: {key}")
+        found_trigger_overlap[key] = adjudication
+        if phrase != key[1]:
+            errors.append(f"trigger overlap phrase must use canonical normalized form: {phrase!r}")
+        reviewer = str(adjudication.get("reviewer_role", "")).lower()
+        if "independent" not in reviewer or "human" not in reviewer:
+            errors.append(f"trigger overlap {key}: reviewer role must identify an independent human")
+        if (not valid_review_date(adjudication.get("review_date"))
+                or not isinstance(adjudication.get("rationale"), str)
+                or not adjudication["rationale"].strip()):
+            errors.append(f"trigger overlap {key}: review date and rationale are required")
+        if adjudication.get("decision") != "ACCEPT_NECESSARY_CUE":
+            errors.append(f"trigger overlap {key}: decision must be ACCEPT_NECESSARY_CUE to pass freeze gate")
+    for key in sorted(set(expected_trigger_overlap) - set(found_trigger_overlap)):
+        errors.append(f"missing trigger overlap adjudication: {key}")
+
+    trigger_overlap_report = []
+    for key, expected_entry in sorted(expected_trigger_overlap.items()):
+        trigger_overlap_report.append({
+            **expected_entry,
+            "adjudication": found_trigger_overlap.get(key),
+            "status": "ACCEPTED" if found_trigger_overlap.get(key, {}).get("decision") == "ACCEPT_NECESSARY_CUE" else "NOT_ACCEPTED_OR_MISSING",
+        })
+
     status = "PASS_FREEZE_GATE" if not errors and not bad_review and not cue_hits else "FAIL_DO_NOT_GENERATE"
     return {
         "status": status,
@@ -304,6 +424,11 @@ def validate(path: Path) -> dict:
         "normalized_unique_templates": len(normalized_templates),
         "row_totals": {split: {label: sum(counts_by_split[split][label]) for label in LABELS} for split in SPLIT_COUNTS},
         "near_duplicate_pairs_at_0_90_descriptive_only": near_duplicates,
+        "trigger_inventories_by_split_and_label": {
+            split: {label: sorted(phrases) for label, phrases in by_label.items()}
+            for split, by_label in trigger_inventories.items()
+        },
+        "cross_split_trigger_overlap_adjudications": trigger_overlap_report,
         "prior_cue_overlap_count": len(cue_hits),
         "prior_cue_overlaps": cue_hits,
         "label_exclusive_word_count": sum(1 for labels in single_label_words.values() if len(labels) == 1),
