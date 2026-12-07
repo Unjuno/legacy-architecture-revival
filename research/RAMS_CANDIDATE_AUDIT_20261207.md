@@ -22,6 +22,8 @@ The extraction boundary must be specified carefully. A source-style upper bound 
 
 An important §5/Table 2 qualification: the paper's headline 73.3 test F1 uses gold argument-span candidates. In the no-gold-argument setup it reports 8.7 development and 6.0 test F1 using all spans up to five tokens; parser-generated distractor candidates yield 24.3 development / 24.2 test F1. These results are not comparable across candidate regimes. Any project methods must share the same non-gold candidate spans; candidate adequacy may be the limiting factor.
 
+The authors' Apache-2.0 code repository at [`pitrack/arglinking`](https://github.com/pitrack/arglinking), commit `ebc84d15e9a46cd0a65a42ee391e9f249dfeda72`, supports that distinction: the released RAMS config is named `gold_triggers+gold_arguments`; its reader has a `use_gold_arguments` switch, and the non-gold path enumerates spans. A possible syntactic-span restriction is referenced in a commented experiment line, not active in the released reader. Thus the exact parser-proposal set behind the paper's 24.2 test F1 has not yet been independently reconstructed from public code. The official webpage says the scorer ships alongside the data; the scorer is not present in the inspected model repository. No dataset package or examples were accessed.
+
 ## Candidate decision and prospective H/T/D/C/U
 
 **Decision: `ADVANCE_TO_DATA_FREE_PROTOCOL_DESIGN_ONLY`.** A later package access decision requires a frozen task boundary and runtime-cost plan; no data have been downloaded or inspected here. The design is recorded in [RAMS H1 protocol design draft](RAMS_H1_PROTOCOL_DESIGN_DRAFT_20261207.md), including the gold-candidate/full-span distinction; it remains a draft and authorizes no scoring.
