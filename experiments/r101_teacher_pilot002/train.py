@@ -50,7 +50,7 @@ def evaluate_loss(model,clusters):
     return total/count
 
 def train(data:Path,audit:Path,out:Path):
-    verify_frozen_source(data)
+    freeze,_=verify_frozen_source(data)
     if out.exists() and any(out.iterdir()):raise FileExistsError('training output directory is nonempty')
     am=json.loads(audit.read_text());lm=json.loads((data/'label_manifest.json').read_text())
     if am.get('status')!='PASS' or am.get('errors') or am.get('label_manifest_sha256')!=sha(data/'label_manifest.json'):
@@ -96,7 +96,7 @@ def train(data:Path,audit:Path,out:Path):
                             'checkpoint_bytes':ck.stat().st_size,'checkpoint_sha256':sha(ck),'history':history})
     report={'study_id':'R101_TEACHER_DEPTH_PILOT_002','status':'FIT_COMPLETE','input_manifest_sha256':sha(data/'input_manifest.json'),
             'label_manifest_sha256':sha(data/'label_manifest.json'),'label_audit_sha256':sha(audit),
-            'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+            'source_commit':freeze['git_commit'],
             'source_files_sha256':{p:sha(p) for p in ('experiments/r101_teacher_pilot002/model.py',
                 'experiments/r101_teacher_pilot002/train.py','experiments/r101_teacher_pilot002/mechanics.py')},
             'python':sys.version,'platform':platform.platform(),'torch':torch.__version__,'numpy':np.__version__,
