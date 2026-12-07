@@ -7,7 +7,7 @@ import torch
 from experiments.r101_teacher_pilot002.mechanics import STRATA, make_program, probe_graph
 from experiments.r101_teacher_pilot002.model import QueryRelationalTeacher, collate
 from experiments.r101_teacher_pilot002.label_inputs import read_jsonl
-from scripts.audit_r101_teacher_pilot002_mechanics import audit_graph
+from scripts.audit_r101_teacher_pilot002_mechanics import audit_graph, audit_seeded_graph
 
 MODEL_SEEDS=(52001,52003,52007); BOOT_DRAWS=20000
 
@@ -86,6 +86,7 @@ def main_score(data:Path,models:Path,audit_path:Path,out:Path):
                 for b in range(8):
                     g,(src,dst),probe_meta=probe_graph(program,(a,b),700000+1000*ps+8*a+b)
                     audit_graph(g,probe_meta,program,probe=True)
+                    audit_seeded_graph(g,probe_meta,program,700000+1000*ps+8*a+b,probe_pair=(a,b))
                     queries=[(0,src,h,dst) for h in range(4,8)]
                     vals=predict(model,[g],queries).tolist()
                     bits=[int(v>=0) for v in vals]

@@ -2,6 +2,7 @@
 """Independent data-free mechanics audit for R101 pilot 002 fixtures."""
 from __future__ import annotations
 from collections import defaultdict
+import numpy as np
 
 STRATA = tuple((h, d) for h, mx in zip(range(4, 8), (1, 2, 3, 4))
                for d in range(1, mx + 1))
@@ -130,3 +131,68 @@ def audit_graph(graph, meta, program, *, probe=False):
             raise AssertionError(f"full graph witness {key} has wrong shortest depth")
     return {"status": "PASS", "edge_count": 46, "witness_components": len(component_edges),
             "distractor_edges": len(distractors), "independent_closure": True}
+
+
+def _seeded_relation_path(head, depth, rules):
+    left,right=rules[head]
+    if head==4 or depth==1:return [left,right]
+    prefix=_seeded_relation_path(head-1,depth-1,rules)
+    return prefix+[right] if left==head-1 else [left]+prefix
+
+
+def _reconstruct_seeded_graph(program, seed, probe_pair=None):
+    """Independent PCG64 replay of Amendment 003/005 graph draw consumption."""
+    rng=np.random.Generator(np.random.PCG64(int(seed)))
+    perm=list(map(int,rng.permutation(64)))
+    rules={int(row['head']):tuple(map(int,row['body'])) for row in program['rules']}
+    strata=tuple((h,d) for h,mx in zip(range(4,8),(1,2,3,4)) for d in range(1,mx+1))
+    components={};endpoints={};cursor=0
+    for head,depth in strata:
+        if probe_pair is not None and (head,depth)==(4,1):continue
+        nodes=perm[cursor:cursor+depth+2];cursor+=depth+2
+        rels=_seeded_relation_path(head,depth,rules)
+        edges={(nodes[i],rels[i],nodes[i+1]) for i in range(len(rels))}
+        components[f'{head}:{depth}']=edges
+        endpoints[f'{head}:{depth}']=(nodes[0],nodes[-1])
+    witness_edges=set().union(*components.values()) if components else set()
+    witness_nodes=set(perm[:cursor])
+    if probe_pair is not None:
+        nodes=perm[cursor:cursor+3];cursor+=3
+        x,y,z=nodes
+        probe={(x,int(probe_pair[0]),y),(y,int(probe_pair[1]),z)}
+        witness_edges|=probe;witness_nodes.update(nodes);endpoints['probe']=(x,z)
+    distractor_nodes=perm[cursor:]
+    edges=set(witness_edges)
+    for relation in range(8):
+        added=0
+        while added<2:
+            source,target=map(int,rng.choice(distractor_nodes,size=2,replace=False))
+            edge=(source,relation,target)
+            if edge not in edges:edges.add(edge);added+=1
+    graph={'nodes':64,'edges':[list(e) for e in sorted(edges)]}
+    meta={'components':{key:sorted([list(e) for e in value]) for key,value in components.items()},
+          'endpoints':{key:list(value) for key,value in endpoints.items()},
+          'witness_nodes':sorted(witness_nodes),'distractor_nodes':distractor_nodes,'rules':rules}
+    return graph,meta
+
+
+def audit_seeded_graph(graph, meta, program, seed, *, probe_pair=None):
+    """Require exact input and sidecar equality with independent seeded reconstruction."""
+    expected_graph,expected_meta=_reconstruct_seeded_graph(program,seed,probe_pair)
+    actual_edges=[list(map(int,e)) for e in graph['edges']]
+    if graph.get('nodes')!=64 or actual_edges!=expected_graph['edges']:
+        raise AssertionError(f'graph differs from frozen PCG64 draw sequence for seed={seed}')
+    actual_components={str(k):sorted([list(map(int,e)) for e in v]) for k,v in meta['components'].items()}
+    actual_endpoints={str(k):list(map(int,v)) for k,v in meta['endpoints'].items()}
+    actual_rules={int(k):tuple(map(int,v)) for k,v in meta['rules'].items()}
+    if actual_components!=expected_meta['components'] or actual_endpoints!=expected_meta['endpoints']:
+        raise AssertionError(f'audit sidecar differs from seeded reconstruction for seed={seed}')
+    if list(map(int,meta['witness_nodes']))!=expected_meta['witness_nodes']:
+        raise AssertionError(f'witness-node permutation differs from seeded reconstruction for seed={seed}')
+    if list(map(int,meta['distractor_nodes']))!=expected_meta['distractor_nodes']:
+        raise AssertionError(f'distractor-node permutation differs from seeded reconstruction for seed={seed}')
+    expected_rules={int(k):tuple(map(int,v)) for k,v in expected_meta['rules'].items()}
+    if actual_rules!=expected_rules:
+        raise AssertionError(f'rule sidecar differs from seeded reconstruction for seed={seed}')
+    return {"status":"PASS","seed":int(seed),"probe_pair":list(probe_pair) if probe_pair is not None else None,
+            "exact_pcg64_reconstruction":True}

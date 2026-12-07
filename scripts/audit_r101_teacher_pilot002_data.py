@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse, hashlib, json
 from pathlib import Path
 import subprocess
-from scripts.audit_r101_teacher_pilot002_mechanics import audit_graph, closure
+from scripts.audit_r101_teacher_pilot002_mechanics import audit_graph, audit_seeded_graph, closure
 
 STRATA=tuple((h,d) for h,mx in zip(range(4,8),(1,2,3,4)) for d in range(1,mx+1))
 
@@ -112,6 +112,7 @@ def audit_inputs(root: Path):
                 if m is None or m["split"] != split or m["index"] != i or m["program_seed"] != ps:
                     raise ValueError("metadata provenance mismatch")
                 audit_graph(g, m, program)
+                audit_seeded_graph(g,m,program,int(se['data_seed']))
                 if gid in seen[split]: raise ValueError("duplicate graph ID within split")
                 seen[split].add(gid)
             detail.append({"program_seed": ps, "split": split, "clusters": len(inp), "status": "PASS"})

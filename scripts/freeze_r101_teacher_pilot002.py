@@ -17,6 +17,7 @@ FILES=(
  'research/R101_TEACHER_DEPTH_PILOT_002_AMENDMENT_007.md',
  'research/R101_TEACHER_DEPTH_PILOT_002_AMENDMENT_008.md',
  'research/R101_TEACHER_DEPTH_PILOT_002_AMENDMENT_009.md',
+ 'research/R101_TEACHER_DEPTH_PILOT_002_AMENDMENT_010.md',
  'research/R101_TEACHER_DEPTH_PILOT_002_EXECUTION.md',
  'experiments/r101_teacher_pilot002/__init__.py',
  'experiments/r101_teacher_pilot002/mechanics.py',

@@ -7,16 +7,19 @@ import numpy as np
 import torch
 from experiments.r101_teacher_pilot002.mechanics import STRATA, build_graph, closure_depth, make_program, probe_graph
 from experiments.r101_teacher_pilot002.model import QueryRelationalTeacher, collate
-from scripts.audit_r101_teacher_pilot002_mechanics import audit_graph
+from scripts.audit_r101_teacher_pilot002_mechanics import audit_graph, audit_seeded_graph
 
 
 def schema_smoke():
     rows = []
+    data_seeds={404:40401,505:50501,606:60601}
     for seed in (404, 505, 606):
         program = make_program(seed)
         rules = {tuple(map(int, r["body"])): int(r["head"]) for r in program["rules"]}
-        graph, meta = build_graph(program, np.random.Generator(np.random.PCG64(seed + 17000)))
+        graph_seed=data_seeds[seed]
+        graph, meta = build_graph(program, np.random.Generator(np.random.PCG64(graph_seed)))
         audit_graph(graph, meta, program)
+        audit_seeded_graph(graph,meta,program,graph_seed)
         depths = closure_depth(graph["edges"], rules)
         for head, depth in STRATA:
             src, dst = meta["endpoints"][f"{head}:{depth}"]
@@ -24,8 +27,10 @@ def schema_smoke():
         probe_cases = 0
         for a in range(8):
             for b in range(8):
-                probe, (src, dst), probe_meta = probe_graph(program, (a, b), seed * 10000 + a * 8 + b)
+                probe_seed=700000+1000*seed+8*a+b
+                probe, (src, dst), probe_meta = probe_graph(program, (a, b), probe_seed)
                 audit_graph(probe, probe_meta, program, probe=True)
+                audit_seeded_graph(probe,probe_meta,program,probe_seed,probe_pair=(a,b))
                 got = closure_depth(probe["edges"], rules)
                 expected_head = next((int(r["head"]) for r in program["rules"]
                                       if tuple(map(int, r["body"])) == (a, b)), None)

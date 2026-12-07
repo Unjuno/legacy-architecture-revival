@@ -120,15 +120,22 @@ def probe_graph(program: dict, pair: tuple[int, int], seed: int):
     """Probe uses the exact fixed D0-depth1 replacement from Amendment 002."""
     rng = np.random.Generator(np.random.PCG64(seed))
     graph, meta = build_graph(program, rng, omit_d0_depth1=True, probe_pair=pair)
-    # Recover the fixed three-node probe path from audit metadata and validate its edges.
+    # Recover the seeded permutation order from the temporary probe path. Sorting
+    # node IDs here would change Amendment 005's frozen draw-to-path mapping.
     edges = [tuple(e) for e in graph["edges"]]
     filler = set().union(*(set(map(tuple, v)) for k, v in meta["components"].items()))
-    # Build a stable middle node from the probe component's unique two-edge path.
     old_probe = [e for e in edges if e[0] in meta["witness_nodes"] and e not in filler]
-    probe_nodes = sorted(set(meta["witness_nodes"]) - set(n for es in meta["components"].values() for e in es for n in (e[0], e[2])))
-    if len(old_probe) != 2 or len(probe_nodes) != 3:
+    if len(old_probe) != 2:
         raise RuntimeError("probe component audit setup failed")
-    x, y, z = probe_nodes
+    destinations={e[2] for e in old_probe}
+    starts={e[0] for e in old_probe}-destinations
+    if len(starts)!=1:raise RuntimeError('probe path start is ambiguous')
+    x=next(iter(starts));first=[e for e in old_probe if e[0]==x]
+    if len(first)!=1:raise RuntimeError('probe path first edge is ambiguous')
+    y=first[0][2];second=[e for e in old_probe if e[0]==y]
+    if len(second)!=1:raise RuntimeError('probe path second edge is ambiguous')
+    z=second[0][2]
+    if len({x,y,z})!=3:raise RuntimeError('probe path nodes are not distinct')
     edges = [e for e in edges if e not in old_probe]
     edges.extend([(x, int(pair[0]), y), (y, int(pair[1]), z)])
     if len(edges) != 46 or len(set(edges)) != 46:

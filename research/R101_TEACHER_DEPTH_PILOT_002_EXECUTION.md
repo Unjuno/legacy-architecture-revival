@@ -6,7 +6,7 @@ From the repository root, after review is complete and the review attestation JS
 
 ```bash
 export PYTHONPATH=.
-DATA_ROOT=results/r101_teacher_depth_pilot_20261207_attempt014
+DATA_ROOT=results/r101_teacher_depth_pilot_20261207_attempt015
 
 # Freeze only a committed, clean source tree. The manifest is written outside Git.
 python scripts/freeze_r101_teacher_pilot002.py \
