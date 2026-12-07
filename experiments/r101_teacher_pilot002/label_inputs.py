@@ -20,6 +20,33 @@ def sha256(path):
     return h.hexdigest()
 
 
+def label_graph(graph, metadata, program, rng):
+    """Build one graph's requests, targets and strata using the production label path."""
+    graph_id=graph['graph_id']
+    rules={tuple(map(int,r['body'])):int(r['head']) for r in program['rules']}
+    closure=closure_depth(graph['edges'],rules)
+    queries=[];target_rows=[];depth_rows=[];used_negative={h:set() for h in range(4,8)}
+    for head,depth in STRATA:
+        src,dst=map(int,metadata['endpoints'][f'{head}:{depth}'])
+        negative_domain=[(s,t) for s in range(64) for t in range(64)
+                         if s!=t and (s,head,t) not in closure and (s,t) not in used_negative[head]]
+        if not negative_domain:
+            raise RuntimeError(f'task infeasible at {graph_id} head={head} depth={depth}')
+        neg=negative_domain[int(rng.integers(0,len(negative_domain)))]
+        used_negative[head].add(neg)
+        queries.extend([{'source':src,'relation':head,'target':dst,'positive':True,'stratum':[head,depth]},
+                        {'source':neg[0],'relation':head,'target':neg[1],'positive':False,'stratum':[head,depth]}])
+    rng.shuffle(queries)
+    for qi,q in enumerate(queries):
+        qid=f'q{qi:02d}'
+        target_rows.append({'query_id':qid,'answer':bool(q.pop('positive'))})
+        depth_rows.append({'query_id':qid,'stratum':q.pop('stratum')})
+        queries[qi]={'query_id':qid,**q}
+    return ({'graph_id':graph_id,'nodes':64,'edges':graph['edges'],'queries':queries},
+            {'graph_id':graph_id,'targets':target_rows},
+            {'graph_id':graph_id,'strata':depth_rows})
+
+
 def label(root: Path, audit_report: Path):
     verify_frozen_source(root, require_head=True)
     report = json.loads(audit_report.read_text())
@@ -35,7 +62,6 @@ def label(root: Path, audit_report: Path):
     for prog in manifest["programs"]:
         ppath = root / prog["path"]
         program = json.loads(ppath.read_text())
-        rules = {tuple(map(int, r["body"])): int(r["head"]) for r in program["rules"]}
         pseed = int(prog["seed"])
         for split in ("fit", "development"):
             entry = next(x for x in manifest["splits"]
@@ -45,32 +71,8 @@ def label(root: Path, audit_report: Path):
             input_rows = list(read_jsonl(root / entry["inputs"]))
             metadata = {x["graph_id"]: x for x in read_jsonl(root / entry["audit"])}
             for graph in input_rows:
-                closure = closure_depth(graph["edges"], rules)
-                queries, target_rows, depth_rows = [], [], []
-                used_negative = {h: set() for h in range(4, 8)}
-                for head, depth in STRATA:
-                    src, dst = map(int, metadata[graph["graph_id"]]["endpoints"][f"{head}:{depth}"])
-                    negative_domain = [(s, t) for s in range(64) for t in range(64)
-                                       if s != t and (s, head, t) not in closure
-                                       and (s, t) not in used_negative[head]]
-                    if not negative_domain:
-                        raise RuntimeError(f"task infeasible at {graph['graph_id']} head={head} depth={depth}")
-                    neg = negative_domain[int(rng.integers(0, len(negative_domain)))]
-                    used_negative[head].add(neg)
-                    queries.extend([{"source": src, "relation": head, "target": dst, "positive": True,
-                                     "stratum": [head, depth]},
-                                    {"source": neg[0], "relation": head, "target": neg[1], "positive": False,
-                                     "stratum": [head, depth]}])
-                rng.shuffle(queries)
-                for qi, q in enumerate(queries):
-                    qid = f"q{qi:02d}"
-                    target_rows.append({"query_id": qid, "answer": bool(q.pop("positive"))})
-                    depth_rows.append({"query_id": qid, "stratum": q.pop("stratum")})
-                    queries[qi] = {"query_id": qid, **q}
-                requests.append({"graph_id": graph["graph_id"], "nodes": 64,
-                                 "edges": graph["edges"], "queries": queries})
-                targets.append({"graph_id": graph["graph_id"], "targets": target_rows})
-                audit_rows.append({"graph_id": graph["graph_id"], "strata": depth_rows})
+                request,target_row,audit_row=label_graph(graph,metadata[graph['graph_id']],program,rng)
+                requests.append(request);targets.append(target_row);audit_rows.append(audit_row)
             pdir = root / f"program_{pseed}"
             out_paths = {}
             for key, values in (("requests", requests), ("targets", targets), ("query_audit", audit_rows)):
