@@ -1,0 +1,75 @@
+{
+  "cost_fixture": {
+    "batch_theories": 16,
+    "edge_count_per_graph": 60,
+    "last_loss": 1.5004851818084717,
+    "maxrss_kib": 370480,
+    "node_count": 16,
+    "projection_18_900_steps_hours": 0.4174675843807199,
+    "queries_per_optimizer_step": 512,
+    "queries_per_theory": 32,
+    "seconds": 3.9758817560068564,
+    "seconds_per_step": 0.07951763512013713,
+    "status": "MECHANICS_ONLY_NO_STUDY_DATA",
+    "steps": 50,
+    "warmup_steps": 5
+  },
+  "environment": {
+    "cuda": false,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "threads": 1,
+    "torch": "2.6.0+cpu"
+  },
+  "fixture_contract": "No R84 rows read; no R85 fit/dev/confirmation examples generated; synthetic labels in cost path are only load-shaping placeholders.",
+  "hand_authored_cases": [
+    {
+      "expected": 1,
+      "id": "reachable_depth1",
+      "initial_prediction": 1
+    },
+    {
+      "expected": 1,
+      "id": "reachable_depth4",
+      "initial_prediction": 1
+    },
+    {
+      "expected": 1,
+      "id": "reachable_depth8",
+      "initial_prediction": 1
+    },
+    {
+      "expected": 0,
+      "id": "unreachable",
+      "initial_prediction": 1
+    }
+  ],
+  "parameter_count": 87169,
+  "permutation_equivariance_max_abs_logit_error": 0.0,
+  "permutation_equivariance_rows": [
+    {
+      "absolute_difference": 0.0,
+      "id": "reachable_depth1",
+      "logit_original": 0.01039067655801773,
+      "logit_permuted": 0.01039067655801773
+    },
+    {
+      "absolute_difference": 0.0,
+      "id": "reachable_depth4",
+      "logit_original": 0.0025079119950532913,
+      "logit_permuted": 0.0025079119950532913
+    },
+    {
+      "absolute_difference": 0.0,
+      "id": "reachable_depth8",
+      "logit_original": 0.004787776619195938,
+      "logit_permuted": 0.004787776619195938
+    },
+    {
+      "absolute_difference": 0.0,
+      "id": "unreachable",
+      "logit_original": 0.012911353260278702,
+      "logit_permuted": 0.012911353260278702
+    }
+  ]
+}
