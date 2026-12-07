@@ -32,3 +32,9 @@ The two R102 verifier commands are resource-intensive on this host. This archive
 ## Hypothesis status
 
 This audit changes none of the scientific decisions: R102 is a frozen candidate-screen failure with confirmation `NOT_RUN`; R101 pilot 002 remains pre-data pending independent exact-source review; H1/H2/H3 overall remain unresolved; the overall research goal remains **ACTIVE**.
+
+## Reproduced HDC and R80 archived audits
+
+The three R0 HDC verifier commands were rerun: both archives pass 21 method/seed rows and 9,450 predictions, and their exact comparison matches all rows/predictions. In the reproduced fixed split, distilled MLP is 97.78% at 7.19 µs/example; distilled MLP+HDC is 96.07% at 16.31 µs/example. Latency is from the saved reproduction, not a new benchmark. This is evidence against assuming the HDC head is always the efficient distilled serving route.
+
+R80's saved-prediction replay was rerun in the pinned Python 3.12/ProbLog environment. It again matches 1,122 rows and 372 QEs; the generated report is byte-identical to the archived independent replay (SHA-256 `f6b2db002b4a0699eafe03502a2caacda039bc2621a0537307b966e167b7637b`). Confirmation and official test remain unscored. The new report and concise verifier stdout are preserved alongside this audit.

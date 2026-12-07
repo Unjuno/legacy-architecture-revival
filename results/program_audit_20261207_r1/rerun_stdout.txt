@@ -1,0 +1,4 @@
+R0 HDC historical verifier: PASS, 21 rows, 9,450 predictions.
+R0 HDC reproduced-run verifier: PASS, 21 rows, 9,450 predictions.
+R0 historical/reproduction comparator: exact match for all 21 method/seed rows and 9,450 clean predictions.
+R80 independent ProbLog replay: status INDEPENDENT_PROBLOG_REPLAY_MATCH; 1,122 predictions; 372 QEs; exact saved gate and gold oracle. New report byte-identical to results/r80_independent_replay_20261207_r1/verification.json (SHA-256 f6b2db002b4a0699eafe03502a2caacda039bc2621a0537307b966e167b7637b).
