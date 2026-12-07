@@ -1,29 +1,29 @@
 {
-  "scope": "documentation-only candidate audit; no corpus payload accessed",
+  "scope": "documentation and split-index metadata only; excludes corpus examples and labels",
   "files": {
     "README.md": {
-      "sha256": "89098f64a4d54d4b3749ab9db80b77f7a0ebf0ce07a10b85e5fd4f7903e77000",
-      "bytes": 102218
+      "sha256": "7f70d1a2f1be52e8453e3d54b3de9809a03f6c00ce9d031401f4786cb6e251df",
+      "bytes": 102192
     },
     "research/R99_GEOQUERY_CHILL_CANDIDATE_AUDIT.md": {
-      "sha256": "cfd053ce1c5aaf4fdf34c6b82e6cb4bd42a9a075614651587ca2412212d42084",
-      "bytes": 16228
+      "sha256": "9dbb022f66423a9e21b2a416ec4ac442c01267928f714d128b23207096787abb",
+      "bytes": 17292
     },
     "results/geoquery_chill_candidate_audit_20261207_r1/README.md": {
-      "sha256": "9d3b911c57a220e5b92e26253f031b0b2489d877a166b3a6a94caa5c040014c7",
-      "bytes": 6521
+      "sha256": "677be9c311f1056735e50e3c61e1298ddd89a655186f73ccee463dd62dddb486",
+      "bytes": 6092
     },
     "results/geoquery_chill_candidate_audit_20261207_r1/source_metadata.json": {
-      "sha256": "c855db8e155376d8c08993b9e338cf9f87c97169054b92037c0f23f22884260d",
-      "bytes": 8168
+      "sha256": "7ee624d57f489118b255b950f3be318596b1085a3d1575052f2f0739d9cb11cf",
+      "bytes": 12165
+    },
+    "results/geoquery_chill_candidate_audit_20261207_r1/environment.json": {
+      "sha256": "b66b094fd4251cab3dc035b5f4121e72028b164d966adffe7d8417cd6090015e",
+      "bytes": 483
     },
     "results/geoquery_chill_candidate_audit_20261207_r1/source_manifest.json": {
       "sha256": "SELF_HASH_RECORDED_IN_SHA256SUMS",
-      "bytes": 1298
-    },
-    "results/geoquery_chill_candidate_audit_20261207_r1/environment.json": {
-      "sha256": "f705e30af12dc41108b6290f4631ba938016b152a708cf5589065834f9c023af",
-      "bytes": 426
+      "bytes": null
     }
   }
 }

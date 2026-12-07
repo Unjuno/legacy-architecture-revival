@@ -31,7 +31,7 @@
       "bytes": 11358,
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
-    "acl_geoquery_split_tree": {
+    "csl_geoquery_split_tree": {
       "url": "https://api.github.com/repos/google-research/language/git/trees/bcc90d312aa355f507ed128e39b7f6ea4b709537?recursive=1",
       "pinned_commit": "bcc90d312aa355f507ed128e39b7f6ea4b709537",
       "tree_truncated": false,
@@ -81,7 +81,7 @@
       ],
       "note": "Pinned CSL split JSON blobs were fetched and parsed for keys, counts, disjointness, and union size. They contain example indices only; raw index lists were not retained. This is metadata, not example/label access."
     },
-    "acl_geoquery_split_manifest_audit": {
+    "csl_geoquery_split_manifest_audit": {
       "pinned_commit": "bcc90d312aa355f507ed128e39b7f6ea4b709537",
       "directory": "language/compgen/csl/tasks/geoquery/splits/",
       "manifests": {
@@ -93,7 +93,7 @@
         "tmcd_2.json": {"bytes": 7861, "sha256": "d334725fce0c014551fe47d8d708f266bd6987279f30c99b1ca336413a863b27", "split_counts": {"train": 440, "dev": 110, "test": 330}, "pairwise_overlap": 0, "union_size": 880},
         "tmcd_3.json": {"bytes": 7861, "sha256": "49793305f646a1cd9993f65e91cdd53292219d4e3285dc6db598093a4049bec6", "split_counts": {"train": 440, "dev": 110, "test": 330}, "pairwise_overlap": 0, "union_size": 880}
       },
-      "note": "Each manifest has train/dev/test; counts sum to 880 with pairwise disjoint indices and union size 880. This does not resolve the ACL paper's train/test-only 440/440 and 441/439 descriptions; see research addendum."
+      "note": "These files are under the separate CSL subtree; do not use them as the ACL 2021 NQG paper splits. They contain three-way metadata partitions. A prior audit incorrectly associated these with ACL 2021 and is corrected in the research memo addendum."
     },
     "acl_geoquery_splitter": {
       "url": "https://raw.githubusercontent.com/google-research/language/bcc90d312aa355f507ed128e39b7f6ea4b709537/language/compgen/nqg/tasks/split_dataset.py",
@@ -102,6 +102,45 @@
       "bytes": 1863,
       "sha256": "18be9e42bf1aafc5b03b6acbe8590060077e9c5ab42b03e9541506fcf1e37c26",
       "note": "Code writes a separate TSV for each split key; no corpus input was supplied or processed."
+    },
+    "acl2021_nqg_geoquery_split_manifests": {
+      "pinned_commit": "bcc90d312aa355f507ed128e39b7f6ea4b709537",
+      "directory": "language/compgen/nqg/tasks/geoquery/splits/",
+      "manifests": {
+        "standard.json": {"bytes": 7846, "sha256": "e05d48357694bfa7ce9b9257cc05aa413dc843b483af8b1a462f30cbebe8fbc8", "split_counts": {"train": 600, "test": 280}, "pairwise_overlap": 0, "union_size": 880},
+        "length_1.json": {"bytes": 7846, "sha256": "7908c912927f20f692c3edb102d6bc944652d0345a2f51682f3b7ed703973be4", "split_counts": {"train": 440, "test": 440}, "pairwise_overlap": 0, "union_size": 880},
+        "template_1.json": {"bytes": 7846, "sha256": "7549bcc721ac8102de5a513baab5d3d4f438033a552328ddfe7c0284929ab9e0", "split_counts": {"train": 441, "test": 439}, "pairwise_overlap": 0, "union_size": 880},
+        "tmcd_1.json": {"bytes": 7846, "sha256": "49f83b36d7b9c468b3a98c52356e9d8b337d40c420e982e1e1db40abedea7a9e", "split_counts": {"train": 440, "test": 440}, "pairwise_overlap": 0, "union_size": 880}
+      },
+      "note": "These NQG manifests match the ACL 2021 paper's reported compositional train/test counts exactly. The NQG README links to the ACL 2021 paper and says these are the paper splits. Standard is 600/280; Appendix B.1 describes a separate random 500/100 train/validation partition for T5 tuning. IDs only; no corpus rows/labels accessed."
+    },
+    "acl_geoquery_configs": {
+      "pinned_commit": "bcc90d312aa355f507ed128e39b7f6ea4b709537",
+      "model_config": {"path": "language/compgen/csl/tasks/geoquery/model_config.json", "bytes": 286, "sha256": "dc2401550abb1908402e18905037f04cf513bc6c5a36d3672395ffe2aacb15df"},
+      "induction_config": {"path": "language/compgen/csl/tasks/geoquery/induction_config.json", "bytes": 278, "sha256": "9220d8ed28173919e306a6b193af3fae3cc23d436e28dbecc3d51fd62a8d25dd"},
+      "augment_config": {"path": "language/compgen/csl/tasks/geoquery/augment_config.json", "bytes": 131, "sha256": "e86f592a06d8bdaf9a49bc400b8c419eb9014388af3bd12d26d9173308b45688"},
+      "note": "Pinned task configs were read and hashed. They specify model/induction/augmentation parameters but do not explain split-ID handling or dev evaluation."
+    },
+    "acl_geoquery_split_history": {
+      "api_url": "https://api.github.com/repos/google-research/language/commits?path=language/compgen/csl/tasks/geoquery/splits/length.json&per_page=100",
+      "observed_commits": [{"sha": "bcc90d312aa355f507ed128e39b7f6ea4b709537", "date": "2022-03-16T21:41:17Z", "message": "Initial release of code for CSL paper."}],
+      "note": "Public path history exposes only the initial paper-code release; no preceding split-generation commits or rationale were available in this path history."
+    },
+    "acl_csl_readme": {
+      "url": "https://raw.githubusercontent.com/google-research/language/bcc90d312aa355f507ed128e39b7f6ea4b709537/language/compgen/csl/README.md",
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 4294,
+      "sha256": "25c8daf0ddcb45b33e0740e535369396fb9e117ecb3dbc9ff19542ed8088cc02",
+      "note": "The CSL subtree README identifies a separate paper, 'Improving Compositional Generalization with Latent Structure and Data Augmentation.' Its split files are not the ACL 2021 NQG paper manifests."
+    },
+    "acl_paper_split_tuning_appendix": {
+      "url": "https://aclanthology.org/2021.acl-long.75.pdf",
+      "final_url": "https://aclanthology.org/2021.acl-long.75.pdf",
+      "content_type": "application/pdf",
+      "bytes": 501674,
+      "sha256": "479d835b2aeab2a8ae268a9760883aba984d5c8e185595d952af1a867ca06f54",
+      "reviewed_pages": "§5.1 pp. 925-926; Appendix B.1 (PDF page 13 / printed p. 936)",
+      "findings": "Paper reports compositional split train/test counts totaling 880 and describes T5 tuning on a random standard split of 500 train/100 validation. Reviewed appendix does not explain dev partition usage for length/template/TMCD splits."
     },
     "acl_geoquery_wasp_page": {
       "url": "https://www.cs.utexas.edu/~ml/wasp/geo-funql.html",
