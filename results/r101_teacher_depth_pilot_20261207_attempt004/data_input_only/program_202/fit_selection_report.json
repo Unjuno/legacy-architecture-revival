@@ -1,0 +1,25 @@
+{
+  "by_depth": {
+    "1": {
+      "negative": 1200,
+      "positive": 1200
+    },
+    "2": {
+      "negative": 1200,
+      "positive": 1200
+    },
+    "3": {
+      "negative": 1200,
+      "positive": 1200
+    },
+    "4": {
+      "negative": 1200,
+      "positive": 1200
+    }
+  },
+  "graph_clusters": 1200,
+  "negative_queries": 4800,
+  "positive_queries": 4800,
+  "program_seed": 202,
+  "split": "fit"
+}
