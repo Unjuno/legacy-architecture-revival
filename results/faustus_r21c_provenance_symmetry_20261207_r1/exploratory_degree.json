@@ -1,0 +1,124 @@
+{
+  "by_degree": [
+    {
+      "Mpath_over_M0": {
+        "bootstrap_draws": 20000,
+        "bootstrap_seed": 20261309,
+        "mean_ratio": 1.0036503405299841,
+        "seed_cluster_ci95": [
+          0.9902151983227342,
+          1.0188597831581905
+        ],
+        "seed_clusters": 10
+      },
+      "Q0_over_M0": {
+        "bootstrap_draws": 20000,
+        "bootstrap_seed": 20261209,
+        "mean_ratio": 1.2410552456427295,
+        "seed_cluster_ci95": [
+          1.2227645513745833,
+          1.2599040949378548
+        ],
+        "seed_clusters": 10
+      },
+      "Q0_over_Mpath_secondary_post_hoc": {
+        "bootstrap_draws": 20000,
+        "bootstrap_seed": 20261409,
+        "mean_ratio": 1.2373315965378644,
+        "seed_cluster_ci95": [
+          1.2140075002727848,
+          1.2572800915258457
+        ],
+        "seed_clusters": 10
+      },
+      "degree": 2,
+      "graphs": 20,
+      "mean_graph_median_ms": {
+        "M0": 2.0980525,
+        "Mpath": 2.1058203250000003,
+        "Q0": 2.590720475
+      }
+    },
+    {
+      "Mpath_over_M0": {
+        "bootstrap_draws": 20000,
+        "bootstrap_seed": 20261315,
+        "mean_ratio": 1.0914193784581854,
+        "seed_cluster_ci95": [
+          1.0646055091185753,
+          1.115981152358214
+        ],
+        "seed_clusters": 10
+      },
+      "Q0_over_M0": {
+        "bootstrap_draws": 20000,
+        "bootstrap_seed": 20261215,
+        "mean_ratio": 1.0721458578934435,
+        "seed_cluster_ci95": [
+          1.0428591835794538,
+          1.0975622823612623
+        ],
+        "seed_clusters": 10
+      },
+      "Q0_over_Mpath_secondary_post_hoc": {
+        "bootstrap_draws": 20000,
+        "bootstrap_seed": 20261415,
+        "mean_ratio": 0.9840158441181215,
+        "seed_cluster_ci95": [
+          0.9617756513155433,
+          1.0064723898405874
+        ],
+        "seed_clusters": 10
+      },
+      "degree": 8,
+      "graphs": 20,
+      "mean_graph_median_ms": {
+        "M0": 103.58046675,
+        "Mpath": 114.366538375,
+        "Q0": 110.694469425
+      }
+    },
+    {
+      "Mpath_over_M0": {
+        "bootstrap_draws": 20000,
+        "bootstrap_seed": 20261339,
+        "mean_ratio": 1.2115801461079512,
+        "seed_cluster_ci95": [
+          1.1956143211333272,
+          1.2301254323020772
+        ],
+        "seed_clusters": 10
+      },
+      "Q0_over_M0": {
+        "bootstrap_draws": 20000,
+        "bootstrap_seed": 20261239,
+        "mean_ratio": 1.1017039148932821,
+        "seed_cluster_ci95": [
+          1.090197136751503,
+          1.113683177619873
+        ],
+        "seed_clusters": 10
+      },
+      "Q0_over_Mpath_secondary_post_hoc": {
+        "bootstrap_draws": 20000,
+        "bootstrap_seed": 20261439,
+        "mean_ratio": 0.911416029432997,
+        "seed_cluster_ci95": [
+          0.9023162834009258,
+          0.9214886715794796
+        ],
+        "seed_clusters": 10
+      },
+      "degree": 32,
+      "graphs": 20,
+      "mean_graph_median_ms": {
+        "M0": 1114.632460875,
+        "Mpath": 1386.096405275,
+        "Q0": 1222.05074315
+      }
+    }
+  ],
+  "note": "Degree-stratum summaries were not registered as separate decision criteria; overall R21c decisions remain in summary.json.",
+  "source": "metrics.json",
+  "status": "EXPLORATORY_POST_HOC"
+}

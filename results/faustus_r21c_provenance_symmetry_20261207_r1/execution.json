@@ -1,0 +1,23 @@
+{
+  "command": "python experiments/faustus_r21c/run.py run --out results/faustus_r21c_provenance_symmetry_20261207_r1",
+  "exit_status": 0,
+  "result": "completed all 60 conditions",
+  "protocol_commit": "5c00277",
+  "implementation_commit": "2f67fe2",
+  "independent_verification": "PASS: 60/60, zero errors",
+  "analysis_command": "python scripts/analyze_faustus_r21c.py results/faustus_r21c_provenance_symmetry_20261207_r1",
+  "full_timing_rerun_during_archiving": false,
+  "posthoc_summary_crosscheck_history": [
+    {
+      "attempt": "001",
+      "status": "FAIL_CHECK_ONLY",
+      "cause": "An ad hoc bootstrap audit selected CI order statistic index 499 instead of the frozen runner's nearest-index rounding (index 500 for the 2.5th percentile of 20,000 draws). The mean estimate and experiment outputs were unchanged.",
+      "impact": "No effect on measurements, decisions, or independent output verification."
+    },
+    {
+      "attempt": "002",
+      "status": "PASS",
+      "cause": "Recomputed both registered ratios and 20,000-draw cluster CIs using the runner's exact nearest-index percentile rule; matches summary.json exactly."
+    }
+  ]
+}

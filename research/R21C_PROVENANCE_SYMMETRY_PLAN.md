@@ -1,6 +1,6 @@
 # R21c: symmetric path-provenance cost comparison
 
-Status: **PREREGISTERED; MECHANICS_FIXTURE_PASS; FULL_COMPARISON_NOT_RUN.** Protocol commit `5c00277` predates the R21c runner and all R21c fixture generation. The 3-graph mechanics archive independently verifies exact output parity. Commit/freeze the runner and verifier before generating the 60 full-comparison inputs or timing routes.
+Status: **COMPLETED — PASS_NARROW_OUTPUT_EQUIVALENCE; PATH-FREE M0 LATENCY ADVANTAGE ON THE REGISTERED SYNTHETIC GRID.** Protocol commit `5c00277` predates the R21c runner and all R21c fixture/full-input generation. The runner/verifier commit `2f67fe2` predates the full inputs and timing. See the [full report](../results/faustus_r21c_provenance_symmetry_20261207_r1/README.md). This is not H1/H2/H3 or historical-cause evidence.
 
 ## Motivation and scope
 
