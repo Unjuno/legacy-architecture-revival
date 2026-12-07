@@ -4,6 +4,7 @@
   "all_same_profile_hash": true,
   "cap_cpu_seconds": 14400,
   "classification": "data-free exploratory profile repeatability screen; not H1/H2/H3",
+  "cross_screen_comparison": "Not causal: screen 002 explicitly fixed model/NumPy seed, while screen 001 did not record an explicit model seed; CV differences cannot be attributed solely to timing-window length.",
   "decision": "PASS_STABLE_MICROPROFILE",
   "fits": 0,
   "labeler_parity": "PASS: label RNG replay matched 9 sequential in-memory graph fixtures",
