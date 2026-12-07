@@ -38,28 +38,30 @@
     {
       "id": "R98V2_SINGLE_REPAIR",
       "entities": {
-        "e": "frame_type", "r": "role_slot", "a": "individual",
-        "Bad": "type", "Good": "type", "Repair": "type", "BadParent": "type"
+        "ev": "event_instance", "e": "type", "r": "role_slot", "a": "individual",
+        "Bad": "type", "Good": "type", "Repair": "type"
       },
       "clauses": [
+        {"text": "Event ev is an instance of frame type e.", "edges": [["ev", "I", "e"]]},
         {"text": "Frame type e uses role slot r as its patient position.", "edges": [["e", "S", "r"]]},
         {"text": "Role slot r is currently filled by entity a.", "edges": [["r", "F", "a"]]},
         {"text": "Entity a is an instance of type Bad.", "edges": [["a", "I", "Bad"]]},
-        {"text": "Type Bad is a subtype of type BadParent.", "edges": [["Bad", "D", "BadParent"]]},
         {"text": "Role slot r permits only fillers of type Good.", "edges": [["r", "C", "Good"]]},
         {"text": "In this context, type Bad has the alternate view type Repair.", "edges": [["Bad", "V", "Repair"]]},
         {"text": "Type Repair is a subtype of type Good.", "edges": [["Repair", "D", "Good"]]}
       ],
       "disjointness": [["Bad", "Good"]],
-      "intended_check": "One explicit violation and one view whose target is compatible with the active slot constraint."
+      "mechanics": {"event": "ev", "filler": "a", "expected_decision": {"status": "ACCEPT", "views": ["Repair"]}},
+      "intended_check": "The event-instance I edge is required to reach the frame type before S reaches the slot; one explicit violation has one compatible repair."
     },
     {
       "id": "R98V2_MULTI_CONSTRAINT_NO_REPAIR",
       "entities": {
-        "e": "frame_type", "r": "role_slot", "a": "individual",
+        "ev": "event_instance", "e": "type", "r": "role_slot", "a": "individual",
         "Bad": "type", "Good": "type", "Other": "type"
       },
       "clauses": [
+        {"text": "Event ev is an instance of frame type e.", "edges": [["ev", "I", "e"]]},
         {"text": "Frame type e uses role slot r as its patient position.", "edges": [["e", "S", "r"]]},
         {"text": "Role slot r is currently filled by entity a.", "edges": [["r", "F", "a"]]},
         {"text": "Entity a is an instance of type Bad.", "edges": [["a", "I", "Bad"]]},
@@ -68,15 +70,17 @@
         {"text": "In this context, type Bad has the alternate view type Good.", "edges": [["Bad", "V", "Good"]]}
       ],
       "disjointness": [["Bad", "Good"]],
+      "mechanics": {"event": "ev", "filler": "a", "expected_decision": {"status": "NO_REPAIR", "views": []}},
       "intended_check": "Bad conflicts with one active constraint, but the view target Good is not declared a subtype of Other; it must not be accepted as a repair."
     },
     {
       "id": "R98V2_SPECIFIC_REPAIR",
       "entities": {
-        "e": "frame_type", "r": "role_slot", "a": "individual",
+        "ev": "event_instance", "e": "type", "r": "role_slot", "a": "individual",
         "Bad": "type", "Good": "type", "RepairOne": "type", "RepairTwo": "type"
       },
       "clauses": [
+        {"text": "Event ev is an instance of frame type e.", "edges": [["ev", "I", "e"]]},
         {"text": "Frame type e uses role slot r as its patient position.", "edges": [["e", "S", "r"]]},
         {"text": "Role slot r is currently filled by entity a.", "edges": [["r", "F", "a"]]},
         {"text": "Entity a is an instance of type Bad.", "edges": [["a", "I", "Bad"]]},
@@ -86,6 +90,7 @@
         {"text": "RepairTwo is a subtype of RepairOne.", "edges": [["RepairTwo", "D", "RepairOne"]]}
       ],
       "disjointness": [["Bad", "Good"]],
+      "mechanics": {"event": "ev", "filler": "a", "expected_decision": {"status": "ACCEPT", "views": ["RepairTwo"]}},
       "intended_check": "Both view targets repair the conflict; RepairTwo is uniquely more specific by the explicit D chain."
     }
   ],
