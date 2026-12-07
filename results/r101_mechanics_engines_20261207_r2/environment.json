@@ -1,0 +1,11 @@
+{
+  "command": "python scripts/verify_r101_mechanics_engines_v2.py --output /tmp/r101_mechanics_verify_20261207_v2.json",
+  "date_utc": "2026-12-07",
+  "git_head_at_run": "9bceb216fea5864ff74f430c9322db8619d12e60",
+  "implementation": "CPython",
+  "network_or_external_compute": "not used",
+  "observed_wall_time_seconds": 25.8,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "runtime_dependencies": "Python standard library only"
+}
