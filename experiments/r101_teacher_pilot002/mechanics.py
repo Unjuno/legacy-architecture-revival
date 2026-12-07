@@ -120,8 +120,7 @@ def probe_graph(program: dict, pair: tuple[int, int], seed: int):
     """Probe uses the exact fixed D0-depth1 replacement from Amendment 002."""
     rng = np.random.Generator(np.random.PCG64(seed))
     graph, meta = build_graph(program, rng, omit_d0_depth1=True, probe_pair=pair)
-    nodes = meta["endpoints"]["probe"]
-    # Rewrite the random pair in the two-edge probe, preserving all node assignments.
+    # Recover the fixed three-node probe path from audit metadata and validate its edges.
     edges = [tuple(e) for e in graph["edges"]]
     filler = set().union(*(set(map(tuple, v)) for k, v in meta["components"].items()))
     # Build a stable middle node from the probe component's unique two-edge path.

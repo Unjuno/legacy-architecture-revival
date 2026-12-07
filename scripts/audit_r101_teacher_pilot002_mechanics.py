@@ -40,6 +40,8 @@ def audit_graph(graph, meta, program, *, probe=False):
     rules = {int(x["head"]): tuple(map(int, x["body"])) for x in program["rules"]}
     if set(rules) != set(range(4, 8)):
         raise AssertionError("rule heads are not D0..D3")
+    observed_meta_rules={int(h):tuple(map(int,b)) for h,b in meta.get('rules',{}).items()}
+    if observed_meta_rules!=rules:raise AssertionError('audit-sidecar rule table differs from program')
     component_edges = {k: {tuple(map(int, e)) for e in v}
                        for k, v in meta["components"].items()}
     all_witness = set().union(*component_edges.values()) if component_edges else set()
@@ -95,8 +97,32 @@ def audit_graph(graph, meta, program, *, probe=False):
     # Independently reconstruct proof depth per isolated planted component.
     for key, comp in component_edges.items():
         head, depth = map(int, key.split(":"))
+        left,right=rules[head]
+        if head==4 or depth==1:
+            expected_relations=[left,right]
+        else:
+            # Reconstruct relation order recursively from the registered rule table.
+            def relation_path(h,d):
+                l,r=rules[h]
+                if h==4 or d==1:return [l,r]
+                seq=relation_path(h-1,d-1)
+                return seq+[r] if l==h-1 else [l]+seq
+            expected_relations=relation_path(head,depth)
+        src,dst=map(int,meta['endpoints'][key]);
+        outgoing=defaultdict(list);indegree=defaultdict(int)
+        for s,r,t in comp:outgoing[s].append((r,t));indegree[t]+=1
+        walked=[];node=src;visited={src}
+        for _ in range(len(comp)):
+            choices=outgoing[node]
+            if len(choices)!=1:raise AssertionError(f'witness is not a single directed path: {key}')
+            rel,nxt=choices[0];walked.append(rel)
+            if nxt in visited:raise AssertionError(f'witness path cycles: {key}')
+            visited.add(nxt);node=nxt
+        if node!=dst or walked!=expected_relations or len(visited)!=depth+2:
+            raise AssertionError(f'witness relation path differs from registered proof: {key}')
+        if any(len(outgoing[n])>1 or indegree[n]>1 for n in component_nodes[key]):
+            raise AssertionError(f'witness branches instead of forming a path: {key}')
         facts = closure(comp, program)
-        src, dst = map(int, meta["endpoints"][key])
         if facts.get((src, head, dst)) != depth:
             raise AssertionError(f"isolated witness {key} has wrong shortest depth")
         all_facts = closure(edges, program)
