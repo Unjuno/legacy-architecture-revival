@@ -8,7 +8,16 @@
       "final_url": "https://www.cs.utexas.edu/~ml/nldata/geoquery.html",
       "content_type": "text/html",
       "bytes": 2191,
-      "sha256": "ea81ac29433bf7088ff2a8e90a1dfe387b2d6f6eed4c8301753a6338db8ee991"
+      "sha256": "ea81ac29433bf7088ff2a8e90a1dfe387b2d6f6eed4c8301753a6338db8ee991",
+      "license_scope_observation": "Page says 'This data is made available under GPL 2.0' and lists the official geobase, geoqueries880, geoqueries250, and geoquery Prolog-format files. It does not explicitly name the separately hosted WASP FunQL corpus.xml."
+    },
+    "ut_geoquery_demo_page": {
+      "url": "https://www.cs.utexas.edu/~ml/geo.html",
+      "final_url": "https://www.cs.utexas.edu/~ml/geo.html",
+      "content_type": "text/html",
+      "bytes": 4417,
+      "sha256": "d2ff6b203be9893c321a5d7a643c70e5587acfe897fc6ab5e88e643aeaf40d06",
+      "note": "Official page describes approximately 800 Prolog facts and 880 natural-language/formal-query pairs; CHILL used Prolog while other systems used an equivalent variable-free functional query language. No payload opened."
     },
     "ut_chill_software_page": {
       "url": "https://www.cs.utexas.edu/~ml/chill.html",
@@ -156,7 +165,7 @@
       "content_type": "text/html",
       "bytes": 31898,
       "sha256": "21cc28216914170ec0265b55826aad2e48ee761dd7049298691fcf4c03ffcba3",
-      "note": "Documents GeoQuery corpora as part of WASP distribution but provides no explicit data license in reviewed page."
+      "note": "Documents GeoQuery and RoboCup corpora included in the WASP distribution and says they were used in Kate et al. (2005) and Wong & Mooney (2006); describes XML corpora and multilingual GeoQuery examples. No explicit data license found on the reviewed page."
     },
     "ai_lab_chill_listing": {
       "url": "https://www.cs.utexas.edu/~ai-lab/?CHILL=",
