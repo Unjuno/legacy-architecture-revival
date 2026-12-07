@@ -28,7 +28,9 @@ def get_json(url: str):
 def github_repo(repo: str) -> dict:
     meta, headers = get_json(f"https://api.github.com/repos/{repo}")
     branch = meta["default_branch"]
-    tree, _ = get_json(f"https://api.github.com/repos/{repo}/git/trees/{branch}?recursive=1")
+    commit, _ = get_json(f"https://api.github.com/repos/{repo}/commits/{branch}")
+    commit_sha = commit["sha"]
+    tree, _ = get_json(f"https://api.github.com/repos/{repo}/git/trees/{commit_sha}?recursive=1")
     docs = {}
     for name in ("README.md", "LICENSE"):
         item = next((x for x in tree.get("tree", []) if x.get("path") == name), None)
@@ -43,6 +45,7 @@ def github_repo(repo: str) -> dict:
     return {
         "url": meta.get("html_url"),
         "default_branch": branch,
+        "commit_sha": commit_sha,
         "revision": meta.get("pushed_at"),
         "license_spdx": (meta.get("license") or {}).get("spdx_id"),
         "api_etag": headers.get("etag"),
@@ -76,6 +79,13 @@ def main() -> None:
     excerpt_html = terms_html[terms_start:terms_end] if terms_start >= 0 and terms_end > terms_start else ""
     tatoeba_excerpt = " ".join(unescape(re.sub(r"<[^>]+>", " ", excerpt_html)).split())
 
+    downloads_url = "https://tatoeba.org/en/downloads"
+    downloads_raw, downloads_headers = get(downloads_url)
+    downloads_html = downloads_raw.decode("utf-8", errors="replace")
+    downloads_text = " ".join(unescape(re.sub(r"<[^>]+>", " ", downloads_html)).split())
+    cc_start = downloads_text.find("These files are released under CC BY 2.0 FR")
+    downloads_excerpt = downloads_text[cc_start:cc_start + 500] if cc_start >= 0 else ""
+
     cdla_url = "https://cdla.dev/sharing-1-0/"
     cdla_raw, cdla_headers = get(cdla_url)
     cdla_html = cdla_raw.decode("utf-8", errors="replace")
@@ -106,6 +116,14 @@ def main() -> None:
             "sha256": hashlib.sha256(terms_raw).hexdigest(),
             "sections_6_2_to_6_6_text": tatoeba_excerpt,
             "implication": "default textual sentence license is CC BY 2.0 FR, but authors may set other compatible per-sentence licenses; each sentence's applicable license must be checked before use or redistribution",
+        },
+        "tatoeba_downloads": {
+            "url": downloads_url,
+            "etag": downloads_headers.get("etag"),
+            "sha256": hashlib.sha256(downloads_raw).hexdigest(),
+            "license_excerpt": downloads_excerpt,
+            "sentence_metadata_description": "official page describes detailed sentences as ID, language, text, username, date added, and date modified; it does not list per-sentence license in that export format. Individual sentence pages expose the selected license and contributor in their history.",
+            "implication": "Tatoeba states the exports are CC BY 2.0 FR, but the per-sentence license verification/attribution path for this subset still needs to be established",
         },
         "cdla_sharing_terms": {
             "url": cdla_url,

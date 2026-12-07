@@ -1,6 +1,6 @@
 # R89 candidate audit: Universal Proposition Bank Gold Vietnamese–Tatoeba
 
-Date: 2026-12-07. Status: **ADVANCE TO LICENSED CONTENT/PROVENANCE AND SPLIT PREFLIGHT ONLY; no corpus payload opened and no model run.** R88 parked FrameNet because current upstream terms were missing and third-party license declarations conflicted. This audit screens an alternate source whose repository has an explicit data license and a typed predicate/argument target.
+Date: 2026-12-07. Initial status at metadata audit: **ADVANCE TO LICENSED CONTENT/PROVENANCE AND SPLIT PREFLIGHT ONLY; no payload was opened at this stage and no model run.** The authorized, label-blind provenance preflight is now documented separately in [amendment 001](R89_UP_DATA_PROVENANCE_PREFLIGHT.md); it has opened only the licensed source file's text metadata and remains in progress. R88 parked FrameNet because current upstream terms were missing and third-party license declarations conflicted. This audit screens an alternate source whose repository has an explicit data license and a typed predicate/argument target.
 
 ## Candidate and primary sources
 

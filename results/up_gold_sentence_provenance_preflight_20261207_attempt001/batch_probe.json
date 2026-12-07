@@ -1,0 +1,33 @@
+{
+  "scope": "two-phrase Tatoeba OR-search API contract probe; no corpus labels; no sentence text retained",
+  "query_count": 1,
+  "targets": [
+    {
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 9007237,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "owner": "dotheduyet1999",
+          "is_unapproved": false,
+          "match_mode": "punctuation_normalized"
+        }
+      ]
+    },
+    {
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 8795610,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "owner": "dotheduyet1999",
+          "is_unapproved": false,
+          "match_mode": "punctuation_normalized"
+        }
+      ]
+    }
+  ],
+  "note": "The probe validated a batch API query shape only. It is exploratory and excluded from attempt 002 aggregate provenance counts."
+}
