@@ -2,16 +2,16 @@
   "scope": "documentation-only candidate audit; no corpus payload accessed",
   "files": {
     "README.md": {
-      "sha256": "369cb90e07d2274aa24b712cec1fde100469e7ef8996ea88538aeba8270e32c7",
-      "bytes": 101583
+      "sha256": "63ebfb472c39294207d97d22cf8ec170cb73806ccd488dcf9402347d42d526f7",
+      "bytes": 101748
     },
     "research/R99_GEOQUERY_CHILL_CANDIDATE_AUDIT.md": {
-      "sha256": "3f0834576023d91aaa969e9c1a8a069c4319440262bef4a1d96f83eb76641369",
-      "bytes": 10195
+      "sha256": "500cd3f84ce2f243976576696df8304f2d5595b123bfa3b4a471d74394034503",
+      "bytes": 11164
     },
     "results/geoquery_chill_candidate_audit_20261207_r1/README.md": {
-      "sha256": "a774b88c9fe602ba927e0eb77a7a0227cd7598585bc004f2b997bf8949320632",
-      "bytes": 2796
+      "sha256": "be2be9a08b103b570f8d42ae46cbbe6c6bd3ddb5da97233f67cb4527012c1156",
+      "bytes": 3484
     }
   }
 }
