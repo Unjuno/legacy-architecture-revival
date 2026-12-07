@@ -11,6 +11,7 @@ from experiments.r101_teacher_pilot.common import sha256_file
 
 FILES = (
     "research/R101_TEACHER_DEPTH_PILOT_PREREG_001.md",
+    "research/R101_TEACHER_DEPTH_PILOT_PREREG_001_AMENDMENT_001.md",
     "experiments/r101_teacher_pilot/__init__.py",
     "experiments/r101_teacher_pilot/common.py",
     "experiments/r101_teacher_pilot/generate_inputs.py",

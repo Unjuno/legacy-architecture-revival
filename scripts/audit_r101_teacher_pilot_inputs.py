@@ -170,15 +170,18 @@ def audit(root: Path):
                     raise ValueError(f"{gid}: wrong candidate-head set")
                 for head, pool in graph["candidate_pairs"].items():
                     pairs = [tuple(map(int, pair)) for pair in pool]
-                    if len(pairs) != 64 or len(set(pairs)) != 64:
-                        raise ValueError(f"{gid}: candidate pool must have 64 unique pairs")
+                    if len(pairs) != 32 * 31 or len(set(pairs)) != 32 * 31:
+                        raise ValueError(f"{gid}: candidate pool must cover every ordered non-self pair")
+                    expected_pairs = {(s, t) for s in range(32) for t in range(32) if s != t}
+                    if set(pairs) != expected_pairs:
+                        raise ValueError(f"{gid}: candidate pool is not the complete ordered pair domain")
                     if any(s == t or not (0 <= s < 32 and 0 <= t < 32) for s, t in pairs):
                         raise ValueError(f"{gid}: invalid candidate pair")
                 degree_count = collections.Counter(edge[1] for edge in edges)
                 if any(degree_count[relation] - witness_counts[relation] != 2 for relation in range(8)):
                     raise ValueError(f"{gid}: require exactly two distractor edges per relation")
             summary.append({"program_seed": pseed, "split": split, "graphs": len(graph_rows),
-                            "edges_per_graph": 21, "candidate_pairs_per_head": 64})
+                            "edges_per_graph": 21, "candidate_pairs_per_head": 32 * 31})
     if observed_graph_ids["fit"] & observed_graph_ids["development"]:
         raise ValueError("graph IDs cross fit/development")
     return {"status": "PASS", "errors": [], "summary": summary,

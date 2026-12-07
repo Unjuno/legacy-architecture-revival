@@ -60,9 +60,11 @@ def make_graph(program: dict, split: str, index: int, rng: np.random.Generator):
     all_pairs = [(s, t) for s in range(NODE_COUNT) for t in range(NODE_COUNT) if s != t]
     for head in DERIVED_RELATIONS:
         witness = tuple(map(int, witness_endpoints[head]))
+        # Keep the complete pair domain and randomize order, with the witness
+        # fixed first for auditability. No query labels are produced here.
         remaining = [pair for pair in all_pairs if pair != witness]
-        selected = rng.choice(len(remaining), size=CANDIDATE_PAIRS_PER_HEAD - 1, replace=False)
-        pairs = [list(witness)] + [list(remaining[int(i)]) for i in selected]
+        selected = [remaining[int(i)] for i in rng.permutation(len(remaining))]
+        pairs = [list(witness)] + [list(pair) for pair in selected]
         candidate_pairs[str(head)] = pairs
 
     graph_id = f"p{program['program_seed']}_{split}_{index:05d}"

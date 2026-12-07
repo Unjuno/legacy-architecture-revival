@@ -19,7 +19,9 @@ RELATIONS = tuple(range(8))
 NODE_COUNT = 32
 CLUSTERS_PER_SPLIT = 1200
 QUERIES_PER_CLUSTER = 8
-CANDIDATE_PAIRS_PER_HEAD = 64
+# Full finite ordered-pair domain ensures every attainable depth stratum can be
+# selected without silently dropping graph clusters due to candidate sampling.
+CANDIDATE_PAIRS_PER_HEAD = NODE_COUNT * (NODE_COUNT - 1)
 DEPTHS = (1, 2, 3, 4)
 
 

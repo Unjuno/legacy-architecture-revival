@@ -90,11 +90,11 @@ def schema_check():
             pass
         for head in range(4, 8):
             pool = [tuple(map(int, pair)) for pair in graph["candidate_pairs"][str(head)]]
-            if len(pool) != 64 or len(set(pool)) != 64 or pool[0] != endpoint_map[head]:
+            if len(pool) != 32 * 31 or len(set(pool)) != 32 * 31 or pool[0] != endpoint_map[head]:
                 raise ValueError(f"program {seed}: candidate-pool mechanics mismatch")
         report.append({"program_seed": seed, "witness_shortest_depths": observed,
                        "nodes": graph["nodes"], "edges": len(graph["edges"]),
-                       "candidate_pairs_per_head": 64})
+                       "candidate_pairs_per_head": 32 * 31})
     return report
 
 
