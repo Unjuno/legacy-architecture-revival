@@ -1,5 +1,9 @@
 # Research agenda
 
+## R1 graph-level marker parity audit (2026-12-07)
+
+A synthetic mechanics audit is registered to compare the partial nine-state DFA and Table 3 proposer against an independent regex-path graph search on 1,200 seeded cyclic/branching graphs. The existing verifier exhaustively checks path words through length seven but does not broadly sample graph topology. The preregistration freezes seeds, graph bounds, exact-set parity gate, and limits; generator/verifier are committed before graph generation. Status: **NOT_RUN**. No external dataset is used. This cannot establish source fidelity, semantics, efficiency, H1/H2/H3 or historical cause. See [plan](R1_MARKER_GRAPH_PARITY_AUDIT_PLAN.md).
+
 ## FAUSTUS agenda singleton View guard (2026-12-06)
 
 Review of the built-in partial agenda found a policy inconsistency: a singleton View Application bypassed the caller-supplied `rectifies_violation` precondition, while competing views enforced it. `evaluate_agenda` now rejects unmarked singleton views, and the existing wiring verifier covers unmarked/marked singleton controls plus a competing pair where the non-repairing candidate has higher specificity. The focused mechanics verifier passes. This is an implementation correction to the project's partial agenda, not a claim about full KODIAK semantics or historical failure. See the [archive](../results/faustus_agenda_singleton_view_guard_20261206_r1/README.md).
