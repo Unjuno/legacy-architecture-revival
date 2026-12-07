@@ -6,6 +6,8 @@ The program remains **ACTIVE; no overall completion claim**. R80's six-seed repl
 
 Cross-study interpretation is now captured in [PROGRAM_SYNTHESIS_20261207.md](PROGRAM_SYNTHESIS_20261207.md): positive H2/H3 evidence is confined to structured synthetic inputs, H1 is mixed, and the combined text-to-knowledge-to-answer efficiency target remains unmet. R75 remains gated on independent human semantic review; continue independent source/mechanics work while that gate is unresolved.
 
+The direct H3 follow-up has already been completed: R68 failed the 2× speed gate at Q=8 despite exact accuracy and lower table/RSS; R69 found the frozen speed gate passes at Q=128/256 but not Q=8/32 on known programs; R70 passed at Q=128/256 on three newly sampled programs. This sequence should not be repeated. The next distinct experiment remains H1 on raw text-to-structure (R75 or a newly audited rights-cleared candidate); R75 cannot generate until independent template review passes. See [R68](../results/r68_classical_mlp_h3_20261206_r1/REPORT.md), [R69](../results/r69_query_density_20261206_r1/REPORT.md), and [R70](../results/r70_new_program_20261206_r1/REPORT.md).
+
 R75's code/protocol static audit found the freeze and confirmation gates correctly precede model/data scoring, with no H1 decision defect identified. It also confirms R75 timing is descriptive component-sum accounting and cannot establish a speed advantage; the independent verifier does not replay OS latency/RSS. See [static audit](../results/r75_runner_static_audit_20261207_r1/README.md). No model/data run was performed.
 
 ## R99 GeoQuery / CHILL candidate audit (2026-12-07)
