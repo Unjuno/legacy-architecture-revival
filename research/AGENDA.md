@@ -2,7 +2,7 @@
 
 ## Current active objective (2026-12-07)
 
-The program remains **ACTIVE; no overall completion claim**. Recent candidate screens R90–R92 did not yield an eligible performance experiment. R93 GUM is the current conditional candidate, not a validated benchmark. Next execute its metadata-only document/source/license/split manifest and task-semantics feasibility gate; if either fails, continue source discovery and preserve the rejection. Once a candidate passes, preregister before payload access and run independent multi-seed H1/H2/H3 comparisons with full-path cost. Do not conflate candidate audits, mechanics fixtures or H1 with overall success.
+The program remains **ACTIVE; no overall completion claim**. R80's archived six-seed predictions were freshly replayed against ProbLog 2.3.0: all 1,122 rows/372 QEs, gold oracles and registered gate match. Its adequacy gate fails; confirmation is NOT_RUN. The verifier replay did not retrain neural models or measure efficiency. Next audit the explicit HDC reproduction backlog and existing HDC experimental artifacts, then advance to a valid FAUSTUS study. R93 GUM remains conditional protocol design only; pursue it only if a non-entailment discourse-graph task and document-level rights/split gates are defensible. Preregister any experiment before payload access. Do not conflate audits, mechanics checks, H1 or H3 narrow wins with overall success.
 
 ## R93 GUM RST/eRST candidate audit (2026-12-07)
 
