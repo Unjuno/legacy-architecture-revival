@@ -1,0 +1,20 @@
+{
+  "audit_date": "2026-12-07",
+  "status": "PASS_R30_INDEPENDENT_REPLAY",
+  "replay_scope": "full verifier rerun including encoder re-embedding; no new benchmark claim",
+  "episodes": 120,
+  "queries": 6000,
+  "unique_examples_reembedded": 6186,
+  "train_sha256": "8e9e58a05d559be773cbe18a8d4a16ba17e6d397663f9f05a056f894a94b92c1",
+  "validation_sha256": "76bb44c2485b6faed358a3ce040eadafcc8a8835245cd7e6afc1bef672d4a0bf",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "all_model_artifact_hashes_match": true,
+  "original_report_sha256": "7ead24f8f0f5ed2d9bce45d1639b03ee9a8ece60657bb095307bfdad69fab12f",
+  "fresh_report_sha256": "7ead24f8f0f5ed2d9bce45d1639b03ee9a8ece60657bb095307bfdad69fab12f",
+  "report_byte_identical": true,
+  "hidden_test_accessed": false,
+  "H1_decision": "PASS_PUBLIC_VALIDATION",
+  "H3_decision": "FAIL_NARROW_PUBLIC_VALIDATION",
+  "H2": "NOT_TESTED",
+  "historical_cause": "NOT_ESTABLISHED"
+}
