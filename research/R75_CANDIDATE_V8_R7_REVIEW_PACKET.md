@@ -29,6 +29,10 @@ The data-free validator reports 140/140 normalized-unique strings, zero old cue 
 
 Amendment 005 notes that `frame_f` is both an S-edge source and an I-edge source. A later primary-source audit found this combination consistent with Norvig's representation when `frame_f` denotes a specific event/frame instance: the article's `HAVING.1` representation has type `HAVING` and named slot fillers in one internal structure (§7, printed p. 588); Table 2's Filler path uses the corresponding `F^- S^- I D*` composition (printed p. 599). See [source audit](R75_FRAME_INSTANCE_SLOT_MEMBERSHIP_SOURCE_AUDIT.md). This author-side topology clarification does not review or approve the 140 English statements. Reviewers should still reject wording that treats `frame_f` as a class while assigning it instance membership, or otherwise leaves the role ambiguous. The independent 140-row human gate remains open; no benchmark examples or labels have been generated.
 
+## Supplemental per-form metadata worksheet
+
+The blank semantic workbook remains the primary record for entailment, edge direction, extra edges, naturalness, and revisions. An additive [trigger/tag worksheet](../results/r75_v8r7_trigger_tag_worksheet_20261207_r1/README.md) supplies separate blank cells for each form’s primary trigger phrase(s), voice, construction, negation, modifiers, reviewer role, date, and rationale. It is a reviewer aid only; label-level cue inventories and simple surface matches are shown as reference after the answer fields and are not adjudicated values. No review decision is prefilled, and the 140-item independent gate remains open.
+
 ## Review record
 
 Reviewer: ____________________  Affiliation/role: ____________________  Date: __________  Conflict statement: ____________________
