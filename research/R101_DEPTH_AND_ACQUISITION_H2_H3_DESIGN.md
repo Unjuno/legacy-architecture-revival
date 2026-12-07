@@ -16,6 +16,12 @@ R65, R67 and R70 provide reproducible positive evidence for compiling a teacher'
 
 Use fresh, independently sampled bounded rule programs with an explicit acyclic dependency graph and shortest-proof depths 1, 2, 3, and 4. Ensure each depth contains balanced positive and negative queries, branching alternatives, distractor relations, and at least two derivation shapes. Cap relation vocabulary, graph size, and closure so the exact oracle is tractable. Split by program seed, rule lineage, and entity cluster; program/table templates cannot cross train/development/confirmation. A separate verifier uses a graph algorithm distinct from the marker engine and checks all labels, shortest depths, and no-leak conditions.
 
+**Hard feasibility finding from source audit:** R67's current `one_step_closure` applies only ordered two-edge rules once, and its compiler accepts exactly a 4×4 probe matrix. Its frozen teacher has two message-passing layers. These implementations do not establish teacher or executor competence for shortest proof depth 3–4. R101 therefore cannot be implemented by merely reusing R67/R70 code and relabeling the task “deeper.” Before protocol registration, define and mechanically validate (i) a bounded iterative/agenda executor with termination and duplicate-control semantics, (ii) an extraction/compilation method capable of representing that executor's rule inventory, and (iii) a teacher whose receptive field or explicit iterative process supports every registered proof depth. If the proposed mechanism needs a new conjunction/recursive proof module, say so and compare that new module transparently; do not call it unchanged legacy marker passing. If these mechanics are not feasible under the compute budget, reduce depth prospectively and state that the study does not test deep proofs.
+
+## Environment snapshot for feasibility planning (2026-12-07)
+
+Read-only environment inspection reports Python 3.12.14, Linux x86_64, five visible CPUs with a cgroup quota of 4 CPU-equivalents, cgroup memory cap 16 GiB, NumPy 2.3.5, and PyTorch 2.6.0 CPU-only (`cuda_available=False`). This is not a benchmark and no model was loaded or run for R101. It establishes that a small CPU-only data-free mechanics design is possible in principle; it does not estimate a training budget. A reproducible preregistration must still pin a dedicated dependency environment, measure only data-free mechanics cost, and set a run budget before any training data are emitted.
+
 Comparison routes:
 
 - **A:** the frozen legacy marker engine, with the exact program in the registered syntax; no learned weights.
@@ -49,10 +55,10 @@ This remains synthetic, symbolic-input work and cannot establish natural-languag
 ## Preregistration gate and next steps
 
 1. Audit R65/R67/R70 source and artifacts to identify reusable mechanics versus shared implementation risks; do not rerun opened results.
-2. Freeze a data-free grammar for depth strata and a separate exact closure oracle; prove independent mechanics on adversarial branching/cycle/negative fixtures.
-3. Establish probes can identify the intended rules without access to oracle tables; fail closed on any unidentifiable program.
+2. Design an iterative marker/agenda mechanics layer and independent exact closure oracle; prove termination and agreement on adversarial branching/cycle/negative fixtures.
+3. Verify teacher receptive depth and extraction identifiability separately for every target rule shape; fail closed if probe responses do not uniquely determine the compiled program.
 4. Run a data-free compute projection on the authorized CPU environment and choose sample counts/power analysis before registration.
-5. Specify H2/H3 with identical input boundaries, comparator adequacy, independent auditing, multiple seeds and familywise confidence intervals. Keep the acquisition-boundary diagnostic distinct from H1.
+5. Specify H2/H3 with identical input boundaries, comparator adequacy, independent auditing, multiple seeds and familywise confidence intervals. Keep the serialization-boundary diagnostic distinct from H1.
 6. Only after clean commit and source review may an implementation amendment/registering protocol authorize fit/development generation. Confirmation remains sealed until per-depth development gates pass.
 
 **Current decision:** R101 is a candidate design, not an experiment. H1/H2/H3 are `NOT_RUN`; no evidence is added to program results. Continue the overall project regardless of this candidate's outcome.
