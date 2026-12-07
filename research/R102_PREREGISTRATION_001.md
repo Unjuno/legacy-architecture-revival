@@ -54,16 +54,35 @@ Each fit/development graph seed yields four condition graphs (80 fit and 40 deve
 
 ## Implementation/data guards and sequence
 
-1. Commit this protocol before R102 code. Implement generator, runner, independent verifier, learner, audit, and benchmark commands in `experiments/faustus_r102/` and `scripts/`; do not yet generate any graph or model.
+1. Commit this protocol before R102 code. Implement generator, gated target labeler, runner, independent verifier, learner, audit, and benchmark commands in `experiments/faustus_r102/` and `scripts/`; do not yet generate any graph or model.
 2. Have a reviewer inspect source-to-code Table-2 mapping, the 9-state count and finite-depth bound, model input privilege, ID validation, generator node-capacity guarantee, split guards and full-path timers. Resolve findings before input generation.
-3. Freeze code hashes and environment lock. Then generate fit/dev/confirmation graphs and gold label sidecars, run the independent output/ID/seed audit on all graphs, and publish hashes. Keep confirmation labels inaccessible to training and development selection functions.
+3. Freeze code hashes and environment lock. Generate only serving inputs and audit-only sidecars. Run and require a separate independent input/ID/capacity/canonicalization audit before any target is calculated. The labeler must refuse to run without this `input_verification.json` PASS. Then create M0 target sidecars and run the full independent regex/output/seed audit on all graphs. Publish input and target hashes. Keep confirmation labels inaccessible to training and development selection functions.
 4. Fit only on fit, select threshold/config only on development, freeze artifacts, then run confirmation once. Save raw predictions, timing repetitions, RSS, machine-readable decisions, independent verifier output and checksums in a new immutable `results/faustus_r102_h3_20261207_r1/` archive.
 5. Update README/status/agenda and report H3 status precisely. Keep H1/H2 and historical-cause claims `NOT_RUN`. Overall objective stays ACTIVE regardless of this cycle outcome.
 
-## Preregistration amendment 001: duplicate-edge normalization (2026-12-07)
+Reproduction command sequence after the code commit (paths may use a new immutable attempt suffix if an earlier attempt exists):
 
-Before implementation or data generation, freeze the input semantics: identical `(u, link, inverse, v)` tuples are one graph relation and must be deduplicated consistently in M0, GNN tensorization, and the independent regex oracle. The original R21 M0's visited-state closure already makes duplicate identical edges output-neutral, but sum aggregation in a neural route would otherwise expose multiplicity as a spurious feature. The verifier/mechanics fixtures must include duplicate-edge invariance. All other registered hypotheses, graph seeds, model configuration, thresholds, metrics and gates remain unchanged.
+```bash
+python scripts/freeze_faustus_r102_code.py --out results/faustus_r102_h3_20261207_r1/code_freeze.json
+python -m experiments.faustus_r102.generate --out results/faustus_r102_h3_20261207_r1/data --freeze results/faustus_r102_h3_20261207_r1/code_freeze.json
+python scripts/verify_faustus_r102.py results/faustus_r102_h3_20261207_r1/data --inputs-only
+python scripts/label_faustus_r102.py --data results/faustus_r102_h3_20261207_r1/data --freeze results/faustus_r102_h3_20261207_r1/code_freeze.json
+python scripts/verify_faustus_r102.py results/faustus_r102_h3_20261207_r1/data
+python -m experiments.faustus_r102.train --data results/faustus_r102_h3_20261207_r1/data --out results/faustus_r102_h3_20261207_r1/models
+```
 
-## Provenance
+Only if the development screen qualifies, run the one-time `experiments.faustus_r102.confirm` command and then the scorer, each with the same frozen data/model directories and code freeze. If any output path already exists, preserve it and choose a new attempt suffix; never overwrite a partial result.
+
+## Pre-data amendment 001: duplicate-edge normalization (2026-12-07; after code scaffolding, before data)
+
+The initial data-free code scaffolding and hand-authored mechanics smoke had already implemented identical `(u, link, inverse, v)` tuples as one graph relation, but the original preregistration had not made duplicate semantics explicit. Before the runner/model code is frozen and before any registered graph generation, this amendment records that all routes must deduplicate identical tuples. The original R21 M0's visited-state closure makes duplicate identical edges output-neutral, but sum aggregation in a neural route would otherwise expose multiplicity as a spurious feature. The verifier/mechanics fixtures must include duplicate-edge invariance, and a data-free model fixture must verify node-relabeling equivariance and marker-row permutation equivariance. At amendment time, only a tiny hand-authored fixture and untrained model-shape smoke had run; no registered split graph, target sidecar, model fit, candidate score, or timing had been produced. All other registered hypotheses, graph seeds, model configuration, thresholds, metrics and gates remain unchanged.
+
+## Pre-data amendment 002: development timing precision (2026-12-07; after code scaffolding, before data)
+
+The initial data-free implementation did not yet contain the development timing selector. Before timing code freeze and registered graph generation, freeze the development timing used to choose between K=8 and K=16: after one untimed warm-up per model/depth/graph, collect five full-route repetitions for every development graph and each fitted model. Randomize depth order per graph from the registered model seed. Select the qualifying depth with the lowest median over those per-graph medians; if medians are equal at stored nanosecond precision, choose K=8. At amendment time, only the same hand-authored mechanics fixture and untrained shape smoke had run; no registered graph, model fit, candidate score, or timing had been produced. This affects development selection only; all confirmation timing and gates remain unchanged.
 
 This protocol uses the primary-source crosswalk and mechanics scope in [R102 design draft](R102_FAUSTUS_PATH_GNN_H3_DESIGN_DRAFT.md), R21c mechanics report in [R21c archive](../results/faustus_r21c_provenance_symmetry_20261207_r1/README.md), and Norvig's source citation/limits in [the FAUSTUS evidence matrix](FAUSTUS_IMPLEMENTATION_EVIDENCE_MATRIX.md). The project environment inspected at registration had Python 3.12.14, PyTorch 2.6.0+cpu, no CUDA, five CPUs visible on an AMD EPYC 9V74 host; measurements must record the actual execution environment again at run time.
+
+## Pre-data amendment 003: enforce audit-before-label sequence (2026-12-07)
+
+A source review found that the first generator draft created M0 target sidecars in the same loop as graph inputs, contrary to the already registered requirement to audit all graph IDs/capacity/canonicalization before calculating labels. No registered graph, label, model, score, or timing had been generated. Before data generation, split this into an input-only generator, an independent pre-label input audit, and a separately gated M0 labeler that requires an input-audit PASS and unchanged frozen source hashes. A subsequent full regex/target audit remains required before fitting. This amendment enforces the preregistered sequencing; it does not change the H3 hypothesis, data, model, metrics, or decision gates.
