@@ -1,6 +1,6 @@
 # R101 teacher depth-adequacy pilot 002 — preregistration
 
-Registered 2026-12-07, after attempt 004 was closed and before implementation, new data, labels, model fitting, or scoring. This is a fresh pilot version with new program and data seeds. Attempts 001–004 remain immutable, and their rows, labels, checkpoints, and predictions are excluded from fitting and selection. **Status: PREREGISTERED / PRE-IMPLEMENTATION / PRE-DATA.** The overall research objective remains ACTIVE.
+Registered 2026-12-07, after attempt 004 was closed and before implementation, new data, labels, model fitting, or scoring. This is a fresh pilot version with new program and data seeds. Attempts 001–004 remain immutable, and their rows, labels, checkpoints, and predictions are excluded from fitting and selection. **Initial status: PREREGISTERED / PRE-IMPLEMENTATION / PRE-DATA. Current status: DATA-FREE MECHANICS AND CPU PREFLIGHT PASS; TASK DATA NOT GENERATED.** The overall research objective remains ACTIVE.
 
 ## Scope and interpretation
 
@@ -33,7 +33,7 @@ For each graph, the labeler computes closure and selects exactly one positive an
 
 ## Matched-context exact table probes
 
-For each program, score all 64 ordered relation pairs `(a,b) ∈ {0..7}²` for each of the four query heads. A probe graph has the same 64-node, 46-edge schema as a development graph: the queried three-node component contains only `x-a->y` and `y-b->z`; the other nine witness components and 16 distractor edges occupy disjoint nodes and follow the same construction. Query each D0–D3 at `(x,z)`, yielding a four-bit answer vector per pair: the bit for head `Dk` is one exactly when `(a,b)` is that head's rule body; otherwise it is zero. The filler components cannot affect those queries. Threshold each head logit at zero; no calibration or oracle correction is allowed. Exact table recovery requires all 64 four-bit vectors (256 binary decisions) to match. Thus “64 pair vectors” means 64 vectors of length four, not 64 scalar outputs.
+For each program, score all 64 ordered relation pairs `(a,b) ∈ {0..7}²` for each of the four query heads. A probe graph has the same 64-node, 46-edge schema as a development graph: the queried three-node component contains only `x-a->y` and `y-b->z`; replace the fixed `(D0, depth 1)` witness component with this probe component, retain the other nine witness components, and add the 16 disconnected distractor edges. The fixed component choice and arithmetic are frozen in [Amendment 002](R101_TEACHER_DEPTH_PILOT_002_AMENDMENT_002.md). Query each D0–D3 at `(x,z)`, yielding a four-bit answer vector per pair: the bit for head `Dk` is one exactly when `(a,b)` is that head's rule body; otherwise it is zero. The filler components cannot affect those queries. Threshold each head logit at zero; no calibration or oracle correction is allowed. Exact table recovery requires all 64 four-bit vectors (256 binary decisions) to match. Thus “64 pair vectors” means 64 vectors of length four, not 64 scalar outputs.
 
 The matched background addresses the prior pilot's probe-context mismatch. Because depth-1 targets now include each derived-head rule applied to an extensional prior-relation edge, one-step positive rule behavior is represented in the training schema. This design choice is prospective and does not reinterpret attempt 004.
 
