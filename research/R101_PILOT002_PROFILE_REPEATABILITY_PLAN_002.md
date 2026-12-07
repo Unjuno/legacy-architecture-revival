@@ -1,6 +1,6 @@
 # R101 pilot 002 longer-window profile plan 002
 
-Registered: 2026-12-07 before implementation or measurement. Status: **PLAN FROZEN; NOT_RUN.** This is a data-free timing-measurement study only. It does not change pilot 002's registered source/data gates or any H1/H2/H3 hypothesis.
+Plan frozen in the working session before measurement and committed together with the implementation on 2026-12-07. Git independently establishes pre-measurement commitment, but not the intra-session ordering of plan versus implementation; see [registration-timing amendment 002](R101_PILOT002_PROFILE_REPEATABILITY_AMENDMENT_002.md). Status: **PLAN FROZEN; NOT_RUN.** This is a data-free timing-measurement study only. It does not change pilot 002's registered source/data gates or any H1/H2/H3 hypothesis.
 
 ## H / T / D / C / U
 

@@ -30,6 +30,7 @@
     6402.727585799999
   ],
   "registered_plan": "research/R101_PILOT002_PROFILE_REPEATABILITY_PLAN_002.md",
+  "registration_timing": "Plan and implementation co-committed before measurement (commit 0d98ed615782fba600b374430b32c09dad297ea5); repository history verifies pre-measurement freeze but does not independently verify plan-before-implementation ordering within the session.",
   "rows_generated": 0,
   "run_count": 5,
   "sample_cv_percent": 7.207869890756395,
