@@ -1,0 +1,68 @@
+{
+  "environment": {
+    "cpu_count_visible": 5,
+    "cpu_quota": "400000 100000",
+    "numpy": "2.3.5",
+    "peak_rss_kib": 363420,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "torch": "2.6.0+cpu"
+  },
+  "labels_generated": false,
+  "model_fits": 0,
+  "predictions_generated": 0,
+  "profile": {
+    "cap_seconds": 14400,
+    "collator_equivalence_checked": true,
+    "development_step_cpu_seconds": 0.034202373733333326,
+    "head_gradient_finite": true,
+    "measurement_rounds_dev": 30,
+    "measurement_rounds_train": 30,
+    "nodes_per_query": 64,
+    "parameters": 175505,
+    "profile_graphs": 8,
+    "projected_steps_each": 54000,
+    "projected_total_cpu_seconds": 6402.727585799999,
+    "queries_per_batch": 160,
+    "queries_per_graph": 20,
+    "train_step_cpu_seconds": 0.08436665563333334,
+    "within_cap": true
+  },
+  "schema": [
+    {
+      "graph_edges": 46,
+      "probe_pairs_audited": 64,
+      "program_seed": 404,
+      "status": "PASS",
+      "strata": 10
+    },
+    {
+      "graph_edges": 46,
+      "probe_pairs_audited": 64,
+      "program_seed": 505,
+      "status": "PASS",
+      "strata": 10
+    },
+    {
+      "graph_edges": 46,
+      "probe_pairs_audited": 64,
+      "program_seed": 606,
+      "status": "PASS",
+      "strata": 10
+    }
+  ],
+  "source": {
+    "git_commit": "0d98ed615782fba600b374430b32c09dad297ea5",
+    "profile_script_sha256": "e28c0d2566d28e1ab74e0df238cad4a1ffd8be53a0cd7b9f774d3fce7977962f",
+    "sha256": {
+      "experiments/r101_teacher_pilot002/mechanics.py": "579692cd3888b4b3f6ad234bae75076ca7427c5cf5e75481733266189ed6ba9e",
+      "experiments/r101_teacher_pilot002/model.py": "3984ab6add0d95b0653e3110a72cee61b81da743725f35b15d8b015288392d26",
+      "scripts/audit_r101_teacher_pilot002_mechanics.py": "2be465e5d3eaf74197b22ddd341b92966e927c3ba94ff83cf3b6e20bf7d85335",
+      "scripts/smoke_r101_teacher_pilot002.py": "08b4b39f00ae43062c2eeaf8e61ae0635b26fdc05ce06c85f7b2099f58f01cf3"
+    },
+    "working_tree_dirty": false
+  },
+  "status": "PASS_DATA_FREE_SCHEMA_AND_BUDGET",
+  "study_id": "R101_PILOT002_PROFILE_REPEATABILITY_002",
+  "task_rows_generated": 0
+}
