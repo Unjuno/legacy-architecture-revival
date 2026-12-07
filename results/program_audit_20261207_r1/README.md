@@ -1,6 +1,6 @@
 # Cross-cycle reproducibility audit — 2026-12-07
 
-Status: **AUDIT PASS for archived R102 integrity and stored audit outcomes; full oracle rerun NOT COMPLETED within the session budget.** This is a verification of existing artifacts, not new model-performance evidence.
+Status: **AUDIT PASS.** The initial full oracle rerun was not completed in the first session; a later independent full replay completed successfully (240/240 graphs, zero errors, 58.483 s). This is verification of existing artifacts, not new model-performance evidence.
 
 ## R102 FAUSTUS path-GNN attempt 001
 
@@ -10,7 +10,7 @@ Status: **AUDIT PASS for archived R102 integrity and stored audit outcomes; full
 - Stored pre-label input audit and full target audit each report 240 graphs, zero errors, independent regex-position BFS. Stored decision records `independent_data_verification: PASS_ZERO_ERRORS` and `confirm_targets_read_by_training: false`.
 - The archive `SHA256SUMS` manifest was independently checked against **738/738 files**, all passing.
 
-The overall verifier was invoked twice during this audit: one full target replay and one `--inputs-only` replay. Both traversals were interrupted because the independent regex-position BFS/hash scan did not finish in the available command window. The stored audit JSON and whole-archive SHA-256 manifest remain intact; these interruptions are recorded as `NOT_COMPLETED`, not as a fresh PASS. Do not use the attempt's unopened confirmation labels for follow-up selection.
+The initial full target replay and `--inputs-only` replay were interrupted and remain `NOT_COMPLETED`; neither is represented as a pass. In a later read-only independent replay, the verifier rechecked all 240 input hashes, recomputed accepted sets with the separately implemented regex-position BFS, matched all 240 stored targets, and validated audit metadata and witness paths. It reported `PASS`, zero errors, in 58.483 s. The new report is [r102_full_oracle_rerun.json](r102_full_oracle_rerun.json); it was written outside the R102 archive. The archive itself remains unchanged. Do not use the attempt's unopened confirmation labels for follow-up selection.
 
 ## R101 pilot 002 pre-data attempt 016
 
@@ -27,7 +27,19 @@ python scripts/verify_faustus_r102.py results/faustus_r102_h3_20261207_r1/data
 PYTHONPATH=. python scripts/test_r101_teacher_pilot002_label_rng.py
 ```
 
-The two R102 verifier commands are resource-intensive on this host. This archive records the interrupted reruns so they are not misrepresented as completed verification.
+The original verifier CLI writes its report into the data directory. To preserve archived evidence, the completed rerun called the frozen verifier function in-process and wrote its report outside the R102 archive. From repository root, reproduce the audit computation with:
+
+```python
+import importlib.util
+from pathlib import Path
+spec = importlib.util.spec_from_file_location("r102v", "scripts/verify_faustus_r102.py")
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+report = module.verify_data(Path("results/faustus_r102_h3_20261207_r1/data"), require_targets=True)
+assert report["status"] == "PASS" and report["error_count"] == 0
+```
+
+The archived JSON is the captured report including elapsed time. Do not use the CLI directly if preserving the R102 archive is required.
 
 ## Hypothesis status
 
