@@ -17,6 +17,7 @@ import sklearn
 import torch
 
 from .baseline_a import classify_pair
+from .environment import validate_environment
 from .executor import answer
 from .feature_extractor import BGEOrderedSpanEncoder, MODEL_ID, MODEL_REVISION
 from .semantics import Rule, Theory
@@ -129,6 +130,13 @@ def metrics_for(edge_predictions, query_predictions, gold):
     for stratum in set(gold["query_strata"].values()):
         qids = [qid for qid, value in gold["query_strata"].items() if value == stratum]
         strata[stratum] = {"n": len(qids), "correct": sum(query_predictions[qid] is gold["query_labels"][qid] for qid in qids)}
+    depths = {}
+    for qid, depth in gold.get("query_shortest_depth", {}).items():
+        entry = depths.setdefault(str(depth), {"n": 0, "correct": 0})
+        entry["n"] += 1
+        entry["correct"] += query_predictions[qid] == gold["query_labels"][qid]
+    for entry in depths.values():
+        entry["accuracy"] = entry["correct"] / entry["n"] if entry["n"] else None
     cue_metrics = {}
     for row_id, family in gold.get("premise_cue_families", {}).items():
         entry = cue_metrics.setdefault(family, {"n": 0, "correct": 0})
@@ -144,6 +152,7 @@ def metrics_for(edge_predictions, query_predictions, gold):
         "query_correct": correct,
         "query_accuracy": correct / n if n else None,
         "query_strata": strata,
+        "query_by_shortest_proof_depth": depths,
         "edge_by_cue_family": cue_metrics,
     }
 
@@ -184,6 +193,23 @@ def cluster_query_bootstrap(values: np.ndarray, seed: int):
     return effects
 
 
+def cluster_ratio_bootstrap(correct_counts: np.ndarray, total_counts: np.ndarray, seed: int):
+    """Theory-cluster bootstrap of per-cue accuracy ratios."""
+    theories, groups = correct_counts.shape
+    rng = np.random.default_rng(seed)
+    effects = np.empty((BOOTSTRAP_REPLICATES, groups), dtype=np.float64)
+    for start in range(0, BOOTSTRAP_REPLICATES, BOOTSTRAP_BATCH):
+        count = min(BOOTSTRAP_BATCH, BOOTSTRAP_REPLICATES - start)
+        chosen = rng.integers(0, theories, size=(count, theories))
+        numerators = correct_counts[chosen].sum(axis=1)
+        denominators = total_counts[chosen].sum(axis=1)
+        effects[start:start + count] = np.divide(
+            numerators, denominators, out=np.full_like(numerators, np.nan, dtype=np.float64),
+            where=denominators > 0,
+        )
+    return effects
+
+
 def _audit_check(path: Path, split: str, inputs_path: Path, gold_path: Path):
     audit = json.loads(path.read_text(encoding="utf-8"))
     if audit.get("status") != "PASS_INDEPENDENT_RECORD_AND_ORACLE_AUDIT":
@@ -208,7 +234,13 @@ def main():
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--development-gate", type=Path)
     parser.add_argument("--feature-extractor", type=Path, default=Path(__file__).with_name("feature_extractor.py"))
+    parser.add_argument("--model-manifest", type=Path, default=Path(__file__).with_name("model_manifest.json"))
     args = parser.parse_args()
+
+    try:
+        locked_package_count = validate_environment(Path(__file__).with_name("requirements-lock.txt"))
+    except RuntimeError as error:
+        raise SystemExit(str(error)) from error
 
     registration = json.loads(args.registration_record.read_text(encoding="utf-8"))
     if registration.get("status") != "REGISTERED":
@@ -218,18 +250,54 @@ def main():
         raise SystemExit("registration protocol hash mismatch")
     if registration.get("evaluation_runner_sha256") != sha256(Path(__file__)):
         raise SystemExit("registration evaluation-runner hash mismatch")
+    registered_sources = {
+        "generator_sha256": Path(__file__).with_name("generator.py"),
+        "verifier_sha256": Path(__file__).resolve().parents[2] / "scripts/verify_r83_generated.py",
+        "cue_manifest_sha256": Path(__file__).with_name("cue_families.json"),
+        "training_runner_sha256": Path(__file__).with_name("train_head.py"),
+        "baseline_a_sha256": Path(__file__).with_name("baseline_a.py"),
+        "executor_sha256": Path(__file__).with_name("executor.py"),
+        "semantics_sha256": Path(__file__).with_name("semantics.py"),
+        "oracle_sha256": Path(__file__).with_name("oracle.py"),
+        "registration_schema_sha256": Path(__file__).with_name("registration.schema.json"),
+        "requirements_in_sha256": Path(__file__).with_name("requirements.in"),
+        "environment_lock_sha256": Path(__file__).with_name("requirements-lock.txt"),
+        "environment_guard_sha256": Path(__file__).with_name("environment.py"),
+    }
+    for field, path in registered_sources.items():
+        if registration.get(field) != sha256(path):
+            raise SystemExit(f"registration record is not bound to {field.removesuffix('_sha256')}")
     if registration.get("feature_extractor_sha256") != sha256(args.feature_extractor):
         raise SystemExit("registration feature-extractor hash mismatch")
     if registration.get("model_id") != MODEL_ID or registration.get("model_revision") != MODEL_REVISION:
         raise SystemExit("registration model ID/revision mismatch")
     if registration.get("model_weights_sha256") != sha256(args.model_dir / "model.safetensors"):
         raise SystemExit("pinned model weight hash mismatch")
+    model_manifest = json.loads(args.model_manifest.read_text(encoding="utf-8"))
+    if model_manifest.get("model_id") != MODEL_ID or model_manifest.get("immutable_revision") != MODEL_REVISION:
+        raise SystemExit("model asset manifest ID/revision mismatch")
+    if registration.get("model_asset_manifest_sha256") != sha256(args.model_manifest):
+        raise SystemExit("model asset manifest hash differs from registration")
+    for asset in model_manifest["files"]:
+        asset_path = args.model_dir / asset["path"]
+        if asset_path.stat().st_size != asset["size_bytes"] or sha256(asset_path) != asset["sha256"]:
+            raise SystemExit(f"pinned model asset mismatch: {asset['path']}")
     audit_sha = _audit_check(args.audit_report, args.split, args.inputs, args.gold)
     fit_manifest = json.loads(args.fit_manifest.read_text(encoding="utf-8"))
     if fit_manifest.get("status") != "TRAINED_ON_FIT_ONLY" or fit_manifest.get("protocol_sha256") != protocol_sha:
         raise SystemExit("fit-head manifest is not valid for this registered protocol")
+    if fit_manifest.get("registration_sha256") != sha256(args.registration_record):
+        raise SystemExit("fit heads were trained under a different protocol registration")
+    if fit_manifest.get("model_asset_manifest_sha256") != sha256(args.model_manifest):
+        raise SystemExit("fit heads were trained against a different model asset manifest")
+    if (fit_manifest.get("requirements_in_sha256") != registration.get("requirements_in_sha256")
+            or fit_manifest.get("environment_lock_sha256") != registration.get("environment_lock_sha256")
+            or fit_manifest.get("environment_guard_sha256") != registration.get("environment_guard_sha256")):
+        raise SystemExit("fit heads were trained under a different dependency specification/lock")
     if fit_manifest.get("seeds") != list(SEEDS):
         raise SystemExit("trained head seed list differs from protocol")
+    if fit_manifest.get("readout") != registration.get("readout"):
+        raise SystemExit("trained readout settings differ from registered settings")
     if args.split == "confirmation":
         if args.development_gate is None:
             raise SystemExit("confirmation evaluation requires the archived development gate")
@@ -238,6 +306,8 @@ def main():
             raise SystemExit("confirmation requires a development PASS for this protocol")
         if gate.get("fit_inputs_sha256") != fit_manifest.get("fit_inputs_sha256"):
             raise SystemExit("development gate and trained head use different fit inputs")
+        if gate.get("fit_gold_sha256") != fit_manifest.get("fit_gold_sha256"):
+            raise SystemExit("development gate and trained head use different fit gold labels")
 
     data_rows = read_jsonl(args.inputs)
     gold_rows = read_jsonl(args.gold)
@@ -297,6 +367,9 @@ def main():
                                                 **{f"{theory_index}:{key}": value for key, value in gold["query_labels"].items()}}
             combined_gold["query_strata"] = {**combined_gold.get("query_strata", {}),
                                                 **{f"{theory_index}:{key}": value for key, value in gold["query_strata"].items()}}
+            combined_gold["query_shortest_depth"] = {**combined_gold.get("query_shortest_depth", {}),
+                                                        **{f"{theory_index}:{key}": value
+                                                           for key, value in gold["query_shortest_depth"].items()}}
             per_theory.append(result)
         aggregate[route] = metrics_for(all_edge_predictions, all_query_predictions, combined_gold)
         aggregate[route]["theory_count"] = len(rows)
@@ -311,6 +384,29 @@ def main():
     aggregate["O"]["edge_per_class"] = None
     aggregate["O"]["edge_confusion"] = None
     aggregate["O"]["edge_by_cue_family"] = None
+
+    cue_families = sorted({meta["cue_family"] for gold in gold_rows for meta in gold["premise_metadata"].values()})
+    cue_intervals = {}
+    for route_index, route in enumerate(["A", *[f"B_seed_{seed}" for seed in SEEDS]]):
+        correct_counts = np.zeros((len(data_rows), len(cue_families)), dtype=np.int32)
+        total_counts = np.zeros_like(correct_counts)
+        for theory_index, (result, gold) in enumerate(predictions[route]):
+            edge_predictions = result.get("edge_labels", {})
+            for row_id, metadata in gold["premise_metadata"].items():
+                family_index = cue_families.index(metadata["cue_family"])
+                total_counts[theory_index, family_index] += 1
+                correct_counts[theory_index, family_index] += edge_predictions.get(row_id) == gold["premise_labels"][row_id]
+        draws = cluster_ratio_bootstrap(correct_counts, total_counts, BOOTSTRAP_SEED + route_index)
+        cue_intervals[route] = {}
+        for family_index, family in enumerate(cue_families):
+            total = int(total_counts[:, family_index].sum())
+            correct = int(correct_counts[:, family_index].sum())
+            cue_intervals[route][family] = {
+                "n": total,
+                "correct": correct,
+                "accuracy": correct / total if total else None,
+                "ci95": [float(v) for v in np.nanquantile(draws[:, family_index], [0.025, 0.975])] if total else None,
+            }
 
     a_accuracy = aggregate["A"]["query_accuracy"]
     b_accuracies = [aggregate[f"B_seed_{seed}"]["query_accuracy"] for seed in SEEDS]
@@ -381,6 +477,7 @@ def main():
             "status": gate_status,
             "protocol_sha256": protocol_sha,
             "fit_inputs_sha256": fit_manifest["fit_inputs_sha256"],
+            "fit_gold_sha256": fit_manifest["fit_gold_sha256"],
             "development_inputs_sha256": sha256(args.inputs),
             "development_gold_sha256": sha256(args.gold),
             "evaluation_status": status,
@@ -410,6 +507,8 @@ def main():
         "inputs_sha256": sha256(args.inputs),
         "gold_sha256": sha256(args.gold),
         "fit_training_manifest_sha256": sha256(args.fit_manifest),
+        "requirements_in_sha256": registration["requirements_in_sha256"],
+        "environment_lock_sha256": registration["environment_lock_sha256"],
         "seed_metrics": aggregate,
         "mean_B_accuracy": mean_b_accuracy,
         "mean_A_accuracy": a_accuracy,
@@ -424,10 +523,12 @@ def main():
             "effect_values": bootstrap_effects.tolist(),
         },
         "query_accuracy_intervals": query_intervals,
+        "edge_accuracy_intervals_by_cue_family": cue_intervals,
         "resource": {
             "encoder_load_seconds": encoder_load_seconds,
             "heads_load_seconds": head_load_seconds,
             "model_weight_bytes": (args.model_dir / "model.safetensors").stat().st_size,
+            "model_asset_bytes_total": sum(asset["size_bytes"] for asset in model_manifest["files"]),
             "head_artifact_bytes_total": sum((args.heads_dir / f"head_seed_{seed}.joblib").stat().st_size for seed in SEEDS),
             "peak_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
             "cpu_count": os.cpu_count(),
@@ -436,6 +537,7 @@ def main():
             "torch_threads": torch.get_num_threads(),
             "inference_dtype": "float32",
             "encoder_batch_size": 32,
+            "locked_package_count": locked_package_count,
             "python": platform.python_version(),
             "torch": torch.__version__,
             "sklearn": sklearn.__version__,

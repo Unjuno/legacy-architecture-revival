@@ -20,6 +20,7 @@ import transformers
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import LogisticRegression
 
+from .environment import validate_environment
 from .feature_extractor import BGEOrderedSpanEncoder, MODEL_ID, MODEL_REVISION
 
 
@@ -72,12 +73,20 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--fit-inputs", type=Path, required=True)
     parser.add_argument("--fit-gold", type=Path, required=True)
+    parser.add_argument("--fit-data-manifest", type=Path, required=True)
+    parser.add_argument("--audit-report", type=Path, required=True)
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--registration-record", type=Path, required=True)
     parser.add_argument("--protocol", type=Path, required=True)
     parser.add_argument("--feature-extractor", type=Path, default=Path(__file__).with_name("feature_extractor.py"))
+    parser.add_argument("--model-manifest", type=Path, default=Path(__file__).with_name("model_manifest.json"))
     args = parser.parse_args()
+
+    try:
+        locked_package_count = validate_environment(Path(__file__).with_name("requirements-lock.txt"))
+    except RuntimeError as error:
+        raise SystemExit(str(error)) from error
 
     registration = json.loads(args.registration_record.read_text(encoding="utf-8"))
     if registration.get("status") != "REGISTERED":
@@ -92,11 +101,55 @@ def main():
         raise SystemExit("registration model ID/revision differs from this runner")
     if registration.get("training_seeds") != list(SEEDS):
         raise SystemExit("registered readout seeds differ from this runner")
+    registered_sources = {
+        "generator_sha256": ROOT / "experiments/r83_logic_inference/generator.py",
+        "verifier_sha256": ROOT / "scripts/verify_r83_generated.py",
+        "cue_manifest_sha256": Path(__file__).with_name("cue_families.json"),
+        "baseline_a_sha256": Path(__file__).with_name("baseline_a.py"),
+        "executor_sha256": Path(__file__).with_name("executor.py"),
+        "semantics_sha256": Path(__file__).with_name("semantics.py"),
+        "oracle_sha256": Path(__file__).with_name("oracle.py"),
+        "evaluation_runner_sha256": Path(__file__).with_name("evaluate.py"),
+        "registration_schema_sha256": Path(__file__).with_name("registration.schema.json"),
+        "requirements_in_sha256": Path(__file__).with_name("requirements.in"),
+        "environment_lock_sha256": Path(__file__).with_name("requirements-lock.txt"),
+        "environment_guard_sha256": Path(__file__).with_name("environment.py"),
+    }
+    for field, path in registered_sources.items():
+        if registration.get(field) != sha256(path):
+            raise SystemExit(f"registration record is not bound to {field.removesuffix('_sha256')}")
     expected_readout = {"solver": "saga", "penalty": "l2", "C": 1.0, "max_iter": 3000, "tol": 1e-4}
     if registration.get("readout") != expected_readout:
         raise SystemExit("registered readout hyperparameters differ from this runner")
     if registration.get("model_weights_sha256") != sha256(args.model_dir / "model.safetensors"):
         raise SystemExit("local pinned BGE weight hash differs from registration")
+    model_manifest = json.loads(args.model_manifest.read_text(encoding="utf-8"))
+    if model_manifest.get("model_id") != MODEL_ID or model_manifest.get("immutable_revision") != MODEL_REVISION:
+        raise SystemExit("model asset manifest ID/revision mismatch")
+    if registration.get("model_asset_manifest_sha256") != sha256(args.model_manifest):
+        raise SystemExit("model asset manifest hash differs from registration")
+    for asset in model_manifest["files"]:
+        asset_path = args.model_dir / asset["path"]
+        if asset_path.stat().st_size != asset["size_bytes"] or sha256(asset_path) != asset["sha256"]:
+            raise SystemExit(f"pinned model asset mismatch: {asset['path']}")
+
+    fit_data_manifest = json.loads(args.fit_data_manifest.read_text(encoding="utf-8"))
+    if fit_data_manifest.get("split") != "fit" or fit_data_manifest.get("protocol_sha256") != sha256(args.protocol):
+        raise SystemExit("fit data manifest does not identify this registered fit split")
+    if fit_data_manifest.get("registration_sha256") != sha256(args.registration_record):
+        raise SystemExit("fit data manifest was generated under a different registration record")
+    for field in ("generator_sha256", "verifier_sha256", "manifest_sha256"):
+        registered_field = {"manifest_sha256": "cue_manifest_sha256"}.get(field, field)
+        if fit_data_manifest.get(field) != registration.get(registered_field):
+            raise SystemExit(f"fit data manifest {field} differs from protocol registration")
+    if fit_data_manifest.get("inputs_sha256") != sha256(args.fit_inputs) or fit_data_manifest.get("gold_sha256") != sha256(args.fit_gold):
+        raise SystemExit("fit files do not match the generator manifest")
+    audit = json.loads(args.audit_report.read_text(encoding="utf-8"))
+    fit_audit = next((row for row in audit.get("records", []) if row.get("split") == "fit"), None)
+    if audit.get("status") != "PASS_INDEPENDENT_RECORD_AND_ORACLE_AUDIT" or fit_audit is None:
+        raise SystemExit("fit records lack a passing independent record/oracle audit")
+    if fit_audit.get("inputs_sha256") != sha256(args.fit_inputs) or fit_audit.get("gold_sha256") != sha256(args.fit_gold):
+        raise SystemExit("fit files do not match the independent audit report")
 
     started = time.perf_counter()
     texts, pairs, labels = load_fit_rows(args.fit_inputs, args.fit_gold)
@@ -140,10 +193,18 @@ def main():
         "registration_sha256": sha256(args.registration_record),
         "fit_inputs_sha256": sha256(args.fit_inputs),
         "fit_gold_sha256": sha256(args.fit_gold),
+        "fit_data_manifest_sha256": sha256(args.fit_data_manifest),
+        "fit_audit_report_sha256": sha256(args.audit_report),
         "feature_extractor_sha256": sha256(args.feature_extractor),
         "model_id": MODEL_ID,
         "model_revision": MODEL_REVISION,
+        "readout": expected_readout,
         "model_weights_sha256": sha256(args.model_dir / "model.safetensors"),
+        "model_asset_manifest_sha256": sha256(args.model_manifest),
+        "requirements_in_sha256": sha256(Path(__file__).with_name("requirements.in")),
+        "environment_lock_sha256": sha256(Path(__file__).with_name("requirements-lock.txt")),
+        "environment_guard_sha256": sha256(Path(__file__).with_name("environment.py")),
+        "locked_package_count": locked_package_count,
         "training_examples": len(labels),
         "feature_shape": list(features.shape),
         "label_counts": {label: int(np.sum(labels == label)) for label in CLASSES},
@@ -160,7 +221,11 @@ def main():
             "joblib": joblib.__version__,
             "numpy": np.__version__,
             "cpu_count": os.cpu_count(),
+            "cpu_affinity": sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else None,
+            "cpu_model": platform.processor(),
             "torch_threads": torch.get_num_threads(),
+            "inference_dtype": "float32",
+            "encoder_batch_size": 32,
             "peak_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         },
         "elapsed_seconds": time.perf_counter() - started,

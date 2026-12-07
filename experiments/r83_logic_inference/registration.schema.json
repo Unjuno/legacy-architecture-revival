@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Unjuno/legacy-architecture-revival/blob/main/experiments/r83_logic_inference/registration.schema.json",
+  "title": "R83 H1 frozen registration record",
+  "description": "A registration binds the complete R83 protocol, source, model asset set, baseline, executor, verifier, scorer, and fit settings before any benchmark records are emitted.",
+  "type": "object",
+  "required": [
+    "status",
+    "model_id",
+    "model_revision",
+    "training_seeds",
+    "readout",
+    "protocol_sha256",
+    "generator_sha256",
+    "verifier_sha256",
+    "cue_manifest_sha256",
+    "baseline_a_sha256",
+    "executor_sha256",
+    "semantics_sha256",
+    "oracle_sha256",
+    "feature_extractor_sha256",
+    "training_runner_sha256",
+    "evaluation_runner_sha256",
+    "model_asset_manifest_sha256",
+    "model_weights_sha256",
+    "registration_schema_sha256",
+    "requirements_in_sha256",
+    "environment_lock_sha256",
+    "environment_guard_sha256"
+  ],
+  "properties": {
+    "status": {
+      "const": "REGISTERED"
+    },
+    "model_id": {
+      "const": "BAAI/bge-small-en-v1.5"
+    },
+    "model_revision": {
+      "const": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+    },
+    "training_seeds": {
+      "const": [
+        17,
+        23,
+        41,
+        73,
+        101
+      ]
+    },
+    "readout": {
+      "const": {
+        "solver": "saga",
+        "penalty": "l2",
+        "C": 1.0,
+        "max_iter": 3000,
+        "tol": 0.0001
+      }
+    },
+    "protocol_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "generator_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "verifier_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "cue_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "baseline_a_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "executor_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "semantics_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "oracle_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "feature_extractor_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "training_runner_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "evaluation_runner_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "model_asset_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "model_weights_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "registration_schema_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "requirements_in_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "environment_lock_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "environment_guard_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "additionalProperties": false
+}

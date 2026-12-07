@@ -15,6 +15,8 @@ import random
 from collections import deque
 from pathlib import Path
 
+from .environment import validate_environment
+
 SPLITS = {
     "fit": {"start": 101000, "count": 800},
     "development": {"start": 202000, "count": 200},
@@ -155,7 +157,7 @@ def generate_theory(split: str, theory_id: int, seed: int, manifest: dict):
     heldout_nodes = [f"h{i}" for i in range(10)]
     heldout_max = 6 if split == "development" else 8
     seen_internal = _sample_component(rng, seen_nodes, 3, 5)
-    heldout_internal = [] if split == "fit" else _sample_component(rng, heldout_nodes, 2, heldout_max)
+    heldout_internal = _sample_component(rng, heldout_nodes, 2, heldout_max)
     all_internal_edges = seen_internal + heldout_internal
     alias_map = _balanced_alias_map(rng, seen_nodes + heldout_nodes, all_internal_edges)
     seen_edges = [(alias_map[s], alias_map[t]) for s, t in seen_internal]
@@ -180,8 +182,12 @@ def generate_theory(split: str, theory_id: int, seed: int, manifest: dict):
             row, label, metadata = _render_edge(source, target, family, family["id"], False, "")
             premise_records.append((row, label, metadata))
             edge_rows.append((source, target))
-    # Fit uses one 10-alias component: six positive edges plus six explicit
-    # no-edge examples. The second component is reserved for evaluation.
+    else:
+        for index, (source, target) in enumerate(heldout_edges):
+            family = seen_families[(index + 6) % len(seen_families)]
+            row, label, metadata = _render_edge(source, target, family, family["id"], True, "")
+            premise_records.append((row, label, metadata))
+            edge_rows.append((source, target))
 
     no_edge_family = manifest["shared_controls"][0]
     non_edges = [(s, t) for s in seen_alias_nodes for t in heldout_alias_nodes]
@@ -235,25 +241,44 @@ def generate_theory(split: str, theory_id: int, seed: int, manifest: dict):
     return inputs, gold
 
 
-def generate_split(split: str, manifest_path: Path, prior_inputs: list[Path] | None = None):
+def generate_split(split: str, manifest_path: Path, prior_inputs: list[Path] | None = None,
+                  prior_gold: list[Path] | None = None):
     spec = SPLITS[split]
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     pairs = [generate_theory(split, theory_id, theory_id, manifest)
              for theory_id in range(spec["start"], spec["start"] + spec["count"])]
     used_aliases = set()
     used_case_ids = set()
-    for prior_path in prior_inputs or []:
-        with prior_path.open(encoding="utf-8") as stream:
-            for line in stream:
-                record = json.loads(line)
-                overlap = used_aliases.intersection(record["aliases"])
-                if overlap:
-                    raise RuntimeError(f"prior split files contain alias overlap: {sorted(overlap)[:3]}")
-                used_aliases.update(record["aliases"])
-                if record["case_id"] in used_case_ids:
-                    raise RuntimeError("prior split files contain a duplicate case_id")
-                used_case_ids.add(record["case_id"])
-    for inputs, _ in pairs:
+    prior_inputs = prior_inputs or []
+    prior_gold = prior_gold or []
+    if len(prior_inputs) != len(prior_gold):
+        raise ValueError("each prior input split requires its paired gold split")
+    used_theory_ids = set()
+    expected_prior_splits = {"fit": [], "development": ["fit"], "confirmation": ["fit", "development"]}[split]
+    for prior_split, input_path, gold_path in zip(expected_prior_splits, prior_inputs, prior_gold):
+        input_rows = [json.loads(line) for line in input_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        gold_rows = [json.loads(line) for line in gold_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        if len(input_rows) != len(gold_rows) or len(input_rows) != SPLITS[prior_split]["count"]:
+            raise RuntimeError("prior input/gold split counts differ from the registered split")
+        for record, labels in zip(input_rows, gold_rows):
+            if labels["split"] != prior_split:
+                raise RuntimeError(f"prior gold file is not the expected {prior_split} split")
+            if record["case_id"] != labels["case_id"]:
+                raise RuntimeError("prior input/gold case IDs differ")
+            overlap = used_aliases.intersection(record["aliases"])
+            if overlap:
+                raise RuntimeError(f"prior split files contain alias overlap: {sorted(overlap)[:3]}")
+            used_aliases.update(record["aliases"])
+            if record["case_id"] in used_case_ids:
+                raise RuntimeError("prior split files contain a duplicate case_id")
+            used_case_ids.add(record["case_id"])
+            if labels["theory_id"] in used_theory_ids:
+                raise RuntimeError("prior split files contain a duplicate theory_id")
+            used_theory_ids.add(labels["theory_id"])
+    for inputs, gold in pairs:
+        if gold["theory_id"] in used_theory_ids:
+            raise RuntimeError("theory_id overlaps a prior split")
+        used_theory_ids.add(gold["theory_id"])
         overlap = used_aliases.intersection(inputs["aliases"])
         if overlap:
             raise RuntimeError(f"alias overlap across split boundary: {sorted(overlap)[:3]}")
@@ -279,12 +304,20 @@ def main():
     parser.add_argument("--protocol", type=Path, required=True)
     parser.add_argument("--verifier", type=Path, default=ROOT / "scripts/verify_r83_generated.py")
     parser.add_argument("--prior-input", type=Path, action="append", default=[])
+    parser.add_argument("--prior-gold", type=Path, action="append", default=[])
     parser.add_argument("--confirmation-gate", type=Path)
     parser.add_argument("--manifest", type=Path, default=Path(__file__).with_name("cue_families.json"))
     args = parser.parse_args()
     registration = json.loads(args.registration_record.read_text(encoding="utf-8"))
     if registration.get("status") != "REGISTERED":
         raise SystemExit("refusing to generate before a REGISTERED protocol record exists")
+    if (registration.get("model_id") != "BAAI/bge-small-en-v1.5"
+            or registration.get("model_revision") != "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"):
+        raise SystemExit("registration model ID/revision mismatch")
+    if registration.get("training_seeds") != [17, 23, 41, 73, 101]:
+        raise SystemExit("registration readout seeds differ from the frozen design")
+    if registration.get("readout") != {"solver": "saga", "penalty": "l2", "C": 1.0, "max_iter": 3000, "tol": 1e-4}:
+        raise SystemExit("registration readout hyperparameters differ from the frozen design")
     protocol_sha256 = _sha256(args.protocol)
     if registration.get("protocol_sha256") != protocol_sha256:
         raise SystemExit("registration record is not bound to the supplied protocol hash")
@@ -294,9 +327,33 @@ def main():
         raise SystemExit("registration record is not bound to this independent verifier version")
     if registration.get("cue_manifest_sha256") != _sha256(args.manifest):
         raise SystemExit("registration record is not bound to this cue manifest")
+    registered_sources = {
+        "baseline_a_sha256": ROOT / "experiments/r83_logic_inference/baseline_a.py",
+        "executor_sha256": ROOT / "experiments/r83_logic_inference/executor.py",
+        "semantics_sha256": ROOT / "experiments/r83_logic_inference/semantics.py",
+        "oracle_sha256": ROOT / "experiments/r83_logic_inference/oracle.py",
+        "feature_extractor_sha256": ROOT / "experiments/r83_logic_inference/feature_extractor.py",
+        "training_runner_sha256": ROOT / "experiments/r83_logic_inference/train_head.py",
+        "evaluation_runner_sha256": ROOT / "experiments/r83_logic_inference/evaluate.py",
+        "model_asset_manifest_sha256": ROOT / "experiments/r83_logic_inference/model_manifest.json",
+        "requirements_in_sha256": ROOT / "experiments/r83_logic_inference/requirements.in",
+        "environment_lock_sha256": ROOT / "experiments/r83_logic_inference/requirements-lock.txt",
+        "environment_guard_sha256": ROOT / "experiments/r83_logic_inference/environment.py",
+    }
+    for field, path in registered_sources.items():
+        if registration.get(field) != _sha256(path):
+            raise SystemExit(f"registration record is not bound to {field.removesuffix('_sha256')}")
+    try:
+        locked_package_count = validate_environment(ROOT / "experiments/r83_logic_inference/requirements-lock.txt")
+    except RuntimeError as error:
+        raise SystemExit(str(error)) from error
+    if registration.get("registration_schema_sha256") != _sha256(ROOT / "experiments/r83_logic_inference/registration.schema.json"):
+        raise SystemExit("registration record does not match the frozen registration schema")
     required_prior = {"fit": 0, "development": 1, "confirmation": 2}[args.split]
     if len(args.prior_input) != required_prior:
         raise SystemExit(f"{args.split} requires exactly {required_prior} prior input split files")
+    if len(args.prior_gold) != required_prior:
+        raise SystemExit(f"{args.split} requires exactly {required_prior} paired prior gold files")
     confirmation_gate_sha256 = None
     if args.split == "confirmation":
         if args.confirmation_gate is None:
@@ -304,11 +361,15 @@ def main():
         confirmation_gate = json.loads(args.confirmation_gate.read_text(encoding="utf-8"))
         if confirmation_gate.get("status") != "PASS" or confirmation_gate.get("protocol_sha256") != protocol_sha256:
             raise SystemExit("confirmation gate does not record PASS for this registered protocol")
-        prior_hashes = [_sha256(path) for path in args.prior_input]
-        if confirmation_gate.get("fit_inputs_sha256") != prior_hashes[0] or confirmation_gate.get("development_inputs_sha256") != prior_hashes[1]:
-            raise SystemExit("confirmation gate hashes do not match the supplied fit/development inputs")
+        prior_input_hashes = [_sha256(path) for path in args.prior_input]
+        prior_gold_hashes = [_sha256(path) for path in args.prior_gold]
+        if (confirmation_gate.get("fit_inputs_sha256") != prior_input_hashes[0]
+                or confirmation_gate.get("development_inputs_sha256") != prior_input_hashes[1]
+                or confirmation_gate.get("fit_gold_sha256") != prior_gold_hashes[0]
+                or confirmation_gate.get("development_gold_sha256") != prior_gold_hashes[1]):
+            raise SystemExit("confirmation gate hashes do not match the supplied fit/development inputs and gold")
         confirmation_gate_sha256 = _sha256(args.confirmation_gate)
-    pairs, classes = generate_split(args.split, args.manifest, args.prior_input)
+    pairs, classes = generate_split(args.split, args.manifest, args.prior_input, args.prior_gold)
     args.output_dir.mkdir(parents=True, exist_ok=False)
     input_path = args.output_dir / "inputs.jsonl"
     gold_path = args.output_dir / "gold.jsonl"
@@ -325,11 +386,15 @@ def main():
         "data_license": "CC0-1.0",
         "protocol_sha256": protocol_sha256,
         "manifest_sha256": _sha256(args.manifest),
+        "requirements_in_sha256": _sha256(ROOT / "experiments/r83_logic_inference/requirements.in"),
+        "environment_lock_sha256": _sha256(ROOT / "experiments/r83_logic_inference/requirements-lock.txt"),
+        "locked_package_count": locked_package_count,
         "generator_sha256": _sha256(Path(__file__)),
         "verifier_sha256": _sha256(args.verifier),
         "registration_sha256": _sha256(args.registration_record),
         "confirmation_gate_sha256": confirmation_gate_sha256,
         "prior_inputs_sha256": [_sha256(path) for path in args.prior_input],
+        "prior_gold_sha256": [_sha256(path) for path in args.prior_gold],
         "inputs_sha256": _sha256(input_path),
         "gold_sha256": _sha256(gold_path),
     }
