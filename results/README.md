@@ -291,3 +291,6 @@ R61 final status: H1 PASS, H2 development FAIL, H3 PASS_NARROW_SYNTHETIC_TASK; i
 ## R63 typed marker passing vs R-GCN H3 confirmation
 
 Fresh pre-structured synthetic graph confirmation: H3 **PASS, narrow scope**. Marker passing and all three adequate width-16 R-GCN seeds score 100% on 4,800 clusters / 9,600 queries. Complete-path R-GCN/marker ratio 15.029× (paired cluster bootstrap 95% CI 14.911–15.150); isolated worker RSS ties at 636,924 KiB. Confirmation structure audit and independent outcome replay pass. No language extraction, H1/H2, broad OOD or historical-cause claim. See [report](r63_h3_marker_rgcn_20261205_r1/README.md), [registered protocol](../research/R63_H3_MARKER_RGCN_CONFIRMATION_PLAN.md), and [raw run](r63_h3_marker_rgcn_20261205_r1/run_002/).
+# Latest additive FAUSTUS analysis
+
+R21b's saved counters and component times were analyzed by graph degree without rerunning the benchmark. BFS performs more counted expansions and edge attempts in all strata but is faster on the denser strata; this confirms that operation counts alone do not explain the observed crossover. The diagnostic is post-hoc and descriptive, with no causal attribution or new architecture claim. See [report](faustus_r21b_crossover_diagnostic_20261207_r1/README.md) and reproduction script `scripts/analyze_faustus_r21b_crossover.py`.

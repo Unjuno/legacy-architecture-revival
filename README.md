@@ -292,3 +292,6 @@ R6b is archived and pushed; its conditional H3 result does not complete the over
 
 R44's parser-based graph-coverage screen did not meet its frozen gates: 78.3% passed the single-root blank check and 77.5% had dependency paths to both options. R46–R49 reproduce and diagnose the span-mapping discrepancy; the direct syntax-graph operationalization is parked before dev/test. This does not reject marker passing generally. See the [R44 report](results/winogrande_dependency_graph_coverage_20261205_r1/README.md) and [R49 report](results/winogrande_raw_token_boundary_20261205_r1/README.md); the overall goal remains active.
 # Legacy Architecture Revival
+# Latest research update (2026-12-07)
+
+R21b's exact output replay passed and a separate post-hoc diagnostic of saved counters/component times found a workload-dependent marker/BFS crossover. BFS performs more counted expansions at all tested degrees but is faster on denser graphs in the archived Python implementation. The diagnostic does not establish why or generalize beyond the synthetic workload. See [analysis](results/faustus_r21b_crossover_diagnostic_20261207_r1/README.md) and [agenda](research/AGENDA.md). The overall goal remains ACTIVE.

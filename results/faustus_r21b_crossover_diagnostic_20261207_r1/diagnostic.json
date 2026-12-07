@@ -1,0 +1,75 @@
+{
+  "component_order": [
+    "graph/adjacency build",
+    "path recognition",
+    "record grouping and descriptor construction"
+  ],
+  "graphs": 60,
+  "groups_by_degree": [
+    {
+      "degree": 2,
+      "graphs": 20,
+      "mean_m_components_ms": [
+        0.37907985,
+        0.4041679,
+        1.23555395
+      ],
+      "mean_m_edge_attempts": 1100.75,
+      "mean_m_state_expansions": 413,
+      "mean_per_graph_m_ms": 2.04932065,
+      "mean_per_graph_q_ms": 2.5000171,
+      "mean_q_components_ms": [
+        0.30444879999999996,
+        0.77370765,
+        1.1175803
+      ],
+      "mean_q_edge_attempts": 3497.95,
+      "mean_q_over_m": 1.2230556421370795,
+      "mean_q_state_expansions": 1525.9
+    },
+    {
+      "degree": 8,
+      "graphs": 20,
+      "mean_m_components_ms": [
+        1.4894081000000001,
+        53.4604553,
+        53.6188912
+      ],
+      "mean_m_edge_attempts": 223759.75,
+      "mean_m_state_expansions": 26628.85,
+      "mean_per_graph_m_ms": 114.79280672499999,
+      "mean_per_graph_q_ms": 110.134113275,
+      "mean_q_components_ms": [
+        1.64216255,
+        52.22456115,
+        55.15063375
+      ],
+      "mean_q_edge_attempts": 363611.15,
+      "mean_q_over_m": 0.9726182627848148,
+      "mean_q_state_expansions": 62177.1
+    },
+    {
+      "degree": 32,
+      "graphs": 20,
+      "mean_m_components_ms": [
+        8.80773575,
+        1046.730024,
+        346.18963395
+      ],
+      "mean_m_edge_attempts": 3833815.5,
+      "mean_m_state_expansions": 118673.4,
+      "mean_per_graph_m_ms": 1340.927272425,
+      "mean_per_graph_q_ms": 1183.2018896,
+      "mean_q_components_ms": [
+        7.7694025,
+        885.1975059,
+        306.60074310000005
+      ],
+      "mean_q_edge_attempts": 7640553.35,
+      "mean_q_over_m": 0.8959828883095159,
+      "mean_q_state_expansions": 334393.45
+    }
+  ],
+  "interpretation": "Descriptive post-hoc mechanism diagnostic of saved counters and component timings; no timing rerun, inferential test, or causal attribution.",
+  "source": "results/faustus_r21b_search_comparison_20261205_r1/metrics.json"
+}
