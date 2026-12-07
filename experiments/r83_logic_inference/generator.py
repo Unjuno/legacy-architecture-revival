@@ -21,6 +21,7 @@ SPLITS = {
     "confirmation": {"start": 303000, "count": 400},
 }
 HELDOUT_KEY = {"development": "development_heldout", "confirmation": "confirmation_heldout"}
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def _sha256(path: Path) -> str:
@@ -280,6 +281,7 @@ def main():
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--registration-record", type=Path, required=True)
     parser.add_argument("--protocol", type=Path, required=True)
+    parser.add_argument("--verifier", type=Path, default=ROOT / "scripts/verify_r83_generated.py")
     parser.add_argument("--prior-input", type=Path, action="append", default=[])
     parser.add_argument("--confirmation-gate", type=Path)
     parser.add_argument("--manifest", type=Path, default=Path(__file__).with_name("cue_families.json"))
@@ -290,6 +292,12 @@ def main():
     protocol_sha256 = _sha256(args.protocol)
     if registration.get("protocol_sha256") != protocol_sha256:
         raise SystemExit("registration record is not bound to the supplied protocol hash")
+    if registration.get("generator_sha256") != _sha256(Path(__file__)):
+        raise SystemExit("registration record is not bound to this generator version")
+    if registration.get("verifier_sha256") != _sha256(args.verifier):
+        raise SystemExit("registration record is not bound to this independent verifier version")
+    if registration.get("cue_manifest_sha256") != _sha256(args.manifest):
+        raise SystemExit("registration record is not bound to this cue manifest")
     required_prior = {"fit": 0, "development": 1, "confirmation": 2}[args.split]
     if len(args.prior_input) != required_prior:
         raise SystemExit(f"{args.split} requires exactly {required_prior} prior input split files")
@@ -318,9 +326,11 @@ def main():
         "seed_start": SPLITS[args.split]["start"],
         "seed_count": SPLITS[args.split]["count"],
         "premise_label_counts": classes,
+        "data_license": "CC0-1.0",
         "protocol_sha256": protocol_sha256,
         "manifest_sha256": _sha256(args.manifest),
         "generator_sha256": _sha256(Path(__file__)),
+        "verifier_sha256": _sha256(args.verifier),
         "registration_sha256": _sha256(args.registration_record),
         "confirmation_gate_sha256": confirmation_gate_sha256,
         "prior_inputs_sha256": [_sha256(path) for path in args.prior_input],

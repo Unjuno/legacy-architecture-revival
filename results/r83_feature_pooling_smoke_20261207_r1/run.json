@@ -1,0 +1,17 @@
+{
+  "status": "PASS_FEATURE_SHAPE_ONLY",
+  "model_id": "BAAI/bge-small-en-v1.5",
+  "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "hand_authored_text_count": 4,
+  "feature_shape": [
+    4,
+    1152
+  ],
+  "finite": true,
+  "quality_scored": false,
+  "load_seconds": 1.2453904210124165,
+  "first_batch_seconds": 0.26625124500424135,
+  "peak_rss_kib": 410212,
+  "threads": 2,
+  "python": "3.12.14"
+}
