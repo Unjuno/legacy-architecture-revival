@@ -25,6 +25,15 @@ def is_subtype(child: str, parent: str, parents: dict[str, tuple[str, ...]]) -> 
     return False
 
 
+def is_disjoint_type_pair(left: str, right: str, disjoint, parents) -> bool:
+    """Disjointness declared for supertypes is inherited by their subtypes."""
+    for a, b in disjoint:
+        if ((is_subtype(left, a, parents) and is_subtype(right, b, parents)) or
+                (is_subtype(left, b, parents) and is_subtype(right, a, parents))):
+            return True
+    return False
+
+
 def _graph(facts):
     graph = defaultdict(list)
     for src, label, dst in facts:
@@ -64,25 +73,49 @@ def propagate_preserving_view_edges(graph, origins):
 
 
 def run_marker_engine(case):
+    facts = case["facts"]
+    parents = defaultdict(list)
+    for src, label, dst in facts:
+        if label == "D":
+            parents[src].append(dst)
     accepted = propagate_preserving_view_edges(
-        _graph(case["facts"]), {"constraint": case["event"], "view": case["filler"]})
+        _graph(facts), {"constraint": case["event"], "view": case["filler"]})
     pairs = [row for row in propose_collisions(accepted)
              if row["suggestion_class"] == "View Application"]
-    disjoint = {frozenset(pair) for pair in case["disjoint"]}
-    violating = any(frozenset((case["actual_type"], expected)) in disjoint
-                    for expected in case["expected_types"])
+    disjoint = list(case["disjoint"])
+    constraint_slots = {concept for concept, entries in accepted.items()
+                        for marker, shape, _ in entries
+                        if marker == "constraint" and shape == "Constraint"}
+    filler = case["filler"]
+    relevant_slots = {slot for slot in constraint_slots
+                      if (slot, "F", filler) in facts}
+    expected_by_slot = {slot: [dst for src, label, dst in facts
+                               if src == slot and label == "C"]
+                        for slot in relevant_slots}
+    actual_types = [dst for src, label, dst in facts
+                    if src == filler and label == "I"]
+    if (not relevant_slots or not actual_types or
+            any(not expected_by_slot[slot] for slot in relevant_slots)):
+        return {"path_pairs": pairs, "proposals": [], "agenda": [],
+                "trigger_violation": None,
+                "decision": {"status": "INDETERMINATE", "views": []}}
+    violating_slots = {slot for slot, expected_types in expected_by_slot.items()
+                       if any(is_disjoint_type_pair(actual, expected, disjoint, parents)
+                              for actual in actual_types for expected in expected_types)}
+    violating = bool(violating_slots)
     eligible = []
     for i, pair in enumerate(pairs):
         slot = pair["concept"]
-        expected = case["expected_types_by_slot"][slot]
-        expected_set = expected if isinstance(expected, (tuple, list)) else (expected,)
+        if slot not in relevant_slots:
+            continue
+        expected_set = expected_by_slot[slot]
         v_edges = [(src, dst) for src, label, dst in case["facts"]
                    if label == "V" and (src, dst) in
                    set(zip(pair["path_b"], pair["path_b"][1:]))]
         if len(v_edges) != 1:
             continue
         target = v_edges[0][1]
-        repairs = violating and all(is_subtype(target, required, case["parents"])
+        repairs = slot in violating_slots and all(is_subtype(target, required, parents)
                                     for required in expected_set)
         eligible.append({"id": f"view:{v_edges[0][0]}->{target}:{i}",
                           "class": "View Application", "decision_key": slot,
@@ -95,8 +128,8 @@ def run_marker_engine(case):
                  row["rectifies_violation"]]
         maximal = {row["candidate"] for row in group if not any(
             other["candidate"] != row["candidate"] and
-            is_subtype(other["candidate"], row["candidate"], case["parents"])
-            and not is_subtype(row["candidate"], other["candidate"], case["parents"])
+            is_subtype(other["candidate"], row["candidate"], parents)
+            and not is_subtype(row["candidate"], other["candidate"], parents)
             for other in group)}
         for row in [r for r in eligible if r["decision_key"] == slot]:
             row["specificity"] = (1 if row["candidate"] in maximal else 0)
@@ -174,7 +207,7 @@ def build_case(*, views=(), violation=True, pre_depth=0,
         parents.setdefault(target, () if not chain else parents[target])
         facts.append((target, "V", actual) if wrong_direction
                      else (actual, "V", target))
-    disjoint = [(actual, required) for required in slot_expected] if violation else []
+    disjoint = [("Bad", required) for required in slot_expected] if violation else []
     return {"facts": facts, "event": event, "filler": filler,
             "actual_type": actual, "expected_types": list(slot_expected),
             "expected_types_by_slot": {slot: list(slot_expected)},

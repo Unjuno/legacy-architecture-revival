@@ -1,0 +1,27 @@
+{
+  "protocol_id": "R87_FORMAL_VIEW_APPLICATION_H1_DRAFT_20261207",
+  "status": "DRAFT_DO_NOT_GENERATE",
+  "project_authored_data_license": "CC0-1.0",
+  "template_split_families": {
+    "train": [0, 1, 2, 3, 4, 5, 6, 7],
+    "development": [8, 9],
+    "confirmation": [10, 11]
+  },
+  "split_plan": {
+    "train": {"clusters": 160, "queries_per_cluster": 16, "seed": 87031},
+    "development": {"clusters": 80, "queries_per_cluster": 16, "seed": 88031},
+    "confirmation": {"clusters": 80, "queries_per_cluster": 16, "seed": 89031}
+  },
+  "classifier_seeds": [17, 23, 41],
+  "query_outcome_counts_per_cluster": {
+    "train": {"NO_VIOLATION": 4, "NO_REPAIR": 4, "ACCEPT": 4, "DEFER": 4},
+    "development": {"NO_VIOLATION": 4, "NO_REPAIR": 4, "ACCEPT": 4, "DEFER": 4},
+    "confirmation": {"NO_VIOLATION": 4, "NO_REPAIR": 4, "ACCEPT": 4, "DEFER": 4}
+  },
+  "d_star_depths": [0, 1, 2, 3],
+  "entity_alias": "opaque deterministic per-split SHA256-derived tokens; no semantic type words",
+  "statement_schema": "one relation edge per controlled-English statement with surface-ordered entity spans",
+  "operational_inputs": ["statements", "surface mention spans", "query event/filler IDs", "common disjoint-type sidecar"],
+  "operational_exclusions": ["relation labels", "canonical edge endpoints", "gold types", "subtype closure", "gold status/view labels"],
+  "confirmation_generation": "prohibited until a committed PASS_H1_DEV_GATE artifact binds plan, generator, runner, verifier, and development archive hashes"
+}

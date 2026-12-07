@@ -78,21 +78,37 @@ def oracle_paths(facts, event, filler):
 
 def oracle_decision(case, candidate_pairs):
     disjoint = {frozenset(row) for row in case["disjoint"]}
-    violating = any(frozenset((case["actual_type"], expected)) in disjoint
-                    for expected in case["expected_types"])
-    if not violating:
+    facts = case["facts"]
+    parents = {}
+    for src, label, dst in facts:
+        if label == "D":
+            parents.setdefault(src, []).append(dst)
+    constraint_slots = oracle_constraint_slots(facts, case["event"])
+    filler = case["filler"]
+    relevant = {slot for slot in constraint_slots if (slot, "F", filler) in facts}
+    actual_types = [dst for src, label, dst in facts if src == filler and label == "I"]
+    expected_by_slot = {slot: [dst for src, label, dst in facts
+                               if src == slot and label == "C"] for slot in relevant}
+    if (not relevant or not actual_types or
+            any(not expected_by_slot[slot] for slot in relevant)):
+        return {"status": "INDETERMINATE", "views": []}
+    violating_slots = {slot for slot in relevant
+                       if any(oracle_disjoint_inherited(actual, expected, disjoint, parents)
+                              for actual in actual_types
+                              for expected in expected_by_slot[slot])}
+    if not violating_slots:
         return {"status": "NO_VIOLATION", "views": []}
-    expected_by_slot = case["expected_types_by_slot"]
     eligible = {(slot, source, target) for slot, source, target in candidate_pairs
-                if all(oracle_is_subtype(target, required, case["parents"])
-                       for required in expected_by_slot[slot])}
+                if slot in violating_slots and
+                all(oracle_is_subtype(target, required, parents)
+                    for required in expected_by_slot[slot])}
     if not eligible:
         return {"status": "NO_REPAIR", "views": []}
     # A is strictly more specific than B iff A <: B and not B <: A.
     maximal = {(slot, source, target) for slot, source, target in eligible
                if not any(other_slot == slot and other_target != target
-                          and oracle_is_subtype(other_target, target, case["parents"])
-                          and not oracle_is_subtype(target, other_target, case["parents"])
+                          and oracle_is_subtype(other_target, target, parents)
+                          and not oracle_is_subtype(target, other_target, parents)
                           for other_slot, _, other_target in eligible)}
     maximal_by_slot = {}
     for slot, _, target in maximal:
@@ -103,6 +119,46 @@ def oracle_decision(case, candidate_pairs):
                                  for target in targets)}
     return {"status": "ACCEPT", "views": sorted(
         next(iter(targets)) for targets in maximal_by_slot.values())}
+
+
+def oracle_disjoint_inherited(left, right, disjoint, parents):
+    """Independent ancestor expansion; disjoint pairs apply to descendants."""
+    def ancestors(node):
+        found, todo = {node}, [node]
+        while todo:
+            current = todo.pop()
+            for parent in parents.get(current, ()):
+                if parent not in found:
+                    found.add(parent)
+                    todo.append(parent)
+        return found
+    left_ancestors, right_ancestors = ancestors(left), ancestors(right)
+    return any(pair.issubset(left_ancestors | right_ancestors) and
+               len(pair & left_ancestors) and len(pair & right_ancestors)
+               for pair in disjoint)
+
+
+def oracle_constraint_slots(facts, event):
+    """Independently evaluate I D* S to recover the constrained role nodes."""
+    adj = {}
+    for src, label, dst in facts:
+        adj.setdefault(src, []).append((label, False, dst))
+        adj.setdefault(dst, []).append((label, True, src))
+    start_types = [dst for label, inv, dst in adj.get(event, ())
+                   if label == "I" and not inv]
+    slots = set()
+    for start in start_types:
+        reached, todo = {start}, [start]
+        while todo:
+            node = todo.pop()
+            for label, inverse, target in adj.get(node, ()):
+                if label == "D" and not inverse and target not in reached:
+                    reached.add(target)
+                    todo.append(target)
+        for node in reached:
+            slots.update(target for label, inverse, target in adj.get(node, ())
+                         if label == "S" and not inverse)
+    return slots
 
 
 def oracle_is_subtype(candidate, required, parents):
@@ -170,9 +226,30 @@ def main():
                                                           add_deadend=True)),
         ("wrong_direction_v", build_case(views=[("v", "Repair1", ["Good"])],
                                            wrong_direction=True)),
+        ("inherited_disjoint_bad_leaf", build_case(
+            views=[("v", "Good", [])], pre_depth=2)),
     ]
+    poisoned = deepcopy(cases[1][1])
+    poisoned["actual_type"] = "CORRUPTED_GOLD_ACTUAL_TYPE"
+    poisoned["expected_types"] = ["CORRUPTED_GOLD_EXPECTATION"]
+    poisoned["expected_types_by_slot"] = {"patient": ["CORRUPTED_GOLD_EXPECTATION"]}
+    poisoned["parents"] = {}
+    cases.append(("gold_metadata_poisoned_no_runtime_leak", poisoned))
+    missing_f = deepcopy(cases[1][1])
+    missing_f["facts"] = [fact for fact in missing_f["facts"]
+                           if fact != ("patient", "F", "filler")]
+    cases.append(("missing_role_assignment_indeterminate", missing_f))
+    missing_actual_type = deepcopy(cases[1][1])
+    missing_actual_type["facts"] = [fact for fact in missing_actual_type["facts"]
+                                     if fact != ("filler", "I", "Bad")]
+    cases.append(("missing_actual_type_indeterminate", missing_actual_type))
     report = [check_case(name, case) for name, case in cases]
-    collision_case = dict(cases[4][1])
+    inherited = dict(cases)["inherited_disjoint_bad_leaf"]
+    if inherited["disjoint"] != [("Bad", "Good")]:
+        raise AssertionError("fixture must declare disjointness only at the base type")
+    if inherited["facts"][-1] == ("filler", "I", "Bad"):
+        raise AssertionError("fixture must use a descendant of the disjoint base")
+    collision_case = dict(dict(cases)["specificity_chain"])
     expected_collision_pairs = oracle_paths(collision_case["facts"],
                                              collision_case["event"],
                                              collision_case["filler"])
