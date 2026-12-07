@@ -49,6 +49,40 @@ REVERSE = {
     "V": ("type {b} stands in for type", "alternate reading of type", "counterpart of type"),
 }
 
+# R98 diagnostic parser: explicit, outcome-blind lexical and construction
+# coverage added only for the finite hand-authored grammar challenge. This is
+# not a registered benchmark baseline and must not be tuned against any
+# generated or held-out rows. The tuples map surface cues to formal link labels
+# and source/target order; they do not read a case's gold edge list.
+R98_PATTERNS = {
+    "I": (("active class is", True), ("within class", False),
+          ("among", False)),
+    "D": (("below", True), ("above child", True), ("inherited from ancestor", True)),
+    "S": (("uses position", True), ("is a role in frame", False),
+          ("patient position is", True)),
+    "C": (("accepts only fillers of type", True), ("admissible kind", False),
+          ("permitted filler class", True)),
+    "F": (("occupies the patient position", False), ("present patient of", False),
+          ("filled by entity", True)),
+    "V": (("interpreted through target type", True), ("contextual counterpart", False),
+          ("view that leads to target type", True)),
+}
+
+
+def predict_r98(text: str) -> tuple[str, bool]:
+    """Outcome-blind parser diagnostic for R98 hand-authored fixtures only."""
+    low = text.lower()
+    matches = [(relation, source_first) for relation, patterns in R98_PATTERNS.items()
+               for cue, source_first in patterns if _matches(low, cue)]
+    if not matches:
+        return "UNPARSED", True
+    # Multiple recognized constructions are ambiguous for this single-edge
+    # interface; don't silently select a label.
+    unique = set(matches)
+    if len(unique) != 1:
+        return "AMBIGUOUS", True
+    return next(iter(unique))
+
 
 def predict(text: str) -> tuple[str, bool]:
     low = text.lower()

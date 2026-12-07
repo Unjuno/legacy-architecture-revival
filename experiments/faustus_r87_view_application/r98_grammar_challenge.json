@@ -1,0 +1,29 @@
+{
+  "schema": "R98 finite compositional grammar challenge v1",
+  "status": "DATA_FREE_AUTHORED_FIXTURES_ONLY",
+  "note": "Abstract entity symbols only; no sampled ontology, rendered benchmark rows, model outputs, train/dev/test split, or scored label data. Each case specifies a compositional construction and the typed edges implied by its formal meaning. The current edge list is the authors' intended semantics and must be independently reviewed before any use as a parser gold standard.",
+  "cases": [
+    {"id":"I01","construction":"membership_active","text":"For member x, the active class is y.","edges":[["x","I","y"]]},
+    {"id":"I02","construction":"membership_class_first","text":"Within class y, member x is recorded.","edges":[["x","I","y"]]},
+    {"id":"I03","construction":"membership_participial","text":"Entity x, listed among y instances, is in the class.","edges":[["x","I","y"]]},
+    {"id":"D01","construction":"subtype_active","text":"For types x and y, x is below y in the hierarchy.","edges":[["x","D","y"]]},
+    {"id":"D02","construction":"subtype_parent_first","text":"Above child x sits parent type y.","edges":[["x","D","y"]]},
+    {"id":"D03","construction":"subtype_participial","text":"Type x, inherited from ancestor y, remains a subtype.","edges":[["x","D","y"]]},
+    {"id":"S01","construction":"role_active","text":"Frame x uses position y for the patient.","edges":[["x","S","y"]]},
+    {"id":"S02","construction":"role_slot_first","text":"Patient is a role in frame x; its slot is y.","edges":[["x","S","y"]]},
+    {"id":"S03","construction":"role_relative","text":"Frame x, whose patient position is y, has a role there.","edges":[["x","S","y"]]},
+    {"id":"C01","construction":"constraint_active","text":"The patient position of frame x accepts only fillers of type y.","edges":[["x","C","y"]]},
+    {"id":"C02","construction":"constraint_type_first","text":"Type y is the admissible kind for the patient role of frame x.","edges":[["x","C","y"]]},
+    {"id":"C03","construction":"constraint_relative","text":"Frame x has a patient slot whose permitted filler class is y.","edges":[["x","C","y"]]},
+    {"id":"F01","construction":"filler_active","text":"In frame x, entity y currently occupies the patient position.","edges":[["x","F","y"]]},
+    {"id":"F02","construction":"filler_entity_first","text":"Entity y is the present patient of frame x.","edges":[["x","F","y"]]},
+    {"id":"F03","construction":"filler_relative","text":"Frame x has a patient role, presently filled by entity y.","edges":[["x","F","y"]]},
+    {"id":"V01","construction":"view_active","text":"In this context, source type x is interpreted through target type y.","edges":[["x","V","y"]]},
+    {"id":"V02","construction":"view_target_first","text":"Target type y is the contextual counterpart used for source type x.","edges":[["x","V","y"]]},
+    {"id":"V03","construction":"view_relative","text":"Source type x has a contextual view that leads to target type y.","edges":[["x","V","y"]]},
+    {"id":"X01","construction":"composed_violation_repair","text":"Frame e uses patient slot r. Entity a fills r in e. The patient of e accepts only Good. Type Bad is a child of BadParent, disjoint from Good. In this context, source type Bad is interpreted through target type Repair.","edges":[["e","S","r"],["r","F","a"],["a","I","Bad"],["Bad","D","BadParent"],["e","C","Good"],["Bad","V","Repair"]]},
+    {"id":"X02","construction":"composed_no_violation","text":"Entity a is in class Good. Type Good is below Parent. Frame e uses patient slot r, and a fills r. The patient accepts Good. A contextual view maps Good to Repair.","edges":[["a","I","Good"],["Good","D","Parent"],["e","S","r"],["r","F","a"],["e","C","Good"],["Good","V","Repair"]]},
+    {"id":"X03","construction":"composed_multi_constraint_nonrepair","text":"Frame e uses patient slot r, filled by entity a. Entity a has type Bad. The patient accepts both Good and Other. Bad conflicts with Good. A view maps Bad to Good.","edges":[["e","S","r"],["r","F","a"],["a","I","Bad"],["e","C","Good"],["e","C","Other"],["Bad","V","Good"]]},
+    {"id":"X04","construction":"composed_competing_views","text":"Entity a has type Bad, which conflicts with the Good patient expected by frame e. The patient slot r belongs to e and is filled by a. Context offers two views: Bad to RepairOne and Bad to RepairTwo. RepairTwo is more specific than RepairOne.","edges":[["a","I","Bad"],["e","C","Good"],["e","S","r"],["r","F","a"],["Bad","V","RepairOne"],["Bad","V","RepairTwo"],["RepairTwo","D","RepairOne"]]}
+  ]
+}
