@@ -1,6 +1,7 @@
 {
-  "scope": "metadata and documentation only; excludes corpus and split-file contents",
+  "scope": "documentation and split-index metadata only; excludes all corpus examples and labels",
   "observed_utc_date": "2026-12-07",
+  "addendum_utc_date": "2026-12-07",
   "sources": {
     "ut_geoquery_data_page": {
       "url": "https://www.cs.utexas.edu/~ml/nldata/geoquery.html",
@@ -78,7 +79,45 @@
           "git_blob_sha": "3fb2698c88bc5d671cb5242aeee053fa991c4fee"
         }
       ],
-      "note": "GitHub tree metadata only; split blobs not fetched."
+      "note": "Pinned CSL split JSON blobs were fetched and parsed for keys, counts, disjointness, and union size. They contain example indices only; raw index lists were not retained. This is metadata, not example/label access."
+    },
+    "acl_geoquery_split_manifest_audit": {
+      "pinned_commit": "bcc90d312aa355f507ed128e39b7f6ea4b709537",
+      "directory": "language/compgen/csl/tasks/geoquery/splits/",
+      "manifests": {
+        "length.json": {"bytes": 7861, "sha256": "bfe1ea81769f9f8c424a77e907b6e57b0dfae66482b97a73301f51dc3e07a3b4", "split_counts": {"train": 440, "dev": 110, "test": 330}, "pairwise_overlap": 0, "union_size": 880},
+        "template_1.json": {"bytes": 7861, "sha256": "754c79278ce1beeeab03f6e627e425fe7f1d8977a1f55edaff67396ae4adb795", "split_counts": {"train": 438, "dev": 110, "test": 332}, "pairwise_overlap": 0, "union_size": 880},
+        "template_2.json": {"bytes": 7861, "sha256": "37718b1315afc1aaed9e272f4eae3ff53ee309de29aad02197bed65d9ad999f4", "split_counts": {"train": 439, "dev": 110, "test": 331}, "pairwise_overlap": 0, "union_size": 880},
+        "template_3.json": {"bytes": 7861, "sha256": "ff066cefe85c6d8b08771764650c500ca8b467a5011ba551cab666632d52d8f6", "split_counts": {"train": 440, "dev": 110, "test": 330}, "pairwise_overlap": 0, "union_size": 880},
+        "tmcd_1.json": {"bytes": 7861, "sha256": "ca1612c00ab8de1ea62a5b18bd54dff8255bfb35e33c7c65fd681593fc083955", "split_counts": {"train": 440, "dev": 110, "test": 330}, "pairwise_overlap": 0, "union_size": 880},
+        "tmcd_2.json": {"bytes": 7861, "sha256": "d334725fce0c014551fe47d8d708f266bd6987279f30c99b1ca336413a863b27", "split_counts": {"train": 440, "dev": 110, "test": 330}, "pairwise_overlap": 0, "union_size": 880},
+        "tmcd_3.json": {"bytes": 7861, "sha256": "49793305f646a1cd9993f65e91cdd53292219d4e3285dc6db598093a4049bec6", "split_counts": {"train": 440, "dev": 110, "test": 330}, "pairwise_overlap": 0, "union_size": 880}
+      },
+      "note": "Each manifest has train/dev/test; counts sum to 880 with pairwise disjoint indices and union size 880. This does not resolve the ACL paper's train/test-only 440/440 and 441/439 descriptions; see research addendum."
+    },
+    "acl_geoquery_splitter": {
+      "url": "https://raw.githubusercontent.com/google-research/language/bcc90d312aa355f507ed128e39b7f6ea4b709537/language/compgen/nqg/tasks/split_dataset.py",
+      "pinned_commit": "bcc90d312aa355f507ed128e39b7f6ea4b709537",
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 1863,
+      "sha256": "18be9e42bf1aafc5b03b6acbe8590060077e9c5ab42b03e9541506fcf1e37c26",
+      "note": "Code writes a separate TSV for each split key; no corpus input was supplied or processed."
+    },
+    "acl_geoquery_wasp_page": {
+      "url": "https://www.cs.utexas.edu/~ml/wasp/geo-funql.html",
+      "final_url": "https://www.cs.utexas.edu/~ml/wasp/geo-funql.html",
+      "content_type": "text/html",
+      "bytes": 15657,
+      "sha256": "ca2ad3167ae6cfef2d98e281df5f25dfb4199e638d358a11e7c3839f39adcd07",
+      "note": "Documented FunQL background only; no explicit corpus license statement found."
+    },
+    "acl_geoquery_wasp_manual": {
+      "url": "https://www.cs.utexas.edu/~ml/wasp/manual.html",
+      "final_url": "https://www.cs.utexas.edu/~ml/wasp/manual.html",
+      "content_type": "text/html",
+      "bytes": 31898,
+      "sha256": "21cc28216914170ec0265b55826aad2e48ee761dd7049298691fcf4c03ffcba3",
+      "note": "Documents GeoQuery corpora as part of WASP distribution but provides no explicit data license in reviewed page."
     },
     "ai_lab_chill_listing": {
       "url": "https://www.cs.utexas.edu/~ai-lab/?CHILL=",
