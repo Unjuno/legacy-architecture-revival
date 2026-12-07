@@ -16,7 +16,7 @@ Status: **PREREGISTERED PROTOCOL; `NOT_RUN`.** The earlier [design draft](R102_F
 
 - Source path patterns: the five Table-2 languages in `experiments/faustus_r21/run.py` and `experiments/faustus_minimal/marker_states.py`: Elaboration, Ref, Filler, View, and Constraint. This scope is accepted-path recognition only, not FAUSTUS agenda reasoning.
 - Classical comparator: path-free M0 logic as implemented in `experiments/faustus_r21c/run.py::propagate_no_paths`, with its graph index and canonical accepted-record and Table-3 descriptor projection. Verify exact source/code hashes when the runner is frozen.
-- Input to both routes: raw JSON containing only declared node count `N`, directed typed edge tuples `(u, link, inverse, v)`, and marker-origin mapping. The request route validates schema and `0 <= id < N` for all endpoints/origins, reads/parses the JSON, builds adjacency/tensor representation, executes the model, thresholds, reconstructs records/descriptors and serializes output. Model input must exclude all `meta` and audit sidecars.
+- Input to both routes: raw JSON containing only declared node count `N`, directed typed edge tuples `(u, link, inverse, v)`, and marker-origin mapping. Duplicate identical edge tuples are canonicalized to a set in both routes before execution; duplicate facts do not create additional graph relations. The request route validates schema and `0 <= id < N` for all endpoints/origins, reads/parses the JSON, builds adjacency/tensor representation, executes the model, thresholds, reconstructs records/descriptors and serializes output. Model input must exclude all `meta` and audit sidecars.
 - Target: exact set of accepted `(marker, node, property)` records under complete regex/DFA closure. Every model prediction is compared with these full exact targets. The target is never shortened to the GNN depth. Table-3 descriptors are secondary and are derived identically from each route's predicted accepted sets.
 - Diagnostic-only fields: planted property per marker, witness path, generator seed, degree, split, and gold accepted output. These must be outside the serving payload/API. The existing R21 serializer placed planted properties under `meta`; the R102 generator must separate them and the negative-access audit must confirm no serving function reads them.
 
@@ -59,6 +59,10 @@ Each fit/development graph seed yields four condition graphs (80 fit and 40 deve
 3. Freeze code hashes and environment lock. Then generate fit/dev/confirmation graphs and gold label sidecars, run the independent output/ID/seed audit on all graphs, and publish hashes. Keep confirmation labels inaccessible to training and development selection functions.
 4. Fit only on fit, select threshold/config only on development, freeze artifacts, then run confirmation once. Save raw predictions, timing repetitions, RSS, machine-readable decisions, independent verifier output and checksums in a new immutable `results/faustus_r102_h3_20261207_r1/` archive.
 5. Update README/status/agenda and report H3 status precisely. Keep H1/H2 and historical-cause claims `NOT_RUN`. Overall objective stays ACTIVE regardless of this cycle outcome.
+
+## Preregistration amendment 001: duplicate-edge normalization (2026-12-07)
+
+Before implementation or data generation, freeze the input semantics: identical `(u, link, inverse, v)` tuples are one graph relation and must be deduplicated consistently in M0, GNN tensorization, and the independent regex oracle. The original R21 M0's visited-state closure already makes duplicate identical edges output-neutral, but sum aggregation in a neural route would otherwise expose multiplicity as a spurious feature. The verifier/mechanics fixtures must include duplicate-edge invariance. All other registered hypotheses, graph seeds, model configuration, thresholds, metrics and gates remain unchanged.
 
 ## Provenance
 
