@@ -1,0 +1,13 @@
+{
+  "H3_decision_changed": false,
+  "benchmark_report_sha256": "ded4f87458c64cc1adaa48d2222c8a2d304c34a0d5ae663f4388df51f0401d4e",
+  "bug": "The frozen report formula divided query count by request_total_ns rather than seconds, understating QPS by 1e9.",
+  "corrected_report_path": "report_corrected.json",
+  "corrected_report_sha256": "8350d122dd15d8c0c5bfc6a9b59b95903d32ebc08bae768a2b55f39702e7f68d",
+  "correction_script_sha256": "234624f1b1f0d3dddb1654752df0be43ca5326d04335daaa96737605c255e386",
+  "method": "Recompute QPS from the 7 marker or 21 GNN raw worker request_total_ns values, converting nanoseconds to seconds. The GNN rate is macro throughput across three fixed checkpoints.",
+  "report_json_preserved": true,
+  "source_report_sha256": "56dce4dffc6db58493291e5a96915b3cc1b097ed70554e54c032c25604a443ea",
+  "speed_ratio_or_CI_changed": false,
+  "status": "POST_RUN_THROUGHPUT_UNIT_CORRECTION"
+}

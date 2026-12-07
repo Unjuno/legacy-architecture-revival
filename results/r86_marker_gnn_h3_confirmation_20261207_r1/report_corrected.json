@@ -1,0 +1,338 @@
+{
+  "GNN_accuracy_by_seed": {
+    "8517": 0.9998984375,
+    "8529": 0.999734375,
+    "8543": 0.99988671875
+  },
+  "GNN_parameter_bytes": 348676,
+  "GNN_parameter_count": 87169,
+  "H3_decision": "H3_PASS_NARROW_SYNTHETIC_TASK",
+  "benchmark_report_sha256": "ded4f87458c64cc1adaa48d2222c8a2d304c34a0d5ae663f4388df51f0401d4e",
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 86101,
+    "unit": "theories resampled with replacement within each of five fixed 200-theory generator clusters"
+  },
+  "checkpoint_bytes": {
+    "8517": 359996,
+    "8529": 359996,
+    "8543": 359996
+  },
+  "code_lock_sha256": "3e1092de4f9c54b5b5ac7c861fe100f416735cb8ff53ff7317285a9aeb5398a7",
+  "gold_sha256": "8b0567d139319613b231d8d5eb19782f3a74aa59570a91e9b3edfbf559eaeea3",
+  "inputs_sha256": "a2432a7c7e4ba5aad860527ae6e485d4b634fb290adba806b5339e7bcd13834e",
+  "limitations": "One synthetic graph family and virtualized CPU. H1/H2 and historical cause NOT_TESTED. R85 dev stays closed.",
+  "marker_accuracy": 1.0,
+  "marker_exact": true,
+  "marker_learned_parameters": 0,
+  "memory_gate_pass": true,
+  "memory_measurements_crosschecked": true,
+  "operation_counts": {
+    "GNN_dense_multiply_adds_per_query": 1616448,
+    "GNN_total_multiply_adds_per_seed_at_Q256": 413810688000,
+    "marker_bitset_closure_or_operations_including_edge_init": 496695,
+    "marker_edge_initialization_visits": 37410,
+    "marker_fact_membership_checks": 807428
+  },
+  "paired_marker_minus_gnn_95_ci": {
+    "8517": [
+      0.0,
+      0.00026953125
+    ],
+    "8529": [
+      7.8125e-06,
+      0.00066796875
+    ],
+    "8543": [
+      4.296875e-05,
+      0.00020703125
+    ],
+    "seed_macro_mean": [
+      2.6041666666666665e-05,
+      0.00036328125
+    ]
+  },
+  "peak_rss_vmhwm_kib_Q256": {
+    "8517": 387992,
+    "8529": 388004,
+    "8543": 387992,
+    "marker": 191108
+  },
+  "prediction_replay_rows": {
+    "gnn_per_seed": 256000,
+    "marker": 256000
+  },
+  "quality_gate_pass": true,
+  "reference_artifacts": {
+    "gnn_seed8517": {
+      "prediction_sha256": "f60dc643b1511287f178292b06c09a4ce56c0e7de7ab668cf6348d58d0af276e",
+      "route": "gnn",
+      "seed": 8517,
+      "timings_sha256": "20385f8218a7c124398691fb116bab4834793e43cc8ad537cdd089290ca30129"
+    },
+    "gnn_seed8529": {
+      "prediction_sha256": "da68971af15bfb662c94d25a55951fe51b8b6a6455164e6142e69bf0184c3e4b",
+      "route": "gnn",
+      "seed": 8529,
+      "timings_sha256": "00a913691a85dbd4ea031ab9e992e230185e0993eaa249e998dc5ac06690e60a"
+    },
+    "gnn_seed8543": {
+      "prediction_sha256": "31a3cf7996568859d385183a550352bd92f71514fcb428e081382cb5048526de",
+      "route": "gnn",
+      "seed": 8543,
+      "timings_sha256": "8a1758da22a1ac2d3b97423418087a3057d7c2715273a9346524d0fa01a4720c"
+    },
+    "marker_seednone": {
+      "prediction_sha256": "2fa76a14fe1042b14895b64afcc63eb45a77d0b261fe7e3fc93186b517c9b0d5",
+      "route": "marker",
+      "seed": null,
+      "timings_sha256": "a9a3fa5616d7fb9e89d2181de95883d14b9de40c7cbeef88e7e2eda22a0f28dd"
+    }
+  },
+  "repeat_subset_consistency_rows": 9436000,
+  "speed_gate_pass_Q256": true,
+  "speed_gnn_over_marker": {
+    "1": {
+      "cluster_bootstrap_95_ci": [
+        1.3936163912999822,
+        1.442821154649829
+      ],
+      "gnn_batch1_query_median_ms": 0.294715,
+      "gnn_batch1_query_p95_ms": 0.46307,
+      "gnn_seed_macro_median_amortized_full_path_theory_ms": 0.889876064857143,
+      "gnn_seed_macro_p95_amortized_full_path_theory_ms": 1.035171891047619,
+      "gnn_seed_macro_throughput_qps": 1086.0095107093625,
+      "marker_batch1_query_median_ms": 0.001843,
+      "marker_batch1_query_p95_ms": 0.003095,
+      "marker_median_amortized_full_path_theory_ms": 0.6358131572857144,
+      "marker_p95_amortized_full_path_theory_ms": 0.722630485857143,
+      "marker_throughput_qps": 1538.858984137217,
+      "observed_whole_worker_ratio_by_repeat": [
+        1.7492541388661358,
+        1.161675007093357,
+        1.1745376970360892,
+        1.649763480919376,
+        1.8538159053766026,
+        1.1865476402964954,
+        1.5005356367068672
+      ],
+      "observed_whole_worker_ratio_mean": 1.468018500899275,
+      "observed_whole_worker_ratio_repeat_bootstrap_95_ci": [
+        1.265598796469542,
+        1.666763151059655
+      ],
+      "point_ratio_gnn_over_marker": 1.4167058198974825
+    },
+    "16": {
+      "cluster_bootstrap_95_ci": [
+        9.367690234261245,
+        9.481591739759624
+      ],
+      "gnn_batch1_query_median_ms": 0.27843,
+      "gnn_batch1_query_p95_ms": 0.45826299999999975,
+      "gnn_seed_macro_median_amortized_full_path_theory_ms": 5.682559766380952,
+      "gnn_seed_macro_p95_amortized_full_path_theory_ms": 6.186506387809523,
+      "gnn_seed_macro_throughput_qps": 2783.7149260973115,
+      "marker_batch1_query_median_ms": 0.000902,
+      "marker_batch1_query_p95_ms": 0.001423,
+      "marker_median_amortized_full_path_theory_ms": 0.6002987408571427,
+      "marker_p95_amortized_full_path_theory_ms": 0.6732818765714287,
+      "marker_throughput_qps": 26221.38997455426,
+      "observed_whole_worker_ratio_by_repeat": [
+        8.003609855063505,
+        8.098920957565307,
+        10.330086599529789,
+        10.555895062663204,
+        10.009224170705194,
+        9.294919084246349,
+        10.31930572911518
+      ],
+      "observed_whole_worker_ratio_mean": 9.515994494126932,
+      "observed_whole_worker_ratio_repeat_bootstrap_95_ci": [
+        8.73214091332573,
+        10.220212108874904
+      ],
+      "point_ratio_gnn_over_marker": 9.424544247030799
+    },
+    "256": {
+      "cluster_bootstrap_95_ci": [
+        56.52259990833831,
+        59.401477187937
+      ],
+      "gnn_batch1_query_median_ms": 0.265321,
+      "gnn_batch1_query_p95_ms": 0.413835,
+      "gnn_seed_macro_median_amortized_full_path_theory_ms": 76.95308832309523,
+      "gnn_seed_macro_p95_amortized_full_path_theory_ms": 80.673982885,
+      "gnn_seed_macro_throughput_qps": 3312.4350341224645,
+      "marker_batch1_query_median_ms": 0.000842,
+      "marker_batch1_query_p95_ms": 0.001061,
+      "marker_median_amortized_full_path_theory_ms": 1.2795800795714283,
+      "marker_p95_amortized_full_path_theory_ms": 1.4887077938571422,
+      "marker_throughput_qps": 192684.21658826264,
+      "observed_whole_worker_ratio_by_repeat": [
+        55.7185671472908,
+        56.84160854359703,
+        59.73452436840419,
+        58.95367432205749,
+        57.98028126634791,
+        59.72451633525151,
+        58.44225471078186
+      ],
+      "observed_whole_worker_ratio_mean": 58.19934667053297,
+      "observed_whole_worker_ratio_repeat_bootstrap_95_ci": [
+        57.163480328264384,
+        59.14220445298447
+      ],
+      "point_ratio_gnn_over_marker": 58.1965581542337
+    },
+    "64": {
+      "cluster_bootstrap_95_ci": [
+        27.40540491782897,
+        28.151269543137936
+      ],
+      "gnn_batch1_query_median_ms": 0.268906,
+      "gnn_batch1_query_p95_ms": 0.419533,
+      "gnn_seed_macro_median_amortized_full_path_theory_ms": 19.96518959795238,
+      "gnn_seed_macro_p95_amortized_full_path_theory_ms": 21.342560126523807,
+      "gnn_seed_macro_throughput_qps": 3181.07198642825,
+      "marker_batch1_query_median_ms": 0.000861,
+      "marker_batch1_query_p95_ms": 0.001142,
+      "marker_median_amortized_full_path_theory_ms": 0.7079534569999999,
+      "marker_p95_amortized_full_path_theory_ms": 0.7898033212857142,
+      "marker_throughput_qps": 88608.91222315632,
+      "observed_whole_worker_ratio_by_repeat": [
+        28.79508168999902,
+        28.090360995631325,
+        30.250912446093242,
+        24.441922176033945,
+        28.23498116448882,
+        26.216495251343726,
+        29.847878133704533
+      ],
+      "observed_whole_worker_ratio_mean": 27.982518836756377,
+      "observed_whole_worker_ratio_repeat_bootstrap_95_ci": [
+        26.519035048789856,
+        29.273567242475146
+      ],
+      "point_ratio_gnn_over_marker": 27.872515016200573
+    }
+  },
+  "status": "PASS_R86_INDEPENDENT_REPLAY_AND_BOOTSTRAP",
+  "stratum_accuracy": {
+    "8517": {
+      "negative": {
+        "accuracy": 0.999796875,
+        "correct": 127974,
+        "total": 128000
+      },
+      "positive_depth_5": {
+        "accuracy": 1.0,
+        "correct": 32000,
+        "total": 32000
+      },
+      "positive_depth_6": {
+        "accuracy": 1.0,
+        "correct": 32000,
+        "total": 32000
+      },
+      "positive_depth_7": {
+        "accuracy": 1.0,
+        "correct": 32000,
+        "total": 32000
+      },
+      "positive_depth_8": {
+        "accuracy": 1.0,
+        "correct": 32000,
+        "total": 32000
+      }
+    },
+    "8529": {
+      "negative": {
+        "accuracy": 0.99946875,
+        "correct": 127932,
+        "total": 128000
+      },
+      "positive_depth_5": {
+        "accuracy": 1.0,
+        "correct": 32000,
+        "total": 32000
+      },
+      "positive_depth_6": {
+        "accuracy": 1.0,
+        "correct": 32000,
+        "total": 32000
+      },
+      "positive_depth_7": {
+        "accuracy": 1.0,
+        "correct": 32000,
+        "total": 32000
+      },
+      "positive_depth_8": {
+        "accuracy": 1.0,
+        "correct": 32000,
+        "total": 32000
+      }
+    },
+    "8543": {
+      "negative": {
+        "accuracy": 0.999921875,
+        "correct": 127990,
+        "total": 128000
+      },
+      "positive_depth_5": {
+        "accuracy": 0.99971875,
+        "correct": 31991,
+        "total": 32000
+      },
+      "positive_depth_6": {
+        "accuracy": 0.99978125,
+        "correct": 31993,
+        "total": 32000
+      },
+      "positive_depth_7": {
+        "accuracy": 0.99990625,
+        "correct": 31997,
+        "total": 32000
+      },
+      "positive_depth_8": {
+        "accuracy": 1.0,
+        "correct": 32000,
+        "total": 32000
+      }
+    },
+    "marker": {
+      "negative": {
+        "accuracy": 1.0,
+        "correct": 128000,
+        "total": 128000
+      },
+      "positive_depth_5": {
+        "accuracy": 1.0,
+        "correct": 32000,
+        "total": 32000
+      },
+      "positive_depth_6": {
+        "accuracy": 1.0,
+        "correct": 32000,
+        "total": 32000
+      },
+      "positive_depth_7": {
+        "accuracy": 1.0,
+        "correct": 32000,
+        "total": 32000
+      },
+      "positive_depth_8": {
+        "accuracy": 1.0,
+        "correct": 32000,
+        "total": 32000
+      }
+    }
+  },
+  "throughput_unit_correction": {
+    "benchmark_report_sha256": "ded4f87458c64cc1adaa48d2222c8a2d304c34a0d5ae663f4388df51f0401d4e",
+    "decision_or_gate_changed": false,
+    "method": "Recompute queries per second from raw request_total_ns converted from nanoseconds to seconds; macro GNN rate divides total queries by all 3 seeds and 7 repeats.",
+    "original_report_preserved": true,
+    "source_report_sha256": "56dce4dffc6db58493291e5a96915b3cc1b097ed70554e54c032c25604a443ea"
+  }
+}
