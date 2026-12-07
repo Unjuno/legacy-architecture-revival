@@ -1,5 +1,9 @@
 # Research agenda
 
+## R83 LogicInference-style candidate source audit (2026-12-07)
+
+**CONDITIONAL_ADVANCE_TO_PROTOCOL_DESIGN; no data payload was accessed.** The primary paper describes natural-language/formal-logic translation, one-step inference, and multi-step proof chains across propositional logic and a small first-order subset. The pinned Google Research code is Apache-2.0 and offers problem-level OOD and length splits; its README does not separately license generated data. R83 therefore adopts it only as a task-design reference. Any next corpus will be independently specified, project-authored, CC0-1.0, and checked by a separate semantic oracle. This source audit measured no H1/H2/H3 performance. See [R83 audit](R83_LOGICINFERENCE_CANDIDATE_AUDIT.md) and [archive](../results/r83_logicinference_candidate_audit_20261207_r1/README.md). **Next:** freeze H/T/D/C/U, sound fragment, oracle, split topology, and separate H1/H2/H3 gates before generating any rows. R75's independent review gate remains closed.
+
 ## R1 graph-level marker parity audit (2026-12-07)
 
 The registered independent graph-language audit passes on 1,200 fresh synthetic graphs (400 per seed): 693/693 accepted marker-property records match, with zero accepted-set or Table 3 collision-candidate mismatches. Input hashes, verifier/generator/plan hashes, and all row-count gates pass. This verifies finite branching/cyclic graph mechanics only. It does not establish semantic quality, source fidelity, full FAUSTUS, speed, H1/H2/H3, or historical cause. See [plan](R1_MARKER_GRAPH_PARITY_AUDIT_PLAN.md) and [immutable result archive](../results/faustus_marker_graph_parity_20261207_r1/README.md). Overall objective remains ACTIVE.

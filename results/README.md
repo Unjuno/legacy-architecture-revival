@@ -1,3 +1,4 @@
+- [R83 LogicInference-style candidate audit](r83_logicinference_candidate_audit_20261207_r1/README.md): source/metadata review only; conditional advance to protocol design; no data payload or model evaluation accessed. The upstream generator code is Apache-2.0, but no separate generated-data license was stated, so any follow-on data must be independently authored and CC0-1.0.
 
 
 - [R61 FAUSTUS-style relation transfer](r61_faustus_transfer_20261205_r1/README.md): fresh synthetic data audit PASS; H2 attempt 001 invalid implementation/no metrics; corrected development runner in progress; H1/H2/H3 and confirmation NOT_ADJUDICATED.
