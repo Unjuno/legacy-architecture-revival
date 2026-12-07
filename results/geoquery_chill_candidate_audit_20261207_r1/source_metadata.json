@@ -1,0 +1,84 @@
+{
+  "scope": "metadata and documentation only; excludes corpus and split-file contents",
+  "observed_utc_date": "2026-12-07",
+  "sources": {
+    "ut_geoquery_data_page": {
+      "url": "https://www.cs.utexas.edu/~ml/nldata/geoquery.html",
+      "final_url": "https://www.cs.utexas.edu/~ml/nldata/geoquery.html",
+      "content_type": "text/html",
+      "bytes": 2191,
+      "sha256": "ea81ac29433bf7088ff2a8e90a1dfe387b2d6f6eed4c8301753a6338db8ee991"
+    },
+    "ut_chill_software_page": {
+      "url": "https://www.cs.utexas.edu/~ml/chill.html",
+      "final_url": "https://www.cs.utexas.edu/~ml/chill.html",
+      "content_type": "text/html",
+      "bytes": 7575,
+      "sha256": "db64ea4cd6815449d8ac93fa698412fc7f44ba7e500b50e1515160711907ae1f"
+    },
+    "acl_code_readme": {
+      "url": "https://raw.githubusercontent.com/google-research/language/bcc90d312aa355f507ed128e39b7f6ea4b709537/language/compgen/nqg/README.md",
+      "final_url": "https://raw.githubusercontent.com/google-research/language/bcc90d312aa355f507ed128e39b7f6ea4b709537/language/compgen/nqg/README.md",
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 16271,
+      "sha256": "11d2c4e89f701198d2e2c23f690d32261c1927c3389ece56e4af5a65d1dd6ceb"
+    },
+    "acl_code_license": {
+      "url": "https://raw.githubusercontent.com/google-research/language/bcc90d312aa355f507ed128e39b7f6ea4b709537/LICENSE",
+      "final_url": "https://raw.githubusercontent.com/google-research/language/bcc90d312aa355f507ed128e39b7f6ea4b709537/LICENSE",
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "acl_geoquery_split_tree": {
+      "url": "https://api.github.com/repos/google-research/language/git/trees/bcc90d312aa355f507ed128e39b7f6ea4b709537?recursive=1",
+      "pinned_commit": "bcc90d312aa355f507ed128e39b7f6ea4b709537",
+      "tree_truncated": false,
+      "entries": [
+        {
+          "path": "language/compgen/csl/tasks/geoquery/splits/length.json",
+          "type": "blob",
+          "size": 7861,
+          "git_blob_sha": "2c28ba7b93b92a451cf8a06802a4e48c40ba74d8"
+        },
+        {
+          "path": "language/compgen/csl/tasks/geoquery/splits/template_1.json",
+          "type": "blob",
+          "size": 7861,
+          "git_blob_sha": "71e39f6a0ffe5051ba9b4673e6a5b37857a68c2d"
+        },
+        {
+          "path": "language/compgen/csl/tasks/geoquery/splits/template_2.json",
+          "type": "blob",
+          "size": 7861,
+          "git_blob_sha": "7b580d680d0ba32eb759a83fb69a8cab417f17c7"
+        },
+        {
+          "path": "language/compgen/csl/tasks/geoquery/splits/template_3.json",
+          "type": "blob",
+          "size": 7861,
+          "git_blob_sha": "ae6284eb5bbbf6e06d6627a961151e0c1c29a17d"
+        },
+        {
+          "path": "language/compgen/csl/tasks/geoquery/splits/tmcd_1.json",
+          "type": "blob",
+          "size": 7861,
+          "git_blob_sha": "45102f2af12d683a748f92d6a41b4445de5c4e2c"
+        },
+        {
+          "path": "language/compgen/csl/tasks/geoquery/splits/tmcd_2.json",
+          "type": "blob",
+          "size": 7861,
+          "git_blob_sha": "b3eaa0ff008c8ff8aef4f8a40a99c858c37f55d0"
+        },
+        {
+          "path": "language/compgen/csl/tasks/geoquery/splits/tmcd_3.json",
+          "type": "blob",
+          "size": 7861,
+          "git_blob_sha": "3fb2698c88bc5d671cb5242aeee053fa991c4fee"
+        }
+      ],
+      "note": "GitHub tree metadata only; split blobs not fetched."
+    }
+  }
+}
