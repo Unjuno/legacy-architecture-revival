@@ -44,10 +44,12 @@ def witness_for_program(program: dict, rng: np.random.Generator):
 def make_graph(program: dict, split: str, index: int, rng: np.random.Generator):
     witness_edges, witness_endpoints, witness_path = witness_for_program(program, rng)
     edges = set(witness_edges)
+    witness_nodes = set(witness_path)
+    distractor_nodes = [node for node in range(NODE_COUNT) if node not in witness_nodes]
     for relation in RELATIONS:
         added = 0
         while added < 2:
-            source, target = map(int, rng.integers(0, NODE_COUNT, size=2))
+            source, target = map(int, rng.choice(distractor_nodes, size=2, replace=False))
             if source == target:
                 continue
             edge = (source, int(relation), target)

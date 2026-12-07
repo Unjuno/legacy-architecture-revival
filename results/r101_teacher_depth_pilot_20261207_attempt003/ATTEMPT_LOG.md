@@ -1,0 +1,5 @@
+# R101 teacher depth-adequacy pilot 001 — attempt 003
+
+Status: **PARTIAL / LABELING NOT RUN**. Under Amendment 001's complete 992-pair candidate domain, input generation and the independent input audit passed. Label generation stopped at program 101 fit graph 98 because a required depth stratum had no positive. Inspection identified a generator defect: random distractor edges were allowed on derived relation IDs and could directly assert a planted derived witness triple, reducing its shortest proof depth to zero. The proof-depth-stratified task was therefore not guaranteed by the frozen generator. No label manifest or target rows were emitted; no model fit occurred. The full input-only data, code freeze and audit report are preserved here and excluded from fitting.
+
+A prospective generator amendment is required to isolate distractors from the planted witness component and independently assert the intended shortest witness depths before label generation. No graph repair or label selection is performed in place.

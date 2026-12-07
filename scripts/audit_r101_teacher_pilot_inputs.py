@@ -68,6 +68,29 @@ def verify_witness(program, graph, audit):
     return witness_edges
 
 
+def witness_depths(witness_edges, rules):
+    proof = {tuple(edge): 0 for edge in witness_edges}
+    for _ in range(4):
+        snapshot = list(proof.items())
+        by_source = collections.defaultdict(list)
+        for (source, relation, target), depth in snapshot:
+            by_source[(source, relation)].append((target, depth))
+        additions = {}
+        for item in rules:
+            left, right = map(int, item["body"])
+            head = int(item["head"])
+            for (source, relation, middle), left_depth in snapshot:
+                if relation != left:
+                    continue
+                for target, right_depth in by_source[(middle, right)]:
+                    fact = (source, head, target)
+                    candidate_depth = max(left_depth, right_depth) + 1
+                    if fact not in proof or candidate_depth < proof[fact]:
+                        additions[fact] = min(additions.get(fact, candidate_depth), candidate_depth)
+        proof.update(additions)
+    return proof
+
+
 def audit(root: Path):
     manifest_path = root / "input_manifest.json"
     manifest = json.loads(manifest_path.read_text())
@@ -160,6 +183,17 @@ def audit(root: Path):
                 if meta["split"] != split or int(meta["program_seed"]) != pseed:
                     raise ValueError(f"{gid}: audit partition/program mismatch")
                 witness_edges = verify_witness(program, graph, meta)
+                witness_nodes = set(map(int, meta["witness_path"]))
+                distractors = set(edges) - witness_edges
+                if any(source in witness_nodes or target in witness_nodes
+                       for source, _, target in distractors):
+                    raise ValueError(f"{gid}: distractor edge touches the planted witness component")
+                proof = witness_depths(witness_edges, program["rules"])
+                for depth in (1, 2, 3, 4):
+                    head = 3 + depth
+                    source, target = map(int, meta["witness_endpoints"][str(head)])
+                    if proof.get((source, head, target)) != depth:
+                        raise ValueError(f"{gid}: planted witness shortest depth {depth} is not exact")
                 witness_counts = collections.Counter(edge[1] for edge in witness_edges)
                 # The 5 path relations are specified by the serialized witness construction.
                 for head in range(4, 8):
