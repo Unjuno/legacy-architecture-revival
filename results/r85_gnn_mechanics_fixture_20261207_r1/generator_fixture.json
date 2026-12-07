@@ -1,0 +1,19 @@
+{
+  "bfs_depth_mismatches": 0,
+  "bfs_label_mismatches": 0,
+  "duplicate_queries": 0,
+  "edges": 39,
+  "fixture_seed": 98500017,
+  "marker_bfs_mismatches": 0,
+  "nodes": 16,
+  "query_count": 32,
+  "r85_training_or_scoring": false,
+  "status": "MECHANICS_ONLY_NO_R85_SPLIT",
+  "strata_counts": {
+    "negative": 16,
+    "positive_depth_1": 4,
+    "positive_depth_2": 4,
+    "positive_depth_3": 4,
+    "positive_depth_4": 4
+  }
+}

@@ -4,16 +4,26 @@
 
 ## Result
 
-The 50-step fixture used a hand-built 16-node, 60-edge graph tensor repeated for 16 theories × 32 query rows per optimizer step (batch 512), with five warmup steps. On the recorded CPU-only host with one Torch thread:
+The original 50-step fixture used a hand-built 16-node, 60-edge graph tensor repeated for 16 theories × 32 query rows per optimizer step (batch 512), with five warmup steps. It measured 0.07952 s/step, a linear 18,900-step projection of 0.4175 hours, and 370,480 KiB peak RSS. Its contemporaneous code hashes are in `code_hashes.json`.
 
-- Mean measured step time: 0.07952 s (3.9759 s / 50 timed steps).
-- Linear projection for 18,900 optimizer steps: 0.4175 hours. This omits data generation, JSON parsing/tensor preparation, evaluation, checkpoint I/O, and host variability.
-- Process peak RSS: 370,480 KiB.
+The expanded 50-step fixture additionally cross-checked independent NumPy logit replay. It measured 0.08261 s/step, a linear 18,900-step projection of 0.4337 hours, and 364,828 KiB peak RSS. PyTorch/NumPy maximum absolute logit difference on four cases was `3.73e-9`; node-permutation maximum difference was zero. The contemporaneous code hashes are in `fixture_v2_code_hashes.json`.
+
+The separate generator mechanics fixture used a seed outside R85 fit/dev ranges and produced only a one-graph test fixture (not study data). All five strata counts matched 4/4/4/4/16, BFS label/depth mismatches were zero, marker/BFS mismatches were zero, and query duplicates were zero. Its contemporaneous code hashes are in `generator_fixture_code_hashes.json`.
+
+The v3 integrated fixture used a hand-augmented 60-edge graph. Its collator/tensor check passed, but that graph no longer satisfied the query generator's contract; its timing is retained as a mechanics record, not the best workload estimate. It measured 0.08927 s/step, 0.4687 hours projected for 18,900 steps, and 445,924 KiB peak RSS. Code hashes: `fixture_v3_code_hashes.json`.
+
+The v4 fixture uses an unmodified graph from the frozen generator (35 edges) and rebuilds the actual collated batch inside every timed step before forward/backward/update. It measured 0.09043 s/step, 0.4747 hours projected for 18,900 steps, and 453,268 KiB peak RSS. Tensor shapes, finite loss/gradients, node-renaming invariance, and independent NumPy replay checks passed. This is the most relevant cost estimate for the registered generator, though still a small fixture, not training or study data. Contemporaneous code hashes are in `fixture_v4_code_hashes.json`.
+
+The latest integrated fixture v4 used the CPU-only host with one Torch thread:
+
+- Mean measured step time: 0.09043 s (4.5214 s / 50 timed steps).
+- Linear projection for 18,900 optimizer steps: 0.4747 hours. This omits data generation, full JSON parsing, evaluation, checkpoint I/O, and host variability.
+- Process peak RSS: 453,268 KiB.
 - The GNN has 87,169 trainable parameters.
-- On four hand-authored inputs, original and node-permuted logits matched exactly (maximum absolute difference 0). This is a finite implementation check, not a formal proof of equivariance or task accuracy.
+- On four hand-authored inputs, original and node-permuted logits matched exactly (maximum absolute difference 0), and independent NumPy replay differed by at most `3.73e-9`. This is a finite implementation check, not a formal proof of equivariance or task accuracy.
 - Random untrained predictions did not match all expected reachability labels. No fitting or validation was attempted; there is no accuracy claim.
 
-The 60-edge fixture is a load-shaping approximation, not an R85 graph sample. If the frozen generator has denser graphs, resource estimates must be updated before any fit/dev generation. No confirmation generation path is present in the R85 fit/dev generator because implementation has not started.
+The valid v4 graph is a single fixture sample, not a representative corpus estimate. Data generation and full JSON parsing still need to be budgeted before fit/dev creation. The R85 fit/dev generator exposes no confirmation generation path.
 
 ## Reproduction
 
@@ -25,7 +35,7 @@ python experiments/r85_gnn_adequacy/mechanics_fixture.py \
   --output /tmp/r85-gnn-mechanics.json
 ```
 
-The command requires a new output path. The saved `fixture.json` preserves raw measured values and environment. `SHA256SUMS` covers archive files. Code and configuration hashes are recorded in `fixture.json`'s sibling `code_hashes.json`.
+The command requires a new output path. `fixture.json`, `fixture_v2.json`, and `fixture_v3.json` preserve model measurements; `generator_fixture.json` preserves the one-graph generation mechanics check. `SHA256SUMS` covers archive files. Each run has a contemporaneous code-hash file.
 
 ## Environment
 

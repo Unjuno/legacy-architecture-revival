@@ -5,16 +5,24 @@ from __future__ import annotations
 import argparse
 import json
 import platform
+import random
 import resource
 import time
 
+import numpy as np
 import torch
 from torch.nn import functional as F
 
 try:
     from .model import QueryReachabilityGNN
+    from .verify_dev import numpy_logit
+    from .generate_fit_dev import make_graph, make_queries
+    from .train import collate
 except ImportError:
     from model import QueryReachabilityGNN
+    from verify_dev import numpy_logit
+    from generate_fit_dev import make_graph, make_queries
+    from train import collate
 
 
 def make_case(edges: list[tuple[int, int]], facts: list[int], target: int) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
@@ -90,38 +98,54 @@ def main() -> None:
         symmetry.append({"id": name, "logit_original": original, "logit_permuted": permuted, "absolute_difference": abs(original - permuted)})
     fixture["permutation_equivariance_max_abs_logit_error"] = max(row["absolute_difference"] for row in symmetry)
     fixture["permutation_equivariance_rows"] = symmetry
+    state = {name: value.detach().cpu().numpy().astype(np.float32, copy=True) for name, value in model.state_dict().items()}
+    numpy_errors = []
+    for case, _, name in cases:
+        expected = model(*case).detach().item()
+        adjacency_in, adjacency_out, fact_mask, target_mask = case
+        facts_index = torch.where(fact_mask[0] > 0)[0].tolist()
+        target_index = int(torch.where(target_mask[0] > 0)[0][0])
+        # NumPy replay accepts edge lists; reconstruct them from the fixed adjacency fixture.
+        observed_edges = [[source, target] for source in range(16) for target in range(16) if adjacency_out[0, source, target].item()]
+        observed = numpy_logit(observed_edges, facts_index, target_index, state)
+        numpy_errors.append({"id": name, "abs_logit_difference": abs(expected - observed)})
+    fixture["numpy_replay_max_abs_logit_error"] = max(row["abs_logit_difference"] for row in numpy_errors)
+    fixture["numpy_replay_rows"] = numpy_errors
 
-    # Cost fixture: 16 graphs × 32 fixed queries, batched as 16 theories (512 query rows).
-    batch_size, queries_per_graph, n_nodes = 16, 32, 16
-    # Load-shaping graph has 60 directed edges, close to the preregistered family's
-    # expected edge count (about 53); these are fixture edges, not study data.
-    edge_rows = path + [(9 + i, 9 + ((i + 1) % 7)) for i in range(7)]
-    for source in range(9):
-        for side in range(9, 16):
-            if len(edge_rows) < 53:
-                edge_rows.append((source, side))
-    for source in range(9, 16):
-        for target_node in range(9, 16):
-            if source != target_node and (source, target_node) not in edge_rows and len(edge_rows) < 60:
-                edge_rows.append((source, target_node))
-    incoming_adj = torch.zeros((batch_size * queries_per_graph, n_nodes, n_nodes), dtype=torch.float32)
-    outgoing_adj = torch.zeros_like(incoming_adj)
-    src = torch.tensor([x[0] for x in edge_rows], dtype=torch.long)
-    dst = torch.tensor([x[1] for x in edge_rows], dtype=torch.long)
-    incoming_adj[:, dst, src] = 1.0
-    outgoing_adj[:, src, dst] = 1.0
-    facts = torch.zeros((batch_size * queries_per_graph, n_nodes), dtype=torch.float32)
-    targets = torch.zeros_like(facts)
-    for i in range(len(facts)):
-        facts[i, i % 8] = 1.0
-        targets[i, (i % 8) + 1] = 1.0
-    labels = torch.tensor([float(i % 2 == 0) for i in range(len(facts))], dtype=torch.float32)
+    # Exercise the actual fit collator on a valid fixture-only generated graph.
+    fixture_edges, fixture_permutation = make_graph(random.Random(98_500_019))
+    fixture_groups = make_queries("fixture_only_collator", fixture_edges, fixture_permutation)
+    fixture_theory = {"theory_id": "fixture_only_collator", "edges": fixture_edges, "queries_by_stratum": fixture_groups}
+    collated = collate([fixture_theory] * 16)
+    model.zero_grad(set_to_none=True)
+    integration_logits = model(*collated[:4])
+    integration_loss = torch.nn.functional.binary_cross_entropy_with_logits(integration_logits, collated[4])
+    integration_loss.backward()
+    fixture["fit_collator_fixture"] = {
+        "status": "MECHANICS_ONLY_NO_FIT",
+        "fixture_theories": 16,
+        "queries_per_theory": 32,
+        "edge_count_per_graph": len(fixture_edges),
+        "tensor_shapes": [list(tensor.shape) for tensor in collated],
+        "logit_shape": list(integration_logits.shape),
+        "finite_loss": bool(torch.isfinite(integration_loss)),
+        "parameter_gradients_finite": all(parameter.grad is not None and bool(torch.isfinite(parameter.grad).all()) for parameter in model.parameters()),
+    }
+    if (fixture["fit_collator_fixture"]["tensor_shapes"] != [[512, 16, 16], [512, 16, 16], [512, 16], [512, 16], [512]]
+            or fixture["fit_collator_fixture"]["logit_shape"] != [512]
+            or not fixture["fit_collator_fixture"]["finite_loss"]
+            or not fixture["fit_collator_fixture"]["parameter_gradients_finite"]):
+        raise RuntimeError("fit collator/model mechanics fixture failed")
+
+    # Cost fixture executes the same collator + forward/backward/update path as training.
+    batch_size, queries_per_graph = 16, 32
     model.train()
 
     def step():
+        inputs = collate([fixture_theory] * batch_size)
         opt.zero_grad(set_to_none=True)
-        logits = model(incoming_adj, outgoing_adj, facts, targets)
-        loss = F.binary_cross_entropy_with_logits(logits, labels)
+        logits = model(*inputs[:4])
+        loss = F.binary_cross_entropy_with_logits(logits, inputs[4])
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
@@ -139,8 +163,9 @@ def main() -> None:
         "batch_theories": batch_size,
         "queries_per_theory": queries_per_graph,
         "queries_per_optimizer_step": batch_size * queries_per_graph,
-        "node_count": n_nodes,
-        "edge_count_per_graph": len(edge_rows),
+        "node_count": 16,
+        "edge_count_per_graph": len(fixture_edges),
+        "collator_included": True,
         "seconds": elapsed,
         "seconds_per_step": elapsed / args.steps,
         "maxrss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
