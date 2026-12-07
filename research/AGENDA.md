@@ -1,5 +1,9 @@
 # Research agenda
 
+## R85 graph-equivariant adequacy protocol draft (2026-12-07)
+
+A new, not-yet-registered plan is drafted for a fresh input-equivalent graph-aware comparator gate after R84. It defines a two-layer query-conditioned message-passing model, new CC0 fit/dev data, isomorphism-disjoint graph families, three fixed seeds, BFS/marker audits, graph-cluster uncertainty and frozen adequacy thresholds. It cannot diagnose why R84 failed and has no data/results. Next: run a data-free implementation and resource feasibility review, then freeze a clean code lock before any new data generation. Confirmation is prohibited under this draft. See [R85 draft](R85_GRAPH_EQUIVARIANT_ADEQUACY_PLAN.md); R84 outcome: [archive](../results/r84_fit_dev_20261207_r1/README.md). Overall goal ACTIVE.
+
 ## R85 pre-protocol audit (2026-12-07)
 
 R84 source inspection shows a flat 288-feature adjacency/fact/target encoding and an ordinary MLP, while graph node IDs are permuted. This motivates—but does not prove—a symmetry/representation explanation for the poor MLP development scores. Train fit was near-perfect, but no learning curves or comparator ablations were recorded, so causes remain unresolved. The audit uses source and existing aggregate reports only; R84 dev is closed. If continuing this line, first freeze an input-equivalent graph-aware comparator adequacy study on fresh split-isomorphic-disjoint synthetic data, with an exact BFS oracle, preregistered strata/seed gates, and training diagnostics. Passing it only establishes comparator adequacy, not H3. See [R85 audit](R85_R84_MLP_ADEQUACY_SOURCE_AUDIT.md).
