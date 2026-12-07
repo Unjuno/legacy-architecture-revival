@@ -94,7 +94,7 @@ def verify_sumfile(root: Path) -> None:
         file_path = root / name
         if not file_path.is_file() or sha_file(file_path) != expected:
             raise ValueError(f"checksum mismatch: {file_path}")
-    actual = {p.name for p in root.iterdir() if p.is_file() and p.name != "SHA256SUMS"}
+    actual = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file() and p.name != "SHA256SUMS"}
     if seen != actual:
         raise ValueError(f"checksum manifest coverage mismatch: missing={sorted(actual-seen)}, extra={sorted(seen-actual)}")
 

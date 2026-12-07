@@ -1,6 +1,6 @@
 # R84: Multi-step marker propagation versus a compact neural reasoner
 
-Status: **PREREGISTERED, NOT_RUN; amended 2026-12-07 before data generation.** Amendments 001–003 separate confirmation inputs from gold, define isolated exec measurements, and pin the available CPU Torch version. Freeze this plan before generating any R84 theory, query, label, model output, or timing record. R84 tests H3 only. H1, H2, and historical causation are not part of this protocol. See [amendments 001–003](R84_AMENDMENT_001_CONFIRMATION_SEPARATION.md), [002](R84_AMENDMENT_002_WARM_CACHE_WORKERS.md), and [003](R84_AMENDMENT_003_TORCH_VERSION.md).
+Status: **FROZEN PREREGISTRATION; fit/development screen run 2026-12-07; H3 confirmation NOT_RUN_INADEQUATE_BASELINE.** The outcome is archived in [R84 result report](../results/r84_fit_dev_20261207_r1/README.md). The MLP comparator failed the preregistered development adequacy gate, so confirmation data were not generated and no H3 efficiency comparison was adjudicated. This protocol text remains the frozen pre-data design; do not rewrite it to fit the observed outcome. Amendments 001–003 separate confirmation inputs from gold, define isolated exec measurements, and pin the available CPU Torch version. R84 tests H3 only. H1, H2, and historical causation are not part of this protocol. See [amendments 001–003](R84_AMENDMENT_001_CONFIRMATION_SEPARATION.md), [002](R84_AMENDMENT_002_WARM_CACHE_WORKERS.md), and [003](R84_AMENDMENT_003_TORCH_VERSION.md).
 
 ## Rationale and scope
 

@@ -1,6 +1,6 @@
 # R84 experiment implementation
 
-This implementation follows [the preregistration](../../research/R84_MULTISTEP_MARKER_H3_PLAN.md) and its [confirmation input/gold separation amendment](../../research/R84_AMENDMENT_001_CONFIRMATION_SEPARATION.md), [exec measurement amendment](../../research/R84_AMENDMENT_002_WARM_CACHE_WORKERS.md), and [Torch version amendment](../../research/R84_AMENDMENT_003_TORCH_VERSION.md). No R84 data have been generated yet. The current scripts are a mechanics/development-screen implementation draft; they are not the complete frozen experiment runner.
+This implementation follows [the preregistration](../../research/R84_MULTISTEP_MARKER_H3_PLAN.md) and its [confirmation input/gold separation amendment](../../research/R84_AMENDMENT_001_CONFIRMATION_SEPARATION.md), [exec measurement amendment](../../research/R84_AMENDMENT_002_WARM_CACHE_WORKERS.md), and [Torch version amendment](../../research/R84_AMENDMENT_003_TORCH_VERSION.md). The fit/development implementation ran and its data and prediction audits passed; the registered MLP adequacy gate failed, so confirmation and full-path H3 benchmarking were not run. See the [R84 result archive](../../results/r84_fit_dev_20261207_r1/README.md). The result does not adjudicate H3 efficiency, H1/H2, or historical causes.
 
 ## Frozen sequence
 
