@@ -4,6 +4,7 @@ import argparse, hashlib, json
 from pathlib import Path
 import numpy as np
 from experiments.r101_teacher_pilot002.mechanics import STRATA, closure_depth
+from experiments.r101_teacher_pilot002.source_guard import verify_frozen_source
 
 
 def read_jsonl(path):
@@ -20,6 +21,7 @@ def sha256(path):
 
 
 def label(root: Path, audit_report: Path):
+    verify_frozen_source(root, require_head=True)
     report = json.loads(audit_report.read_text())
     manifest_path = root / "input_manifest.json"
     manifest = json.loads(manifest_path.read_text())

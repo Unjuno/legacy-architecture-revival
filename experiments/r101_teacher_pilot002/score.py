@@ -7,6 +7,7 @@ import torch
 from experiments.r101_teacher_pilot002.mechanics import STRATA, make_program, probe_graph
 from experiments.r101_teacher_pilot002.model import QueryRelationalTeacher, collate
 from experiments.r101_teacher_pilot002.label_inputs import read_jsonl
+from experiments.r101_teacher_pilot002.source_guard import verify_frozen_source
 from scripts.audit_r101_teacher_pilot002_mechanics import audit_graph, audit_seeded_graph
 
 MODEL_SEEDS=(52001,52003,52007); BOOT_DRAWS=20000
@@ -22,6 +23,7 @@ def predict(model, graphs, queries):
     with torch.inference_mode():return model(*batch).cpu().numpy()
 
 def main_score(data:Path,models:Path,audit_path:Path,out:Path):
+    freeze,_=verify_frozen_source(data)
     if out.exists() and any(out.iterdir()):raise FileExistsError('score output must be new')
     audit_report=json.loads(audit_path.read_text())
     if audit_report.get('status')!='PASS' or audit_report.get('errors') or audit_report.get('label_manifest_sha256')!=sha(data/'label_manifest.json'):
@@ -29,6 +31,8 @@ def main_score(data:Path,models:Path,audit_path:Path,out:Path):
     if audit_report.get('input_manifest_sha256')!=sha(data/'input_manifest.json'):
         raise RuntimeError('score audit input hash mismatch')
     training_report=json.loads((models/'training_report.json').read_text())
+    if training_report.get('source_commit')!=freeze.get('git_commit'):
+        raise RuntimeError('training source commit differs from frozen data source')
     if training_report.get('status')!='FIT_COMPLETE' or training_report.get('input_manifest_sha256')!=sha(data/'input_manifest.json') or training_report.get('label_manifest_sha256')!=sha(data/'label_manifest.json'):
         raise RuntimeError('training artifact is not bound to current audited data')
     fitted={(int(x['program_seed']),int(x['model_seed'])):x for x in training_report.get('models',[])}

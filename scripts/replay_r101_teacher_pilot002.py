@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse, hashlib, json
 from pathlib import Path
 import numpy as np
+from experiments.r101_teacher_pilot002.source_guard import verify_frozen_source
 
 MODEL_SEEDS=(52001,52003,52007)
 STRATA=tuple((h,d) for h,mx in zip(range(4,8),(1,2,3,4)) for d in range(1,mx+1))
@@ -19,6 +20,7 @@ def rows(path):
    if line.strip():yield json.loads(line)
 
 def replay(data_root:Path,models:Path,score_dir:Path, out:Path):
+ verify_frozen_source(data_root)
  report=json.loads((score_dir/'development_score.json').read_text());rng=np.random.Generator(np.random.PCG64(101902));errors=[];summ=[]
  if report.get('input_manifest_sha256')!=sha(data_root/'input_manifest.json') or report.get('label_manifest_sha256')!=sha(data_root/'label_manifest.json'):
   errors.append('score data manifest hash mismatch')

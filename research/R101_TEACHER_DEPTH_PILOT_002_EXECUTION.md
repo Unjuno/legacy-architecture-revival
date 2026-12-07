@@ -41,4 +41,6 @@ python scripts/replay_r101_teacher_pilot002.py \
   --score "$DATA_ROOT/score" --out "$DATA_ROOT/replay"
 ```
 
+The input audit and label generation must run on the exact reviewed clean HEAD. Later audit, training, scoring, replay, and archival commits may advance HEAD; these downstream stages verify the archived attestation/freeze hashes and every frozen source-file hash. Never modify a frozen source file for a rerun: create a new source review, freeze, and attempt instead.
+
 The 14,400-second cap covers all nine fits and their development evaluation. If any command fails, preserve the partial directory and logs, assign the next attempt number, and do not repair or reuse generated rows for a changed source. Confirmation is prohibited by pilot 002 even if the development screen passes; only a new preregistration may authorize it.

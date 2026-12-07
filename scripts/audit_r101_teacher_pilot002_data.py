@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse, hashlib, json
 from pathlib import Path
 import subprocess
+import numpy as np
 from scripts.audit_r101_teacher_pilot002_mechanics import audit_graph, audit_seeded_graph, closure
 
 STRATA=tuple((h,d) for h,mx in zip(range(4,8),(1,2,3,4)) for d in range(1,mx+1))
@@ -24,6 +25,26 @@ def rows(path):
     with Path(path).open() as f:
         for line in f:
             if line.strip(): yield json.loads(line)
+
+
+def replay_label_queries(edges, metadata, program, graph_id, rng):
+    """Independently reconstruct the frozen per-graph label draw sequence."""
+    closure_map=closure(edges,program)
+    queries=[];targets=[];strata=[];used_negative={h:set() for h in range(4,8)}
+    for head,depth in STRATA:
+        src,dst=map(int,metadata['endpoints'][f'{head}:{depth}'])
+        domain=[(s,t) for s in range(64) for t in range(64)
+                if s!=t and (s,head,t) not in closure_map and (s,t) not in used_negative[head]]
+        if not domain:raise ValueError(f'negative domain empty for {graph_id}/{head}/{depth}')
+        neg=domain[int(rng.integers(0,len(domain)))];used_negative[head].add(neg)
+        queries.extend([{'source':src,'relation':head,'target':dst,'positive':True,'stratum':[head,depth]},
+                        {'source':neg[0],'relation':head,'target':neg[1],'positive':False,'stratum':[head,depth]}])
+    rng.shuffle(queries)
+    for qi,q in enumerate(queries):
+        qid=f'q{qi:02d}';targets.append({'query_id':qid,'answer':bool(q.pop('positive'))})
+        strata.append({'query_id':qid,'stratum':q.pop('stratum')});queries[qi]={'query_id':qid,**q}
+    return ({'graph_id':graph_id,'nodes':64,'edges':edges,'queries':queries},
+            {'graph_id':graph_id,'targets':targets},{'graph_id':graph_id,'strata':strata})
 
 
 def audit_inputs(root: Path):
@@ -104,6 +125,7 @@ def audit_inputs(root: Path):
             byid = {x["graph_id"]: x for x in meta}
             if len(inp) != 800 or len(meta) != 800 or len(byid) != 800:
                 raise ValueError("graph coverage mismatch")
+            graph_rng=np.random.Generator(np.random.PCG64(int(se['data_seed'])))
             for i, g in enumerate(inp):
                 gid = f"p{ps}_{split}_{i:05d}"
                 if g["graph_id"] != gid or set(g) != {"graph_id", "nodes", "edges"}:
@@ -112,7 +134,7 @@ def audit_inputs(root: Path):
                 if m is None or m["split"] != split or m["index"] != i or m["program_seed"] != ps:
                     raise ValueError("metadata provenance mismatch")
                 audit_graph(g, m, program)
-                audit_seeded_graph(g,m,program,int(se['data_seed']))
+                audit_seeded_graph(g,m,program,rng=graph_rng)
                 if gid in seen[split]: raise ValueError("duplicate graph ID within split")
                 seen[split].add(gid)
             detail.append({"program_seed": ps, "split": split, "clusters": len(inp), "status": "PASS"})
@@ -123,6 +145,25 @@ def audit_inputs(root: Path):
 def audit_labels(root: Path, preaudit_path: Path):
     pre = json.loads(preaudit_path.read_text()); mp = root / "input_manifest.json"
     lm = root / "label_manifest.json"; labels = json.loads(lm.read_text())
+    manifest=json.loads(mp.read_text())
+    freeze_path=root/'code_freeze.json';freeze=json.loads(freeze_path.read_text())
+    if (sha(freeze_path)!=manifest.get('source_freeze_sha256')
+            or freeze.get('git_commit')!=manifest.get('source_commit')):
+        raise ValueError('current code freeze/input manifest mismatch before label audit')
+    review_path=root/'source_review_attestation.json'
+    if (not review_path.is_file() or sha(review_path)!=manifest.get('source_review_attestation_sha256')
+            or manifest.get('source_review_decision')!='PASS_NO_BLOCKING_FINDINGS'):
+        raise ValueError('source-review attestation changed before label audit')
+    review=json.loads(review_path.read_text())
+    expected_review={'study_id':'R101_TEACHER_DEPTH_PILOT_002','reviewed_commit':freeze.get('git_commit'),
+                     'decision':'PASS_NO_BLOCKING_FINDINGS','scope':'R101_PILOT002_SOURCE_ONLY',
+                     'blocking_findings_resolved':True}
+    if any(review.get(k)!=v for k,v in expected_review.items()):
+        raise ValueError('source-review attestation does not bind frozen commit before label audit')
+    if not str(review.get('reviewer','')).strip() or not str(review.get('reviewed_at','')).strip():
+        raise ValueError('source-review identity/timestamp missing before label audit')
+    if not str(review.get('review_url','')).startswith('https://github.com/'):
+        raise ValueError('source-review URL missing before label audit')
     if pre.get("status") != "PASS" or pre.get("errors") or pre.get("input_manifest_sha256") != sha(mp):
         raise ValueError("independent pre-label audit mismatch")
     if labels.get("stage") != "LABELED_AFTER_INPUT_AUDIT" or labels.get("input_manifest_sha256") != sha(mp):
@@ -131,7 +172,7 @@ def audit_labels(root: Path, preaudit_path: Path):
     if {(int(x['program_seed']),x['split']) for x in labels.get('splits',[])} != {
         (p,s) for p in (404,505,606) for s in ('fit','development')}:
         raise ValueError('label split coverage mismatch')
-    manifest = json.loads(mp.read_text()); detail=[]
+    detail=[]
     for pe in manifest["programs"]:
         ps=int(pe["seed"]); program=json.loads((root/pe["path"]).read_text())
         for split in ("fit","development"):
@@ -139,7 +180,7 @@ def audit_labels(root: Path, preaudit_path: Path):
             input_manifest=json.loads(mp.read_text())
             entry=next(x for x in input_manifest['splits'] if int(x['program_seed'])==ps and x['split']==split)
             metadata={x['graph_id']:x for x in rows(root/entry['audit'])}
-            input_graphs={x['graph_id']:x for x in rows(root/entry['inputs'])}
+            input_rows=list(rows(root/entry['inputs']))
             files={k:list(rows(root/v["path"])) for k,v in le["files"].items()}
             for k,v in le["files"].items():
                 if sha(root/v["path"])!=v["sha256"]: raise ValueError("label file hash mismatch")
@@ -148,7 +189,9 @@ def audit_labels(root: Path, preaudit_path: Path):
             strata={r["graph_id"]:r for r in files["query_audit"]}
             if not (len(requests)==len(targets)==len(strata)==800) or set(requests)!=set(targets) or set(requests)!=set(strata):
                 raise ValueError("label file graph coverage mismatch")
-            for gid, req in requests.items():
+            label_rng=np.random.Generator(np.random.PCG64(int(entry['data_seed'])+1_000_000))
+            for original in input_rows:
+                gid=original['graph_id'];req=requests[gid]
                 if len(req["queries"])!=20: raise ValueError("query count mismatch")
                 tmap={x["query_id"]:bool(x["answer"]) for x in targets[gid]["targets"]}
                 smap={x["query_id"]:tuple(x["stratum"]) for x in strata[gid]["strata"]}
@@ -157,10 +200,15 @@ def audit_labels(root: Path, preaudit_path: Path):
                     raise ValueError("query/target/audit ID mismatch")
                 if set(qmap)!={f'q{i:02d}' for i in range(20)}:
                     raise ValueError('opaque query ID set mismatch')
-                original=input_graphs.get(gid)
-                if original is None or req['nodes']!=64 or req['edges']!=original['edges']:
+                if req['nodes']!=64 or req['edges']!=original['edges']:
                     raise ValueError('labeled request changed the audited input graph')
-                closure_map=closure(req["edges"],program)
+                expected_request,expected_targets,expected_strata=replay_label_queries(
+                    original['edges'],metadata[gid],program,gid,label_rng)
+                if req!=expected_request:raise ValueError(f'label request differs from frozen PCG64 stream for {gid}')
+                if targets[gid]!=expected_targets:
+                    raise ValueError(f'label targets/order differ from frozen PCG64 stream for {gid}')
+                if strata[gid]!=expected_strata:
+                    raise ValueError(f'query audit/order differs from frozen PCG64 stream for {gid}')
                 observed={cell:[] for cell in STRATA}; negs={h:set() for h in range(4,8)}
                 for qid,q in qmap.items():
                     head=int(q["relation"]); src=int(q["source"]); dst=int(q["target"])

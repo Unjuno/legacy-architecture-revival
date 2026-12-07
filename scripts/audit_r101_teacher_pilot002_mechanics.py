@@ -140,9 +140,8 @@ def _seeded_relation_path(head, depth, rules):
     return prefix+[right] if left==head-1 else [left]+prefix
 
 
-def _reconstruct_seeded_graph(program, seed, probe_pair=None):
+def _reconstruct_seeded_graph(program, rng, probe_pair=None):
     """Independent PCG64 replay of Amendment 003/005 graph draw consumption."""
-    rng=np.random.Generator(np.random.PCG64(int(seed)))
     perm=list(map(int,rng.permutation(64)))
     rules={int(row['head']):tuple(map(int,row['body'])) for row in program['rules']}
     strata=tuple((h,d) for h,mx in zip(range(4,8),(1,2,3,4)) for d in range(1,mx+1))
@@ -176,9 +175,12 @@ def _reconstruct_seeded_graph(program, seed, probe_pair=None):
     return graph,meta
 
 
-def audit_seeded_graph(graph, meta, program, seed, *, probe_pair=None):
+def audit_seeded_graph(graph, meta, program, seed=None, *, rng=None, probe_pair=None):
     """Require exact input and sidecar equality with independent seeded reconstruction."""
-    expected_graph,expected_meta=_reconstruct_seeded_graph(program,seed,probe_pair)
+    if rng is None:
+        if seed is None:raise ValueError('provide a seed or sequential PCG64 stream')
+        rng=np.random.Generator(np.random.PCG64(int(seed)))
+    expected_graph,expected_meta=_reconstruct_seeded_graph(program,rng,probe_pair)
     actual_edges=[list(map(int,e)) for e in graph['edges']]
     if graph.get('nodes')!=64 or actual_edges!=expected_graph['edges']:
         raise AssertionError(f'graph differs from frozen PCG64 draw sequence for seed={seed}')
@@ -194,5 +196,5 @@ def audit_seeded_graph(graph, meta, program, seed, *, probe_pair=None):
     expected_rules={int(k):tuple(map(int,v)) for k,v in expected_meta['rules'].items()}
     if actual_rules!=expected_rules:
         raise AssertionError(f'rule sidecar differs from seeded reconstruction for seed={seed}')
-    return {"status":"PASS","seed":int(seed),"probe_pair":list(probe_pair) if probe_pair is not None else None,
+    return {"status":"PASS","seed":int(seed) if seed is not None else None,"probe_pair":list(probe_pair) if probe_pair is not None else None,
             "exact_pcg64_reconstruction":True}

@@ -8,6 +8,7 @@ import torch
 import torch.nn.functional as F
 from experiments.r101_teacher_pilot002.label_inputs import read_jsonl
 from experiments.r101_teacher_pilot002.model import QueryRelationalTeacher, collate
+from experiments.r101_teacher_pilot002.source_guard import verify_frozen_source
 
 MODEL_SEEDS=(52001,52003,52007); MAX_EPOCHS=60; PATIENCE=8; BATCH=8; CAP=14400
 
@@ -49,6 +50,7 @@ def evaluate_loss(model,clusters):
     return total/count
 
 def train(data:Path,audit:Path,out:Path):
+    verify_frozen_source(data)
     if out.exists() and any(out.iterdir()):raise FileExistsError('training output directory is nonempty')
     am=json.loads(audit.read_text());lm=json.loads((data/'label_manifest.json').read_text())
     if am.get('status')!='PASS' or am.get('errors') or am.get('label_manifest_sha256')!=sha(data/'label_manifest.json'):

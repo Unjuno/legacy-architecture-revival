@@ -17,9 +17,13 @@ def schema_smoke():
         program = make_program(seed)
         rules = {tuple(map(int, r["body"])): int(r["head"]) for r in program["rules"]}
         graph_seed=data_seeds[seed]
-        graph, meta = build_graph(program, np.random.Generator(np.random.PCG64(graph_seed)))
-        audit_graph(graph, meta, program)
-        audit_seeded_graph(graph,meta,program,graph_seed)
+        graph_rng=np.random.Generator(np.random.PCG64(graph_seed))
+        audit_rng=np.random.Generator(np.random.PCG64(graph_seed))
+        graph, meta = None, None
+        for _ in range(3):
+            graph,meta=build_graph(program,graph_rng)
+            audit_graph(graph,meta,program)
+            audit_seeded_graph(graph,meta,program,rng=audit_rng)
         depths = closure_depth(graph["edges"], rules)
         for head, depth in STRATA:
             src, dst = meta["endpoints"][f"{head}:{depth}"]
