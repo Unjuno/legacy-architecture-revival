@@ -77,7 +77,7 @@ This remains synthetic, symbolic-input work and cannot establish natural-languag
 
 ## R101 pre-registration gate: teacher depth-adequacy pilot
 
-Date: 2026-12-07. Status: **DESIGN ONLY / NOT_RUN**. This is a prerequisite proposal, not the R101 semantic H2/H3 benchmark and not a revival of FAUSTUS. No old split is reopened, and no R101 data/model training is authorized by this note.
+Date: 2026-12-07. Status: **PILOT PREREGISTERED / IMPLEMENTATION AND DATA NOT RUN**. See [teacher depth-adequacy preregistration 001](R101_TEACHER_DEPTH_PILOT_PREREG_001.md). This is a prerequisite screen, not the R101 semantic H2/H3 benchmark and not a revival of FAUSTUS. No old split is reopened; the preregistration authorizes only the specified fresh fit/development pilot, with no confirmation generation.
 
 ### H / T / D / C / U
 
@@ -91,4 +91,4 @@ Date: 2026-12-07. Status: **DESIGN ONLY / NOT_RUN**. This is a prerequisite prop
 
 Before data generation, freeze teacher architecture and typed input/query contract, exact proof-depth definition, program replication and within-program graph/entity split, per-cell cluster count justified by a data-free power/precision calculation, score metric, audit implementation, optimizer budget, and CPU cost cap. If a candidate teacher cannot have adequate receptive depth without making full-path serving implausibly expensive, stop this branch before emitting training data and record `NOT_RUN_INFEASIBLE_TEACHER`. If the pilot fails, do not proceed to compiler/H3 comparisons or inspect any held-out confirmation split. If it passes, write a separate full preregistration with independent C/G/O/F routes, H2/H3 gates, bootstrapping, complete serving-cost boundary, memory, artifact size, and offline compilation cost.
 
-The R101 design's current state remains **unregistered; H1/H2/H3 NOT_RUN**. Its exhaustive C/G/O mechanics pass validates finite evaluator behavior only and does not change this state. The proposed teacher-adequacy pilot is not preregistered or executed.
+The R101 semantic H2/H3 experiment remains **unregistered; H1/H2/H3 NOT_RUN**. Its exhaustive C/G/O mechanics pass validates finite evaluator behavior only and does not change this state. Teacher pilot 001 is preregistered, but its implementation, data, fit, and development screen remain NOT_RUN.
