@@ -238,7 +238,7 @@ def verify_eval(inputs: list[dict[str, Any]], gold: list[dict[str, Any]], split:
 
 
 def verify_archive(archive: Path, registry_path: Path, development: Path | None = None,
-                   gate_path: Path | None = None) -> dict[str, Any]:
+                   gate_path: Path | None = None, independent_audit_path: Path | None = None) -> dict[str, Any]:
     manifest_path = archive / "manifest.json"
     manifest = json.loads(manifest_path.read_text())
     registry_report = validate_registry(registry_path)
@@ -287,8 +287,8 @@ def verify_archive(archive: Path, registry_path: Path, development: Path | None 
         expected_files = {"confirmation_inputs.jsonl", "confirmation_gold.jsonl"}
         if set(manifest["file_sha256"]) != expected_files:
             raise ValueError("confirmation file inventory mismatch")
-        if development is None or gate_path is None:
-            raise ValueError("confirmation audit requires its development archive and gate file")
+        if development is None or gate_path is None or independent_audit_path is None:
+            raise ValueError("confirmation audit requires its development archive, gate file, and independent development audit report")
         development_audit = verify_archive(development, registry_path)
         if development_audit.get("status") != "INDEPENDENT_CORPUS_AUDIT_PASS":
             raise ValueError("development archive did not pass independent audit")
@@ -320,6 +320,13 @@ def verify_archive(archive: Path, registry_path: Path, development: Path | None 
             raise ValueError("development gate is stale or bound to different artifacts")
         if not re.fullmatch(r"[0-9a-f]{64}", str(gate.get("independent_audit_sha256", ""))):
             raise ValueError("development gate lacks independent audit digest")
+        if gate["independent_audit_sha256"] != sha256(independent_audit_path):
+            raise ValueError("development gate independent audit digest mismatch")
+        independent_audit = json.loads(independent_audit_path.read_text())
+        if (independent_audit.get("status") != "INDEPENDENT_CORPUS_AUDIT_PASS"
+                or independent_audit.get("stage") != "development"
+                or independent_audit.get("archive_manifest_sha256") != sha256(development / "manifest.json")):
+            raise ValueError("independent audit report is not a passing audit of the bound development archive")
         for split in ("train", "validation"):
             for row in read_jsonl(development / f"{split}_gold.jsonl"):
                 if split == "train":
@@ -347,10 +354,11 @@ def main() -> None:
     ap.add_argument("registry", type=Path)
     ap.add_argument("--development", type=Path, help="required for confirmation archive audit")
     ap.add_argument("--gate", type=Path, help="required for confirmation archive audit")
+    ap.add_argument("--independent-audit", type=Path, help="required development corpus audit report for confirmation audit")
     ap.add_argument("--output", type=Path)
     args = ap.parse_args()
     try:
-        report = verify_archive(args.archive, args.registry, args.development, args.gate)
+        report = verify_archive(args.archive, args.registry, args.development, args.gate, args.independent_audit)
     except Exception as exc:
         report = {"status": "INDEPENDENT_CORPUS_AUDIT_FAIL", "errors": [str(exc)]}
     payload = json.dumps(report, indent=2, sort_keys=True) + "\n"

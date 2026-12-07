@@ -245,7 +245,7 @@ def ids_from_development(path: Path) -> set[str]:
     return used
 
 
-def check_gate(gate_path: Path, development_path: Path, registry_sha: str) -> dict[str, Any]:
+def check_gate(gate_path: Path, development_path: Path, registry_sha: str, audit_path: Path) -> dict[str, Any]:
     gate = json.loads(gate_path.read_text())
     required = {
         "schema", "status", "development_manifest_sha256", "template_registry_sha256",
@@ -273,6 +273,13 @@ def check_gate(gate_path: Path, development_path: Path, registry_sha: str) -> di
     for key in required - {"schema", "status", *expected.keys()}:
         if not re.fullmatch(r"[0-9a-f]{64}", str(gate[key])):
             raise ValueError(f"development gate {key} must be a SHA-256 hex digest")
+    if gate["independent_audit_sha256"] != sha256(audit_path):
+        raise ValueError("development gate independent audit digest does not match audit report")
+    audit = json.loads(audit_path.read_text())
+    if (audit.get("status") != "INDEPENDENT_CORPUS_AUDIT_PASS"
+            or audit.get("stage") != "development"
+            or audit.get("archive_manifest_sha256") != dev_manifest_sha):
+        raise ValueError("independent audit report is not a passing audit of this development archive")
     return gate
 
 
@@ -379,6 +386,7 @@ def main() -> None:
     ap.add_argument("--output", type=Path)
     ap.add_argument("--development", type=Path)
     ap.add_argument("--gate", type=Path)
+    ap.add_argument("--independent-audit", type=Path, help="passing development corpus audit report bound by the gate")
     args = ap.parse_args()
     if args.self_check:
         print(json.dumps(self_check(), indent=2, sort_keys=True))
@@ -393,10 +401,10 @@ def main() -> None:
         rows = development_rows(registry)
         manifest = write_archive(args.output, "development", rows, args.registry, registry)
     else:
-        if args.development is None or args.gate is None:
-            ap.error("confirmation requires --development and --gate")
+        if args.development is None or args.gate is None or args.independent_audit is None:
+            ap.error("confirmation requires --development, --gate, and --independent-audit")
         used = ids_from_development(args.development)
-        check_gate(args.gate, args.development, sha256(args.registry))
+        check_gate(args.gate, args.development, sha256(args.registry), args.independent_audit)
         rows = generate_confirmation(registry, used)
         manifest = write_archive(args.output, "confirmation", rows, args.registry, registry, args.gate, args.development)
     print(json.dumps({"output": str(args.output), "status": manifest["status"], "counts": manifest["counts"]}, indent=2))

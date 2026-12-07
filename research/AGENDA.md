@@ -8,6 +8,8 @@ Cross-study interpretation is now captured in [PROGRAM_SYNTHESIS_20261207.md](PR
 
 The direct H3 follow-up has already been completed: R68 failed the 2× speed gate at Q=8 despite exact accuracy and lower table/RSS; R69 found the frozen speed gate passes at Q=128/256 but not Q=8/32 on known programs; R70 passed at Q=128/256 on three newly sampled programs. This sequence should not be repeated. The next distinct experiment remains H1 on raw text-to-structure (R75 or a newly audited rights-cleared candidate); R75 cannot generate until independent template review passes. See [R68](../results/r68_classical_mlp_h3_20261206_r1/REPORT.md), [R69](../results/r69_query_density_20261206_r1/REPORT.md), and [R70](../results/r70_new_program_20261206_r1/REPORT.md).
 
+The current H1 candidate screen keeps R75 primary and records why immediate alternatives do not displace it: R83 has a similar independent-review/non-ceiling gate, R99's exact data variant rights and provenance are open, R88/R89 are parked on rights/quality issues, and R27's scoped parsing/H3 work is already tested. No payload or model access was performed during this comparison. See [H1 next-cycle screen](H1_NEXT_CYCLE_CANDIDATE_SCREEN_20261207.md). Continue independent source/protocol work; do not open R75 generation until review passes.
+
 R75's code/protocol static audit found the freeze and confirmation gates correctly precede model/data scoring, with no H1 decision defect identified. It also confirms R75 timing is descriptive component-sum accounting and cannot establish a speed advantage; the independent verifier does not replay OS latency/RSS. See [static audit](../results/r75_runner_static_audit_20261207_r1/README.md). No model/data run was performed.
 
 ## R99 GeoQuery / CHILL candidate audit (2026-12-07)
@@ -686,3 +688,6 @@ In parallel, keep R75 FAUSTUS pre-data. Its next action is still independent hum
 
 
 **R82 continuation (active):** tokenizer and mechanics fixtures pass; the fresh fit/development builder, tokenizer-aware independent auditor, paired runner, replay verifier and gate finalizer are implemented. Source audit found and fixed a runner import-path defect and added a mandatory hash-matched passing data audit before training. Corpus/model runs remain NOT_RUN. Next freeze and rerun fixtures, then generate/audit development data only. Do not conclude the overall goal at this cycle boundary. See [R82 protocol](R82_TOKENIZER_COMPATIBLE_TYPED_IR_PLAN.md).
+# R75 next actions (2026-12-07)
+
+Keep R75 pre-data. Complete independent human semantic decisions for all 140 candidate forms; then rerun registry and corpus-generator gates against the reviewed candidate and updated preregistration bindings. Before confirmation, use the hardened audit-file binding from [Amendment 006](R75_PREREGISTRATION_AMENDMENT_006.md). Do not treat the data-free self-check/smoke as corpus validation or H1 evidence. If independent review is unavailable, continue source-grounded candidate screening; do not bypass the review gate.
