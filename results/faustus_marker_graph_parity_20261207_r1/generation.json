@@ -1,0 +1,22 @@
+{
+  "cpu_governor": "unavailable",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "edges_total_including_parallel_duplicates": 31620,
+  "generator_sha256": "3e7aad6909cdfbcdead6ef943f69a2f0716950666fb98f315db9c45241feced3",
+  "graphs": 1200,
+  "graphs_per_seed": 400,
+  "graphs_sha256": "d5e0407fe127a3ce93d670d2c752c5f047b1001dd4356ac850641c4213be228f",
+  "logical_cpus": 5,
+  "nodes_total": 12007,
+  "origins_total": 3572,
+  "plan_sha256": "91342c8d28453683544b8a11407a2fa9f890d01ffacdc1aff62f1488d239016d",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "registered_commit": "21ee46e7e52e2bed2f18876036ac3d0c2036ee7e",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "status": "GENERATED_UNSCORED_MECHANICS_FIXTURES"
+}

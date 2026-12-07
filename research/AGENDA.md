@@ -2,7 +2,7 @@
 
 ## R1 graph-level marker parity audit (2026-12-07)
 
-A synthetic mechanics audit is registered to compare the partial nine-state DFA and Table 3 proposer against an independent regex-path graph search on 1,200 seeded cyclic/branching graphs. The existing verifier exhaustively checks path words through length seven but does not broadly sample graph topology. The preregistration freezes seeds, graph bounds, exact-set parity gate, and limits; generator/verifier are committed before graph generation. Status: **NOT_RUN**. No external dataset is used. This cannot establish source fidelity, semantics, efficiency, H1/H2/H3 or historical cause. See [plan](R1_MARKER_GRAPH_PARITY_AUDIT_PLAN.md).
+The registered independent graph-language audit passes on 1,200 fresh synthetic graphs (400 per seed): 693/693 accepted marker-property records match, with zero accepted-set or Table 3 collision-candidate mismatches. Input hashes, verifier/generator/plan hashes, and all row-count gates pass. This verifies finite branching/cyclic graph mechanics only. It does not establish semantic quality, source fidelity, full FAUSTUS, speed, H1/H2/H3, or historical cause. See [plan](R1_MARKER_GRAPH_PARITY_AUDIT_PLAN.md) and [immutable result archive](../results/faustus_marker_graph_parity_20261207_r1/README.md). Overall objective remains ACTIVE.
 
 ## FAUSTUS agenda singleton View guard (2026-12-06)
 

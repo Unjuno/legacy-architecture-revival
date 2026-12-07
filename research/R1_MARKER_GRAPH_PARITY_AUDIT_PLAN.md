@@ -1,6 +1,6 @@
 # R1 graph-level marker parity audit
 
-Status: **PREREGISTERED SYNTHETIC MECHANICS CHECK; NOT_RUN** (2026-12-07). No external dataset is used. This audit tests implementation parity only. It does not evaluate semantic quality, H1/H2/H3, runtime efficiency, historical failure causes, or complete FAUSTUS/KODIAK behavior.
+Status: **PREREGISTERED SYNTHETIC MECHANICS CHECK; EXECUTION PASS_R1_GRAPH_LEVEL_PARITY** (2026-12-07). No external dataset is used. This audit tests implementation parity only. It does not evaluate semantic quality, H1/H2/H3, runtime efficiency, historical failure causes, or complete FAUSTUS/KODIAK behavior.
 
 ## Scope and source basis
 
@@ -17,3 +17,7 @@ Norvig (1989), “Marker Passing as a Weak Method for Text Inferencing,” *Cogn
 ## Execution and preservation
 
 After this plan, generator, and independent verifier are committed, run the generator to a new immutable result directory and invoke the independent verifier once. Store raw JSONL inputs, generation summary, verification output, environment, source hashes, and checksums. Never overwrite a prior attempt. The expected cost is bounded Python graph generation/search; no model, external dataset, hosted API, or paid compute is used. The overall research goal remains active regardless of this mechanics result.
+
+## Result addendum (2026-12-07)
+
+The preregistered run completed from commit `21ee46e7e52e2bed2f18876036ac3d0c2036ee7e`. The independent verifier checked 1,200 graphs (400 per seed), 12,007 nodes, 31,620 edges including duplicates, and 3,572 marker origins. It found 693 accepted marker-property records in each implementation, zero symmetric-set mismatches, and zero Table 3 candidate mismatches. Every frozen design/hash/row-count check passed: **PASS_R1_GRAPH_LEVEL_PARITY**. Raw input and per-graph results are in [the immutable result archive](../results/faustus_marker_graph_parity_20261207_r1/README.md). The result is limited to finite synthetic mechanics; it does not validate semantic correctness, source transcription, full FAUSTUS, speed, H1/H2/H3, or historical causes. Overall goal remains active.
