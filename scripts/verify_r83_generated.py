@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 from collections import Counter
@@ -21,6 +22,14 @@ EXPECTED = {
 def read_jsonl(path: Path):
     with path.open(encoding="utf-8") as stream:
         return [json.loads(line) for line in stream if line.strip()]
+
+
+def sha256(path: Path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def template_regex(template: str):
@@ -183,6 +192,7 @@ def main():
     parser.add_argument("--development-gold", type=Path, required=True)
     parser.add_argument("--confirmation-inputs", type=Path)
     parser.add_argument("--confirmation-gold", type=Path)
+    parser.add_argument("--output", type=Path, help="write independent audit report without overwriting")
     args = parser.parse_args()
     if (args.confirmation_inputs is None) != (args.confirmation_gold is None):
         raise SystemExit("confirmation input and gold files must be supplied together")
@@ -193,7 +203,19 @@ def main():
     if args.confirmation_inputs:
         reports.append(verify_split("confirmation", args.confirmation_inputs, args.confirmation_gold,
                                     cues, aliases, case_ids))
-    print(json.dumps({"status": "PASS_INDEPENDENT_RECORD_AND_ORACLE_AUDIT", "reports": reports}, indent=2))
+    inputs = {"fit": args.fit_inputs, "development": args.development_inputs}
+    gold = {"fit": args.fit_gold, "development": args.development_gold}
+    if args.confirmation_inputs:
+        inputs["confirmation"] = args.confirmation_inputs
+        gold["confirmation"] = args.confirmation_gold
+    report = {"status": "PASS_INDEPENDENT_RECORD_AND_ORACLE_AUDIT", "reports": reports,
+              "records": [{"split": split, "inputs_sha256": sha256(inputs[split]),
+                           "gold_sha256": sha256(gold[split])} for split in inputs]}
+    serialized = json.dumps(report, indent=2) + "\n"
+    if args.output:
+        with args.output.open("x", encoding="utf-8") as stream:
+            stream.write(serialized)
+    print(serialized, end="")
 
 
 if __name__ == "__main__":

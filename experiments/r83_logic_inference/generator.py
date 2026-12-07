@@ -155,7 +155,7 @@ def generate_theory(split: str, theory_id: int, seed: int, manifest: dict):
     heldout_nodes = [f"h{i}" for i in range(10)]
     heldout_max = 6 if split == "development" else 8
     seen_internal = _sample_component(rng, seen_nodes, 3, 5)
-    heldout_internal = _sample_component(rng, heldout_nodes, 2, heldout_max)
+    heldout_internal = [] if split == "fit" else _sample_component(rng, heldout_nodes, 2, heldout_max)
     all_internal_edges = seen_internal + heldout_internal
     alias_map = _balanced_alias_map(rng, seen_nodes + heldout_nodes, all_internal_edges)
     seen_edges = [(alias_map[s], alias_map[t]) for s, t in seen_internal]
@@ -180,12 +180,8 @@ def generate_theory(split: str, theory_id: int, seed: int, manifest: dict):
             row, label, metadata = _render_edge(source, target, family, family["id"], False, "")
             premise_records.append((row, label, metadata))
             edge_rows.append((source, target))
-    else:
-        for index, (source, target) in enumerate(heldout_edges):
-            family = seen_families[(index + 6) % len(seen_families)]
-            row, label, metadata = _render_edge(source, target, family, family["id"], True, "")
-            premise_records.append((row, label, metadata))
-            edge_rows.append((source, target))
+    # Fit uses one 10-alias component: six positive edges plus six explicit
+    # no-edge examples. The second component is reserved for evaluation.
 
     no_edge_family = manifest["shared_controls"][0]
     non_edges = [(s, t) for s in seen_alias_nodes for t in heldout_alias_nodes]
