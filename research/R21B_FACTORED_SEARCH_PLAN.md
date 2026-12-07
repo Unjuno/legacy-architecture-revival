@@ -1,6 +1,6 @@
 # R21b: factored Table-3 search comparison
 
-Status: **AMENDED CONFIRMATORY VARIANT; NOT_RUN.** R21 r1/r2 remain immutable failure/partial archives and are excluded. This design responds to a measured compute bottleneck in r2 (candidate-pair materialization reached 2,596,368 records in one graph and made the full registered grid infeasible). The amendment changes output representation, not the path recognizers, graph task, hypotheses, or decision threshold. Fresh seeds avoid reusing the nine viewed r2 instances.
+Status: **COMPLETED 2026-12-05 — PASS_NARROW_OUTPUT_EQUIVALENCE; latency direction is workload-conditional.** The amended preregistration below was frozen before its 60 fresh inputs. R21 r1/r2 remain immutable failure/partial archives and are excluded. The factored descriptor addressed r2’s explicit-pair output bottleneck without changing the path recognizers or candidate set. Full outcome: [R21b report](../results/faustus_r21b_search_comparison_20261205_r1/README.md); a separate read-only exact-output replay passed on 2026-12-07 ([replay archive](../results/faustus_r21b_archive_replay_20261207_r1/README.md)). The preregistered design and numerical criteria below are preserved.
 
 ## Lossless factored candidate contract
 
