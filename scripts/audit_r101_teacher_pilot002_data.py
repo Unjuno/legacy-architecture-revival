@@ -35,6 +35,22 @@ def audit_inputs(root: Path):
     freeze_path=root/'code_freeze.json';freeze=json.loads(freeze_path.read_text())
     if sha(freeze_path)!=manifest.get('source_freeze_sha256') or freeze.get('git_commit')!=manifest.get('source_commit'):
         raise ValueError('source freeze provenance mismatch')
+    review_path=root/'source_review_attestation.json'
+    if (not review_path.is_file() or sha(review_path)!=manifest.get('source_review_attestation_sha256')
+            or manifest.get('source_review_decision')!='PASS_NO_BLOCKING_FINDINGS'):
+        raise ValueError('independent source-review attestation missing or hash mismatch')
+    review=json.loads(review_path.read_text())
+    expected_review={'study_id':'R101_TEACHER_DEPTH_PILOT_002',
+                     'reviewed_commit':freeze.get('git_commit'),
+                     'decision':'PASS_NO_BLOCKING_FINDINGS',
+                     'scope':'R101_PILOT002_SOURCE_ONLY',
+                     'blocking_findings_resolved':True}
+    if any(review.get(k)!=v for k,v in expected_review.items()):
+        raise ValueError('source-review attestation does not pass or bind frozen commit')
+    if not str(review.get('reviewer','')).strip() or not str(review.get('reviewed_at','')).strip():
+        raise ValueError('source-review identity/timestamp missing')
+    if not str(review.get('review_url','')).startswith('https://github.com/'):
+        raise ValueError('source-review reference is not a GitHub URL')
     if subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()!=freeze.get('git_commit'):
         raise ValueError('source commit does not match freeze')
     for file_row in freeze['files']:

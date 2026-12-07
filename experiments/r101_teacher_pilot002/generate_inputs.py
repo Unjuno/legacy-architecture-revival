@@ -31,12 +31,29 @@ def verify_freeze(path: Path):
             raise RuntimeError(f"frozen source mismatch: {item['path']}")
     return freeze
 
-def generate(out: Path, freeze_path: Path):
+def verify_review(path: Path, frozen_commit: str):
+    review=json.loads(path.read_text())
+    required={"study_id":"R101_TEACHER_DEPTH_PILOT_002",
+              "reviewed_commit":frozen_commit,
+              "decision":"PASS_NO_BLOCKING_FINDINGS",
+              "scope":"R101_PILOT002_SOURCE_ONLY",
+              "blocking_findings_resolved":True}
+    if any(review.get(k)!=v for k,v in required.items()):
+        raise RuntimeError("independent source-review attestation does not pass or bind frozen commit")
+    if not str(review.get("reviewer","")).strip():raise RuntimeError("reviewer identity is required")
+    if not str(review.get("reviewed_at","")).strip():raise RuntimeError("review timestamp is required")
+    if not str(review.get("review_url","")).startswith("https://github.com/"):
+        raise RuntimeError("GitHub source-review reference is required")
+    return review
+
+def generate(out: Path, freeze_path: Path, review_path: Path):
     freeze=verify_freeze(freeze_path)
+    review=verify_review(review_path,freeze['git_commit'])
     if out.exists() and any(out.iterdir()):
         raise FileExistsError(f"refusing to overwrite nonempty {out}")
     out.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(freeze_path,out/'code_freeze.json')
+    shutil.copyfile(review_path,out/'source_review_attestation.json')
     programs, splits = [], []
     for pseed in PROGRAM_SEEDS:
         pdir = out / f"program_{pseed}"; pdir.mkdir()
@@ -66,6 +83,8 @@ def generate(out: Path, freeze_path: Path):
                            "audit_sha256": sha256(meta_path)})
     manifest = {"study_id": "R101_TEACHER_DEPTH_PILOT_002", "stage": "INPUT_ONLY_PRE_LABEL",
                 "source_commit": freeze['git_commit'], "source_freeze_sha256": sha256(freeze_path),
+                "source_review_attestation_sha256":sha256(out/'source_review_attestation.json'),
+                "source_review_decision":review['decision'],
                 "programs": programs, "splits": splits, "labels_generated": False}
     (out / "input_manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     return manifest
@@ -73,7 +92,9 @@ def generate(out: Path, freeze_path: Path):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True);ap.add_argument('--freeze',required=True)
-    args=ap.parse_args();generate(Path(args.out),Path(args.freeze))
+    ap.add_argument('--review-attestation',required=True,
+                    help='JSON review decision bound to the exact frozen source commit')
+    args=ap.parse_args();generate(Path(args.out),Path(args.freeze),Path(args.review_attestation))
 
 if __name__ == "__main__":
     main()
