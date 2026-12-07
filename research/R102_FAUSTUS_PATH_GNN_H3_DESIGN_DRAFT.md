@@ -12,7 +12,13 @@ R102 asks whether a small learned graph executor can preserve exact Table-2 acce
 
 Use Norvig (1989) Table 2 path-half languages as already transcribed in `experiments/faustus_r21/run.py`, and R21c's M0 route as the classical comparator. Input is the serialized directed, labeled graph plus the 40 marker-origin node IDs. Output is the complete set of `(marker, concept, property)` accepted records for the five Table-2 properties. The downstream Table-3 collision projection is reported as a secondary metric only; it does not add semantic agenda acceptance.
 
-The learned comparator is a small, attention-free relational message-passing network with relation-and-direction-specific message weights and shared node updates. It receives only the same graph and marker origins. It must predict per-origin, per-node, per-property binary membership and serialize the identical accepted-record schema. No gold path length, planted-witness location, target property per marker, or metadata is an input. A single registered depth/width/configuration is selected using fit/development only; no architecture sweep over confirmation is permitted. This design choice itself requires a code/data-access audit before final preregistration.
+The learned comparator is a small, attention-free relational message-passing network with relation-and-direction-specific message weights and shared node updates. It receives only the same graph and marker origins. It must predict per-origin, per-node, per-property binary membership and serialize the identical accepted-record schema. No gold path length, planted-witness location, target property per marker, node-ID embedding, or metadata is an input; outputs must be permutation-equivariant. It may not add global attention, graph-wide pooling broadcast, or a separate symbolic closure, since those would change the candidate being tested. A single registered depth/width/configuration is selected using fit/development only; no architecture sweep over confirmation is permitted. This design choice itself requires a code/data-access audit before final preregistration.
+
+Training targets may be generated offline by the exact classical executor and cross-checked against the independent Table-2 oracle, but that use is supervision for the H3 comparator only. It is not an H2 result: H2 in this program is transfer into a lightweight classical execution mechanism, whereas R102 evaluates a learned neural execution route. Keep generated confirmation targets sealed until one-time evaluation.
+
+## Theory scope check (2026-12-07)
+
+Xu et al. (2019, §3, Eq. 2.1, p. 2) define neighborhood aggregation and state that after `k` iterations a node representation captures structural information within its `k`-hop neighborhood. This supports the finite-receptive-field concern for the specific local, fixed-depth R102 model. It does **not** prove that every learned executor fails on the finite R102 graph domain: a depth at least as large as the graph's relevant path bound, an adaptive/recurrent model, or a global operation could change that conclusion. R102 therefore tests one explicitly bounded GNN candidate against exact `D*` closure; any negative result must not be generalized to all neural or learned execution mechanisms.
 
 ## H / T / D / C / U
 
@@ -25,7 +31,7 @@ The learned comparator is a small, attention-free relational message-passing net
 ## Controls required before preregistration
 
 1. Independently audit how M0 and its regex oracle encode inverse traversals, cycles, duplicate edges, `D*` closure and accepted-record deduplication; retain output from both.
-2. Implement the GNN with no attention and no test of gold metadata. Audit masking/padding so absent nodes and absent marker channels cannot leak labels.
+2. Implement the GNN with no attention, global pooling/broadcast, node-ID features, or test of gold metadata. Audit masking/padding so absent nodes and absent marker channels cannot leak labels; relabel nodes under independent permutations and require output equivariance.
 3. Establish a fit-only model-adequacy gate and class-balanced loss/threshold-selection protocol using development data. Freeze thresholds per property before confirmation. Do not tune on R21c outputs or confirmation scores.
 4. Benchmark cold-start and steady-state separately. The primary end-to-end path includes checkpoint load per single request, JSON parsing, graph construction, inference, thresholding and output encoding; additionally report a preloaded repeated-request sensitivity with no substitution for primary.
 5. Pin CPU thread count, BLAS/PyTorch backend, dtype, batch size, affinity/governor availability, Python/framework versions and GPU state. Run paired methods on the same host with randomized order and process-isolated peak RSS.
@@ -38,5 +44,6 @@ This draft is not permission to generate data or fit a model. Before registratio
 ## Sources
 
 - Norvig, P. (1989), “Marker Passing as a Weak Method for Text Inferencing,” *Cognitive Science* 13(4), 569–620. DOI: [10.1207/s15516709cog1304_4](https://doi.org/10.1207/s15516709cog1304_4), Table 2 pp. 599–600; §12 pp. 617–618.
+- Xu, K., Hu, W., Leskovec, J., & Jegelka, S. (2019), “How Powerful are Graph Neural Networks?” ICLR 2019, arXiv:[1810.00826](https://arxiv.org/abs/1810.00826), §3, Eq. 2.1, p. 2 (k-layer node representations capture k-hop neighborhoods). Retrieved v3 PDF SHA-256: `a6ebf80c2790b8bac1fa378902993eae26020cc6d0d95e3964eea42b0c66a974`. The citation supports only the receptive-field property of the proposed local fixed-depth model, not an impossibility theorem for all learned executors.
 - R21c preregistration and result: [protocol](R21C_PROVENANCE_SYMMETRY_PLAN.md), [archived report](../results/faustus_r21c_provenance_symmetry_20261207_r1/README.md).
 - Related but non-equivalent H3 sequence: [R68](../results/r68_classical_mlp_h3_20261206_r1/REPORT.md), [R69](../results/r69_query_density_20261206_r1/REPORT.md), [R70](../results/r70_new_program_20261206_r1/REPORT.md).
