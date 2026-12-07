@@ -1,0 +1,29 @@
+# R83 H1 protocol: language-to-proof-graph transfer
+
+Status: **PRE-DATA PROTOCOL DRAFT; not registered, no corpus generated, no models fit.** This is a new project-authored follow-on to the R83 source audit. It does not reuse LogicInference records, R3 text/templates, R75 materials, or any closed validation data. Do not call this an experiment result.
+
+## Question and scope
+
+Can a modern learned text representation improve extraction of a proof graph from controlled natural-language premises enough that a fixed classical graph executor answers multi-step queries better than a competent frozen symbolic extractor? This addresses H1 only. It does not test H2 transfer into an attention-free student, H3 executor superiority, ordinary-language competence, or historical causes.
+
+## H / T / D / C / U
+
+- **H:** With the graph schema, query set, and marker-propagation executor fixed, learned relation/role extraction from text improves exact query answers over a frozen compositional symbolic parser on held-out lexical and proof-composition families.
+- **T:** Generate a project-authored bounded propositional fragment with atomic propositions, directed implications, conjunction premises, and multi-hop implication chains. A separately implemented oracle derives the complete least fixed point and answers positive/negative reachability queries. Render each premise and query into controlled English using a frozen grammar. Split by proposition vocabulary, lexicalization family, and proof-template lineage before rendering; no instance or paraphrase family crosses partitions. Train and development data must be public CC0 project-authored outputs. Confirmation is generated only if all development gates pass.
+- **A:** A frozen symbolic parser with a published compositional grammar and explicit relation cues, no fit parameters and no access to labels/gold graph. Include the entire registered training grammar; do not intentionally omit any training construction. Audit exact graph extraction and query accuracy by lexical family and proof depth.
+- **B:** Frozen pretrained sentence encoder with a learned, typed edge/role readout trained only on the training split. The exact model revision, files, dependency lock, pooling, classifier, and seeds must be fixed in a protocol amendment before data generation. Runtime must build the graph from input statements and run the same executor used by A/O; answer-only classification is not an admissible substitute.
+- **O:** Gold proof graph through the same executor, used only as an oracle/ceiling diagnostic.
+- **H1 development gate:** independent data/oracle audit has zero mismatches; O is exact; A is below the preregistered ceiling on development without an intentionally handicapped grammar; B is at least 90% exact answer accuracy and at least 5 percentage points above A. If any condition fails, confirmation stays `NOT_RUN` and the exact failure is recorded. A ceiling result rejects this task design before confirmatory data, not the architecture family.
+- **H1 confirmation:** use at least three fixed training seeds and an independently generated confirmation partition. Report paired exact-answer difference B−A and a hierarchical 95% bootstrap over proof-family clusters then query instances. PASS only if O is exact, B is within 1 percentage point of O, the lower confidence bound for B−A is above zero, and the absolute accuracy floor fixed in the final preregistration is met. Otherwise assign FAIL, UNCERTAIN, or NOT_RUN using the frozen decision rules.
+- **C:** Held-out lexicalizations may be unnatural or make A's lexicon incomplete; B may memorize proposition names, surface cues, or proof depth. Synthetic rules can make graph construction artificially easy. A relation-readout success need not imply broad inference or useful end-to-end efficiency.
+- **U:** Controlled generated English only; no human agreement, broad distribution shift, H2/H3, energy, operational scale, or historical-cause measurement. A performance result cannot establish why historical FAUSTUS or other systems underperformed.
+
+## Required controls and cost boundary
+
+Report exact graph accuracy, per-edge precision/recall/F1, exact answer accuracy, positive/negative accuracy, proof-depth and lexical-family strata, all individual seeds, and paired cluster-bootstrap intervals. Report serialized graph bytes. End-to-end inference includes raw text, tokenizer, encoder, readout, graph assembly, marker passing, and answer extraction for B; A includes parsing, graph assembly, marker passing, and answer extraction. Report offline fitting/build cost separately. Record hardware/CPU affinity, threads, backend, precision, software versions, model/checkpoint bytes, peak RSS, and raw latency samples. Compare latency only on the same machine and backend. No paid API or remote model inference.
+
+## Mandatory pre-data gates and permitted next action
+
+Before corpus generation, freeze the complete grammar, generator, independent oracle, executor, splitter, scorer, model revision/readout, seeds, thresholds, and analysis. Independently inspect the renderer against hand-authored semantic fixtures, then run a data-free symbolic-parser adequacy probe on a separately authored fixture set. A positive development result is required before confirmation generation. If the baseline is at ceiling, redesign using a fresh protocol and fresh data; never relax thresholds or tune on confirmation. If the encoder is unavailable within local compute/network limits, archive `NOT_RUN_RESOURCE_LIMIT` and the exact resume command.
+
+Current next action: implement only the generator/oracle and data-free parser adequacy fixtures; review their independent semantics before making any train/development corpus. This draft itself does not authorize scoring a benchmark, downloading any corpus, or making performance claims. Overall objective remains ACTIVE.
