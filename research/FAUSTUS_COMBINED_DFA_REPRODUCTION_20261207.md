@@ -27,7 +27,7 @@ python experiments/faustus_minimal/combined_dfa_audit.py --out results/faustus_r
 python scripts/verify_faustus_combined_dfa_reproduction.py --old results/faustus_representation_pilot/combined_dfa_audit_20261203/metrics.json --new results/faustus_representation_pilot/combined_dfa_audit_20261207_reproduction/metrics.json --report results/faustus_representation_pilot/combined_dfa_audit_20261207_reproduction/reproduction_audit.json
 ```
 
-The runner writes input-seed specifications, configuration rows, raw per-configuration metrics, environment, and SHA-256 sums. The reproduction verifier is a separate script and checks exact equality for the preregistered structural fields while treating wall time as descriptive. It does not rewrite the old archive.
+The runner writes input-seed specifications, configuration rows, raw per-configuration metrics, environment, and SHA-256 sums. The reproduction verifier is a separate script and checks exact equality for the preregistered structural fields while treating wall time as descriptive. Its report includes old/new metrics hashes, current audit-script and engine hashes, Git head at audit time, and timing ratio summary. It does not rewrite the old archive. All three result artifacts (`manifest.json`, `metrics.json`, `reproduction_audit.json`) are listed in `SHA256SUMS`.
 
 ## Next experiment
 

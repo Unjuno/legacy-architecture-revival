@@ -3,8 +3,11 @@
 import argparse
 import hashlib
 import json
+import statistics
+import subprocess
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
 FIELDS = (
     "seed", "nodes", "base_out_degree", "marker_count", "total_graph_edges",
     "marker_property_counts", "accepted_record_count", "candidate_count",
@@ -22,6 +25,13 @@ def sha256(path):
     return h.hexdigest()
 
 
+def git_head():
+    try:
+        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
 def audit(old_path, new_path):
     old = json.loads(old_path.read_text())
     new = json.loads(new_path.read_text())
@@ -35,6 +45,9 @@ def audit(old_path, new_path):
     lower_states = [r["combined_state_expansions"] < r["disjoint_state_expansions"] for r in new]
     lower_edges = [r["combined_edge_attempts"] < r["disjoint_edge_attempts"] for r in new]
     time_ratios = [r["disjoint_recognition_time_ns"] / r["combined_recognition_time_ns"] for r in new]
+    script = Path(__file__).resolve()
+    engine = ROOT / "experiments/faustus_minimal/combined_dfa_audit.py"
+    dfa = ROOT / "experiments/faustus_minimal/marker_states.py"
     status = "PASS_REPRODUCTION_AND_OPERATION_COUNTS" if not mismatches and all(lower_states) and all(lower_edges) else "FAIL_REPRODUCTION"
     return {
         "status": status,
@@ -44,7 +57,16 @@ def audit(old_path, new_path):
         "combined_fewer_state_expansions": sum(lower_states),
         "combined_fewer_edge_attempts": sum(lower_edges),
         "recognition_timing_faster_cases": sum(x > 1 for x in time_ratios),
+        "recognition_ratio_median": statistics.median(time_ratios),
+        "recognition_ratio_min": min(time_ratios),
+        "recognition_ratio_max": max(time_ratios),
         "recognition_disjoint_over_combined_ratios": time_ratios,
+        "replay_environment": {
+            "git_head_at_audit": git_head(),
+            "audit_script_sha256": sha256(script),
+            "experiment_runner_sha256": sha256(engine),
+            "dfa_engine_sha256": sha256(dfa),
+        },
         "old_sha256": sha256(old_path), "new_sha256": sha256(new_path),
     }
 
