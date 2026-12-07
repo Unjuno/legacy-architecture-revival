@@ -1,6 +1,6 @@
 # R83 H1 protocol amendment 002: fair seen/held-out lexical split
 
-Date: 2026-12-07. Status: **PRE-DATA DESIGN CORRECTION; NOT REGISTERED.** This amendment supersedes Amendment 001 where it required cue-family disjointness across entire train/dev/test partitions. No corpus or model outputs exist. The change corrects a pre-data contradiction: if every evaluation premise used an unknown cue, parser A would leave every edge unparsed and answer balanced reachability queries at roughly chance, inconsistent with the proposed 55% minimum-adequacy gate.
+Date: 2026-12-07. Status: **PRE-DATA DESIGN CORRECTION; NOT REGISTERED.** This amendment supersedes Amendment 001 where it required cue-family disjointness across entire train/dev/test partitions and where Amendment 001 stated per-theory edge/non-edge record counts. The earlier amendment is retained unchanged as historical design context; this amendment is authoritative for current proposed counts. No corpus or model outputs exist. The change corrects a pre-data contradiction: if every evaluation premise used an unknown cue, parser A would leave every edge unparsed and answer balanced reachability queries at roughly chance, inconsistent with the proposed 55% minimum-adequacy gate.
 
 ## Frozen candidate question
 
