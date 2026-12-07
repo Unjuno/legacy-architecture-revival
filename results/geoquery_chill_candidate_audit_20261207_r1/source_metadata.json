@@ -79,6 +79,32 @@
         }
       ],
       "note": "GitHub tree metadata only; split blobs not fetched."
+    },
+    "ai_lab_chill_listing": {
+      "url": "https://www.cs.utexas.edu/~ai-lab/?CHILL=",
+      "final_url": "https://www.cs.utexas.edu/~ai-lab/?CHILL=",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 3559,
+      "sha256": "576a694e658d20edbb56e761ef66474d5384e7292f2d1f5cb5d3bd6393691ccb",
+      "download_links": [
+        {
+          "href": "http://www.cs.utexas.edu/~ml/chill.html",
+          "label": "TAR"
+        }
+      ]
+    },
+    "chill_description": {
+      "url": "https://www.cs.utexas.edu/~ml/chill.html",
+      "final_url": "https://www.cs.utexas.edu/~ml/chill.html",
+      "content_type": "text/html",
+      "bytes": 7575,
+      "sha256": "db64ea4cd6815449d8ac93fa698412fc7f44ba7e500b50e1515160711907ae1f"
+    },
+    "chill_ftp_probe": {
+      "url": "ftp://ftp.cs.utexas.edu/pub/mooney/chill/",
+      "outcome": "ConnectionRefusedError [Errno 111] Connection refused",
+      "operation": "anonymous FTP directory listing only; no files retrieved",
+      "date_utc": "2026-12-07"
     }
   }
 }
