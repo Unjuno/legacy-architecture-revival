@@ -1,0 +1,33 @@
+{
+  "audit_date": "2026-12-07",
+  "status": "METADATA_ONLY_NO_PAYLOAD_ACCESS",
+  "repository": "sasmohaimeed/SIGMA",
+  "pinned_commit": "4f5110cf66dff5c1a8a34f721aaa8b3286421e0b",
+  "commit_date": "2024-08-21T23:51:23Z",
+  "github_repository_license_field": null,
+  "github_license_endpoint": "404 Not Found",
+  "license_file_in_pinned_tree": false,
+  "readme_dataset_link": "https://drive.google.com/uc?export=download&id=1BQOnCpQVgof2Ji4uS8RhiJcjWS7UC4xc",
+  "readme_payload_description": [
+    "train.json: 5200 questions with Python-code labels",
+    "dev.json: 800 questions with Python-code labels",
+    "table.json: schemas",
+    "databases folder: database contents"
+  ],
+  "pinned_tree_files": [
+    "LGESQL/README.md",
+    "README.md",
+    "SLSQL/README.md",
+    "SmBoP/README.md",
+    "built-in executer.ipynb"
+  ],
+  "payload_bytes_requested": false,
+  "examples_opened": false,
+  "candidate_decision": "PARKED_UNCLEAR_DATA_RIGHTS_AND_REPRODUCIBILITY",
+  "claims_not_established": [
+    "data license or permission to redistribute derived rows",
+    "independent reproduction of paper model results",
+    "task adequacy for FAUSTUS-like semantic inference",
+    "non-ceiling performance of a competent parser"
+  ]
+}

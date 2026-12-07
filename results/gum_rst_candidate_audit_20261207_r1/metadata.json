@@ -1,0 +1,29 @@
+{
+  "audit_date": "2026-12-07",
+  "status": "METADATA_ONLY_NO_TEXT_OR_ANNOTATION_PAYLOAD_ACCESS",
+  "repository": "amir-zeldes/gum",
+  "pinned_commit": "1d999e5a0327ecb83015007774f6a9be23ecbc41",
+  "release": "V12.2.0",
+  "repository_license_field": "other/NOASSERTION",
+  "official_files_read": ["README.md", "LICENSE.md", "splits.md"],
+  "license_summary": {
+    "annotations": "CC BY 4.0",
+    "underlying_text": "source-specific; genre list includes mixed terms; document-level source checks required"
+  },
+  "split_metadata_read": true,
+  "document_ids_read": true,
+  "text_or_annotation_examples_opened": false,
+  "test_or_test2_payload_opened": false,
+  "archive_downloaded": false,
+  "candidate_decision": "CONDITIONAL_ADVANCE_TO_TASK_PROTOCOL_DESIGN",
+  "gates_before_payload_access": [
+    "document-level source/license manifest restricted to verified compatible sources",
+    "explicit discourse-graph query semantics and independent oracle",
+    "competent parser adequacy gate",
+    "split frozen with source/document-lineage audit"
+  ],
+  "h1": "NOT_RUN",
+  "h2": "NOT_RUN",
+  "h3": "NOT_RUN",
+  "historical_cause_claim": "NOT_ESTABLISHED"
+}

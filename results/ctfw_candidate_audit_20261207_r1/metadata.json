@@ -1,0 +1,41 @@
+{
+  "audit_date": "2026-12-07",
+  "status": "METADATA_ONLY_NO_DATA_PAYLOAD_ACCESS",
+  "paper": {
+    "title": "Constructing Flow Graphs from Procedural Cybersecurity Texts",
+    "authors": ["Kuntal Kumar Pal", "Kazuaki Kashihara", "Pratyay Banerjee", "Swaroop Mishra", "Ruoyu Wang", "Chitta Baral"],
+    "venue": "Findings of ACL-IJCNLP 2021",
+    "pages": "3945-3957",
+    "doi": "10.18653/v1/2021.findings-acl.345",
+    "arxiv": "2105.14357v1"
+  },
+  "repository": "kuntalkumarpal/FlowGraph",
+  "pinned_commit": "912ccbff6d6f8cbabf967373aa7ccdb6d0e10ce4",
+  "repository_license": "MIT",
+  "metadata_observed_files": [
+    {"path": "LICENSE", "size_bytes": 1073},
+    {"path": "README.md", "size_bytes": 2522},
+    {"path": "data/README.md", "size_bytes": 368},
+    {"path": "data/ctf.tar", "size_bytes": 8642560},
+    {"path": "data/ctf_used_writeup_ids.jsonl", "size_bytes": 124843},
+    {"path": "data/CTFW_Urls.csv", "size_bytes": 565187},
+    {"path": "data/cooking.tar", "size_bytes": 358400},
+    {"path": "data/mam.tar", "size_bytes": 440320}
+  ],
+  "paper_rights_statements": [
+    "CTF write-ups are copyrighted by their authors",
+    "authors share URLs rather than text copies",
+    "paper says source sites permit academic research",
+    "authors say they omit scraper to avoid unauthorized local copies"
+  ],
+  "access_boundary": {
+    "repository_metadata_read": true,
+    "readme_read": true,
+    "data_readme_read": true,
+    "archive_payload_requested": false,
+    "url_list_content_requested": false,
+    "writeup_url_fetched": false,
+    "dataset_examples_opened": false
+  },
+  "decision": "PARKED_PENDING_SOURCE_TEXT_RIGHTS_AND_GRAPH_SEMANTIC_REVIEW"
+}
