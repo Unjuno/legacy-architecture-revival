@@ -23,12 +23,12 @@ def closure_with_min_depth(edges, rules):
         for (source, relation, target), d in facts:
             by_source_relation.setdefault((source, relation), []).append((target, d))
         for (left, right), head in rules.items():
-            for source, relation, middle in facts:
+            for (source, relation, middle), left_depth in facts:
                 if relation != left:
                     continue
                 for target, d2 in by_source_relation.get((middle, right), []):
                     candidate = (source, head, target)
-                    new_depth = max(depth[(source, relation, middle)], d2) + 1
+                    new_depth = max(left_depth, d2) + 1
                     if candidate not in depth or new_depth < depth[candidate]:
                         depth[candidate] = new_depth
                         changed = True
