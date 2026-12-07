@@ -1,0 +1,120 @@
+{
+  "audit_id": "R98_SEMANTIC_FIXTURE_AUDIT_20261207_R1",
+  "status": "AUTHOR_SIDE_SPECIFICATION_AUDIT_FAIL_NOT_INDEPENDENT_HUMAN_REVIEW",
+  "method": "Parser-blind author-side read-through against R87 edge signatures; did not use A-v1/A-v2 predictions to assign the review labels. This is not an independent human semantic review.",
+  "scope": "22 hand-authored fixtures only; no corpus, model, or H1/H2/H3 result",
+  "cases": [
+    {
+      "id": "I01",
+      "verdict": "INTENDED_EDGE_PLAUSIBLE",
+      "issue": "Member-to-class edge is stated directly."
+    },
+    {
+      "id": "I02",
+      "verdict": "INTENDED_EDGE_PLAUSIBLE",
+      "issue": "Class-first construction identifies member x and class y."
+    },
+    {
+      "id": "I03",
+      "verdict": "INTENDED_EDGE_PLAUSIBLE_BUT_REFERENCE_IMPLICIT",
+      "issue": "'y instances' is intended to identify class y; this reference convention is not explicit in a frozen grammar."
+    },
+    {
+      "id": "D01",
+      "verdict": "INTENDED_EDGE_PLAUSIBLE_DIRECTION_CONVENTION_NEEDED",
+      "issue": "Below is read as child/subtype x to parent y; the convention must be formalized."
+    },
+    {
+      "id": "D02",
+      "verdict": "INTENDED_EDGE_PLAUSIBLE",
+      "issue": "Parent y is above child x; intended D edge x to y."
+    },
+    {
+      "id": "D03",
+      "verdict": "INTENDED_EDGE_PLAUSIBLE_DIRECTION_CONVENTION_NEEDED",
+      "issue": "Inheritance is intended child x to ancestor y; formal role mapping absent."
+    },
+    {
+      "id": "S01",
+      "verdict": "INTENDED_EDGE_PLAUSIBLE",
+      "issue": "Frame x uses position y; intended frame-to-role edge."
+    },
+    {
+      "id": "S02",
+      "verdict": "AMBIGUOUS_REFERENCE",
+      "issue": "'its slot is y' could refer to the previously mentioned patient role, but the grammar does not define the antecedent/edge arguments."
+    },
+    {
+      "id": "S03",
+      "verdict": "AMBIGUOUS_REFERENCE",
+      "issue": "'has a role there' and 'patient position y' do not clearly assert one typed frame-to-role edge."
+    },
+    {
+      "id": "C01",
+      "verdict": "INVALID_ENDPOINT_BINDING",
+      "issue": "Sentence identifies frame x and type y but omits an entity for the patient role; formal C source must be that role/slot, not frame x."
+    },
+    {
+      "id": "C02",
+      "verdict": "INVALID_ENDPOINT_BINDING",
+      "issue": "Sentence identifies frame x, patient role, and type y but no slot entity; the declared edge x-C-y uses frame x as the source."
+    },
+    {
+      "id": "C03",
+      "verdict": "INVALID_ENDPOINT_BINDING",
+      "issue": "Sentence names frame x and a patient slot but does not bind a separate slot entity; declared edge source x is the frame."
+    },
+    {
+      "id": "F01",
+      "verdict": "INVALID_ENDPOINT_BINDING",
+      "issue": "Sentence identifies frame x and filler y but not a slot entity; F source should be a role/slot, not the frame."
+    },
+    {
+      "id": "F02",
+      "verdict": "INVALID_ENDPOINT_BINDING",
+      "issue": "Present patient y is linked to frame x only through an implicit role; declared single edge omits that role node."
+    },
+    {
+      "id": "F03",
+      "verdict": "INVALID_ENDPOINT_BINDING",
+      "issue": "Sentence introduces a patient role but no role entity; declared edge x-F-y uses frame x."
+    },
+    {
+      "id": "V01",
+      "verdict": "INTENDED_EDGE_PLAUSIBLE",
+      "issue": "Source type x and target type y are explicit."
+    },
+    {
+      "id": "V02",
+      "verdict": "INTENDED_EDGE_PLAUSIBLE",
+      "issue": "Target-first wording explicitly identifies target y and source x."
+    },
+    {
+      "id": "V03",
+      "verdict": "INTENDED_EDGE_PLAUSIBLE_BUT_ROLE_PHRASE_AMBIGUOUS",
+      "issue": "'view that leads to' is intended as V(x,y), but no formal construction definition exists."
+    },
+    {
+      "id": "X01",
+      "verdict": "INVALID_GRAPH_BINDING_AND_MISSING_SIDECAR",
+      "issue": "C is declared e-C-Good, but should originate at patient role r. Text asserts BadParent disjoint from Good, but fixture edge schema has no disjointness sidecar; that fact cannot be recovered from edges alone."
+    },
+    {
+      "id": "X02",
+      "verdict": "INVALID_GRAPH_BINDING_AND_MISSING_SIDECAR",
+      "issue": "C is declared e-C-Good, but should originate at role r. No explicit subtype/disjointness sidecar defines whether a violation occurs."
+    },
+    {
+      "id": "X03",
+      "verdict": "INVALID_GRAPH_BINDING_AND_MISSING_SIDECAR",
+      "issue": "Both C edges originate at frame e instead of patient role r. 'Bad conflicts with Good' is not represented in the typed-edge list or a sidecar."
+    },
+    {
+      "id": "X04",
+      "verdict": "INVALID_GRAPH_BINDING_AND_MISSING_SIDECAR",
+      "issue": "C edge originates at frame e instead of role r. Conflict/disjointness and candidate view subtype requirements are not represented as machine-readable sidecar facts."
+    }
+  ],
+  "decision": "R98 fixture is not suitable for parser adequacy, semantic evaluation, or H1 protocol freeze. Preserve as a failed design artifact; redesign would require explicit slot entity bindings, proposition spans, disjointness/compatibility sidecars, and independent semantics review before any scored data.",
+  "limitation": "Every verdict remains the same-author intended-meaning assessment; an independent reviewer has not adjudicated these fixtures."
+}
