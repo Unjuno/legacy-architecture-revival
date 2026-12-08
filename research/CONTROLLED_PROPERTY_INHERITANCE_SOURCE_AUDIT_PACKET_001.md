@@ -1,6 +1,6 @@
 # Controlled property-inheritance source audit packet 001
 
-This packet scopes the independent pre-data source review for the registered H1/H2/H3 integrated runner. It is tied to the exact repository commit containing this packet and the code inventory in `experiments/controlled_property_inheritance/CODE_SHA256SUMS`. A passing report must record that commit, list reviewed paths, describe findings, and state whether train/development generation is allowed. A report for any earlier commit does not authorize this code.
+This packet scopes the independent pre-data source review for the registered H1/H2/H3 integrated runner. Review the exact repository code commit and the code inventory in `experiments/controlled_property_inheritance/CODE_SHA256SUMS`. The report is an external local input, not a file that must be committed into the reviewed code commit: requiring the report to be inside a clean tree while naming that same tree's commit is self-referential. The runner verifies the report against the exact HEAD, copies it into the new run bundle, revalidates the copy, and binds that copy as a manifest artifact. A passing report must record the reviewed commit, list reviewed paths, describe findings, and state whether train/development generation is allowed. A report for any earlier commit does not authorize newer code.
 
 ## Required review scope
 

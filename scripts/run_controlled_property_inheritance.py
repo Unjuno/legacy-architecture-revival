@@ -109,8 +109,8 @@ def validate_route_set(routes: list[str]) -> None:
 
 def validate_source_audit(path: Path, commit: str) -> dict:
     resolved = path.resolve(strict=True)
-    if not resolved.is_relative_to(ROOT.resolve()) or not resolved.is_file():
-        raise ValueError("source audit report must be stored inside the repository")
+    if not resolved.is_file():
+        raise ValueError("source audit report must resolve to a regular file")
     audit = read_json(resolved)
     if audit.get("status") != "PASS" or audit.get("commit") != commit:
         raise ValueError("independent source audit must PASS and bind the exact committed source HEAD")
@@ -219,6 +219,11 @@ def run_registered(args: argparse.Namespace) -> dict:
 
     output.mkdir(parents=True)
     (output / "routes").mkdir(); (output / "logs").mkdir()
+    source_audit_path = output / "source_audit.json"
+    source_audit_path.write_bytes(args.source_audit.resolve(strict=True).read_bytes())
+    # Revalidate the preserved copy so the exact report in the run bundle is
+    # the one whose commit and source hashes passed before world access.
+    validate_source_audit(source_audit_path, commit)
 
     # Validate exact complete input inventory before any model fitting/scoring.
     spec = read_json(ROOT / SPEC_PATH)
@@ -350,7 +355,7 @@ def run_registered(args: argparse.Namespace) -> dict:
     artifacts = {
         "model_preflight": artifact(args.model_preflight.resolve(strict=True)),
         "fit_worlds": artifact(fit_path), "worlds": artifact(worlds_path),
-        "dataset_audit": artifact(audit_path), "source_audit": artifact(args.source_audit.resolve(strict=True)),
+        "dataset_audit": artifact(audit_path), "source_audit": artifact(source_audit_path),
         "runner_report": artifact(runner_report_path), "extractions": artifact(extractions_path),
         "extraction_replay": artifact(output / "extraction_replay.json"), "predictions": artifact(predictions_path),
         "prediction_replay": artifact(output / "prediction_replay.json"), "timing_records": artifact(timing_path),
