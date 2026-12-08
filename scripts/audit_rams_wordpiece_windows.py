@@ -23,12 +23,13 @@ def wordpiece_windows(sentences, tokenizer):
     groups = []
     group_sources = []
     next_source_index = 0
+    unknown_fallback_count = 0
     for sentence_index, sentence in enumerate(sentences):
         if sentence_index:
             groups.append([tokenizer.sep_token_id])
             group_sources.append(None)
         encoded = tokenizer(sentence, is_split_into_words=True,
-                            add_special_tokens=False, truncation=False)
+                            add_special_tokens=False, truncation=False, verbose=False)
         pieces_by_token = [[] for _ in sentence]
         for piece_id, word_id in zip(encoded.input_ids, encoded.word_ids()):
             if word_id is None or word_id >= len(pieces_by_token):
@@ -36,7 +37,8 @@ def wordpiece_windows(sentences, tokenizer):
             pieces_by_token[word_id].append(piece_id)
         for pieces in pieces_by_token:
             if not pieces:
-                raise ValueError("source token has no WordPiece alignment")
+                pieces.append(tokenizer.unk_token_id)
+                unknown_fallback_count += 1
             groups.append(pieces)
             group_sources.append(next_source_index)
             next_source_index += 1
@@ -84,6 +86,7 @@ def wordpiece_windows(sentences, tokenizer):
         "wordpieces": sum(piece_counts),
         "windows": len(windows),
         "max_source_token_wordpieces": max(source_piece_counts.values(), default=0),
+        "unknown_fallback_source_tokens": unknown_fallback_count,
     }
 
 
@@ -96,6 +99,7 @@ def audit(archive_path):
     maximum = 0
     maximum_windows = 0
     maximum_token = 0
+    unknown_fallbacks = Counter()
     with tarfile.open(archive_path, "r:gz") as archive:
         for split in ("train", "dev", "test"):
             member = archive.extractfile(f"RAMS_1.0c/data/{split}.jsonlines")
@@ -117,6 +121,7 @@ def audit(archive_path):
                 maximum = max(maximum, result["wordpieces"])
                 maximum_windows = max(maximum_windows, result["windows"])
                 maximum_token = max(maximum_token, result["max_source_token_wordpieces"])
+                unknown_fallbacks[split] += result["unknown_fallback_source_tokens"]
     return {
         "model": MODEL,
         "revision": REVISION,
@@ -129,6 +134,7 @@ def audit(archive_path):
         "max_context_wordpieces": maximum,
         "max_windows_for_one_context": maximum_windows,
         "max_subwords_for_one_source_token": maximum_token,
+        "source_tokens_mapped_to_unk_by_split": dict(unknown_fallbacks),
         "all_source_tokens_covered": True,
     }
 

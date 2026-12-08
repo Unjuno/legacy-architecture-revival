@@ -1,6 +1,6 @@
 # RAMS H1 preregistration — text-to-event-role structure
 
-Status: **FROZEN DESIGN; Amendments 001–002 govern test-label isolation and long-input coverage.** The metadata-only archive audit has now read only the registered fields and reports no annotation access; see [metadata preflight](../results/rams_metadata_preflight_20261208_r1/README.md). The 1.0c terms, README, scorer implementation, and synthetic scorer fixture are in [the pre-data scorer audit](../results/rams_scorer_audit_20261208_r1/README.md). All other gates remain frozen. See [Amendment 001](RAMS_H1_PREREGISTRATION_AMENDMENT_001_20261208.md) and [Amendment 002](RAMS_H1_PREREGISTRATION_AMENDMENT_002_20261208.md).
+Status: **FROZEN DESIGN; Amendments 001–003 govern test-label isolation, long-input coverage and tokenizer-unmatched tokens.** The metadata-only archive audit has read only registered fields and reports no annotation access; see [metadata preflight](../results/rams_metadata_preflight_20261208_r1/README.md). The 1.0c terms, README, scorer implementation, and synthetic scorer fixture are in [the pre-data scorer audit](../results/rams_scorer_audit_20261208_r1/README.md). All other gates remain frozen. See [Amendments 001](RAMS_H1_PREREGISTRATION_AMENDMENT_001_20261208.md), [002](RAMS_H1_PREREGISTRATION_AMENDMENT_002_20261208.md), and [003](RAMS_H1_PREREGISTRATION_AMENDMENT_003_20261208.md).
 
 ## Research question and hypothesis
 
