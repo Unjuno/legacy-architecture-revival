@@ -32,7 +32,7 @@ A subset of R80 fit answer mismatches is caused by deterministic serialization/i
 
 ## Uncertainty U
 
-The full upstream answer-generation procedure has not yet been established. The observed CHILD `person`/`child` mismatch is direct source evidence, but the successful substitution probe was chosen after inspecting the errors. Four other numeric discrepancies remain; the ALARM QE 2 delta is not changed by substituting the known ALARM premise 17 value. The 1e-6 comparison tolerance used so far is exploratory and was not preregistered.
+The paper gives the high-level answer-generation method: probabilities are calculated from the underlying subnetwork model, and QE pairs are manually checked/corrected. The exact numerical implementation, precision provenance, and entity-normalization convention have not yet been established. The observed CHILD `person`/`child` mismatch is direct source evidence, but the successful substitution probe was chosen after inspecting the errors. Four other numeric discrepancies remain; the ALARM QE 2 delta is not changed by substituting the known ALARM premise 17 value. The 1e-6 comparison tolerance used so far is exploratory and was not preregistered.
 
 ## Evidence already available
 
@@ -44,11 +44,11 @@ No new fitting should consume the affected examples until this plan is completed
 
 ## Source-code audit update (2026-12-08)
 
-Pinned repository inspection resolves the evaluation tolerance but not label generation:
+Pinned repository and primary-paper inspection resolves the official evaluation tolerance and the high-level label source, but not the exact label-generation implementation:
 
 - The upstream `NumericEvaluator` uses `math.isclose(pred, target, rel_tol=1e-4)` (Python default `abs_tol=0.0`). Its metric distinguishes valid wrong numeric outputs from invalid/error outputs. See [source audit artifact](../results/r80_fit_metric_audit_20261208_attempt001/README.md) and pinned source URLs in that artifact.
 - The pinned dataset loader aligns the saved target block and copies the JSON answer; the inspected repository does not implement the process that generated the stored JSON answers. `query_numeric_problog` describes downstream evaluation and maps exceptions to -1, but does not define source JSON answer generation or a `query(Goal,true)` normalization.
 - Re-scoring saved fit outputs under the exact upstream metric gives 126/147 numeric accuracy, 5 wrong numeric outputs, 16 numeric-answer error outputs, and 6/6 negative invalid-answer cases detected. The `person`→`child` fit probe remains post hoc; no official repository code establishes this normalization as canonical.
 - The relative tolerance rejects gold zero versus any nonzero prediction, including INSURANCE QE18 (absolute difference approximately 1e-6). The earlier absolute-tolerance match count should not be used as an official score.
 
-The remaining plan step is to identify the external answer-generation source or declare it unavailable, then use the upstream evaluator metric for any benchmark-level score and keep exact target/source integrity as a separate criterion. The local adapter must remain labeled as an interpretation until an authoritative convention is found.
+The paper (Schrader et al., 2024, DOI 10.18653/v1/2024.emnlp-main.153) says answer labels are calculated from the underlying subnetwork and all QE pairs are manually checked/corrected (§3.3.2–3.4); Appendix D uses standard `query/1`. The implementation, precision source, and entity-normalization choices remain unavailable in the pinned repo. Next, bind each R80 subnetwork to its underlying Bayesian-network variables and reproduce the paper-defined deterministic probability calculation if those model files are licensed and available; otherwise record this as an upstream reproducibility limit. Use the official evaluator metric for benchmark scores, and keep exact target/source integrity as a separate criterion. The local adapter must remain labeled as an interpretation until an authoritative convention is found.

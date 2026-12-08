@@ -564,3 +564,6 @@ The gate smoke check accepted the valid fixture and rejected all four invalid bi
 
 
 **R80 official metric/source-code audit:** inspected QUITE commit `2d5197b867452da937ab9cd44091ec962da8a0b4`. Its NumericEvaluator uses `math.isclose(rel_tol=1e-4, abs_tol=0)` and separates invalid execution from wrong numeric values. On saved fit outputs, 126/147 numeric answers meet official accuracy, 5 are wrong, 16 are errors, and all 6 negative sentinels are detected. The loader copies JSON answer labels; upstream answer generation and entity normalization are not present in the inspected repository. See [metric replay](results/r80_fit_metric_audit_20261208_attempt001/README.md) and [integrity plan](research/R80_FIT_SOURCE_INTEGRITY_FOLLOWUP_PLAN_20261208.md). Goal ACTIVE.
+
+
+**QUITE primary-source finding:** The paper says QE answers are calculated from each underlying subnetwork and that all QE pairs were manually checked/corrected (Schrader et al., 2024, §3.3.2–3.4; DOI 10.18653/v1/2024.emnlp-main.153). Appendix D shows standard `query/1`. The pinned code/data loader lacks the answer-generation implementation and entity normalization details. Next audit is to bind R80 subnetworks to their licensed original BN assets and reproduce the exact subnetwork posterior convention. See [source/metric audit](results/r80_fit_metric_audit_20261208_attempt001/README.md).

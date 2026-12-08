@@ -12,7 +12,7 @@ Repository commit: [`2d5197b867452da937ab9cd44091ec962da8a0b4`](https://github.c
 - `data/quite.py` lines 329–342 reads the aligned `.pl` QE target and copies the existing JSON `answer` into the HF example. It does not calculate the answer or normalize entity names.
 - `src/experiments/src/numeric_evaluator.py` lines 43–55 implements `math.isclose(pred, target, rel_tol=1e-4)`; Python's default `abs_tol` is 0.0. Lines 129–155 classify valid but not-close numbers as `wrong`, and out-of-range/negative predictions as `error`.
 - `src/experiments/src/neuro_symbolic_generator.py` lines 268–285 executes generated ProbLog and maps caught exceptions to `INVALID_INDICATION_FLAG=-1`. The official evaluator's six negative fit sentinels correspond to six invalid cases here; all six are detected.
-- No answer-generation implementation was located in this pinned repository. The official code consumes `answer` from the corpus JSON. The label-generation procedure and any pre-publication normalization are therefore still unknown.
+- The paper (Schrader et al., 2024, DOI [10.18653/v1/2024.emnlp-main.153](https://doi.org/10.18653/v1/2024.emnlp-main.153)) gives the high-level answer method: sample evidence/query pairs, calculate ground truth from the underlying subnetwork probabilistic model (§3.3.2, pp. 5–6), and manually check/correct QE pairs (§3.4, p. 6). Appendix D uses standard `query/1` and `evidence/2`. The pinned code repository does not provide the original label-calculation implementation or an entity-normalization procedure, so exact floating-point provenance and the CHILD `person`/`child` mapping remain unresolved.
 
 SHA-256 values for the inspected files and the saved output are in `source_code_audit.json` and `official_metric.json`.
 
