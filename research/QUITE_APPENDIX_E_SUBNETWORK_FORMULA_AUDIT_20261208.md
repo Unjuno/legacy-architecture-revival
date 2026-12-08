@@ -41,6 +41,10 @@ The executable counterexample returns standard marginal `{0: 0.5, 1: 0.5}` and l
 
 At official repository commit `2d5197b867452da937ab9cd44091ec962da8a0b4`, the tracked tree contains `data/quite.py`, `src/utils/preprocess_dataset.py`, model/evaluation code, and the released corpus, but no identified BN-subnetwork constructor or numerical label-generation program. `data/quite.py` reads stored JSON and ProbLog files, aligns premise/evidence/query text, and copies each stored QE `answer`; `preprocess_dataset.py` formats loaded answers as model targets. A metadata-only recursive tree audit and source review of these paths found no implementation of the Appendix E formula. This narrows the provenance gap but cannot establish what private/manual scripts were used.
 
+## Version cross-check
+
+The arXiv API for `2410.10449` reports only v1 (submitted 2024-10-14; accepted EMNLP 2024). Its PDF (`https://arxiv.org/pdf/2410.10449v1`, SHA-256 `bbbe23d079b9e323d940e9ff6fa4261fc815361cfc0f85530aaf5942563aa5c3`) contains the same Appendix E product. This rules out an obvious correction between that arXiv version and the ACL Anthology paper; it does not resolve whether the displayed equation is a shared typo or implemented procedure.
+
 ## Next step
 
 Seek author/source clarification or an authoritative data-construction implementation, and independently reconstruct a licensed source network only after binding exact identity and subnetwork boundaries. Then verify whether released ProbLog targets implement correct marginalization and whether saved fit answers match those targets. Keep this check exploratory; do not use it to modify labels or evaluation thresholds.
