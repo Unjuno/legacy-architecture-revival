@@ -10,6 +10,8 @@ The prefix writer propagates reachable `(node, DFA state)` pairs using the nine-
 
 Reordering the origin dictionary also reorders logits without changing each marker's result, confirming marker-origin alignment in the batched route.
 
+The fixture also forces the trainer past its aggregate deadline before its first epoch; it preserves the initial checkpoint and skips threshold selection and development timing, as required by Amendment 003.
+
 This does not validate attempt-002 corpus generation, training, input privacy, performance, H3, the auxiliary-supervision hypothesis, or any historical-cause claim. No RAMS data, prior R102 confirmation labels, attempt-001 graphs, or attempt-001 model outputs were used.
 
 ## Reproduction

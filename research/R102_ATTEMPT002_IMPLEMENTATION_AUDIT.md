@@ -1,6 +1,6 @@
 # R102 attempt 002 implementation and pre-data audit
 
-Date: 2026-12-08. Status: **DATA-FREE MECHANICS PASS; STATIC IMPLEMENTATION AUDIT COMPLETED; SOURCE FREEZE PENDING.** No benchmark data or model was generated for attempt 002 during this audit.
+Date: 2026-12-08. Status: **DATA-FREE MECHANICS PASS; STATIC IMPLEMENTATION AUDIT COMPLETED; REVISED SOURCE FREEZE PENDING.** No benchmark data or model was generated for attempt 002 during this audit.
 
 ## Registered question and boundary
 
@@ -11,6 +11,8 @@ Attempt 002 asks whether fit-only cumulative prefix supervision improves a fixed
 Reviewed the fresh generator, split manifests, sidecar separation, fit-only labeler, independent data verifiers, trainer, route, confirmation runner, memory worker, scorer, and registered seed/cell/statistical definitions. The checks focus on target leakage, exact closure versus auxiliary horizon, pair identity, fit/development/confirmation separation, hash binding, target-free inference, full-route timing, bootstrap clustering, and gate order.
 
 Two preregistration details were clarified before benchmark data existed. Amendment 001 treats K=8 and K=16 as separate candidate depths, selects only a depth that individually clears the registered dev thresholds, and adds cellwise H_aux intervals. The scorer's speed summary and bootstrap use only the four primary cells for H3; OOD cells are separately reported. Amendment 002 records the measured compute projection and updates the aggregate cap from 14,400 to 22,000 seconds before data generation.
+
+A final source-freeze review found that the cap-exhaustion branch still performed post-fit development calibration and timing for the last model. That run path is now changed to save the last-best or initial checkpoint and skip all post-fit development work when time expires. Amendment 003 records the boundary behavior; the first freeze commit is retained and explicitly superseded. The data-free fixture now exercises an already-expired budget and checks that a checkpoint is preserved with no dev timing.
 
 ## Data-free evidence
 

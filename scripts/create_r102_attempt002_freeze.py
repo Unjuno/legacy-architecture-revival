@@ -8,11 +8,12 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "research/R102_ATTEMPT002_CODE_FREEZE.json"
+OUTPUT = ROOT / "research/R102_ATTEMPT002_CODE_FREEZE_002.json"
 FROZEN_PATHS = (
     "research/R102_PREREGISTRATION_002.md",
     "research/R102_PREREGISTRATION_002_AMENDMENT_001.md",
     "research/R102_PREREGISTRATION_002_AMENDMENT_002.md",
+    "research/R102_PREREGISTRATION_002_AMENDMENT_003.md",
     "research/R102_ATTEMPT002_IMPLEMENTATION_AUDIT.md",
     "research/R102_ATTEMPT002_EXECUTION.md",
     "experiments/faustus_minimal/marker_states.py",

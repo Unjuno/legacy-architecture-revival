@@ -165,12 +165,19 @@ def fit_one(mode: str, seed: int, fit_records, dev_records, pos_weight, model_di
     checkpoint = model_dir / f"{mode.lower()}_seed_{seed}.pt"
     partial_checkpoint = model_dir / f"{mode.lower()}_seed_{seed}.partial.pt"
     epoch_log = model_dir / f"{mode.lower()}_seed_{seed}_epochs.jsonl"
+    initial_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+    torch.save({"state_dict": initial_state, "model_seed": seed, "epochs": 0,
+                "hidden_dim": 16, "protocol": "R102_PREREGISTRATION_002",
+                "mode": mode}, partial_checkpoint)
     for epoch in range(1, MAX_EPOCHS + 1):
         model.train()
         order = list(range(len(fit_records)))
         rng.shuffle(order)
         total_loss = 0.0
         for idx in order:
+            if time.monotonic() >= deadline:
+                budget_hit = True
+                break
             record = fit_records[idx]
             depth = rng.choice(DEPTHS)
             model.zero_grad(set_to_none=True)
@@ -194,6 +201,10 @@ def fit_one(mode: str, seed: int, fit_records, dev_records, pos_weight, model_di
             loss.backward()
             optimizer.step()
             total_loss += float(loss.detach())
+
+        if budget_hit or time.monotonic() >= deadline:
+            budget_hit = True
+            break
 
         dev_score = evaluate_early_stopping(model, dev_records)
         history.append({"epoch": epoch, "fit_loss_mean": total_loss / len(order),
@@ -219,6 +230,8 @@ def fit_one(mode: str, seed: int, fit_records, dev_records, pos_weight, model_di
             break
         if stale >= PATIENCE:
             break
+    if best_state is None and budget_hit:
+        best_state = initial_state
     if best_state is None:
         raise RuntimeError(f"no checkpoint produced for mode={mode}, seed={seed}")
     model.load_state_dict(best_state)
@@ -226,6 +239,18 @@ def fit_one(mode: str, seed: int, fit_records, dev_records, pos_weight, model_di
     if not partial_checkpoint.is_file():
         raise RuntimeError("best checkpoint was not persisted")
     os.replace(partial_checkpoint, checkpoint)
+
+    if budget_hit:
+        return {
+            "mode": mode, "model_seed": seed, "best_epoch": best_epoch,
+            "best_dev_checkpoint_score": best_score if best_epoch else None,
+            "training_seconds": time.perf_counter() - started,
+            "budget_hit": True, "checkpoint": checkpoint.name,
+            "checkpoint_sha256": sha(checkpoint), "thresholds": {},
+            "dev_metrics": {}, "dev_timing_rows": {}, "selection": {},
+            "history": history, "train_elapsed_total_seconds": time.monotonic() - start_wall,
+            "postfit_development_evaluation": "SKIPPED_BUDGET_EXHAUSTED",
+        }
 
     probs = dev_probabilities(model, dev_records)
     thresholds = choose_property_thresholds({

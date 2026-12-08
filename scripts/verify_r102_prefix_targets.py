@@ -11,15 +11,19 @@ import hashlib
 import json
 import subprocess
 import sys
+import tempfile
+import time
 from collections import defaultdict, deque
 from pathlib import Path
 
 import torch
+import numpy as np
 
-from experiments.faustus_r102.common import m0_accepted, validate_request
+from experiments.faustus_r102.common import PROPERTIES, m0_accepted, validate_request
 from experiments.faustus_r102.model import RecurrentRelationalGNN, edge_indices, origin_tensor, permute_validated
 from experiments.faustus_r102.model_prefix import PrefixSupervisionView
 from experiments.faustus_r102.prefix_targets import cumulative_prefix_records
+from experiments.faustus_r102.train_attempt002 import MAX_TRAIN_WALL_SECONDS, fit_one
 from experiments.faustus_r102.generate_attempt002 import (
     CONFIRM_CELLS, CONFIRM_SEEDS, DEV_SEEDS, FIT_DEV_CELLS, FIT_SEEDS,
 )
@@ -206,6 +210,14 @@ else:
                                   capture_output=True, text=True, check=False)
     if target_probe.returncode != 0 or "BLOCKED" not in target_probe.stdout:
         raise AssertionError("confirmation target-file open guard failed its subprocess probe")
+    with tempfile.TemporaryDirectory(prefix="r102-attempt002-budget-guard-") as temp_dir:
+        partial = fit_one("E", 75002, [], [], np.ones(len(PROPERTIES), dtype=np.float32),
+                          Path(temp_dir), time.monotonic() - MAX_TRAIN_WALL_SECONDS - 1)
+        if (not partial["budget_hit"] or partial["best_epoch"] != 0
+                or partial["postfit_development_evaluation"] != "SKIPPED_BUDGET_EXHAUSTED"
+                or partial["dev_timing_rows"] != {}
+                or not (Path(temp_dir) / partial["checkpoint"]).is_file()):
+            raise AssertionError("budget exhaustion did not preserve an initial checkpoint and skip dev work")
     # Monotonicity is required for cumulative <=t reachability.
     prior = set()
     for step in range(1, MAX_PREFIX + 1):
@@ -222,6 +234,7 @@ else:
             "node_permutation_equivariance": True,
             "training_confirmation_file_guard": "PASS",
             "confirmation_target_file_guard": "PASS",
+            "budget_exhaustion_short_circuit": "PASS",
             "oracle": "regex-position BFS, independent of M0 transition table"}
 
 
