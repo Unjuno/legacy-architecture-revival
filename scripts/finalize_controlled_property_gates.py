@@ -12,6 +12,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,6 +66,37 @@ def lane_seed_accuracy(prediction_report: dict, route: str, partition: str = "de
     return [counts[s][0] / counts[s][1] for s in (11, 22, 33, 44, 55)]
 
 
+def statistics_interval_coverage(statistics: dict, routes: set[str]) -> bool:
+    """Require each frozen route-pair/cell interval before confirmation."""
+    if statistics.get("status") != "PASS" or not isinstance(statistics.get("estimands"), dict):
+        return False
+    required: dict[str, tuple[list[str], str]] = {}
+    if {"A", "B"} <= routes:
+        required["H1_B_minus_A"] = (["all"], "difference_ci_95")
+    if {"C", "D"} <= routes:
+        required["H2_C_minus_D"] = (["1", "4", "16"], "difference_ci_95")
+        required["H2_C_over_D_speed"] = (["1", "4", "16"], "paired_speed_ratio_ci_95")
+    if {"E", "G"} <= routes:
+        for scale, cells in ((16, ["1", "4", "16"]), (64, ["1", "16", "64"])):
+            required[f"H3_E_minus_G_scale_{scale}"] = (cells, "difference_ci_95")
+            required[f"H3_E_over_G_speed_scale_{scale}"] = (cells, "paired_speed_ratio_ci_95")
+    for group_name, (cells, field) in required.items():
+        group = statistics["estimands"].get(group_name)
+        if not isinstance(group, dict):
+            return False
+        for cell in cells:
+            row = group.get(cell)
+            interval = row.get(field) if isinstance(row, dict) else None
+            if (not isinstance(interval, list) or len(interval) != 2
+                    or any(not isinstance(value, (int, float)) for value in interval)
+                    or any(not math.isfinite(value) for value in interval)
+                    or interval[0] > interval[1]):
+                return False
+            if field == "paired_speed_ratio_ci_95" and interval[0] <= 0:
+                return False
+    return bool(required)
+
+
 def finalize(manifest_path: Path, repo_root: Path) -> dict:
     verified = manifest_verifier.verify_manifest(manifest_path, repo_root)
     manifest = read_json(manifest_path)
@@ -82,12 +114,21 @@ def finalize(manifest_path: Path, repo_root: Path) -> dict:
     source_audit_path = repo_root / artifacts["source_audit"]["path"]
     source = read_json(source_audit_path)
     source_pass = source.get("status") == "PASS" and source.get("commit") == manifest["code"]["commit"]
+    statistics_path = repo_root / artifacts["statistics_result"]["path"]
+    statistics = read_json(statistics_path)
+    statistics_pass = (statistics.get("status") == "PASS"
+                       and statistics.get("prediction_replay_sha256") == artifacts["prediction_replay"]["sha256"]
+                       and statistics.get("extraction_replay_sha256") == artifacts["extraction_replay"]["sha256"]
+                       and statistics.get("timing_replay_sha256") == artifacts["timing_replay"]["sha256"])
+    interval_coverage_pass = statistics_pass and statistics_interval_coverage(statistics, set(manifest["routes"]))
     routes = set(manifest["routes"])
     checks = {
         "dataset_audit_pass": dataset.get("status") == "PASS",
         "prediction_replay_pass": prediction.get("status") == "PASS",
         "timing_replay_pass": timing.get("status") == "PASS",
         "runner_source_audit_pass": source_pass,
+        "statistics_result_pass": statistics_pass,
+        "statistics_interval_coverage_pass": interval_coverage_pass,
     }
     evidence = dict(checks)
     for route, mean_key, seed_key in (("B", "H1_B_mean_accuracy", "H1_B_seed_accuracy"), ("D", "H2_D_mean_accuracy", "H2_D_seed_accuracy")):
@@ -101,7 +142,9 @@ def finalize(manifest_path: Path, repo_root: Path) -> dict:
     evidence["H3_pair_coverage_pass"] = {f"E|{cell}" in pred_cells and f"G|{cell}" in pred_cells for cell in h3_cells} == {True}
     evidence["H3_timing_coverage_pass"] = {f"E|{cell}" in time_cells and f"G|{cell}" in time_cells for cell in h3_cells} == {True}
     decision = policy.decide_confirmation_eligibility(evidence)
-    authorized = decision["confirmation_dataset_generation_allowed"] is True and checks["dataset_audit_pass"] and checks["prediction_replay_pass"] and checks["timing_replay_pass"] and checks["runner_source_audit_pass"]
+    authorized = (decision["confirmation_dataset_generation_allowed"] is True and checks["dataset_audit_pass"]
+                  and checks["prediction_replay_pass"] and checks["timing_replay_pass"]
+                  and checks["runner_source_audit_pass"] and statistics_pass and interval_coverage_pass)
     return {
         "schema_version": 1,
         "status": "PASS" if authorized else "BLOCKED",

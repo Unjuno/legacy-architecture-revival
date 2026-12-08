@@ -15,6 +15,8 @@ def decide_confirmation_eligibility(development: dict) -> dict:
         "prediction_replay_pass",
         "timing_replay_pass",
         "runner_source_audit_pass",
+        "statistics_result_pass",
+        "statistics_interval_coverage_pass",
     )
     missing = [key for key in global_checks if key not in development]
     failed = [key for key in global_checks if key in development and development[key] is not True]
