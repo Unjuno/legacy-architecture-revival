@@ -1,0 +1,42 @@
+# QUITE Appendix E subnetwork formula audit (2026-12-08)
+
+## Status
+
+`EXPLORATORY_PRIMARY_SOURCE_MATH_CHECK`. The paper contains an apparent factorization inconsistency in its illustrative subnetworking derivation. Whether this is a typesetting error or reflects the authors' actual data-generation procedure is unknown. No R80 labels or source-network assets were used in this check.
+
+## Source and observation
+
+Schrader et al. (2024), *QUITE: Quantifying Uncertainty in Natural Language Text in Bayesian Reasoning Scenarios*, EMNLP, DOI [10.18653/v1/2024.emnlp-main.153](https://doi.org/10.18653/v1/2024.emnlp-main.153), Appendix E, printed page 2650 (PDF page 17). Retrieved PDF: `https://aclanthology.org/2024.emnlp-main.153.pdf`, SHA-256 `e7b7d986982ae02b8bc8f7c87d7944fe26ea699aac89119abfb5829d0dff93f1`. Figure 5 shows root nodes A and B both pointing to C, with C pointing to D and E. The text says A and B are marginalized when making the red-box subnetwork self-contained. The displayed equations state:
+
+```text
+P(C) = sum_{A,B} P(C,A,B)
+     = sum_{A,B} P(C|A) · P(C|B) · P(A) · P(B)
+```
+
+For the pictured DAG with independent roots A and B, the ordinary Bayesian-network factorization is instead:
+
+```text
+P(C) = sum_{A,B} P(C|A,B) · P(A) · P(B)
+```
+
+The printed factors `P(C|A)` and `P(C|B)` are ordinary conditional marginals, not the local CPD `P(C|A,B)`. Their product is not generally normalized and does not generally preserve the distribution of C.
+
+## Minimal counterexample
+
+Let A and B be independent fair binary roots and C = A XOR B. The correct marginal is `P(C=0)=P(C=1)=0.5`. Under the printed product, `P(C=c|A)=P(C=c|B)=0.5` for both values c, so the resulting mass is `0.25` for each C value and sums to `0.5`, not `1`. The script [check_quite_appendix_e_factorization.py](../experiments/r80_typed_records/check_quite_appendix_e_factorization.py) reproduces this arithmetic using no external data.
+
+## H / T / D / C / U
+
+- **H:** The Appendix E product, read literally as ordinary conditional probabilities, is not a generally valid marginalization identity for the depicted DAG.
+- **T:** Evaluate its literal factors on a small valid BN with a two-parent child and compare normalization and marginal probabilities with the standard BN factorization.
+- **D:** `PASS` for the counterexample if the printed expression yields a different marginal or non-unit total mass; `FAIL` if it matches the standard result on the specified counterexample. This is a falsification of general validity only, not an audit of implementation.
+- **C:** The expression may be a typesetting/editorial error, may use an unstated specialized representation, or may describe a procedure not applied literally in corpus generation.
+- **U:** No underlying asset-to-subnetwork mapping, derivation code, or answer-generation code has been recovered. It remains unknown whether any released QUITE subnetworks or labels are affected.
+
+## Result and interpretation
+
+The executable counterexample returns standard marginal `{0: 0.5, 1: 0.5}` and literal printed-expression masses `{0: 0.25, 1: 0.25}` (total `0.5`), so the displayed identity is not generally valid. This is a **paper-level math inconsistency**, not evidence of a corpus defect, label error, historical failure cause, or result for H1/H2/H3. The older asset-provenance status remains unresolved: family-level candidates exist, but exact source mapping and asset-specific reuse terms have not been established.
+
+## Next step
+
+Seek author/source clarification or an authoritative data-construction implementation, and independently reconstruct a licensed source network only after binding exact identity and subnetwork boundaries. Then verify whether released ProbLog targets implement correct marginalization and whether saved fit answers match those targets. Keep this check exploratory; do not use it to modify labels or evaluation thresholds.
