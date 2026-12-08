@@ -20,6 +20,7 @@ from .baseline_a import classify_pair
 from .environment import validate_environment
 from .executor import answer
 from .feature_extractor import BGEOrderedSpanEncoder, MODEL_ID, MODEL_REVISION
+from .review_gate import validate_review_gate
 from .semantics import Rule, Theory
 from .train_head import CLASSES, SEEDS
 
@@ -230,6 +231,9 @@ def main():
     parser.add_argument("--heads-dir", type=Path, required=True)
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--registration-record", type=Path, required=True)
+    parser.add_argument("--review-source-manifest", type=Path, required=True)
+    parser.add_argument("--review-workbook", type=Path, required=True)
+    parser.add_argument("--review-attestation", type=Path, required=True)
     parser.add_argument("--protocol", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--development-gate", type=Path)
@@ -245,6 +249,8 @@ def main():
     registration = json.loads(args.registration_record.read_text(encoding="utf-8"))
     if registration.get("status") != "REGISTERED":
         raise SystemExit("refusing evaluation before protocol registration")
+    validate_review_gate(registration, args.review_source_manifest, args.review_workbook,
+                         args.review_attestation, Path(__file__).with_name("cue_families.json"))
     protocol_sha = sha256(args.protocol)
     if registration.get("protocol_sha256") != protocol_sha:
         raise SystemExit("registration protocol hash mismatch")
@@ -263,6 +269,7 @@ def main():
         "requirements_in_sha256": Path(__file__).with_name("requirements.in"),
         "environment_lock_sha256": Path(__file__).with_name("requirements-lock.txt"),
         "environment_guard_sha256": Path(__file__).with_name("environment.py"),
+        "review_gate_sha256": Path(__file__).with_name("review_gate.py"),
     }
     for field, path in registered_sources.items():
         if registration.get(field) != sha256(path):

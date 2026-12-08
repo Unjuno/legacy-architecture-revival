@@ -23,6 +23,10 @@
     "evaluation_runner_sha256",
     "model_asset_manifest_sha256",
     "model_weights_sha256",
+    "review_gate_sha256",
+    "review_source_manifest_sha256",
+    "review_workbook_sha256",
+    "review_attestation_sha256",
     "registration_schema_sha256",
     "requirements_in_sha256",
     "environment_lock_sha256",
@@ -105,6 +109,22 @@
       "pattern": "^[0-9a-f]{64}$"
     },
     "model_weights_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "review_gate_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "review_source_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "review_workbook_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "review_attestation_sha256": {
       "type": "string",
       "pattern": "^[0-9a-f]{64}$"
     },

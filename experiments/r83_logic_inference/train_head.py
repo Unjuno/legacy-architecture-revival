@@ -22,6 +22,7 @@ from sklearn.linear_model import LogisticRegression
 
 from .environment import validate_environment
 from .feature_extractor import BGEOrderedSpanEncoder, MODEL_ID, MODEL_REVISION
+from .review_gate import validate_review_gate
 
 
 SEEDS = (17, 23, 41, 73, 101)
@@ -78,6 +79,9 @@ def main():
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--registration-record", type=Path, required=True)
+    parser.add_argument("--review-source-manifest", type=Path, required=True)
+    parser.add_argument("--review-workbook", type=Path, required=True)
+    parser.add_argument("--review-attestation", type=Path, required=True)
     parser.add_argument("--protocol", type=Path, required=True)
     parser.add_argument("--feature-extractor", type=Path, default=Path(__file__).with_name("feature_extractor.py"))
     parser.add_argument("--model-manifest", type=Path, default=Path(__file__).with_name("model_manifest.json"))
@@ -91,6 +95,8 @@ def main():
     registration = json.loads(args.registration_record.read_text(encoding="utf-8"))
     if registration.get("status") != "REGISTERED":
         raise SystemExit("refusing head training before the H1 protocol is REGISTERED")
+    validate_review_gate(registration, args.review_source_manifest, args.review_workbook,
+                         args.review_attestation, Path(__file__).with_name("cue_families.json"))
     if registration.get("protocol_sha256") != sha256(args.protocol):
         raise SystemExit("registration record does not match the supplied protocol hash")
     if registration.get("training_runner_sha256") != sha256(Path(__file__)):
@@ -114,6 +120,7 @@ def main():
         "requirements_in_sha256": Path(__file__).with_name("requirements.in"),
         "environment_lock_sha256": Path(__file__).with_name("requirements-lock.txt"),
         "environment_guard_sha256": Path(__file__).with_name("environment.py"),
+        "review_gate_sha256": Path(__file__).with_name("review_gate.py"),
     }
     for field, path in registered_sources.items():
         if registration.get(field) != sha256(path):

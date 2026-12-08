@@ -16,6 +16,7 @@ from collections import deque
 from pathlib import Path
 
 from .environment import validate_environment
+from .review_gate import validate_review_gate
 
 SPLITS = {
     "fit": {"start": 101000, "count": 800},
@@ -301,6 +302,9 @@ def main():
     parser.add_argument("--split", choices=tuple(SPLITS), required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--registration-record", type=Path, required=True)
+    parser.add_argument("--review-source-manifest", type=Path, required=True)
+    parser.add_argument("--review-workbook", type=Path, required=True)
+    parser.add_argument("--review-attestation", type=Path, required=True)
     parser.add_argument("--protocol", type=Path, required=True)
     parser.add_argument("--verifier", type=Path, default=ROOT / "scripts/verify_r83_generated.py")
     parser.add_argument("--prior-input", type=Path, action="append", default=[])
@@ -311,6 +315,8 @@ def main():
     registration = json.loads(args.registration_record.read_text(encoding="utf-8"))
     if registration.get("status") != "REGISTERED":
         raise SystemExit("refusing to generate before a REGISTERED protocol record exists")
+    validate_review_gate(registration, args.review_source_manifest, args.review_workbook,
+                         args.review_attestation, args.manifest)
     if (registration.get("model_id") != "BAAI/bge-small-en-v1.5"
             or registration.get("model_revision") != "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"):
         raise SystemExit("registration model ID/revision mismatch")
@@ -339,6 +345,7 @@ def main():
         "requirements_in_sha256": ROOT / "experiments/r83_logic_inference/requirements.in",
         "environment_lock_sha256": ROOT / "experiments/r83_logic_inference/requirements-lock.txt",
         "environment_guard_sha256": ROOT / "experiments/r83_logic_inference/environment.py",
+        "review_gate_sha256": ROOT / "experiments/r83_logic_inference/review_gate.py",
     }
     for field, path in registered_sources.items():
         if registration.get(field) != _sha256(path):
