@@ -779,3 +779,5 @@ In parallel, keep R75 FAUSTUS pre-data. Its next action is still independent hum
 # R75 next actions (2026-12-07)
 
 Keep R75 pre-data. Complete independent human semantic decisions for all 140 candidate forms; then rerun registry and corpus-generator gates against the reviewed candidate and updated preregistration bindings. Before confirmation, use the hardened audit-file binding from [Amendment 006](R75_PREREGISTRATION_AMENDMENT_006.md). Do not treat the data-free self-check/smoke as corpus validation or H1 evidence. If independent review is unavailable, continue source-grounded candidate screening; do not bypass the review gate.
+
+R99 official Prolog source-page recheck (2026-12-08): the official HTTPS metadata page is unchanged from its prior hash and still lists the same FTP paths; no corpus payload was requested. Keep the previous transport blocker in force and resume only after an authoritative route change. Recheck archive: [R99 source metadata](../results/geoquery_official_source_recheck_20261208_r1/README.md).
