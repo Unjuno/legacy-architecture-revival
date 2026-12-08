@@ -33,3 +33,7 @@ These results do not address learned raw-language structure construction. Across
 - **U:** No new language-to-structure benchmark, human review, full-path model run, or historical causal reconstruction was produced. This reassessment is not a stop condition.
 
 The next review should begin with R75 packet intake if a valid independent response exists. If none exists, continue candidate/source work without marking either the R75 cycle or overall goal complete.
+
+## Candidate-screen addendum (2026-12-08): Text2KGBench
+
+A source-only screen found Text2KGBench as a conditional H1 structure-acquisition lead; see [candidate audit](TEXT2KGBENCH_CANDIDATE_AUDIT_20261208.md). It is not ready for payload access or protocol selection: the 2023 release has inconsistent data-license statements and cites source corpora with different terms; the 2025 LettrIA reannotation is available only upon request; and its DBpedia-WebNLG sentences share a source family with R8's already opened WebNLG+ development set, with exact row overlap not yet known. The screen does not change the ranking: R75 remains the nearest FAUSTUS-aligned candidate but needs independent semantic review, and R101 remains exact-source-review gated. Do not treat Text2KGBench as an independent split or a reasoning/executor result. No payload was downloaded or parsed.
