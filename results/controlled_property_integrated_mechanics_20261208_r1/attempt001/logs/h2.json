@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "scripts/run_controlled_property_h2.py",
+    "--worlds",
+    "/workspace/legacy-architecture-revival/results/controlled_property_integrated_mechanics_20261208_r1/attempt001/worlds.jsonl",
+    "--output-dir",
+    "/workspace/legacy-architecture-revival/results/controlled_property_integrated_mechanics_20261208_r1/attempt001/routes/h2",
+    "--mode",
+    "mechanics-only"
+  ],
+  "returncode": 0,
+  "stderr": "\nFetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]\nFetching 7 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 7/7 [00:00<00:00, 2528.21it/s]\n",
+  "stdout": "{\"extraction_rows\": 5, \"prediction_rows\": 210, \"selected_worlds\": 5, \"status\": \"PASS_MECHANICS_ONLY\", \"timing_rows\": 30}\n"
+}

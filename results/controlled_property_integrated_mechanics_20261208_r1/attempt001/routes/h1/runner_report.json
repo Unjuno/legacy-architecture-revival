@@ -1,0 +1,76 @@
+{
+  "environment": {
+    "device": "cpu",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "precision": "float32",
+    "python": "3.12.14",
+    "threads": 1,
+    "torch": "2.6.0+cpu"
+  },
+  "fit_configuration": {
+    "B": {
+      "architecture": {
+        "in_features": 384,
+        "out_features": 7,
+        "type": "affine_token_classifier"
+      },
+      "batch_size": 256,
+      "cache_dtype": "float16",
+      "encoder_frozen": true,
+      "epochs": 3,
+      "learning_rate": 0.001,
+      "optimizer": "AdamW",
+      "seed_policy": "registered_seed_per_head",
+      "threads": 1,
+      "training_precision": "float32",
+      "weight_decay": 0.01
+    }
+  },
+  "input_hashes": {
+    "fit_worlds": "9790713e001b3a8efc1b2593602f5cbc96cd291d84565883df9ded31d39526cf",
+    "worlds": "a0e8d142d87ee2036d6d7e22a840375f4eb7bb2b3f9bf6379a48f5ae0985975d"
+  },
+  "learned_artifacts": [
+    {
+      "bytes": 10916,
+      "format": "safetensors",
+      "path": "results/controlled_property_integrated_mechanics_20261208_r1/attempt001/routes/h1/models/B/seed_11/head.safetensors",
+      "route": "B",
+      "scale_entities": null,
+      "seed": 11,
+      "sha256": "ce42512b49e4f7f23730c83c1234bfcffe632c8d309837fc54b9ba6a034e7681"
+    }
+  ],
+  "model": {
+    "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "weight_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+  },
+  "output_hashes": {
+    "extractions.jsonl": "0e97d0c24e5a5a58a586202691a2e2205e9cb5728eab45f22f795ee7a6fc700e",
+    "predictions.jsonl": "d5178b4b975dd12a5198442485275566d1c30c2f758fb33a768edaa7586c401d",
+    "timing_records.jsonl": "eaa29c53f240dd14767fed51d075cd0ebfed839e9984ddd3c9e70528543debb0"
+  },
+  "partition": "development",
+  "routes": [
+    "A",
+    "B"
+  ],
+  "scope": "H1 A/B fact extraction to fixed marker executor; no H2, H3, or efficiency adjudication",
+  "status": "PASS_MECHANICS_ONLY",
+  "study_id": "controlled_property_inheritance_001",
+  "training_cache_reports": {
+    "11": {
+      "cache_build_wall_ns": 589204315,
+      "cache_label_sha256": "14ac9cdbe775d114e47eb379a0ce73d75f1d61c9c422cc6539ff6b737fef9c87",
+      "cache_state_bytes": 1128192,
+      "cache_state_sha256": "35a81b58b4df03561354c6577690fd0067c97b9f2579182dd6e5aa44540221c9",
+      "fit_fact_rows": 120,
+      "fit_total_cpu_ns": 989026802,
+      "fit_total_wall_ns": 1045639297,
+      "offline_encoder_ns": 576843350,
+      "offline_tokenization_ns": 7175403
+    }
+  }
+}

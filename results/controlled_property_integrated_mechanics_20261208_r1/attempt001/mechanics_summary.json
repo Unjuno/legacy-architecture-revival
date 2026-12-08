@@ -1,0 +1,48 @@
+{
+  "evaluation_world_count": 101,
+  "extraction_record_count": 7493,
+  "fit_world_count": 2,
+  "h2_groups": [
+    "11:development"
+  ],
+  "inputs_sha256": {
+    "fit_worlds": "9790713e001b3a8efc1b2593602f5cbc96cd291d84565883df9ded31d39526cf",
+    "worlds": "a0e8d142d87ee2036d6d7e22a840375f4eb7bb2b3f9bf6379a48f5ae0985975d"
+  },
+  "limitation": "synthetic one-seed mechanics only; no schema-v2 inventory pass, hypothesis decision, or confirmation authorization",
+  "outputs_sha256": {
+    "extractions": "7ca28801985a0c7852d993f8a0a01ac9bca962370e757a8a0b6096ce4ba759e4",
+    "predictions": "3ef72c0be255ffba6291c5933c5bf62fb5e5989f0c89b9b73127c5d03aec191a",
+    "timing_records": "28ca4e4088a466aa22d2fe3cc85f3ef4b1704e0b74dcbdfb28650add5e841493"
+  },
+  "prediction_count": 9564,
+  "registered_result": false,
+  "replay_statuses": {
+    "extraction_replay": "PASS",
+    "prediction_replay": "PASS",
+    "timing_replay": "PASS"
+  },
+  "route_inventory": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "G",
+    "O"
+  ],
+  "route_statuses": {
+    "h1": "PASS_MECHANICS_ONLY",
+    "h2": "PASS_MECHANICS_ONLY",
+    "h3": "PASS_MECHANICS_ONLY",
+    "o": "PASS_MECHANICS_ONLY"
+  },
+  "status": "PASS_MECHANICS_ONLY",
+  "timing_group_count": 939,
+  "world_counts": {
+    "development_16": 100,
+    "development_64": 1,
+    "train_16": 1,
+    "train_64": 1
+  }
+}
