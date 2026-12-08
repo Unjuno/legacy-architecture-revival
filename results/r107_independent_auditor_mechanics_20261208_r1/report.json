@@ -1,0 +1,11 @@
+{
+  "auditor_module_imports_generator_or_dfa": false,
+  "canonical_bytes_match": true,
+  "duplicate_input_rejected": true,
+  "hand_calculated_ref_ref_proposal": "Reference Resolution",
+  "labels_or_models_created": 0,
+  "regex_position_oracle_path_cases": 27,
+  "registered_graphs_created": 0,
+  "semantic_gold_claim": false,
+  "status": "PASS_MECHANICS_ONLY"
+}

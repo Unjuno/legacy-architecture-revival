@@ -1,0 +1,3 @@
+# Archive integrity addendum — auditor attempt 001
+
+Attempt 002 added role-colored duplicate checks to the live auditor and runner. The original `SHA256SUMS` refers to mutable live paths and therefore no longer matches the updated source. Attempt 001's original helper and runner were recovered byte-for-byte from the previously recorded SHA-256 values and are now stored under `source/`; their hashes match the initial manifest values. `SOURCE_SNAPSHOT_SHA256SUMS` binds those copies and the original report. Running the archived source in an isolated temporary package reproduces the original JSON report exactly. The original result and manifest remain unchanged.
