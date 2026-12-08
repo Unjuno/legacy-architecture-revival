@@ -1,5 +1,9 @@
 # Legacy Architecture Revival
 
+**FOL-NLI source-only candidate audit (2026-12-08): conditional classical-prover lead; no dataset payload or solver was run.** The Unigram-FOL grammar source does not establish release regeneration or lineage-disjoint data, and its Vampire wrapper attempts runtime network access/build. H1/H2/H3 remain `NOT_RUN`; R75 remains the closest FAUSTUS route and is blocked on independent human review. See [candidate audit](research/FOL_NLI_CLASSICAL_PROVER_CANDIDATE_AUDIT_20261208.md) and the [current agenda](research/AGENDA.md).
+
+The earlier R1 synthetic representation intervention establishes only that the partial path recognizer is sensitive to oracle-vs-corrupted graph quality under its designed task. It does not test learned feature construction, actual knowledge extraction, ambiguity, or historical cause. R104 is a separate failed development adequacy screen, not confirmation. The overall program remains ACTIVE.
+
 ## Overall objective: ACTIVE — NOT COMPLETE
 
 **Current RAMS status (2026-12-08):** The width-5 coverage gate failed, and the registered width-16 A/B three-seed recipe is `NOT_RUN_BUDGET_EXCEEDED`: Amendment 007's train-only profile projects 368,017.44 process CPU-seconds against the 21,600-second cap (17.04×); peak RSS is 1.17 GiB and passes. Model fitting was not started; dev/test annotations were not opened. This rejects only the frozen RAMS training recipe under the available compute. See [CPU budget result](results/rams_budget_profile_20261208_attempt003/README.md), [elapsed-time screen](results/rams_budget_profile_20261208_attempt002/README.md), and [preregistration](research/RAMS_H1_PREREGISTRATION_20261208.md). Overall objective remains ACTIVE.
