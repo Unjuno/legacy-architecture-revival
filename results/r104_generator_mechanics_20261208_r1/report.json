@@ -1,0 +1,17 @@
+{
+  "dataset_rows_written": 0,
+  "fixture_cluster_indices": [
+    0,
+    1,
+    23,
+    24,
+    47,
+    48,
+    11999
+  ],
+  "independently_verified_clusters": 7,
+  "model_or_tokenizer_inference": false,
+  "repeat_constructions_byte_equivalent": true,
+  "scope": "in-memory synthetic clusters only; independent nested-loop oracle",
+  "status": "PASS_DATA_FREE_GENERATOR_ORACLE_MECHANICS"
+}
