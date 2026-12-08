@@ -21,12 +21,13 @@ CODE_ROLE_PATHS = {
     "runtime": "experiments/controlled_property_inheritance/runtime.py",
     "integrated_runner": "scripts/run_controlled_property_inheritance.py",
     "prediction_replay": "scripts/verify_controlled_property_predictions.py",
+    "extraction_replay": "scripts/verify_controlled_property_extractions.py",
     "timing_replay": "scripts/verify_controlled_property_timings.py",
     "statistics_core": "experiments/controlled_property_inheritance/statistics.py",
     "gate_finalizer": "scripts/finalize_controlled_property_gates.py",
 }
 CODE_ROLES = set(CODE_ROLE_PATHS)
-BASE_ARTIFACTS = {"model_preflight", "fit_worlds", "worlds", "dataset_audit", "source_audit", "predictions", "prediction_replay", "timing_records", "timing_replay", "statistics_result"}
+BASE_ARTIFACTS = {"model_preflight", "fit_worlds", "worlds", "dataset_audit", "source_audit", "extractions", "extraction_replay", "predictions", "prediction_replay", "timing_records", "timing_replay", "statistics_result"}
 ENVIRONMENT_FIELDS = {"python", "platform", "cpu_model", "device", "backend", "precision", "threads", "clock_policy"}
 FIT_CONFIG_KEYS = {"B", "G"}
 
@@ -301,7 +302,7 @@ def verify_manifest(manifest_path: Path, repo_root: Path, *, verify_git_tree: bo
     errors.extend(inventory_errors)
 
     report_values: dict[str, dict] = {}
-    report_keys = {"dataset_audit", "source_audit", "prediction_replay", "timing_replay", "statistics_result"}
+    report_keys = {"dataset_audit", "source_audit", "extraction_replay", "prediction_replay", "timing_replay", "statistics_result"}
     for key in report_keys:
         if key not in artifact_paths:
             continue
@@ -346,6 +347,12 @@ def verify_manifest(manifest_path: Path, repo_root: Path, *, verify_git_tree: bo
     if any(r in {"C", "D"} for r in route_list) and sorted(replay_groups) != sorted(normalized_groups):
         errors.append("prediction_replay_h2_group_mismatch")
 
+    extraction = report_values.get("extraction_replay", {})
+    if extraction.get("status") != "PASS":
+        errors.append("extraction_replay_not_pass")
+    if extraction.get("worlds_sha256") != artifact_hashes.get("worlds") or extraction.get("extractions_sha256") != artifact_hashes.get("extractions"):
+        errors.append("extraction_replay_hash_mismatch")
+
     timing = report_values.get("timing_replay", {})
     if timing.get("status") != "PASS":
         errors.append("timing_replay_not_pass")
@@ -361,6 +368,8 @@ def verify_manifest(manifest_path: Path, repo_root: Path, *, verify_git_tree: bo
         errors.append("statistics_result_not_pass")
     if stats.get("prediction_replay_sha256") != artifact_hashes.get("prediction_replay") or stats.get("timing_replay_sha256") != artifact_hashes.get("timing_replay"):
         errors.append("statistics_replay_hash_mismatch")
+    if stats.get("extraction_replay_sha256") != artifact_hashes.get("extraction_replay"):
+        errors.append("statistics_extraction_replay_hash_mismatch")
 
     development_manifest = None
     if partition == "confirmation":

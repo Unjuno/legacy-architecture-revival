@@ -78,7 +78,11 @@ def build_bundle(
     })
     source_audit = write_json(root, f"reports/{partition}/source_audit.json", {"status": "PASS", "commit": "a" * 40})
     predictions = write_bytes(root, f"data/{partition}/predictions.jsonl", b"synthetic predictions\n")
+    extractions = write_bytes(root, f"data/{partition}/extractions.jsonl", b"synthetic extraction records\n")
     timings = write_bytes(root, f"data/{partition}/timings.jsonl", b"synthetic timings\n")
+    extraction_replay = write_json(root, f"reports/{partition}/extraction_replay.json", {
+        "status": "PASS", "worlds_sha256": worlds["sha256"], "extractions_sha256": extractions["sha256"],
+    })
     prediction_replay = write_json(root, f"reports/{partition}/prediction_replay.json", {
         "status": "PASS", "partition": partition, "worlds_path_sha256": worlds["sha256"], "predictions_path_sha256": predictions["sha256"],
         "expected_routes": routes, "expected_h2_groups": [],
@@ -88,12 +92,15 @@ def build_bundle(
         "expected_routes": routes,
     })
     stats = write_json(root, f"reports/{partition}/statistics.json", {
-        "status": "PASS", "prediction_replay_sha256": prediction_replay["sha256"], "timing_replay_sha256": timing_replay["sha256"],
+        "status": "PASS", "extraction_replay_sha256": extraction_replay["sha256"],
+        "prediction_replay_sha256": prediction_replay["sha256"], "timing_replay_sha256": timing_replay["sha256"],
     })
     preflight_rel = verifier.PREFLIGHT
     preflight = write_bytes(root, preflight_rel, (ROOT / preflight_rel).read_bytes())
-    code_files = [write_bytes(root, relpath, f"# fixture stub for {role}\n".encode()) | {"role": role}
-                  for role, relpath in sorted(verifier.CODE_ROLE_PATHS.items())]
+    code_files = []
+    for role, relpath in sorted(verifier.CODE_ROLE_PATHS.items()):
+        payload = (root / relpath).read_bytes() if role == "study_spec" else f"# fixture stub for {role}\n".encode()
+        code_files.append(write_bytes(root, relpath, payload) | {"role": role})
 
     fit_configuration = {}
     expected_learned = []
@@ -122,7 +129,8 @@ def build_bundle(
         learned_artifacts.append({**entry, "route": route, "seed": seed, "scale_entities": scale, "format": "safetensors"})
     artifacts = {
         "model_preflight": preflight, "fit_worlds": fit_worlds, "worlds": worlds,
-        "dataset_audit": audit, "source_audit": source_audit, "predictions": predictions,
+        "dataset_audit": audit, "source_audit": source_audit, "extractions": extractions,
+        "extraction_replay": extraction_replay, "predictions": predictions,
         "prediction_replay": prediction_replay, "timing_records": timings,
         "timing_replay": timing_replay, "statistics_result": stats,
     }
@@ -177,6 +185,19 @@ def run() -> dict:
         predictions_path.write_bytes(b"X" + original_predictions[1:])
         mutated = verifier.verify_manifest(mutation_path, mutation_root, verify_git_tree=False)
         cases["artifact_byte_change_rejected"] = {"pass": any(error.startswith("artifact_predictions_hash_mismatch:") for error in mutated["errors"]), "errors": mutated["errors"]}
+
+        extraction_root = base / "extraction_mutation"
+        extraction_root.mkdir()
+        extraction_path, extraction_manifest = build_bundle(extraction_root)
+        extraction_entry = extraction_manifest["artifacts"]["extractions"]
+        extraction_file = extraction_root / extraction_entry["path"]
+        extraction_file.write_bytes(b"mutated raw extraction records\n")
+        extraction_manifest["artifacts"]["extractions"] = write_bytes(extraction_root, extraction_entry["path"], extraction_file.read_bytes())
+        write_json(extraction_root, extraction_path.relative_to(extraction_root).as_posix(), extraction_manifest)
+        extraction_bad = verifier.verify_manifest(extraction_path, extraction_root, verify_git_tree=False)
+        cases["raw_extraction_change_rejected_by_independent_replay_hash"] = {
+            "pass": "extraction_replay_hash_mismatch" in extraction_bad["errors"], "errors": extraction_bad["errors"],
+        }
 
         inventory_root = base / "missing_world"
         inventory_root.mkdir()
