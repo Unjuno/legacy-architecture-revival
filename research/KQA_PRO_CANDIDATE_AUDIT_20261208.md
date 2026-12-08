@@ -2,7 +2,7 @@
 
 ## Decision
 
-**ADVANCE TO PREREGISTRATION; NO DATA PAYLOAD ACCESS YET.** KQA Pro is a source-grounded candidate for a semantic-parsing-to-symbolic-execution study. Its original paper supplies natural-language questions paired with executable KoPL programs and SPARQL, and a first-party baseline repository provides a local rule-based KoPL executor. This audit inspected public source text and repository metadata/code only; no dataset archive or question/label/KB payload was downloaded or read.
+**HISTORICAL DECISION: ADVANCE TO PREREGISTRATION. CURRENT GATE: `NOT_RUN_SOURCE_UNAVAILABLE`.** KQA Pro is a source-grounded candidate for a semantic-parsing-to-symbolic-execution study. Its original paper supplies natural-language questions paired with executable KoPL programs and SPARQL, and a first-party baseline repository provides a local rule-based KoPL executor. The first-party README-linked archive now returns an HTML Seafile “Link does not exist” page, and the official homepage returns 404. A first-party issue comment only points to a third-party Hugging Face mirror, excluded by protocol. No dataset archive or question/label/KB payload was downloaded or read. The engine license discrepancy and source identity check are recorded in [R103 Amendment 001](R103_KQA_PRO_FEASIBILITY_AMENDMENT_001_20261208.md). This is a transport/provenance blocker, not a finding that the benchmark or architecture is infeasible.
 
 This is not evidence that KoPL is historically equivalent to FAUSTUS or marker passing. It is a candidate workload for testing whether modern learned representations can feed a lightweight, explicit symbolic execution mechanism on compositional knowledge-base questions.
 
@@ -32,7 +32,7 @@ This is not evidence that KoPL is historically equivalent to FAUSTUS or marker p
 5. Use at least three seeds for learned routes and cluster-bootstrap uncertainty over the frozen confirmation groups. Report program exact match, answer accuracy, per-function/depth accuracy, and invalid-program rate. Mark stages `NOT_RUN` until performed.
 6. The original baseline repository's CC BY-SA data statement and MIT code license were observed in first-party source. Before retaining derived question text or labels in this repository, minimize stored data to non-reconstructive aggregates/predictions and preserve the dataset attribution; verify the downloadable archive's own license/README and provenance before use. Do not upload source payloads.
 
-## Falsifiable next-cycle sketch (not yet preregistered)
+## Falsifiable next-cycle sketch (superseded by R103 preregistration 001)
 
 - **H1:** On a frozen program-shape-disjoint development set, a trained text-to-KoPL representation executed by the fixed rule engine improves answer accuracy over a lexical/handbuilt route, while O verifies the executor ceiling.
 - **H2:** On untouched grouped confirmation, a compact attention-free parser plus KoPL execution stays within the predeclared answer-accuracy margin of the matched neural QA teacher and reduces complete-path CPU cost by at least 2x.
@@ -43,4 +43,4 @@ This is not evidence that KoPL is historically equivalent to FAUSTUS or marker p
 
 ## Next action
 
-Use [R103 preregistration 001](R103_KQA_PRO_FEASIBILITY_PREREGISTRATION_001.md) for the next data and compute feasibility stage. It freezes the exact group split and acceptance gates before any archive or label access. If the license metadata or independent split/coverage gates fail, preserve that result and choose the next source-grounded candidate without opening confirmation answers.
+The next data and compute feasibility stage is **not currently executable**. R103 preregistration 001 remains frozen; the later observed official-source outage and KoPL provenance discrepancy are recorded in [Amendment 001](R103_KQA_PRO_FEASIBILITY_AMENDMENT_001_20261208.md) and the [attempt archive](../results/kqa_pro_r103_gate_20261208_r1/README.md). Resume its source/rights gate only after an author-controlled data route is restored and the chosen executor's exact source and license can be verified. Do not open any mirror or infer dataset feasibility from paper-reported results.
