@@ -238,7 +238,10 @@ def profile_b(records, ontology):
                 target = torch.tensor(labels[sl], dtype=torch.float32, device=device)
                 loss_sum = torch.nn.functional.binary_cross_entropy_with_logits(
                     logits, target, pos_weight=pos_weight, reduction="sum")
-                (loss_sum / max(1, batch_pairs)).backward()
+                # Each record's encoder graph is shared by its candidate chunks;
+                # retain it until that record's final chunk, then release it.
+                retain = offset + CHUNK < len(labels)
+                (loss_sum / max(1, batch_pairs)).backward(retain_graph=retain)
         optimizer.step()
     return time.perf_counter() - t0, pair_count
 

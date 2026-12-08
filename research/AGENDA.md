@@ -2,6 +2,8 @@
 
 ## Immediate execution: RAMS H1 CPU budget gate
 
+Attempt 001 is preserved as an implementation failure: the shared encoder graph was freed between B candidate chunks. The corrected profiler retains it through each record’s final chunk; rerun the same frozen 64-record profile and record attempt 002. Do not treat attempt 001 as a budget or quality outcome.
+
 Amendment 006 is frozen before fitting. Run the 64-record seed-4508 train-only profile for the exact width-16 A/B routes, record full-route per-record time and peak RSS, then apply its fixed projection against 21,600 CPU-seconds. A passing profile allows the preregistered three-seed fit; a failing profile requires immutable `NOT_RUN_BUDGET_EXCEEDED` evidence and a new lower-cost candidate protocol before any fit. The profile is not a model-quality result. Test labels stay unopened.
 
 ## Current active objective (2026-12-07)
