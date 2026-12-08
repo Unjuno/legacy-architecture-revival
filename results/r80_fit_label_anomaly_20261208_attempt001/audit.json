@@ -1,0 +1,39 @@
+{
+  "archive_train_sha256": "c5e57edb750d9103b89753e08c495d35beec595643afb289b39b4ceba9a88f9d",
+  "benchmark_claim": false,
+  "caution": "The wording 'LOW or NORMAL in 25 cases' is not parsed as an exact per-state claim. The mismatch statement rests on ZERO in 5 cases versus target pressure(zero)=0.5 and on the target AD mass sum 1.45.",
+  "classification": "HIGH_CONFIDENCE_TEXT_TARGET_MISMATCH; LOW_OR_NORMAL_PHRASE_AMBIGUOUS",
+  "fit_row": {
+    "group": "ALARM",
+    "input": "If Intubation is done correctly, but the tube is kinked and the ventilator tube is in state LOW, the pressure in the system will be HIGH in 45 out of 100 cases, LOW or NORMAL in 25 cases, and ZERO in 5 cases.",
+    "kind": "premise",
+    "record_index": 17,
+    "split": "train",
+    "subnetwork": "alarm0",
+    "target": "0.5::pressure(zero); 0.25::pressure(low); 0.25::pressure(normal); 0.45::pressure(high) :- intubation(normal), kinkedtube, ventilatortube(low)."
+  },
+  "historical_cause_claim": false,
+  "network_verified": true,
+  "official_file_hashes": {
+    "alarm0.json": "4c6948b938328f85c91b965b4b30e2599f3be3fdb7e054364ff69787cb3c0211",
+    "premises/alarm0.pl": "3a38fb1f0115e7af577922b5e088796c2c6c180ea989236d20c853263a4bc4f4"
+  },
+  "scope": "one already-used fit row only; no dev/confirmation/test/prediction/model data",
+  "source_commit": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+  "status": "FIT_SOURCE_PAIR_DISCREPANCY",
+  "target_probability_literals": [
+    "0.5",
+    "0.25",
+    "0.25",
+    "0.45"
+  ],
+  "target_probability_sum": "1.45",
+  "upstream_sha256": {
+    "alarm0.json": "4c6948b938328f85c91b965b4b30e2599f3be3fdb7e054364ff69787cb3c0211",
+    "premises/alarm0.pl": "3a38fb1f0115e7af577922b5e088796c2c6c180ea989236d20c853263a4bc4f4"
+  },
+  "upstream_url": "https://raw.githubusercontent.com/boschresearch/quite-emnlp24/2d5197b867452da937ab9cd44091ec962da8a0b4/data/quite-corpus",
+  "zero_case_text_fraction": "0.05",
+  "zero_state_ratio": 10.0,
+  "zero_target_probability": "0.5"
+}
