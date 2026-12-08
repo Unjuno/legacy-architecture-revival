@@ -166,8 +166,8 @@ def main():
   for field,value in mean.items():
    if not close(value,metrics['per_system'][system]['mean'].get(field)):errors.append(f'mean_metric_mismatch:{system}:{field}')
  # Independently replay the registered paired resamples and readiness rules.
- a=np.asarray(cluster_scores['A']['deterministic']);f=np.asarray([cluster_scores['F'][str(s)] for s in SEEDS]);bm=np.asarray([cluster_scores['B_mean'][str(s)] for s in SEEDS]);bp=np.asarray([cluster_scores['B_pair'][str(s)] for s in SEEDS]);bdir=np.asarray([direction_cluster_scores['B_pair'][str(s)] for s in SEEDS]);mdir=np.asarray([direction_cluster_scores['B_mean'][str(s)] for s in SEEDS])
- boot={'B_pair_minus_A':bootstrap_delta_independent(bp,a),'B_pair_minus_F':bootstrap_delta_independent(bp,f),'B_pair_minus_B_mean':bootstrap_delta_independent(bp,bm),'B_pair_minus_max_A_F':bootstrap_max_independent(bp,a,f),'H1b_B_pair_minus_B_mean_direction':bootstrap_delta_independent(bdir,mdir)}
+ a_scores=np.asarray(cluster_scores['A']['deterministic']);f=np.asarray([cluster_scores['F'][str(s)] for s in SEEDS]);bm=np.asarray([cluster_scores['B_mean'][str(s)] for s in SEEDS]);bp=np.asarray([cluster_scores['B_pair'][str(s)] for s in SEEDS]);bdir=np.asarray([direction_cluster_scores['B_pair'][str(s)] for s in SEEDS]);mdir=np.asarray([direction_cluster_scores['B_mean'][str(s)] for s in SEEDS])
+ boot={'B_pair_minus_A':bootstrap_delta_independent(bp,a_scores),'B_pair_minus_F':bootstrap_delta_independent(bp,f),'B_pair_minus_B_mean':bootstrap_delta_independent(bp,bm),'B_pair_minus_max_A_F':bootstrap_max_independent(bp,a_scores,f),'H1b_B_pair_minus_B_mean_direction':bootstrap_delta_independent(bdir,mdir)}
  for name,result in boot.items():
   got=metrics.get('paired_bootstrap_deltas',{}).get(name,{})
   if not close(result['mean_delta'],got.get('mean_delta')) or not close(result['ci95_percentile'],got.get('ci95_percentile')):errors.append(f'bootstrap_mismatch:{name}')
@@ -179,7 +179,7 @@ def main():
    expected_ci=[float(np.quantile(means,.025)),float(np.quantile(means,.975))]
    got=confidence.get(metric,{})
    if not close(expected_ci,got.get('ci95_percentile')):errors.append(f'metric_ci_mismatch:{system}:{metric}')
- o=float(np.mean(cluster_scores['O']['gold']));a_mean=float(np.mean(a));bp_mean=float(np.mean(bp));bp_min=min(independent['B_pair'][str(s)]['exact_query_pair_accuracy'] for s in SEEDS)
+ o=float(np.mean(cluster_scores['O']['gold']));a_mean=float(np.mean(a_scores));bp_mean=float(np.mean(bp));bp_min=min(independent['B_pair'][str(s)]['exact_query_pair_accuracy'] for s in SEEDS)
  gates={'oracle_100_percent':o==1.0,'A_exact_pair_below_90_percent':a_mean<.90,'B_pair_mean_exact_pair_at_least_95_percent':bp_mean>=.95,'B_pair_each_seed_exact_pair_at_least_90_percent':bp_min>=.90};expected='PASS_DEVELOPMENT_ADEQUACY' if all(gates.values()) else 'NOT_RUN_INADEQUATE_ORACLE_OR_BASELINE'
  if gates!=metrics.get('development_gates') or expected!=metrics.get('development_readiness'):errors.append('readiness_decision_mismatch')
  h1b=boot['H1b_B_pair_minus_B_mean_direction'];h1b_status='PASS' if h1b['mean_delta']>=.05 and h1b['ci95_percentile'][0]>0 else 'FAIL' if h1b['ci95_percentile'][1]<=0 else 'UNCERTAIN'
