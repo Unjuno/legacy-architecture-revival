@@ -1,6 +1,6 @@
 # R107 design draft amendment 001: decision direction and confirmatory units
 
-Status: **design amendment; not preregistered; no graph or label generation**. It supersedes inconsistent or underspecified portions of the initial R107 draft before any data exist. The prior draft and preflight remain in history. This amendment contains design decisions, not experimental results.
+Status: **design amendment; not preregistered; no graph or label generation**. It supersedes inconsistent or underspecified portions of the initial R107 draft before any data exist. [Amendment 002](R107_DESIGN_DRAFT_AMENDMENT_002.md) later specifies deterministic streams, query IDs, isomorphism, timing workers, and bootstrap mechanics. The prior draft and preflight remain in history. This amendment contains design decisions, not experimental results.
 
 ## 1. Correct the primary speedup direction
 
