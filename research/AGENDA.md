@@ -4,6 +4,8 @@ Controlled property-inheritance update (2026-12-08): H1 A/B mechanics now have a
 
 ## Next independent research work
 
+R80 continuation audit (2026-12-08): fresh ProbLog replay exactly reproduces the archived six-seed development result (all six 0/60 numeric and solver-valid; gold oracle 372/372; gate denies confirmation). This does not repeat neural generation or support a historical-cause claim. Do not rerun the rejected frozen candidate on confirmation. Resume active work with integrated schema-v2 H1/H2/H3 runner and temporary bundle/resource gates. See [R80 replay re-verification](../results/r80_replay_reverification_20261208_r1/README.md).
+
 Controlled property-inheritance update (2026-12-08): the pinned FLAN C/D slice now passes prediction, extraction-scope, raw-output, timing, and confirmation-denial replay on five generated mechanics worlds. Exploratory quality is zero correct answers; no H2 conclusion follows. Next integrate C/D with A/B/E/G/O and the schema-v2 statistics/gate pipeline, then measure the complete temporary workload before registered data. See [Amendment 020](CONTROLLED_PROPERTY_INHERITANCE_AMENDMENT_020.md), [Audit 015](CONTROLLED_PROPERTY_INHERITANCE_IMPLEMENTATION_AUDIT_015.md), and [H2 mechanics archive](../results/controlled_property_h2_runner_mechanics_20261208_r1/README.md).
 
 
