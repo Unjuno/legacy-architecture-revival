@@ -473,13 +473,21 @@ def main() -> int:
     write_jsonl(output_dir / "predictions.jsonl", predictions)
     write_jsonl(output_dir / "extractions.jsonl", extractions)
     write_jsonl(output_dir / "timing_records.jsonl", timings)
+    model_files = []
+    for filename in ("model.safetensors", "tokenizer.json", "config.json"):
+        model_file = model_dir / filename
+        item = {"filename": filename, "bytes": model_file.stat().st_size, "sha256": sha256(model_file)}
+        if filename != "model.safetensors":
+            item["git_blob_sha1"] = git_blob_sha1(model_file)
+        model_files.append(item)
     report = {
         "status": "PASS_MECHANICS_ONLY" if args.mode == "mechanics-only" else "RUN_COMPLETE_PENDING_INDEPENDENT_REPLAY",
         "study_id": SPEC["study_id"], "partition": partition, "routes": ["A", "B"],
         "fit_configuration": dev_manifest["fit_configuration"] if partition == "confirmation" else {"B": FIT_CONFIGURATION},
         "learned_artifacts": list(dev_manifest["learned_artifacts"]) if partition == "confirmation" else learned,
         "training_cache_reports": fit_reports,
-        "model": {"model_id": MODEL_ID, "revision": MODEL_REVISION, "weight_sha256": sha256(model_dir / "model.safetensors")},
+        "model": {"model_id": MODEL_ID, "revision": MODEL_REVISION, "weight_sha256": sha256(model_dir / "model.safetensors"),
+                  "files": model_files},
         "input_hashes": {"fit_worlds": sha256(args.fit_worlds), "worlds": sha256(args.worlds)},
         "output_hashes": {name: sha256(output_dir / name) for name in ("predictions.jsonl", "extractions.jsonl", "timing_records.jsonl")},
         "environment": {"python": platform.python_version(), "platform": platform.platform(), "torch": torch.__version__,

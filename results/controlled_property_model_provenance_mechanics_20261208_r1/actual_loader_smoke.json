@@ -1,0 +1,69 @@
+{
+  "checks": {
+    "H1_route_report_contains_all_preflight_file_hashes": true,
+    "H2_route_report_contains_all_preflight_file_hashes": true,
+    "loaded_weight_sha256_matches_preflight": true,
+    "tokenizer_and_config_git_blobs_match_preflight": true
+  },
+  "flan_input_sha256": {
+    "worlds": "c4300e4d5c1c7bfd4dd0df204b996c1aba594d3f039431a1480d8469fd383e05"
+  },
+  "minilm_input_sha256": {
+    "fit_worlds": "3f997c85e40ddb290446455d059494486feb3df1f4a727697e10de2b099c9c00",
+    "worlds": "4166c097ccb84ebbdd84a82db3664d78caeefd472d78889514dbf98afc431790"
+  },
+  "models_loaded": {
+    "flan_t5_small": {
+      "files": [
+        {
+          "bytes": 307867048,
+          "filename": "model.safetensors",
+          "sha256": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749"
+        },
+        {
+          "bytes": 2424064,
+          "filename": "tokenizer.json",
+          "git_blob_sha1": "fc669fbad1a6a82119ca3e1fa75db33ee22ca47d",
+          "sha256": "fe2ebbbbde2985be723e0ce18217853e4020c5e9d35bd07be2c27ab9d3ead57a"
+        },
+        {
+          "bytes": 1401,
+          "filename": "config.json",
+          "git_blob_sha1": "360a0073f29a105ced4a366cda27e668b11bb73b",
+          "sha256": "439aa0fecf5a5546a1def68b1fc45e538e2c94528ce805378daf091e2bf6e4de"
+        }
+      ],
+      "model_id": "google/flan-t5-small",
+      "revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+      "route_report_sha256": "1f3c1a5187638d00d918b60159be285c6f1caddf326ea5c937f45bd7e4f3ea01",
+      "status": "PASS_MECHANICS_ONLY"
+    },
+    "minilm": {
+      "files": [
+        {
+          "bytes": 90868376,
+          "filename": "model.safetensors",
+          "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+        },
+        {
+          "bytes": 466247,
+          "filename": "tokenizer.json",
+          "git_blob_sha1": "cb202bfe2e3c98645018a6d12f182a434c9d3e02",
+          "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+        },
+        {
+          "bytes": 612,
+          "filename": "config.json",
+          "git_blob_sha1": "72b987fd805cfa2b58c4c8c952b274a11bfd5a00",
+          "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41"
+        }
+      ],
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "route_report_sha256": "94da40b7a026b5d10bd6ef5a90ffe72590fbeac261f87c3673520b18a4a7f347",
+      "status": "PASS_MECHANICS_ONLY"
+    }
+  },
+  "scope": "actual pinned H1/H2 model loads on previously archived mechanics inputs; no registered data",
+  "status": "PASS_MECHANICS_ONLY"
+}

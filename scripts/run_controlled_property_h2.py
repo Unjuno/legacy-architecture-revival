@@ -311,11 +311,19 @@ def main() -> int:
     generation_error_count = sum("generation_error" in row for row in extractions)
     failed = bool(processing_errors) or generation_error_count > 0
     status = "RUN_FAILED_PRESERVED_PARTIAL" if failed else ("PASS_MECHANICS_ONLY" if args.mode == "mechanics-only" else "RUN_COMPLETE_PENDING_INDEPENDENT_REPLAY")
+    model_files = []
+    for filename in ("model.safetensors", "tokenizer.json", "config.json"):
+        model_file = model_dir / filename
+        item = {"filename": filename, "bytes": model_file.stat().st_size, "sha256": sha256(model_file)}
+        if filename != "model.safetensors":
+            item["git_blob_sha1"] = git_blob_sha1(model_file)
+        model_files.append(item)
     report = {"status": status,
               "study_id": "controlled_property_inheritance_001", "partition": partition,
               "routes": ["C", "D"], "expected_h2_groups": groups, "selected_world_ids": selected_worlds,
               "processing_errors": processing_errors, "generation_error_count": generation_error_count,
-              "selection_count_per_group": 5, "model": {"model_id": MODEL_ID, "revision": REVISION, "weight_sha256": model_hash},
+              "selection_count_per_group": 5, "model": {"model_id": MODEL_ID, "revision": REVISION, "weight_sha256": model_hash,
+                                                               "files": model_files},
               "prompt_sha256": {"C": hashlib.sha256(EXTRACT_PROMPT.encode()).hexdigest(), "D": hashlib.sha256(DIRECT_PROMPT.encode()).hexdigest()},
               "input_hashes": {"worlds": sha256(args.worlds)},
               "output_hashes": {name: sha256(output_dir / name) for name in ("predictions.jsonl", "extractions.jsonl", "timing_records.jsonl")},

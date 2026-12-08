@@ -130,9 +130,32 @@ def build_bundle(
         rel = f"models/{route}/seed_{seed}/scale_{scale_label}/head.safetensors"
         entry = write_bytes(root, rel, f"synthetic state for {route}/{seed}/{scale_label}\n".encode())
         learned_artifacts.append({**entry, "route": route, "seed": seed, "scale_entities": scale, "format": "safetensors"})
+    expected_models = {}
+    if "B" in routes:
+        expected_models["minilm"] = "sentence-transformers/all-MiniLM-L6-v2"
+    if any(route in {"C", "D"} for route in routes):
+        expected_models["flan_t5_small"] = "google/flan-t5-small"
+    preflight_value = json.loads((ROOT / verifier.PREFLIGHT).read_text())
+    model_artifacts = {
+        key: {"model_id": model_id, "revision": preflight_value["models"][model_id]["revision"],
+              "preflight_sha256": preflight["sha256"]}
+        for key, model_id in expected_models.items()
+    }
+    models_loaded = {}
+    for key, model_id in expected_models.items():
+        files = []
+        for filename, metadata in preflight_value["models"][model_id]["files"].items():
+            files.append({"filename": filename, "bytes": metadata["size_bytes"],
+                          "sha256": metadata.get("lfs_sha256") or hashlib.sha256(f"fixture:{key}:{filename}".encode()).hexdigest(),
+                          "git_blob_sha1": metadata.get("git_blob")})
+        models_loaded[key] = {"model_id": model_id, "revision": preflight_value["models"][model_id]["revision"], "files": files}
+    runner_report = write_json(root, f"reports/{partition}/runner_report.json", {
+        "status": "RUN_COMPLETE_PENDING_INDEPENDENT_REPLAY", "partition": partition,
+        "routes": routes, "models_loaded": models_loaded, "model_artifacts": model_artifacts,
+    })
     artifacts = {
         "model_preflight": preflight, "fit_worlds": fit_worlds, "worlds": worlds,
-        "dataset_audit": audit, "source_audit": source_audit, "extractions": extractions,
+        "dataset_audit": audit, "source_audit": source_audit, "runner_report": runner_report, "extractions": extractions,
         "extraction_replay": extraction_replay, "predictions": predictions,
         "prediction_replay": prediction_replay, "timing_records": timings,
         "timing_replay": timing_replay, "statistics_result": stats,
@@ -163,7 +186,7 @@ def build_bundle(
         "code": {"commit": "a" * 40, "files": code_files},
         "environment": {"python": "3.fixture", "platform": "fixture-os", "cpu_model": "fixture-cpu", "device": "cpu",
                          "backend": "fixture-backend", "precision": "float32", "threads": 1, "clock_policy": "fixture-only"},
-        "model_artifacts": {},
+        "model_artifacts": model_artifacts,
     }
     manifest_path = f"results/{partition}/run_manifest.json"
     write_json(root, manifest_path, manifest)
@@ -292,6 +315,57 @@ def run() -> dict:
         write_json(model_root, model_path.relative_to(model_root).as_posix(), model_manifest)
         model_bad = verifier.verify_manifest(model_path, model_root, verify_git_tree=False)
         cases["wrong_pinned_model_identity_rejected"] = {"pass": "pinned_model_identity_mismatch:minilm" in model_bad["errors"], "errors": model_bad["errors"]}
+
+        model_valid_root = base / "model_metadata_valid"
+        model_valid_root.mkdir()
+        model_valid_path, model_valid_manifest = build_bundle(model_valid_root, routes=["B", "E", "G"])
+        model_valid = verifier.verify_manifest(model_valid_path, model_valid_root, verify_git_tree=False)
+        cases["pinned_model_metadata_and_runner_hashes_pass_without_weight_copies"] = {
+            "pass": model_valid["status"] == "PASS", "errors": model_valid["errors"],
+        }
+
+        weight_root = base / "model_weight_digest_mutation"
+        weight_root.mkdir()
+        weight_path, weight_manifest = build_bundle(weight_root, routes=["B", "E", "G"])
+        runner_entry = weight_manifest["artifacts"]["runner_report"]
+        runner_value = json.loads((weight_root / runner_entry["path"]).read_text())
+        runner_value["models_loaded"]["minilm"]["files"][0]["sha256"] = "0" * 64
+        weight_manifest["artifacts"]["runner_report"] = write_json(weight_root, runner_entry["path"], runner_value)
+        write_json(weight_root, weight_path.relative_to(weight_root).as_posix(), weight_manifest)
+        weight_bad = verifier.verify_manifest(weight_path, weight_root, verify_git_tree=False)
+        cases["changed_loaded_weight_digest_rejected"] = {
+            "pass": "runner_loaded_model_weight_mismatch:minilm:model.safetensors" in weight_bad["errors"],
+            "errors": weight_bad["errors"],
+        }
+
+        tokenizer_root = base / "model_tokenizer_blob_mutation"
+        tokenizer_root.mkdir()
+        tokenizer_path, tokenizer_manifest = build_bundle(tokenizer_root, routes=["B", "E", "G"])
+        runner_entry = tokenizer_manifest["artifacts"]["runner_report"]
+        runner_value = json.loads((tokenizer_root / runner_entry["path"]).read_text())
+        tokenizer = next(row for row in runner_value["models_loaded"]["minilm"]["files"] if row["filename"] == "tokenizer.json")
+        tokenizer["git_blob_sha1"] = "0" * 40
+        tokenizer_manifest["artifacts"]["runner_report"] = write_json(tokenizer_root, runner_entry["path"], runner_value)
+        write_json(tokenizer_root, tokenizer_path.relative_to(tokenizer_root).as_posix(), tokenizer_manifest)
+        tokenizer_bad = verifier.verify_manifest(tokenizer_path, tokenizer_root, verify_git_tree=False)
+        cases["changed_tokenizer_blob_rejected"] = {
+            "pass": "runner_loaded_model_git_blob_mismatch:minilm:tokenizer.json" in tokenizer_bad["errors"],
+            "errors": tokenizer_bad["errors"],
+        }
+
+        missing_file_root = base / "model_missing_file"
+        missing_file_root.mkdir()
+        missing_file_path, missing_file_manifest = build_bundle(missing_file_root, routes=["B", "E", "G"])
+        runner_entry = missing_file_manifest["artifacts"]["runner_report"]
+        runner_value = json.loads((missing_file_root / runner_entry["path"]).read_text())
+        runner_value["models_loaded"]["minilm"]["files"].pop()
+        missing_file_manifest["artifacts"]["runner_report"] = write_json(missing_file_root, runner_entry["path"], runner_value)
+        write_json(missing_file_root, missing_file_path.relative_to(missing_file_root).as_posix(), missing_file_manifest)
+        missing_file_bad = verifier.verify_manifest(missing_file_path, missing_file_root, verify_git_tree=False)
+        cases["missing_loaded_model_file_rejected"] = {
+            "pass": "runner_loaded_model_file_scope_mismatch:minilm" in missing_file_bad["errors"],
+            "errors": missing_file_bad["errors"],
+        }
 
         source_dev_root = base / "source_dev"
         source_dev_root.mkdir()

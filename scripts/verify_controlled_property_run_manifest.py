@@ -27,7 +27,7 @@ CODE_ROLE_PATHS = {
     "gate_finalizer": "scripts/finalize_controlled_property_gates.py",
 }
 CODE_ROLES = set(CODE_ROLE_PATHS)
-BASE_ARTIFACTS = {"model_preflight", "fit_worlds", "worlds", "dataset_audit", "source_audit", "extractions", "extraction_replay", "predictions", "prediction_replay", "timing_records", "timing_replay", "statistics_result"}
+BASE_ARTIFACTS = {"model_preflight", "fit_worlds", "worlds", "dataset_audit", "source_audit", "runner_report", "extractions", "extraction_replay", "predictions", "prediction_replay", "timing_records", "timing_replay", "statistics_result"}
 ENVIRONMENT_FIELDS = {"python", "platform", "cpu_model", "device", "backend", "precision", "threads", "clock_policy"}
 FIT_CONFIG_KEYS = {"B", "G"}
 
@@ -302,7 +302,7 @@ def verify_manifest(manifest_path: Path, repo_root: Path, *, verify_git_tree: bo
     errors.extend(inventory_errors)
 
     report_values: dict[str, dict] = {}
-    report_keys = {"dataset_audit", "source_audit", "extraction_replay", "prediction_replay", "timing_replay", "statistics_result"}
+    report_keys = {"dataset_audit", "source_audit", "runner_report", "extraction_replay", "prediction_replay", "timing_replay", "statistics_result"}
     for key in report_keys:
         if key not in artifact_paths:
             continue
@@ -316,6 +316,11 @@ def verify_manifest(manifest_path: Path, repo_root: Path, *, verify_git_tree: bo
     source_audit = report_values.get("source_audit", {})
     if source_audit.get("status") != "PASS" or source_audit.get("commit") != (code.get("commit") if isinstance(code, dict) else None):
         errors.append("source_audit_not_pass_or_commit_mismatch")
+    runner_report = report_values.get("runner_report", {})
+    if runner_report.get("status") not in {"RUN_COMPLETE_PENDING_INDEPENDENT_REPLAY", "PASS_MECHANICS_ONLY"}:
+        errors.append("runner_report_not_complete")
+    if runner_report.get("partition") != partition or runner_report.get("routes") != route_list:
+        errors.append("runner_report_partition_or_route_mismatch")
     audited_hashes = audit.get("input_file_hashes", [])
     if not isinstance(audited_hashes, list):
         errors.append("dataset_audit_input_hash_inventory_invalid")
@@ -477,28 +482,49 @@ def verify_manifest(manifest_path: Path, repo_root: Path, *, verify_git_tree: bo
         expected_models["flan_t5_small"] = "google/flan-t5-small"
     if set(model_inventory) != set(expected_models):
         errors.append("model_inventory_scope_mismatch")
+    loaded_models = runner_report.get("models_loaded", {})
+    if not isinstance(loaded_models, dict) or set(loaded_models) != set(expected_models):
+        errors.append("runner_loaded_model_scope_mismatch")
     for key, model_id in expected_models.items():
         item = model_inventory.get(key)
         expected = preflight.get("models", {}).get(model_id, {})
-        if not isinstance(item, dict) or item.get("model_id") != model_id or item.get("revision") != expected.get("revision"):
+        if (not isinstance(item, dict) or item.get("model_id") != model_id
+                or item.get("revision") != expected.get("revision")
+                or item.get("preflight_sha256") != artifact_hashes.get("model_preflight")):
             errors.append(f"pinned_model_identity_mismatch:{key}")
             continue
-        files = item.get("files", [])
-        if not isinstance(files, list):
-            errors.append(f"model_files_invalid:{key}")
+        loaded = loaded_models.get(key)
+        if not isinstance(loaded, dict) or loaded.get("model_id") != model_id or loaded.get("revision") != expected.get("revision"):
+            errors.append(f"runner_loaded_model_identity_mismatch:{key}")
             continue
-        weight = None
-        for f in files:
-            try:
-                path, digest = _resolve(repo_root, f, f"model_{key}")
-            except ValueError as exc:
-                errors.append(str(exc))
-                continue
-            if Path(f["path"]).name == "model.safetensors":
-                weight = (path.stat().st_size, digest)
-        expected_weight = expected.get("files", {}).get("model.safetensors", {})
-        if weight != (expected_weight.get("size_bytes"), expected_weight.get("lfs_sha256")):
-            errors.append(f"pinned_model_weight_mismatch:{key}")
+        expected_files = expected.get("files", {})
+        loaded_files = loaded.get("files", [])
+        if not isinstance(loaded_files, list):
+            errors.append(f"runner_loaded_model_files_invalid:{key}")
+            continue
+        loaded_by_name = {row.get("filename"): row for row in loaded_files if isinstance(row, dict)}
+        if len(loaded_by_name) != len(loaded_files) or set(loaded_by_name) != set(expected_files):
+            errors.append(f"runner_loaded_model_file_scope_mismatch:{key}")
+            continue
+        for filename, expected_file in expected_files.items():
+            actual = loaded_by_name[filename]
+            if actual.get("bytes") != expected_file.get("size_bytes"):
+                errors.append(f"runner_loaded_model_file_size_mismatch:{key}:{filename}")
+            actual_sha = actual.get("sha256")
+            if not isinstance(actual_sha, str) or re.fullmatch(r"[0-9a-f]{64}", actual_sha) is None:
+                errors.append(f"runner_loaded_model_file_sha256_invalid:{key}:{filename}")
+            elif expected_file.get("lfs_sha256") is not None and actual_sha != expected_file.get("lfs_sha256"):
+                errors.append(f"runner_loaded_model_weight_mismatch:{key}:{filename}")
+            if expected_file.get("lfs_sha256") is None and expected_file.get("git_blob") is not None and actual.get("git_blob_sha1") != expected_file.get("git_blob"):
+                errors.append(f"runner_loaded_model_git_blob_mismatch:{key}:{filename}")
+    if isinstance(model_inventory, dict) and model_inventory != {
+        key: {"model_id": model_id, "revision": preflight.get("models", {}).get(model_id, {}).get("revision"),
+              "preflight_sha256": artifact_hashes.get("model_preflight")}
+        for key, model_id in expected_models.items()
+    }:
+        errors.append("model_inventory_preflight_binding_mismatch")
+    if runner_report.get("model_artifacts") != model_inventory:
+        errors.append("runner_report_model_inventory_mismatch")
 
     return {
         "status": "PASS" if not errors else "FAIL",
