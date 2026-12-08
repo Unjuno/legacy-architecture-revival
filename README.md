@@ -2,6 +2,8 @@
 
 **FOL-NLI source-only candidate audit (2026-12-08): conditional classical-prover lead; no dataset payload or solver was run.** The Unigram-FOL grammar source does not establish release regeneration or lineage-disjoint data, and its Vampire wrapper attempts runtime network access/build. H1/H2/H3 remain `NOT_RUN`; R75 remains the closest FAUSTUS route and is blocked on independent human review. See [candidate audit](research/FOL_NLI_CLASSICAL_PROVER_CANDIDATE_AUDIT_20261208.md) and the [current agenda](research/AGENDA.md).
 
+**Review gates and post-review readiness (2026-12-08):** R75 has a gated runner and independent replay implementation, but no reviewed registry or authorized corpus; its H1 result would not measure the project's 2× efficiency goal. R101's exact-source-gated teacher adequacy pilot is implemented and profiled, but a matching independent review attestation is absent; even a pilot pass only permits a separate H2/H3 preregistration. See the [readiness matrix](research/REVIEW_GATE_READINESS_MATRIX_20261208.md). Overall objective remains ACTIVE.
+
 The earlier R1 synthetic representation intervention establishes only that the partial path recognizer is sensitive to oracle-vs-corrupted graph quality under its designed task. It does not test learned feature construction, actual knowledge extraction, ambiguity, or historical cause. R104 is a separate failed development adequacy screen, not confirmation. The overall program remains ACTIVE.
 
 ## Overall objective: ACTIVE — NOT COMPLETE

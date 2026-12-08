@@ -17,6 +17,20 @@ The limiting dependency is not merely an unavailable dataset. The most mature di
 | R101 adequacy pilot | No further independent semantic review once source attestation exists, but data/oracle audits remain required | Registered depth-1–4 pilot; independent fixed-point labeler; label and result verifiers; complete execution guide | **NOT_RUN.** Fit/dev labels, training and scores do not exist. | Pass input audit, generate labels, pass independent label audit, fit per-program teacher, score every registered depth/program cell, and apply the frozen adequacy gate. |
 | FOL-NLI alternative | Exact author-controlled generation/lineage protocol and independent task/split validation; offline pinned solver | Source-only candidate audit; Apache-2.0 dataset card observed; code snapshot and grammar inspected | **Not selected / prerequisite gap.** Data rows and solver untouched; grammar does not establish release lineage. | First establish an independent lineage-disjoint protocol and offline solver without accessing quarantined preview examples; then decide whether the task is distinct enough to preregister. |
 
+## Prepared work versus post-review work
+
+### R75
+
+Already present: gated H1 runner, registry/corpus gates, a separate H1 replay verifier, hand-authored path/oracle fixtures, five-fold grouped model selection design, pinned model-asset hashes, and a data-free runner self-check. The fixture and self-check do not validate the English labels or a real model/data run. The pinned ONNX files were hash-audited but the model was not loaded or invoked. The independent verifier has not been exercised against a newly authorized real corpus; it checks saved timing arithmetic and a positive RSS field but cannot reproduce elapsed duration or operating-system RSS. R75 has no registered speed PASS criterion, so it cannot establish the project's 2× efficiency target regardless of H1 outcome.
+
+After independent reviews, work still remains in this order: make an additive registry binding the exact judgments and trigger decisions; verify reviewer identity/conflicts; produce and adjudicate the exact cross-split overlap report; run registry/source/mechanics/environment gates; generate only fit/development archives; independently audit them; invoke the pinned model; score the development gate; independently replay the whole result; and create confirmation only after the frozen gate passes. Any H1 result would still need a separate lifecycle/full-path H2/H3 study for efficiency claims.
+
+### R101
+
+Already present: exact-source freeze/attestation guard, fresh input builder, independent input/label audits, separately implemented labeler, depth-1–4 teacher, fit/score/replay code, fixed-point mechanics checks, and a five-run same-host microprofile. The profile is budget evidence, not model adequacy or performance evidence.
+
+After the exact source review and matching attestation, the next permitted action is limited to the registered fresh fit/development pilot: input generation → independent input audit → label generation → independent label audit → three program-specific teacher fits/seeds → one-shot development/table-probe scoring → independent replay. There is no confirmation split in this teacher pilot. A `PASS_ADEQUACY` would authorize drafting a separate H2/H3 preregistration; it would not constitute H2/H3 evidence or authorize deeper/final confirmation.
+
 ## Fail-closed handling already in place
 
 - R75 blank sheets correctly remain unready. Structural fixtures only validate the checker; no fixture row is treated as human-reviewed.
