@@ -1,0 +1,28 @@
+{
+  "anomalous_alarm_row_preserved": true,
+  "compiled_rows": 583,
+  "development_confirmation_test_accessed": false,
+  "fit_groups": [
+    "ALARM",
+    "ASIA",
+    "CHILD",
+    "INSURANCE",
+    "MUNIN"
+  ],
+  "generator_sha256": "713dd029ef96f11ebbceba14e944e06b93e00e6eedfcce54554db7d88ffd065b",
+  "ir_sha256": "339be6951b6a8a2344b7b60d6431a70a57a8bb377ceb9c1a4e583a09c9c10af1",
+  "lossless_claim_scope": "AST structural roundtrip for supported nodes; not a learned semantic parser or tokenizer-ready decoder",
+  "model_run": false,
+  "problog_version": "2.3.0",
+  "rows": 583,
+  "scope_note": "Exploratory fit-only conformance; no model, held-out data, H1/H2/H3, or efficiency result.",
+  "source_checks_sha256": "da56409e9b628669ee28b047af841ed1afa58a9aa933c5579ec4db88204decab",
+  "source_path": "/workspace/legacy-architecture-revival/results/r80_quite_h1_schema_archive_20261206_r2/train.jsonl",
+  "source_sha256": "c5e57edb750d9103b89753e08c495d35beec595643afb289b39b4ceba9a88f9d",
+  "stage": "EXISTING_FIT_ONLY",
+  "status": "PASS_AST_AND_ADAPTED_POSTERIOR_PARITY_EXPLORATORY",
+  "study": "R80 fit-only typed AST IR roundtrip",
+  "verification_sha256": "d4e47beffb545fbd09c07b9743f9e52c07f1bb5e98c2fe7f1f885a1d2ba518f4",
+  "verifier": "experiments/r80_typed_records/verify_fit_ast_roundtrip_v2.py",
+  "verifier_sha256": "63a0fc05a5a7a7c0701dd166e9aa4d3de4d6d268db03c497ceb2aa76ec61f584"
+}
