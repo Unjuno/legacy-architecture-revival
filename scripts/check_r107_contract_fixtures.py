@@ -105,6 +105,29 @@ def run():
     stream_b = contracts.SHA256CounterStream("fit", 13, 0, "fixture")
     assert [stream_a.randbelow(17) for _ in range(20)] == [stream_b.randbelow(17) for _ in range(20)]
 
+    # Known answers were computed from the written amendment equations in a
+    # separate minimal reference calculation, then frozen as literals here.
+    known_stream = contracts.SHA256CounterStream("fit", 13, 0, "fixture")
+    assert known_stream.stream_key.hex() == "667da3f8ec0b3a47bcbcf4d08fad801787bbbed5a4911dd1ab4c7070823ec910"
+    assert [known_stream.randbelow(17) for _ in range(8)] == [5, 13, 14, 2, 14, 13, 11, 1]
+    permutation_stream = contracts.SHA256CounterStream("fit", 13, 0, "node_permutation")
+    assert contracts.fisher_yates_permutation(7, permutation_stream) == [0, 2, 3, 5, 1, 4, 6]
+    known_query_digest = contracts.query_digest("0" * 64, ("m00", "m01", 12)).hex()
+    assert known_query_digest == "96d8ed325d32f25a159fc7c362f1abc6cf516cc8354c0a6466924772250e377e"
+    known_record = {
+        "schema": contracts.SCHEMA,
+        "node_count": 4,
+        "primitive_facts": [[0, "I", 2], [1, "F", 3]],
+        "marker_origins": [["m00", 0], ["m01", 1]],
+        "candidate_targets": [2, 3],
+        "density": "sparse",
+        "split": "fit",
+        "cluster_root_seed": 13,
+        "graph_index": 0,
+        "graph_uid": "fit/13/0",
+    }
+    assert contracts.canonical_graph_sha256(known_record) == "3c2e5205f3a19cd50142bedd3f71e84e97be171f6379eb36adc62e7894d27e65"
+
     positive = (True, False, False, False, False, False)
     negative = (False,) * 6
     fit_rows = contracts.select_fit_rows(graph_hash, {queries[0]: positive, queries[1]: negative}, negative_limit=1)
@@ -141,6 +164,7 @@ def run():
         "iterator_query_order_and_duplicate_rejection": "PASS",
         "fit_sampling_and_strict_boolean_validation": "PASS",
         "counter_rng_repeatability": "PASS",
+        "rng_permutation_query_and_canonical_known_answers": "PASS",
         "fixture_definition_sha256": hashlib.sha256(
             json.dumps(path_fixture_rows, sort_keys=True).encode("utf-8")
         ).hexdigest(),
