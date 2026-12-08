@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Run only small hand-authored, data-free R107 contract fixtures."""
+import hashlib
+import itertools
+import json
+import sys
+
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "experiments/faustus_minimal"))
+sys.path.insert(0, str(ROOT / "experiments/faustus_r107"))
+
+import marker_states as marker
+import contracts
+import networkx
+
+
+def make_path(tokens):
+    node = 0
+    facts = []
+    for target, (label, inverse) in enumerate(tokens, start=1):
+        facts.append((target, label, node) if inverse else (node, label, target))
+        node = target
+    return facts, node
+
+
+def make_record(uid, facts, origins, targets):
+    split, seed, index = uid.split("/")
+    return {
+        "schema": contracts.SCHEMA,
+        "node_count": 5,
+        "primitive_facts": facts,
+        "marker_origins": origins,
+        "candidate_targets": targets,
+        "density": "sparse",
+        "split": split,
+        "cluster_root_seed": int(seed),
+        "graph_index": int(index),
+        "graph_uid": uid,
+    }
+
+
+def run():
+    path_fixture_rows = []
+    for prop, pattern in contracts.REGEX_PATHS.items():
+        star_positions = [i for i, item in enumerate(pattern) if item[0] == "D*"]
+        for counts in itertools.product(range(3), repeat=len(star_positions)):
+            expanded = []
+            count_index = 0
+            for label, inverse in pattern:
+                if label == "D*":
+                    expanded.extend([("D", inverse)] * counts[count_index])
+                    count_index += 1
+                else:
+                    expanded.append((label, inverse))
+            facts, end = make_path(expanded)
+            graph = contracts.primitive_facts_to_traversal_graph(facts, end + 1)
+            accepted = contracts.regex_position_oracle(graph, {"m00": 0})
+            dfa = marker.propagate(graph, {"m00": 0})
+            dfa_accepted = {
+                (marker_id, node, shape)
+                for node, entries in dfa.items()
+                for marker_id, shape, _path in entries
+            }
+            assert accepted == dfa_accepted, (prop, counts, accepted, dfa_accepted)
+            assert ("m00", end, prop) in accepted, (prop, counts)
+            path_fixture_rows.append({"property": prop, "star_counts": counts, "fact_count": len(facts)})
+
+    expected = {
+        ("Elaboration", "Elaboration"): ("Double Elaboration",),
+        ("Elaboration", "Ref"): ("Elaboration",),
+        ("Ref", "Ref"): ("Reference Resolution",),
+        ("Constraint", "View"): ("View Application",),
+        ("Elaboration", "Filler"): ("Concretion", "Relation Concretion"),
+    }
+    for (left, right), labels in expected.items():
+        got = contracts.table3_classes_for_query(
+            {("m00", 7, left), ("m01", 7, right)}, ("m00", "m01", 7)
+        )
+        assert got == tuple(x for x in contracts.OUTPUT_CLASSES if x in labels)
+        assert contracts.table3_classes_for_query(
+            {("m00", 7, right), ("m01", 7, left)}, ("m00", "m01", 7)
+        ) == got
+
+    record_a = make_record("fit/13/0", [(0, "I", 2), (1, "F", 3)], [("m00", 0), ("m01", 1)], [2, 3])
+    record_b = make_record("dev/13/0", [(4, "I", 2), (3, "F", 1)], [("m00", 4), ("m01", 3)], [2, 1])
+    assert contracts.role_graph_prefilter_hash(record_a) == contracts.role_graph_prefilter_hash(record_b)
+    iso = contracts.find_role_preserving_isomorphism(record_a, record_b)
+    assert iso is not None
+    transported = contracts.transport_query_through_isomorphism(("m00", "m01", 2), record_a, record_b, iso)
+    assert set(transported[:2]) == {"m00", "m01"} and transported[2] == iso[2]
+
+    graph_hash = contracts.canonical_graph_sha256(record_a)
+    queries = (("m00", "m01", 2), ("m00", "m01", 3))
+    assert contracts.hash_ordered_queries(graph_hash, iter(queries)) == contracts.hash_ordered_queries(graph_hash, queries)
+    try:
+        contracts.hash_ordered_queries(graph_hash, iter((queries[0], queries[0])))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("duplicate iterator queries were accepted")
+
+    stream_a = contracts.SHA256CounterStream("fit", 13, 0, "fixture")
+    stream_b = contracts.SHA256CounterStream("fit", 13, 0, "fixture")
+    assert [stream_a.randbelow(17) for _ in range(20)] == [stream_b.randbelow(17) for _ in range(20)]
+
+    return {
+        "status": "PASS_MECHANICS_ONLY",
+        "networkx_version": networkx.__version__,
+        "path_fixture_count": len(path_fixture_rows),
+        "path_counts_by_property": {
+            prop: sum(row["property"] == prop for row in path_fixture_rows)
+            for prop in contracts.REGEX_PATHS
+        },
+        "table3_pairings": len(expected),
+        "graph_isomorphism_and_query_transport": "PASS",
+        "iterator_query_order_and_duplicate_rejection": "PASS",
+        "counter_rng_repeatability": "PASS",
+        "fixture_definition_sha256": hashlib.sha256(
+            json.dumps(path_fixture_rows, sort_keys=True).encode("utf-8")
+        ).hexdigest(),
+        "limitations": [
+            "Both the DFA and regex oracle implement the same transcription of Norvig (1989) Table 2; the oracle is algorithmically separate, not an independent semantic annotation.",
+            "Positive hand-authored paths and Table-3 pairings do not test false positives, exhaustive graph behavior, or semantic validity.",
+            "No graph corpus, labels, model, predictions, accuracy, throughput, or architecture comparison was produced.",
+        ],
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(run(), sort_keys=True, indent=2))

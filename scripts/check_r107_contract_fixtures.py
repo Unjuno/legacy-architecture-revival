@@ -105,6 +105,29 @@ def run():
     stream_b = contracts.SHA256CounterStream("fit", 13, 0, "fixture")
     assert [stream_a.randbelow(17) for _ in range(20)] == [stream_b.randbelow(17) for _ in range(20)]
 
+    positive = (True, False, False, False, False, False)
+    negative = (False,) * 6
+    fit_rows = contracts.select_fit_rows(graph_hash, {queries[0]: positive, queries[1]: negative}, negative_limit=1)
+    assert set(fit_rows) == set(queries)
+    class_weights = contracts.positive_class_weights([
+        (True, False, False, False, False, False),
+        (False, True, True, True, True, True),
+    ])
+    assert class_weights == (1.0,) * 6
+    for invalid in (0, 1, "false", None):
+        try:
+            contracts.select_fit_rows(graph_hash, {queries[0]: (invalid, False, False, False, False, False)})
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"non-boolean fit bit accepted: {invalid!r}")
+        try:
+            contracts.positive_class_weights([(invalid, True, True, True, True, True)])
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"non-boolean class-weight bit accepted: {invalid!r}")
+
     return {
         "status": "PASS_MECHANICS_ONLY",
         "networkx_version": networkx.__version__,
@@ -116,6 +139,7 @@ def run():
         "table3_pairings": len(expected),
         "graph_isomorphism_and_query_transport": "PASS",
         "iterator_query_order_and_duplicate_rejection": "PASS",
+        "fit_sampling_and_strict_boolean_validation": "PASS",
         "counter_rng_repeatability": "PASS",
         "fixture_definition_sha256": hashlib.sha256(
             json.dumps(path_fixture_rows, sort_keys=True).encode("utf-8")

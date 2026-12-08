@@ -255,21 +255,23 @@ def select_fit_rows(
     for query, vector in gold_by_query.items():
         if len(vector) != len(OUTPUT_CLASSES):
             raise ValueError("gold vector must contain six bits")
-        if any(bool(bit) for bit in vector):
+        if any(not isinstance(bit, bool) for bit in vector):
+            raise ValueError("gold vector must contain boolean bits")
+        if any(vector):
             positives.append(query)
-        elif not any(bool(bit) for bit in vector):
+        else:
             negatives.append(query)
-        else:  # defensive: custom sequence with non-boolean truth semantics
-            raise ValueError("invalid gold vector")
     positive_order = hash_ordered_queries(graph_sha256, positives)
     negative_order = hash_ordered_queries(graph_sha256, negatives)
     return sorted(positive_order + negative_order[:negative_limit])
 
 
 def positive_class_weights(gold_vectors: Iterable[Sequence[bool]]) -> tuple[float, ...]:
-    rows = [tuple(bool(x) for x in vector) for vector in gold_vectors]
+    rows = [tuple(vector) for vector in gold_vectors]
     if not rows or any(len(row) != len(OUTPUT_CLASSES) for row in rows):
         raise ValueError("fit rows must contain nonempty six-bit vectors")
+    if any(not isinstance(bit, bool) for row in rows for bit in row):
+        raise ValueError("fit vectors must contain boolean bits")
     weights = []
     for column in range(len(OUTPUT_CLASSES)):
         positives = sum(row[column] for row in rows)
