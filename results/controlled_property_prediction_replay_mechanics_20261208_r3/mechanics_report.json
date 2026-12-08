@@ -1,0 +1,67 @@
+{
+  "cases": {
+    "changed_answer": {
+      "accepted_as_model_error": true,
+      "accuracy": 0.0,
+      "errors": {}
+    },
+    "duplicate_prediction": {
+      "errors": {
+        "duplicate_prediction": 1
+      },
+      "rejected": true
+    },
+    "missing_declared_h2_input_group": {
+      "errors": {
+        "h2_scale_group_inventory_mismatch": 1
+      },
+      "rejected": true
+    },
+    "missing_prediction": {
+      "errors": {
+        "missing_prediction": 1
+      },
+      "rejected": true
+    },
+    "overlapping_h3_q_cells_and_multiple_routes": {
+      "errors": {},
+      "expected_rows": 42,
+      "pass": true,
+      "report_rows": 42
+    },
+    "same_query_scored_for_two_routes": {
+      "errors": {},
+      "pass": true,
+      "rows": 2
+    },
+    "unknown_query": {
+      "errors": {
+        "missing_prediction": 1,
+        "unknown_prediction_query": 1
+      },
+      "rejected": true
+    },
+    "valid_two_edge_path": {
+      "accuracy": 1.0,
+      "errors": {},
+      "pass": true
+    },
+    "wrong_proof_order": {
+      "errors": {
+        "missing_prediction": 1,
+        "unknown_prediction_query": 1,
+        "world_invalid:ValueError:proof references do not identify the ordered two-edge path": 1
+      },
+      "rejected": true
+    },
+    "wrong_world": {
+      "errors": {
+        "missing_prediction": 1,
+        "unknown_prediction_query": 1
+      },
+      "rejected": true
+    }
+  },
+  "scope": "temporary one-world mechanics fixture; no registered examples or model outputs",
+  "status": "PASS_MECHANICS_ONLY"
+}

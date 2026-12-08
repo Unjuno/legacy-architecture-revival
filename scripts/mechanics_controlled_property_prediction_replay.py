@@ -68,14 +68,14 @@ def fixture_world_scale16() -> dict:
     }
 
 
-def invoke(worlds: list[dict], predictions: list[dict], work: Path, label: str, routes: str = "A") -> tuple[bool, dict]:
+def invoke(worlds: list[dict], predictions: list[dict], work: Path, label: str, routes: str = "A", h2_groups: str = "") -> tuple[bool, dict]:
     worlds_path = work / f"{label}_worlds.jsonl"
     predictions_path = work / f"{label}_predictions.jsonl"
     report_path = work / f"{label}_report.json"
     worlds_path.write_text("".join(json.dumps(world) + "\n" for world in worlds), encoding="utf-8")
     predictions_path.write_text("".join(json.dumps(row) + "\n" for row in predictions), encoding="utf-8")
     proc = subprocess.run(
-        [sys.executable, str(VERIFIER), "--worlds", str(worlds_path), "--predictions", str(predictions_path), "--report", str(report_path), "--expected-routes", routes],
+        [sys.executable, str(VERIFIER), "--worlds", str(worlds_path), "--predictions", str(predictions_path), "--report", str(report_path), "--expected-routes", routes, "--expected-h2-groups", h2_groups],
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -136,7 +136,10 @@ def main() -> int:
         expected_h3 = (1 + 4 + 16) * 2
         cases["overlapping_h3_q_cells_and_multiple_routes"] = {"pass": h3_ok and h3_report.get("prediction_count") == expected_h3, "expected_rows": expected_h3, "report_rows": h3_report.get("prediction_count"), "errors": h3_report.get("errors", {})}
 
-    rejected_cases = ["wrong_proof_order", "duplicate_prediction", "missing_prediction", "unknown_query", "wrong_world"]
+        missing_h2_group_ok, missing_h2_group_report = invoke([], [], work, "missing_h2_group", "C,D", "11:development")
+        cases["missing_declared_h2_input_group"] = {"rejected": not missing_h2_group_ok and "h2_scale_group_inventory_mismatch" in missing_h2_group_report.get("errors", {}), "errors": missing_h2_group_report.get("errors", {})}
+
+    rejected_cases = ["wrong_proof_order", "duplicate_prediction", "missing_prediction", "unknown_query", "wrong_world", "missing_declared_h2_input_group"]
     passed = cases["valid_two_edge_path"]["pass"] and cases["same_query_scored_for_two_routes"]["pass"] and cases["changed_answer"]["accepted_as_model_error"] and all(cases[name]["rejected"] for name in rejected_cases) and cases["overlapping_h3_q_cells_and_multiple_routes"]["pass"]
     status = "PASS_MECHANICS_ONLY" if passed else "FAIL_MECHANICS"
     result = {"status": status, "scope": "temporary one-world mechanics fixture; no registered examples or model outputs", "cases": cases}

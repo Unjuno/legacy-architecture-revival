@@ -135,7 +135,9 @@ def expected_cells(route: str, world: dict, h2_selected: set[tuple[int, str, int
     raise ValueError(f"unregistered route: {route}")
 
 
-def build_expected_keys(worlds: list[dict], routes: list[str], errors: Counter) -> set[tuple[str, str, str, str]]:
+def build_expected_keys(
+    worlds: list[dict], routes: list[str], expected_h2_groups: set[tuple[int, str]], errors: Counter
+) -> set[tuple[str, str, str, str]]:
     accepted = {"A", "B", "C", "D", "E", "F", "G", "O"}
     if not routes or len(set(routes)) != len(routes) or any(route not in accepted for route in routes):
         errors["invalid_expected_route_list"] += 1
@@ -159,6 +161,10 @@ def build_expected_keys(worlds: list[dict], routes: list[str], errors: Counter) 
                 errors[f"h2_small_world_count_invalid:{seed}:{partition}"] += 1
                 continue
             h2_selected.update((seed, partition, index) for index in h2_sample(seed, partition, len(rows)))
+        if not expected_h2_groups:
+            errors["missing_expected_h2_groups"] += 1
+        if set(small_by_group) != expected_h2_groups:
+            errors["h2_scale_group_inventory_mismatch"] += 1
     expected: set[tuple[str, str, str, str]] = set()
     for world in worlds:
         world_id = world.get("world_id")
@@ -182,14 +188,27 @@ def main() -> int:
     parser.add_argument("--predictions", required=True, type=Path, help="JSONL rows: world_id, query_id, route, cell, answer")
     parser.add_argument("--report", required=True, type=Path)
     parser.add_argument("--expected-routes", required=True, help="Comma-separated registered route IDs expected in this file")
+    parser.add_argument("--expected-h2-groups", default="", help="For C/D, exact comma-separated seed:partition input groups, e.g. 11:development")
     args = parser.parse_args()
 
     worlds = read_jsonl(args.worlds)
     predictions = read_jsonl(args.predictions)
     expected_routes = [value.strip() for value in args.expected_routes.split(",") if value.strip()]
+    expected_h2_groups: set[tuple[int, str]] = set()
+    try:
+        for item in filter(None, (value.strip() for value in args.expected_h2_groups.split(","))):
+            seed_text, partition = item.split(":", 1)
+            group = (int(seed_text), partition)
+            if group in expected_h2_groups or group[0] not in {11, 22, 33, 44, 55} or partition not in {"development", "confirmation"}:
+                raise ValueError
+            expected_h2_groups.add(group)
+    except ValueError:
+        expected_h2_groups.clear()
+        errors = Counter({"invalid_expected_h2_groups": 1})
+    else:
+        errors = Counter()
     by_world: dict[str, tuple[dict, dict]] = {}
     query_index: dict[tuple[str, str], str] = {}
-    errors: Counter[str] = Counter()
     for world in worlds:
         world_id = world.get("world_id")
         if not isinstance(world_id, str) or world_id in by_world:
@@ -204,7 +223,7 @@ def main() -> int:
         for query_id, details in queries.items():
             query_index[(world_id, query_id)] = details["gold"]
 
-    expected_keys = build_expected_keys(worlds, expected_routes, errors)
+    expected_keys = build_expected_keys(worlds, expected_routes, expected_h2_groups, errors)
     seen: set[tuple[str, str, str, str]] = set()
     route_counts: Counter[str] = Counter()
     route_correct: Counter[str] = Counter()
