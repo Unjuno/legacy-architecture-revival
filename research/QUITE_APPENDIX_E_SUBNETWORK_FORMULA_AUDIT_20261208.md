@@ -37,6 +37,10 @@ Let A and B be independent fair binary roots and C = A XOR B. The correct margin
 
 The executable counterexample returns standard marginal `{0: 0.5, 1: 0.5}` and literal printed-expression masses `{0: 0.25, 1: 0.25}` (total `0.5`), so the displayed identity is not generally valid. This is a **paper-level math inconsistency**, not evidence of a corpus defect, label error, historical failure cause, or result for H1/H2/H3. The older asset-provenance status remains unresolved: family-level candidates exist, but exact source mapping and asset-specific reuse terms have not been established.
 
+## Pinned repository cross-check
+
+At official repository commit `2d5197b867452da937ab9cd44091ec962da8a0b4`, the tracked tree contains `data/quite.py`, `src/utils/preprocess_dataset.py`, model/evaluation code, and the released corpus, but no identified BN-subnetwork constructor or numerical label-generation program. `data/quite.py` reads stored JSON and ProbLog files, aligns premise/evidence/query text, and copies each stored QE `answer`; `preprocess_dataset.py` formats loaded answers as model targets. A metadata-only recursive tree audit and source review of these paths found no implementation of the Appendix E formula. This narrows the provenance gap but cannot establish what private/manual scripts were used.
+
 ## Next step
 
 Seek author/source clarification or an authoritative data-construction implementation, and independently reconstruct a licensed source network only after binding exact identity and subnetwork boundaries. Then verify whether released ProbLog targets implement correct marginalization and whether saved fit answers match those targets. Keep this check exploratory; do not use it to modify labels or evaluation thresholds.
