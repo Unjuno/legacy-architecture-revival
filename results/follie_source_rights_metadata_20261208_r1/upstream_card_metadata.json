@@ -1,0 +1,55 @@
+{
+  "checked_at_utc": "2026-12-08T07:57:52.769704+00:00",
+  "datasets": [
+    {
+      "card_url": "https://huggingface.co/datasets/maximoss/daccord-contradictions",
+      "dataset": "maximoss/daccord-contradictions",
+      "gated": false,
+      "license_card_metadata": "bsd-2-clause",
+      "private": false,
+      "revision": "d1f8bf436c0ed19e72ffd7cba37ac8945e176660"
+    },
+    {
+      "card_url": "https://huggingface.co/datasets/maximoss/gqnli-fr",
+      "dataset": "maximoss/gqnli-fr",
+      "gated": false,
+      "license_card_metadata": "cc-by-4.0",
+      "private": false,
+      "revision": "5172626f7684781fd57f4902035f83ff3e9a46d8"
+    },
+    {
+      "card_url": "https://huggingface.co/datasets/maximoss/rte3-french",
+      "dataset": "maximoss/rte3-french",
+      "gated": false,
+      "license_card_metadata": "cc-by-4.0",
+      "private": false,
+      "revision": "435d7a223f1cf06786cbd679af6dd486394666c4"
+    },
+    {
+      "card_url": "https://huggingface.co/datasets/maximoss/sick-fr",
+      "dataset": "maximoss/sick-fr",
+      "gated": false,
+      "license_card_metadata": "cc-by-nc-sa-4.0",
+      "private": false,
+      "revision": "bd3072e2a527be0663500c81e02d5572806eac52"
+    },
+    {
+      "card_url": "https://huggingface.co/datasets/maximoss/follie",
+      "dataset": "maximoss/follie",
+      "gated": false,
+      "license_card_metadata": "cc-by-nc-sa-4.0",
+      "private": false,
+      "revision": "7fdca9873c0e988b08a4f426c70209cc9aef018b"
+    }
+  ],
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "limitations": [
+    "Card metadata is uploader-provided and does not establish source rights or exact file scope.",
+    "No XNLI-FR official source license was verified.",
+    "FOLLIE composite license does not by itself resolve inherited source rights."
+  ],
+  "method": "HF dataset API card metadata only; no dataset rows/files"
+}
