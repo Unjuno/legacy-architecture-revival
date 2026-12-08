@@ -293,3 +293,242 @@ def candidate_vector(record: Mapping, query: tuple[str, str, int], halves=None) 
     accepted = enumerate_halves(record) if halves is None else halves
     classes = set(query_classes(accepted, query))
     return tuple(name in classes for name in CLASS_ORDER)
+
+
+class _ReferenceCounterStream:
+    """Independent literal implementation of the R107 SHA-256 draw contract."""
+
+    def __init__(self, split: str, seed: int, graph_index: int, component: str):
+        key_text = f"r107-rng-v1 | {split} | {seed} | {graph_index} | {component}"
+        self.key = hashlib.sha256(key_text.encode("utf-8")).digest()
+        self.counter = 0
+        self.calls = 0
+        self.rejected = 0
+
+    def randbelow(self, n: int) -> int:
+        if isinstance(n, bool) or not isinstance(n, int) or n < 1:
+            raise ValueError("n must be a positive integer")
+        self.calls += 1
+        limit = ((1 << 256) // n) * n
+        while True:
+            digest = hashlib.sha256(self.key + self.counter.to_bytes(8, "big")).digest()
+            self.counter += 1
+            value = int.from_bytes(digest, "big")
+            if value < limit:
+                return value % n
+            self.rejected += 1
+
+    def summary(self) -> dict:
+        return {
+            "stream_key_sha256": self.key.hex(),
+            "counter_blocks_consumed": self.counter,
+            "randbelow_calls": self.calls,
+            "rejected_blocks": self.rejected,
+        }
+
+
+WITNESS_PAIRINGS = (
+    ("Elaboration", "Elaboration", "m00", "m01", 12, ("Double Elaboration",)),
+    ("Elaboration", "Ref", "m02", "m03", 13, ("Elaboration",)),
+    ("Ref", "Ref", "m04", "m05", 14, ("Reference Resolution",)),
+    ("Constraint", "View", "m06", "m07", 15, ("View Application",)),
+    ("Elaboration", "Filler", "m08", "m09", 16, ("Concretion", "Relation Concretion")),
+)
+WITNESS_PROPERTY_ORDER = {name: i for i, name in enumerate(("Elaboration", "Ref", "Filler", "View", "Constraint"))}
+
+
+def _expected_witness_path_rows() -> list[tuple[int, int, str, str, int, int]]:
+    origins = {f"m{i:02d}": i for i in range(12)}
+    rows = []
+    for pairing_index, (left_property, right_property, left_marker, right_marker, target, _outputs) in enumerate(WITNESS_PAIRINGS):
+        rows.append((pairing_index, 0, left_property, left_marker, origins[left_marker], target))
+        rows.append((pairing_index, 1, right_property, right_marker, origins[right_marker], target))
+    return sorted(rows, key=lambda row: (WITNESS_PROPERTY_ORDER[row[2]], row[0], row[1]))
+
+
+def _pattern_lengths(tokens: Sequence, pattern) -> list[int]:
+    cursor = 0
+    lengths = []
+    for label, inverse in pattern:
+        if label == "D*":
+            count = 0
+            while cursor < len(tokens) and tuple(tokens[cursor]) == ("D", bool(inverse)):
+                count += 1
+                cursor += 1
+            if count > 2:
+                raise ValueError("D* witness length exceeds frozen {0,1,2} support")
+            lengths.append(count)
+        else:
+            if cursor >= len(tokens) or tuple(tokens[cursor]) != (label, bool(inverse)):
+                raise ValueError("witness path tokens do not match Table-2 pattern")
+            cursor += 1
+    if cursor != len(tokens):
+        raise ValueError("extra tokens in witness path")
+    return lengths
+
+
+def _fact_from_noise_index(index: int) -> tuple[int, str, int]:
+    universe = 80 * 6 * 79
+    if isinstance(index, bool) or not isinstance(index, int) or not 0 <= index < universe:
+        raise ValueError("noise index outside frozen primitive-fact universe")
+    source, remainder = divmod(index, 6 * 79)
+    label_rank, target_offset = divmod(remainder, 79)
+    target = target_offset + int(target_offset >= source)
+    return source, RELATIONS[label_rank], target
+
+
+def _reference_permutation(stream: _ReferenceCounterStream, size: int = 80) -> list[int]:
+    values = list(range(size))
+    for i in range(size - 1, 0, -1):
+        j = stream.randbelow(i + 1)
+        values[i], values[j] = values[j], values[i]
+    return values
+
+
+def audit_generated_record(record: Mapping, manifest: Mapping) -> dict:
+    """Replay a generator record from its non-label manifest without generator imports.
+
+    This verifies deterministic provenance and planted candidate witnesses. It
+    does not validate whether those candidates are accepted semantic inferences.
+    """
+    audit_protocol_shape(record)
+    if manifest.get("graph_uid") != record["graph_uid"] or manifest.get("density") != record["density"]:
+        raise ValueError("manifest graph identity/density mismatch")
+    wanted_fact_count = {"sparse": 160, "dense": 640}[record["density"]]
+    if manifest.get("target_fact_count") != wanted_fact_count:
+        raise ValueError("manifest target fact count mismatch")
+
+    expected_pairs = [
+        {"pairing_index": i, "markers": [row[2], row[3]], "target_pre_permutation": row[4], "outputs": list(row[5])}
+        for i, row in enumerate(WITNESS_PAIRINGS)
+    ]
+    if manifest.get("witness_pairings") != expected_pairs:
+        raise ValueError("witness pairing manifest differs from frozen assignments")
+
+    path_rows = _expected_witness_path_rows()
+    manifest_paths = manifest.get("witness_paths")
+    if not isinstance(manifest_paths, list) or len(manifest_paths) != len(path_rows):
+        raise ValueError("witness path manifest must contain ten ordered paths")
+    streams = {
+        name: _ReferenceCounterStream(record["split"], record["cluster_root_seed"], record["graph_index"], name)
+        for name in ("witness_lengths", "noise_facts", "node_permutation")
+    }
+
+    pre_facts: set[tuple[int, str, int]] = set()
+    all_interiors: set[int] = set()
+    next_expected_interior = 28
+    for path, expected in zip(manifest_paths, path_rows):
+        pairing_index, side_index, property_name, marker, origin, target = expected
+        identity = (
+            path.get("pairing_index"), path.get("side_index"), path.get("property"), path.get("marker_id"),
+            path.get("origin_node_pre_permutation"), path.get("target_node_pre_permutation"),
+        )
+        if identity != expected:
+            raise ValueError("witness path identity/order mismatch")
+        tokens = path.get("tokens")
+        interiors = path.get("interior_nodes_pre_permutation")
+        if not isinstance(tokens, list) or not isinstance(interiors, list):
+            raise ValueError("witness tokens/interiors must be lists")
+        lengths = _pattern_lengths(tokens, PATHS[property_name])
+        for length in lengths:
+            if streams["witness_lengths"].randbelow(3) != length:
+                raise ValueError("witness D* lengths do not match the registered RNG stream")
+        if len(interiors) != len(tokens) - 1:
+            raise ValueError("interior node count does not match path length")
+        if any(isinstance(node, bool) or not isinstance(node, int) or not 28 <= node < 80 for node in interiors):
+            raise ValueError("witness interior node outside reserved range")
+        expected_interiors = list(range(next_expected_interior, next_expected_interior + len(interiors)))
+        if interiors != expected_interiors:
+            raise ValueError("witness interior allocation order mismatch")
+        next_expected_interior += len(interiors)
+        if all_interiors.intersection(interiors):
+            raise ValueError("witness interiors are shared across paths")
+        all_interiors.update(interiors)
+        path_nodes = [origin, *interiors, target]
+        if len(path_nodes) != len(tokens) + 1:
+            raise ValueError("witness path node sequence length mismatch")
+        for index, token in enumerate(tokens):
+            if not isinstance(token, (list, tuple)) or len(token) != 2:
+                raise ValueError("malformed witness path token")
+            label, inverse = token
+            if label not in RELATION_RANK or not isinstance(inverse, bool):
+                raise ValueError("invalid witness path token")
+            source, dest = path_nodes[index], path_nodes[index + 1]
+            fact = (dest, label, source) if inverse else (source, label, dest)
+            if fact in pre_facts:
+                raise ValueError("witness manifest contains duplicate primitive facts")
+            pre_facts.add(fact)
+
+    witness_fact_count = len(pre_facts)
+    noise_indices = manifest.get("noise_draw_indices")
+    if not isinstance(noise_indices, list):
+        raise ValueError("noise draw indices must be a list")
+    rejected_noise = 0
+    universe_size = 80 * 6 * 79
+    for recorded_index in noise_indices:
+        if len(pre_facts) >= wanted_fact_count:
+            raise ValueError("noise manifest contains draws after target fact count was reached")
+        expected_index = streams["noise_facts"].randbelow(universe_size)
+        if expected_index != recorded_index:
+            raise ValueError("noise draw sequence does not match SHA-256 stream")
+        fact = _fact_from_noise_index(recorded_index)
+        if fact in pre_facts:
+            rejected_noise += 1
+        else:
+            pre_facts.add(fact)
+    if len(pre_facts) != wanted_fact_count:
+        raise ValueError("witness plus accepted noise facts do not reach target fact count")
+    if manifest.get("noise_rejected_existing_fact_count") != rejected_noise:
+        raise ValueError("noise rejection count mismatch")
+
+    pre_record = dict(record)
+    pre_record["primitive_facts"] = [list(fact) for fact in pre_facts]
+    pre_record["marker_origins"] = [[f"m{i:02d}", i] for i in range(12)]
+    pre_record["candidate_targets"] = list(range(12, 28))
+    pre_hash = hashlib.sha256(canonical_input_bytes(pre_record)).hexdigest()
+    if manifest.get("pre_permutation_graph_sha256") != pre_hash:
+        raise ValueError("pre-permutation canonical hash mismatch")
+
+    new_to_old = _reference_permutation(streams["node_permutation"])
+    old_to_new = [0] * len(new_to_old)
+    for new_node, old_node in enumerate(new_to_old):
+        old_to_new[old_node] = new_node
+    if manifest.get("node_permutation_new_to_old") != new_to_old:
+        raise ValueError("new-to-old node permutation mismatch")
+    if manifest.get("node_permutation_old_to_new") != old_to_new:
+        raise ValueError("old-to-new node permutation mismatch")
+    post_facts = {(old_to_new[s], label, old_to_new[t]) for s, label, t in pre_facts}
+    got_facts = {tuple(row) for row in record["primitive_facts"]}
+    got_origins = {tuple(row) for row in record["marker_origins"]}
+    got_targets = set(record["candidate_targets"])
+    if got_facts != post_facts:
+        raise ValueError("permuted primitive facts do not replay")
+    if got_origins != {(f"m{i:02d}", old_to_new[i]) for i in range(12)}:
+        raise ValueError("permuted marker origins do not replay")
+    if got_targets != {old_to_new[i] for i in range(12, 28)}:
+        raise ValueError("permuted candidate targets do not replay")
+    post_hash = hashlib.sha256(canonical_input_bytes(record)).hexdigest()
+    if manifest.get("post_permutation_graph_sha256") != post_hash:
+        raise ValueError("post-permutation canonical hash mismatch")
+    expected_summaries = {name: stream.summary() for name, stream in streams.items()}
+    if manifest.get("stream_summaries") != expected_summaries:
+        raise ValueError("stream counter summaries do not replay")
+
+    halves = enumerate_halves(record)
+    for pairing in WITNESS_PAIRINGS:
+        left_property, right_property, left_marker, right_marker, pre_target, outputs = pairing
+        query = (left_marker, right_marker, old_to_new[pre_target])
+        candidates = set(query_classes(halves, query))
+        if not set(outputs).issubset(candidates):
+            raise ValueError("a planted candidate collision is absent in the final graph")
+    return {
+        "status": "PASS_GENERATOR_PROVENANCE_AND_PLANTED_CANDIDATES",
+        "graph_uid": record["graph_uid"],
+        "primitive_facts": len(got_facts),
+        "witness_paths": len(manifest_paths),
+        "witness_facts": witness_fact_count,
+        "noise_draws": len(noise_indices),
+        "noise_rejections": rejected_noise,
+        "role_isomorphism_checked": False,
+        "semantic_acceptance_checked": False,
+    }

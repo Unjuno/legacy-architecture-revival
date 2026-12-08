@@ -1,0 +1,29 @@
+{
+  "status": "TEMPORARY_MECHANICS_COLLECTION_PROFILE_NOT_REGISTERED_DATA",
+  "record_count": 18,
+  "composition": {
+    "base_sparse": 6,
+    "relabelled_sparse_duplicates": 6,
+    "changed_label_controls": 6
+  },
+  "registered_records_created": 0,
+  "labels_created": 0,
+  "models_created": 0,
+  "all_wl_bucket_sizes": {
+    "80:158:6fa4d3f70b1ddd485889b6ae3d1bddd1b3bb0c81e12b59dfa91c645f879b913b": 12,
+    "80:158:ba09a90cc28677573a0cf7c23bb9f94a762e2c7c7c030f542d3753fd35e874ad": 6
+  },
+  "wl_hash_seconds_median_of_5": 0.030741919996216893,
+  "complete_duplicate_scan_seconds_median_of_5": 0.663233264000155,
+  "exact_duplicate_pair_count": 81,
+  "cross_split_duplicate_pair_count": 36,
+  "pairs_unfiltered": 153,
+  "networkx_version": "3.7",
+  "limitations": [
+    "Small deterministic fixture collection, not random or registered graphs.",
+    "Changed-label controls may still be WL collisions; exact VF2 is the authority.",
+    "No dense records, realistic degrees, full 500-record split, or three-split cost.",
+    "Complete scan timing includes WL hashing, bucket formation and VF2 calls.",
+    "No semantic labels, task accuracy, model, or full-route inference cost."
+  ]
+}
