@@ -1,0 +1,105 @@
+{
+  "cases": [
+    {
+      "decoded": [
+        "instance_of",
+        "entity_63",
+        "category_31"
+      ],
+      "partition": "train",
+      "relation": "instance_of",
+      "template_index": 0,
+      "tokens": 12
+    },
+    {
+      "decoded": [
+        "instance_of",
+        "entity_63",
+        "category_31"
+      ],
+      "partition": "train",
+      "relation": "instance_of",
+      "template_index": 1,
+      "tokens": 13
+    },
+    {
+      "decoded": [
+        "instance_of",
+        "entity_63",
+        "category_31"
+      ],
+      "partition": "development",
+      "relation": "instance_of",
+      "template_index": 0,
+      "tokens": 14
+    },
+    {
+      "decoded": [
+        "instance_of",
+        "entity_63",
+        "category_31"
+      ],
+      "partition": "confirmation",
+      "relation": "instance_of",
+      "template_index": 0,
+      "tokens": 12
+    },
+    {
+      "decoded": [
+        "has_property",
+        "category_31",
+        "value_31"
+      ],
+      "partition": "train",
+      "relation": "has_property",
+      "template_index": 0,
+      "tokens": 11
+    },
+    {
+      "decoded": [
+        "has_property",
+        "category_31",
+        "value_31"
+      ],
+      "partition": "train",
+      "relation": "has_property",
+      "template_index": 1,
+      "tokens": 13
+    },
+    {
+      "decoded": [
+        "has_property",
+        "category_31",
+        "value_31"
+      ],
+      "partition": "development",
+      "relation": "has_property",
+      "template_index": 0,
+      "tokens": 15
+    },
+    {
+      "decoded": [
+        "has_property",
+        "category_31",
+        "value_31"
+      ],
+      "partition": "confirmation",
+      "relation": "has_property",
+      "template_index": 0,
+      "tokens": 14
+    }
+  ],
+  "config_json_git_blob": "72b987fd805cfa2b58c4c8c952b274a11bfd5a00",
+  "config_json_sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+  "expected_config_json_git_blob": "72b987fd805cfa2b58c4c8c952b274a11bfd5a00",
+  "expected_tokenizer_json_git_blob": "cb202bfe2e3c98645018a6d12f182a434c9d3e02",
+  "fixture_cases": 8,
+  "is_fast": true,
+  "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "scope": "pinned fast-tokenizer offsets on rendered synthetic template strings only; no model weights, registered rows, labels, or task accuracy",
+  "status": "PASS_PINNED_TOKENIZER_OFFLINE_MECHANICS_ONLY",
+  "tokenizer_class": "BertTokenizerFast",
+  "tokenizer_json_git_blob": "cb202bfe2e3c98645018a6d12f182a434c9d3e02",
+  "tokenizer_json_sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+}

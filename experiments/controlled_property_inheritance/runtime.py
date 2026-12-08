@@ -155,6 +155,80 @@ def decode_bio_fact(tokens: list[str], labels: list[str]) -> tuple[str, str, str
     raise ValueError("typed spans do not define a supported relation")
 
 
+def decode_bio_fact_offsets(
+    text: str,
+    offsets: list[tuple[int, int]],
+    labels: list[str],
+) -> tuple[str, str, str]:
+    """Decode typed spans from tokenizer character offsets, not token spellings.
+
+    This is the H1 serving decoder: BPE/SentencePiece fragments are never
+    concatenated. The original fact substring is sliced from the immutable input
+    text, and malformed BIO transitions, special/padding-token labels, invalid
+    offsets, repeated types, or unsupported relation types fail closed.
+    """
+    if len(offsets) != len(labels):
+        raise ValueError("offset/label length mismatch")
+    spans: list[tuple[str, int, int, str]] = []
+    active_kind: str | None = None
+    active_start = active_end = -1
+
+    def close_span() -> None:
+        nonlocal active_kind, active_start, active_end
+        if active_kind is None:
+            return
+        surface = text[active_start:active_end]
+        pattern = BIO_TO_KIND[active_kind]
+        if pattern.fullmatch(surface) is None:
+            raise ValueError("typed offset span has invalid symbol surface")
+        spans.append((active_kind, active_start, active_end, surface))
+        active_kind = None
+        active_start = active_end = -1
+
+    previous_start = previous_end = 0
+    for (start, end), label in zip(offsets, labels, strict=True):
+        if not isinstance(start, int) or not isinstance(end, int) or start < 0 or end < start or end > len(text):
+            raise ValueError("tokenizer offset out of range")
+        if start == end:
+            close_span()
+            if label != "O":
+                raise ValueError("special/padding token cannot carry a BIO type")
+            continue
+        if start < previous_start or (start < previous_end and end > start):
+            raise ValueError("tokenizer offsets overlap or are not monotonic")
+        previous_start, previous_end = start, end
+
+        if label == "O":
+            close_span()
+            continue
+        if label.startswith("B-"):
+            close_span()
+            kind = label[2:]
+            if kind not in BIO_TO_KIND:
+                raise ValueError("unknown BIO type")
+            active_kind, active_start, active_end = kind, start, end
+        elif label.startswith("I-"):
+            kind = label[2:]
+            if kind not in BIO_TO_KIND or active_kind != kind:
+                raise ValueError("BIO continuation without matching active span")
+            if start > active_end and text[active_end:start].strip():
+                raise ValueError("typed span crosses non-whitespace text gap")
+            active_end = end
+        else:
+            raise ValueError("unknown BIO label")
+    close_span()
+
+    if len(spans) != 2 or len({span[0] for span in spans}) != 2:
+        raise ValueError("fact must contain exactly two differently typed spans")
+    spans.sort(key=lambda span: span[1])
+    kinds = {span[0]: span[3] for span in spans}
+    if set(kinds) == {"ENTITY", "CATEGORY"}:
+        return "instance_of", kinds["ENTITY"], kinds["CATEGORY"]
+    if set(kinds) == {"CATEGORY", "VALUE"}:
+        return "has_property", kinds["CATEGORY"], kinds["VALUE"]
+    raise ValueError("typed spans do not define a supported relation")
+
+
 def make_bio_tags(text: str, subject: str, object_: str, relation: str) -> tuple[list[str], list[str]]:
     tokens = TOKEN_RE.findall(text)
     labels = ["O"] * len(tokens)

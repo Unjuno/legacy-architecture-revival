@@ -1,0 +1,36 @@
+{
+  "cases": {
+    "mutations": {
+      "continuation_without_begin": {
+        "error": "BIO continuation without matching active span",
+        "rejected": true
+      },
+      "offset_out_of_range": {
+        "error": "tokenizer offset out of range",
+        "rejected": true
+      },
+      "typed_special_token": {
+        "error": "special/padding token cannot carry a BIO type",
+        "rejected": true
+      }
+    },
+    "subword_category_value": {
+      "decoded": [
+        "has_property",
+        "category_01",
+        "value_07"
+      ],
+      "pass": true
+    },
+    "subword_entity_category_with_special_and_padding_offsets": {
+      "decoded": [
+        "instance_of",
+        "entity_03",
+        "category_01"
+      ],
+      "pass": true
+    }
+  },
+  "scope": "hand-authored offset fixture; no tokenizer/model/data used",
+  "status": "PASS_MECHANICS_ONLY"
+}
