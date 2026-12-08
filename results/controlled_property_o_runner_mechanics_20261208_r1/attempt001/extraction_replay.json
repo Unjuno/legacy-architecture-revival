@@ -1,0 +1,29 @@
+{
+  "expected_h2_groups": [],
+  "expected_routes": [
+    "O"
+  ],
+  "extractions_sha256": "901fe0875d8d97c85acbfda47386f34599938073d28593e3c3187a0c2ab27333",
+  "integrity_errors": {},
+  "routes": {
+    "O": {
+      "false_negative": 0,
+      "false_positive": 0,
+      "gold_triples": 2400,
+      "graph_exact_world_fraction": 1.0,
+      "graph_exact_worlds": 100,
+      "micro_f1": 1.0,
+      "micro_precision": 1.0,
+      "micro_recall": 1.0,
+      "mode": "factwise",
+      "parse_errors": 0,
+      "parsed_triples": 2400,
+      "scoped_world_count": 100,
+      "true_positive": 2400
+    }
+  },
+  "scope": "independent parsing/replay of raw extraction strings within preregistered route/world scopes; no runtime validation",
+  "status": "PASS",
+  "world_count": 100,
+  "worlds_sha256": "c4300e4d5c1c7bfd4dd0df204b996c1aba594d3f039431a1480d8469fd383e05"
+}
