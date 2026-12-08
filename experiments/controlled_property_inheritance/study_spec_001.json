@@ -5,9 +5,9 @@
   "not_a_claim": "This is not a bAbI v1.2 reproduction or natural-language benchmark result.",
   "partition_seeds": [11, 22, 33, 44, 55],
   "world_counts_per_seed": {
-    "train": 20000,
-    "development": 2000,
-    "confirmation": 5000
+    "train": 2000,
+    "development": 200,
+    "confirmation": 500
   },
   "scale_allocation": "Balance the world count evenly across both graph scales within every partition and seed.",
   "scales": [
