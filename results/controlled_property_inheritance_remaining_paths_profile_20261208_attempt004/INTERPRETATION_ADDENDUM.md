@@ -1,0 +1,3 @@
+# Attempt004 interpretation addendum
+
+The attempt004 raw profile and runner status are immutable. Subsequent protocol audit found that its bootstrap timing pooled 700 development+confirmation worlds and used one H2 five-KB pass, while the registered inferential procedure must compute development and confirmation intervals separately. Therefore attempt004's budget projection is preliminary and does not close the statistical-path budget. Amendment 007B freezes four separate partition-specific bootstrap workloads with all paired endpoints; attempt005 measures those paths. The original synthetic bootstrap draws and numeric dummy data were never treated as research results.
