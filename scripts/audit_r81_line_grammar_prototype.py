@@ -42,6 +42,7 @@ def main():
            "QE EVID harbor true copper false ASK comet true END",
            "CPT CHILD copper PARENTS copper true TRUEPROB 0.70 END",
            "CPT CHILD comet PARENTS harbor true copper false TRUEPROB 0.70 END",
+           "CPT CHILD copper PARENTS TRUEPROB 0.70 END",
            "CPT CHILD copper PARENTS NONE TRUEPROB 0.55 END",
            "CPT CHILD copper PARENTS NONE TRUEPROB 0.70"]
     malformed_rejected=0

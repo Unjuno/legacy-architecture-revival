@@ -61,7 +61,7 @@ def decode_target(target: str, node_aliases: tuple[str, ...] | list[str]) -> dic
         parent_tokens = t[4:prob_i]
         if parent_tokens == ["NONE"]:
             parents = []
-        elif len(parent_tokens) % 2 == 0:
+        elif parent_tokens and len(parent_tokens) % 2 == 0:
             parents = [parent_tokens[i:i+2] for i in range(0, len(parent_tokens), 2)]
         else:
             raise ValueError("malformed CPT parent pairs")
