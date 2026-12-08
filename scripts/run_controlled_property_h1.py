@@ -471,17 +471,18 @@ def main() -> int:
                 profile_world = build_world(909091, "train", entities, 0)
                 warm_cpu_start = time.process_time_ns()
                 warm_wall_start = time.perf_counter_ns()
-                _, _, a_timing = evaluate_a(profile_world, parser_a)
+                a_predictions, a_extractions, a_timing = evaluate_a(profile_world, parser_a)
                 a_wall_ns = time.perf_counter_ns() - warm_wall_start
                 warm_wall_start = time.perf_counter_ns()
-                _, _, b_timing = evaluate_b(profile_world, tokenizer, encoder, head)
+                b_predictions, b_extractions, b_timing = evaluate_b(profile_world, tokenizer, encoder, head)
                 b_wall_ns = time.perf_counter_ns() - warm_wall_start
                 warmup_reports[str(entities)] = {
                     "profile_seed": 909091, "profile_partition": "train", "routes": ["A", "B"],
                     "a_wall_ns": a_wall_ns, "b_wall_ns": b_wall_ns,
                     "process_cpu_ns": time.process_time_ns() - warm_cpu_start,
-                    "prediction_rows_discarded": 2 * entities,
-                    "timing_groups_discarded": a_timing + b_timing,
+                    "prediction_rows_discarded": len(a_predictions) + len(b_predictions),
+                    "extraction_rows_discarded": len(a_extractions) + len(b_extractions),
+                    "timing_groups_discarded": len(a_timing) + len(b_timing),
                 }
         for world in seed_eval:
             pred, ext, timing = evaluate_a(world, parser_a)

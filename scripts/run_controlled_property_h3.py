@@ -322,7 +322,6 @@ def main() -> int:
                     "process_cpu_ns": time.process_time_ns() - warm_cpu_start,
                     "prediction_rows_discarded": len(warm_predictions),
                     "timing_rows_discarded": len(warm_timings),
-                    "timing_groups_discarded": warm_timings,
                 }
         seed_eval = [world for world in eval_worlds if world["seed"] == seed]
         for world in seed_eval:

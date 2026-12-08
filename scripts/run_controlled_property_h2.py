@@ -295,7 +295,7 @@ def main() -> int:
                      "prediction_rows_discarded": len(warm_predictions),
                      "extraction_rows_discarded": len(warm_extractions),
                      "timing_rows_discarded": len(warm_timings),
-                     "timing_groups_discarded": warm_timings}
+                     "timing_group_count_discarded": len(warm_timings)}
     output_dir.mkdir(parents=True, exist_ok=True)
     predictions, extractions, timings = [], [], []
     selected_worlds = []
