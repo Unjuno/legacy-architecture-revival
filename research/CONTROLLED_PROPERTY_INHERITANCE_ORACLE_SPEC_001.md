@@ -9,9 +9,9 @@ Implement the frozen JSON manifest at [`study_spec_001.json`](../experiments/con
 For each world:
 
 1. Create exactly E entity IDs, C category IDs, and V value IDs for one registered scale.
-2. Choose a bijection from categories to values satisfying the partition's category/value residue constraint. Choose one category per entity satisfying the entity/category constraint and the minimum category coverage rule.
+2. Derive one surface-label permutation per `(seed, scale, symbol kind)` from the registered symbol-key format, fixed across partitions but independent across seeds. Apply composition residue rules to canonical indices before translating them to these surface labels. Choose a bijection from categories to values satisfying the partition's category/value residue constraint. Assign entities to categories with exactly E/C entities per category and satisfy the entity/category constraint.
 3. Render all `instance_of` and `has_property` edges only with templates assigned to that partition; randomize the fact list. Render one fixed-form query per entity and one answer per query.
-4. Select registered query-count subsets by a separate seed-derived permutation, without replacement. Keep answer/proof fields outside model input.
+4. Preserve one query per entity, then select the registered query-count subsets by the independently seeded query-order permutation, without replacement. Keep answer/proof fields outside model input. Amendment 001 is the authoritative correction to the initial count paragraph.
 5. Assign globally unique, deterministic world/query/fact IDs. Preserve the generator configuration, counts, hashes, and audit report; never store test labels in fit-time features.
 
 The finite grammar A receives only the training partition's template forms. The learned B route sees training text and exact fact-level triple targets. D receives raw facts plus one question and must emit one schema-valid answer. H2 C receives D-extracted facts once per static world; runtime loads only the canonical sparse graph and the fixed query parser. H3 compares the marker and graph-MLP using the same canonical structured graph/query tensors from the independent oracle.
@@ -27,8 +27,8 @@ Implement the audit separately from the generator source and do not import gener
 - held-out template families are absent from training examples; every category, value, and entity-position symbol occurs in all partitions; train/dev/confirmation composition cells are disjoint as declared;
 - query subsets are unique, reproducible, and nested only where specified; all file counts and SHA-256 hashes reproduce.
 
-The verifier writes aggregate errors only and must include negative fixtures that independently mutate relation, answer, support ID, partition, template family, graph ID, and composition-cell assignment. These are data-free software/mechanics fixtures, not benchmark results. A complete pass is a prerequisite for generating training or development worlds.
+The verifier writes aggregate errors only and must include negative fixtures that independently mutate relation, answer, support ID, partition, template family, graph ID, and composition-cell assignment. The mechanics runner may use at most two tiny train/development fixtures per partition (one per scale), writes them only under a temporary directory, and deletes them before exiting. These are data-free software/mechanics fixtures, not the registered training/development dataset or benchmark results. It must prove byte-identical regeneration for one fixture key and reject each mutation with the expected audit code. A complete pass is a prerequisite for generating the registered training or development worlds.
 
 ## Current state
 
-This is a specification only. Exact sampler implementation, negative fixtures, independent implementation, model artifact hash verification, and CPU-budget profile remain open gates. Overall objective remains ACTIVE / NOT COMPLETE.
+The initial generator, independent auditor, and temporary mechanics runner are now implemented but not yet frozen, committed, or executed. Model local-file hash verification and CPU load/budget profiling remain open. Overall objective remains ACTIVE / NOT COMPLETE.

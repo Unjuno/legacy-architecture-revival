@@ -42,9 +42,10 @@
   },
   "per_world_generation": {
     "sample_seed": "SHA-256 of the UTF-8 string legacy-ar:controlled-property-inheritance:v1:{study_seed}:{partition}:{scale}:{world_index}; first 128 digest bits interpreted little-endian as the PCG64 seed",
-    "randomize_entity_category_value_labels": true,
+    "surface_symbol_mapping": "For each study seed, scale, and symbol kind, derive one PCG64 permutation from SHA-256 of legacy-ar:controlled-property-inheritance:v1:symbols:{study_seed}:{scale}:{kind}; map canonical indices onto the stable entity_00/category_00/value_00 token inventory. Keep the mapping fixed across partitions within that seed/scale, but vary it across seeds. Composition-residue rules apply to canonical indices before this hidden mapping.",
     "randomize_fact_order": true,
     "questions_per_world": "one per entity; query-count cells subsample unique entities without replacement",
+    "query_order_seed": "SHA-256 of legacy-ar:controlled-property-inheritance:v1:query-order:{study_seed}:{partition}:{scale}:{world_index}; first 128 digest bits interpreted little-endian as the PCG64 seed",
     "target_support_path": ["instance_of", "has_property"],
     "answer_uniqueness": "exactly one value for every entity query"
   },
