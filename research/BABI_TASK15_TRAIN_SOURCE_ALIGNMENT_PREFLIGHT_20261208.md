@@ -18,3 +18,5 @@ Registered 2026-12-08 **before opening the selected train member**. Status: `PRE
 - No task examples are to appear in logs, reports, stdout, or committed outputs. Only aggregate counts, content hashes, parser version/hash, commands, environment metadata, and error-category counts may be archived.
 
 The train-only audit result must be append-only at `results/babi_task15_train_preflight_20261208_attempt001/`. If preflight is invalid or the parser cannot be run without changing the protocol, preserve that result and leave every test member unopened. A passing result only permits preparation of a separate, frozen candidate design; it does not authorize reading test or starting an experiment.
+
+After the parser commit, reproduce its data-free mechanics check with `python scripts/audit_babi_task15_train.py --smoke`. The registered train command is `python scripts/audit_babi_task15_train.py --report results/babi_task15_train_preflight_20261208_attempt001/audit.json`; it refuses to overwrite an existing report and exits nonzero for source-alignment failure.
