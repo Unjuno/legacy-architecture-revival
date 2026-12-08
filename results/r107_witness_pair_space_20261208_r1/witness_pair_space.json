@@ -1,0 +1,62 @@
+{
+  "expected_total_length_assignments": 171,
+  "full_generate_record_called": false,
+  "git_commit": "f88ea30dbd8ffa7709b3e19ad5eee892f20ae9d9",
+  "length_assignments_checked": 171,
+  "max_unique_interior_nodes_in_any_pair": 12,
+  "mismatch": null,
+  "noise_or_node_permutation_used": false,
+  "pairing_count": 5,
+  "pairings": {
+    "0": {
+      "checked_length_assignments": 81,
+      "possible_length_assignments": 81,
+      "properties": [
+        "Elaboration",
+        "Elaboration"
+      ]
+    },
+    "1": {
+      "checked_length_assignments": 27,
+      "possible_length_assignments": 27,
+      "properties": [
+        "Elaboration",
+        "Ref"
+      ]
+    },
+    "2": {
+      "checked_length_assignments": 9,
+      "possible_length_assignments": 9,
+      "properties": [
+        "Ref",
+        "Ref"
+      ]
+    },
+    "3": {
+      "checked_length_assignments": 27,
+      "possible_length_assignments": 27,
+      "properties": [
+        "Constraint",
+        "View"
+      ]
+    },
+    "4": {
+      "checked_length_assignments": 27,
+      "possible_length_assignments": 27,
+      "properties": [
+        "Elaboration",
+        "Filler"
+      ]
+    }
+  },
+  "registered_or_quarantined_ids_used": false,
+  "rng_or_split_identity_used": false,
+  "sha256": {
+    "auditor.py": "a87efec9cc7f1e125eba2db74139cbb970e12ea60c1dbcf974bd097916640489",
+    "check_r107_witness_pair_space.py": "06f07c45c6b62f4421dbc292872120f0ad3e4e3720548c0f0451f8549ff6fd17",
+    "contracts.py": "3600fba05146fcbd62d4bc6a34806fe74b4b9d84ceef6ad812428374a08b74fe",
+    "generator.py": "675955ccfad2a883f72d201f4117ddf09b2cf7df79e12c2d8ac4bdd15a1db6b9"
+  },
+  "shared_specification_limit": "The generator, auditor, and oracle encode the same explicit witness/Table-2/Table-3 specification; parity does not validate the source semantics.",
+  "status": "PASS_ALL_WITNESS_PAIR_LENGTHS"
+}
