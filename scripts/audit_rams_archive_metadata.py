@@ -161,6 +161,10 @@ def audit(archive_path):
     repeated_url_groups = sum(1 for count in url_counts.values() if count > 1)
     return {
         "split_records": dict(split_counts),
+        "unique_exact_source_url_groups_by_split": {
+            split: sum(1 for (group_split, _url) in url_counts if group_split == split)
+            for split in ("train", "dev", "test")
+        },
         "unique_doc_keys": len(doc_keys),
         "duplicate_doc_keys": duplicate_doc_keys,
         "missing_source_urls": missing_urls,
