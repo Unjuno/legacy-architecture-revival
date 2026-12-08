@@ -819,3 +819,10 @@ In parallel, keep R75 FAUSTUS pre-data. Its next action is still independent hum
 Keep R75 pre-data. Complete independent human semantic decisions for all 140 candidate forms; then rerun registry and corpus-generator gates against the reviewed candidate and updated preregistration bindings. Before confirmation, use the hardened audit-file binding from [Amendment 006](R75_PREREGISTRATION_AMENDMENT_006.md). Do not treat the data-free self-check/smoke as corpus validation or H1 evidence. If independent review is unavailable, continue source-grounded candidate screening; do not bypass the review gate.
 
 R99 official Prolog source-page recheck (2026-12-08): the official HTTPS metadata page is unchanged from its prior hash and still lists the same FTP paths; no corpus payload was requested. Keep the previous transport blocker in force and resume only after an authoritative route change. Recheck archive: [R99 source metadata](../results/geoquery_official_source_recheck_20261208_r1/README.md).
+
+# Current next steps (2026-12-08)
+
+1. Finish a source-reviewed integrated controlled-property runner, timing replay verifier, and independent production gate finalizer; the Amendment 012 manifest verifier deliberately rejects incomplete code inventories. Add complete manifest-bound smoke bundles before opening registered data.
+2. Re-audit and reproduce the existing HDC evidence from raw archived outputs, retaining per-seed provenance and independent replay; distinguish exploratory results from any confirmation claim.
+3. Revisit FAUSTUS-style semantic inference (R75) only through its outstanding independent-review gate. If that gate remains unavailable, continue metadata/source-only search for a licensed task with a formal semantic oracle; do not treat the synthetic property-inheritance task as evidence of natural-language revival.
+4. After runner, replay, authorization, resource and source gates pass, execute the frozen controlled property-inheritance development routes; preserve lane-specific H1/H2/H3 decisions and open confirmation only under Amendment 011/012.

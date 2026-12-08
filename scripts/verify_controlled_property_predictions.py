@@ -269,6 +269,7 @@ def main() -> int:
         "status": "PASS" if not errors and n == len(expected_keys) else "FAIL",
         "scope": "independent replay of saved predictions using registered route/Q-cell scope; no model generation is validated",
         "expected_routes": expected_routes,
+        "expected_h2_groups": sorted(f"{seed}:{partition}" for seed, partition in expected_h2_groups),
         "worlds_path_sha256": sha256(args.worlds),
         "predictions_path_sha256": sha256(args.predictions),
         "world_count": len(by_world),
