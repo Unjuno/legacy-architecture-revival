@@ -9,6 +9,7 @@ Status: **OPEN; NOT FROZEN; NO DATA GENERATED.** This review target supersedes v
 - Parent v8 r7 SHA-256: `3e9e1ddca1e0c41dbea473c2459bd5e96409d539ebe9f81420d7e041ca78dd50`
 - Semantic worksheet: [`R75_CANDIDATE_V8_R8_REVIEW_WORKBOOK.csv`](R75_CANDIDATE_V8_R8_REVIEW_WORKBOOK.csv)
 - Trigger/tag worksheet: [`R75_CANDIDATE_V8_R8_TRIGGER_TAG_WORKSHEET.csv`](R75_CANDIDATE_V8_R8_TRIGGER_TAG_WORKSHEET.csv)
+- Exact trigger-overlap worksheet: [`R75_CANDIDATE_V8_R8_TRIGGER_OVERLAP_WORKSHEET.csv`](R75_CANDIDATE_V8_R8_TRIGGER_OVERLAP_WORKSHEET.csv), with all 66 phrase/split-pair contexts and blank adjudication fields.
 - Current bindings include R75 plan, Amendments 001–005 and 007–008, source crosswalk, and registry audit specification.
 - 28 lineages × 5 labels = 140 exact forms (train 60, validation 40, confirmation 40). Every field in both workbooks that records reviewer judgments is blank.
 
@@ -32,7 +33,7 @@ Primary source: Norvig (1989), “Marker Passing as a Weak Method for Text Infer
 
 For each exact form, inspect the proposed primary triggers in the candidate and record the actual phrase(s) that carry its edge meaning, plus rationale, voice, construction, negation, modifiers, reviewer role/date, and notes in the trigger/tag worksheet. The answer fields are blank. Treat the candidate's `primary_triggers` as unreviewed author metadata, not ground truth. An empty or revised trigger list must be recorded faithfully, not forced to match the initial list.
 
-The validator currently enumerates 66 exact normalized trigger overlaps across labels/splits from the unreviewed inventory. Adjudicate each exact intersection in the candidate using `ACCEPT_NECESSARY_CUE` with independent-human role/date/rationale or revise the candidate where reuse creates an uncontrolled shortcut. The trigger worksheet and validator output identify phrases and split pairs; the reviewer must decide the semantics. Paraphrase leakage and non-exact semantic shortcuts still need qualitative scrutiny.
+The validator currently enumerates 66 exact normalized trigger overlaps across labels/splits from the unreviewed inventory. Use the exact-overlap worksheet to inspect the forms on both sides of each phrase/split pair. Adjudicate each intersection in the candidate using `ACCEPT_NECESSARY_CUE` with independent-human role/date/rationale or revise the candidate where reuse creates an uncontrolled shortcut. The reviewer must decide the semantics; the automatically generated list is not an approval. Paraphrase leakage and non-exact semantic shortcuts still need qualitative scrutiny.
 
 ## Independence and return record
 
@@ -42,4 +43,4 @@ Return both completed CSVs against the candidate hash above. Preserve the origin
 
 ## Candidate preparation and fail-closed status
 
-`python scripts/prepare_faustus_r75_v8_r8_review_candidate.py --output experiments/faustus_r75/template_registry_candidate_v8_r8.json` recreates the metadata-current draft from r7, asserts every per-form record remains byte-equivalent after removal of the added blank `trigger_review` field, and refuses overwrite. The two worksheet exporters produce blank answer cells. The current registry verifier returns `FAIL_DO_NOT_GENERATE` by design: there are 140 pending semantic reviews, 140 pending trigger-review records, 66 pending exact-overlap adjudications, and draft status. It reports no stale source-document hashes. No corpus rows or model outputs exist.
+`python scripts/prepare_faustus_r75_v8_r8_review_candidate.py --output experiments/faustus_r75/template_registry_candidate_v8_r8.json` recreates the metadata-current draft from r7, asserts every per-form record remains byte-equivalent after removal of the added blank `trigger_review` field, and refuses overwrite. The three worksheet exporters produce blank answer cells. The current registry verifier returns `FAIL_DO_NOT_GENERATE` by design: there are 140 pending semantic reviews, 140 pending trigger-review records, 66 pending exact-overlap adjudications, and draft status. It reports no stale source-document hashes. No corpus rows or model outputs exist.
