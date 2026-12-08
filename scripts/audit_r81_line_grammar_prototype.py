@@ -24,7 +24,7 @@ def main():
         kind=ir["type"]; counts[kind]+=1
         target=encode_ir(ir)
         try:
-            decoded=decode_target(target,set(ALIASES))
+            decoded=decode_target(target,ALIASES)
         except Exception as e:
             errors.append({"ir":ir,"stage":"parser","error":str(e)}); continue
         if decoded != ir:
@@ -39,12 +39,14 @@ def main():
     # Fail-closed parser probes; these must all be rejected.
     bad = ["QE EVID copper true ASK copper true END",
            "QE EVID copper maybe ASK cedar true END",
+           "QE EVID harbor true copper false ASK comet true END",
            "CPT CHILD copper PARENTS copper true TRUEPROB 0.70 END",
+           "CPT CHILD comet PARENTS harbor true copper false TRUEPROB 0.70 END",
            "CPT CHILD copper PARENTS NONE TRUEPROB 0.55 END",
            "CPT CHILD copper PARENTS NONE TRUEPROB 0.70"]
     malformed_rejected=0
     for target in bad:
-        try: decode_target(target,set(ALIASES))
+        try: decode_target(target,ALIASES)
         except ValueError: malformed_rejected+=1
         else: errors.append({"stage":"negative_parser_probe","target":target})
     result={"status":"PASS_DATA_FREE_MECHANICS" if not errors and malformed_rejected==len(bad) else "FAIL",

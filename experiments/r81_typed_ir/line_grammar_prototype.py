@@ -26,8 +26,9 @@ def encode_ir(ir: dict[str, Any]) -> str:
         return " ".join(fields + ["TRUEPROB", p, "END"])
     raise ValueError("invalid IR type or fields")
 
-def decode_target(target: str, known_aliases: set[str]) -> dict[str, Any]:
+def decode_target(target: str, node_aliases: tuple[str, ...] | list[str]) -> dict[str, Any]:
     t = target.split()
+    known_aliases = set(node_aliases)
     if not t or t[-1] != "END":
         raise ValueError("missing terminal END")
     if t[0] == "QE":
@@ -45,6 +46,8 @@ def decode_target(target: str, known_aliases: set[str]) -> dict[str, Any]:
         aliases = [p[0] for p in pairs]
         if any(a not in known_aliases for a in aliases) or len(set(aliases)) != len(aliases):
             raise ValueError("unknown or duplicate alias")
+        if [p[0] for p in evidence] != sorted((p[0] for p in evidence), key=node_aliases.index):
+            raise ValueError("evidence pairs are not in canonical node order")
         if any(v not in VALUES for _, v in pairs):
             raise ValueError("invalid state value")
         return {"type":"qe", "evidence":evidence, "query":query}
@@ -68,6 +71,8 @@ def decode_target(target: str, known_aliases: set[str]) -> dict[str, Any]:
             raise ValueError("unknown, child-equal or duplicate alias")
         if len(parents) > 2 or any(v not in VALUES for _, v in pairs):
             raise ValueError("invalid parent count or state value")
+        if [p[0] for p in parents] != sorted((p[0] for p in parents), key=node_aliases.index):
+            raise ValueError("parent pairs are not in canonical node order")
         p = t[prob_i+1]
         if p not in PROBS:
             raise ValueError("probability outside frozen CPT support")

@@ -4,9 +4,9 @@ Status: **PASS_DATA_FREE_MECHANICS; EXPLORATORY ONLY; PROPOSAL NOT FROZEN.** Thi
 
 ## Result
 
-The enumerator generated 824 typed-IR cases: 216 QE records and 608 CPT rows. All 824 line targets parsed back to the exact original typed structure, encoded and decoded exactly with the pinned FLAN-T5-small tokenizer, contained zero `<unk>` tokens, and used at most 23 tokenizer tokens. Five deliberately malformed targets were rejected. There were no mismatches.
+The enumerator generated 824 typed-IR cases: 216 QE records and 608 CPT rows. All 824 line targets parsed back to the exact original typed structure, encoded and decoded exactly with the pinned FLAN-T5-small tokenizer, contained zero `<unk>` tokens, and used at most 23 tokenizer tokens. Seven deliberately malformed targets were rejected, including non-canonical evidence/parent ordering. There were no mismatches.
 
-The enumerable domain uses four aliases (`copper`, `cedar`, `harbor`, `comet`), two truth values, zero through three evidence assignments with the query disjoint, zero through two CPT parents, and the eight probabilities frozen in the R81 design. CPT parent order follows the enumerator's node order. This finite mechanics check does not establish that a trained model can produce valid or correct outputs.
+The enumerable domain uses four aliases (`copper`, `cedar`, `harbor`, `comet`), two truth values, zero through three evidence assignments with the query disjoint, zero through two CPT parents, and the eight probabilities frozen in the R81 design. QE evidence and CPT parent order follow the enumerator's node order; the parser rejects non-canonical order. This finite mechanics check does not establish that a trained model can produce valid or correct outputs.
 
 ## Reproduction
 
@@ -20,7 +20,7 @@ The script depends on the exact cached `google/flan-t5-small` tokenizer revision
 ## H/T/D/C/U
 
 - **H:** This particular explicit grammar is unambiguous and information-preserving on the finite R81 structure domain, and tokenizer-compatible.
-- **T:** Exhaustively enumerate the finite IRs, serialize, parse, compare exact structures, and tokenizer-encode/decode; separately probe five malformed targets.
+- **T:** Exhaustively enumerate the finite IRs, serialize, parse, compare exact structures, and tokenizer-encode/decode; separately probe seven malformed targets.
 - **D:** `PASS_DATA_FREE_MECHANICS` for the finite domain. Candidate proceeds only to independent review; no R81 H1 gate is evaluated and no corpus may be generated under this draft.
 - **C:** The grammar may merely be easier to emit; model capacity and semantic mapping remain untested. The finite fixtures do not test all future generator outputs or human interpretation.
 - **U:** No training, accuracy, confidence intervals, data, full-path runtime, H1/H2/H3 evidence, or independent semantic assessment.

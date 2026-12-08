@@ -17,8 +17,8 @@
     "Does not assess learned decoding, language understanding, full corpus generation, or H1/H2/H3.",
     "Independent semantic review and a new preregistration remain required before any data generation."
   ],
-  "malformed_rejected": 5,
-  "malformed_total": 5,
+  "malformed_rejected": 7,
+  "malformed_total": 7,
   "max_token_length": 23,
   "model": "google/flan-t5-small",
   "revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
