@@ -1,0 +1,331 @@
+{
+  "accuracy": 0.7777777777777778,
+  "bnma_license": "CC-BY-SA; BNMA record 79, CC BY-SA 3.0 link",
+  "correct_under_official_numeric_tolerance": 14,
+  "limitations": [
+    "BNMA record 79 is a structurally strong but not authoritatively declared QUITE alarm0 source mapping.",
+    "Candidate BN differs from fit targets in four CPT cells; no post-hoc corrections were applied.",
+    "This uses fit only and does not test H1/H2/H3, architecture efficiency, or historical cause."
+  ],
+  "metric": "math.isclose(rel_tol=1e-4, abs_tol=0); exact -1 sentinel for inconsistent evidence",
+  "n": 18,
+  "posthoc_counterfactual_note": "Exploratory sensitivity check replaces only the candidate MINVOLSET root prior with the already-visible fit target prior. It is post-hoc and not evidence that the candidate is the source BN.",
+  "posthoc_minvolset_prior_counterfactual_accuracy": 0.9444444444444444,
+  "posthoc_minvolset_prior_counterfactual_matches": 17,
+  "quite_license": "CC BY 4.0 corpus; pinned source commit 2d5197b867452da937ab9cd44091ec962da8a0b4",
+  "rows": [
+    {
+      "gold_answer": 0.15780446,
+      "official_numeric_isclose_rel_1e-4_abs_0": true,
+      "posthoc_counterfactual_matches_official_label": true,
+      "posthoc_fit_minvolset_prior_counterfactual": {
+        "evidence_mass": 0.0005827388160000001,
+        "probability": 0.15780445969125217,
+        "status": "numeric"
+      },
+      "query_target": "evidence(minvolset(normal), true).\nevidence(not kinkedtube, true).\nevidence(pressure(zero), true).\nevidence(ventilatortube(normal), true).\nquery(intubation(normal)).",
+      "record_index": 0,
+      "source_candidate_result": {
+        "evidence_mass": 0.0005520683520000001,
+        "probability": 0.15780445969125215,
+        "status": "numeric"
+      }
+    },
+    {
+      "gold_answer": 0.04,
+      "official_numeric_isclose_rel_1e-4_abs_0": true,
+      "posthoc_counterfactual_matches_official_label": true,
+      "posthoc_fit_minvolset_prior_counterfactual": {
+        "evidence_mass": 6.750000000000002e-06,
+        "probability": 0.039999999999999994,
+        "status": "numeric"
+      },
+      "query_target": "evidence(minvolset(low), true).\nevidence(intubation(esophagus), true).\nevidence(ventilatortube(normal), true).\nevidence(not ventilatordisconnected, true).\nquery(kinkedtube).",
+      "record_index": 1,
+      "source_candidate_result": {
+        "evidence_mass": 1.3500000000000005e-05,
+        "probability": 0.039999999999999994,
+        "status": "numeric"
+      }
+    },
+    {
+      "gold_answer": 0.2486338,
+      "official_numeric_isclose_rel_1e-4_abs_0": false,
+      "posthoc_counterfactual_matches_official_label": false,
+      "posthoc_fit_minvolset_prior_counterfactual": {
+        "evidence_mass": 0.8840000000000002,
+        "probability": 0.24668883199999983,
+        "status": "numeric"
+      },
+      "query_target": "evidence(ventilatormachine(normal), true).\nquery(pressure(low)).",
+      "record_index": 2,
+      "source_candidate_result": {
+        "evidence_mass": 0.8380000000000002,
+        "probability": 0.24668883200000016,
+        "status": "numeric"
+      }
+    },
+    {
+      "gold_answer": 0.04,
+      "official_numeric_isclose_rel_1e-4_abs_0": true,
+      "posthoc_counterfactual_matches_official_label": true,
+      "posthoc_fit_minvolset_prior_counterfactual": {
+        "evidence_mass": 8.740000000000001e-07,
+        "probability": 0.04,
+        "status": "numeric"
+      },
+      "query_target": "evidence(ventilatormachine(high), true).\nevidence(minvolset(normal), true).\nevidence(pressure(normal), true).\nevidence(ventilatortube(zero), true).\nevidence(intubation(normal)).\nquery(kinkedtube).",
+      "record_index": 3,
+      "source_candidate_result": {
+        "evidence_mass": 8.280000000000001e-07,
+        "probability": 0.04000000000000001,
+        "status": "numeric"
+      }
+    },
+    {
+      "gold_answer": 0.99719961,
+      "official_numeric_isclose_rel_1e-4_abs_0": true,
+      "posthoc_counterfactual_matches_official_label": true,
+      "posthoc_fit_minvolset_prior_counterfactual": {
+        "evidence_mass": 0.06940263456000004,
+        "probability": 0.9971996092478016,
+        "status": "numeric"
+      },
+      "query_target": "evidence(not ventilatordisconnected, true).\nevidence(pressure(high), true).\nevidence(ventilatortube(zero), true).\nquery(not kinkedtube).",
+      "record_index": 4,
+      "source_candidate_result": {
+        "evidence_mass": 0.08649016992000003,
+        "probability": 0.9971996092478017,
+        "status": "numeric"
+      }
+    },
+    {
+      "gold_answer": 0.0018033354,
+      "official_numeric_isclose_rel_1e-4_abs_0": true,
+      "posthoc_counterfactual_matches_official_label": true,
+      "posthoc_fit_minvolset_prior_counterfactual": {
+        "evidence_mass": 0.0002634008,
+        "probability": 0.0018033354492469273,
+        "status": "numeric"
+      },
+      "query_target": "evidence(pressure(normal), true).\nevidence(ventilatordisconnected, true).\nevidence(minvolset(normal), true).\nevidence(ventilatortube(low), true).\nquery(intubation(onesided)).",
+      "record_index": 5,
+      "source_candidate_result": {
+        "evidence_mass": 0.0002495375999999999,
+        "probability": 0.0018033354492469288,
+        "status": "numeric"
+      }
+    },
+    {
+      "gold_answer": 0.1,
+      "official_numeric_isclose_rel_1e-4_abs_0": true,
+      "posthoc_counterfactual_matches_official_label": true,
+      "posthoc_fit_minvolset_prior_counterfactual": {
+        "evidence_mass": 0.030360000000000005,
+        "probability": 0.09999999999999994,
+        "status": "numeric"
+      },
+      "query_target": "evidence(ventilatormachine(low), true).\nevidence(intubation(normal), true).\nquery(ventilatordisconnected).",
+      "record_index": 6,
+      "source_candidate_result": {
+        "evidence_mass": 0.05151999999999999,
+        "probability": 0.09999999999999996,
+        "status": "numeric"
+      }
+    },
+    {
+      "gold_answer": 0.038512,
+      "official_numeric_isclose_rel_1e-4_abs_0": false,
+      "posthoc_counterfactual_matches_official_label": true,
+      "posthoc_fit_minvolset_prior_counterfactual": {
+        "evidence_mass": 0.040000000000000105,
+        "probability": 0.03851199999999989,
+        "status": "numeric"
+      },
+      "query_target": "evidence(kinkedtube, true).\nquery(ventilatortube(high)).",
+      "record_index": 7,
+      "source_candidate_result": {
+        "evidence_mass": 0.04000000000000005,
+        "probability": 0.058383999999999873,
+        "status": "numeric"
+      }
+    },
+    {
+      "gold_answer": 0.99885584,
+      "official_numeric_isclose_rel_1e-4_abs_0": true,
+      "posthoc_counterfactual_matches_official_label": true,
+      "posthoc_fit_minvolset_prior_counterfactual": {
+        "evidence_mass": 0.006599888640000001,
+        "probability": 0.9988558352402745,
+        "status": "numeric"
+      },
+      "query_target": "evidence(ventilatormachine(high), true).\nevidence(minvolset(normal), true).\nevidence(ventilatortube(high), true).\nevidence(pressure(low), true).\nevidence(intubation(normal), true).\nevidence(not kinkedtube, true).\nquery(not ventilatordisconnected).",
+      "record_index": 8,
+      "source_candidate_result": {
+        "evidence_mass": 0.00625252608,
+        "probability": 0.9988558352402745,
+        "status": "numeric"
+      }
+    },
+    {
+      "gold_answer": 0.076570176,
+      "official_numeric_isclose_rel_1e-4_abs_0": true,
+      "posthoc_counterfactual_matches_official_label": true,
+      "posthoc_fit_minvolset_prior_counterfactual": {
+        "evidence_mass": 0.023999999999999987,
+        "probability": 0.07657017600000007,
+        "status": "numeric"
+      },
+      "query_target": "evidence(not kinkedtube, true).\nevidence(minvolset(high)).\nquery(pressure(normal)).",
+      "record_index": 9,
+      "source_candidate_result": {
+        "evidence_mass": 0.04799999999999997,
+        "probability": 0.07657017600000007,
+        "status": "numeric"
+      }
+    },
+    {
+      "gold_answer": 0.034564372,
+      "official_numeric_isclose_rel_1e-4_abs_0": false,
+      "posthoc_counterfactual_matches_official_label": true,
+      "posthoc_fit_minvolset_prior_counterfactual": {
+        "evidence_mass": 0.23870673868799996,
+        "probability": 0.03456437158560524,
+        "status": "numeric"
+      },
+      "query_target": "evidence(pressure(low), true).\nevidence(intubation(normal)).\nquery(kinkedtube).",
+      "record_index": 10,
+      "source_candidate_result": {
+        "evidence_mass": 0.24468868761600007,
+        "probability": 0.034496419896806275,
+        "status": "numeric"
+      }
+    },
+    {
+      "gold_answer": 0.00084934706,
+      "official_numeric_isclose_rel_1e-4_abs_0": true,
+      "posthoc_counterfactual_matches_official_label": true,
+      "posthoc_fit_minvolset_prior_counterfactual": {
+        "evidence_mass": 4.379835000000001e-06,
+        "probability": 0.0008493470644442086,
+        "status": "numeric"
+      },
+      "query_target": "evidence(ventilatormachine(high), true).\nevidence(kinkedtube, true).\nevidence(intubation(onesided), true).\nevidence(pressure(normal), true).\nevidence(minvolset(high), true).\nevidence(ventilatordisconnected, true).\nquery(ventilatortube(zero)).",
+      "record_index": 11,
+      "source_candidate_result": {
+        "evidence_mass": 8.759670000000001e-06,
+        "probability": 0.0008493470644442086,
+        "status": "numeric"
+      }
+    },
+    {
+      "gold_answer": 0.06564816,
+      "official_numeric_isclose_rel_1e-4_abs_0": true,
+      "posthoc_counterfactual_matches_official_label": true,
+      "posthoc_fit_minvolset_prior_counterfactual": {
+        "evidence_mass": 0.0010000000000000013,
+        "probability": 0.06564815999999994,
+        "status": "numeric"
+      },
+      "query_target": "evidence(minvolset(low), true).\nevidence(kinkedtube).\nquery(pressure(high)).",
+      "record_index": 12,
+      "source_candidate_result": {
+        "evidence_mass": 0.0020000000000000026,
+        "probability": 0.06564815999999994,
+        "status": "numeric"
+      }
+    },
+    {
+      "gold_answer": 0.96,
+      "official_numeric_isclose_rel_1e-4_abs_0": true,
+      "posthoc_counterfactual_matches_official_label": true,
+      "posthoc_fit_minvolset_prior_counterfactual": {
+        "evidence_mass": 0.10000000000000034,
+        "probability": 0.959999999999998,
+        "status": "numeric"
+      },
+      "query_target": "evidence(ventilatordisconnected, true).\nquery(not kinkedtube).",
+      "record_index": 13,
+      "source_candidate_result": {
+        "evidence_mass": 0.10000000000000053,
+        "probability": 0.959999999999999,
+        "status": "numeric"
+      }
+    },
+    {
+      "gold_answer": 0.238,
+      "official_numeric_isclose_rel_1e-4_abs_0": true,
+      "posthoc_counterfactual_matches_official_label": true,
+      "posthoc_fit_minvolset_prior_counterfactual": {
+        "evidence_mass": 0.030951040000000003,
+        "probability": 0.2380000000000001,
+        "status": "numeric"
+      },
+      "query_target": "evidence(kinkedtube, true).\nevidence(ventilatortube(low), true).\nquery(pressure(normal)).",
+      "record_index": 14,
+      "source_candidate_result": {
+        "evidence_mass": 0.029361279999999993,
+        "probability": 0.238,
+        "status": "numeric"
+      }
+    },
+    {
+      "gold_answer": 0.033,
+      "official_numeric_isclose_rel_1e-4_abs_0": false,
+      "posthoc_counterfactual_matches_official_label": true,
+      "posthoc_fit_minvolset_prior_counterfactual": {
+        "evidence_mass": 0.09200000000000001,
+        "probability": 0.03300000000000001,
+        "status": "numeric"
+      },
+      "query_target": "evidence(ventilatordisconnected, true).\nevidence(intubation(normal), true).\nquery(ventilatormachine(high)).",
+      "record_index": 15,
+      "source_candidate_result": {
+        "evidence_mass": 0.09199999999999985,
+        "probability": 0.056000000000000105,
+        "status": "numeric"
+      }
+    },
+    {
+      "gold_answer": 0.1126021,
+      "official_numeric_isclose_rel_1e-4_abs_0": true,
+      "posthoc_counterfactual_matches_official_label": true,
+      "posthoc_fit_minvolset_prior_counterfactual": {
+        "evidence_mass": 8.6022232e-05,
+        "probability": 0.11260210035005835,
+        "status": "numeric"
+      },
+      "query_target": "evidence(pressure(low), true).\nevidence(ventilatortube(zero), true).\nevidence(minvolset(high), true).\nquery(ventilatordisconnected).",
+      "record_index": 16,
+      "source_candidate_result": {
+        "evidence_mass": 0.000172044464,
+        "probability": 0.11260210035005835,
+        "status": "numeric"
+      }
+    },
+    {
+      "gold_answer": 0.01,
+      "official_numeric_isclose_rel_1e-4_abs_0": true,
+      "posthoc_counterfactual_matches_official_label": true,
+      "posthoc_fit_minvolset_prior_counterfactual": {
+        "evidence_mass": 2.3e-06,
+        "probability": 0.010000000000000002,
+        "status": "numeric"
+      },
+      "query_target": "evidence(ventilatormachine(low), true).\nevidence(minvolset(high), true).\nevidence(ventilatortube(high), true).\nevidence(intubation(normal), true).\nquery(pressure(high)).",
+      "record_index": 17,
+      "source_candidate_result": {
+        "evidence_mass": 4.6e-06,
+        "probability": 0.010000000000000002,
+        "status": "numeric"
+      }
+    }
+  ],
+  "source_hashes": {
+    "bnma_dne": "20fee777c7679b74ee77e37bafd677d2da621b0bae476296e4e5b15f338b6f94",
+    "fit_jsonl": "c5e57edb750d9103b89753e08c495d35beec595643afb289b39b4ceba9a88f9d",
+    "quite_alarm0_json": "4c6948b938328f85c91b965b4b30e2599f3be3fdb7e054364ff69787cb3c0211"
+  },
+  "status": "EXPLORATORY_CANDIDATE_SOURCE_REPLAY",
+  "study": "R80 QUITE ALARM/alarm0 fit-only posterior replay using BNMA Alarm record 79 candidate"
+}

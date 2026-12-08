@@ -1,0 +1,197 @@
+{
+  "bnma_asset_sha256": "20fee777c7679b74ee77e37bafd677d2da621b0bae476296e4e5b15f338b6f94",
+  "bnma_network_node_count": 37,
+  "candidate_mapping": {
+    "DISCONNECT": "ventilatordisconnected",
+    "INTUBATION": "intubation",
+    "KINKEDTUBE": "kinkedtube",
+    "MINVOLSET": "minvolset",
+    "PRESS": "pressure",
+    "VENTMACH": "ventilatormachine",
+    "VENTTUBE": "ventilatortube"
+  },
+  "cell_differences": [
+    {
+      "absolute_delta": 0.025,
+      "bnma": 0.05,
+      "conditions": [],
+      "fit": 0.025,
+      "state": "LOW",
+      "target_node": "minvolset"
+    },
+    {
+      "absolute_delta": 0.04999999999999993,
+      "bnma": 0.9,
+      "conditions": [],
+      "fit": 0.95,
+      "state": "NORMAL",
+      "target_node": "minvolset"
+    },
+    {
+      "absolute_delta": 0.025,
+      "bnma": 0.05,
+      "conditions": [],
+      "fit": 0.025,
+      "state": "HIGH",
+      "target_node": "minvolset"
+    },
+    {
+      "absolute_delta": 0.45,
+      "bnma": 0.05,
+      "conditions": [
+        [
+          "intubation",
+          "NORMAL"
+        ],
+        [
+          "kinkedtube",
+          "TRUE"
+        ],
+        [
+          "ventilatortube",
+          "LOW"
+        ]
+      ],
+      "fit": 0.5,
+      "state": "ZERO",
+      "target_node": "pressure"
+    }
+  ],
+  "cpt_cells_compared": 150,
+  "cpt_cells_different_or_missing": 4,
+  "cpt_cells_exact_within_1e-12": 146,
+  "fit_subnetwork_is_parent_closed": true,
+  "fit_train_jsonl_sha256": "c5e57edb750d9103b89753e08c495d35beec595643afb289b39b4ceba9a88f9d",
+  "interpretation_limit": "BNMA record 79 is a strong candidate, not an explicit QUITE alarm0 mapping. No claim that discrepancies arose from Appendix E, subnetworking, model architecture, or answer generation.",
+  "license_metadata": "CC-BY-SA (BNMA record 79; CC BY-SA 3.0 license link)",
+  "mapped_nodes": 7,
+  "node_parent_structure_matches": 7,
+  "per_node": {
+    "intubation": {
+      "cpt_cells": 3,
+      "differences": [],
+      "exact_cells_within_1e-12": 3,
+      "fit_parent_structure_matches": true,
+      "parent_configurations": 1,
+      "source_node": "INTUBATION",
+      "source_parents": [],
+      "source_state_count": 3
+    },
+    "kinkedtube": {
+      "cpt_cells": 2,
+      "differences": [],
+      "exact_cells_within_1e-12": 2,
+      "fit_parent_structure_matches": true,
+      "parent_configurations": 1,
+      "source_node": "KINKEDTUBE",
+      "source_parents": [],
+      "source_state_count": 2
+    },
+    "minvolset": {
+      "cpt_cells": 3,
+      "differences": [
+        {
+          "absolute_delta": 0.025,
+          "bnma": 0.05,
+          "conditions": [],
+          "fit": 0.025,
+          "state": "LOW"
+        },
+        {
+          "absolute_delta": 0.04999999999999993,
+          "bnma": 0.9,
+          "conditions": [],
+          "fit": 0.95,
+          "state": "NORMAL"
+        },
+        {
+          "absolute_delta": 0.025,
+          "bnma": 0.05,
+          "conditions": [],
+          "fit": 0.025,
+          "state": "HIGH"
+        }
+      ],
+      "exact_cells_within_1e-12": 0,
+      "fit_parent_structure_matches": true,
+      "parent_configurations": 1,
+      "source_node": "MINVOLSET",
+      "source_parents": [],
+      "source_state_count": 3
+    },
+    "pressure": {
+      "cpt_cells": 96,
+      "differences": [
+        {
+          "absolute_delta": 0.45,
+          "bnma": 0.05,
+          "conditions": [
+            [
+              "intubation",
+              "NORMAL"
+            ],
+            [
+              "kinkedtube",
+              "TRUE"
+            ],
+            [
+              "ventilatortube",
+              "LOW"
+            ]
+          ],
+          "fit": 0.5,
+          "state": "ZERO"
+        }
+      ],
+      "exact_cells_within_1e-12": 95,
+      "fit_parent_structure_matches": true,
+      "parent_configurations": 24,
+      "source_node": "PRESS",
+      "source_parents": [
+        "INTUBATION",
+        "KINKEDTUBE",
+        "VENTTUBE"
+      ],
+      "source_state_count": 4
+    },
+    "ventilatordisconnected": {
+      "cpt_cells": 2,
+      "differences": [],
+      "exact_cells_within_1e-12": 2,
+      "fit_parent_structure_matches": true,
+      "parent_configurations": 1,
+      "source_node": "DISCONNECT",
+      "source_parents": [],
+      "source_state_count": 2
+    },
+    "ventilatormachine": {
+      "cpt_cells": 12,
+      "differences": [],
+      "exact_cells_within_1e-12": 12,
+      "fit_parent_structure_matches": true,
+      "parent_configurations": 3,
+      "source_node": "VENTMACH",
+      "source_parents": [
+        "MINVOLSET"
+      ],
+      "source_state_count": 4
+    },
+    "ventilatortube": {
+      "cpt_cells": 32,
+      "differences": [],
+      "exact_cells_within_1e-12": 32,
+      "fit_parent_structure_matches": true,
+      "parent_configurations": 8,
+      "source_node": "VENTTUBE",
+      "source_parents": [
+        "DISCONNECT",
+        "VENTMACH"
+      ],
+      "source_state_count": 4
+    }
+  },
+  "selected_fit_premise_rows": 39,
+  "source_citation": "Beinlich et al. (1989), The ALARM monitoring system: A case study with two probabilistic inference techniques for belief networks; BNMA record 79; Netica DNE export created 2013-12-18 by a MonashU user using Netica 5.12.",
+  "status": "STRONG_STRUCTURAL_CANDIDATE_MATCH; FOUR_CPT_CELL_DIFFERENCES; EXACT_UPSTREAM_MAPPING_UNCONFIRMED",
+  "study": "R80 QUITE ALARM/alarm0 fit-only comparison to BNMA Alarm record 79"
+}
