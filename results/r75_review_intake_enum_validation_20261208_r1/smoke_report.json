@@ -1,0 +1,23 @@
+{
+  "cases": [
+    {
+      "note": "Values were synthetic mechanics placeholders in a temporary directory; they are not review decisions and were not saved as review data.",
+      "status": "MECHANICS_SMOKE_PASS",
+      "synthetic_rows": 140,
+      "verifier_outcome": "STRUCTURALLY_COMPLETE_REQUIRES_INDEPENDENCE_AND_SEMANTIC_AUDIT"
+    },
+    {
+      "note": "Values were synthetic mechanics placeholders in a temporary directory; they are not review decisions and were not saved as review data.",
+      "status": "INVALID_ENUMERATION_REJECTED",
+      "synthetic_rows": 140,
+      "verifier_outcome": "NOT_READY_REVIEW_INCOMPLETE_OR_MISALIGNED"
+    },
+    {
+      "note": "Values were synthetic mechanics placeholders in a temporary directory; they are not review decisions and were not saved as review data.",
+      "status": "INVALID_ENUMERATION_REJECTED",
+      "synthetic_rows": 140,
+      "verifier_outcome": "NOT_READY_REVIEW_INCOMPLETE_OR_MISALIGNED"
+    }
+  ],
+  "status": "ALL_SYNTHETIC_CASES_PASS"
+}

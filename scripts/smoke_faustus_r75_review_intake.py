@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def run(semantic_source: Path, metadata_source: Path, registry: Path) -> dict:
+def run(semantic_source: Path, metadata_source: Path, registry: Path, invalid_field: str | None = None) -> dict:
     with tempfile.TemporaryDirectory(prefix="r75-intake-smoke-") as temp:
         directory = Path(temp)
         paths = []
@@ -34,6 +34,8 @@ def run(semantic_source: Path, metadata_source: Path, registry: Path) -> dict:
                         reviewer_notes="synthetic mechanics fixture only",
                         proposed_revision="",
                     )
+                    if invalid_field and row["review_item_id"] == "L001-I":
+                        row[invalid_field] = "MAYBE"
                 else:
                     row.update(
                         reviewed_primary_trigger_phrases="fixture phrase",
@@ -59,10 +61,12 @@ def run(semantic_source: Path, metadata_source: Path, registry: Path) -> dict:
         result = subprocess.run(command, capture_output=True, text=True, cwd=ROOT)
         parsed = json.loads(result.stdout)
         expected = "STRUCTURALLY_COMPLETE_REQUIRES_INDEPENDENCE_AND_SEMANTIC_AUDIT"
-        if result.returncode != 0 or parsed.get("status") != expected:
+        valid_expected = invalid_field is None
+        expected_code = 0 if valid_expected else 2
+        if result.returncode != expected_code or (parsed.get("status") == expected) != valid_expected:
             raise SystemExit(f"synthetic mechanics smoke failed: {result.stderr}\n{result.stdout}")
         return {
-            "status": "MECHANICS_SMOKE_PASS",
+            "status": "MECHANICS_SMOKE_PASS" if valid_expected else "INVALID_ENUMERATION_REJECTED",
             "synthetic_rows": parsed["expected_registry_rows"],
             "verifier_outcome": parsed["status"],
             "note": "Values were synthetic mechanics placeholders in a temporary directory; they are not review decisions and were not saved as review data.",
@@ -76,7 +80,8 @@ def main() -> None:
     parser.add_argument("--registry", type=Path, default=ROOT / "experiments/faustus_r75/template_registry_candidate_v8_r7.json")
     args = parser.parse_args()
     paths = [p if p.is_absolute() else ROOT / p for p in (args.semantic, args.metadata, args.registry)]
-    print(json.dumps(run(*paths), indent=2, sort_keys=True))
+    cases = [run(*paths), run(*paths, invalid_field="edge_direction_correct"), run(*paths, invalid_field="extra_edge_present")]
+    print(json.dumps({"status": "ALL_SYNTHETIC_CASES_PASS", "cases": cases}, indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":

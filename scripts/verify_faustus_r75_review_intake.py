@@ -113,6 +113,7 @@ def verify(semantic_path: Path, metadata_path: Path, registry_path: Path) -> dic
     missing_metadata = Counter()
     invalid_decisions = Counter()
     invalid_naturalness = Counter()
+    invalid_binary_answers = Counter()
     revise_without_revision = 0
     for rid in expected:
         sem = sem_map.get(rid, {})
@@ -123,6 +124,10 @@ def verify(semantic_path: Path, metadata_path: Path, registry_path: Path) -> dic
         decision = str(sem.get("entailment_decision", "")).strip().upper()
         if decision and decision not in DECISIONS:
             invalid_decisions[decision] += 1
+        for field in ("edge_direction_correct", "extra_edge_present"):
+            answer = str(sem.get(field, "")).strip().upper()
+            if answer and answer not in {"YES", "NO"}:
+                invalid_binary_answers[f"{field}:{answer}"] += 1
         if decision in {"REVISE", "REJECTED"} and not str(sem.get("proposed_revision", "")).strip():
             revise_without_revision += 1
         naturalness = str(sem.get("naturalness_1_to_5", "")).strip()
@@ -140,6 +145,7 @@ def verify(semantic_path: Path, metadata_path: Path, registry_path: Path) -> dic
         all_fields_present and len(semantic) == len(metadata) == len(expected)
         and not any(missing_semantic.values()) and not any(missing_metadata.values())
         and not any(invalid_decisions.values()) and not any(invalid_naturalness.values())
+        and not any(invalid_binary_answers.values())
         and revise_without_revision == 0
     )
     return {
@@ -157,6 +163,7 @@ def verify(semantic_path: Path, metadata_path: Path, registry_path: Path) -> dic
         "missing_semantic_fields_by_field": dict(missing_semantic),
         "missing_metadata_fields_by_field": dict(missing_metadata),
         "invalid_decisions": dict(invalid_decisions),
+        "invalid_binary_answers": dict(invalid_binary_answers),
         "invalid_naturalness_values": dict(invalid_naturalness),
         "revise_or_reject_without_proposed_revision": revise_without_revision,
         "limitations": [
