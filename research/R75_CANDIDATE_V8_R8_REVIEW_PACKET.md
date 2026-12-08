@@ -11,7 +11,7 @@ Status: **OPEN; NOT FROZEN; NO DATA GENERATED.** This review target supersedes v
 - Trigger/tag worksheet: [`R75_CANDIDATE_V8_R8_TRIGGER_TAG_WORKSHEET.csv`](R75_CANDIDATE_V8_R8_TRIGGER_TAG_WORKSHEET.csv)
 - Exact trigger-overlap worksheet: [`R75_CANDIDATE_V8_R8_TRIGGER_OVERLAP_WORKSHEET.csv`](R75_CANDIDATE_V8_R8_TRIGGER_OVERLAP_WORKSHEET.csv), with all 66 phrase/split-pair contexts and blank adjudication fields.
 - Current bindings include R75 plan, Amendments 001–005 and 007–008, source crosswalk, and registry audit specification.
-- 28 lineages × 5 labels = 140 exact forms (train 60, validation 40, confirmation 40). Every field in both workbooks that records reviewer judgments is blank.
+- 28 lineages × 5 labels = 140 exact forms (train 60, validation 40, confirmation 40). All reviewer-answer fields in the three worksheets are blank.
 
 Review this exact candidate hash. A response on r7 does not transfer automatically. If any wording, role, condition, trigger, or tag changes, produce an additive candidate and review the affected exact forms again. Never fill answers in a worksheet just to pass the validator.
 
@@ -39,7 +39,7 @@ The validator currently enumerates 66 exact normalized trigger overlaps across l
 
 Reviewer identity, affiliation/role, date, and conflict statement must accompany the completed workbooks. Reviewer must be independent of candidate authorship. Repository-maintainer validation of the declared role/conflict is separate from the verifier's syntax checks. A structural intake PASS alone does not establish semantic correctness or reviewer independence.
 
-Return both completed CSVs against the candidate hash above. Preserve the original blanks. Candidate authors must make an additive reviewed registry version; no input file or prior review is overwritten. No rows may be generated until semantic, trigger, overlap, registry hash, generator, environment, and downstream gates pass.
+Return all three completed CSVs against the candidate hash above: the semantic worksheet, trigger/tag worksheet, and trigger-overlap worksheet. Preserve the original blanks. Candidate authors must make an additive reviewed registry version; no input file or prior review is overwritten. No rows may be generated until semantic, trigger, overlap, registry hash, generator, environment, and downstream gates pass.
 
 ## Candidate preparation and fail-closed status
 
