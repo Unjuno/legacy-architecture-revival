@@ -28,3 +28,7 @@ Keep Task 15 below R75. If the external R75 review remains unavailable, a separa
 
 1. Weston, J., Bordes, A., Chopra, S., Rush, A. M., van Merriënboer, B., Joulin, A., & Mikolov, T. (2015; ICLR 2016). “Towards AI-Complete Question Answering: A Set of Prerequisite Toy Tasks.” arXiv:1502.05698. §3, Table 2, pp. 3–5; Table 3, p. 7; §6, p. 9. [arXiv record](https://arxiv.org/abs/1502.05698).
 2. Facebook AI Research. `facebookarchive/bAbI-tasks`, commit `ccd8fd6af76d35346109e7bb5f7de9138d055e01`, `lua/babi/tasks/Deduction.lua`. [Pinned source](https://github.com/facebookarchive/bAbI-tasks/blob/ccd8fd6af76d35346109e7bb5f7de9138d055e01/lua/babi/tasks/Deduction.lua). Source code and dataset terms are separate.
+
+## Source-lineage follow-up (2026-12-08)
+
+The pinned repository's own [`README.rst`](https://github.com/facebookarchive/bAbI-tasks/blob/ccd8fd6af76d35346109e7bb5f7de9138d055e01/README.rst#L76-L78) says this code is a rewrite of the original generator and cannot reproduce the public dataset exactly. A separate source-history audit found no exact commit binding for the released v1.2 Task 15 member. This means the pinned file is useful for task-mechanism context, but not as an exact archive-shape oracle. See the [lineage audit](../results/babi_task15_generator_lineage_audit_20261208_r1/REPORT.md) and the [train-attempt interpretation addendum](../results/babi_task15_train_preflight_20261208_attempt001/SOURCE_RELATIONSHIP_ADDENDUM.md).

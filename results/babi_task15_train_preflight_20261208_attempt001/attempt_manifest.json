@@ -14,6 +14,8 @@
   "status": "FAIL_SOURCE_ALIGNMENT",
   "protocol_conformance_status": "UNCERTAIN_IMPLEMENTATION_DEVIATION",
   "protocol_conformance_addendum": "results/babi_task15_train_preflight_20261208_attempt001/DECISION_CONFORMANCE_ADDENDUM.md",
+  "interpretation_status": "REWRITE_SOURCE_MISMATCH_NOT_DATASET_FAILURE",
+  "source_relationship_addendum": "results/babi_task15_train_preflight_20261208_attempt001/SOURCE_RELATIONSHIP_ADDENDUM.md",
   "posthoc_diagnostic_status": "POSTHOC_TRAIN_ONLY_DIAGNOSTIC_NOT_A_GATE_RESULT",
   "environment": {
     "python": "3.12.14",
