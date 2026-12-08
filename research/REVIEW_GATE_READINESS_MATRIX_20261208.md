@@ -19,6 +19,10 @@ The limiting dependency is not merely an unavailable dataset. The most mature di
 
 ## Prepared work versus post-review work
 
+### Additive R75 v8 r8 review target (2026-12-08)
+
+After the current-source recheck showed v8 r7 was stale under Amendments 007/008, a metadata-current v8 r8 review draft and exact-hash packet were prepared. r8 preserves all 140 per-form records from r7 and adds only pending `trigger_review` objects plus refreshed bindings/required metadata. A direct equality audit passes. The blank semantic and trigger/tag worksheets contain 140 rows each. The current validator reports no source-binding errors but correctly returns `FAIL_DO_NOT_GENERATE`: semantic and trigger judgments are absent, 66 exact trigger overlaps remain unadjudicated, and the registry is still draft. Review must target candidate SHA `d6725c732762b77d78f6947af44bc0aae6928c069b74d922d2ec2f9f8b3e0bdc`; responses on r7 do not transfer automatically. This preparation creates no data and does not substitute for an independent human.
+
 ### R75
 
 Already present: gated H1 runner, registry/corpus gates, a separate H1 replay verifier, hand-authored path/oracle fixtures, five-fold grouped model selection design, pinned model-asset hashes, and a data-free runner self-check. The fixture and self-check do not validate the English labels or a real model/data run. The pinned ONNX files were hash-audited but the model was not loaded or invoked. The independent verifier has not been exercised against a newly authorized real corpus; it checks saved timing arithmetic and a positive RSS field but cannot reproduce elapsed duration or operating-system RSS. R75 has no registered speed PASS criterion, so it cannot establish the project's 2× efficiency target regardless of H1 outcome.
@@ -57,6 +61,7 @@ After the exact source review and matching attestation, the next permitted actio
 ## Relevant artifacts
 
 - R75 main protocol and current review packet: [`R75_FAUSTUS_RELATION_STRUCTURE_TRANSFER.md`](R75_FAUSTUS_RELATION_STRUCTURE_TRANSFER.md), [`v8 r7 reviewer packet`](R75_CANDIDATE_V8_R7_REVIEW_PACKET.md), [`v8 r7 semantic workbook`](R75_CANDIDATE_V8_R6_REVIEW_WORKBOOK.csv), and [trigger/tag worksheet](R75_CANDIDATE_V8_R7_TRIGGER_TAG_WORKSHEET.csv).
+- Current hash-bound review target: [`v8 r8 packet`](R75_CANDIDATE_V8_R8_REVIEW_PACKET.md), [`candidate registry`](../experiments/faustus_r75/template_registry_candidate_v8_r8.json), [semantic worksheet](R75_CANDIDATE_V8_R8_REVIEW_WORKBOOK.csv), [trigger/tag worksheet](R75_CANDIDATE_V8_R8_TRIGGER_TAG_WORKSHEET.csv), and [preparation audit](../results/r75_v8r8_review_candidate_20261208_r1/README.md).
 - R75 gate audits: [`trigger metadata freeze-gate audit`](R75_TRIGGER_METADATA_FREEZE_GATE_AUDIT_20261207.md), [Amendments 007](R75_PREREGISTRATION_AMENDMENT_007.md) and [008](R75_PREREGISTRATION_AMENDMENT_008.md), plus [`registry audit spec`](R75_TEMPLATE_REGISTRY_AUDIT_SPEC.md).
 - R101 review-bound execution guide: [`R101_TEACHER_DEPTH_PILOT_002_EXECUTION.md`](R101_TEACHER_DEPTH_PILOT_002_EXECUTION.md), [pilot protocol](R101_TEACHER_DEPTH_PILOT_002_PREREGISTRATION.md), and [`R101 mechanics/data boundary design`](R101_PROOF_DEPTH_INPUT_BOUNDARY_H2_H3_DESIGN.md).
 - FOL-NLI remains conditional: [`candidate audit`](FOL_NLI_CLASSICAL_PROVER_CANDIDATE_AUDIT_20261208.md).
