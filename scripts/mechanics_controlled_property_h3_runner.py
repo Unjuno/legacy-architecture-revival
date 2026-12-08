@@ -60,7 +60,7 @@ def run() -> dict:
         extraction_replay = subprocess.run([
             sys.executable, str(ROOT / "scripts/verify_controlled_property_extractions.py"),
             "--worlds", str(eval_path), "--extractions", str(output / "extractions.jsonl"),
-            "--report", str(extraction_replay_path),
+            "--report", str(extraction_replay_path), "--expected-routes", "E,G",
         ], cwd=ROOT, capture_output=True, text=True, check=False)
         prediction_report = json.loads(prediction_replay_path.read_text()) if prediction_replay_path.exists() else {}
         timing_report = json.loads(timing_replay_path.read_text()) if timing_replay_path.exists() else {}

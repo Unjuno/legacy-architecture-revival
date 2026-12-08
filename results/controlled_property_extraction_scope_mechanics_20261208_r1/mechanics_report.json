@@ -1,0 +1,24 @@
+{
+  "cases": {
+    "missing_sampled_c_record_rejected": {
+      "errors": {
+        "missing_graph_records:C": 1
+      },
+      "pass": true
+    },
+    "out_of_scope_c_record_rejected": {
+      "errors": {
+        "extraction_outside_expected_scope": 1
+      },
+      "pass": true
+    },
+    "valid_c_only_on_frozen_five_world_h2_sample": {
+      "pass": true,
+      "reported_scope": 5,
+      "selected_worlds": 5,
+      "status": "PASS"
+    }
+  },
+  "scope": "one synthetic seed-11 development group of 100 small worlds; synthetic gold strings exercise replay scope only; no model or registered run",
+  "status": "PASS_MECHANICS_ONLY"
+}

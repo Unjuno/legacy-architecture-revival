@@ -80,8 +80,11 @@ def build_bundle(
     predictions = write_bytes(root, f"data/{partition}/predictions.jsonl", b"synthetic predictions\n")
     extractions = write_bytes(root, f"data/{partition}/extractions.jsonl", b"synthetic extraction records\n")
     timings = write_bytes(root, f"data/{partition}/timings.jsonl", b"synthetic timings\n")
+    extraction_routes = sorted(set(routes) & {"A", "B", "C", "F", "O"})
     extraction_replay = write_json(root, f"reports/{partition}/extraction_replay.json", {
         "status": "PASS", "worlds_sha256": worlds["sha256"], "extractions_sha256": extractions["sha256"],
+        "expected_routes": routes, "expected_h2_groups": [],
+        "routes": {route: {"mode": "fixture", "scoped_world_count": 1} for route in extraction_routes},
     })
     prediction_replay = write_json(root, f"reports/{partition}/prediction_replay.json", {
         "status": "PASS", "partition": partition, "worlds_path_sha256": worlds["sha256"], "predictions_path_sha256": predictions["sha256"],

@@ -352,6 +352,13 @@ def verify_manifest(manifest_path: Path, repo_root: Path, *, verify_git_tree: bo
         errors.append("extraction_replay_not_pass")
     if extraction.get("worlds_sha256") != artifact_hashes.get("worlds") or extraction.get("extractions_sha256") != artifact_hashes.get("extractions"):
         errors.append("extraction_replay_hash_mismatch")
+    expected_extraction_routes = sorted(set(route_list) & {"A", "B", "C", "F", "O"})
+    if extraction.get("expected_routes") != route_list:
+        errors.append("extraction_replay_route_mismatch")
+    if extraction.get("expected_h2_groups", []) != sorted(normalized_groups):
+        errors.append("extraction_replay_h2_group_mismatch")
+    if sorted(extraction.get("routes", {}).keys()) != expected_extraction_routes:
+        errors.append("extraction_replay_scoped_route_inventory_mismatch")
 
     timing = report_values.get("timing_replay", {})
     if timing.get("status") != "PASS":

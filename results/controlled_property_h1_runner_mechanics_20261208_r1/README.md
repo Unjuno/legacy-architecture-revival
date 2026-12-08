@@ -30,7 +30,8 @@ python scripts/verify_controlled_property_predictions.py \
 python scripts/verify_controlled_property_extractions.py \
   --worlds results/controlled_property_h1_runner_mechanics_20261208_r1/dev.jsonl \
   --extractions /tmp/legacy-ar-h1-reproduction/extractions.jsonl \
-  --report /tmp/legacy-ar-h1-reproduction/extraction_replay.json
+  --report /tmp/legacy-ar-h1-reproduction/extraction_replay.json \
+  --expected-routes A,B
 python scripts/verify_controlled_property_timings.py \
   --worlds results/controlled_property_h1_runner_mechanics_20261208_r1/dev.jsonl \
   --predictions /tmp/legacy-ar-h1-reproduction/predictions.jsonl \
