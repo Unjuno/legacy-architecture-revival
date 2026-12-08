@@ -1,0 +1,47 @@
+{
+  "data_boundary": {
+    "H1": "NOT_RUN",
+    "H2": "NOT_RUN",
+    "H3": "NOT_RUN",
+    "babi_archive_read": false,
+    "confirmation_dataset_generated": false,
+    "registered_train_or_development_dataset_generated": false
+  },
+  "negative_fixture_count": 7,
+  "negative_fixtures": [
+    {"expected_error": "surface_annotation_mismatch", "mutation": "relation", "rejected": true},
+    {"expected_error": "unknown_answer_symbol", "mutation": "answer", "rejected": true},
+    {"expected_error": "proof_not_exact_ordered_path", "mutation": "support_id", "rejected": true},
+    {"expected_error": "wrong_partition_template", "mutation": "partition", "rejected": true},
+    {"expected_error": "wrong_development_template", "mutation": "template_family", "rejected": true},
+    {"expected_error": "world_id_mismatch", "mutation": "world_id", "rejected": true},
+    {"expected_error": "entity_category_cell_leak", "mutation": "composition_cell", "rejected": true}
+  ],
+  "next_gates": [
+    "freeze and commit generator/auditor/mechanics runner",
+    "download and verify pinned model files; data-free load and inference profile",
+    "re-estimate dataset counts and full-cycle CPU/disk budget before registered train/dev generation"
+  ],
+  "positive": {
+    "cross_seed_partition_scale_cells": "audit passed",
+    "facts": 480,
+    "queries": 320,
+    "same_key_byte_reproducibility": true,
+    "worlds": 8
+  },
+  "resources": {
+    "child_peak_rss_kib": 25552,
+    "child_system_cpu_seconds": 0.357776,
+    "child_user_cpu_seconds": 4.962368,
+    "model_weights_downloaded_or_loaded": false,
+    "numpy": "2.3.5",
+    "parent_cpu_seconds": 0.199712,
+    "parent_wall_seconds": 1.509116,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "torch_used": false
+  },
+  "scope": "tiny temporary train/development mechanics fixtures only; no registered train/dev/confirmation dataset generated",
+  "status": "PASS_MECHANICS_ONLY",
+  "study_id": "controlled_property_inheritance_001"
+}

@@ -195,9 +195,8 @@ def main() -> int:
             "H3": "NOT_RUN",
         },
         "next_gates": [
-            "freeze and commit generator/auditor/mechanics runner",
             "download and verify pinned model files; data-free load and inference profile",
-            "re-estimate dataset counts and full-cycle CPU/disk budget before registered train/dev generation",
+            "freeze fit/scorer and re-estimate full-cycle CPU/disk budget before registered train/dev generation",
         ],
     }
     print(json.dumps(report, indent=2, sort_keys=True))

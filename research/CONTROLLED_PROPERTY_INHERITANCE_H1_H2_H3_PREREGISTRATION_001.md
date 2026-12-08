@@ -1,6 +1,6 @@
 # Controlled property-inheritance study: H1, H2, H3 preregistration 001
 
-Registered 2026-12-08 after the Task 15 source-lineage audit. This is a **project-authored synthetic task inspired by the paper's Basic Deduction semantics**, not a reproduction of the bAbI v1.2 archive or of the historical bAbI generator. It must not be described as natural-language benchmark evidence. No examples have yet been generated or scored.
+Registered 2026-12-08 after the Task 15 source-lineage audit. This is a **project-authored synthetic task inspired by the paper's Basic Deduction semantics**, not a reproduction of the bAbI v1.2 archive or of the historical bAbI generator. It must not be described as natural-language benchmark evidence. No registered dataset examples have yet been generated or scored; a later mechanics-only attempt used tiny temporary fixtures.
 
 ## Research question and hypotheses
 

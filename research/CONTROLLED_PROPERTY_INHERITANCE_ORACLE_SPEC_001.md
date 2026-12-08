@@ -31,4 +31,4 @@ The verifier writes aggregate errors only and must include negative fixtures tha
 
 ## Current state
 
-The initial generator, independent auditor, and temporary mechanics runner are now implemented but not yet frozen, committed, or executed. Model local-file hash verification and CPU load/budget profiling remain open. Overall objective remains ACTIVE / NOT COMPLETE.
+The generator, independent auditor, and temporary mechanics runner were frozen and committed at `e130f44`. Mechanics attempt 001 passed eight temporary worlds and seven negative fixtures; see the [attempt archive](../results/controlled_property_inheritance_mechanics_20261208_attempt001/README.md). No registered dataset examples or model evaluations exist. Model local-file hash verification and CPU load/budget profiling remain open. Overall objective remains ACTIVE / NOT COMPLETE.
