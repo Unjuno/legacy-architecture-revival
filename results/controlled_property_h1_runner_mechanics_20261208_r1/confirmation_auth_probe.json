@@ -1,0 +1,6 @@
+{
+  "exit_code": 1,
+  "stderr": "Traceback (most recent call last):\n  File \"/workspace/legacy-architecture-revival/scripts/run_controlled_property_h1.py\", line 496, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/workspace/legacy-architecture-revival/scripts/run_controlled_property_h1.py\", line 382, in main\n    dev_path = args.development_manifest.resolve(strict=True)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1240, in resolve\n    s = self._flavour.realpath(self, strict=strict)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen posixpath>\", line 424, in realpath\n  File \"<frozen posixpath>\", line 468, in _joinrealpath\nFileNotFoundError: [Errno 2] No such file or directory: '/missing'\n",
+  "worlds_path": "/definitely/not/opened/confirmation.jsonl",
+  "interpretation": "Runner stopped resolving the missing development manifest before attempting to open the confirmation worlds path."
+}
