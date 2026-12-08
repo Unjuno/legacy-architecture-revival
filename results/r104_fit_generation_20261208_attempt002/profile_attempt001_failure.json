@@ -1,0 +1,6 @@
+{
+  "status": "PROFILE_REPORT_WRITE_FAILED",
+  "failure": "The independent verifier completed, but the profiling wrapper tried to relativize a relative output path against the repository root and raised ValueError before writing resource_profile.json.",
+  "audit_stdout_preserved": "independent_audit_resource_replay.json",
+  "retry": "Profile wrapper now resolves input and output paths before use; rerun as a distinct profile attempt."
+}
