@@ -482,7 +482,7 @@ def main() -> int:
                     "process_cpu_ns": time.process_time_ns() - warm_cpu_start,
                     "prediction_rows_discarded": len(a_predictions) + len(b_predictions),
                     "extraction_rows_discarded": len(a_extractions) + len(b_extractions),
-                    "timing_groups_discarded": len(a_timing) + len(b_timing),
+                    "timing_group_count_discarded": len(a_timing) + len(b_timing),
                 }
         for world in seed_eval:
             pred, ext, timing = evaluate_a(world, parser_a)
