@@ -1,0 +1,276 @@
+{
+  "combined_by_kind": {
+    "premise": {
+      "all_components_exact": {
+        "count": 648,
+        "rate": 0.4835820895522388
+      },
+      "all_components_simple_lemma": {
+        "count": 703,
+        "rate": 0.5246268656716417
+      },
+      "any_component_exact": {
+        "count": 994,
+        "rate": 0.7417910447761195
+      },
+      "any_component_simple_lemma": {
+        "count": 1008,
+        "rate": 0.7522388059701492
+      },
+      "predicate_row_occurrences": 1340
+    },
+    "qe": {
+      "all_components_exact": {
+        "count": 320,
+        "rate": 0.6118546845124283
+      },
+      "all_components_simple_lemma": {
+        "count": 330,
+        "rate": 0.6309751434034416
+      },
+      "any_component_exact": {
+        "count": 459,
+        "rate": 0.8776290630975143
+      },
+      "any_component_simple_lemma": {
+        "count": 462,
+        "rate": 0.8833652007648184
+      },
+      "predicate_row_occurrences": 523
+    }
+  },
+  "fit_rows": 583,
+  "groups": {
+    "ALARM": {
+      "premise": {
+        "all_components_exact": {
+          "count": 33,
+          "rate": 0.34375
+        },
+        "all_components_simple_lemma": {
+          "count": 33,
+          "rate": 0.34375
+        },
+        "any_component_exact": {
+          "count": 33,
+          "rate": 0.34375
+        },
+        "any_component_simple_lemma": {
+          "count": 33,
+          "rate": 0.34375
+        },
+        "predicate_row_occurrences": 96
+      },
+      "qe": {
+        "all_components_exact": {
+          "count": 23,
+          "rate": 0.45098039215686275
+        },
+        "all_components_simple_lemma": {
+          "count": 23,
+          "rate": 0.45098039215686275
+        },
+        "any_component_exact": {
+          "count": 23,
+          "rate": 0.45098039215686275
+        },
+        "any_component_simple_lemma": {
+          "count": 23,
+          "rate": 0.45098039215686275
+        },
+        "predicate_row_occurrences": 51
+      }
+    },
+    "ASIA": {
+      "premise": {
+        "all_components_exact": {
+          "count": 19,
+          "rate": 0.4523809523809524
+        },
+        "all_components_simple_lemma": {
+          "count": 21,
+          "rate": 0.5
+        },
+        "any_component_exact": {
+          "count": 22,
+          "rate": 0.5238095238095238
+        },
+        "any_component_simple_lemma": {
+          "count": 23,
+          "rate": 0.5476190476190477
+        },
+        "predicate_row_occurrences": 42
+      },
+      "qe": {
+        "all_components_exact": {
+          "count": 11,
+          "rate": 0.4782608695652174
+        },
+        "all_components_simple_lemma": {
+          "count": 12,
+          "rate": 0.5217391304347826
+        },
+        "any_component_exact": {
+          "count": 16,
+          "rate": 0.6956521739130435
+        },
+        "any_component_simple_lemma": {
+          "count": 17,
+          "rate": 0.7391304347826086
+        },
+        "predicate_row_occurrences": 23
+      }
+    },
+    "CHILD": {
+      "premise": {
+        "all_components_exact": {
+          "count": 132,
+          "rate": 0.6984126984126984
+        },
+        "all_components_simple_lemma": {
+          "count": 133,
+          "rate": 0.7037037037037037
+        },
+        "any_component_exact": {
+          "count": 162,
+          "rate": 0.8571428571428571
+        },
+        "any_component_simple_lemma": {
+          "count": 170,
+          "rate": 0.8994708994708994
+        },
+        "predicate_row_occurrences": 189
+      },
+      "qe": {
+        "all_components_exact": {
+          "count": 58,
+          "rate": 0.5225225225225225
+        },
+        "all_components_simple_lemma": {
+          "count": 59,
+          "rate": 0.5315315315315315
+        },
+        "any_component_exact": {
+          "count": 103,
+          "rate": 0.9279279279279279
+        },
+        "any_component_simple_lemma": {
+          "count": 104,
+          "rate": 0.9369369369369369
+        },
+        "predicate_row_occurrences": 111
+      }
+    },
+    "INSURANCE": {
+      "premise": {
+        "all_components_exact": {
+          "count": 438,
+          "rate": 0.4492307692307692
+        },
+        "all_components_simple_lemma": {
+          "count": 490,
+          "rate": 0.5025641025641026
+        },
+        "any_component_exact": {
+          "count": 739,
+          "rate": 0.757948717948718
+        },
+        "any_component_simple_lemma": {
+          "count": 744,
+          "rate": 0.7630769230769231
+        },
+        "predicate_row_occurrences": 975
+      },
+      "qe": {
+        "all_components_exact": {
+          "count": 191,
+          "rate": 0.6518771331058021
+        },
+        "all_components_simple_lemma": {
+          "count": 199,
+          "rate": 0.6791808873720137
+        },
+        "any_component_exact": {
+          "count": 272,
+          "rate": 0.9283276450511946
+        },
+        "any_component_simple_lemma": {
+          "count": 273,
+          "rate": 0.931740614334471
+        },
+        "predicate_row_occurrences": 293
+      }
+    },
+    "MUNIN": {
+      "premise": {
+        "all_components_exact": {
+          "count": 26,
+          "rate": 0.6842105263157895
+        },
+        "all_components_simple_lemma": {
+          "count": 26,
+          "rate": 0.6842105263157895
+        },
+        "any_component_exact": {
+          "count": 38,
+          "rate": 1.0
+        },
+        "any_component_simple_lemma": {
+          "count": 38,
+          "rate": 1.0
+        },
+        "predicate_row_occurrences": 38
+      },
+      "qe": {
+        "all_components_exact": {
+          "count": 37,
+          "rate": 0.8222222222222222
+        },
+        "all_components_simple_lemma": {
+          "count": 37,
+          "rate": 0.8222222222222222
+        },
+        "any_component_exact": {
+          "count": 45,
+          "rate": 1.0
+        },
+        "any_component_simple_lemma": {
+          "count": 45,
+          "rate": 1.0
+        },
+        "predicate_row_occurrences": 45
+      }
+    }
+  },
+  "limits": [
+    "Token co-occurrence is not semantic alignment or proof that a model can canonicalize a symbol.",
+    "No development, confirmation, test, model, or prediction files were opened.",
+    "No data-dependent model or threshold choice is authorized by this descriptive fit-only audit."
+  ],
+  "normalization": "Split target predicate atoms on underscores; compare component tokens to paired input; simple plural/-ing heuristic reported separately; exclude reserved evidence/query wrappers; unique predicate symbols per row.",
+  "predicate_pattern": "(?<![A-Za-z0-9_])([a-z][A-Za-z0-9_]*)\\s*\\(",
+  "source_path": "/workspace/legacy-architecture-revival/results/r80_quite_h1_schema_archive_20261206_r2/train.jsonl",
+  "source_sha256": "c5e57edb750d9103b89753e08c495d35beec595643afb289b39b4ceba9a88f9d",
+  "status": "FIT_ONLY_DESCRIPTIVE",
+  "target_shape_by_kind": {
+    "premise": {
+      "conditional_rows": 405,
+      "max_clauses_per_target": 6,
+      "max_target_chars": 338,
+      "multi_clause_rows": 291,
+      "negation_rows": 74,
+      "rows": 430
+    },
+    "qe": {
+      "conditional_rows": 0,
+      "max_clauses_per_target": 0,
+      "max_evidence_facts": 6,
+      "max_target_chars": 327,
+      "multi_clause_rows": 0,
+      "negation_rows": 75,
+      "qe_rows_with_one_query": 153,
+      "rows": 153,
+      "total_evidence_facts": 391
+    }
+  }
+}
