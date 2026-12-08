@@ -47,3 +47,7 @@ Executed with Python 3.12.14 on x86_64; this is a deterministic file parsing/com
 ## Next step
 
 Find an authoritative QUITE source-to-subnetwork map or construction artifact. Then reproduce ALARM fit QEs from the licensed source asset with a preregistered numeric tolerance and only after the mapping is confirmed. Keep the four parameter differences visible; do not silently patch targets.
+
+### Addendum: source-version qualification (2026-12-08)
+
+The earlier sentence calling a target-side decimal transcription error “likely” is stronger than current source attribution supports. The paired QUITE sentence and target visibly disagree, but historical ALARM sources document multiple same-structure parameterizations and the exact QUITE version is unknown. BNMA's 0.05 value agrees with the text, yet does not prove it was the source used. Treat this as a fit annotation inconsistency with unresolved cause; the original observed values and comparison remain unchanged. See the [variant screen](../r80_alarm_parameterization_variant_screen_20261208_attempt001/README.md).
