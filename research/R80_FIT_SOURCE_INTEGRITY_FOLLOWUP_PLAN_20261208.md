@@ -41,3 +41,14 @@ The full upstream answer-generation procedure has not yet been established. The 
 - [Typed IR attempt 003](../results/r80_fit_ast_ir_roundtrip_20261208_attempt003/README.md): source/compiled parity does not imply gold-label parity.
 
 No new fitting should consume the affected examples until this plan is completed or the protocol explicitly identifies clean rows with a source-validated rule. Overall research goal remains ACTIVE / NOT COMPLETE.
+
+## Source-code audit update (2026-12-08)
+
+Pinned repository inspection resolves the evaluation tolerance but not label generation:
+
+- The upstream `NumericEvaluator` uses `math.isclose(pred, target, rel_tol=1e-4)` (Python default `abs_tol=0.0`). Its metric distinguishes valid wrong numeric outputs from invalid/error outputs. See [source audit artifact](../results/r80_fit_metric_audit_20261208_attempt001/README.md) and pinned source URLs in that artifact.
+- The pinned dataset loader aligns the saved target block and copies the JSON answer; the inspected repository does not implement the process that generated the stored JSON answers. `query_numeric_problog` describes downstream evaluation and maps exceptions to -1, but does not define source JSON answer generation or a `query(Goal,true)` normalization.
+- Re-scoring saved fit outputs under the exact upstream metric gives 126/147 numeric accuracy, 5 wrong numeric outputs, 16 numeric-answer error outputs, and 6/6 negative invalid-answer cases detected. The `person`→`child` fit probe remains post hoc; no official repository code establishes this normalization as canonical.
+- The relative tolerance rejects gold zero versus any nonzero prediction, including INSURANCE QE18 (absolute difference approximately 1e-6). The earlier absolute-tolerance match count should not be used as an official score.
+
+The remaining plan step is to identify the external answer-generation source or declare it unavailable, then use the upstream evaluator metric for any benchmark-level score and keep exact target/source integrity as a separate criterion. The local adapter must remain labeled as an interpretation until an authoritative convention is found.
