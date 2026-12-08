@@ -62,7 +62,7 @@ def skip_json_value(line, pos):
     return pos
 
 
-def read_top_level_metadata(line):
+def read_top_level_metadata(line, include_sentences=False):
     pos = skip_space(line, 0)
     if pos >= len(line) or line[pos] != "{":
         raise ValueError("record must be a JSON object")
@@ -107,7 +107,7 @@ def read_top_level_metadata(line):
         raise ValueError("sentences must be a list of token lists")
     if any(not isinstance(token, str) for sentence in sentences for token in sentence):
         raise ValueError("sentence tokens must be strings")
-    return {
+    metadata = {
         "doc_key": result["doc_key"],
         "split": result["split"],
         "source_url": result["source_url"],
@@ -115,6 +115,9 @@ def read_top_level_metadata(line):
         "token_count": sum(map(len, sentences)),
         "max_sentence_tokens": max(map(len, sentences), default=0),
     }
+    if include_sentences:
+        metadata["sentences"] = sentences
+    return metadata
 
 
 def audit(archive_path):
