@@ -1,4 +1,7 @@
 {
+  "alarm_anomaly_probe_runner": "experiments/r80_typed_records/probe_alarm_known_anomaly_effect.py",
+  "alarm_anomaly_probe_runner_sha256": "ea1c5ce9185d2af37fb6b954ca0144970ffdfdc134b301a5e301dd468ef7a909",
+  "alarm_anomaly_probe_sha256": "d1c56b3f4355172611633b797bdc1867312dfc2e736c154c2de18fbc85902032",
   "attempt": 2,
   "counterfactual_runner": "probes/probe_runner.py",
   "counterfactual_runner_sha256": "7b5284530f8eeee79c54ce57dcc32df282f3a8fe25052c8eb64cec0c34f6eefb",

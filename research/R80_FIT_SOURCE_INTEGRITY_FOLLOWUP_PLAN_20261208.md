@@ -1,0 +1,43 @@
+# R80 fit source integrity follow-up plan (2026-12-08)
+
+Status: **PLAN ONLY / NOT RUN**. No new data/model fit or held-out access is authorized by this plan.
+
+## Scope
+
+Explain and resolve R80 fit-only disagreements between generated ProbLog targets and the pinned QUITE source JSON answers before any fresh supervised run uses those rows. Keep three claims separate: target/IR compilation parity, reproduction of official fit labels, and semantic correctness of natural-language-to-target mapping.
+
+## Hypothesis H
+
+A subset of R80 fit answer mismatches is caused by deterministic serialization/identifier alignment errors in the constructed training targets (including entity placeholder mismatch), while the remaining finite numeric discrepancies may arise from source-answer precision or a different source execution convention. These are separate mechanisms; the hypothesis does not assert that either explains historical architecture failures.
+
+## Minimum test T
+
+1. Freeze pinned source commit and per-file hashes for all fit JSON and ProbLog premise/QE files; independently reproduce the train-row alignment and exact block extraction.
+2. Retrieve/document the upstream answer-generation or scoring convention, including entity placeholder normalization and numeric precision. If no authoritative convention exists, mark it unresolved rather than guessing.
+3. Replay all fit QEs in (a) raw source target form, (b) only source-documented deterministic normalization, and (c) compiled IR route. Keep route outputs separate.
+4. Report exact-status counts, all numerical deltas, per-subnetwork mismatch clusters, and source hashes. Use no dev/confirmation/test data. Any post-hoc repairs stay diagnostic and cannot become a pass criterion.
+
+## Decision D
+
+- `PASS_SOURCE_CONVENTION`: every fit row's execution status and numeric answer is reproduced under the documented deterministic convention, using a tolerance justified and frozen from the upstream answer serialization before computing results.
+- `FAIL_SOURCE_CONVENTION`: one or more source-hashed rows still disagree, a target cannot be aligned deterministically, or the source convention makes the task unidentifiable. Preserve mismatches and exclude the affected corpus from supervised learning until resolved by a preregistered data policy.
+- `UNCERTAIN`: answer-generation or normalization documentation is unavailable, making the tolerance/adapter choice ambiguous. Do not train/evaluate on the affected rows as if they were clean labels.
+
+## Counter-hypotheses C
+
+- The official JSON labels were produced by a different ProbLog/backend version or by a full network/context not represented in the R80 subnetwork archive.
+- The JSON answers are rounded or thresholded under a different precision rule.
+- The present solver's semantics or benchmark-specific query adapter are wrong despite pairwise original/compiled parity.
+- The entity substitution probe is an accidental fit to observed labels rather than the intended mapping.
+
+## Uncertainty U
+
+The full upstream answer-generation procedure has not yet been established. The observed CHILD `person`/`child` mismatch is direct source evidence, but the successful substitution probe was chosen after inspecting the errors. Four other numeric discrepancies remain; the ALARM QE 2 delta is not changed by substituting the known ALARM premise 17 value. The 1e-6 comparison tolerance used so far is exploratory and was not preregistered.
+
+## Evidence already available
+
+- [Fit-answer audit attempt 002](../results/r80_fit_gold_answer_audit_20261208_attempt002/README.md): 153 QEs, 20 source-answer discrepancies; fit-only.
+- [R80 fit target source anomaly audit](../results/r80_fit_label_anomaly_20261208_attempt001/README.md): one ALARM narrative/target discrepancy; it does not explain QE 2 under the recorded one-row intervention.
+- [Typed IR attempt 003](../results/r80_fit_ast_ir_roundtrip_20261208_attempt003/README.md): source/compiled parity does not imply gold-label parity.
+
+No new fitting should consume the affected examples until this plan is completed or the protocol explicitly identifies clean rows with a source-validated rule. Overall research goal remains ACTIVE / NOT COMPLETE.

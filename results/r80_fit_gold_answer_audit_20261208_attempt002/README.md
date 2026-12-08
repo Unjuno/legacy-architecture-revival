@@ -26,3 +26,5 @@ PYTHONPATH=/tmp/lav-problog-2.3.0 python experiments/r80_typed_records/probe_chi
 ```
 
 Attempt001 is preserved, along with the exact runner snapshots used there.
+
+A separate one-row post-hoc intervention changed the known ALARM premise 17 `pressure(zero)` weight from 0.5 to 0.05 and left the ALARM/alarm0 QE 2 posterior unchanged at 0.246688832 (official answer 0.2486338). This particular known text/target discrepancy therefore does not explain that query's difference in this route. See `probes/alarm_known_anomaly_effect.json`; it is a single exploratory check, not a broad causal analysis.
