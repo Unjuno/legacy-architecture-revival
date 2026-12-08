@@ -1,0 +1,23 @@
+{
+  "answer_label_counts": {
+    "cat": 290,
+    "mouse": 252,
+    "sheep": 242,
+    "wolf": 216
+  },
+  "archive_sha256": "0364ebde659f14d11bc21744516c5ec49d3d06cb692733f66680771244998898",
+  "diagnostic_counts": {
+    "answer_matches_chain_after_singular_plural_normalization": 1000,
+    "support_ids_match_semantic_chain": 1000
+  },
+  "interpretation": "Exploratory analysis on the already opened train member only. It does not change the preregistered FAIL_SOURCE_ALIGNMENT, repair the frozen parser, or authorize test access.",
+  "member_sha256": "e856ebfdcce4dd7d617c1d10f985e96a0850c0ca18e9a19a017cb710d135ed3d",
+  "model_or_checkpoint_loaded": false,
+  "query_count": 1000,
+  "raw_example_content_written": false,
+  "status": "POSTHOC_TRAIN_ONLY_DIAGNOSTIC_NOT_A_GATE_RESULT",
+  "stories_with_bijective_four_class_mapping": 13,
+  "stories_with_four_actor_mappings": 250,
+  "story_count": 250,
+  "test_or_nontrain_members_read": false
+}
