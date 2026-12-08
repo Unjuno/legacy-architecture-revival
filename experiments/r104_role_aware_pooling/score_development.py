@@ -306,8 +306,8 @@ def main():
   metric_start=time.perf_counter()
   metrics,parser_counts,cluster_correct,cluster_query_accuracy,cluster_direction=score_rows(dev,predictions,rule_patterns,query_patterns)
   oracle,oracle_clusters,oracle_parser=oracle_predictions(dev,rule_patterns,query_patterns)
-  metrics['O']={'gold':{'relation_accuracy':1.0,'direction_accuracy':1.0,'edge_exact_accuracy':1.0,'joint_edge_macro_f1':1.0,'invalid_prediction_rate':0.0,'invalid_prediction_rate':0.0,'answer_accuracy':float(np.mean(oracle_clusters)),'exact_query_pair_accuracy':float(np.mean([float(all(o['answers']==[q['answer']=='TRUE' for q in row['queries']])) for o,row in zip(oracle,dev)])),'answer_count':2*len(dev),'cluster_accuracy':oracle_clusters,'query_pair_correct':[float(all(o['answers']==[q['answer']=='TRUE' for q in row['queries']])) for o,row in zip(oracle,dev)]}}
-  cluster_correct['O']={'gold':[float(all(o['answers']==[q['answer']=='TRUE' for q in row['queries']])) for o,row in zip(oracle,dev)]}
+  metrics['O']={'gold':{'relation_accuracy':1.0,'direction_accuracy':1.0,'edge_exact_accuracy':1.0,'joint_edge_macro_f1':1.0,'invalid_prediction_rate':0.0,'answer_accuracy':float(np.mean(oracle_clusters)),'exact_query_pair_accuracy':float(np.mean([float(all(a==g for a,g in zip(o['answers'],[q['answer']=='TRUE' for q in row['queries']]))) for o,row in zip(oracle,dev)])),'answer_count':2*len(dev),'cluster_accuracy':oracle_clusters,'query_pair_correct':[float(all(a==g for a,g in zip(o['answers'],[q['answer']=='TRUE' for q in row['queries']]))) for o,row in zip(oracle,dev)]}}
+  cluster_correct['O']={'gold':[float(all(a==g for a,g in zip(o['answers'],[q['answer']=='TRUE' for q in row['queries']]))) for o,row in zip(oracle,dev)]}
   cluster_query_accuracy['O']={'gold':oracle_clusters}
   cluster_direction['O']={'gold':[1.0]*len(dev)}
   a_cl=np.asarray(cluster_correct['A']['deterministic']);f_cl=np.asarray([cluster_correct['F'][str(s)] for s in SEEDS]);bm_cl=np.asarray([cluster_correct['B_mean'][str(s)] for s in SEEDS]);bp_cl=np.asarray([cluster_correct['B_pair'][str(s)] for s in SEEDS]);o_cl=np.asarray(oracle_clusters)
