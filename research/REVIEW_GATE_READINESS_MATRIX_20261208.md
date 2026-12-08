@@ -31,7 +31,7 @@ After independent reviews, work still remains in this order: make an additive re
 
 ### R101
 
-Already present: exact-source freeze/attestation guard, fresh input builder, independent input/label audits, separately implemented labeler, depth-1–4 teacher, fit/score/replay code, fixed-point mechanics checks, and a five-run same-host microprofile. The profile is budget evidence, not model adequacy or performance evidence.
+Already present: exact-source freeze/attestation guard, fresh input builder, independent input/label audits, separately implemented labeler, depth-1–4 teacher, fit/score/replay code, fixed-point mechanics checks, and a five-run same-host microprofile. The profile is budget evidence, not model adequacy or performance evidence. A reviewer-facing checklist now enumerates the exact 28-file freeze inventory and source-only review questions: [R101 pilot 002 source-review packet](R101_TEACHER_DEPTH_PILOT_002_SOURCE_REVIEW_PACKET.md). No review attestation is present as of this reassessment; the generation gate remains closed.
 
 After the exact source review and matching attestation, the next permitted action is limited to the registered fresh fit/development pilot: input generation → independent input audit → label generation → independent label audit → three program-specific teacher fits/seeds → one-shot development/table-probe scoring → independent replay. There is no confirmation split in this teacher pilot. A `PASS_ADEQUACY` would authorize drafting a separate H2/H3 preregistration; it would not constitute H2/H3 evidence or authorize deeper/final confirmation.
 
