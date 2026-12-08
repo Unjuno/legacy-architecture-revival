@@ -143,6 +143,10 @@ def audit_protocol_shape(record: Mapping) -> dict:
         raise ValueError("R107 requires 16 candidate targets")
     if record["cluster_root_seed"] not in SPLIT_SEEDS[record["split"]] or record["graph_index"] not in range(25):
         raise ValueError("seed/index outside the frozen draft split ranges")
+    cluster_ordinal = record["cluster_root_seed"] - min(SPLIT_SEEDS[record["split"]])
+    expected_density = "sparse" if (record["graph_index"] + cluster_ordinal) % 2 == 0 else "dense"
+    if record["density"] != expected_density:
+        raise ValueError("density does not match the unique graph-ID allocation rule")
     wanted_facts = {"sparse": 160, "dense": 640}[record["density"]]
     if len(record["primitive_facts"]) != wanted_facts:
         raise ValueError("primitive-fact count does not match density")

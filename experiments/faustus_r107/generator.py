@@ -46,6 +46,17 @@ WITNESS_PAIRINGS = (
 )
 MARKER_ORIGINS = tuple((f"m{i:02d}", i) for i in range(12))
 TARGET_ROLE_NODES = CANDIDATE_TARGETS
+SPLIT_SEED_START = {"fit": 107011, "dev": 107101, "confirm": 107201}
+
+
+def density_for_id(split: str, root_seed: int, graph_index: int) -> str:
+    """Balanced, ID-unique density allocation for each 20×25 split design."""
+    if split not in SPLIT_SEED_START or not SPLIT_SEED_START[split] <= root_seed < SPLIT_SEED_START[split] + 20:
+        raise ValueError("seed outside frozen split cluster range")
+    if isinstance(graph_index, bool) or not isinstance(graph_index, int) or not 0 <= graph_index < 25:
+        raise ValueError("graph_index must be in 0..24")
+    cluster_ordinal = root_seed - SPLIT_SEED_START[split]
+    return "sparse" if (graph_index + cluster_ordinal) % 2 == 0 else "dense"
 
 
 @dataclass(frozen=True)
@@ -144,6 +155,8 @@ def generate_record(density: str, split: str, root_seed: int, graph_index: int) 
     """
     if density not in NOISE_FACTS_PER_DENSITY:
         raise ValueError("density must be sparse or dense")
+    if density != density_for_id(split, root_seed, graph_index):
+        raise ValueError("density does not match the unique graph-ID allocation rule")
     target_fact_count = NOISE_FACTS_PER_DENSITY[density]
     streams = {
         name: SHA256CounterStream(split, root_seed, graph_index, name)
