@@ -26,7 +26,7 @@ The source assignment is public-held-out rather than sealed. The fit-only predic
 
 The wire format is line-oriented ASCII key/value text with an explicit record tag, fixed field order, lowercase canonical booleans, and percent-escaped UTF-8 only for values that are not canonical identifiers. The grammar must be implemented with a strict parser that rejects unknown, duplicate, missing, malformed, or out-of-order fields. No free-form Prolog fragments are allowed.
 
-Illustrative records (not yet a frozen grammar):
+Illustrative records (not yet a frozen grammar; field spellings are still under review):
 
 ```text
 type:rule; p:0.01; head:visits_asia=true; body:none
@@ -34,6 +34,8 @@ type:rule; p:0.80; head:tuberculosis=true; body:visits_asia=true
 type:ad; body:none; outcomes:vertical_motion=strong_up@0.25,vertical_motion=weak_up@0.25,vertical_motion=neutral@0.25,vertical_motion=down@0.25
 type:qe; evidence:visits_asia=true,tuberculosis=true; query:lung_cancer=true
 ```
+
+The examples above intentionally expose an unresolved semantic issue: ProbLog's negated atom is not always equivalent to a named `false` outcome (especially for multi-valued variables). A final grammar must distinguish Boolean complement from a negative literal querying the absence of one categorical outcome. It must also preserve the original QUITE QE interpretation of evidence/query expressions. Do not implement this by normalizing all negation to `false` until equivalence fixtures pass against the pinned solver.
 
 Semantic requirements before freezing:
 
