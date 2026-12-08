@@ -1,0 +1,49 @@
+{
+  "environment": {
+    "device": "cpu",
+    "peak_rss_kib": 770912,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "precision": "float32",
+    "python": "3.12.14",
+    "threads": 1,
+    "torch": "2.6.0+cpu"
+  },
+  "expected_h2_groups": [
+    "11:development"
+  ],
+  "generation_error_count": 0,
+  "input_hashes": {
+    "worlds": "c4300e4d5c1c7bfd4dd0df204b996c1aba594d3f039431a1480d8469fd383e05"
+  },
+  "model": {
+    "model_id": "google/flan-t5-small",
+    "revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+    "weight_sha256": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749"
+  },
+  "output_hashes": {
+    "extractions.jsonl": "abcdf29b1df164299b12568c6586bf869d13cd17b4a01aeca1b794b9a0314848",
+    "predictions.jsonl": "d70707eace45cfc83f962b69d8503527731d6fbf5c8e315c00fbd76480a57ef1",
+    "timing_records.jsonl": "a0815551475d2bdfe14da42b6a30720b649809ba8f398b04b9fbaaf2233c0077"
+  },
+  "partition": "development",
+  "processing_errors": [],
+  "prompt_sha256": {
+    "C": "07a362642e012ca7a3b00225f5b7a649215073bb527c1fafc90264d012a706e2",
+    "D": "27c5a6ac50c4b1e82204c534249e035a9666a8785565816459867e422605aca9"
+  },
+  "routes": [
+    "C",
+    "D"
+  ],
+  "scope": "H2 C/D only on the preregistered five-world 16-entity sample; no quality, speed, or H2 adjudication",
+  "selected_world_ids": [
+    "s11_development_n16_w000006",
+    "s11_development_n16_w000042",
+    "s11_development_n16_w000051",
+    "s11_development_n16_w000061",
+    "s11_development_n16_w000076"
+  ],
+  "selection_count_per_group": 5,
+  "status": "PASS_MECHANICS_ONLY",
+  "study_id": "controlled_property_inheritance_001"
+}

@@ -1,0 +1,7 @@
+{
+  "attempt": "001",
+  "status": "FAIL_BEFORE_DATA_OR_MODEL",
+  "command": "python scripts/mechanics_controlled_property_h2_runner.py --archive-dir results/controlled_property_h2_runner_mechanics_20261208_r1",
+  "error": "ModuleNotFoundError: No module named scripts",
+  "stage": "fixture launcher import; before world generation and model load"
+}

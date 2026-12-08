@@ -1,0 +1,392 @@
+{
+  "bootstrap_status": "NOT_COMPUTED; use preregistered paired seed/world bootstrap in independent adjudicator",
+  "errors": {},
+  "expected_routes": [
+    "C",
+    "D"
+  ],
+  "partition": "development",
+  "per_world": [
+    {
+      "answers": 1,
+      "cell": "1",
+      "elapsed_cpu_ns": 1022458363,
+      "elapsed_wall_ns": 1049554529,
+      "partition": "development",
+      "route": "C",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000006"
+    },
+    {
+      "answers": 16,
+      "cell": "16",
+      "elapsed_cpu_ns": 1022453185,
+      "elapsed_wall_ns": 1049553196,
+      "partition": "development",
+      "route": "C",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000006"
+    },
+    {
+      "answers": 4,
+      "cell": "4",
+      "elapsed_cpu_ns": 1022452695,
+      "elapsed_wall_ns": 1049551705,
+      "partition": "development",
+      "route": "C",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000006"
+    },
+    {
+      "answers": 1,
+      "cell": "1",
+      "elapsed_cpu_ns": 275639074,
+      "elapsed_wall_ns": 275643678,
+      "partition": "development",
+      "route": "D",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000006"
+    },
+    {
+      "answers": 16,
+      "cell": "16",
+      "elapsed_cpu_ns": 3374826605,
+      "elapsed_wall_ns": 3374953890,
+      "partition": "development",
+      "route": "D",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000006"
+    },
+    {
+      "answers": 4,
+      "cell": "4",
+      "elapsed_cpu_ns": 1059067478,
+      "elapsed_wall_ns": 1059094274,
+      "partition": "development",
+      "route": "D",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000006"
+    },
+    {
+      "answers": 1,
+      "cell": "1",
+      "elapsed_cpu_ns": 661300695,
+      "elapsed_wall_ns": 661310567,
+      "partition": "development",
+      "route": "C",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000042"
+    },
+    {
+      "answers": 16,
+      "cell": "16",
+      "elapsed_cpu_ns": 661294897,
+      "elapsed_wall_ns": 661308194,
+      "partition": "development",
+      "route": "C",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000042"
+    },
+    {
+      "answers": 4,
+      "cell": "4",
+      "elapsed_cpu_ns": 661294215,
+      "elapsed_wall_ns": 661306711,
+      "partition": "development",
+      "route": "C",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000042"
+    },
+    {
+      "answers": 1,
+      "cell": "1",
+      "elapsed_cpu_ns": 299036205,
+      "elapsed_wall_ns": 299040377,
+      "partition": "development",
+      "route": "D",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000042"
+    },
+    {
+      "answers": 16,
+      "cell": "16",
+      "elapsed_cpu_ns": 3458957159,
+      "elapsed_wall_ns": 3472450892,
+      "partition": "development",
+      "route": "D",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000042"
+    },
+    {
+      "answers": 4,
+      "cell": "4",
+      "elapsed_cpu_ns": 1033852983,
+      "elapsed_wall_ns": 1033639725,
+      "partition": "development",
+      "route": "D",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000042"
+    },
+    {
+      "answers": 1,
+      "cell": "1",
+      "elapsed_cpu_ns": 487535507,
+      "elapsed_wall_ns": 487540722,
+      "partition": "development",
+      "route": "C",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000051"
+    },
+    {
+      "answers": 16,
+      "cell": "16",
+      "elapsed_cpu_ns": 487532021,
+      "elapsed_wall_ns": 487539860,
+      "partition": "development",
+      "route": "C",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000051"
+    },
+    {
+      "answers": 4,
+      "cell": "4",
+      "elapsed_cpu_ns": 487529848,
+      "elapsed_wall_ns": 487537447,
+      "partition": "development",
+      "route": "C",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000051"
+    },
+    {
+      "answers": 1,
+      "cell": "1",
+      "elapsed_cpu_ns": 281753157,
+      "elapsed_wall_ns": 281756612,
+      "partition": "development",
+      "route": "D",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000051"
+    },
+    {
+      "answers": 16,
+      "cell": "16",
+      "elapsed_cpu_ns": 3775513675,
+      "elapsed_wall_ns": 3789753909,
+      "partition": "development",
+      "route": "D",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000051"
+    },
+    {
+      "answers": 4,
+      "cell": "4",
+      "elapsed_cpu_ns": 766336017,
+      "elapsed_wall_ns": 766405747,
+      "partition": "development",
+      "route": "D",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000051"
+    },
+    {
+      "answers": 1,
+      "cell": "1",
+      "elapsed_cpu_ns": 327105280,
+      "elapsed_wall_ns": 327897392,
+      "partition": "development",
+      "route": "C",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000061"
+    },
+    {
+      "answers": 16,
+      "cell": "16",
+      "elapsed_cpu_ns": 327102416,
+      "elapsed_wall_ns": 327897091,
+      "partition": "development",
+      "route": "C",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000061"
+    },
+    {
+      "answers": 4,
+      "cell": "4",
+      "elapsed_cpu_ns": 327099612,
+      "elapsed_wall_ns": 327894187,
+      "partition": "development",
+      "route": "C",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000061"
+    },
+    {
+      "answers": 1,
+      "cell": "1",
+      "elapsed_cpu_ns": 277620326,
+      "elapsed_wall_ns": 279977914,
+      "partition": "development",
+      "route": "D",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000061"
+    },
+    {
+      "answers": 16,
+      "cell": "16",
+      "elapsed_cpu_ns": 3556813804,
+      "elapsed_wall_ns": 3561276488,
+      "partition": "development",
+      "route": "D",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000061"
+    },
+    {
+      "answers": 4,
+      "cell": "4",
+      "elapsed_cpu_ns": 995233710,
+      "elapsed_wall_ns": 995255933,
+      "partition": "development",
+      "route": "D",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000061"
+    },
+    {
+      "answers": 1,
+      "cell": "1",
+      "elapsed_cpu_ns": 28614181953,
+      "elapsed_wall_ns": 28634384561,
+      "partition": "development",
+      "route": "C",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000076"
+    },
+    {
+      "answers": 16,
+      "cell": "16",
+      "elapsed_cpu_ns": 28614179148,
+      "elapsed_wall_ns": 28634384921,
+      "partition": "development",
+      "route": "C",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000076"
+    },
+    {
+      "answers": 4,
+      "cell": "4",
+      "elapsed_cpu_ns": 28614175864,
+      "elapsed_wall_ns": 28634380997,
+      "partition": "development",
+      "route": "C",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000076"
+    },
+    {
+      "answers": 1,
+      "cell": "1",
+      "elapsed_cpu_ns": 351130460,
+      "elapsed_wall_ns": 351133516,
+      "partition": "development",
+      "route": "D",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000076"
+    },
+    {
+      "answers": 16,
+      "cell": "16",
+      "elapsed_cpu_ns": 3807917638,
+      "elapsed_wall_ns": 3808268829,
+      "partition": "development",
+      "route": "D",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000076"
+    },
+    {
+      "answers": 4,
+      "cell": "4",
+      "elapsed_cpu_ns": 1147948914,
+      "elapsed_wall_ns": 1148166090,
+      "partition": "development",
+      "route": "D",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000076"
+    }
+  ],
+  "prediction_group_count": 30,
+  "predictions_path_sha256": "d70707eace45cfc83f962b69d8503527731d6fbf5c8e315c00fbd76480a57ef1",
+  "route_cells": {
+    "C|1": {
+      "answers": 5,
+      "answers_per_second": 0.16045858925659848,
+      "elapsed_cpu_ns": 31112581798,
+      "elapsed_wall_ns": 31160687771,
+      "worlds": 5
+    },
+    "C|16": {
+      "answers": 80,
+      "answers_per_second": 2.5673377996033495,
+      "elapsed_cpu_ns": 31112561667,
+      "elapsed_wall_ns": 31160683262,
+      "worlds": 5
+    },
+    "C|4": {
+      "answers": 20,
+      "answers_per_second": 0.6418347015002909,
+      "elapsed_cpu_ns": 31112552234,
+      "elapsed_wall_ns": 31160671047,
+      "worlds": 5
+    },
+    "D|1": {
+      "answers": 5,
+      "answers_per_second": 3.361226816918668,
+      "elapsed_cpu_ns": 1485179222,
+      "elapsed_wall_ns": 1487552097,
+      "worlds": 5
+    },
+    "D|16": {
+      "answers": 80,
+      "answers_per_second": 4.4427897501096085,
+      "elapsed_cpu_ns": 17974028881,
+      "elapsed_wall_ns": 18006704008,
+      "worlds": 5
+    },
+    "D|4": {
+      "answers": 20,
+      "answers_per_second": 3.9979516342879564,
+      "elapsed_cpu_ns": 5002439102,
+      "elapsed_wall_ns": 5002561769,
+      "worlds": 5
+    }
+  },
+  "scope": "saved timing integrity replay; no runtime measurement or hypothesis adjudication",
+  "status": "PASS",
+  "timing_record_count": 30,
+  "timing_records_sha256": "a0815551475d2bdfe14da42b6a30720b649809ba8f398b04b9fbaaf2233c0077",
+  "worlds_path_sha256": "c4300e4d5c1c7bfd4dd0df204b996c1aba594d3f039431a1480d8469fd383e05"
+}

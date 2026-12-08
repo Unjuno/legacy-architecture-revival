@@ -234,6 +234,8 @@ def main() -> int:
     cell_counts: Counter[tuple[str, str]] = Counter()
     cell_correct: Counter[tuple[str, str]] = Counter()
     strata: dict[tuple[str, str, str, str, str], list[bool]] = defaultdict(list)
+    direct_output_rows: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    direct_parse_failures = direct_parse_successes = 0
     for row in predictions:
         world_id, query_id, route, answer = (row.get(k) for k in ("world_id", "query_id", "route", "answer"))
         cell = str(row.get("cell", "all"))
@@ -254,6 +256,12 @@ def main() -> int:
         if not isinstance(route, str) or not isinstance(answer, str):
             errors["malformed_prediction"] += 1
             continue
+        if route == "D":
+            raw_output = row.get("raw_teacher_output")
+            if not isinstance(raw_output, str):
+                errors["direct_teacher_raw_output_missing"] += 1
+            else:
+                direct_output_rows[(world_id, cell)].append({"query_id": query_id, "answer": answer, "raw": raw_output})
         gold = query_index[(world_id, query_id)]
         ok = answer == gold
         route_counts[route] += 1
@@ -267,11 +275,44 @@ def main() -> int:
     missing = expected_keys - seen
     if missing:
         errors["missing_prediction"] += len(missing)
+    direct_output_failures = 0
+    for (world_id, cell), rows in direct_output_rows.items():
+        world = by_world.get(world_id, ({}, {}))[0]
+        try:
+            q_count = int(cell)
+            order = world["inputs"]["query_order"][:q_count]
+            value_count = int(world["scale"]["values"])
+        except (KeyError, TypeError, ValueError):
+            errors["direct_teacher_cell_invalid"] += 1
+            direct_output_failures += 1
+            continue
+        raw_values = {item["raw"] for item in rows}
+        if len(raw_values) != 1 or len(rows) != q_count or [item["query_id"] for item in sorted(rows, key=lambda item: order.index(item["query_id"]) if item["query_id"] in order else q_count)] != order:
+            errors["direct_teacher_output_group_mismatch"] += 1
+            direct_output_failures += 1
+            continue
+        lines = next(iter(raw_values)).splitlines()
+        parsed = len(lines) == q_count and all(
+            re.fullmatch(r"value_(\d{2})", line) is not None and int(line[-2:]) < value_count
+            for line in lines
+        )
+        if parsed:
+            direct_parse_successes += 1
+        else:
+            direct_parse_failures += 1
+        answers_by_query = {item["query_id"]: item["answer"] for item in rows}
+        if parsed:
+            if any(answers_by_query.get(query_id) != line for query_id, line in zip(order, lines, strict=True)):
+                errors["direct_teacher_answer_not_replayed_from_raw"] += 1
+                direct_output_failures += 1
+        elif any(answers_by_query.get(query_id) != "" for query_id in order):
+            errors["direct_teacher_parse_failure_not_encoded_as_empty"] += 1
+            direct_output_failures += 1
     n = len(seen)
     correct = sum(route_correct.values())
     report = {
         "status": "PASS" if not errors and n == len(expected_keys) else "FAIL",
-        "scope": "independent replay of saved predictions using registered route/Q-cell scope; no model generation is validated",
+        "scope": "independent replay of predictions and strict raw Direct-D output alignment; does not validate model generation quality",
         "partition": input_partition,
         "expected_routes": expected_routes,
         "expected_h2_groups": sorted(f"{seed}:{partition}" for seed, partition in expected_h2_groups),
@@ -280,6 +321,10 @@ def main() -> int:
         "world_count": len(by_world),
         "expected_prediction_rows": len(expected_keys),
         "prediction_count": n,
+        "direct_teacher_output_group_count": len(direct_output_rows),
+        "direct_teacher_parse_success_groups": direct_parse_successes,
+        "direct_teacher_parse_failure_groups": direct_parse_failures,
+        "direct_teacher_output_group_failures": direct_output_failures,
         "correct_count": correct,
         "pooled_accuracy_descriptive_only": correct / n if n else None,
         "routes": {route: {"count": route_counts[route], "correct": route_correct[route], "accuracy": route_correct[route] / route_counts[route]} for route in sorted(route_counts)},
