@@ -39,3 +39,13 @@ The detailed archived attempt, source-page hashes, method, limitations and repro
 ## Next action
 
 Search primary construction artifacts and source references for a per-subnetwork mapping, then verify each source file's terms before downloading. Meanwhile continue R80 fit-only label convention audit using already archived files; no fresh task split or model fit should depend on unresolved labels.
+
+### Follow-up: QUITE's declared ALARM source pool (2026-12-08)
+
+A direct source review of the primary EMNLP paper confirms §3.2 (p. 2637) lists both the bnlearn library and the BNMA BN repository as QUITE's source repositories; Appendix E (p. 2649) gives only a general subnetwork example, not a per-subnetwork asset map. The official Hugging Face dataset card's “Source Data” section likewise names bnlearn and BNMA and records permission from bnlearn author Marco Scutari. These statements confirm both repositories are in the declared source pool but do not assign the `alarm0` subnetwork to either file.
+
+The bnlearn full-network ALARM BIF and BNMA record-79 DNE were independently compared at all nodes: 37/37 node structures and 752/752 scalar probability entries match exactly after state and parent-order alignment. Thus choosing between these two examined ALARM copies alone cannot explain the four fit-cell differences, assuming no post-download modifications. The author may still have changed or derived the QUITE subnetwork, and no mapping artifact was found in the public repository/history/release channels. See [cross-check attempt 001](../results/r80_bnma_bnlearn_alarm_crosscheck_20261208_attempt001/README.md) and [source-list confirmation attempt 001](../results/r80_quite_alarm_source_list_confirmation_20261208_attempt001/README.md).
+
+The Hugging Face page fetch returned embedded dataset-viewer examples labelled `train`; those examples were incidental to reading the source statement and were not used for inference, scoring, or mapping. The returned excerpt contained training rows only; no validation/test content was retrieved. This is a bounded source-provenance update, not a fit-label correction, H1/H2/H3 result, or historical-cause finding.
+
+**Updated boundary:** candidate ALARM asset identity is strongly corroborated across both declared public source repositories; exact `alarm0` derivation, post-download edits, and the cause of the four fit differences remain `UNCERTAIN`.
