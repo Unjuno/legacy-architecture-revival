@@ -1,0 +1,67 @@
+{
+  "study_id": "controlled_property_inheritance_001",
+  "status": "DESIGN_ONLY_NO_EXAMPLES_GENERATED",
+  "task": "Two-edge property inheritance: instance_of(entity, category) + has_property(category, value) -> inherited value for an entity query",
+  "not_a_claim": "This is not a bAbI v1.2 reproduction or natural-language benchmark result.",
+  "partition_seeds": [11, 22, 33, 44, 55],
+  "world_counts_per_seed": {
+    "train": 20000,
+    "development": 2000,
+    "confirmation": 5000
+  },
+  "scale_allocation": "Balance the world count evenly across both graph scales within every partition and seed.",
+  "scales": [
+    {"entities": 16, "categories": 8, "values": 8, "h2_query_counts": [1, 4, 16], "h3_query_counts": [1, 4, 16]},
+    {"entities": 64, "categories": 32, "values": 32, "h2_query_counts": [], "h3_query_counts": [1, 16, 64]}
+  ],
+  "relations": {
+    "instance_of": {"domain": "entity", "range": "category", "cardinality_per_entity": 1},
+    "has_property": {"domain": "category", "range": "value", "cardinality_per_category": 1}
+  },
+  "surface_templates": {
+    "instance_of": {
+      "train": ["{ENTITY} belongs to class {CATEGORY}.", "The class of {ENTITY} is {CATEGORY}."],
+      "development": ["{ENTITY} is a member of class {CATEGORY}."] ,
+      "confirmation": ["{ENTITY} falls under category {CATEGORY}."]
+    },
+    "has_property": {
+      "train": ["{CATEGORY} has trait {VALUE}.", "The trait of {CATEGORY} is {VALUE}."],
+      "development": ["Members of {CATEGORY} are characterized by trait {VALUE}."] ,
+      "confirmation": ["Trait {VALUE} is typical of category {CATEGORY}."]
+    },
+    "query": "Which trait does {ENTITY} inherit?"
+  },
+  "composition_holdout": {
+    "modulus": 4,
+    "train_allowed_residues": [0, 1],
+    "development_residue": 2,
+    "confirmation_residue": 3,
+    "entity_category_pair_rule": "(entity_index + category_index) mod 4 is in the partition's allowed residues",
+    "category_value_pair_rule": "(category_index + value_index) mod 4 is in the partition's allowed residues",
+    "must_balance": "Each entity, category, and value symbol appears in every partition; each category has at least one assigned entity; category-to-value assignments are a bijection per world."
+  },
+  "per_world_generation": {
+    "sample_seed": "SHA-256 of the UTF-8 string legacy-ar:controlled-property-inheritance:v1:{study_seed}:{partition}:{scale}:{world_index}; first 128 digest bits interpreted little-endian as the PCG64 seed",
+    "randomize_entity_category_value_labels": true,
+    "randomize_fact_order": true,
+    "questions_per_world": "one per entity; query-count cells subsample unique entities without replacement",
+    "target_support_path": ["instance_of", "has_property"],
+    "answer_uniqueness": "exactly one value for every entity query"
+  },
+  "tokenization": {
+    "entity_format": "entity_00 through entity_(n-1)",
+    "category_format": "category_00 through category_(n-1)",
+    "value_format": "value_00 through value_(n-1)",
+    "format_is_identical_across_partitions": true
+  },
+  "model_sources": {
+    "minilm": {"id": "sentence-transformers/all-MiniLM-L6-v2", "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41", "safetensors_lfs_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db", "size_bytes": 90868376},
+    "flan_t5_small": {"id": "google/flan-t5-small", "revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab", "safetensors_lfs_sha256": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749", "size_bytes": 307867048}
+  },
+  "data_access": {
+    "generated": false,
+    "confirmation_generated_before_dev_gate": false,
+    "babi_archive_examples_accessed_in_this_cycle": false
+  },
+  "pending_freeze_items": ["exact template parser annotations", "entity assignment sampler implementation", "independent oracle code", "model/tokenizer local file hash verification", "data-free CPU load and budget profile", "train-only fit hyperparameters", "serialized graph schema"]
+}
