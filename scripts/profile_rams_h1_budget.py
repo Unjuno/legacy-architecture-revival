@@ -94,6 +94,7 @@ def profile_a(records):
     xs, ys = [], []
     pairs = 0
     t0 = time.perf_counter()
+    c0 = time.process_time()
     for sentences, event, roles, graph in records:
         context = classical_context(sentences, event)
         gold = set(graph.edges)
@@ -111,7 +112,7 @@ def profile_a(records):
     if xs:
         x = hasher.transform(xs)
         clf.partial_fit(x, np.asarray(ys, dtype=np.int8), classes=np.array([0, 1]))
-    return time.perf_counter() - t0, pairs
+    return time.perf_counter() - t0, time.process_time() - c0, pairs
 
 
 def token_windows(sentences, tokenizer):
@@ -207,6 +208,7 @@ def profile_b(records, ontology):
     pos_weight = torch.tensor(n_neg / n_pos, dtype=torch.float32)
     pair_count = 0
     t0 = time.perf_counter()
+    c0 = time.process_time()
     for batch_start in range(0, len(records), 8):
         batch = records[batch_start:batch_start + 8]
         optimizer.zero_grad(set_to_none=True)
@@ -243,7 +245,7 @@ def profile_b(records, ontology):
                 retain = offset + CHUNK < len(labels)
                 (loss_sum / max(1, batch_pairs)).backward(retain_graph=retain)
         optimizer.step()
-    return time.perf_counter() - t0, pair_count
+    return time.perf_counter() - t0, time.process_time() - c0, pair_count
 
 
 def peak_rss_bytes():
@@ -258,24 +260,32 @@ def main():
     raw, ontology = sample_raw_records(args.archive)
     records = make_sample(raw, ontology)
     del raw
-    a_seconds, a_pairs = profile_a(records)
-    b_seconds, b_pairs = profile_b(records, ontology)
-    projected = 1.5 * (a_seconds / SAMPLE_N * TRAIN_ROWS * 10 * 3 +
-                       b_seconds / SAMPLE_N * TRAIN_ROWS * 5 * 3) + 1200
+    a_wall, a_cpu, a_pairs = profile_a(records)
+    b_wall, b_cpu, b_pairs = profile_b(records, ontology)
+    projected_cpu = 1.5 * (a_cpu / SAMPLE_N * TRAIN_ROWS * 10 * 3 +
+                           b_cpu / SAMPLE_N * TRAIN_ROWS * 5 * 3) + 1200
+    projected_wall = 1.5 * (a_wall / SAMPLE_N * TRAIN_ROWS * 10 * 3 +
+                            b_wall / SAMPLE_N * TRAIN_ROWS * 5 * 3) + 1200
     print(json.dumps({
         "stage": "train_only_compute_budget_profile",
         "sample_size": len(records), "reservoir_seed": SAMPLE_SEED,
         "sample_a_pairs": a_pairs, "sample_b_pairs": b_pairs,
         "train_candidate_pairs_registered": PAIR_TOTAL,
-        "a_one_pass_seconds": round(a_seconds, 3),
-        "b_one_micro_epoch_seconds": round(b_seconds, 3),
-        "a_seconds_per_record": round(a_seconds / len(records), 6),
-        "b_seconds_per_record": round(b_seconds / len(records), 6),
-        "projected_full_cpu_seconds": round(projected, 2),
+        "a_one_pass_wall_seconds": round(a_wall, 3),
+        "a_one_pass_process_cpu_seconds": round(a_cpu, 3),
+        "b_one_micro_epoch_wall_seconds": round(b_wall, 3),
+        "b_one_micro_epoch_process_cpu_seconds": round(b_cpu, 3),
+        "a_wall_seconds_per_record": round(a_wall / len(records), 6),
+        "a_cpu_seconds_per_record": round(a_cpu / len(records), 6),
+        "b_wall_seconds_per_record": round(b_wall / len(records), 6),
+        "b_cpu_seconds_per_record": round(b_cpu / len(records), 6),
+        "projected_full_cpu_seconds": round(projected_cpu, 2),
+        "projected_full_wall_seconds": round(projected_wall, 2),
         "cpu_seconds_cap": 21600,
         "peak_rss_bytes": peak_rss_bytes(),
         "peak_rss_gate_bytes": 12 * 1024**3,
-        "decision": "PASS_PROFILE_GATE" if projected <= 21600 and peak_rss_bytes() <= 12 * 1024**3 else "NOT_RUN_BUDGET_EXCEEDED",
+        "decision": "PASS_PROFILE_GATE" if projected_cpu <= 21600 and peak_rss_bytes() <= 12 * 1024**3 else "NOT_RUN_BUDGET_EXCEEDED",
+        "accounting_protocol": "Amendment 007; CPU gate uses process_time, wall reported separately",
         "model_revision": REVISION,
         "dev_test_opened": False,
         "quality_metrics_computed": False,

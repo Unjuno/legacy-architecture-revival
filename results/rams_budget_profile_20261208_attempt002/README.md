@@ -1,6 +1,6 @@
 # RAMS H1 CPU budget profile attempt 002
 
-Status: `NOT_RUN_BUDGET_EXCEEDED`; this is a resource feasibility screen, not a model-quality result.
+Status: `WALL_TIME_SCREEN_FAIL; CPU_BUDGET_GATE_PENDING`; this is a resource feasibility screen, not a model-quality result.
 
 ## Frozen protocol and environment
 
@@ -21,15 +21,15 @@ The profiler sampled exactly 64 of 7,329 train rows with reservoir seed 4508 and
 | Sample event-role-span pairs (A and B) | 373,193 |
 | A one-pass elapsed time | 9.183 s |
 | B one-micro-epoch elapsed time | 19.143 s |
-| Projected full three-seed fit plus fixed overhead | 97,843.92 s |
-| Registered budget | 21,600 s |
+| Projected full three-seed fit plus fixed overhead (elapsed wall time) | 97,843.92 s |
+| Registered CPU-seconds budget | 21,600 s |
 | Process peak RSS | 1,243,533,312 bytes (1.16 GiB) |
 | Registered RSS limit | 12 GiB |
 
-The projection follows Amendment 006: `1.5 × (A_sample/64 × 7,329 × 10 × 3 + B_sample/64 × 7,329 × 5 × 3) + 1,200`. It is about 4.53 times the registered time budget. The RSS gate passes; the time gate fails by a wide margin. Per Amendment 006, the full fit was **not started** and no seed was silently removed.
+The projection follows Amendment 006's formula, with the measured `perf_counter` elapsed time: `1.5 × (A_sample/64 × 7,329 × 10 × 3 + B_sample/64 × 7,329 × 5 × 3) + 1,200`. This is about 4.53 times the registered time budget. The RSS gate passes and full fitting was not started. The original output named this a CPU-seconds projection, but the timer was elapsed wall time; the process CPU time was not captured. Amendment 007 therefore preserves this as a wall-time warning and runs the exact process-CPU budget gate separately. The original measurement is not overwritten.
 
 ## Interpretation and limits
 
-This rules out only the frozen RAMS width-16 A/B training plan under its current host and six-hour compute budget. It does not show that the classical route is inaccurate, that H1 is false, that RAMS inference is slow, or that an architecture-level efficiency target is impossible. In particular, this profile does not compare end-to-end inference and cannot support H2/H3 or a historical-cause claim. The single 64-record sample and one host give an uncertain runtime projection; nonetheless, the 4.53× gap is too large to justify the registered full fit within budget.
+This elapsed-time screen warns that the frozen RAMS width-16 A/B training plan may exceed the available six-hour window by a wide margin. It does not show that the classical route is inaccurate, that H1 is false, that RAMS inference is slow, or that an architecture-level efficiency target is impossible. In particular, this profile does not compare end-to-end inference and cannot support H2/H3 or a historical-cause claim. The single 64-record sample and one host give an uncertain runtime projection. The exact CPU-budget gate is pending the Amendment 007 repeat.
 
-The H1 score remains `NOT_RUN`; dev/test annotations remain unopened. Preserve this record. Next: return to the project’s already-audited active H1/HDC work and select a protocol whose complete training/evaluation path can fit the available compute without dropping frozen conditions, or register a substantively smaller RAMS route before touching evaluation labels.
+The H1 score remains `NOT_RUN`; dev/test annotations remain unopened. Preserve this record. Amendment 007's process-CPU repeat is the next action before finalizing RAMS's budget status. If the CPU projection also exceeds the cap, do not start the full fit; resume the project's already-audited H1/HDC research or preregister a substantively smaller RAMS route before touching evaluation labels.
