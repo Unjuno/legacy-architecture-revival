@@ -93,7 +93,7 @@ def main():
   ids['cluster'].add(row.get('cluster_id'))
   for field,key in [('entities','entity'),('facts','fact'),('queries','query')]:
    for item in row.get(field,[]):
-    value=item if field=='entities' else item.get({'fact':'fact_id','query':'query_id'}[field])
+    value=item if field=='entities' else item.get({'facts':'fact_id','queries':'query_id'}[field])
     if value in ids[key]:errors[f'duplicate_global_{key}_id']+=1
     ids[key].add(value)
   if any(e in fit_entities for e in row.get('entities',[])):errors['fit_dev_entity_overlap']+=1
