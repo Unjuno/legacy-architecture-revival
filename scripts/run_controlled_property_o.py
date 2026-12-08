@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from experiments.controlled_property_inheritance import runtime
+from scripts.generate_controlled_property_inheritance import build_world
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -140,6 +141,16 @@ def main() -> int:
         raise ValueError("evaluation input partition differs from explicit partition")
     if args.mode == "registered" and observed_partition != args.partition:
         raise ValueError("registered evaluation input partition mismatch")
+    profile_worlds = [build_world(909091, "train", entities, 0) for entities in (16, 64)]
+    warm_wall_start, warm_cpu_start = time.perf_counter_ns(), time.process_time_ns()
+    warm_predictions, warm_extractions, warm_timings = run(profile_worlds)
+    warmup_report = {"profile_seed": 909091, "profile_partition": "train", "entities": [16, 64],
+                     "routes": ["O"], "wall_ns": time.perf_counter_ns() - warm_wall_start,
+                     "process_cpu_ns": time.process_time_ns() - warm_cpu_start,
+                     "prediction_rows_discarded": len(warm_predictions),
+                     "extraction_rows_discarded": len(warm_extractions),
+                     "timing_rows_discarded": len(warm_timings),
+                     "timing_groups_discarded": warm_timings}
     output_dir.mkdir(parents=True, exist_ok=True)
     predictions, extractions, timings = run(worlds)
     pred_path = output_dir / "predictions.jsonl"
@@ -150,7 +161,8 @@ def main() -> int:
     write_jsonl(timing_path, timings)
     report = {
         "status": "PASS_MECHANICS_ONLY" if args.mode == "mechanics-only" else "ROUTE_COMPLETE",
-        "mode": args.mode, "route": "O", "world_count": len(worlds),
+        "mode": args.mode, "route": "O", "partition": observed_partition,
+        "world_count": len(worlds), "warmup_profile": warmup_report,
         "prediction_count": len(predictions), "extraction_count": len(extractions),
         "timing_group_count": len(timings), "worlds_sha256": sha256(args.worlds),
         "predictions_sha256": sha256(pred_path), "extractions_sha256": sha256(ext_path),

@@ -77,9 +77,44 @@ def build_bundle(
         "status": "PASS", "input_file_hashes": input_items, "world_inventory": expected_inventory,
     })
     source_audit = write_json(root, f"reports/{partition}/source_audit.json", {"status": "PASS", "commit": "a" * 40})
-    predictions = write_bytes(root, f"data/{partition}/predictions.jsonl", b"synthetic predictions\n")
-    extractions = write_bytes(root, f"data/{partition}/extractions.jsonl", b"synthetic extraction records\n")
-    timings = write_bytes(root, f"data/{partition}/timings.jsonl", b"synthetic timings\n")
+    route_groups = {}
+    if {"A", "B"} <= set(routes):
+        route_groups["h1"] = ["A", "B"]
+    if {"C", "D"} <= set(routes):
+        route_groups["h2"] = ["C", "D"]
+    if {"E", "G"} <= set(routes):
+        route_groups["h3"] = ["E", "G"]
+    if "O" in routes:
+        route_groups["o"] = ["O"]
+    route_payloads = {name: {} for name in route_groups}
+    combined_payloads = {"predictions": b"", "extractions": b"", "timing_records": b""}
+    route_report_refs = {}
+    for name, child_routes in route_groups.items():
+        child_dir = root / f"data/{partition}/routes/{name}"
+        child_dir.mkdir(parents=True, exist_ok=True)
+        for role, filename in (("predictions", "predictions.jsonl"), ("extractions", "extractions.jsonl"),
+                               ("timing_records", "timing_records.jsonl")):
+            payload = (json.dumps({"route_group": name, "role": role}, sort_keys=True) + "\n").encode()
+            route_payloads[name][role] = write_bytes(root, f"data/{partition}/routes/{name}/{filename}", payload)
+            combined_payloads[role] += payload
+        child_payloads = route_payloads[name]
+        child_report = {"status": "ROUTE_COMPLETE" if name == "o" else "RUN_COMPLETE_PENDING_INDEPENDENT_REPLAY",
+                        "partition": partition,
+                        "routes": child_routes if name != "o" else None,
+                        "route": "O" if name == "o" else None,
+                        "worlds_sha256": worlds["sha256"] if name == "o" else None,
+                        "input_hashes": {"worlds": worlds["sha256"], **({"fit_worlds": fit_worlds["sha256"]} if name in {"h1", "h3"} else {})},
+                        "output_hashes": {"predictions.jsonl": child_payloads["predictions"]["sha256"],
+                                          "extractions.jsonl": child_payloads["extractions"]["sha256"],
+                                          "timing_records.jsonl": child_payloads["timing_records"]["sha256"]},
+                        "predictions_sha256": child_payloads["predictions"]["sha256"],
+                        "extractions_sha256": child_payloads["extractions"]["sha256"],
+                        "timing_records_sha256": child_payloads["timing_records"]["sha256"]}
+        report_entry = write_json(root, f"data/{partition}/routes/{name}/runner_report.json", child_report)
+        route_report_refs[name] = report_entry
+    predictions = write_bytes(root, f"data/{partition}/predictions.jsonl", combined_payloads["predictions"])
+    extractions = write_bytes(root, f"data/{partition}/extractions.jsonl", combined_payloads["extractions"])
+    timings = write_bytes(root, f"data/{partition}/timings.jsonl", combined_payloads["timing_records"])
     extraction_routes = sorted(set(routes) & {"A", "B", "C", "F", "O"})
     extraction_replay = write_json(root, f"reports/{partition}/extraction_replay.json", {
         "status": "PASS", "worlds_sha256": worlds["sha256"], "extractions_sha256": extractions["sha256"],
@@ -149,9 +184,24 @@ def build_bundle(
                           "sha256": metadata.get("lfs_sha256") or hashlib.sha256(f"fixture:{key}:{filename}".encode()).hexdigest(),
                           "git_blob_sha1": metadata.get("git_blob")})
         models_loaded[key] = {"model_id": model_id, "revision": preflight_value["models"][model_id]["revision"], "files": files}
+    for name in ("h1", "h2"):
+        if name not in route_report_refs:
+            continue
+        child_path = root / route_report_refs[name]["path"]
+        child = json.loads(child_path.read_text())
+        model_key = "minilm" if name == "h1" else "flan_t5_small"
+        child_model_id = expected_models[model_key]
+        child["model"] = {"model_id": child_model_id,
+                          "revision": preflight_value["models"][child_model_id]["revision"],
+                          "files": models_loaded[model_key]["files"]}
+        write_json(root, route_report_refs[name]["path"], child)
+        route_report_refs[name] = {"path": route_report_refs[name]["path"],
+                                   "bytes": (root / route_report_refs[name]["path"]).stat().st_size,
+                                   "sha256": hashlib.sha256((root / route_report_refs[name]["path"]).read_bytes()).hexdigest()}
     runner_report = write_json(root, f"reports/{partition}/runner_report.json", {
         "status": "RUN_COMPLETE_PENDING_INDEPENDENT_REPLAY", "partition": partition,
         "routes": routes, "models_loaded": models_loaded, "model_artifacts": model_artifacts,
+        "route_reports": route_report_refs,
     })
     artifacts = {
         "model_preflight": preflight, "fit_worlds": fit_worlds, "worlds": worlds,
@@ -211,6 +261,31 @@ def run() -> dict:
         predictions_path.write_bytes(b"X" + original_predictions[1:])
         mutated = verifier.verify_manifest(mutation_path, mutation_root, verify_git_tree=False)
         cases["artifact_byte_change_rejected"] = {"pass": any(error.startswith("artifact_predictions_hash_mismatch:") for error in mutated["errors"]), "errors": mutated["errors"]}
+
+        route_report_root = base / "route_report_mutation"
+        route_report_root.mkdir()
+        route_path, route_manifest = build_bundle(route_report_root)
+        child_report_path = route_report_root / "data/development/routes/h3/runner_report.json"
+        child_report = json.loads(child_report_path.read_text())
+        child_report["routes"] = ["E"]
+        child_report_bytes = (json.dumps(child_report, sort_keys=True) + "\n").encode()
+        child_report_path.write_bytes(child_report_bytes)
+        runner_entry = route_manifest["artifacts"]["runner_report"]
+        runner_path = route_report_root / runner_entry["path"]
+        runner_value = json.loads(runner_path.read_text())
+        h3_ref = runner_value["route_reports"]["h3"]
+        h3_ref["sha256"] = hashlib.sha256(child_report_bytes).hexdigest()
+        h3_ref["bytes"] = len(child_report_bytes)
+        runner_payload = (json.dumps(runner_value, sort_keys=True) + "\n").encode()
+        runner_path.write_bytes(runner_payload)
+        runner_entry["sha256"] = hashlib.sha256(runner_payload).hexdigest()
+        runner_entry["bytes"] = len(runner_payload)
+        write_json(route_report_root, route_path.relative_to(route_report_root).as_posix(), route_manifest)
+        route_report_bad = verifier.verify_manifest(route_path, route_report_root, verify_git_tree=False)
+        cases["detached_route_report_rejected"] = {
+            "pass": any(error == "route_report_route_scope_mismatch:h3" for error in route_report_bad["errors"]),
+            "errors": route_report_bad["errors"],
+        }
 
         extraction_root = base / "extraction_mutation"
         extraction_root.mkdir()

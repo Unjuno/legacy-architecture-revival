@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from experiments.controlled_property_inheritance import runtime
+from scripts.generate_controlled_property_inheritance import build_world
 
 
 SCALES = (16, 64)
@@ -271,6 +272,8 @@ def main() -> int:
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     prediction_rows, timing_rows, learned = [], [], []
+    training_reports = {}
+    warmup_reports = {}
     if partition == "confirmation":
         learned = list(dev_manifest["learned_artifacts"])
     fit_configurations = {"G": FIT_CONFIGURATION}
@@ -291,7 +294,15 @@ def main() -> int:
                 model.load_state_dict(load_file(str(path), device="cpu"), strict=True)
                 model.eval()
             else:
+                train_wall_start = time.perf_counter_ns()
+                train_cpu_start = time.process_time_ns()
                 model = fit_head(seed_fit, seed, entities)
+                training_reports[f"{seed}:{entities}"] = {
+                    "fit_world_count": sum(row.get("scale", {}).get("entities") == entities for row in seed_fit),
+                    "wall_ns": time.perf_counter_ns() - train_wall_start,
+                    "process_cpu_ns": time.process_time_ns() - train_cpu_start,
+                    "parameter_count": sum(parameter.numel() for parameter in model.parameters()),
+                }
                 rel = Path("models") / "G" / f"seed_{seed}" / f"scale_{entities}" / "head.safetensors"
                 path = output_dir / rel
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -301,6 +312,18 @@ def main() -> int:
                          "bytes": path.stat().st_size, "sha256": sha256(path), "format": "safetensors"}
                 learned.append(entry)
             heads[entities] = model
+            if entities not in warmup_reports:
+                profile_world = build_world(909091, "train", entities, 0)
+                warm_wall_start, warm_cpu_start = time.perf_counter_ns(), time.process_time_ns()
+                warm_predictions, warm_timings = evaluate_world(profile_world, {entities: model})
+                warmup_reports[entities] = {
+                    "profile_seed": 909091, "profile_partition": "train", "routes": ["E", "G"],
+                    "wall_ns": time.perf_counter_ns() - warm_wall_start,
+                    "process_cpu_ns": time.process_time_ns() - warm_cpu_start,
+                    "prediction_rows_discarded": len(warm_predictions),
+                    "timing_rows_discarded": len(warm_timings),
+                    "timing_groups_discarded": warm_timings,
+                }
         seed_eval = [world for world in eval_worlds if world["seed"] == seed]
         for world in seed_eval:
             pred, timing = evaluate_world(world, heads)
@@ -315,7 +338,8 @@ def main() -> int:
         "status": "PASS_MECHANICS_ONLY" if args.mode == "mechanics-only" else "RUN_COMPLETE_PENDING_INDEPENDENT_REPLAY",
         "study_id": "controlled_property_inheritance_001", "partition": partition,
         "routes": ["E", "G"], "fit_configuration": fit_configurations,
-        "learned_artifacts": learned,
+        "learned_artifacts": learned, "training_reports": training_reports,
+        "warmup_profile": {str(key): value for key, value in warmup_reports.items()},
         "input_hashes": {"fit_worlds": sha256(args.fit_worlds), "worlds": sha256(args.worlds)},
         "output_hashes": {name: sha256(output_dir / name) for name in ("predictions.jsonl", "timing_records.jsonl", "extractions.jsonl")},
         "environment": {"python": platform.python_version(), "platform": platform.platform(), "torch": torch.__version__,

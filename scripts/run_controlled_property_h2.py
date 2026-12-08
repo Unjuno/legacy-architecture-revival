@@ -17,6 +17,7 @@ from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from experiments.controlled_property_inheritance import runtime
+from scripts.generate_controlled_property_inheritance import build_world
 from scripts.verify_controlled_property_extractions import h2_sample
 
 MODEL_ID = "google/flan-t5-small"
@@ -285,6 +286,16 @@ def main() -> int:
     torch.set_num_interop_threads(1)
     torch.use_deterministic_algorithms(True, warn_only=True)
     tokenizer, model, model_hash = load_model(model_dir)
+    profile_world = build_world(909091, "train", 16, 0)
+    warm_wall_start, warm_cpu_start = time.perf_counter_ns(), time.process_time_ns()
+    warm_predictions, warm_extractions, warm_timings = process_world(profile_world, tokenizer, model)
+    warmup_report = {"profile_seed": 909091, "profile_partition": "train", "entities": 16,
+                     "routes": ["C", "D"], "wall_ns": time.perf_counter_ns() - warm_wall_start,
+                     "process_cpu_ns": time.process_time_ns() - warm_cpu_start,
+                     "prediction_rows_discarded": len(warm_predictions),
+                     "extraction_rows_discarded": len(warm_extractions),
+                     "timing_rows_discarded": len(warm_timings),
+                     "timing_groups_discarded": warm_timings}
     output_dir.mkdir(parents=True, exist_ok=True)
     predictions, extractions, timings = [], [], []
     selected_worlds = []
@@ -322,6 +333,7 @@ def main() -> int:
               "study_id": "controlled_property_inheritance_001", "partition": partition,
               "routes": ["C", "D"], "expected_h2_groups": groups, "selected_world_ids": selected_worlds,
               "processing_errors": processing_errors, "generation_error_count": generation_error_count,
+              "warmup_profile": warmup_report,
               "selection_count_per_group": 5, "model": {"model_id": MODEL_ID, "revision": REVISION, "weight_sha256": model_hash,
                                                                "files": model_files},
               "prompt_sha256": {"C": hashlib.sha256(EXTRACT_PROMPT.encode()).hexdigest(), "D": hashlib.sha256(DIRECT_PROMPT.encode()).hexdigest()},

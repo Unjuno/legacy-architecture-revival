@@ -26,6 +26,7 @@ from torch import nn
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from experiments.controlled_property_inheritance import runtime
+from scripts.generate_controlled_property_inheritance import build_world
 
 SPEC = json.loads((ROOT / "experiments/controlled_property_inheritance/study_spec_001.json").read_text())
 MODEL_ID = "sentence-transformers/all-MiniLM-L6-v2"
@@ -426,6 +427,7 @@ def main() -> int:
     args.output_dir.mkdir(parents=True, exist_ok=True)
     parser_a = train_template_parser()
     predictions, extractions, timings, learned, fit_reports = [], [], [], [], {}
+    warmup_reports = {}
     artifact_prefix = Path(output_dir.relative_to(ROOT).as_posix()) if output_dir.is_relative_to(ROOT.resolve()) else None
     if args.mode == "registered" and artifact_prefix is None:
         raise ValueError("registered output directory must be inside repository")
@@ -464,6 +466,23 @@ def main() -> int:
                             "path": (artifact_prefix / rel).as_posix() if artifact_prefix is not None else rel.as_posix(),
                             "bytes": path.stat().st_size, "sha256": sha256(path), "format": "safetensors"})
         seed_eval = [world for world in eval_worlds if world["seed"] == seed]
+        if not warmup_reports:
+            for entities in (16, 64):
+                profile_world = build_world(909091, "train", entities, 0)
+                warm_cpu_start = time.process_time_ns()
+                warm_wall_start = time.perf_counter_ns()
+                _, _, a_timing = evaluate_a(profile_world, parser_a)
+                a_wall_ns = time.perf_counter_ns() - warm_wall_start
+                warm_wall_start = time.perf_counter_ns()
+                _, _, b_timing = evaluate_b(profile_world, tokenizer, encoder, head)
+                b_wall_ns = time.perf_counter_ns() - warm_wall_start
+                warmup_reports[str(entities)] = {
+                    "profile_seed": 909091, "profile_partition": "train", "routes": ["A", "B"],
+                    "a_wall_ns": a_wall_ns, "b_wall_ns": b_wall_ns,
+                    "process_cpu_ns": time.process_time_ns() - warm_cpu_start,
+                    "prediction_rows_discarded": 2 * entities,
+                    "timing_groups_discarded": a_timing + b_timing,
+                }
         for world in seed_eval:
             pred, ext, timing = evaluate_a(world, parser_a)
             predictions.extend(pred); extractions.extend(ext); timings.extend(timing)
@@ -486,6 +505,7 @@ def main() -> int:
         "fit_configuration": dev_manifest["fit_configuration"] if partition == "confirmation" else {"B": FIT_CONFIGURATION},
         "learned_artifacts": list(dev_manifest["learned_artifacts"]) if partition == "confirmation" else learned,
         "training_cache_reports": fit_reports,
+        "warmup_profile": warmup_reports,
         "model": {"model_id": MODEL_ID, "revision": MODEL_REVISION, "weight_sha256": sha256(model_dir / "model.safetensors"),
                   "files": model_files},
         "input_hashes": {"fit_worlds": sha256(args.fit_worlds), "worlds": sha256(args.worlds)},

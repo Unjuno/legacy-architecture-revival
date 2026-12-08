@@ -19,7 +19,13 @@ CODE_ROLE_PATHS = {
     "generator": "scripts/generate_controlled_property_inheritance.py",
     "dataset_auditor": "scripts/audit_controlled_property_inheritance.py",
     "runtime": "experiments/controlled_property_inheritance/runtime.py",
+    "confirmation_policy": "experiments/controlled_property_inheritance/confirmation_eligibility.py",
     "integrated_runner": "scripts/run_controlled_property_inheritance.py",
+    "route_h1": "scripts/run_controlled_property_h1.py",
+    "route_h2": "scripts/run_controlled_property_h2.py",
+    "route_h3": "scripts/run_controlled_property_h3.py",
+    "route_oracle": "scripts/run_controlled_property_o.py",
+    "statistics_adjudicator": "scripts/derive_controlled_property_statistics.py",
     "prediction_replay": "scripts/verify_controlled_property_predictions.py",
     "extraction_replay": "scripts/verify_controlled_property_extractions.py",
     "timing_replay": "scripts/verify_controlled_property_timings.py",
@@ -191,6 +197,86 @@ def _actual_world_inventory(paths: dict[str, Path], partition: str, expected: li
     return actual, errors
 
 
+def _verify_route_report_bridge(repo_root: Path, runner_report: dict,
+                               routes: list[str], partition: str, artifact_hashes: dict[str, str]) -> list[str]:
+    """Bind child route reports and raw route outputs to the combined artifacts."""
+    errors: list[str] = []
+    expected = {}
+    if {"A", "B"} <= set(routes):
+        expected["h1"] = ["A", "B"]
+    if {"C", "D"} <= set(routes):
+        expected["h2"] = ["C", "D"]
+    if {"E", "G"} <= set(routes):
+        expected["h3"] = ["E", "G"]
+    if "O" in routes:
+        expected["o"] = ["O"]
+    reports = runner_report.get("route_reports")
+    if not isinstance(reports, dict) or set(reports) != set(expected):
+        return ["runner_route_report_inventory_mismatch"]
+    combined = {"predictions": [], "extractions": [], "timing_records": []}
+    file_names = {"predictions": "predictions.jsonl", "extractions": "extractions.jsonl",
+                  "timing_records": "timing_records.jsonl"}
+    for name, expected_routes in expected.items():
+        try:
+            report_path, _ = _resolve(repo_root, reports[name], f"route_report_{name}")
+        except ValueError as exc:
+            errors.append(str(exc)); continue
+        if report_path.name != "runner_report.json" or report_path.parent.name != name or report_path.parent.parent.name != "routes":
+            errors.append(f"route_report_location_invalid:{name}")
+        try:
+            child = _load_json(report_path, f"route_report_{name}")
+        except ValueError as exc:
+            errors.append(str(exc)); continue
+        child_routes = [child.get("route")] if name == "o" else child.get("routes")
+        allowed_status = {"ROUTE_COMPLETE"} if name == "o" else {"RUN_COMPLETE_PENDING_INDEPENDENT_REPLAY"}
+        if child_routes != expected_routes:
+            errors.append(f"route_report_route_scope_mismatch:{name}")
+        if child.get("partition") != partition or child.get("status") not in allowed_status:
+            errors.append(f"route_report_status_or_partition_mismatch:{name}")
+        model_key = {"h1": "minilm", "h2": "flan_t5_small"}.get(name)
+        if model_key is not None:
+            child_model = child.get("model", {})
+            loaded_model = runner_report.get("models_loaded", {}).get(model_key, {})
+            child_files = child_model.get("files", []) if isinstance(child_model, dict) else []
+            loaded_files = loaded_model.get("files", []) if isinstance(loaded_model, dict) else []
+            by_name = lambda rows: {row.get("filename"): row for row in rows if isinstance(row, dict)}
+            if (not isinstance(child_model, dict) or child_model.get("model_id") != loaded_model.get("model_id")
+                    or child_model.get("revision") != loaded_model.get("revision")
+                    or by_name(child_files) != by_name(loaded_files)
+                    or len(by_name(child_files)) != len(child_files)
+                    or len(by_name(loaded_files)) != len(loaded_files)):
+                errors.append(f"route_report_loaded_model_mismatch:{name}")
+        input_hashes = child.get("input_hashes", {})
+        child_world_hash = child.get("worlds_sha256") or input_hashes.get("worlds")
+        if child_world_hash != artifact_hashes.get("worlds"):
+            errors.append(f"route_report_world_hash_mismatch:{name}")
+        if name in {"h1", "h3"} and input_hashes.get("fit_worlds") != artifact_hashes.get("fit_worlds"):
+            errors.append(f"route_report_fit_hash_mismatch:{name}")
+        child_hashes = child.get("output_hashes", {})
+        if name == "o":
+            child_hashes = {"predictions": child.get("predictions_sha256"),
+                            "extractions": child.get("extractions_sha256"),
+                            "timing_records": child.get("timing_records_sha256")}
+        for role, filename in file_names.items():
+            path = report_path.parent / filename
+            if path.is_symlink() or not path.is_file():
+                errors.append(f"route_output_missing_or_symlink:{name}:{role}")
+                continue
+            actual = sha256_file(path)
+            if child_hashes.get(filename, child_hashes.get(role)) != actual:
+                errors.append(f"route_output_report_hash_mismatch:{name}:{role}")
+            combined[role].append(path)
+    for role, paths in combined.items():
+        digest = hashlib.sha256()
+        for path in paths:
+            with path.open("rb") as stream:
+                for block in iter(lambda: stream.read(1 << 20), b""):
+                    digest.update(block)
+        if paths and digest.hexdigest() != artifact_hashes.get(role):
+            errors.append(f"combined_route_outputs_mismatch:{role}")
+    return errors
+
+
 def verify_manifest(manifest_path: Path, repo_root: Path, *, verify_git_tree: bool = True) -> dict:
     errors: list[str] = []
     manifest = _load_json(manifest_path, "manifest")
@@ -321,6 +407,10 @@ def verify_manifest(manifest_path: Path, repo_root: Path, *, verify_git_tree: bo
         errors.append("runner_report_not_complete")
     if runner_report.get("partition") != partition or runner_report.get("routes") != route_list:
         errors.append("runner_report_partition_or_route_mismatch")
+    if "runner_report" in artifact_paths and route_list:
+        errors.extend(_verify_route_report_bridge(
+            repo_root, runner_report, route_list, partition, artifact_hashes
+        ))
     audited_hashes = audit.get("input_file_hashes", [])
     if not isinstance(audited_hashes, list):
         errors.append("dataset_audit_input_hash_inventory_invalid")
