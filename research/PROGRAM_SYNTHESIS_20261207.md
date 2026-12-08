@@ -2,6 +2,35 @@
 
 Date: 2026-12-08 update. Status: **program active; target architecture not yet established**.
 
+## Continuation update (2026-12-08, R104 / R80–R82 / candidate gates)
+
+This dated update supersedes older “next action” text below where it conflicts. It adds no pooled analysis and changes no experimental gates.
+
+### Current decision by hypothesis
+
+| Hypothesis | Current evidence | Status against program objective |
+|---|---|---|
+| H1: improve internal representations while holding classical execution fixed | R61 is a narrow generated-task confirmation against a deliberately restricted cue parser. R63/R64/R104 fail their registered development quality/adequacy conditions. R80 fails because the trained parsers emit no valid ProbLog programs; R81 fails from a tokenizer-incompatible JSON contract. R82's tokenizer-compatible typed record raises B17 exact answer accuracy to 60.125% versus A17 7.5% on one paired seed, but only 68.375% of B queries are solver-valid against the frozen 95% gate. | **Mixed; no general H1 conclusion.** H1 is not evidence of historical cause. R104 confirmation is not run. R80–R82 are candidate-specific development failures, not architecture-wide limits. |
+| H2: transfer teacher knowledge into a light attention-free runtime | R65/R67 support transfer for small nonrecursive rules over supplied typed graphs; R25 and R61 H2 fail their retention gates. HDC feature-based students either lose quality or pay runtime feature-extraction cost. R80/R82 still use attention-based T5 at inference and do not test H2. | **Narrow structured-task support only.** No end-to-end text-acquisition system has yet demonstrated the project's complete quality and efficiency criteria with multiple seeds and uncertainty. |
+| H3: classical execution beats a lightweight neural model on matched inputs | R68–R70 and R86 establish conditional wins at higher repeated-query density on supplied structures; R68 fails at low query count; other workloads/baselines fail or are inconclusive. | **Conditional, workload-specific support.** Does not include natural-language acquisition unless stated, nor establish general superiority or historical cause. |
+
+### R80–R82 output-interface diagnosis
+
+R80's six-seed screen is fully failed at syntax validity and its confirmation stayed closed. R81's first paired seed established that the pinned tokenizer maps JSON braces to `<unk>`, so strict parsing fails deterministically. R82 prospectively tested a new compact text-only record on fresh synthetic fit/development data. Independent source/schema/tokenizer/oracle audits passed; paired B17 produced 481/800 correct answers and 547/800 solver-valid queries, versus A17 at 60/800 correct and 206/800 valid. Despite the large one-seed difference, B misses the frozen ≥95% validity condition (760/800) and the conjunctive adequacy screen fails; other seed cells were not run, confirmation was not created or read, and this is not a full three-seed H1 conclusion.
+
+The preserved post-hoc classification of B17's 253 invalid queries is: 220 strict network-order violations, 25 query/evidence structural violations, and 8 invalid or duplicate alias/value records. This classification does not estimate a repair benefit. R82 development data are closed to tuning and confirmation. Any successor must preregister a parser contract that accepts semantic-order variation or defines an order-independent canonicalization, then use fresh generation identities, fit/dev data and seeds. The initial JSON failure and R82 result both remain immutable.
+
+### Candidate gates and execution status
+
+- **R75 remains primary for FAUSTUS-aligned H1**, but data generation is blocked on 140 independently completed sentence-level semantic judgments and separate trigger/tag review. Software fixtures, project-authored review packets, or model-generated judgments do not satisfy that external gate.
+- **FOL-NLI/Unigram-FOL is conditional source-screen only.** It is a possible resolution-prover study, not FAUSTUS marker passing. The public dataset preview rows seen during metadata retrieval are quarantined; no data files or solver were used. The inspected grammar source does not prove release regeneration or lineage-disjoint data, and the Vampire helper attempts network retrieval/build. H1/H2/H3 remain NOT_RUN pending a fresh lineage protocol, pinned offline solver and task-distinctness justification.
+- **R104** passed its data and independent replay audits but failed the development adequacy gate (B-pair exact-pair accuracy 8.33%; F 33.33%; O 100%). Confirmation remains unopened. This is not a confirmation FAIL or H1a pass.
+- The current execution workspace lacks R81's pinned SentencePiece and ProbLog packages, so no R81/R82 rerun was attempted. Existing saved records were read only.
+
+### Overall judgement
+
+The program has evidence for conditional structured execution advantages and selected representation improvements, alongside substantial failures. The required bridge remains absent: a nontrivial, independently adjudicated and reproducible text-to-knowledge-to-answer path that preserves a strong teacher within 1 percentage point while providing at least 2× full-path inference speed and acceptable memory with runtime attention removed. Multiple-seed uncertainty, total online encoder/parser cost and representation-update costs must be included. No evidence currently establishes which specific historical limitation caused past performance shortfalls. Therefore the objective remains **ACTIVE / NOT COMPLETE**.
+
 This is a cross-study synthesis of archived, narrowly scoped experiments. It is not a new benchmark or a pooled statistical analysis. Individual study gates and limitations remain controlling. In particular, “PASS” below refers only to the hypothesis and workload registered for that study.
 
 ## Evidence by hypothesis
