@@ -1,0 +1,75 @@
+{
+  "amendment_003_sha256": "adcb01c4216ef9f6f47452efe0530b2114e1e32cc9f89058c8c3b045d841c5cf",
+  "cases": {
+    "filler_ends_at_different_target": {
+      "both_table3_suggestion_classes_share_targets": true,
+      "expected_candidate_collision": false,
+      "marker_targets_by_suggestion_class": {},
+      "oracle_candidate_collision_targets": []
+    },
+    "missing_F_edge": {
+      "both_table3_suggestion_classes_share_targets": true,
+      "expected_candidate_collision": false,
+      "marker_targets_by_suggestion_class": {},
+      "oracle_candidate_collision_targets": []
+    },
+    "positive_with_two_D_steps_cycle_and_duplicate": {
+      "both_table3_suggestion_classes_share_targets": true,
+      "expected_candidate_collision": true,
+      "marker_targets_by_suggestion_class": {
+        "Concretion": [
+          "target"
+        ],
+        "Relation Concretion": [
+          "target"
+        ]
+      },
+      "oracle_candidate_collision_targets": [
+        "target"
+      ]
+    },
+    "two_distinct_collision_targets": {
+      "both_table3_suggestion_classes_share_targets": true,
+      "expected_candidate_collision": true,
+      "marker_targets_by_suggestion_class": {
+        "Concretion": [
+          "target",
+          "target_2"
+        ],
+        "Relation Concretion": [
+          "target",
+          "target_2"
+        ]
+      },
+      "oracle_candidate_collision_targets": [
+        "target",
+        "target_2"
+      ]
+    },
+    "wrong_C_type": {
+      "both_table3_suggestion_classes_share_targets": true,
+      "expected_candidate_collision": false,
+      "marker_targets_by_suggestion_class": {},
+      "oracle_candidate_collision_targets": []
+    }
+  },
+  "endpoint_interpretation": "shared Table-3 Elaboration/Filler candidate-collision targets; not accepted-inference evaluation",
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "existing_engine_uses": "nine-state marker propagation and Table-3 collision proposer",
+  "fixture_sha256": "3fc3a747fec224c044aeb52c94430beca0eb7d22be2098a084fdee4ea1f499ef",
+  "independent_oracle_uses": "relation joins and D-star fixed-point closure",
+  "marker_engine_sha256": "c1fd5e3802f1752651b1f85ee18afe39bf85af83ec3a4ac300103019e61a1a2e",
+  "oracle_sha256": "ccca67015936b87523520022224dc7deec8b85ff7e3cceb4259cc44cacf7e039",
+  "query_parser": "fixed registered grammar, exact parse",
+  "registry_audit_spec_sha256": "74206d2a486231f276331e02d5bddc782d126787652e4b748225cacfa928b4ca",
+  "same_marker_origin_answer": [],
+  "scope": "hand-authored mechanics fixtures only; no R75 corpus rows generated",
+  "scope_audit_sha256": "a26325a8d9e819db6a5ddb159d60c9360509cab2052884b5b5bb2d5e89ee23e1",
+  "source_crosswalk": "Norvig 1989 Table 1-3, Fig. 8, \u00a78.2",
+  "source_sha256": "f04f993ce88dd28c3f3ea6b1c71d1d77b10dd233ad010c20748a9b8f952e9274",
+  "status": "PASS",
+  "verifier_sha256": "c58f68381ea4a610daad7e0923cbce4fadf90902fdd4daa1ddf83935f36b0f91"
+}
