@@ -1,6 +1,6 @@
 # RAMS H1 preregistration — text-to-event-role structure
 
-Status: **FROZEN DESIGN, PRE-DATA.** No RAMS JSONL row, source text, split record, or ontology multiplicity entry was inspected as part of this registration. The 1.0c archive inventory, terms, README, scorer implementation, and synthetic scorer fixture were reviewed in [the pre-data audit](../results/rams_scorer_audit_20261208_r1/README.md). Do not change the gates after opening data; amend this document with a dated reason before any dependent action.
+Status: **FROZEN DESIGN, PRE-DATA; Amendment 001 governs test-label isolation.** No RAMS JSONL row, source text, split record, or ontology multiplicity entry was inspected as part of this registration. The 1.0c archive inventory, terms, README, scorer implementation, and synthetic scorer fixture were reviewed in [the pre-data audit](../results/rams_scorer_audit_20261208_r1/README.md). Do not change the gates after opening data; amend this document with a dated reason before any dependent action. See [Amendment 001](RAMS_H1_PREREGISTRATION_AMENDMENT_001_20261208.md).
 
 ## Research question and hypothesis
 
@@ -16,7 +16,7 @@ This is a narrow representation-construction study, not a FAUSTUS inference or m
 
 - Exact source: RAMS 1.0c, `https://nlp.jhu.edu/rams/RAMS_1.0c.tar.gz`, SHA-256 `cbcbec6759d520afe565d065c8086925120a42609bd0ad8ed7f49f0ccd68b54`. Archive is external to Git. Official page describes annotation terms as CC BY-SA 4.0, says authors do not own article text, and gives a takedown policy; use is described as research in algorithmic design. Attribute the release. Do not commit source sentences, article URLs, raw JSONL, row-level predictions, or model checkpoints.
 - Preserve the official train/dev/test assignment. A metadata-only preflight may read only `doc_key`, `split`, `source_url`, token counts, and event type counts, and must discard text/annotation fields. Stop before model fitting if a `doc_key` is duplicated, a source URL is missing, or an exact source URL occurs across two official splits. Do not invent a replacement split after seeing outcomes. If a gate trips, register a new split protocol before any label/model use.
-- Fit uses train only; threshold and frozen checkpoint selection use dev only. Test annotations remain unopened until all code/config/model revision hashes, candidate generation, thresholds, and development decisions are archived. Test is a published public holdout.
+- Fit uses train only; threshold selection and adequacy gate use dev only. B always uses the final state after exactly five epochs. Test annotations remain unopened until all code/config/model revision hashes, candidate generation, thresholds, and development decisions are archived. Test is a published public holdout.
 - Raw inference outputs and checkpoints stay outside the repository and are removed after independent aggregate replay. Publish only code, model revision, seed list, environment, input archive hash, aggregate counts/metrics/CIs, and source-group counts. Do not expose row identifiers or source-derived text.
 
 ## Methods frozen in advance
@@ -37,7 +37,7 @@ This is a narrow representation-construction study, not a FAUSTUS inference or m
 
 ## Independent audit and interpretation
 
-The runner must generate all candidate spans independently of the model and verify that every gold argument span is representable on train/dev/test before model fitting; if any is not, stop and amend before training. The official scorer consumes confidence-bearing predictions. An independent wrapper recomputes set intersections and exact-set accuracy without importing the official scorer and compares aggregate counts. Bootstrap resampling is by source URL, not event row. Archive all failure/partial records and maintain seed-level results separately from aggregate decisions.
+The runner must generate all candidate spans independently of the model and verify that every gold argument span is representable on train before fitting; if any train link is not, stop and amend before training. Test gold-span representability is reported only in the single final test evaluation, alongside all registered metrics, and cannot be used to modify the task or rerun. The official scorer consumes confidence-bearing predictions. An independent wrapper recomputes set intersections and exact-set accuracy without importing the official scorer and compares aggregate counts. Bootstrap resampling is by source URL, not event row. Archive all failure/partial records and maintain seed-level results separately from aggregate decisions.
 
 The RAMS paper's published values (Table 2) are literature context only: width-1–5 full-span candidates yield 8.7 dev / 6.0 test F1, gold candidates 73.3 test F1, and parser distractors 24.3 dev / 24.2 test. They are not matched baselines or project outcomes. A positive result establishes only H1 for this narrow graph-acquisition task. H2 requires a separate structured-transfer route and full-path gates; H3 requires a separate multi-step reasoning workload and comparator; historical causal claims remain untested.
 
