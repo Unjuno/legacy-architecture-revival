@@ -13,7 +13,7 @@ from collections import Counter
 MAX_WIDTH = 5
 
 
-def record_coverage(sentences, gold_evt_links):
+def record_coverage(sentences, gold_evt_links, max_width=MAX_WIDTH):
     candidate_spans = set()
     token_sentence = []
     total_tokens = 0
@@ -22,7 +22,7 @@ def record_coverage(sentences, gold_evt_links):
         size = len(sentence)
         token_sentence.extend([sentence_index] * size)
         for start in range(size):
-            for end in range(start, min(size, start + MAX_WIDTH)):
+            for end in range(start, min(size, start + max_width)):
                 candidate_spans.add((total_tokens + start, total_tokens + end))
                 candidates += 1
         total_tokens += size
@@ -38,7 +38,7 @@ def record_coverage(sentences, gold_evt_links):
             stats["out_of_range"] += 1
         elif token_sentence[start] != token_sentence[end]:
             stats["cross_sentence"] += 1
-        elif end - start + 1 > MAX_WIDTH:
+        elif end - start + 1 > max_width:
             stats["too_wide"] += 1
         elif span in candidate_spans:
             stats["covered"] += 1
@@ -47,7 +47,7 @@ def record_coverage(sentences, gold_evt_links):
     return stats
 
 
-def audit(archive_path):
+def audit(archive_path, max_width=MAX_WIDTH):
     totals = Counter()
     rows = 0
     max_candidates = 0
@@ -58,7 +58,7 @@ def audit(archive_path):
         for line_number, raw in enumerate(member, start=1):
             try:
                 row = json.loads(raw)
-                stats = record_coverage(row["sentences"], row["gold_evt_links"])
+                stats = record_coverage(row["sentences"], row["gold_evt_links"], max_width=max_width)
                 if row["split"] != "train":
                     raise ValueError("embedded split mismatch")
             except Exception as exc:
@@ -69,7 +69,7 @@ def audit(archive_path):
     return {
         "split_read": "train_only",
         "rows": rows,
-        "width_cap_tokens": MAX_WIDTH,
+        "width_cap_tokens": max_width,
         "total_candidate_spans": totals["candidates"],
         "max_candidate_spans_per_event": max_candidates,
         "gold_argument_links": totals["links"],
@@ -97,12 +97,16 @@ def self_test():
     assert stats["links"] == 4
     assert stats["covered"] == 3
     assert stats["cross_sentence"] == 1
+    wider = record_coverage([["a", "b", "c", "d", "e", "f"]],
+                            [[[1, 1], [0, 5], "role"]], max_width=6)
+    assert wider["covered"] == 1 and wider["too_wide"] == 0
     print("PASS: width-1–5 span generator and boundary coverage fixture")
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("archive", nargs="?")
+    parser.add_argument("--max-width", type=int, default=MAX_WIDTH)
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
     if args.self_test:
@@ -110,7 +114,9 @@ def main():
         return
     if not args.archive:
         parser.error("archive path required unless --self-test is set")
-    print(json.dumps(audit(args.archive), indent=2, sort_keys=True))
+    if args.max_width < 1:
+        parser.error("--max-width must be at least 1")
+    print(json.dumps(audit(args.archive, max_width=args.max_width), indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":
