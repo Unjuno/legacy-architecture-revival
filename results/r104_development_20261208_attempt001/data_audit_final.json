@@ -1,0 +1,23 @@
+{
+  "cell_max": 100,
+  "cell_min": 100,
+  "cells": 48,
+  "development_sha256": "f557ee47fee9fda23611cf034922ddd60dc53249e16ccf408fce5f993cd356fe",
+  "development_template_lineages": [
+    8,
+    9,
+    10,
+    11
+  ],
+  "errors": {},
+  "fit_dev_entity_overlap": false,
+  "fit_dev_template_lineage_overlap": false,
+  "fit_gzip_sha256": "70d158d6e68e57130bd2fdb56639ecd0e1fbd18dc1e0f33a366556c819ed99c0",
+  "manifest_sha256": "c81ca8c77c9c59d8b5c0817521cb2cae0e2b404e4886c784ff02e03005a192a8",
+  "rows": 4800,
+  "status": "PASS_DEVELOPMENT_DATA_AUDIT",
+  "unique_cluster_ids": 4800,
+  "unique_entity_ids": 76800,
+  "unique_fact_ids": 38400,
+  "unique_query_ids": 9600
+}
