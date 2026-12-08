@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""R104 deterministic FIT-only synthetic corpus writer.
+"""R104 deterministic synthetic corpus constructor.
 
-Development and confirmation writing are intentionally unavailable here.
+The CLI writes fit only; the separately gated development writer imports the
+in-memory constructor. Confirmation writing remains unavailable.
 """
 from __future__ import annotations
 
@@ -22,6 +23,7 @@ MANIFEST_PATH = ROOT / "experiments/r104_role_aware_pooling/template_manifest_v3
 RELATIONS = ("contains", "precedes", "assigned_to", "derived_from")
 SCHEMAS = tuple(itertools.permutations(RELATIONS, 3))
 FIT_COUNT = 12_000
+SPLIT_COUNTS = {"fit": 12_000, "development": 4_800}
 
 
 def sha256_bytes(value: bytes) -> str:
@@ -77,10 +79,9 @@ def _mention_order(text: str, source: str, target: str) -> bool:
     return source_at < target_at
 
 
-def build_cluster(cluster_index: int, manifest: dict) -> dict:
-    if not 0 <= cluster_index < FIT_COUNT:
-        raise ValueError("fit cluster index is out of range")
-    split = "fit"
+def build_cluster(cluster_index: int, manifest: dict, split: str = "fit") -> dict:
+    if split not in SPLIT_COUNTS or not 0 <= cluster_index < SPLIT_COUNTS[split]:
+        raise ValueError(f"{split} cluster index is out of range or split is unsupported")
     split_seed = int(manifest["generation_contract"]["split_seeds"][split])
     rng = cluster_rng(split, split_seed, cluster_index)
     schema_index = cluster_index % len(SCHEMAS)
@@ -121,7 +122,7 @@ def build_cluster(cluster_index: int, manifest: dict) -> dict:
         template = manifest["fact_templates"][relation][template_id]
         text = template.format(a=source, b=target)
         facts.append({
-            "fact_id": f"fit-{split_seed}-{cluster_index}-f{len(facts)}",
+            "fact_id": f"{split}-{split_seed}-{cluster_index}-f{len(facts)}",
             "text": text,
             "relation": relation,
             "source": source,
@@ -157,7 +158,7 @@ def build_cluster(cluster_index: int, manifest: dict) -> dict:
     for query_index, ((predicate, source, target, answer, proof_depth), template_id) in enumerate(query_specs):
         text = manifest["query_templates"][template_id].format(p=predicate, a=source, b=target)
         queries.append({
-            "query_id": f"fit-{split_seed}-{cluster_index}-q{query_index}",
+            "query_id": f"{split}-{split_seed}-{cluster_index}-q{query_index}",
             "text": text,
             "predicate": predicate,
             "source": source,
@@ -168,7 +169,7 @@ def build_cluster(cluster_index: int, manifest: dict) -> dict:
         })
     rng.shuffle(queries)
     return {
-        "cluster_id": f"fit-{split_seed}-{cluster_index}",
+        "cluster_id": f"{split}-{split_seed}-{cluster_index}",
         "cluster_index": cluster_index,
         "seed": split_seed,
         "split": split,
