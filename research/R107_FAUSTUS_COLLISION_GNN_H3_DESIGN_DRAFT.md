@@ -2,6 +2,8 @@
 
 Status: **DESIGN DRAFT; NOT PREREGISTERED; NO DATA GENERATED.** This is a candidate structured-input H3 diagnostic after R86. It does not replace R75, bypass its human-review gate, or claim full FAUSTUS reconstruction.
 
+**Amendment notice:** [Design draft amendment 001](R107_DESIGN_DRAFT_AMENDMENT_001.md) supersedes the initial speed-ratio direction and five-cluster bootstrap specification below. Use marker/GNN throughput ≥2 (equivalently GNN time/marker time ≥2), 20 graph clusters ×25 graphs, and the per-model-seed gates in the amendment. The original text is retained as the prior draft record.
+
 ## Why this is distinct
 
 - R21/R21b/R21c compare the source-derived marker automaton with an equivalent regex/BFS search and analyze path provenance/output representation. They do not compare with a learned graph executor.

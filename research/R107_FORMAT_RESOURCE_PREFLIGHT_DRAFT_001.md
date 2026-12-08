@@ -1,6 +1,6 @@
 # R107 format and resource preflight draft 001
 
-Status: **draft; not preregistered; no generated graphs or labels**. This document fixes a candidate data contract and count-based workload estimate. It is not a resource measurement or a go-ahead to generate data.
+Status: **draft; not preregistered; no generated graphs or labels**. This document fixes a candidate data contract and count-based workload estimate. It is not a resource measurement or a go-ahead to generate data. [Design draft amendment 001](R107_DESIGN_DRAFT_AMENDMENT_001.md) supersedes its provisional 5×100 graph-cluster plan, initial speed-ratio direction, and underspecified confirmatory bootstrap.
 
 ## Relation to existing implementations
 
