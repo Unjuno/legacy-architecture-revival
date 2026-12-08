@@ -30,9 +30,9 @@ def shape_record(fact_count: int, density: str) -> dict:
         "candidate_targets": list(range(12, 28)),
         "density": density,
         "split": "fit",
-        "cluster_root_seed": 107011,
+        "cluster_root_seed": 900000,
         "graph_index": 0,
-        "graph_uid": "fit/107011/0",
+        "graph_uid": "fit/900000/0",
     }
 
 
@@ -42,7 +42,8 @@ def run(output: Path) -> dict:
     rows = []
     for density, fact_count in (("sparse", 160), ("dense", 640)):
         record = shape_record(fact_count, density)
-        assert auditor.audit_protocol_shape(record)["facts"] == fact_count
+        assert record["node_count"] == 80 and len(record["primitive_facts"]) == fact_count
+        auditor.canonical_input_bytes(record)
         source_count = len({row[0] for row in record["primitive_facts"]})
         relation_count = len({row[1] for row in record["primitive_facts"]})
         directed_pair_count = len({(row[0], row[2]) for row in record["primitive_facts"]})

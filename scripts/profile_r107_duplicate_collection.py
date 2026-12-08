@@ -23,16 +23,17 @@ def make_collection() -> list[dict]:
     rows = []
     for i in range(6):
         record, _manifest = mechanics.hand_authored_manifest_fixture()
-        record["graph_uid"] = f"fit/107011/{i}"
+        record["cluster_root_seed"] = 0
+        record["graph_uid"] = f"fit/0/{i}"
         record["graph_index"] = i
         rows.append(record)
     # Six exact copies, each under deterministic bijective relabelings.
     for i, source in enumerate(list(rows)):
         permutation = [(node * 37 + i + 1) % 80 for node in range(80)]
         clone = dict(source)
-        clone["split"], clone["cluster_root_seed"] = "dev", 107101
+        clone["split"], clone["cluster_root_seed"] = "dev", 0
         clone["graph_index"] = i
-        clone["graph_uid"] = f"dev/107101/{i}"
+        clone["graph_uid"] = f"dev/0/{i}"
         clone["primitive_facts"] = [[permutation[s], label, permutation[t]] for s, label, t in source["primitive_facts"]]
         clone["marker_origins"] = [[marker, permutation[node]] for marker, node in source["marker_origins"]]
         clone["candidate_targets"] = [permutation[node] for node in source["candidate_targets"]]
@@ -40,9 +41,9 @@ def make_collection() -> list[dict]:
     # Six changed-label controls are structurally different while retaining shape.
     for i, source in enumerate(list(rows[:6])):
         clone = dict(source)
-        clone["split"], clone["cluster_root_seed"] = "confirm", 107201
+        clone["split"], clone["cluster_root_seed"] = "confirm", 0
         clone["graph_index"] = i
-        clone["graph_uid"] = f"confirm/107201/{i}"
+        clone["graph_uid"] = f"confirm/0/{i}"
         facts = [row[:] for row in source["primitive_facts"]]
         first = facts[0]
         first[1] = "V" if first[1] != "V" else "I"

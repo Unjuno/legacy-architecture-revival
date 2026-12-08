@@ -38,15 +38,15 @@ def fixture_graph(density: str, seed: int, identity: str, split: str, split_seed
 
 
 def valid_id_slots(density: str) -> list[tuple[str, int, int]]:
-    starts = {"fit": 107011, "dev": 107101, "confirm": 107201}
+    # Deliberately outside the preregistered namespace and outside the
+    # superseded 107xxx prototype namespace. These are temporary-only IDs.
     slots = []
-    for split, first_seed in starts.items():
-        for cluster_ordinal in range(20):
-            seed = first_seed + cluster_ordinal
-            for graph_index in range(25):
-                slot_density = "sparse" if (graph_index + cluster_ordinal) % 2 == 0 else "dense"
-                if slot_density == density:
-                    slots.append((split, seed, graph_index))
+    for cluster_ordinal in range(60):
+        seed = 900000 + cluster_ordinal
+        for graph_index in range(25):
+            slot_density = "sparse" if (graph_index + cluster_ordinal) % 2 == 0 else "dense"
+            if slot_density == density:
+                slots.append(("fit", seed, graph_index))
     return slots
 
 

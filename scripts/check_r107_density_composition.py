@@ -15,7 +15,7 @@ from experiments.faustus_r107.contracts import SHA256CounterStream
 
 
 def run() -> dict:
-    starts = {"fit": 107011, "dev": 107101, "confirm": 107201}
+    starts = {"fit": 307011, "dev": 307101, "confirm": 307201}
     values = {"sparse": [], "dense": []}
     by_cluster = defaultdict(lambda: {"sparse": [], "dense": []})
     total_records = 0

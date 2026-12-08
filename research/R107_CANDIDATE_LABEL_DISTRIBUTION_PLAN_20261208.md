@@ -1,6 +1,6 @@
 # R107 candidate-collision label distribution audit plan
 
-Status: **analysis plan only; not an H3 preregistration; no registered graph, candidate label, or model generated.** R107 bits are Table-3 candidate-collision proposals, not accepted semantic inferences. This plan separates guaranteed planted support from any extra proposals enabled by noise and protects confirmation from label-distribution inspection.
+Status: **analysis plan only; not an H3 preregistration; no registered split corpus generated.** R107 bits are Table-3 candidate-collision proposals, not accepted semantic inferences. This plan separates guaranteed planted support from any extra proposals enabled by noise and protects confirmation from label-distribution inspection. Its old prototype ID ranges are quarantined under [Amendment 013](R107_DESIGN_DRAFT_AMENDMENT_013.md); any registered execution must wait for fresh reviewed ranges.
 
 ## Arithmetic known before data generation
 

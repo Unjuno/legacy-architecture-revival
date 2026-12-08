@@ -1,8 +1,9 @@
-"""R107 candidate-collision graph generator (implementation only; preregistration pending).
+"""R107 candidate-collision graph generator (disabled prototype; registration pending).
 
 Do not invoke ``generate_record`` for registered split seeds until the exact
 source/code commit passes independent review and the full resource gate clears.
 The generator deliberately does not import the regex oracle or marker DFA.
+The production seed namespace is unset, and ``generate_record`` is fail-closed.
 """
 from __future__ import annotations
 
@@ -46,16 +47,17 @@ WITNESS_PAIRINGS = (
 )
 MARKER_ORIGINS = tuple((f"m{i:02d}", i) for i in range(12))
 TARGET_ROLE_NODES = CANDIDATE_TARGETS
-SPLIT_SEED_START = {"fit": 107011, "dev": 107101, "confirm": 107201}
+PROTOTYPE_SPLIT_SEED_START = {"fit": 307011, "dev": 307101, "confirm": 307201}
+REGISTERED_GENERATION_ENABLED = False
 
 
 def density_for_id(split: str, root_seed: int, graph_index: int) -> str:
-    """Balanced, ID-unique density allocation for each 20×25 split design."""
-    if split not in SPLIT_SEED_START or not SPLIT_SEED_START[split] <= root_seed < SPLIT_SEED_START[split] + 20:
-        raise ValueError("seed outside frozen split cluster range")
+    """Prototype-only allocation; the production seed namespace is not frozen."""
+    if split not in PROTOTYPE_SPLIT_SEED_START or not PROTOTYPE_SPLIT_SEED_START[split] <= root_seed < PROTOTYPE_SPLIT_SEED_START[split] + 20:
+        raise ValueError("seed outside quarantined prototype split range")
     if isinstance(graph_index, bool) or not isinstance(graph_index, int) or not 0 <= graph_index < 25:
         raise ValueError("graph_index must be in 0..24")
-    cluster_ordinal = root_seed - SPLIT_SEED_START[split]
+    cluster_ordinal = root_seed - PROTOTYPE_SPLIT_SEED_START[split]
     return "sparse" if (graph_index + cluster_ordinal) % 2 == 0 else "dense"
 
 
@@ -153,6 +155,8 @@ def generate_record(density: str, split: str, root_seed: int, graph_index: int) 
     Calling it for registered split IDs is prohibited until preregistration and
     independent exact-commit review are complete.
     """
+    if not REGISTERED_GENERATION_ENABLED:
+        raise RuntimeError("R107 record generation is disabled until independent review and preregistration clear")
     if density not in NOISE_FACTS_PER_DENSITY:
         raise ValueError("density must be sparse or dense")
     if density != density_for_id(split, root_seed, graph_index):

@@ -14,7 +14,7 @@ from experiments.faustus_r107.contracts import SHA256CounterStream
 
 
 def run() -> dict:
-    starts = {"fit": 107011, "dev": 107101, "confirm": 107201}
+    starts = {"fit": 307011, "dev": 307101, "confirm": 307201}
     counts = {density: defaultdict(int) for density in ("sparse", "dense")}
     per_graph = {density: defaultdict(list) for density in ("sparse", "dense")}
     total_graphs = 0

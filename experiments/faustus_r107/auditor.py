@@ -43,10 +43,10 @@ COLLISIONS = {
 }
 MARKER_RE = re.compile(r"m\d{2}\Z")
 SPLITS = {"fit", "dev", "confirm"}
-SPLIT_SEEDS = {
-    "fit": set(range(107011, 107031)),
-    "dev": set(range(107101, 107121)),
-    "confirm": set(range(107201, 107221)),
+PROTOTYPE_SPLIT_SEEDS = {
+    "fit": set(range(307011, 307031)),
+    "dev": set(range(307101, 307121)),
+    "confirm": set(range(307201, 307221)),
 }
 
 
@@ -131,8 +131,11 @@ def canonical_input_bytes(record: Mapping) -> bytes:
     return json.dumps(normalized, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("utf-8")
 
 
-def audit_protocol_shape(record: Mapping) -> dict:
-    """Apply fixed R107 dimensions, split seed/index and density edge counts."""
+def audit_protocol_shape(
+    record: Mapping, *, allow_nonregistered_fixture: bool = False,
+    allow_prototype_identity: bool = False,
+) -> dict:
+    """Validate shape; production identity ranges remain unset pending review."""
     raw = canonical_input_bytes(record)
     if record["node_count"] != 80:
         raise ValueError("R107 node_count must equal 80")
@@ -141,12 +144,19 @@ def audit_protocol_shape(record: Mapping) -> dict:
         raise ValueError("R107 requires exactly marker IDs m00..m11")
     if len(record["candidate_targets"]) != 16:
         raise ValueError("R107 requires 16 candidate targets")
-    if record["cluster_root_seed"] not in SPLIT_SEEDS[record["split"]] or record["graph_index"] not in range(25):
-        raise ValueError("seed/index outside the frozen draft split ranges")
-    cluster_ordinal = record["cluster_root_seed"] - min(SPLIT_SEEDS[record["split"]])
-    expected_density = "sparse" if (record["graph_index"] + cluster_ordinal) % 2 == 0 else "dense"
-    if record["density"] != expected_density:
-        raise ValueError("density does not match the unique graph-ID allocation rule")
+    fixture_identity = (record["split"], record["cluster_root_seed"], record["graph_index"], record["graph_uid"])
+    if allow_nonregistered_fixture:
+        if fixture_identity != ("fit", 0, 0, "fit/0/0") or record["density"] != "sparse":
+            raise ValueError("nonregistered fixture must use the isolated fit/0/0 sparse identity")
+    elif allow_prototype_identity:
+        if record["cluster_root_seed"] not in PROTOTYPE_SPLIT_SEEDS[record["split"]] or record["graph_index"] not in range(25):
+            raise ValueError("seed/index outside the quarantined prototype ranges")
+        cluster_ordinal = record["cluster_root_seed"] - min(PROTOTYPE_SPLIT_SEEDS[record["split"]])
+        expected_density = "sparse" if (record["graph_index"] + cluster_ordinal) % 2 == 0 else "dense"
+        if record["density"] != expected_density:
+            raise ValueError("density does not match the unique graph-ID allocation rule")
+    else:
+        raise ValueError("no registered R107 seed namespace is active; use explicit prototype or fixture mode")
     wanted_facts = {"sparse": 160, "dense": 640}[record["density"]]
     if len(record["primitive_facts"]) != wanted_facts:
         raise ValueError("primitive-fact count does not match density")
@@ -389,13 +399,19 @@ def _reference_permutation(stream: _ReferenceCounterStream, size: int = 80) -> l
     return values
 
 
-def audit_generated_record(record: Mapping, manifest: Mapping) -> dict:
+def audit_generated_record(
+    record: Mapping, manifest: Mapping, *, allow_nonregistered_fixture: bool = False,
+    allow_prototype_identity: bool = False,
+) -> dict:
     """Replay a generator record from its non-label manifest without generator imports.
 
     This verifies deterministic provenance and planted candidate witnesses. It
     does not validate whether those candidates are accepted semantic inferences.
     """
-    audit_protocol_shape(record)
+    audit_protocol_shape(
+        record, allow_nonregistered_fixture=allow_nonregistered_fixture,
+        allow_prototype_identity=allow_prototype_identity,
+    )
     if manifest.get("graph_uid") != record["graph_uid"] or manifest.get("density") != record["density"]:
         raise ValueError("manifest graph identity/density mismatch")
     wanted_fact_count = {"sparse": 160, "dense": 640}[record["density"]]

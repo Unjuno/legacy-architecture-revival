@@ -10,7 +10,8 @@ from experiments.faustus_r107 import auditor, generator
 
 
 def run() -> dict:
-    starts = {"fit": 107011, "dev": 107101, "confirm": 107201}
+    assert generator.REGISTERED_GENERATION_ENABLED is False
+    starts = {"fit": 307011, "dev": 307101, "confirm": 307201}
     counts, ids = {}, set()
     checked = 0
     for split, first_seed in starts.items():
@@ -34,14 +35,23 @@ def run() -> dict:
         "primitive_facts": [list(auditor._fact_from_noise_index(i)) for i in range(160)],
         "marker_origins": [[f"m{i:02d}", i] for i in range(12)],
         "candidate_targets": list(range(12, 28)), "density": "dense", "split": "fit",
-        "cluster_root_seed": 107011, "graph_index": 0, "graph_uid": "fit/107011/0",
+        "cluster_root_seed": 307011, "graph_index": 0, "graph_uid": "fit/307011/0",
     }
     try:
-        auditor.audit_protocol_shape(record)
+        auditor.audit_protocol_shape(record, allow_prototype_identity=True)
     except ValueError as error:
         assert "density" in str(error)
     else:
         raise AssertionError("density/ID mismatch was accepted")
+    valid_prototype = dict(record)
+    valid_prototype["density"] = "sparse"
+    valid_prototype["primitive_facts"] = [list(auditor._fact_from_noise_index(i)) for i in range(160)]
+    try:
+        auditor.audit_protocol_shape(valid_prototype)
+    except ValueError as error:
+        assert "no registered R107 seed namespace is active" in str(error)
+    else:
+        raise AssertionError("prototype record passed normal auditor validation without opt-in")
     return {
         "status": "PASS_MECHANICS_ONLY",
         "rule": "sparse iff (graph_index + cluster_ordinal) % 2 == 0",
@@ -49,6 +59,8 @@ def run() -> dict:
         "unique_graph_ids": len(ids),
         "per_split_density_counts": counts,
         "mismatched_density_rejected": True,
+        "prototype_rejected_without_explicit_audit_flag": True,
+        "registered_generation_enabled": generator.REGISTERED_GENERATION_ENABLED,
         "records_or_labels_generated": 0,
     }
 

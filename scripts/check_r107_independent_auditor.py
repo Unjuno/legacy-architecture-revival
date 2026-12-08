@@ -27,7 +27,7 @@ assert auditor._fact_from_noise_index(80 * 6 * 79 - 1) == (79, "V", 78)
 
 def hand_authored_manifest_fixture():
     """Construct a non-registered record/manifest without calling generator code."""
-    split, seed, graph_index = "fit", 107011, 0
+    split, seed, graph_index = "fit", 0, 0
     streams = {
         name: auditor._ReferenceCounterStream(split, seed, graph_index, name)
         for name in ("witness_lengths", "noise_facts", "node_permutation")
@@ -191,7 +191,7 @@ def run():
     assert duplicate_rows == [(0, 1, "role_preserving_isomorphism")]
 
     fixture_record, fixture_manifest = hand_authored_manifest_fixture()
-    manifest_replay = auditor.audit_generated_record(fixture_record, fixture_manifest)
+    manifest_replay = auditor.audit_generated_record(fixture_record, fixture_manifest, allow_nonregistered_fixture=True)
     assert manifest_replay["primitive_facts"] == 160
     assert manifest_replay["witness_paths"] == 10
 
@@ -208,7 +208,7 @@ def run():
         "generated_record_provenance_fixture": "HAND_AUTHORED_NON_REGISTERED_RECORD_AND_MANIFEST",
         "generator_imported_or_called": False,
         "registered_graphs_created": 0,
-        "labels_or_models_created": 0,
+        "registered_records_or_label_rows_created": 0,
         "semantic_gold_claim": False,
     }
 
