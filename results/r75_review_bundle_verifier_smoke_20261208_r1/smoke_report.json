@@ -1,0 +1,15 @@
+{
+  "actual_review_worksheets_modified": false,
+  "candidate_hash_binding_case": "NOT_READY_REVIEW_BUNDLE_INCOMPLETE_OR_MISALIGNED",
+  "candidate_modified": false,
+  "identity_tamper_case": "NOT_READY_REVIEW_BUNDLE_INCOMPLETE_OR_MISALIGNED",
+  "limitations": [
+    "This tests structural code behavior only; it does not validate a real reviewer, truth conditions, naturalness, or independence."
+  ],
+  "metadata_rows": 140,
+  "overlap_rows": 66,
+  "scope": "temporary synthetic placeholder values only; no actual review decisions",
+  "semantic_rows": 140,
+  "status": "MECHANICS_SMOKE_PASS",
+  "synthetic_complete_case": "STRUCTURALLY_COMPLETE_REQUIRES_INDEPENDENT_IDENTITY_AND_SEMANTIC_AUDIT"
+}

@@ -1,0 +1,28 @@
+{
+  "candidate_sha256": "d6725c732762b77d78f6947af44bc0aae6928c069b74d922d2ec2f9f8b3e0bdc",
+  "candidate_sha_claim_matches": true,
+  "data_generated": false,
+  "error_categories": {
+    "metadata": 1540,
+    "overlap": 264,
+    "semantic": 700
+  },
+  "limitations": [
+    "This is structural validation only; it does not establish reviewer identity, independence, conflicts, semantic correctness, or naturalness.",
+    "It does not merge responses into a registry or set freeze status. A maintainer must verify identity/conflicts, create an additive registry, and run the current registry validator."
+  ],
+  "row_counts": {
+    "expected_form_rows": 140,
+    "expected_overlap_rows": 66,
+    "metadata_rows": 140,
+    "overlap_rows": 66,
+    "semantic_rows": 140
+  },
+  "status": "NOT_READY_REVIEW_BUNDLE_INCOMPLETE_OR_MISALIGNED",
+  "structural_errors": 2504,
+  "worksheet_sha256": {
+    "metadata_sha256": "97bf75c86043e3af3f50e369f068777d25372c2b2fbdd6ec95aa01c2d2763bf0",
+    "overlap_sha256": "283ca7ffa347fee2ab1147078c143288261d3462828beb6c6c31273aba410409",
+    "semantic_sha256": "3bfea82ad1b122c7068980606afe23ed216c9629fe0d06de20ffea8e27e2b9a4"
+  }
+}
