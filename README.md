@@ -2,6 +2,8 @@
 
 ## Overall objective: ACTIVE — NOT COMPLETE
 
+**RAMS compute gate is now preregistered (Amendment 006, 2026-12-08):** frozen A/B implementations and a 64-record train-only reservoir profile will decide whether the three-seed fit can fit inside 21,600 CPU-seconds. The profile is a budget screen, not an H1 result; no model has been fit and dev/test annotations remain unopened. If projected work or peak RSS exceeds the registered gate, full fitting stops and the budget failure is archived. See [Amendment 006](research/RAMS_H1_PREREGISTRATION_AMENDMENT_006_20261208.md). Overall objective remains ACTIVE.
+
 **RAMS width-5 candidate condition failed before model fitting (2026-12-08).** The train-only audit covers 16,303/17,026 gold links (95.7536%); 723 links are wider than five tokens. No model fit or dev/test label access occurred. Preserve this failure; next is a train-only width-distribution/candidate-cost diagnostic before any amendment. RAMS H1 remains NOT_RUN and the overall objective remains active. See [attempt 001](results/rams_train_candidate_coverage_20261208_r1/README.md).
 
 **RAMS train-only width diagnostic:** cap 16 covers 99.8355% of train links at 2.56× cap-5 candidates; cap 24 gives 99.9413% at 3.23×. Maximum width is 50; 28 links exceed cap 16. This supports considering a qualified cap-16 task before fitting, but is not a model result and no dev/test annotations were read. See [diagnostic](results/rams_train_span_width_diagnostic_20261208_r1/README.md).

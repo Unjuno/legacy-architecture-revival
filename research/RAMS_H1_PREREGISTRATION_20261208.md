@@ -1,6 +1,6 @@
 # RAMS H1 preregistration — text-to-event-role structure
 
-Status: **FROZEN DESIGN; Amendments 001–005 govern test isolation, full-context windows, token alignment, the qualified width-16 task, and role vocabulary.** Metadata and train-only width/candidate audits are archived without dev/test annotation access. See [Amendments 001](RAMS_H1_PREREGISTRATION_AMENDMENT_001_20261208.md), [002](RAMS_H1_PREREGISTRATION_AMENDMENT_002_20261208.md), [003](RAMS_H1_PREREGISTRATION_AMENDMENT_003_20261208.md), [004](RAMS_H1_PREREGISTRATION_AMENDMENT_004_20261208.md), and [005](RAMS_H1_PREREGISTRATION_AMENDMENT_005_20261208.md).
+Status: **FROZEN DESIGN; Amendments 001–006 govern test isolation, full-context windows, token alignment, the qualified width-16 task, role vocabulary, implementation, and compute profiling.** Metadata and train-only width/candidate audits are archived without dev/test annotation access. See [Amendments 001](RAMS_H1_PREREGISTRATION_AMENDMENT_001_20261208.md), [002](RAMS_H1_PREREGISTRATION_AMENDMENT_002_20261208.md), [003](RAMS_H1_PREREGISTRATION_AMENDMENT_003_20261208.md), [004](RAMS_H1_PREREGISTRATION_AMENDMENT_004_20261208.md), [005](RAMS_H1_PREREGISTRATION_AMENDMENT_005_20261208.md), and [006](RAMS_H1_PREREGISTRATION_AMENDMENT_006_20261208.md).
 
 ## Research question and hypothesis
 

@@ -1,5 +1,9 @@
 # Research agenda
 
+## Immediate execution: RAMS H1 CPU budget gate
+
+Amendment 006 is frozen before fitting. Run the 64-record seed-4508 train-only profile for the exact width-16 A/B routes, record full-route per-record time and peak RSS, then apply its fixed projection against 21,600 CPU-seconds. A passing profile allows the preregistered three-seed fit; a failing profile requires immutable `NOT_RUN_BUDGET_EXCEEDED` evidence and a new lower-cost candidate protocol before any fit. The profile is not a model-quality result. Test labels stay unopened.
+
 ## Current active objective (2026-12-07)
 
 **RAMS pre-fit tokenizer/ontology gates passed (2026-12-08).** All contexts fit the deterministic full-window policy; 29 zero-piece source tokens map to UNK. All train gold roles are ontology-compatible. The model workload would enumerate 43.6M event-role-span tuples; the CPU budget still must be confirmed by a profile. No model fit and no dev/test annotation access yet. See [tokenizer audit](../results/rams_wordpiece_window_audit_20261208_r1/README.md) and [role audit](../results/rams_role_vocabulary_audit_20261208_r1/README.md).
