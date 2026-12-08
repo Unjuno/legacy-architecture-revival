@@ -8,6 +8,8 @@ R21's `run.py` stores each traversable adjacency item as `(label, inverse, targe
 
 The R107 semantic implementation under comparison remains the partial nine-state recognizer in `experiments/faustus_minimal/marker_states.py`. It implements marker-state recognition and Table-3 proposals, not KODIAK's full agenda/acceptance behavior.
 
+The proposed GNN layer is now made concrete for cost accounting (still draft): for each node matrix `H`, first project all nodes once through each of twelve relation matrices and one self matrix, then sum `H W_self + Σ_r A_r^T(H W_r)`, add residual `H`, apply LayerNorm and ReLU. Each `W_r` and `W_self` is 64×64 with no bias; LayerNorm has learned scale/offset. The node input is projected 4→64. The query vector is `[h_a+h_b, abs(h_a-h_b), h_t]` (192 values), followed by Linear(192,128), ReLU, Linear(128,6). No dropout. This explicit formula is a resource-estimate assumption; the final preregistration must either freeze it exactly or amend all estimates before data.
+
 ## Candidate canonical graph record
 
 One graph record contains:
@@ -16,7 +18,7 @@ One graph record contains:
 {
   "schema": "r107-graph-v1",
   "node_count": 80,
-  "primitive_facts": [["u", "I|D|S|C|F|V", "v"]],
+  "primitive_facts": [[0, "I|D|S|C|F|V", 1]],
   "marker_origins": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
   "candidate_targets": [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27],
   "density": "sparse|dense",
@@ -24,7 +26,7 @@ One graph record contains:
 }
 ```
 
-Primitive facts are directed and stored once as `(source,label,target)`. A worker deterministically projects each fact `(u,L,v)` into two traversal channels: `u -L_forward-> v` and `v -L_inverse-> u`. The marker executor and regex oracle receive the same eight traversal types used by R21 (forward I,D,S,C,V; forward F; inverse S,F; inverse C); the GNN receives 12 directed relation channels (six labels × forward/inverse). This makes inverse traversal explicit without counting a fact twice in the graph's edge budget. Degree strata are based on primitive facts: 160 facts for sparse and 640 for dense, exactly; self-loops and duplicate `(u,label,v)` facts are rejected. The counts are targets, not promises that every node has that out-degree.
+Primitive facts are directed and stored once as `(source,label,target)`. A worker deterministically projects each fact `(u,L,v)` into two traversal channels: `u -L_forward-> v` and `v -L_inverse-> u`. Both routes receive this same 12-channel input (six labels × forward/inverse). The marker automaton has only eight matching transition types: forward I,D,S,C,V and inverse F,S,C; it ignores the other four channels, as in R21. The GNN may learn from any channel in the supplied graph, which is part of the learned-executor comparison, not an input-data difference. This makes inverse traversal explicit without counting a fact twice in the graph's edge budget. Degree strata are based on primitive facts: 160 facts for sparse and 640 for dense, exactly; self-loops and duplicate `(u,label,v)` facts are rejected. The counts are targets, not promises that every node has that out-degree.
 
 Node roles before permutation are fixed: 0–11 are marker origins; 12–27 are candidate targets; 28–79 are other nodes. Node features are constant bias, primitive-fact in-degree, primitive-fact out-degree, and origin bit. Candidate-target role and node ID are not supplied as features. Query tuple IDs name a source pair and a candidate target for evaluation/output only. Apply a fresh uniform node permutation after constructing witnesses and noise; all workers receive only the permuted graph and mapped marker/query references. The permutation is an input transformation, never a gold feature.
 
@@ -40,7 +42,7 @@ Each graph contains five positive witness pairings with distinct marker origins 
 | View | `I D* V D* C_inverse` |
 | Constraint | `I D* S` |
 
-Each `D*` length is sampled independently and uniformly from `{0,1,2}`. A witness step with an inverse traversal inserts the underlying primitive fact in the opposite direction. Internal witness nodes are unique across all ten half-paths; only the paired endpoints (their designated origins and shared target) are shared. The maximum internal allocation is 43 nodes, below the 52-node non-role pool. Witness facts are inserted before noise. Noise adds unique non-self facts until total primitive-fact count is exactly 160 or 640. If a witness set exceeds its assigned stratum budget, reject and redraw the witness lengths using the frozen RNG stream; do not silently delete witnesses or change target density.
+Each `D*` length is sampled independently and uniformly from `{0,1,2}`. A witness step with an inverse traversal inserts the underlying primitive fact in the opposite direction. Internal witness nodes are unique across all ten half-paths; only the paired endpoints (their designated origins and shared target) are shared. The maximum internal allocation is 43 nodes, below the 52-node non-role pool. The maximum witness-fact count is 53 (sum of the ten half-path lengths at every D*=2), below the 160 sparse budget, so witness-budget redraw is unnecessary. Witness facts are inserted before noise. Noise adds unique non-self facts until total primitive-fact count is exactly 160 or 640.
 
 Table-3 labels are generated only by independent regex recognition followed by direct pair expansion, never by the marker transition table. The gold vector has six booleans in fixed order: Double Elaboration, Elaboration, Reference Resolution, View Application, Concretion, Relation Concretion. A bit is true for `(unordered marker pair,target)` exactly when both different markers have an accepted path half at that target and the corresponding unordered property pair maps to that Table-3 class. Elaboration/Filler maps to both Concretion bits. Multiple accepted paths for the same marker/property/target do not duplicate a query label. Every one of the 12-choose-2 = 66 marker pairs is combined with each of the 16 candidate targets, yielding 1,056 unique query tuples per graph.
 
@@ -59,7 +61,7 @@ Given the current provisional counts:
 - Full correctness scoring: all 1,056 query tuples for each route and graph. GNN query-head rows over confirmation and three model seeds: `500 ×1,056 ×3 = 1,584,000`; graph encodings: 1,500 (500 graphs ×3 seeds), absent a justified identical frozen encoder cache across model seeds.
 - Timing query subset workload: `1 + 16 + 64 + 256 = 337` query calls per graph/workload setting. Ten paired repeats across 500 confirmation graphs and three GNN seeds imply 5,055,000 query-head rows and 15,000 graph-encoding calls if every seed is timed independently. Marker query lookup may batch all outputs; actual timings must include graph parsing, graph feature/channel construction, graph encoding/recognition, requested query work, and answer serialization. Report graph setup and marginal query time separately.
 
-These are arithmetic counts, not FLOPs, wall time, energy, memory, or measured throughput. Before preregistration, implement a **data-free** representative tensor/resource preflight with no generated R107 graph, no labels, and no model fitting. Record hardware, runtime/backend, thread count, precision, estimated peak memory and total runtime with uncertainty margin. If it exceeds available authorized budget, revise the design before freezing and document the reason. Do not infer architecture superiority from operation counts alone.
+These are arithmetic counts, not FLOPs, wall time, energy, memory, or measured throughput. The [static preflight script](../scripts/preflight_r107_static_budget.py) turns the stated dimensions into parameter, major-tensor-size, and MAC upper-bound arithmetic without generating graph data, labels, random tensors, models, or predictions. Its output is archived at [static estimate](../results/r107_resource_preflight_20261208_r1/README.md). It assumes the matrix layer formula above and reports neither runtime nor peak RSS. A later data-free measured tensor/backend preflight may use shape-only tensors, but must not make R107 graph records or train a model; record hardware, runtime/backend, thread count, precision, measured peak memory and total runtime with margin. If actual measured feasibility exceeds available authorized budget, revise the design before freezing. Do not infer architecture superiority from operation counts alone.
 
 ## R107 H3-specific H/T/D/C/U refinement
 
