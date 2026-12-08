@@ -30,7 +30,7 @@ def fixture_world() -> dict:
                 {"fact_id": "f000", "input_index": 0, "relation": "instance_of", "subject": "entity_00", "object": "category_00"},
                 {"fact_id": "f001", "input_index": 1, "relation": "has_property", "subject": "category_00", "object": "value_00"},
             ],
-            "answers": [{"query_id": "q_entity_00", "entity": "entity_00", "answer": "value_00", "support_fact_ids": ["f000", "f001"]}],
+            "answers": [{"query_id": "q_entity_00", "entity": "entity_00", "answer": "value_00", "proof_fact_ids": ["f000", "f001"]}],
         },
     }
 
@@ -58,7 +58,7 @@ def fixture_world_scale16() -> dict:
         query_id = f"q_{entity}"
         category = f"category_{int(entity[-2:]) % categories:02d}"
         questions.append({"query_id": query_id, "text": f"Which trait does {entity} inherit?"})
-        answers.append({"query_id": query_id, "entity": entity, "answer": category_value[category], "support_fact_ids": [entity_fact_id[entity], property_fact_id[category]]})
+        answers.append({"query_id": query_id, "entity": entity, "answer": category_value[category], "proof_fact_ids": [entity_fact_id[entity], property_fact_id[category]]})
     return {
         "schema_version": 1, "study_id": "mechanics_fixture_only", "world_id": "fixture_scale16",
         "seed": 11, "partition": "development", "world_index": 0,
@@ -106,7 +106,7 @@ def main() -> int:
         cases["changed_answer"] = {"accepted_as_model_error": ok and accuracy == 0.0, "accuracy": accuracy, "errors": report.get("errors", {})}
 
         bad_world = copy.deepcopy(world)
-        bad_world["annotations"]["answers"][0]["support_fact_ids"] = ["f001", "f000"]
+        bad_world["annotations"]["answers"][0]["proof_fact_ids"] = ["f001", "f000"]
         ok, report = invoke([bad_world], [good], work, "wrong_proof_order")
         cases["wrong_proof_order"] = {"rejected": not ok, "errors": report.get("errors", {})}
 

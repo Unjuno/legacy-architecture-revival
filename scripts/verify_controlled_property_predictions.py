@@ -106,7 +106,7 @@ def derive_world(world: dict) -> tuple[dict[str, str], dict[str, str], dict[str,
         # Stored answer and proof are checked as independent consistency fields.
         if answer.get("query_id") != query_id or answer.get("entity") != entity or answer.get("answer") != expected:
             raise ValueError("gold answer disagrees with independently composed path")
-        proof = answer.get("support_fact_ids")
+        proof = answer.get("proof_fact_ids")
         expected_proof = [fact_by_relation_subject.get(("instance_of", entity)), fact_by_relation_subject.get(("has_property", category))]
         if not isinstance(proof, list) or proof != expected_proof or any(fid not in fact_ids for fid in proof):
             raise ValueError("proof references do not identify the ordered two-edge path")

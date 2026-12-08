@@ -6,6 +6,9 @@ Controlled property-inheritance implementation update (2026-12-08): schema v2 no
 
 R75 intake work (2026-12-08): a new structural-only verifier now binds all three blank review worksheets to the exact v8 r8 candidate hash. Its temporary mechanics smoke passes the complete-shaped case and rejects wrong-hash and changed-form cases; the real blank bundle returns `NOT_READY` with 140+140 form rows and 66 overlap rows pending. This does not supply or validate human judgments. The three CSVs remain ready for an independent reviewer. See [intake addendum](R75_REVIEW_BUNDLE_INTAKE_ADDENDUM_20261208.md) and [smoke archive](../results/r75_review_bundle_verifier_smoke_20261208_r1/README.md). Continue independent research work elsewhere while review is pending; R75 data generation remains gated.
 
+The first H3 E/G runner slice now trains and scores on temporary generated worlds with independent replay. Confirmation is gate-protected and the generator/replay proof-field mismatch is fixed. Continue by adding A/B and then C/D and connecting the slices to the full schema-v2 bundle; registered data stay gated until an end-to-end temporary bundle passes and resource use is remeasured. H1/H2/H3 remain NOT_RUN. See [Audit 012](CONTROLLED_PROPERTY_INHERITANCE_IMPLEMENTATION_AUDIT_012.md) and [mechanics archive](../results/controlled_property_h3_runner_mechanics_20261208_r1/README.md).
+
+
 Controlled property-inheritance update: raw extraction records and independent replay are now mandatory, with world/output/replay hashes tied into the schema-v2 manifest and statistics artifact. The mutation fixture passes. This remains infrastructure-only; implement the full train→extract/answer→decode→timing runner next. See [Amendment 016](CONTROLLED_PROPERTY_INHERITANCE_AMENDMENT_016.md), [Audit 011](CONTROLLED_PROPERTY_INHERITANCE_IMPLEMENTATION_AUDIT_011.md), and [mechanics archive](../results/controlled_property_extraction_provenance_mechanics_20261208_r1/README.md).
 
 

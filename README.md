@@ -4,6 +4,9 @@
 
 **Runner manifest audit (2026-12-08):** found that manifest v1 cannot distinguish training from evaluation inputs, bind learned BIO/MLP heads, or enforce the complete seed/partition/scale inventory. A subset could pass the current structural auditor. This blocks any claim-bearing run bundle; schema correction is now the next prerequisite. See [audit 009](research/CONTROLLED_PROPERTY_INHERITANCE_IMPLEMENTATION_AUDIT_009.md).
 
+**H3 runner slice + generated-world replay correction (2026-12-08): `PASS_MECHANICS_ONLY`.** The first E/G runner trains temporary scale-specific MLP heads and independently replays 204 synthetic predictions across 12 timing groups; confirmation refuses to run without a passing development authorization. The smoke also found and fixed a replay schema mismatch (`proof_fact_ids` vs the generator’s field). This is not an H3 result, and the full runner remains incomplete. See [Amendment 017](research/CONTROLLED_PROPERTY_INHERITANCE_AMENDMENT_017.md), [Audit 012](research/CONTROLLED_PROPERTY_INHERITANCE_IMPLEMENTATION_AUDIT_012.md), and [mechanics archive](results/controlled_property_h3_runner_mechanics_20261208_r1/README.md).
+
+
 **Raw extraction provenance follow-up (2026-12-08): `PASS_MECHANICS_ONLY`.** Amendment 016 adds mandatory raw triple-extraction and independent replay artifacts to the run bundle; the statistics record binds that replay hash. A mutation that refreshes the manifest file hash but leaves the extraction replay fixed is rejected. No registered data or model outputs exist. See [Amendment 016](research/CONTROLLED_PROPERTY_INHERITANCE_AMENDMENT_016.md), [Audit 011](research/CONTROLLED_PROPERTY_INHERITANCE_IMPLEMENTATION_AUDIT_011.md), and [mechanics archive](results/controlled_property_extraction_provenance_mechanics_20261208_r1/README.md). The integrated runner remains next.
 
 
