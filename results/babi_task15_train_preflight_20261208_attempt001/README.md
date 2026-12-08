@@ -1,6 +1,6 @@
 # bAbI Task 15 train-only source alignment
 
-**Registered result: `FAIL_SOURCE_ALIGNMENT`.** This result is a strict train-only candidate/source audit, not an architecture experiment. The audit script and criteria were committed before the English 1k training member was opened. The official test, 10k variants, Hindi and shuffled variants remain unopened. No model or checkpoint was loaded.
+**Frozen script output: `FAIL_SOURCE_ALIGNMENT`; written-decision conformance: `UNCERTAIN_IMPLEMENTATION_DEVIATION`.** This is a train-only candidate/source audit, not an architecture experiment. The audit script was committed before the English 1k training member was opened. Review found the written D criterion did not explicitly specify plural answer forms and stated the one-to-one generator condition only implicitly, although the frozen script enforced both. The script output is preserved unchanged; see [`DECISION_CONFORMANCE_ADDENDUM.md`](DECISION_CONFORMANCE_ADDENDUM.md). The official test, 10k variants, Hindi and shuffled variants remain unopened. No model or checkpoint was loaded.
 
 ## Registered audit outcome
 
@@ -17,7 +17,7 @@ The archive and member hashes, exact per-category errors, parser SHA and scope f
 
 A separate post-hoc train-only diagnostic, clearly outside the registered gate, found that the released answer labels are singular (`cat`, `mouse`, `sheep`, `wolf`). After singular/plural normalization, all 1,000 answers agree with the actor→category→fear path and all 1,000 stored support pairs identify that path. However, only 13/250 stories have the one-to-one four-category mapping required by the inspected generator source. See [`POSTHOC_DIAGNOSTIC.md`](POSTHOC_DIAGNOSTIC.md), [`posthoc_diagnostic.json`](posthoc_diagnostic.json), and the separate diagnostic script.
 
-This means the strict FAIL is **not evidence that the released task's two-edge answer semantics are wrong**. It records that the precommitted parser's answer-form assumption and the exact-generator structure do not match the train member. The post-hoc normalization cannot retroactively change the registered result or establish which generator revision produced the data. The new post-hoc file does not overwrite `audit.json` or alter the test boundary.
+This means the frozen script's FAIL is **not evidence that the released task's two-edge answer semantics are wrong**. Since the written decision rule did not fully specify two enforced conditions, its conformance status is uncertain; the failure remains a valid record of the frozen implementation's output, not an unambiguous preregistered decision. The post-hoc normalization cannot retroactively change that output or establish which generator revision produced the data. Neither addendum overwrites `audit.json` or alters the test boundary.
 
 ## Limits and decision
 

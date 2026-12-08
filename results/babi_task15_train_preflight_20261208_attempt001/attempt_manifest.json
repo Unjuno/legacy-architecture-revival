@@ -12,6 +12,8 @@
   "command": "python scripts/audit_babi_task15_train.py --report results/babi_task15_train_preflight_20261208_attempt001/audit.json",
   "exit_code": 2,
   "status": "FAIL_SOURCE_ALIGNMENT",
+  "protocol_conformance_status": "UNCERTAIN_IMPLEMENTATION_DEVIATION",
+  "protocol_conformance_addendum": "results/babi_task15_train_preflight_20261208_attempt001/DECISION_CONFORMANCE_ADDENDUM.md",
   "posthoc_diagnostic_status": "POSTHOC_TRAIN_ONLY_DIAGNOSTIC_NOT_A_GATE_RESULT",
   "environment": {
     "python": "3.12.14",
