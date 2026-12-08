@@ -13,3 +13,7 @@ Registered 2026-12-08 before downloading model weights or running a model forwar
 ## Data and budget boundary
 
 No registered train/development/confirmation data are generated. The temporary profile world is a mechanics fixture only, and only `inputs.story`/`inputs.questions` are passed to the models. Do not use output token text to tune prompts. If the recorded cost projects the frozen initial dataset over budget, amend sample counts before generating any registered partition.
+
+## Resource-gate clarification
+
+The archived [model preflight 001](../results/controlled_property_inheritance_model_preflight_20261208_attempt001/README.md) passes only the pinned-artifact CPU load and tiny forward gate. It does **not** clear the 21,600 CPU-second full-study cap. Study-scale batching, fitting, direct-teacher inference, extraction, and complete serving paths remain unprofiled. Before any registered data generation, complete the separately registered [scale and fit budget profile](CONTROLLED_PROPERTY_INHERITANCE_SCALE_BUDGET_PLAN_001.md), freeze the actual study counts, and record any pre-data amendment. No result from the tiny smoke may be extrapolated as an efficiency claim.
