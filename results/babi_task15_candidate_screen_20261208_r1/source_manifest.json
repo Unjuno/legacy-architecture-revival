@@ -1,0 +1,57 @@
+{
+  "candidate": "Facebook bAbI Task 15 Basic Deduction",
+  "decision": "KEEP_NARROW_FALLBACK_DO_NOT_DISPLACE_R75",
+  "data_payload_accessed": false,
+  "primary_paper": {
+    "arxiv": "1502.05698",
+    "version_read": "v10",
+    "sections": ["§3", "Table 2, pp. 4-5", "Table 3, p. 7", "§6, p. 9"],
+    "facts_are_source_reported_not_reproduced": true
+  },
+  "generator_source": {
+    "repository": "facebookarchive/bAbI-tasks",
+    "commit": "ccd8fd6af76d35346109e7bb5f7de9138d055e01",
+    "path": "lua/babi/tasks/Deduction.lua",
+    "url": "https://github.com/facebookarchive/bAbI-tasks/blob/ccd8fd6af76d35346109e7bb5f7de9138d055e01/lua/babi/tasks/Deduction.lua",
+    "git_blob": "91d5254a87f867d109a88c90fefbd78f65d09d4d",
+    "bytes": 2351,
+    "sha256": "c60e7b47c5005a39fc3611f9247993573bd50deb11de8f28b5eed3235b2e9b9a"
+  },
+  "data_license_provenance": "local bAbI v1.2 archive README documents CC BY 3.0 and Internet Archive retrieval; no Task 15 member bytes or contents read",
+  "generator_license": {
+    "path": "LICENSE.md",
+    "bytes": 1531,
+    "sha256": "e1001aeb5356260c3ed9b4fc0c658c8a608816d97e4cae0b01b8edf0755db1dc",
+    "statement": "pinned repository LICENSE.md states BSD license for bAbI tasks software"
+  },
+  "reported_generator_structure": {
+    "actors": 4,
+    "animal_categories": 4,
+    "actor_category_facts": 4,
+    "category_fear_facts": 4,
+    "queries_per_world": 4,
+    "support_clauses_per_query": 2,
+    "facts_shuffled_before_queries": true
+  },
+  "reported_paper_results_task15_percent": {
+    "ngram_classifier": 20,
+    "lstm": 21,
+    "structured_svm_external_resources": 96,
+    "memnn_original": 74,
+    "memnn_adaptive_memory": 73,
+    "memnn_adaptive_memory_plus_ngrams": 100,
+    "memnn_adaptive_memory_plus_nonlinearity": 77,
+    "memnn_adaptive_memory_plus_ngrams_plus_nonlinearity": 100,
+    "combined_memnn_reported_examples_required_for_95_percent": 100
+  },
+  "unknowns": [
+    "whether this exact generator revision produced the retained Task 15 archive members",
+    "how the broader generator stack realized Deduction.lua clauses into the released English sentences",
+    "whether a fresh composition-held-out split can produce a non-ceiling but still source-faithful task",
+    "actual parser, executor, and end-to-end architecture quality or cost"
+  ],
+  "H1": "NOT_RUN",
+  "H2": "NOT_RUN",
+  "H3": "NOT_RUN",
+  "historical_cause": "NOT_ESTABLISHED"
+}
