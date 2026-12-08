@@ -1,15 +1,21 @@
 # Controlled property-inheritance implementation audit 022
 
-Date: 2026-12-08. Scope: correction of the integrated runner's exact-commit source-audit report handling. This is an author-side implementation audit, not an independent source review.
+Date: 2026-12-08. Scope: five-seed synthetic mechanics extension of the route bundle. This is not the production orchestrator and not an independent source review.
 
-## Finding and correction
+## H / T / D / C / U
 
-Static review found Amendment 024's original source-audit location requirement unsatisfiable: the runner required a clean tree and a report whose commit equaled HEAD, while also requiring the report to be inside the repository. Committing that report changes HEAD; leaving it untracked dirties the tree. The runner now accepts the report as an external local regular file, validates status/commit/complete code hashes/recommendation/gate retention against clean HEAD, copies it into the run directory, revalidates the copy before opening world inputs, and binds the copy as the manifest's `source_audit` artifact. The source-audit packet now documents this non-self-referential contract.
+- **H:** The existing A/B/C/D/E/G/O route runners and shared output/replay interfaces handle the frozen five-seed identity set across a small synthetic fit/development fixture.
+- **T:** Run mechanics-only route runners on two fit worlds per seed and 101 development worlds per seed; merge predictions, extractions and timing records; run independent prediction, extraction and timing replayers. Preserve a failed harness attempt and corrected attempt separately.
+- **D:** Pass if every route reports `PASS_MECHANICS_ONLY`, all three replayers report `PASS`, and five seed groups appear with expected small/large scale coverage.
+- **C:** The fixture is far smaller than the registered inventory and covers interfaces only. It does not test the production orchestrator, registered dataset audit, source-audit enforcement, finalizer, confirmation authorization, or complete integrated resource projection. A single host run cannot establish a speed advantage.
+- **U:** The synthetic run is only a partial temporary gate. Independent source review and a full production-orchestrator bundle/resource check remain open. No registered input or confirmation data were used.
 
-## Verification and boundary
+## Result
 
-The runner compiles; its command-line help remains available. The source-audit validation function accepts a report path independent of the repository and still rejects mismatched commit or code hashes. No registered data, models, or route code were invoked. The fix does not establish reviewer identity or independence; the external review process remains required. Registered data and all H1/H2/H3 outcomes remain NOT_RUN.
+Attempt 001 is preserved as `HARNESS_IDENTITY_FAIL`: the driver used seeds outside the validator's allowed frozen seed inventory. The routes themselves completed; prediction replay rejected the bundle. Attempt 002 used `{11,22,33,44,55}` and passed all four mechanics route runners plus three independent replayers. It covered 10 fit and 505 evaluation worlds, produced 47,820 prediction rows, 37,465 extraction records and 4,695 timing records. Wall time was 210.53 seconds, child CPU 212.76 seconds and maximum child RSS 787,128 KiB. The raw inputs/outputs/logs and driver are retained under [attempt 002](../results/controlled_property_five_seed_mechanics_20261208_attempt002/README.md).
 
-## Remaining work
+The H2 route used the pinned local FLAN-T5-small model. This is not a registered benchmark result, H1/H2/H3 decision, or comparison of architecture-specific efficiency.
 
-Commit and push this correction, then obtain an independent review tied to that exact code commit. Only after a passing review and complete-run resource check may the frozen development data gate open. Overall goal ACTIVE / NOT COMPLETE.
+## Next
+
+Complete the production orchestrator's five-seed schema-v2 bundle, source/data audit, manifest verification and conservative resource gate only after an actual independent source review binds the exact committed code. No registered development examples or scoring may be run before that review. The overall research objective remains ACTIVE / NOT COMPLETE.

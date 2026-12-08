@@ -1,0 +1,86 @@
+{
+  "expected_h2_groups": [
+    "11:development",
+    "22:development",
+    "33:development",
+    "44:development",
+    "55:development"
+  ],
+  "expected_routes": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "G",
+    "O"
+  ],
+  "extractions_sha256": "f7e8d12dd7245270663f1fefdef72e20b571f163d5271777287e8b4214728b24",
+  "integrity_errors": {},
+  "routes": {
+    "A": {
+      "false_negative": 12480,
+      "false_positive": 0,
+      "gold_triples": 12480,
+      "graph_exact_world_fraction": 0.0,
+      "graph_exact_worlds": 0,
+      "micro_f1": 0.0,
+      "micro_precision": 0.0,
+      "micro_recall": 0.0,
+      "mode": "factwise",
+      "parse_errors": 12480,
+      "parsed_triples": 0,
+      "scoped_world_count": 505,
+      "true_positive": 0
+    },
+    "B": {
+      "false_negative": 12480,
+      "false_positive": 0,
+      "gold_triples": 12480,
+      "graph_exact_world_fraction": 0.0,
+      "graph_exact_worlds": 0,
+      "micro_f1": 0.0,
+      "micro_precision": 0.0,
+      "micro_recall": 0.0,
+      "mode": "factwise",
+      "parse_errors": 12480,
+      "parsed_triples": 0,
+      "scoped_world_count": 505,
+      "true_positive": 0
+    },
+    "C": {
+      "false_negative": 600,
+      "false_positive": 0,
+      "gold_triples": 600,
+      "graph_exact_world_fraction": 0.0,
+      "graph_exact_worlds": 0,
+      "micro_f1": 0.0,
+      "micro_precision": 0.0,
+      "micro_recall": 0.0,
+      "mode": "graph",
+      "parse_errors": 25,
+      "parsed_triples": 0,
+      "scoped_world_count": 25,
+      "true_positive": 0
+    },
+    "O": {
+      "false_negative": 0,
+      "false_positive": 0,
+      "gold_triples": 12480,
+      "graph_exact_world_fraction": 1.0,
+      "graph_exact_worlds": 505,
+      "micro_f1": 1.0,
+      "micro_precision": 1.0,
+      "micro_recall": 1.0,
+      "mode": "factwise",
+      "parse_errors": 0,
+      "parsed_triples": 12480,
+      "scoped_world_count": 505,
+      "true_positive": 12480
+    }
+  },
+  "scope": "independent parsing/replay of raw extraction strings within preregistered route/world scopes; no runtime validation",
+  "status": "PASS",
+  "world_count": 505,
+  "worlds_sha256": "9c9eaeceb4f5cce069186ee4a8de235ecd63e6e131012005d793b201927160df"
+}

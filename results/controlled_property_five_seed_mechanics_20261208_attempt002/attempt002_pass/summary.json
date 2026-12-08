@@ -1,0 +1,56 @@
+{
+  "child_cpu_s": 212.756889,
+  "elapsed_wall_s": 210.52776850998634,
+  "evaluation_world_count": 505,
+  "evaluation_worlds_by_seed": {
+    "11": 101,
+    "22": 101,
+    "33": 101,
+    "44": 101,
+    "55": 101
+  },
+  "extraction_record_count": 37465,
+  "fit_world_count": 10,
+  "inputs_sha256": {
+    "fit_worlds": "8e4071535e261694c7b4cf6f755a896ed3998491ddd0788cfb9cddfddb33de33",
+    "worlds": "9c9eaeceb4f5cce069186ee4a8de235ecd63e6e131012005d793b201927160df"
+  },
+  "limitation": "synthetic mechanics only; no production orchestrator, registered inventory, task quality decision, or architecture efficiency claim",
+  "max_child_rss_kib": 787128,
+  "outputs_sha256": {
+    "extractions": "f7e8d12dd7245270663f1fefdef72e20b571f163d5271777287e8b4214728b24",
+    "predictions": "b01036d93ac1b5daef9de6ef7ab2ea52428640909f2f8df2e368402e379e0fbd",
+    "timing_records": "2cb858b79f03417b92fdb8608126d5547f2d9ad7b9c0c8354cdabeb2019e8f39"
+  },
+  "prediction_count": 47820,
+  "registered_result": false,
+  "replay_statuses": {
+    "extraction_replay": "PASS",
+    "prediction_replay": "PASS",
+    "timing_replay": "PASS"
+  },
+  "route_inventory": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "G",
+    "O"
+  ],
+  "route_statuses": {
+    "h1": "PASS_MECHANICS_ONLY",
+    "h2": "PASS_MECHANICS_ONLY",
+    "h3": "PASS_MECHANICS_ONLY",
+    "o": "PASS_MECHANICS_ONLY"
+  },
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "status": "PASS_MECHANICS_ONLY",
+  "timing_record_count": 4695
+}
