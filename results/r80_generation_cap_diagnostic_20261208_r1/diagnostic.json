@@ -1,0 +1,137 @@
+{
+  "aggregate": {
+    "premise": {
+      "budget_saturation_rate": 0.304,
+      "decode_budget_saturated": 114,
+      "rows": 375
+    },
+    "qe": {
+      "budget_saturation_rate": 0.06451612903225806,
+      "decode_budget_saturated": 12,
+      "rows": 186
+    }
+  },
+  "auditor_sha256": "c69fd669552cf93d2f14b451da007e2e98945d0e790bdad630c6fd2cb6ac52e7",
+  "cap_interpretation": "output_tokens is generated sequence length including decoder-start token; 257 means the sequence used the full 256-token generation allowance. Saved token IDs are unavailable, so EOS exactly at the boundary cannot be checked.",
+  "fit_target_truncation_context": {
+    "audit_status": "NO_FIT_EXAMPLE_TRUNCATION",
+    "premise_target_max": 126,
+    "premise_targets_gt_256": 0,
+    "qe_target_max": 111,
+    "qe_targets_gt_256": 0
+  },
+  "input_sha256": {
+    "results/r80_fit_token_length_audit_20261206_r1/summary.json": "a18ecaaea424175723048349b5639adbe3a264df31fbfd74943ab31ef751320b",
+    "results/r80_quite_h1_run_20261206_attempt001_partial/failure_component_audit_B_pretrained_flan_t5_17.json": "c45632f87b38afac77f09e4879841a8160528ca012b82510071527eb9441b9af",
+    "results/r80_quite_h1_run_20261206_attempt001_partial/failure_component_audit_B_pretrained_flan_t5_23.json": "9c33a779d79130bbb41d84cc6fd338c84cc6863eabe3a78acab40fb76566f4b9",
+    "results/r80_quite_h1_run_20261206_attempt001_partial/failure_component_audit_B_pretrained_flan_t5_41.json": "5e937db0862f379abfeeb6a82c0f3b3c3e5fd365b486c38f77586e8c1b21b6fb",
+    "results/r80_quite_h1_run_20261206_attempt001_partial/predictions_B_pretrained_flan_t5_17.jsonl": "bf3c1b290f832e3e78ab853d689e0505b09532e4ccb4b47dd426ed5dc38b9cac",
+    "results/r80_quite_h1_run_20261206_attempt001_partial/predictions_B_pretrained_flan_t5_23.jsonl": "ac35be8ab7ce70d17838aad8df2c25b32722124d631bdab78db2d3e722bf843c",
+    "results/r80_quite_h1_run_20261206_attempt001_partial/predictions_B_pretrained_flan_t5_41.jsonl": "e8d7289834a4f61917ef949d21041126d5c0c3a3f660d9def0da1bf86f7dba76"
+  },
+  "limits": [
+    "No new model run, parser execution, or label inspection was performed.",
+    "Budget-saturation counts show that the full allowance was used, but saved token IDs are unavailable to establish whether EOS was emitted on the final step; no causal share is identified.",
+    "The existing development split is already open and is not reused for tuning.",
+    "No conclusion about architecture-wide limits or historical failure causes follows."
+  ],
+  "model": "google/flan-t5-small",
+  "per_seed": [
+    {
+      "gold_premises_plus_predicted_qe_errors": {
+        "ParseError": 20,
+        "UnknownClause": 28,
+        "UnmatchedCharacter": 14
+      },
+      "kinds": {
+        "premise": {
+          "above_cap_including_start": 0,
+          "budget_saturation_rate": 0.296,
+          "decode_budget_saturated": 37,
+          "max_output_token_count": 257,
+          "output_token_count_includes_decoder_start": true,
+          "rows": 125
+        },
+        "qe": {
+          "above_cap_including_start": 0,
+          "budget_saturation_rate": 0.06451612903225806,
+          "decode_budget_saturated": 4,
+          "max_output_token_count": 257,
+          "output_token_count_includes_decoder_start": true,
+          "rows": 62
+        }
+      },
+      "predicted_premises_plus_gold_qe_errors": {
+        "ParseError": 44,
+        "UnmatchedCharacter": 18
+      },
+      "seed": 17
+    },
+    {
+      "gold_premises_plus_predicted_qe_errors": {
+        "ParseError": 19,
+        "UnknownClause": 27,
+        "UnmatchedCharacter": 16
+      },
+      "kinds": {
+        "premise": {
+          "above_cap_including_start": 0,
+          "budget_saturation_rate": 0.32,
+          "decode_budget_saturated": 40,
+          "max_output_token_count": 257,
+          "output_token_count_includes_decoder_start": true,
+          "rows": 125
+        },
+        "qe": {
+          "above_cap_including_start": 0,
+          "budget_saturation_rate": 0.06451612903225806,
+          "decode_budget_saturated": 4,
+          "max_output_token_count": 257,
+          "output_token_count_includes_decoder_start": true,
+          "rows": 62
+        }
+      },
+      "predicted_premises_plus_gold_qe_errors": {
+        "ParseError": 44,
+        "UnmatchedCharacter": 18
+      },
+      "seed": 23
+    },
+    {
+      "gold_premises_plus_predicted_qe_errors": {
+        "ParseError": 26,
+        "UnknownClause": 25,
+        "UnmatchedCharacter": 11
+      },
+      "kinds": {
+        "premise": {
+          "above_cap_including_start": 0,
+          "budget_saturation_rate": 0.296,
+          "decode_budget_saturated": 37,
+          "max_output_token_count": 257,
+          "output_token_count_includes_decoder_start": true,
+          "rows": 125
+        },
+        "qe": {
+          "above_cap_including_start": 0,
+          "budget_saturation_rate": 0.06451612903225806,
+          "decode_budget_saturated": 4,
+          "max_output_token_count": 257,
+          "output_token_count_includes_decoder_start": true,
+          "rows": 62
+        }
+      },
+      "predicted_premises_plus_gold_qe_errors": {
+        "ParseError": 20,
+        "UnmatchedCharacter": 42
+      },
+      "seed": 41
+    }
+  ],
+  "query_component_failure_interpretation": "All predicted-QE routes fail with gold premises; the 58/62 per seed QE generations below the cap also fail in that component-swap diagnostic. Decode-cap truncation is therefore insufficient to explain all answer-path failures. Predicted premises with gold QEs also fail all 62 per seed; this localizes failure to both generated components but not its training cause.",
+  "registered_generation_parameter": {
+    "max_new_tokens": 256
+  },
+  "run_directory": "results/r80_quite_h1_run_20261206_attempt001_partial",
+  "status": "POSTHOC_DESCRIPTIVE_ONLY"
+}
