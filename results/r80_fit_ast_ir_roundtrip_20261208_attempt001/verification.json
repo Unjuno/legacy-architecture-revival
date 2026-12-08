@@ -1,0 +1,2319 @@
+{
+  "ast_rows_checked": 583,
+  "development_confirmation_test_accessed": false,
+  "efficiency_claim": false,
+  "inconsistent_evidence_queries": 22,
+  "ir_sha256": "339be6951b6a8a2344b7b60d6431a70a57a8bb377ceb9c1a4e583a09c9c10af1",
+  "limits": [
+    "Existing-fit conformance only; not independent semantic annotation.",
+    "The original official target may itself disagree with its natural-language input.",
+    "No learned language-to-symbol mapping, tokenizer/model path, H1/H2/H3, or efficiency was tested."
+  ],
+  "max_absolute_probability_difference": 0.0,
+  "mismatches": 0,
+  "model_run": false,
+  "numeric_queries": 129,
+  "problog_version": "2.3.0",
+  "query_results": [
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.9,
+        "status": "numeric"
+      },
+      "group": "ASIA",
+      "original": {
+        "probability": 0.9,
+        "status": "numeric"
+      },
+      "record_index": 0,
+      "status": "PASS",
+      "subnetwork": "asia0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.9523809523809522,
+        "status": "numeric"
+      },
+      "group": "ASIA",
+      "original": {
+        "probability": 0.9523809523809522,
+        "status": "numeric"
+      },
+      "record_index": 1,
+      "status": "PASS",
+      "subnetwork": "asia0"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "query_count_error"
+      },
+      "group": "ASIA",
+      "original": {
+        "probability": null,
+        "status": "query_count_error"
+      },
+      "record_index": 2,
+      "status": "PASS",
+      "subnetwork": "asia0"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "query_count_error"
+      },
+      "group": "ASIA",
+      "original": {
+        "probability": null,
+        "status": "query_count_error"
+      },
+      "record_index": 3,
+      "status": "PASS",
+      "subnetwork": "asia0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.04807692307692305,
+        "status": "numeric"
+      },
+      "group": "ASIA",
+      "original": {
+        "probability": 0.04807692307692305,
+        "status": "numeric"
+      },
+      "record_index": 4,
+      "status": "PASS",
+      "subnetwork": "asia0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.0,
+        "status": "numeric"
+      },
+      "group": "ASIA",
+      "original": {
+        "probability": 0.0,
+        "status": "numeric"
+      },
+      "record_index": 5,
+      "status": "PASS",
+      "subnetwork": "asia0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.04807692307692305,
+        "status": "numeric"
+      },
+      "group": "ASIA",
+      "original": {
+        "probability": 0.04807692307692305,
+        "status": "numeric"
+      },
+      "record_index": 6,
+      "status": "PASS",
+      "subnetwork": "asia0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 1.0,
+        "status": "numeric"
+      },
+      "group": "ASIA",
+      "original": {
+        "probability": 1.0,
+        "status": "numeric"
+      },
+      "record_index": 7,
+      "status": "PASS",
+      "subnetwork": "asia0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.15780445969125234,
+        "status": "numeric"
+      },
+      "group": "ALARM",
+      "original": {
+        "probability": 0.15780445969125234,
+        "status": "numeric"
+      },
+      "record_index": 0,
+      "status": "PASS",
+      "subnetwork": "alarm0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.03999999999999999,
+        "status": "numeric"
+      },
+      "group": "ALARM",
+      "original": {
+        "probability": 0.03999999999999999,
+        "status": "numeric"
+      },
+      "record_index": 1,
+      "status": "PASS",
+      "subnetwork": "alarm0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.24668883199999997,
+        "status": "numeric"
+      },
+      "group": "ALARM",
+      "original": {
+        "probability": 0.24668883199999997,
+        "status": "numeric"
+      },
+      "record_index": 2,
+      "status": "PASS",
+      "subnetwork": "alarm0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.04000000000000006,
+        "status": "numeric"
+      },
+      "group": "ALARM",
+      "original": {
+        "probability": 0.04000000000000006,
+        "status": "numeric"
+      },
+      "record_index": 3,
+      "status": "PASS",
+      "subnetwork": "alarm0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.9971996092478022,
+        "status": "numeric"
+      },
+      "group": "ALARM",
+      "original": {
+        "probability": 0.9971996092478022,
+        "status": "numeric"
+      },
+      "record_index": 4,
+      "status": "PASS",
+      "subnetwork": "alarm0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.001803335449246929,
+        "status": "numeric"
+      },
+      "group": "ALARM",
+      "original": {
+        "probability": 0.001803335449246929,
+        "status": "numeric"
+      },
+      "record_index": 5,
+      "status": "PASS",
+      "subnetwork": "alarm0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.10000000000000002,
+        "status": "numeric"
+      },
+      "group": "ALARM",
+      "original": {
+        "probability": 0.10000000000000002,
+        "status": "numeric"
+      },
+      "record_index": 6,
+      "status": "PASS",
+      "subnetwork": "alarm0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.038512,
+        "status": "numeric"
+      },
+      "group": "ALARM",
+      "original": {
+        "probability": 0.038512,
+        "status": "numeric"
+      },
+      "record_index": 7,
+      "status": "PASS",
+      "subnetwork": "alarm0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.9988558352402744,
+        "status": "numeric"
+      },
+      "group": "ALARM",
+      "original": {
+        "probability": 0.9988558352402744,
+        "status": "numeric"
+      },
+      "record_index": 8,
+      "status": "PASS",
+      "subnetwork": "alarm0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.07657017599999999,
+        "status": "numeric"
+      },
+      "group": "ALARM",
+      "original": {
+        "probability": 0.07657017599999999,
+        "status": "numeric"
+      },
+      "record_index": 9,
+      "status": "PASS",
+      "subnetwork": "alarm0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.03456437158560523,
+        "status": "numeric"
+      },
+      "group": "ALARM",
+      "original": {
+        "probability": 0.03456437158560523,
+        "status": "numeric"
+      },
+      "record_index": 10,
+      "status": "PASS",
+      "subnetwork": "alarm0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.0008493470644442088,
+        "status": "numeric"
+      },
+      "group": "ALARM",
+      "original": {
+        "probability": 0.0008493470644442088,
+        "status": "numeric"
+      },
+      "record_index": 11,
+      "status": "PASS",
+      "subnetwork": "alarm0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.06564816000000001,
+        "status": "numeric"
+      },
+      "group": "ALARM",
+      "original": {
+        "probability": 0.06564816000000001,
+        "status": "numeric"
+      },
+      "record_index": 12,
+      "status": "PASS",
+      "subnetwork": "alarm0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.96,
+        "status": "numeric"
+      },
+      "group": "ALARM",
+      "original": {
+        "probability": 0.96,
+        "status": "numeric"
+      },
+      "record_index": 13,
+      "status": "PASS",
+      "subnetwork": "alarm0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.23799999999999996,
+        "status": "numeric"
+      },
+      "group": "ALARM",
+      "original": {
+        "probability": 0.23799999999999996,
+        "status": "numeric"
+      },
+      "record_index": 14,
+      "status": "PASS",
+      "subnetwork": "alarm0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.03300000000000001,
+        "status": "numeric"
+      },
+      "group": "ALARM",
+      "original": {
+        "probability": 0.03300000000000001,
+        "status": "numeric"
+      },
+      "record_index": 15,
+      "status": "PASS",
+      "subnetwork": "alarm0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.11260210035005842,
+        "status": "numeric"
+      },
+      "group": "ALARM",
+      "original": {
+        "probability": 0.11260210035005842,
+        "status": "numeric"
+      },
+      "record_index": 16,
+      "status": "PASS",
+      "subnetwork": "alarm0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.009999999999999995,
+        "status": "numeric"
+      },
+      "group": "ALARM",
+      "original": {
+        "probability": 0.009999999999999995,
+        "status": "numeric"
+      },
+      "record_index": 17,
+      "status": "PASS",
+      "subnetwork": "alarm0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.23171644958203624,
+        "status": "numeric"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": 0.23171644958203624,
+        "status": "numeric"
+      },
+      "record_index": 0,
+      "status": "PASS",
+      "subnetwork": "child1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.14194860813704502,
+        "status": "numeric"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": 0.14194860813704502,
+        "status": "numeric"
+      },
+      "record_index": 1,
+      "status": "PASS",
+      "subnetwork": "child1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.16790675321822077,
+        "status": "numeric"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": 0.16790675321822077,
+        "status": "numeric"
+      },
+      "record_index": 2,
+      "status": "PASS",
+      "subnetwork": "child1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.9,
+        "status": "numeric"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": 0.9,
+        "status": "numeric"
+      },
+      "record_index": 3,
+      "status": "PASS",
+      "subnetwork": "child1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.5926326299791397,
+        "status": "numeric"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": 0.5926326299791397,
+        "status": "numeric"
+      },
+      "record_index": 4,
+      "status": "PASS",
+      "subnetwork": "child1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.29527156029154294,
+        "status": "numeric"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": 0.29527156029154294,
+        "status": "numeric"
+      },
+      "record_index": 5,
+      "status": "PASS",
+      "subnetwork": "child1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.8,
+        "status": "numeric"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": 0.8,
+        "status": "numeric"
+      },
+      "record_index": 6,
+      "status": "PASS",
+      "subnetwork": "child1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.9378245045598184,
+        "status": "numeric"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": 0.9378245045598184,
+        "status": "numeric"
+      },
+      "record_index": 7,
+      "status": "PASS",
+      "subnetwork": "child1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.7702148006661033,
+        "status": "numeric"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": 0.7702148006661033,
+        "status": "numeric"
+      },
+      "record_index": 8,
+      "status": "PASS",
+      "subnetwork": "child1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.8998109073445988,
+        "status": "numeric"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": 0.8998109073445988,
+        "status": "numeric"
+      },
+      "record_index": 9,
+      "status": "PASS",
+      "subnetwork": "child1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.19999999999999987,
+        "status": "numeric"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": 0.19999999999999987,
+        "status": "numeric"
+      },
+      "record_index": 10,
+      "status": "PASS",
+      "subnetwork": "child1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.31685294915198703,
+        "status": "numeric"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": 0.31685294915198703,
+        "status": "numeric"
+      },
+      "record_index": 11,
+      "status": "PASS",
+      "subnetwork": "child1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.19999999999999987,
+        "status": "numeric"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": 0.19999999999999987,
+        "status": "numeric"
+      },
+      "record_index": 12,
+      "status": "PASS",
+      "subnetwork": "child1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.3337999999999999,
+        "status": "numeric"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": 0.3337999999999999,
+        "status": "numeric"
+      },
+      "record_index": 13,
+      "status": "PASS",
+      "subnetwork": "child1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.7890078515346182,
+        "status": "numeric"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": 0.7890078515346182,
+        "status": "numeric"
+      },
+      "record_index": 14,
+      "status": "PASS",
+      "subnetwork": "child1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.8872255838084245,
+        "status": "numeric"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": 0.8872255838084245,
+        "status": "numeric"
+      },
+      "record_index": 15,
+      "status": "PASS",
+      "subnetwork": "child1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.043432152541819626,
+        "status": "numeric"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": 0.043432152541819626,
+        "status": "numeric"
+      },
+      "record_index": 16,
+      "status": "PASS",
+      "subnetwork": "child1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.5926326299791399,
+        "status": "numeric"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": 0.5926326299791399,
+        "status": "numeric"
+      },
+      "record_index": 17,
+      "status": "PASS",
+      "subnetwork": "child1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.9,
+        "status": "numeric"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": 0.9,
+        "status": "numeric"
+      },
+      "record_index": 18,
+      "status": "PASS",
+      "subnetwork": "child1"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "record_index": 0,
+      "status": "PASS",
+      "subnetwork": "child2"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "record_index": 1,
+      "status": "PASS",
+      "subnetwork": "child2"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "record_index": 2,
+      "status": "PASS",
+      "subnetwork": "child2"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "record_index": 3,
+      "status": "PASS",
+      "subnetwork": "child2"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "record_index": 4,
+      "status": "PASS",
+      "subnetwork": "child2"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "record_index": 5,
+      "status": "PASS",
+      "subnetwork": "child2"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "record_index": 6,
+      "status": "PASS",
+      "subnetwork": "child2"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "record_index": 7,
+      "status": "PASS",
+      "subnetwork": "child2"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "record_index": 8,
+      "status": "PASS",
+      "subnetwork": "child2"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "record_index": 9,
+      "status": "PASS",
+      "subnetwork": "child2"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "record_index": 10,
+      "status": "PASS",
+      "subnetwork": "child2"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "record_index": 11,
+      "status": "PASS",
+      "subnetwork": "child2"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "record_index": 12,
+      "status": "PASS",
+      "subnetwork": "child2"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "record_index": 13,
+      "status": "PASS",
+      "subnetwork": "child2"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "record_index": 14,
+      "status": "PASS",
+      "subnetwork": "child2"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "record_index": 15,
+      "status": "PASS",
+      "subnetwork": "child2"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "group": "CHILD",
+      "original": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "record_index": 16,
+      "status": "PASS",
+      "subnetwork": "child2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 1.0,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 1.0,
+        "status": "numeric"
+      },
+      "record_index": 0,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.2990653926107111,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.2990653926107111,
+        "status": "numeric"
+      },
+      "record_index": 1,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.5000000000000009,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.5000000000000009,
+        "status": "numeric"
+      },
+      "record_index": 2,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 1.0,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 1.0,
+        "status": "numeric"
+      },
+      "record_index": 3,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.08994343174068788,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.08994343174068788,
+        "status": "numeric"
+      },
+      "record_index": 4,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.024096366671501203,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.024096366671501203,
+        "status": "numeric"
+      },
+      "record_index": 5,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.09999999999999998,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.09999999999999998,
+        "status": "numeric"
+      },
+      "record_index": 6,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.5000000000000009,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.5000000000000009,
+        "status": "numeric"
+      },
+      "record_index": 7,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 1.0,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 1.0,
+        "status": "numeric"
+      },
+      "record_index": 8,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.03143631393717733,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.03143631393717733,
+        "status": "numeric"
+      },
+      "record_index": 9,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.13937281055443543,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.13937281055443543,
+        "status": "numeric"
+      },
+      "record_index": 10,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.5,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.5,
+        "status": "numeric"
+      },
+      "record_index": 11,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.0641254005553068,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.0641254005553068,
+        "status": "numeric"
+      },
+      "record_index": 12,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.8773586630022802,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.8773586630022802,
+        "status": "numeric"
+      },
+      "record_index": 13,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.4407766990291263,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.4407766990291263,
+        "status": "numeric"
+      },
+      "record_index": 14,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.8,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.8,
+        "status": "numeric"
+      },
+      "record_index": 15,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.7004999999999998,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.7004999999999998,
+        "status": "numeric"
+      },
+      "record_index": 16,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.0,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.0,
+        "status": "numeric"
+      },
+      "record_index": 17,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.5466666799999997,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.5466666799999997,
+        "status": "numeric"
+      },
+      "record_index": 18,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.7999999999999998,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.7999999999999998,
+        "status": "numeric"
+      },
+      "record_index": 19,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.1357143095238095,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.1357143095238095,
+        "status": "numeric"
+      },
+      "record_index": 20,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.37195766014949205,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.37195766014949205,
+        "status": "numeric"
+      },
+      "record_index": 21,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.1904761904761905,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.1904761904761905,
+        "status": "numeric"
+      },
+      "record_index": 22,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "record_index": 23,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "record_index": 24,
+      "status": "PASS",
+      "subnetwork": "insurance0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.15302481043955254,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.15302481043955254,
+        "status": "numeric"
+      },
+      "record_index": 0,
+      "status": "PASS",
+      "subnetwork": "insurance1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.2786133642753025,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.2786133642753025,
+        "status": "numeric"
+      },
+      "record_index": 1,
+      "status": "PASS",
+      "subnetwork": "insurance1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 2.999999999999989e-06,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 2.999999999999989e-06,
+        "status": "numeric"
+      },
+      "record_index": 2,
+      "status": "PASS",
+      "subnetwork": "insurance1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.0001999999999999995,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.0001999999999999995,
+        "status": "numeric"
+      },
+      "record_index": 3,
+      "status": "PASS",
+      "subnetwork": "insurance1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.9677019393320669,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.9677019393320669,
+        "status": "numeric"
+      },
+      "record_index": 4,
+      "status": "PASS",
+      "subnetwork": "insurance1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.19316620443802582,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.19316620443802582,
+        "status": "numeric"
+      },
+      "record_index": 5,
+      "status": "PASS",
+      "subnetwork": "insurance1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.02696974757598091,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.02696974757598091,
+        "status": "numeric"
+      },
+      "record_index": 6,
+      "status": "PASS",
+      "subnetwork": "insurance1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.10000000000000006,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.10000000000000006,
+        "status": "numeric"
+      },
+      "record_index": 7,
+      "status": "PASS",
+      "subnetwork": "insurance1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.08990855662091846,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.08990855662091846,
+        "status": "numeric"
+      },
+      "record_index": 8,
+      "status": "PASS",
+      "subnetwork": "insurance1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.9979869981144142,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.9979869981144142,
+        "status": "numeric"
+      },
+      "record_index": 9,
+      "status": "PASS",
+      "subnetwork": "insurance1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.05841260050633306,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.05841260050633306,
+        "status": "numeric"
+      },
+      "record_index": 10,
+      "status": "PASS",
+      "subnetwork": "insurance1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.15725594437889234,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.15725594437889234,
+        "status": "numeric"
+      },
+      "record_index": 11,
+      "status": "PASS",
+      "subnetwork": "insurance1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.9999977564621597,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.9999977564621597,
+        "status": "numeric"
+      },
+      "record_index": 12,
+      "status": "PASS",
+      "subnetwork": "insurance1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.431777815497819,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.431777815497819,
+        "status": "numeric"
+      },
+      "record_index": 13,
+      "status": "PASS",
+      "subnetwork": "insurance1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.9999990000002876,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.9999990000002876,
+        "status": "numeric"
+      },
+      "record_index": 14,
+      "status": "PASS",
+      "subnetwork": "insurance1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.10000001534117882,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.10000001534117882,
+        "status": "numeric"
+      },
+      "record_index": 15,
+      "status": "PASS",
+      "subnetwork": "insurance1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.0026369979945128435,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.0026369979945128435,
+        "status": "numeric"
+      },
+      "record_index": 16,
+      "status": "PASS",
+      "subnetwork": "insurance1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.06778968013040002,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.06778968013040002,
+        "status": "numeric"
+      },
+      "record_index": 17,
+      "status": "PASS",
+      "subnetwork": "insurance1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.7704295900000002,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.7704295900000002,
+        "status": "numeric"
+      },
+      "record_index": 18,
+      "status": "PASS",
+      "subnetwork": "insurance1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.4317778154978198,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.4317778154978198,
+        "status": "numeric"
+      },
+      "record_index": 19,
+      "status": "PASS",
+      "subnetwork": "insurance1"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.04999999999999994,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.04999999999999994,
+        "status": "numeric"
+      },
+      "record_index": 0,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.6197986217932469,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.6197986217932469,
+        "status": "numeric"
+      },
+      "record_index": 1,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.07451600000000003,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.07451600000000003,
+        "status": "numeric"
+      },
+      "record_index": 2,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.002139055478170643,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.002139055478170643,
+        "status": "numeric"
+      },
+      "record_index": 3,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.10593589926828548,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.10593589926828548,
+        "status": "numeric"
+      },
+      "record_index": 4,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.2121433222303151,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.2121433222303151,
+        "status": "numeric"
+      },
+      "record_index": 5,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.0015907335648063577,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.0015907335648063577,
+        "status": "numeric"
+      },
+      "record_index": 6,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.12598857828748217,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.12598857828748217,
+        "status": "numeric"
+      },
+      "record_index": 7,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.800658628911056,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.800658628911056,
+        "status": "numeric"
+      },
+      "record_index": 8,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.07451600000000003,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.07451600000000003,
+        "status": "numeric"
+      },
+      "record_index": 9,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.0685372,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.0685372,
+        "status": "numeric"
+      },
+      "record_index": 10,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.44949517799658245,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.44949517799658245,
+        "status": "numeric"
+      },
+      "record_index": 11,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.0,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.0,
+        "status": "numeric"
+      },
+      "record_index": 12,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.9697412457118019,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.9697412457118019,
+        "status": "numeric"
+      },
+      "record_index": 13,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.9703966346153846,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.9703966346153846,
+        "status": "numeric"
+      },
+      "record_index": 14,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 1.4999999999999987e-05,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 1.4999999999999987e-05,
+        "status": "numeric"
+      },
+      "record_index": 15,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.285346525085302,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.285346525085302,
+        "status": "numeric"
+      },
+      "record_index": 16,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.2385071710846861,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.2385071710846861,
+        "status": "numeric"
+      },
+      "record_index": 17,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 9.99999999999997e-07,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 9.99999999999997e-07,
+        "status": "numeric"
+      },
+      "record_index": 18,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.8999999999999996,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.8999999999999996,
+        "status": "numeric"
+      },
+      "record_index": 19,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.02000000000000001,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.02000000000000001,
+        "status": "numeric"
+      },
+      "record_index": 20,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.0273015227902891,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.0273015227902891,
+        "status": "numeric"
+      },
+      "record_index": 21,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 3.5e-05,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 3.5e-05,
+        "status": "numeric"
+      },
+      "record_index": 22,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.9000000000000004,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.9000000000000004,
+        "status": "numeric"
+      },
+      "record_index": 23,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.005236763749699997,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.005236763749699997,
+        "status": "numeric"
+      },
+      "record_index": 24,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.22881536938166236,
+        "status": "numeric"
+      },
+      "group": "INSURANCE",
+      "original": {
+        "probability": 0.22881536938166236,
+        "status": "numeric"
+      },
+      "record_index": 25,
+      "status": "PASS",
+      "subnetwork": "insurance2"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.0,
+        "status": "numeric"
+      },
+      "group": "MUNIN",
+      "original": {
+        "probability": 0.0,
+        "status": "numeric"
+      },
+      "record_index": 0,
+      "status": "PASS",
+      "subnetwork": "munin0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.9,
+        "status": "numeric"
+      },
+      "group": "MUNIN",
+      "original": {
+        "probability": 0.9,
+        "status": "numeric"
+      },
+      "record_index": 1,
+      "status": "PASS",
+      "subnetwork": "munin0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.02,
+        "status": "numeric"
+      },
+      "group": "MUNIN",
+      "original": {
+        "probability": 0.02,
+        "status": "numeric"
+      },
+      "record_index": 2,
+      "status": "PASS",
+      "subnetwork": "munin0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.9288079470198676,
+        "status": "numeric"
+      },
+      "group": "MUNIN",
+      "original": {
+        "probability": 0.9288079470198676,
+        "status": "numeric"
+      },
+      "record_index": 3,
+      "status": "PASS",
+      "subnetwork": "munin0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 1.0,
+        "status": "numeric"
+      },
+      "group": "MUNIN",
+      "original": {
+        "probability": 1.0,
+        "status": "numeric"
+      },
+      "record_index": 4,
+      "status": "PASS",
+      "subnetwork": "munin0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 1.0,
+        "status": "numeric"
+      },
+      "group": "MUNIN",
+      "original": {
+        "probability": 1.0,
+        "status": "numeric"
+      },
+      "record_index": 5,
+      "status": "PASS",
+      "subnetwork": "munin0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.06,
+        "status": "numeric"
+      },
+      "group": "MUNIN",
+      "original": {
+        "probability": 0.06,
+        "status": "numeric"
+      },
+      "record_index": 6,
+      "status": "PASS",
+      "subnetwork": "munin0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 1.0,
+        "status": "numeric"
+      },
+      "group": "MUNIN",
+      "original": {
+        "probability": 1.0,
+        "status": "numeric"
+      },
+      "record_index": 7,
+      "status": "PASS",
+      "subnetwork": "munin0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.0,
+        "status": "numeric"
+      },
+      "group": "MUNIN",
+      "original": {
+        "probability": 0.0,
+        "status": "numeric"
+      },
+      "record_index": 8,
+      "status": "PASS",
+      "subnetwork": "munin0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.99468085106383,
+        "status": "numeric"
+      },
+      "group": "MUNIN",
+      "original": {
+        "probability": 0.99468085106383,
+        "status": "numeric"
+      },
+      "record_index": 9,
+      "status": "PASS",
+      "subnetwork": "munin0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 1.0,
+        "status": "numeric"
+      },
+      "group": "MUNIN",
+      "original": {
+        "probability": 1.0,
+        "status": "numeric"
+      },
+      "record_index": 10,
+      "status": "PASS",
+      "subnetwork": "munin0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.05000000000000001,
+        "status": "numeric"
+      },
+      "group": "MUNIN",
+      "original": {
+        "probability": 0.05000000000000001,
+        "status": "numeric"
+      },
+      "record_index": 11,
+      "status": "PASS",
+      "subnetwork": "munin0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.9946808510638298,
+        "status": "numeric"
+      },
+      "group": "MUNIN",
+      "original": {
+        "probability": 0.9946808510638298,
+        "status": "numeric"
+      },
+      "record_index": 12,
+      "status": "PASS",
+      "subnetwork": "munin0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.02,
+        "status": "numeric"
+      },
+      "group": "MUNIN",
+      "original": {
+        "probability": 0.02,
+        "status": "numeric"
+      },
+      "record_index": 13,
+      "status": "PASS",
+      "subnetwork": "munin0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.0,
+        "status": "numeric"
+      },
+      "group": "MUNIN",
+      "original": {
+        "probability": 0.0,
+        "status": "numeric"
+      },
+      "record_index": 14,
+      "status": "PASS",
+      "subnetwork": "munin0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.0,
+        "status": "numeric"
+      },
+      "group": "MUNIN",
+      "original": {
+        "probability": 0.0,
+        "status": "numeric"
+      },
+      "record_index": 15,
+      "status": "PASS",
+      "subnetwork": "munin0"
+    },
+    {
+      "absolute_difference": 0.0,
+      "compiled": {
+        "probability": 0.005319148936170217,
+        "status": "numeric"
+      },
+      "group": "MUNIN",
+      "original": {
+        "probability": 0.005319148936170217,
+        "status": "numeric"
+      },
+      "record_index": 16,
+      "status": "PASS",
+      "subnetwork": "munin0"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "group": "MUNIN",
+      "original": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "record_index": 17,
+      "status": "PASS",
+      "subnetwork": "munin0"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "group": "MUNIN",
+      "original": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "record_index": 18,
+      "status": "PASS",
+      "subnetwork": "munin0"
+    },
+    {
+      "absolute_difference": null,
+      "compiled": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "group": "MUNIN",
+      "original": {
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "record_index": 19,
+      "status": "PASS",
+      "subnetwork": "munin0"
+    }
+  ],
+  "query_rows_checked": 153,
+  "source_sha256": "c5e57edb750d9103b89753e08c495d35beec595643afb289b39b4ceba9a88f9d",
+  "stage": "EXISTING_FIT_ONLY",
+  "status": "FAIL_PARITY",
+  "study": "R80 fit-only typed AST IR roundtrip independent verification"
+}
