@@ -49,6 +49,29 @@ def artifact(path: Path) -> dict:
             "bytes": resolved.stat().st_size, "sha256": sha256(resolved)}
 
 
+def create_owned_output_dir(path: Path) -> Path:
+    """Create a new in-repository run directory; never reuse an old one."""
+    resolved = path.resolve()
+    if not resolved.is_relative_to(ROOT.resolve()):
+        raise ValueError("registered output must be inside the repository")
+    if resolved.exists():
+        raise ValueError("registered output must be a new, nonexistent directory")
+    resolved.mkdir(parents=True, exist_ok=False)
+    return resolved
+
+
+def persist_failure_if_owned(output: Path, owned: bool, result: dict) -> bool:
+    """Preserve failure metadata only in a directory created by this run."""
+    resolved = output.resolve()
+    if not owned or not resolved.is_relative_to(ROOT.resolve()) or not resolved.is_dir():
+        return False
+    failure_path = resolved / "failure.json"
+    if failure_path.exists():
+        return False
+    failure_path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return True
+
+
 def read_json(path: Path) -> dict:
     value = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(value, dict):
@@ -206,8 +229,8 @@ def run_registered(args: argparse.Namespace) -> dict:
     validate_route_set(routes)
     commit = require_clean_tree()
     output = args.output_dir.resolve()
-    if not output.is_relative_to(ROOT.resolve()) or (output.exists() and any(output.iterdir())):
-        raise ValueError("registered output must be a new, empty directory inside the repository")
+    if not output.is_relative_to(ROOT.resolve()):
+        raise ValueError("registered output must be inside the repository")
 
     # Check all non-task provenance and access controls before opening world files.
     validate_source_audit(args.source_audit, commit)
@@ -217,7 +240,8 @@ def run_registered(args: argparse.Namespace) -> dict:
     development_worlds = args.development_worlds.resolve(strict=True) if args.development_worlds else None
     dev_manifest, authorization = validate_confirmation(args, routes, fit_path, development_worlds)
 
-    output.mkdir(parents=True)
+    output = create_owned_output_dir(output)
+    args._output_owned = True
     (output / "routes").mkdir(); (output / "logs").mkdir()
     source_audit_path = output / "source_audit.json"
     source_audit_path.write_bytes(args.source_audit.resolve(strict=True).read_bytes())
@@ -424,15 +448,16 @@ def main() -> int:
     parser.add_argument("--development-manifest", type=Path)
     parser.add_argument("--authorization", type=Path)
     args = parser.parse_args()
+    args._output_owned = False
     try:
         result = run_registered(args)
     except Exception as exc:
         result = {"status": "RUN_FAILED_PRESERVED_PARTIAL", "error": f"{type(exc).__name__}:{exc}"}
         output = args.output_dir.resolve()
-        if output.is_relative_to(ROOT.resolve()) and output.is_dir():
-            failure_path = output / "failure.json"
-            if not failure_path.exists():
-                failure_path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        try:
+            persist_failure_if_owned(output, getattr(args, "_output_owned", False), result)
+        except OSError as failure_error:
+            result["failure_record_error"] = f"{type(failure_error).__name__}:{failure_error}"
         print(json.dumps(result, sort_keys=True), file=sys.stderr)
         return 2
     print(json.dumps(result, sort_keys=True))

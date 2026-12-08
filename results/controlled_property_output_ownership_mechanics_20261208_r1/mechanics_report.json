@@ -1,0 +1,15 @@
+{
+  "cases": {
+    "existing_failure_record_never_overwritten": true,
+    "owned_new_directory_receives_failure_record": true,
+    "preexisting_empty_directory_rejected_without_mutation": true,
+    "preexisting_populated_directory_rejected_without_mutation": true,
+    "unowned_empty_directory_not_given_failure_record": true
+  },
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "scope": "temporary synthetic directories only; no run, task data or model route invoked",
+  "status": "PASS_MECHANICS_ONLY"
+}
