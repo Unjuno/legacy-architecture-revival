@@ -2,6 +2,8 @@
 
 Date: 2026-12-07. Status: **DESIGN ONLY; no RAMS archive, data rows, model, or annotation payload accessed. This is not a preregistration and authorizes no scoring.**
 
+**Addendum 2026-12-08:** the pre-data schema and official scorer-mechanics audit is complete and recorded at [R1 result](../results/rams_scorer_audit_20261208_r1/README.md). The 1.0c archive was downloaded outside the repository and inspected only by archive filename; only license/README/scorer source files were extracted. No train/dev/test JSONL row or ontology multiplicity content was opened. This draft remains non-preregistered; package metadata review is not authorization to read rows or fit models.
+
 ## Research question and scope
 
 Can a better learned representation of multi-sentence event arguments improve a fixed symbolic event-role query route? This is an H1 question about representation acquisition plus structured serialization. It is not a direct test of FAUSTUS inference, because RAMS contains no accepted/deferred inference labels or compositional semantic axioms. The fixed executor below is only a typed role-slot store and query operation; it does not claim marker-passing or commonsense reasoning.
