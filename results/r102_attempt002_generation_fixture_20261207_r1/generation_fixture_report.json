@@ -1,0 +1,103 @@
+{
+  "benchmark_graphs_generated": false,
+  "cells": [
+    {
+      "degree": 2,
+      "fixture_seed": 770001,
+      "nodes": 256,
+      "origins": 40,
+      "unique_edges": 669,
+      "witness_capacity_pass": true,
+      "witness_property_counts": {
+        "Constraint": 8,
+        "Elaboration": 8,
+        "Filler": 8,
+        "Ref": 8,
+        "View": 8
+      }
+    },
+    {
+      "degree": 8,
+      "fixture_seed": 770003,
+      "nodes": 256,
+      "origins": 40,
+      "unique_edges": 2193,
+      "witness_capacity_pass": true,
+      "witness_property_counts": {
+        "Constraint": 8,
+        "Elaboration": 8,
+        "Filler": 8,
+        "Ref": 8,
+        "View": 8
+      }
+    },
+    {
+      "degree": 2,
+      "fixture_seed": 770007,
+      "nodes": 800,
+      "origins": 40,
+      "unique_edges": 1758,
+      "witness_capacity_pass": true,
+      "witness_property_counts": {
+        "Constraint": 8,
+        "Elaboration": 8,
+        "Filler": 8,
+        "Ref": 8,
+        "View": 8
+      }
+    },
+    {
+      "degree": 8,
+      "fixture_seed": 770009,
+      "nodes": 800,
+      "origins": 40,
+      "unique_edges": 6546,
+      "witness_capacity_pass": true,
+      "witness_property_counts": {
+        "Constraint": 8,
+        "Elaboration": 8,
+        "Filler": 8,
+        "Ref": 8,
+        "View": 8
+      }
+    },
+    {
+      "degree": 32,
+      "fixture_seed": 770011,
+      "nodes": 800,
+      "origins": 40,
+      "unique_edges": 25674,
+      "witness_capacity_pass": true,
+      "witness_property_counts": {
+        "Constraint": 8,
+        "Elaboration": 8,
+        "Filler": 8,
+        "Ref": 8,
+        "View": 8
+      }
+    },
+    {
+      "degree": 8,
+      "fixture_seed": 770013,
+      "nodes": 1600,
+      "origins": 40,
+      "unique_edges": 12947,
+      "witness_capacity_pass": true,
+      "witness_property_counts": {
+        "Constraint": 8,
+        "Elaboration": 8,
+        "Filler": 8,
+        "Ref": 8,
+        "View": 8
+      }
+    }
+  ],
+  "fixture_seeds_forbidden_in_attempt002": true,
+  "input_schema": [
+    "nodes",
+    "edges",
+    "origins"
+  ],
+  "scope": "data-free generator mechanics fixture",
+  "status": "PASS"
+}

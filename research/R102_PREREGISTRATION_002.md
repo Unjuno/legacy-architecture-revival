@@ -2,6 +2,8 @@
 
 Registered: 2026-12-07, before attempt-002 code freeze or graph generation. This is a new R102 experiment. Attempt 001, its development graphs/checkpoints, and the post-hoc path-length diagnostic remain closed for selection and are not reused.
 
+The pre-data clarifications for development-depth selection and cellwise secondary reporting are fixed in [Amendment 001](R102_PREREGISTRATION_002_AMENDMENT_001.md). The required in-memory runtime projection exceeded the original 14,400-second cap, so [Amendment 002](R102_PREREGISTRATION_002_AMENDMENT_002.md) raises the aggregate cap to 22,000 seconds before any attempt-002 benchmark data generation.
+
 Status: **PREREGISTERED DESIGN; implementation/data generation NOT_RUN.** It is a candidate-level FAUSTUS Table-2 graph execution experiment, not an H1, H2, language-understanding, agenda-semantics, or historical-cause test.
 
 ## Motivation and inference boundary

@@ -112,7 +112,12 @@ def verify_freeze(freeze_path: str):
     repo = Path(__file__).resolve().parents[2]
     current_commit = check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
     if current_commit != freeze["git_commit"]:
-        raise RuntimeError("current commit differs from frozen R102 code commit")
+        # The immutable freeze manifest is committed in one child commit whose
+        # parent is the exact source commit it hashes. This avoids an
+        # impossible self-referential commit hash in the manifest.
+        parent_commit = check_output(["git", "rev-parse", "HEAD^"], cwd=repo, text=True).strip()
+        if parent_commit != freeze["git_commit"]:
+            raise RuntimeError("HEAD must be the frozen source commit or its direct freeze-manifest child")
     for rel, expected in freeze["code_sha256"].items():
         if sha256((repo / rel).read_bytes()) != expected:
             raise RuntimeError(f"frozen R102 code hash changed: {rel}")
