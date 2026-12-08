@@ -822,7 +822,7 @@ R99 official Prolog source-page recheck (2026-12-08): the official HTTPS metadat
 
 # Current next steps (2026-12-08)
 
-1. Finish a source-reviewed integrated controlled-property runner, timing replay verifier, and independent production gate finalizer; the Amendment 012 manifest verifier deliberately rejects incomplete code inventories. Add complete manifest-bound smoke bundles before opening registered data.
+1. Implement the integrated model training/inference runner and make it emit the Amendment 013 timing schema; independent timing replay and gate-finalizer mechanics now exist, but production source review and complete manifest-bound smoke runs remain prerequisites.
 2. Re-audit and reproduce the existing HDC evidence from raw archived outputs, retaining per-seed provenance and independent replay; distinguish exploratory results from any confirmation claim.
 3. Revisit FAUSTUS-style semantic inference (R75) only through its outstanding independent-review gate. If that gate remains unavailable, continue metadata/source-only search for a licensed task with a formal semantic oracle; do not treat the synthetic property-inheritance task as evidence of natural-language revival.
-4. After runner, replay, authorization, resource and source gates pass, execute the frozen controlled property-inheritance development routes; preserve lane-specific H1/H2/H3 decisions and open confirmation only under Amendment 011/012.
+4. After runner, replay, authorization, resource and source gates pass, execute the frozen controlled property-inheritance development routes; preserve lane-specific H1/H2/H3 decisions and open confirmation only under Amendments 011–013.

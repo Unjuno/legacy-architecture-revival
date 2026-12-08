@@ -24,7 +24,7 @@ CODE_ROLE_PATHS = {
     "gate_finalizer": "scripts/finalize_controlled_property_gates.py",
 }
 CODE_ROLES = set(CODE_ROLE_PATHS)
-BASE_ARTIFACTS = {"model_preflight", "worlds", "dataset_audit", "predictions", "prediction_replay", "timing_records", "timing_replay", "statistics_result"}
+BASE_ARTIFACTS = {"model_preflight", "worlds", "dataset_audit", "source_audit", "predictions", "prediction_replay", "timing_records", "timing_replay", "statistics_result"}
 ENVIRONMENT_FIELDS = {"python", "platform", "cpu_model", "device", "backend", "precision", "threads", "clock_policy"}
 
 
@@ -171,7 +171,7 @@ def verify_manifest(manifest_path: Path, repo_root: Path, *, verify_git_tree: bo
         errors.append("required_code_roles_incomplete")
 
     artifacts = manifest.get("artifacts")
-    expected_artifacts = BASE_ARTIFACTS | ({"development_manifest"} if partition == "confirmation" else set())
+    expected_artifacts = BASE_ARTIFACTS | ({"development_manifest", "development_authorization_report"} if partition == "confirmation" else set())
     if not isinstance(artifacts, dict) or set(artifacts) != expected_artifacts:
         errors.append("artifact_inventory_incomplete")
         artifacts = artifacts if isinstance(artifacts, dict) else {}
@@ -186,7 +186,7 @@ def verify_manifest(manifest_path: Path, repo_root: Path, *, verify_git_tree: bo
         errors.append("model_preflight_path_mismatch")
 
     report_values: dict[str, dict] = {}
-    report_keys = {"dataset_audit", "prediction_replay", "timing_replay", "statistics_result"}
+    report_keys = {"dataset_audit", "source_audit", "prediction_replay", "timing_replay", "statistics_result"}
     for key in report_keys:
         if key not in artifact_paths:
             continue
@@ -197,6 +197,9 @@ def verify_manifest(manifest_path: Path, repo_root: Path, *, verify_git_tree: bo
     audit = report_values.get("dataset_audit", {})
     if audit.get("status") != "PASS":
         errors.append("dataset_audit_not_pass")
+    source_audit = report_values.get("source_audit", {})
+    if source_audit.get("status") != "PASS" or source_audit.get("commit") != (code.get("commit") if isinstance(code, dict) else None):
+        errors.append("source_audit_not_pass_or_commit_mismatch")
     audited_hashes = audit.get("input_file_hashes", {})
     if not isinstance(audited_hashes, dict) or artifact_hashes.get("worlds") not in audited_hashes.values():
         errors.append("dataset_audit_world_hash_mismatch")
@@ -229,7 +232,11 @@ def verify_manifest(manifest_path: Path, repo_root: Path, *, verify_git_tree: bo
     if partition == "confirmation":
         authorization = manifest.get("development_authorization")
         try:
-            auth_path, _ = _resolve(repo_root, authorization, "development_authorization")
+            auth_path, auth_hash = _resolve(repo_root, authorization, "development_authorization")
+            if artifact_hashes.get("development_authorization_report") != auth_hash:
+                errors.append("development_authorization_artifact_mismatch")
+            if artifact_paths.get("development_authorization_report") != auth_path:
+                errors.append("development_authorization_path_mismatch")
             auth = _load_json(auth_path, "development_authorization")
             development_manifest_path = artifact_paths.get("development_manifest")
             development_manifest = _load_json(development_manifest_path, "development_manifest") if development_manifest_path else {}

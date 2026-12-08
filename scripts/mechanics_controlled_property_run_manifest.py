@@ -39,6 +39,7 @@ def build_bundle(
     predictions = write_bytes(root, f"data/{partition}/predictions.jsonl", b"synthetic predictions\n")
     timings = write_bytes(root, f"data/{partition}/timings.jsonl", b"synthetic timings\n")
     audit = write_json(root, f"reports/{partition}/dataset_audit.json", {"status": "PASS", "input_file_hashes": {"worlds": worlds["sha256"]}})
+    source_audit = write_json(root, f"reports/{partition}/source_audit.json", {"status": "PASS", "commit": "a" * 40})
     prediction_replay = write_json(root, f"reports/{partition}/prediction_replay.json", {
         "status": "PASS", "worlds_path_sha256": worlds["sha256"], "predictions_path_sha256": predictions["sha256"],
         "expected_routes": ["E", "G"], "expected_h2_groups": [],
@@ -62,6 +63,7 @@ def build_bundle(
         "model_preflight": preflight,
         "worlds": worlds,
         "dataset_audit": audit,
+        "source_audit": source_audit,
         "predictions": predictions,
         "prediction_replay": prediction_replay,
         "timing_records": timings,
@@ -81,6 +83,8 @@ def build_bundle(
         "development_run_id": "fixture-development",
         "lanes": {"H3": {"status": "ELIGIBLE"}},
     })
+    if partition == "confirmation":
+        artifacts["development_authorization_report"] = authorization
     manifest = {
         "schema_version": 1,
         "study_id": "controlled_property_inheritance_001",
@@ -188,7 +192,9 @@ def run() -> dict:
         auth_path = auth_mutation_root / auth_manifest["development_authorization"]["path"]
         auth = json.loads(auth_path.read_text())
         auth["development_manifest_sha256"] = "0" * 64
-        auth_manifest["development_authorization"] = write_json(auth_mutation_root, auth_manifest["development_authorization"]["path"], auth)
+        mutated_auth = write_json(auth_mutation_root, auth_manifest["development_authorization"]["path"], auth)
+        auth_manifest["development_authorization"] = mutated_auth
+        auth_manifest["artifacts"]["development_authorization_report"] = mutated_auth
         write_json(auth_mutation_root, "results/confirmation/run_manifest.json", auth_manifest)
         write_json(auth_mutation_root, "results/run_manifest.json", auth_manifest)
         auth_mismatch = verifier.verify_manifest(auth_mutation_path, auth_mutation_root, verify_git_tree=False)
