@@ -56,17 +56,6 @@ def read_json(path: Path) -> dict:
     return value
 
 
-def read_jsonl(path: Path) -> list[dict]:
-    rows = []
-    with path.open(encoding="utf-8") as stream:
-        for number, line in enumerate(stream, 1):
-            value = json.loads(line)
-            if not isinstance(value, dict):
-                raise ValueError(f"{path}:{number}: expected JSON object")
-            rows.append(value)
-    return rows
-
-
 def run(command: list[str], log_path: Path) -> None:
     started = time.perf_counter_ns()
     result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True, check=False)
@@ -78,10 +67,21 @@ def run(command: list[str], log_path: Path) -> None:
         raise RuntimeError(f"route or verifier subprocess failed ({result.returncode}); see {log_path}")
 
 
-def write_jsonl(path: Path, rows: list[dict]) -> None:
-    with path.open("x", encoding="utf-8") as stream:
-        for row in rows:
-            stream.write(json.dumps(row, sort_keys=True, separators=(",", ":")) + "\n")
+def append_jsonl_file(source: Path, target: Path) -> int:
+    """Append one child's JSONL without materializing decoded rows in memory."""
+    row_count = 0
+    last_byte = b""
+    with source.open("rb") as src, target.open("ab") as dst:
+        while True:
+            block = src.read(1 << 20)
+            if not block:
+                break
+            dst.write(block)
+            row_count += block.count(b"\n")
+            last_byte = block[-1:]
+    if source.stat().st_size and last_byte != b"\n":
+        raise ValueError(f"child JSONL does not end on a complete line: {source}")
+    return row_count
 
 
 def git_head() -> str:
@@ -261,7 +261,12 @@ def run_registered(args: argparse.Namespace) -> dict:
         route_specs.append(("o", [sys.executable, "scripts/run_controlled_property_o.py", "--worlds", str(worlds_path),
             "--output-dir", str(output / "routes/o"), *common, *auth_args]))
 
-    prediction_rows: list[dict] = []; extraction_rows: list[dict] = []; timing_rows: list[dict] = []
+    predictions_path = output / "predictions.jsonl"
+    extractions_path = output / "extractions.jsonl"
+    timing_path = output / "timing_records.jsonl"
+    for path in (predictions_path, extractions_path, timing_path):
+        path.touch(exist_ok=False)
+    aggregate_counts = {"predictions": 0, "extractions": 0, "timing_records": 0}
     route_reports = {}
     for name, command in route_specs:
         run(command, output / "logs" / f"{name}.json")
@@ -271,9 +276,10 @@ def run_registered(args: argparse.Namespace) -> dict:
             route_reports[name] = report
             raise RuntimeError(f"route {name} incomplete; partial artifacts preserved")
         route_reports[name] = report
-        for filename, target in (("predictions.jsonl", prediction_rows), ("extractions.jsonl", extraction_rows),
-                                 ("timing_records.jsonl", timing_rows)):
-            target.extend(read_jsonl(route_dir / filename))
+        for filename, role in (("predictions.jsonl", "predictions"),
+                               ("extractions.jsonl", "extractions"),
+                               ("timing_records.jsonl", "timing_records")):
+            aggregate_counts[role] += append_jsonl_file(route_dir / filename, output / filename)
 
     for key, (model_id, required_routes) in MODEL_ROUTE.items():
         if key not in model_binding["models_loaded"]:
@@ -291,10 +297,6 @@ def run_registered(args: argparse.Namespace) -> dict:
         if observed != expected:
             raise ValueError(f"actual route-loaded model report differs from preflight: {key}")
 
-    predictions_path = output / "predictions.jsonl"; extractions_path = output / "extractions.jsonl"
-    timing_path = output / "timing_records.jsonl"
-    write_jsonl(predictions_path, prediction_rows); write_jsonl(extractions_path, extraction_rows)
-    write_jsonl(timing_path, timing_rows)
     h2_groups = []
     if set(routes) & {"C", "D"}:
         h2_groups = [{"seed": seed, "partition": args.partition} for seed in spec["partition_seeds"]]
@@ -384,20 +386,27 @@ def run_registered(args: argparse.Namespace) -> dict:
     if verification.get("status") != "PASS":
         raise ValueError(f"schema-v2 manifest failed verification: {verification.get('errors')}")
     return {"status": "PASS", "run_id": run_id, "manifest": str(manifest_path.relative_to(ROOT)),
-            "manifest_sha256": sha256(manifest_path), "routes": routes, "prediction_count": len(prediction_rows),
-            "extraction_count": len(extraction_rows), "timing_record_count": len(timing_rows),
+            "manifest_sha256": sha256(manifest_path), "routes": routes,
+            "prediction_count": aggregate_counts["predictions"],
+            "extraction_count": aggregate_counts["extractions"],
+            "timing_record_count": aggregate_counts["timing_records"],
             "dataset_audit_status": dataset_audit["status"], "replay_status": "PASS", "statistics_status": "PASS"}
 
 
 def _process_accounting(wall_start: int, cpu_start: int, children_start) -> dict:
     children_end = resource.getrusage(resource.RUSAGE_CHILDREN)
+    parent_end = resource.getrusage(resource.RUSAGE_SELF)
     child_user_ns = max(0, int((children_end.ru_utime - children_start.ru_utime) * 1e9))
     child_system_ns = max(0, int((children_end.ru_stime - children_start.ru_stime) * 1e9))
+    parent_peak_rss_kib = int(parent_end.ru_maxrss)
+    child_peak_rss_kib = int(children_end.ru_maxrss)
     return {"end_to_end_wall_ns": max(0, time.perf_counter_ns() - wall_start),
             "parent_process_cpu_ns": max(0, time.process_time_ns() - cpu_start),
             "child_user_cpu_ns": child_user_ns, "child_system_cpu_ns": child_system_ns,
             "estimated_total_cpu_ns": max(0, time.process_time_ns() - cpu_start) + child_user_ns + child_system_ns,
-            "child_peak_rss_kib": int(children_end.ru_maxrss)}
+            "parent_peak_rss_kib": parent_peak_rss_kib,
+            "child_peak_rss_kib": child_peak_rss_kib,
+            "conservative_parent_plus_child_peak_rss_kib": parent_peak_rss_kib + child_peak_rss_kib}
 
 
 def main() -> int:
