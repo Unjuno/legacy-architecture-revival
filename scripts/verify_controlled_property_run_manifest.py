@@ -11,9 +11,11 @@ from pathlib import Path
 
 
 PREFLIGHT = "results/controlled_property_inheritance_preflight_20261208_r1/preflight_manifest.json"
+SPEC_PATH = "experiments/controlled_property_inheritance/study_spec_001.json"
 ROUTES = {"A", "B", "C", "D", "E", "F", "G", "O"}
 ROUTE_LANE = {"A": "H1", "B": "H1", "F": "H1", "O": "H1", "C": "H2", "D": "H2", "E": "H3", "G": "H3"}
 CODE_ROLE_PATHS = {
+    "study_spec": SPEC_PATH,
     "generator": "scripts/generate_controlled_property_inheritance.py",
     "dataset_auditor": "scripts/audit_controlled_property_inheritance.py",
     "runtime": "experiments/controlled_property_inheritance/runtime.py",
@@ -24,8 +26,54 @@ CODE_ROLE_PATHS = {
     "gate_finalizer": "scripts/finalize_controlled_property_gates.py",
 }
 CODE_ROLES = set(CODE_ROLE_PATHS)
-BASE_ARTIFACTS = {"model_preflight", "worlds", "dataset_audit", "source_audit", "predictions", "prediction_replay", "timing_records", "timing_replay", "statistics_result"}
+BASE_ARTIFACTS = {"model_preflight", "fit_worlds", "worlds", "dataset_audit", "source_audit", "predictions", "prediction_replay", "timing_records", "timing_replay", "statistics_result"}
 ENVIRONMENT_FIELDS = {"python", "platform", "cpu_model", "device", "backend", "precision", "threads", "clock_policy"}
+FIT_CONFIG_KEYS = {"B", "G"}
+
+
+def _canonical_sha256(value: object) -> str:
+    payload = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def _validate_fit_configuration(routes: list[str], config: object) -> list[str]:
+    errors = []
+    expected_routes = set(routes) & FIT_CONFIG_KEYS
+    if not isinstance(config, dict) or set(config) != expected_routes:
+        return ["fit_configuration_route_scope_mismatch"]
+    if "B" in expected_routes:
+        b = config["B"]
+        required = {
+            "architecture": {"type": "affine_token_classifier", "in_features": 384, "out_features": 7},
+            "encoder_frozen": True, "cache_dtype": "float16", "epochs": 3, "batch_size": 256,
+            "optimizer": "AdamW", "learning_rate": 0.001, "weight_decay": 0.01, "threads": 1,
+            "training_precision": "float32", "seed_policy": "registered_seed_per_head",
+        }
+        if b != required:
+            errors.append("fit_configuration_B_mismatch")
+    if "G" in expected_routes:
+        g = config["G"]
+        required = {
+            "architecture": {"type": "mlp", "hidden_features": 128, "activation": "ReLU", "dropout": 0.0,
+                             "input": "flattened_entity_category_and_category_value_adjacency_plus_query_one_hot",
+                             "output": "value_class"},
+            "epochs": 20, "batch_size": 512, "optimizer": "AdamW", "learning_rate": 0.001,
+            "weight_decay": 0.01, "threads": 1, "training_precision": "float32",
+            "seed_policy": "registered_seed_per_head_scale",
+        }
+        if g != required:
+            errors.append("fit_configuration_G_mismatch")
+    return errors
+
+
+def _expected_learned_keys(routes: list[str]) -> set[tuple[str, int, int | None]]:
+    rows = set()
+    for route in routes:
+        if route == "B":
+            rows.update((route, seed, None) for seed in (11, 22, 33, 44, 55))
+        elif route == "G":
+            rows.update((route, seed, scale) for seed in (11, 22, 33, 44, 55) for scale in (16, 64))
+    return rows
 
 
 def sha256_file(path: Path) -> str:
@@ -88,10 +136,64 @@ def _git_blob_sha256(repo_root: Path, commit: str, relpath: str) -> str:
     return hashlib.sha256(result.stdout).hexdigest()
 
 
+def _expected_world_inventory(repo_root: Path, partition: str) -> list[dict]:
+    spec = _load_json(repo_root / SPEC_PATH, "study_spec")
+    seeds = spec.get("partition_seeds")
+    counts = spec.get("world_counts_per_seed")
+    scales = spec.get("scales")
+    partitions = ["train", partition] if partition == "development" else ["train", "development", "confirmation"]
+    rows = []
+    for part in partitions:
+        total = counts.get(part) if isinstance(counts, dict) else None
+        if not isinstance(total, int) or not isinstance(seeds, list) or not isinstance(scales, list) or total % len(scales):
+            raise ValueError("study_spec_world_inventory_invalid")
+        for seed in seeds:
+            for scale in scales:
+                rows.append({"seed": seed, "partition": part, "entities": scale["entities"], "count": total // len(scales)})
+    return sorted(rows, key=lambda r: (r["seed"], r["partition"], r["entities"]))
+
+
+def _actual_world_inventory(paths: dict[str, Path], partition: str, expected: list[dict]) -> tuple[list[dict], list[str]]:
+    errors: list[str] = []
+    counts: dict[tuple[int, str, int], int] = {}
+    ids: set[str] = set()
+    role_partitions = {"fit_worlds": "train", "worlds": partition, "development_worlds": "development"}
+    for role, path in paths.items():
+        required_partition = role_partitions[role]
+        with path.open(encoding="utf-8") as stream:
+            for line_no, line in enumerate(stream, 1):
+                try:
+                    row = json.loads(line)
+                except json.JSONDecodeError:
+                    errors.append(f"world_json_invalid:{role}:{line_no}")
+                    continue
+                if not isinstance(row, dict):
+                    errors.append(f"world_not_object:{role}:{line_no}")
+                    continue
+                seed, part = row.get("seed"), row.get("partition")
+                entities = row.get("scale", {}).get("entities") if isinstance(row.get("scale"), dict) else None
+                world_id = row.get("world_id")
+                if part != required_partition:
+                    errors.append(f"world_partition_leak:{role}:{line_no}")
+                if type(seed) is not int or type(entities) is not int:
+                    errors.append(f"world_inventory_identity_invalid:{role}:{line_no}")
+                    continue
+                key = (seed, str(part), entities)
+                counts[key] = counts.get(key, 0) + 1
+                if not isinstance(world_id, str) or world_id in ids:
+                    errors.append(f"world_id_missing_or_duplicate:{role}:{line_no}")
+                else:
+                    ids.add(world_id)
+    actual = sorted(({"seed": s, "partition": p, "entities": n, "count": c} for (s, p, n), c in counts.items()), key=lambda r: (r["seed"], r["partition"], r["entities"]))
+    if actual != expected:
+        errors.append("world_inventory_exact_count_mismatch")
+    return actual, errors
+
+
 def verify_manifest(manifest_path: Path, repo_root: Path, *, verify_git_tree: bool = True) -> dict:
     errors: list[str] = []
     manifest = _load_json(manifest_path, "manifest")
-    if manifest.get("schema_version") != 1:
+    if manifest.get("schema_version") != 2:
         errors.append("unsupported_schema_version")
     if manifest.get("study_id") != "controlled_property_inheritance_001":
         errors.append("study_id_mismatch")
@@ -105,6 +207,8 @@ def verify_manifest(manifest_path: Path, repo_root: Path, *, verify_git_tree: bo
     if not isinstance(route_list, list) or not route_list or any(not isinstance(r, str) or r not in ROUTES for r in route_list) or len(set(route_list)) != len(route_list):
         errors.append("route_list_invalid")
         route_list = []
+    if "F" in route_list:
+        errors.append("route_F_not_frozen_for_confirmation_grade_runs")
     h2_groups = manifest.get("expected_h2_groups", [])
     if not isinstance(h2_groups, list):
         errors.append("expected_h2_groups_invalid")
@@ -171,7 +275,7 @@ def verify_manifest(manifest_path: Path, repo_root: Path, *, verify_git_tree: bo
         errors.append("required_code_roles_incomplete")
 
     artifacts = manifest.get("artifacts")
-    expected_artifacts = BASE_ARTIFACTS | ({"development_manifest", "development_authorization_report"} if partition == "confirmation" else set())
+    expected_artifacts = BASE_ARTIFACTS | ({"development_worlds", "development_manifest", "development_authorization_report"} if partition == "confirmation" else set())
     if not isinstance(artifacts, dict) or set(artifacts) != expected_artifacts:
         errors.append("artifact_inventory_incomplete")
         artifacts = artifacts if isinstance(artifacts, dict) else {}
@@ -184,6 +288,17 @@ def verify_manifest(manifest_path: Path, repo_root: Path, *, verify_git_tree: bo
             errors.append(str(exc))
     if isinstance(artifacts.get("model_preflight"), dict) and artifacts["model_preflight"].get("path") != PREFLIGHT:
         errors.append("model_preflight_path_mismatch")
+
+    try:
+        expected_inventory = _expected_world_inventory(repo_root, partition)
+    except (ValueError, KeyError, TypeError, ZeroDivisionError) as exc:
+        expected_inventory = []
+        errors.append(f"expected_world_inventory_unavailable:{exc}")
+    if manifest.get("expected_world_inventory") != expected_inventory:
+        errors.append("manifest_expected_world_inventory_mismatch")
+    inventory_paths = {name: artifact_paths[name] for name in ("fit_worlds", "worlds", "development_worlds") if name in artifact_paths}
+    actual_inventory, inventory_errors = _actual_world_inventory(inventory_paths, partition, expected_inventory)
+    errors.extend(inventory_errors)
 
     report_values: dict[str, dict] = {}
     report_keys = {"dataset_audit", "source_audit", "prediction_replay", "timing_replay", "statistics_result"}
@@ -200,13 +315,29 @@ def verify_manifest(manifest_path: Path, repo_root: Path, *, verify_git_tree: bo
     source_audit = report_values.get("source_audit", {})
     if source_audit.get("status") != "PASS" or source_audit.get("commit") != (code.get("commit") if isinstance(code, dict) else None):
         errors.append("source_audit_not_pass_or_commit_mismatch")
-    audited_hashes = audit.get("input_file_hashes", {})
-    if not isinstance(audited_hashes, dict) or artifact_hashes.get("worlds") not in audited_hashes.values():
-        errors.append("dataset_audit_world_hash_mismatch")
+    audited_hashes = audit.get("input_file_hashes", [])
+    if not isinstance(audited_hashes, list):
+        errors.append("dataset_audit_input_hash_inventory_invalid")
+        audited_hashes = []
+    audit_hash_map = {}
+    for row in audited_hashes:
+        if not isinstance(row, dict) or not isinstance(row.get("role"), str) or row["role"] in audit_hash_map:
+            errors.append("dataset_audit_input_hash_inventory_invalid")
+            continue
+        audit_hash_map[row["role"]] = row.get("sha256")
+    if set(audit_hash_map) != set(inventory_paths):
+        errors.append("dataset_audit_input_role_scope_mismatch")
+    for role in inventory_paths:
+        if audit_hash_map.get(role) != artifact_hashes.get(role):
+            errors.append(f"dataset_audit_{role}_hash_mismatch")
+    if audit.get("world_inventory") != expected_inventory or actual_inventory != expected_inventory:
+        errors.append("dataset_audit_world_inventory_mismatch")
 
     prediction = report_values.get("prediction_replay", {})
     if prediction.get("status") != "PASS":
         errors.append("prediction_replay_not_pass")
+    if prediction.get("partition") != partition:
+        errors.append("prediction_replay_partition_mismatch")
     if prediction.get("worlds_path_sha256") != artifact_hashes.get("worlds") or prediction.get("predictions_path_sha256") != artifact_hashes.get("predictions"):
         errors.append("prediction_replay_hash_mismatch")
     if prediction.get("expected_routes") != route_list:
@@ -218,6 +349,8 @@ def verify_manifest(manifest_path: Path, repo_root: Path, *, verify_git_tree: bo
     timing = report_values.get("timing_replay", {})
     if timing.get("status") != "PASS":
         errors.append("timing_replay_not_pass")
+    if timing.get("partition") != partition:
+        errors.append("timing_replay_partition_mismatch")
     if timing.get("worlds_path_sha256") != artifact_hashes.get("worlds") or timing.get("timing_records_sha256") != artifact_hashes.get("timing_records"):
         errors.append("timing_replay_hash_mismatch")
     if timing.get("expected_routes") != route_list:
@@ -229,6 +362,7 @@ def verify_manifest(manifest_path: Path, repo_root: Path, *, verify_git_tree: bo
     if stats.get("prediction_replay_sha256") != artifact_hashes.get("prediction_replay") or stats.get("timing_replay_sha256") != artifact_hashes.get("timing_replay"):
         errors.append("statistics_replay_hash_mismatch")
 
+    development_manifest = None
     if partition == "confirmation":
         authorization = manifest.get("development_authorization")
         try:
@@ -247,6 +381,17 @@ def verify_manifest(manifest_path: Path, repo_root: Path, *, verify_git_tree: bo
                 development_result = verify_manifest(development_manifest_path, repo_root, verify_git_tree=verify_git_tree)
                 if development_result.get("status") != "PASS":
                     errors.append("development_manifest_bundle_not_pass")
+            dev_artifacts = development_manifest.get("artifacts", {})
+            if artifacts.get("fit_worlds", {}).get("sha256") != dev_artifacts.get("fit_worlds", {}).get("sha256"):
+                errors.append("confirmation_fit_worlds_differ_from_development")
+            if artifacts.get("development_worlds", {}).get("sha256") != dev_artifacts.get("worlds", {}).get("sha256"):
+                errors.append("confirmation_development_worlds_differ_from_development")
+            if manifest.get("fit_configuration") != development_manifest.get("fit_configuration"):
+                errors.append("confirmation_fit_configuration_mismatch")
+            if manifest.get("fit_configuration_sha256") != development_manifest.get("fit_configuration_sha256"):
+                errors.append("confirmation_fit_configuration_hash_mismatch")
+            if manifest.get("learned_artifacts") != development_manifest.get("learned_artifacts"):
+                errors.append("confirmation_learned_artifacts_mismatch")
             if auth.get("development_manifest_sha256") != development_manifest_hash:
                 errors.append("development_authorization_manifest_hash_mismatch")
             if auth.get("development_run_id") != development_manifest.get("run_id"):
@@ -264,6 +409,38 @@ def verify_manifest(manifest_path: Path, repo_root: Path, *, verify_git_tree: bo
                 errors.append("confirmation_route_lane_mismatch")
         except ValueError as exc:
             errors.append(str(exc))
+
+    fit_configuration = manifest.get("fit_configuration")
+    errors.extend(_validate_fit_configuration(route_list if partition == "development" else list((development_manifest or {}).get("fit_configuration", {}).keys()), fit_configuration))
+    expected_config_hash = _canonical_sha256(fit_configuration)
+    if manifest.get("fit_configuration_sha256") != expected_config_hash:
+        errors.append("fit_configuration_hash_mismatch")
+    learned_artifacts = manifest.get("learned_artifacts")
+    if not isinstance(learned_artifacts, list):
+        errors.append("learned_artifact_inventory_invalid")
+        learned_artifacts = []
+    learned_keys = []
+    for item in learned_artifacts:
+        if not isinstance(item, dict) or item.get("route") not in {"B", "G"} or type(item.get("seed")) is not int:
+            errors.append("learned_artifact_identity_invalid")
+            continue
+        scale = item.get("scale_entities")
+        if scale is not None and type(scale) is not int:
+            errors.append("learned_artifact_scale_invalid")
+            continue
+        key = (item["route"], item["seed"], scale)
+        learned_keys.append(key)
+        if item.get("format") != "safetensors" or not isinstance(item.get("path"), str) or not item["path"].endswith(".safetensors"):
+            errors.append("learned_artifact_format_invalid")
+        try:
+            _resolve(repo_root, item, f"learned_{item['route']}_{item['seed']}_{scale}")
+        except ValueError as exc:
+            errors.append(str(exc))
+    active_fit_routes = list(fit_configuration.keys()) if isinstance(fit_configuration, dict) else []
+    if set(learned_keys) != _expected_learned_keys(active_fit_routes) or len(learned_keys) != len(set(learned_keys)):
+        errors.append("learned_artifact_scope_mismatch")
+    if any(route in {"B", "G"} for route in route_list) and any(route not in active_fit_routes for route in route_list if route in {"B", "G"}):
+        errors.append("evaluated_learned_route_not_in_fit_configuration")
 
     model_inventory = manifest.get("model_artifacts")
     if "model_preflight" in artifact_paths:

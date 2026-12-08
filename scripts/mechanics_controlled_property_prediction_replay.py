@@ -19,7 +19,7 @@ def fixture_world() -> dict:
         "study_id": "mechanics_fixture_only",
         "world_id": "fixture_world_00",
         "seed": 909090,
-        "partition": "train",
+        "partition": "development",
         "scale": {"entities": 1, "categories": 1, "values": 1},
         "inputs": {
             "story": ["entity_00 belongs to class category_00.", "category_00 has trait value_00."],

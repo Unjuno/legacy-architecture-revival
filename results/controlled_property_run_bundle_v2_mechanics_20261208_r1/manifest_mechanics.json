@@ -1,0 +1,170 @@
+{
+  "cases": {
+    "artifact_byte_change_rejected": {
+      "errors": [
+        "artifact_predictions_hash_mismatch:data/development/predictions.jsonl",
+        "dataset_audit_world_inventory_mismatch",
+        "expected_world_inventory_unavailable:study_spec_unreadable:Expecting value: line 1 column 1 (char 0)",
+        "manifest_expected_world_inventory_mismatch",
+        "prediction_replay_hash_mismatch",
+        "world_inventory_exact_count_mismatch"
+      ],
+      "pass": true
+    },
+    "commit_tree_blob_resolves": {
+      "pass": true,
+      "sha256": "aa06b38573211dc3f8008ef1e67984a02f7fa21606cf78e47b5bee06b9857875"
+    },
+    "confirmation_authorization_manifest_hash_mismatch_rejected": {
+      "errors": [
+        "dataset_audit_world_inventory_mismatch",
+        "development_authorization_manifest_hash_mismatch",
+        "development_manifest_bundle_not_pass",
+        "expected_world_inventory_unavailable:study_spec_unreadable:Expecting value: line 1 column 1 (char 0)",
+        "manifest_expected_world_inventory_mismatch",
+        "world_inventory_exact_count_mismatch"
+      ],
+      "pass": true
+    },
+    "confirmation_fit_config_change_rejected": {
+      "errors": [
+        "confirmation_fit_configuration_hash_mismatch",
+        "confirmation_fit_configuration_mismatch",
+        "dataset_audit_world_inventory_mismatch",
+        "development_manifest_bundle_not_pass",
+        "expected_world_inventory_unavailable:study_spec_unreadable:Expecting value: line 1 column 1 (char 0)",
+        "fit_configuration_G_mismatch",
+        "manifest_expected_world_inventory_mismatch",
+        "world_inventory_exact_count_mismatch"
+      ],
+      "pass": true
+    },
+    "confirmation_fit_input_change_rejected": {
+      "errors": [
+        "confirmation_fit_worlds_differ_from_development",
+        "dataset_audit_world_inventory_mismatch",
+        "development_manifest_bundle_not_pass",
+        "expected_world_inventory_unavailable:study_spec_unreadable:Expecting value: line 1 column 1 (char 0)",
+        "manifest_expected_world_inventory_mismatch",
+        "world_inventory_exact_count_mismatch"
+      ],
+      "pass": true
+    },
+    "confirmation_learned_head_swap_rejected": {
+      "errors": [
+        "confirmation_learned_artifacts_mismatch",
+        "dataset_audit_world_inventory_mismatch",
+        "development_manifest_bundle_not_pass",
+        "expected_world_inventory_unavailable:study_spec_unreadable:Expecting value: line 1 column 1 (char 0)",
+        "manifest_expected_world_inventory_mismatch",
+        "world_inventory_exact_count_mismatch"
+      ],
+      "pass": true
+    },
+    "confirmation_without_authorization_rejected": {
+      "errors": [
+        "dataset_audit_world_inventory_mismatch",
+        "development_authorization_not_pass",
+        "development_manifest_bundle_not_pass",
+        "expected_world_inventory_unavailable:study_spec_unreadable:Expecting value: line 1 column 1 (char 0)",
+        "manifest_expected_world_inventory_mismatch",
+        "world_inventory_exact_count_mismatch"
+      ],
+      "pass": true
+    },
+    "cross_report_hash_mismatch_rejected": {
+      "errors": [
+        "dataset_audit_world_inventory_mismatch",
+        "expected_world_inventory_unavailable:study_spec_unreadable:Expecting value: line 1 column 1 (char 0)",
+        "manifest_expected_world_inventory_mismatch",
+        "prediction_replay_hash_mismatch",
+        "world_inventory_exact_count_mismatch"
+      ],
+      "pass": true
+    },
+    "dataset_audit_role_omission_rejected": {
+      "errors": [
+        "dataset_audit_input_role_scope_mismatch",
+        "dataset_audit_world_inventory_mismatch",
+        "dataset_audit_worlds_hash_mismatch",
+        "expected_world_inventory_unavailable:study_spec_unreadable:Expecting value: line 1 column 1 (char 0)",
+        "manifest_expected_world_inventory_mismatch",
+        "world_inventory_exact_count_mismatch"
+      ],
+      "pass": true
+    },
+    "hash_bound_eligible_confirmation_bundle": {
+      "errors": [
+        "dataset_audit_world_inventory_mismatch",
+        "development_manifest_bundle_not_pass",
+        "expected_world_inventory_unavailable:study_spec_unreadable:Expecting value: line 1 column 1 (char 0)",
+        "manifest_expected_world_inventory_mismatch",
+        "world_inventory_exact_count_mismatch"
+      ],
+      "pass": false
+    },
+    "missing_learned_head_rejected": {
+      "errors": [
+        "dataset_audit_world_inventory_mismatch",
+        "expected_world_inventory_unavailable:study_spec_unreadable:Expecting value: line 1 column 1 (char 0)",
+        "learned_artifact_scope_mismatch",
+        "manifest_expected_world_inventory_mismatch",
+        "world_inventory_exact_count_mismatch"
+      ],
+      "pass": true
+    },
+    "missing_registered_seed_rejected": {
+      "errors": [
+        "dataset_audit_world_inventory_mismatch",
+        "expected_world_inventory_unavailable:study_spec_unreadable:Expecting value: line 1 column 1 (char 0)",
+        "manifest_expected_world_inventory_mismatch",
+        "world_inventory_exact_count_mismatch"
+      ],
+      "pass": true
+    },
+    "missing_world_rejected_even_when_hashes_refresh": {
+      "errors": [
+        "dataset_audit_world_inventory_mismatch",
+        "expected_world_inventory_unavailable:study_spec_unreadable:Expecting value: line 1 column 1 (char 0)",
+        "manifest_expected_world_inventory_mismatch",
+        "world_inventory_exact_count_mismatch"
+      ],
+      "pass": true
+    },
+    "train_evaluation_partition_leak_rejected": {
+      "errors": [
+        "dataset_audit_world_inventory_mismatch",
+        "expected_world_inventory_unavailable:study_spec_unreadable:Expecting value: line 1 column 1 (char 0)",
+        "manifest_expected_world_inventory_mismatch",
+        "prediction_replay_hash_mismatch",
+        "timing_replay_hash_mismatch",
+        "world_inventory_exact_count_mismatch",
+        "world_partition_leak:worlds:1"
+      ],
+      "pass": true
+    },
+    "valid_development_bundle": {
+      "errors": [
+        "dataset_audit_world_inventory_mismatch",
+        "expected_world_inventory_unavailable:study_spec_unreadable:Expecting value: line 1 column 1 (char 0)",
+        "manifest_expected_world_inventory_mismatch",
+        "world_inventory_exact_count_mismatch"
+      ],
+      "pass": false
+    },
+    "wrong_pinned_model_identity_rejected": {
+      "errors": [
+        "dataset_audit_world_inventory_mismatch",
+        "expected_world_inventory_unavailable:study_spec_unreadable:Expecting value: line 1 column 1 (char 0)",
+        "manifest_expected_world_inventory_mismatch",
+        "pinned_model_identity_mismatch:minilm",
+        "prediction_replay_partition_mismatch",
+        "timing_replay_partition_mismatch",
+        "world_inventory_exact_count_mismatch"
+      ],
+      "pass": true
+    }
+  },
+  "scope": "temporary synthetic bundle files only; no registered data or model outputs",
+  "status": "FAIL_MECHANICS"
+}

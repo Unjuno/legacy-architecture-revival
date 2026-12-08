@@ -244,7 +244,7 @@ def audit_world(world: dict) -> list[str]:
     return errors
 
 
-def audit_files(paths: list[Path]) -> dict:
+def audit_files(paths: list[Path] | dict[str, Path], expected_inventory: list[dict] | None = None) -> dict:
     seen_world_ids: set[str] = set()
     seen_seed_partition_scale_index: set[tuple] = set()
     totals = {"files": 0, "worlds": 0, "facts": 0, "queries": 0, "errors": 0}
@@ -255,9 +255,10 @@ def audit_files(paths: list[Path]) -> dict:
     counts_by_seed_partition_scale: dict[tuple[int, str, int], int] = {}
     indices_by_seed_partition_scale: dict[tuple[int, str, int], set[int]] = {}
     file_hashes = []
-    for path in paths:
+    role_paths = paths if isinstance(paths, dict) else {f"input_{i}": p for i, p in enumerate(paths)}
+    for role, path in sorted(role_paths.items()):
         raw = path.read_bytes()
-        file_hashes.append({"path": str(path), "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)})
+        file_hashes.append({"role": role, "path": str(path), "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)})
         totals["files"] += 1
         for line_no, line in enumerate(raw.splitlines(), 1):
             try:
@@ -324,24 +325,48 @@ def audit_files(paths: list[Path]) -> dict:
             if overlap:
                 error_counts["cross_partition_composition_overlap"] = error_counts.get("cross_partition_composition_overlap", 0) + len(overlap)
                 totals["errors"] += len(overlap)
-    return {
+    world_inventory = [
+        {"seed": seed, "partition": part, "entities": scale, "count": count}
+        for (seed, part, scale), count in sorted(counts_by_seed_partition_scale.items())
+    ]
+    if expected_inventory is not None and world_inventory != expected_inventory:
+        error_counts["expected_world_inventory_mismatch"] = error_counts.get("expected_world_inventory_mismatch", 0) + 1
+        totals["errors"] += 1
+    result = {
         "status": "PASS" if totals["errors"] == 0 else "FAIL",
         "totals": totals,
         "worlds_by_partition": dict(sorted(by_partition.items())),
         "worlds_by_entity_scale": dict(sorted(by_scale.items())),
         "error_counts": dict(sorted(error_counts.items())),
         "input_file_hashes": file_hashes,
+        "world_inventory": world_inventory,
     }
+    result["status"] = "PASS" if totals["errors"] == 0 else "FAIL"
+    return result
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--input", nargs="+", type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--input", nargs="+", type=Path)
+    source.add_argument("--input-role", nargs="+", metavar="ROLE=PATH")
+    parser.add_argument("--expected-inventory", type=Path)
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
     if args.report.exists():
         parser.error(f"refusing to overwrite report: {args.report}")
-    report = audit_files(args.input)
+    if args.input_role:
+        role_paths = {}
+        for item in args.input_role:
+            role, sep, path = item.partition("=")
+            if not sep or not role or role in role_paths:
+                parser.error(f"invalid or duplicate --input-role: {item}")
+            role_paths[role] = Path(path)
+        inputs = role_paths
+    else:
+        inputs = args.input
+    expected = json.loads(args.expected_inventory.read_text()) if args.expected_inventory else None
+    report = audit_files(inputs, expected)
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps(report, sort_keys=True))

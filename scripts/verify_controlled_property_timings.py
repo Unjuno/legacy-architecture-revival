@@ -50,6 +50,10 @@ def read_jsonl(path: Path) -> list[dict]:
 
 def verify(worlds: list[dict], predictions: list[dict], records: list[dict]) -> dict:
     errors: Counter[str] = Counter()
+    partitions = {world.get("partition") for world in worlds}
+    if len(partitions) != 1 or next(iter(partitions), None) not in {"development", "confirmation"}:
+        errors["evaluation_worlds_must_have_one_registered_partition"] += 1
+    partition = next(iter(partitions), None) if len(partitions) == 1 else None
     world_map = {}
     for world in worlds:
         wid = world.get("world_id")
@@ -132,6 +136,7 @@ def verify(worlds: list[dict], predictions: list[dict], records: list[dict]) -> 
     return {
         "status": "PASS" if not errors and len(seen) == len(expected) else "FAIL",
         "scope": "saved timing integrity replay; no runtime measurement or hypothesis adjudication",
+        "partition": partition,
         "expected_routes": sorted({row.get("route") for row in predictions if isinstance(row.get("route"), str)}),
         "prediction_group_count": len(expected), "timing_record_count": len(seen),
         "worlds_path_sha256": None, "predictions_path_sha256": None, "timing_records_sha256": None,

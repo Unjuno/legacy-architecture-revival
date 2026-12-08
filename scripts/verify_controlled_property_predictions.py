@@ -208,6 +208,10 @@ def main() -> int:
     else:
         errors = Counter()
     by_world: dict[str, tuple[dict, dict]] = {}
+    input_partitions = {world.get("partition") for world in worlds}
+    if len(input_partitions) != 1 or next(iter(input_partitions), None) not in {"development", "confirmation"}:
+        errors["evaluation_worlds_must_have_one_registered_partition"] += 1
+    input_partition = next(iter(input_partitions), None) if len(input_partitions) == 1 else None
     query_index: dict[tuple[str, str], str] = {}
     for world in worlds:
         world_id = world.get("world_id")
@@ -268,6 +272,7 @@ def main() -> int:
     report = {
         "status": "PASS" if not errors and n == len(expected_keys) else "FAIL",
         "scope": "independent replay of saved predictions using registered route/Q-cell scope; no model generation is validated",
+        "partition": input_partition,
         "expected_routes": expected_routes,
         "expected_h2_groups": sorted(f"{seed}:{partition}" for seed, partition in expected_h2_groups),
         "worlds_path_sha256": sha256(args.worlds),

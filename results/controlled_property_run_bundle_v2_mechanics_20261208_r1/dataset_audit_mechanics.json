@@ -1,0 +1,16 @@
+{
+  "cases": {
+    "incorrect_expected_inventory_rejected": {
+      "errors": {
+        "expected_world_inventory_mismatch": 1
+      },
+      "pass": true
+    },
+    "valid_role_bound_inventory": {
+      "errors": {},
+      "pass": true
+    }
+  },
+  "scope": "temporary generated synthetic worlds only; no registered examples or model outputs",
+  "status": "PASS_MECHANICS_ONLY"
+}
