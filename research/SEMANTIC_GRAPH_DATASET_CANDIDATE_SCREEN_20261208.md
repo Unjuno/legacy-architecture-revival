@@ -22,6 +22,8 @@ Status: **metadata/source review only; no dataset payload files downloaded or pa
 
 ## ExplaGraphs task boundary
 
+**Superseding design decision (2026-12-08):** the follow-up source audit failed the source-faithful FAUSTUS executor gate. See [executor feasibility audit](EXPLAGRAPHS_EXECUTOR_FEASIBILITY_20261208.md). ExplaGraphs is now parked for stance inference/H3; only a separately specified graph-construction H1 remains a possible future task. No data were opened and no architecture result follows.
+
 The closest possible question is whether a text representation can produce human-acceptable explanation graphs from a belief and an argument. That is a representation-acquisition H1 candidate, not yet a test of marker passing. The paper says the graph is semantically complete and unambiguous if humans can infer the annotated stance, but it provides no formal rule set that maps arbitrary relation-labeled paths to support/counter. Treating graph connectivity or any graph path as a proof would invent a semantics not present in the source. A graph-only stance classifier would also risk reading an answer already encoded by the human annotations rather than testing inference.
 
 Before any data access, a data-free design must establish one of these paths:
