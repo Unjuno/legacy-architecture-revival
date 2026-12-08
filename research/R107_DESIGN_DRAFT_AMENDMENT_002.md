@@ -2,6 +2,8 @@
 
 Status: **design amendment; not preregistered; no graph or label generation**. It resolves additional deterministic-interface questions left open by amendments 001. It keeps the 500-graph split size, 20 clusters ×25 graphs, three GNN seeds, and all original accuracy/speed gates. No result or model run is implied.
 
+**Resource follow-up:** [Amendment 003](R107_DESIGN_DRAFT_AMENDMENT_003.md) records two exploratory shape-only CPU operator probes. These are not full-route/resource-budget passes and do not change the H3 status from `NOT_RUN`.
+
 ## Deterministic graph generation contract
 
 Use the cluster-root seed ranges in amendment 001 and graph indices `0..24`. Split names are exactly `fit`, `dev`, and `confirm`; seed and graph indices are unsigned base-10 with no leading zeros. For every graph and component, derive an independent SHA-256 counter stream key from the UTF-8 tuple:
