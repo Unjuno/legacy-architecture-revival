@@ -1,0 +1,3 @@
+# Extraction replay mechanics attempt 001
+
+Status: **FAIL_MECHANICS**. This was a temporary harness failure, not a verifier or research result. The fixture helper assigned the verifier report a `.jsonl` suffix and then tried to read it; the verifier writes a `.json` report. The subprocess had already written its temporary report under the corresponding `.json` name, but the harness looked at the wrong extension. No fixture input/output was retained. No registered data or model was used. The exact runner snapshot and failure metadata are checksummed below. A corrected fixture run will be archived as attempt002 without overwriting this record.

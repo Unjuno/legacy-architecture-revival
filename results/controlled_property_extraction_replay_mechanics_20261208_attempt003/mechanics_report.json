@@ -1,0 +1,60 @@
+{
+  "cases": {
+    "exact_graph": {
+      "pass": true,
+      "report": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "gold_triples": 2,
+        "graph_exact_world_fraction": 1.0,
+        "graph_exact_worlds": 1,
+        "micro_f1": 1.0,
+        "micro_precision": 1.0,
+        "micro_recall": 1.0,
+        "parse_errors": 0,
+        "predicted_triples": 2,
+        "true_positive": 2
+      }
+    },
+    "missing_fact_input_rejected": {
+      "errors": {
+        "missing_extraction_input": 1
+      },
+      "pass": true
+    },
+    "parse_error_is_false_negative": {
+      "pass": true,
+      "report": {
+        "false_negative": 1,
+        "false_positive": 0,
+        "gold_triples": 2,
+        "graph_exact_world_fraction": 0.0,
+        "graph_exact_worlds": 0,
+        "micro_f1": 0.6666666666666666,
+        "micro_precision": 1.0,
+        "micro_recall": 0.5,
+        "parse_errors": 1,
+        "predicted_triples": 1,
+        "true_positive": 1
+      }
+    },
+    "wrong_triple_counted_as_quality_error": {
+      "pass": true,
+      "report": {
+        "false_negative": 1,
+        "false_positive": 1,
+        "gold_triples": 2,
+        "graph_exact_world_fraction": 0.0,
+        "graph_exact_worlds": 0,
+        "micro_f1": 0.5,
+        "micro_precision": 0.5,
+        "micro_recall": 0.5,
+        "parse_errors": 0,
+        "predicted_triples": 2,
+        "true_positive": 1
+      }
+    }
+  },
+  "scope": "temporary two-fact synthetic world; no model or registered data",
+  "status": "PASS_MECHANICS_ONLY"
+}

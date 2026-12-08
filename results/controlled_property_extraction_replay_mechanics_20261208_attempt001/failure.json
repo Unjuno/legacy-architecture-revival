@@ -1,0 +1,9 @@
+{
+  "status": "FAIL_MECHANICS",
+  "scope": "temporary mechanics fixture only; no world or prediction files were retained",
+  "error": "FileNotFoundError while fixture attempted to read exact_report.jsonl",
+  "cause": "Fixture helper gave the verifier output report a .jsonl suffix; verifier writes the report as JSON and did not create that path.",
+  "verifier_status": "The verifier was not evaluated because the mechanics harness stopped before reading its report.",
+  "registered_data_accessed": false,
+  "models_loaded": false
+}
