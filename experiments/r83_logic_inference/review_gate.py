@@ -41,6 +41,10 @@ REQUIRED_REVIEW_PATHS = {
     "experiments/r83_logic_inference/review_gate.py",
     "scripts/verify_r83_generated.py",
     "scripts/smoke_r83_review_gate.py",
+    "scripts/r83_budget_probe.py",
+    "results/r83_resource_projection_20261208_attempt001/README.md",
+    "results/r83_resource_projection_20261208_attempt001/projection.json",
+    "results/r83_resource_projection_20261208_attempt001/probe.json",
     "results/r83_prereg_review_20261207_r1/README.md",
 }
 

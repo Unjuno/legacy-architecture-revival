@@ -1,0 +1,41 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_count": 5,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "torch_threads": 2,
+  "seed_theory_id": 202000,
+  "one_theory_generation": {
+    "cpu_s": 0.003329367000000083,
+    "wall_s": 0.000747011014027521,
+    "premises": 18,
+    "queries": 10
+  },
+  "one_record_independent_oracle_check": {
+    "cpu_s": 0.0007197720000000629,
+    "wall_s": 0.0007190790202002972,
+    "checks": 10
+  },
+  "A_complete_theory_route": {
+    "cpu_s": 0.00014513599999999016,
+    "wall_s": 0.00014528800966218114,
+    "graph_bytes": 331
+  },
+  "model_load_s": {
+    "cpu_s": 0.6812334120000001,
+    "wall_s": 0.6576537629880477
+  },
+  "B_theory_route_features_and_downstream_fake_head": {
+    "cpu_s": 0.37660319899999983,
+    "wall_s": 0.19073094299528748,
+    "feature_rows": 18,
+    "feature_dim": 1152,
+    "graph_bytes": 991
+  },
+  "peak_rss_kib": 486904
+}
