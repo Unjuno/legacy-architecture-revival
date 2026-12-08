@@ -45,6 +45,12 @@ At official repository commit `2d5197b867452da937ab9cd44091ec962da8a0b4`, the tr
 
 The arXiv API for `2410.10449` reports only v1 (submitted 2024-10-14; accepted EMNLP 2024). Its PDF (`https://arxiv.org/pdf/2410.10449v1`, SHA-256 `bbbe23d079b9e323d940e9ff6fa4261fc815361cfc0f85530aaf5942563aa5c3`) contains the same Appendix E product. This rules out an obvious correction between that arXiv version and the ACL Anthology paper; it does not resolve whether the displayed equation is a shared typo or implemented procedure.
 
+## Data-generation description and R80 fit-only prioritization
+
+Appendix H, printed p. 2651, says every CPT entry is verbalized with Mixtral, evidence/query nodes are randomly sampled and verbalized, and an equivalent ProbLog representation for each BN is used to generate ground-truth answers. It does not describe how the source BN is cut into a subnetwork, how the new root CPD is computed, or whether the Appendix E equation was used. The pinned code contains the released corpus loader but no located code for these construction steps. Thus the stated answer-generation backend is ProbLog over an equivalent representation, while the construction and provenance of that representation remain open.
+
+The existing fit-only audit makes ALARM a useful integrity-check priority: one official `alarm0` sentence says `pressure(zero)` occurs in 5/100 cases, while its aligned ProbLog target assigns 0.5 and the annotated-disjunction mass sums to 1.45. The row is source-hash verified, but this proves a text/target inconsistency only; it does not identify whether its source network, subnetworking, verbalization, or transcription caused it. Other fit audits found CHILD/child2 entity mismatch and four remaining answer discrepancies. These are warning signals motivating a source-bound comparison, not evidence that the Appendix E formula caused any of them. See the [fit label anomaly audit](R80_FIT_LABEL_ANOMALY_AUDIT_20261208.md) and [fit answer audit attempt 002](../results/r80_fit_gold_answer_audit_20261208_attempt002/README.md).
+
 ## Next step
 
 Seek author/source clarification or an authoritative data-construction implementation, and independently reconstruct a licensed source network only after binding exact identity and subnetwork boundaries. Then verify whether released ProbLog targets implement correct marginalization and whether saved fit answers match those targets. Keep this check exploratory; do not use it to modify labels or evaluation thresholds.
