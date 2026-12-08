@@ -1,0 +1,71 @@
+{
+  "assignments_enumerated_exactly": 14348907,
+  "d_star_slots": 15,
+  "density": {
+    "dense": {
+      "expected_noise_fraction_of_total": 0.940625,
+      "noise_fact_count_max": 617,
+      "noise_fact_count_mean": 602.0,
+      "noise_fact_count_min": 587,
+      "total_primitive_facts_per_graph": 640,
+      "witness_fraction_range": [
+        0.0359375,
+        0.0828125
+      ]
+    },
+    "sparse": {
+      "expected_noise_fraction_of_total": 0.7625,
+      "noise_fact_count_max": 137,
+      "noise_fact_count_mean": 122.0,
+      "noise_fact_count_min": 107,
+      "total_primitive_facts_per_graph": 160,
+      "witness_fraction_range": [
+        0.14375,
+        0.33125
+      ]
+    }
+  },
+  "fixed_non_d_star_witness_facts": 23,
+  "interpretation": "Density labels refer to exact total primitive-fact counts. The expected witness/noise split follows only from the written independent uniform D* length rule; it is not an observed dataset statistic or evidence of semantic balance.",
+  "label_or_model_accessed": false,
+  "seed_or_record_accessed": false,
+  "status": "EXACT_PRE_DATA_ARITHMETIC_ONLY",
+  "witness_fact_count_exact_histogram": {
+    "23": 1,
+    "24": 15,
+    "25": 120,
+    "26": 665,
+    "27": 2835,
+    "28": 9828,
+    "29": 28665,
+    "30": 71955,
+    "31": 157950,
+    "32": 306735,
+    "33": 531531,
+    "34": 827190,
+    "35": 1161615,
+    "36": 1477035,
+    "37": 1704510,
+    "38": 1787607,
+    "39": 1704510,
+    "40": 1477035,
+    "41": 1161615,
+    "42": 827190,
+    "43": 531531,
+    "44": 306735,
+    "45": 157950,
+    "46": 71955,
+    "47": 28665,
+    "48": 9828,
+    "49": 2835,
+    "50": 665,
+    "51": 120,
+    "52": 15,
+    "53": 1
+  },
+  "witness_fact_count_max": 53,
+  "witness_fact_count_mean": 38.0,
+  "witness_fact_count_min": 23,
+  "witness_fact_count_sd": 3.1622776601683795,
+  "witness_fact_count_variance": 10.0
+}
