@@ -8,7 +8,7 @@ Status: **DATA-FREE SOURCE ANALYSIS; NO BENCHMARK PAYLOAD OR SOLVER CODE EXECUTE
 - **T:** Compare the BoardgameQA solver citation to Maher et al.'s primary formal inference rules and complexity statement; inspect only source code metadata/source, not benchmark rows. Identify conditions under which a local oracle can be considered equivalent.
 - **D:** The candidate advances only if a separate implementation passes authored fixtures covering strict/fact support, conflicting heads, superiority, team defeat, cycles/termination, negation and query status, and a source review establishes which rule types actually occur in the chosen dataset subset. No fixture result or corpus equivalence has yet been produced.
 - **C:** Maher et al.'s public Spark implementation is explicitly tailored to an FDA reporting ruleset; the paper defers a generic parallel reasoner to future work. Reusing its existence as evidence of a general-purpose fast executor would overstate the work. A small independently coded reference implementation could be correct but not optimized. Grounding size may dominate the nominal propositional bound.
-- **U:** Whether BoardgameQA’s exact generator solver implements `DL(∂_{||})` without deviations, whether existential rule forms require special treatment, how its three labels map to proof tags, and whether its released archive includes the full theory/source annotations are not established by this audit.
+- **U:** Whether BoardgameQA’s exact generator solver implements `DL(∂_{||})` without deviations, how existential rule forms are grounded and whether that matches the generator, whether its three labels map to proof tags, and whether its released archive includes the full theory/source annotations are not established by this audit.
 
 ## Primary sources and findings
 
@@ -25,7 +25,7 @@ The historical architecture hypothesis is also narrower than “classical reason
 
 ## Next allowed action
 
-Read the public dReasoning source and the paper's appendices to map supported syntax and proof tags, without downloading or opening benchmark members. Then write and independently hand-calculate a small authored oracle fixture suite. If that reveals a semantics mismatch or impractical omitted constructs, park BoardgameQA before data access. Overall goal remains **ACTIVE / NOT COMPLETE**.
+Read the public dReasoning source and the paper's appendices to map supported syntax and proof tags, without downloading or opening benchmark members. Then independently review the authored oracle fixture suite, including the proposed existential grounding. If that reveals a semantics mismatch or impractical omitted constructs, park BoardgameQA before data access. Overall goal remains **ACTIVE / NOT COMPLETE**.
 
 ### Public code metadata/source inspection (2026-12-09)
 
@@ -33,4 +33,28 @@ The source named by the paper, [`longcheng11/dReasoning`](https://github.com/lon
 
 ### Draft hand-calculated oracle fixtures (2026-12-09)
 
-A new [fixture draft](BOARDGAMEQA_ORACLE_FIXTURES_DRAFT_20261209.md) lays out six small ground theories: fact entailment, ordinary default inference, a prioritized exception, an unresolved conflict, team defeat versus individual defeat, and ambiguity propagation across a second rule. These are design-time hand calculations only: not coded, run, independently reviewed, or sourced from benchmark rows. Existential antecedents and the sixth BoardgameQA rule form remain explicitly uncovered. Thus no mechanics PASS or oracle validity claim exists. The proposed next step is independent hand review followed by a tiny closure-reporting implementation, only if the exact `DL(∂_{||})`/BoardgameQA label correspondence is documented.
+The initial [fixture draft](BOARDGAMEQA_ORACLE_FIXTURES_DRAFT_20261209.md) laid out six ground theories and was later expanded with a finite-domain existential case. The 2026-12-09 Silkie cross-check now supplies a narrow outcome-level mechanics comparison for F1–F6; attempt003 additionally exercises F7, reported below. That external variant comparison did not establish exact `DL(∂_{||})` equivalence. A small project prototype was subsequently coded and checked against its nine self-authored closure fixtures (see the implementation audit below); no human independent fixture review has been recorded.
+
+
+### Label semantics and existential rule form (2026-12-09)
+
+A closer read of BoardgameQA §§3–4 states the target directly: `proved` means the theory derives the query, `disproved` means it derives the query's negation, and `unknown` means neither is derived. Its generation description says disproved examples are formed by negating a proved question and unknown examples are produced by perturbing a theory until the cited solver returns unknown. This supports the fixture draft's three-way mapping to `+∂_{||}` of query/complement, conditional on the cited solver actually using that proof tag. The exact solver code and any output adapter remain unverified.
+
+BoardgameQA's sixth rule template has an existentially quantified body variable and a ground head. Maher et al.'s general rule language permits body variables that do not occur in the head, subject to range restriction, and analyses finite-domain grounding. On a declared finite entity domain, the candidate transformation is to create one ground defeasible rule instance per possible witness; if at least one body literal is supported, at least one instance can fire. This is a plausible formal bridge for the isolated template, not proof of equivalence once competing priorities, hidden commonsense facts, or the dataset's exact generator conventions are included. Fixture F7 records the minimal witness/no-witness case. The existence of a finite entity vocabulary in the paper does not by itself disclose the exact per-example grounding domain.
+
+
+### Licensed implementation smoke check (2026-12-09)
+
+A pinned source-level execution against `mpomarlan/silkie` (BSD-2-Clause, commit `d74187b5807e9f7a284e7540cff393e7c12e81f9`) matched all six baseline theory outcomes and two registered variant sensitivities: team defeat versus individual defeat on F5, and ambiguity propagation versus blocking on F6. The run exercised ten query decisions across eight setting runs. This is a useful outcome cross-check from a separate implementation of related Billington variants; it does not prove exact equivalence to Maher `DL(∂_{||})`, and Silkie does not expose the same Δ/λ/∂ closures. Its source says it is the Billington version with selectable team defeat and ambiguity modes. No dataset payload was accessed. Attempt001 is preserved as a failed fixture/harness expectation; attempt002 passes the corrected expectations. Full pinned provenance, raw closures and reproduction command: [attempt002 archive](../results/boardgameqa_silkie_fixture_crosscheck_20261209_attempt002/README.md).
+
+As of attempt002, F7 had not been run. Attempt003 then exercised a body-only variable with and without a witness in Silkie. The current result supports only a narrow mechanics cross-check under related logic variants; it does not validate the proposed existential grounding against BoardgameQA's generator or its labels. The separate oracle implementation/review gate remains open.
+
+### Existential body-variable smoke fixture (2026-12-09)
+
+The F7 follow-up ran a manually authored Silkie rule `p(?x,a) => q(c)`. With the matching fact `p(x2,a)`, Silkie derives `q(c)`; without a witness fact, it does not. This is a limited check that a related engine supports a body-only variable pattern. It is not proof of equivalence between the paper's explicit `∃X` antecedent and that engine's rule-instantiation semantics, especially under priorities or missing background knowledge. Attempt003 now records F1–F7: 10 setting runs and 12 query decisions matched draft expectations. The project-specific DL(∂_{||}) oracle is still not implemented, and no benchmark data were accessed. See [attempt003](../results/boardgameqa_silkie_fixture_crosscheck_20261209_attempt003/README.md).
+
+### Defeater disagreement follow-up (2026-12-09)
+
+Maher et al. §2 states that defeaters cannot draw conclusions and only prevent conclusions. Its §4 `+∂_{||}q` condition quantifies over **all** opposing rules `s ∈ R[~q]`; an opposing rule is overcome only if a pro-rule `t ∈ R_sd[q]` is applicable and superior (`t > s`). In the F8 theory, `b(x) ~> ¬q(x)` is applicable, has no priority defeat, and cannot itself prove `¬q`; thus the written expectation is UNKNOWN for both polarities. The prototype's attempt002 closure matches that reading.
+
+Pinned Silkie attempt004 instead derives q. Its source builds `opponents` with defeaters in the opposing slot (lines 184–190 at pinned commit), but the full graph semantics do not match this small expected case under the chosen settings. This identifies an observed behavior discrepancy, not its cause: possible factors include a variant difference, rule/operator encoding, an engine defect, or a fixture interpretation issue. Do not assert exact equivalence or use Silkie as an oracle for defeater handling until reduced to a minimal source-level explanation and independently reviewed. The full failed outcome is archived at [attempt004](../results/boardgameqa_silkie_fixture_crosscheck_20261209_attempt004/README.md); the prototype's self-authored mechanics result is [attempt002](../results/boardgameqa_dl_parallel_oracle_20261209_attempt002/README.md). Neither establishes benchmark solver correspondence.

@@ -36,7 +36,7 @@ No experiment is currently authorized by this candidate screen. No dataset bytes
 
 ## Decision
 
-**`ADVANCE_TO_DATA_FREE_PROTOCOL_DESIGN_ONLY`.** BoardgameQA is a credible but synthetic, public, source-grounded lead for defeasible reasoning and text-to-theory H1. It does not replace the independent semantic review gate on FAUSTUS R75 and is not evidence that FAUSTUS is revived. Next: retrieve and compare the Maher formal semantics and scalable algorithm to a small independently coded oracle without accessing benchmark rows; then decide whether a compact pilot is scientifically and computationally adequate. Overall goal remains **ACTIVE / NOT COMPLETE**.
+**`ADVANCE_TO_DATA_FREE_PROTOCOL_DESIGN_ONLY`.** BoardgameQA is a credible but synthetic, public, source-grounded lead for defeasible reasoning and text-to-theory H1. It does not replace the independent semantic review gate on FAUSTUS R75 and is not evidence that FAUSTUS is revived. Next: verify exact source/semantics correspondence and implement a reviewed project oracle before any benchmark-row access; then assess whether a compact pilot is scientifically and computationally adequate. Overall goal remains **ACTIVE / NOT COMPLETE**.
 
 ### Semantics follow-up (2026-12-09)
 

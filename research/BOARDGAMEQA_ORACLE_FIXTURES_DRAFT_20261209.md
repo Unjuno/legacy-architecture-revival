@@ -1,6 +1,6 @@
 # BoardgameQA oracle fixtures — draft 001
 
-Status: **HAND-CALCULATED DESIGN ONLY; NOT CODED OR EXECUTED; NO BENCHMARK DATA USED.** These fixtures are authored from the proof rules and examples in Maher et al. (2020), not copied from BoardgameQA instances. They do not demonstrate that the benchmark's own solver implements the same formalism.
+Status: **PROJECT FINITE-GROUND PROTOTYPE CODED; AUTHORED-FIXTURE MECHANICS PASS; RELATED-ENGINE DISAGREEMENT ON F8; NO BENCHMARK DATA USED.** F1–F7 were exercised against pinned Silkie and matched; F8 did not. Silkie is a related Billington implementation and does not establish that BoardgameQA's solver implements Maher et al. (2020) `DL(∂_{||})`.
 
 ## Scope and label mapping
 
@@ -22,7 +22,7 @@ All rules below are ground unless stated otherwise. `a -> b` is a strict rule; `
 - Rules/preferences: none
 - Query: `bird(t)`
 - Expected: `PROVED` (`+Δ`, therefore `+λ` and `+∂_{||}`).
-- Query `¬bird(t)`: `UNKNOWN`.
+- Query `¬bird(t)`: `DISPROVED`, because `bird(t)` is definitely provable.
 
 ### F2 — ordinary defeasible inference
 
@@ -56,24 +56,45 @@ All rules below are ground unless stated otherwise. `a -> b` is a strict rule; `
 - Query: `q`
 - Expected: `PROVED` under team defeat: each opposing rule is defeated by some applicable rule for `q`, although neither `r1` nor `r2` individually outranks both opponents. Query `¬q`: not derivable. A checker that requires one rule to defeat all opposing rules is implementing individual defeat and must fail this fixture.
 
-### F6 — ambiguity propagation via `λ`
+### F6 — ambiguity propagation versus blocking
 
-- Facts: `{ a, b }`
-- Rules: `r1: a => q`; `r2: b => ¬q`; `r3: q => u`; `r4: ¬q => ¬u`
+- Facts: `{ quaker(nixon), republican(nixon) }`
+- Rules: `r1: quaker(nixon) => pacifist(nixon)`; `r2: republican(nixon) => ¬pacifist(nixon)`; `r3: pacifist(nixon) => ¬continues_war(nixon)`; `r4: republican(nixon) => continues_war(nixon)`
 - Preferences: none
-- Query: `u`
-- Expected: `UNKNOWN`. Both `q` and `¬q` are in the potential support closure `λ`, so each opposing rule body remains a live challenge. Neither `q` nor `¬q` is in the accepted `∂_{||}` closure, so neither rule for `u` can fire defeasibly. This fixture checks that support is not confused with proof and that uncertainty does not vanish at the next rule.
+- Query: `continues_war(nixon)`
+- Expected under an ambiguity-propagating, team-defeat variant: `UNKNOWN`; support for both pacifist polarities keeps the opposing rule live, while neither side is defeasibly proved.
+- Expected under an ambiguity-blocking, team-defeat variant: `PROVED`; the ambiguous pacifist conclusion does not propagate through `r3`, leaving `r4` to prove that Nixon continues a war.
+- Provenance: newly authored from the Silkie documentation's Nixon/Quaker/Republican contrast, with `r3` rendered defeasibly to make the stated ambiguity distinction testable. This checks a classic variant distinction, not exact equivalence to Maher `DL(∂_{||})`.
+
+### F7 — finite-domain existential antecedent
+
+- Domain: `{x1, x2}`
+- Facts: `{ p(x2,a) }`
+- Source-form rule: `r: (∃X p(X,a)) => q`
+- Proposed ground expansion: `r_x1: p(x1,a) => q`; `r_x2: p(x2,a) => q`
+- Query: `q`
+- Expected under the proposed finite-domain reading: `PROVED`, because `x2` witnesses the antecedent and its grounded rule instance applies. With no `p(x,a)` fact for either domain element, `q` is `UNKNOWN`.
+- Status: the BoardgameQA paper's rule template is existential in the body, while Maher et al.'s rule language uses range-restricted variables in rule bodies. The ground expansion is a plausible bridge, not yet an established equivalence for the benchmark's solver or all preference interactions. Review against its exact generator is required.
+
+### F8 — defeater blocks without proving
+
+- Facts: `{ a(x), b(x) }`
+- Rules: `r1: a(x) => q(x)`; `d1: b(x) ~> ¬q(x)`
+- Preferences: none
+- Queries: `q(x)`, `¬q(x)`
+- Expected: `UNKNOWN` for both. The defeater `d1` is an opposing rule that can prevent `r1` from proving `q`, but a defeater is not in `R_sd` and therefore cannot itself prove `¬q`.
+- Purpose: check the distinction between being an opponent in `R[~q]` and being a candidate supporter in `R_sd[q]`.
 
 ## Deliberate omissions / required expansion
 
-This set covers only small ground theories and the six fixture categories above. It does not cover existential antecedents, the BoardgameQA sixth rule template, unbounded variable grounding, defeaters, longer superiority chains, strict conflicts, cyclic dependencies, multiple-body conjunction, or all three-way query conventions. Those omissions are explicit; no claim of full BoardgameQA coverage follows.
+This set covers only small ground theories and the eight fixture categories above. F1–F7 outputs matched a pinned related-implementation cross-check, but F8's defeater behavior diverged: Silkie returned `q` PROVED and `¬q` DISPROVED where the fixture expects both UNKNOWN. Exact formal correspondence remains unverified. F7 proposes a finite-domain grounding for one existential antecedent but does not validate that transformation for the benchmark. The suite does not cover longer superiority chains, strict conflicts, cyclic dependencies, full conjunction behavior, multiple variable-binding patterns, or all three-way query conventions. Those omissions are explicit; no claim of full BoardgameQA coverage follows.
 
-Before code is written, two independent reviewers should hand-derive each expected closure from the paper rules, and the proposed label map should be compared against BoardgameQA's documented generation convention. A future implementation should serialize for every fixture the `Δ`, `λ`, and `∂_{||}` closures, not just the final label, so disagreements can be localized. It should be checked against an independent implementation or source-grounded known answers before it is treated as an oracle.
+The label map has now been compared with BoardgameQA §§3–4, and an independent related-logic implementation outcome check has been archived. Before a project oracle is treated as valid, reviewers should still hand-derive each expected closure from the paper rules. A future implementation should serialize for every fixture the `Δ`, `λ`, and `∂_{||}` closures, not just the final label, so disagreements can be localized, and it should be compared with source-grounded known answers. The current Silkie check does not supply the same closure-level semantics.
 
 ## H / T / D / C / U
 
 - **H:** A small, transparent ground `DL(∂_{||})` oracle can supply independently reviewable semantics for a narrowly scoped BoardgameQA pilot.
-- **T:** Implement the three closures and compare all closure sets against two independently hand-reviewed fixture derivations; then run malformed-theory and termination probes.
+- **T:** Compare the implemented three closures against hand-reviewed expectations; verify F7's finite grounding against the paper/source solver; then add malformed-theory and termination probes.
 - **D:** `PASS_MECHANICS_ONLY` requires exact closure agreement on every reviewed fixture and explicit rejection or handling of unsupported constructs. It would not validate benchmark labels or general semantics.
 - **C:** The hand calculations may contain shared interpretive mistakes; a one-hop fixture suite is not sufficient for the benchmark's existential, conjunction, or long-depth cases; matching these examples cannot establish the generating solver's identity.
 - **U:** Independent human review has not occurred, and the fixtures have not been executed. Current state: `DRAFT / NOT_RUN`.
