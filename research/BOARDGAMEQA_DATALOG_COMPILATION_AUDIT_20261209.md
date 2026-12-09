@@ -1,14 +1,14 @@
 # BoardgameQA `DL(∂||)` Datalog compilation source audit — 2026-12-09
 
-Status: **PRIMARY-FORMAL-SOURCE CROSS-READ; NO EXECUTABLE DATALOG ENGINE RUN; NO BENCHMARK DATA.** This provides an independent formal description of the logic family, not evidence that BoardgameQA's solver uses it exactly.
+Status: **PRIMARY-FORMAL-SOURCE CROSS-READ; HIERARCHICAL FIXTURE EXECUTION PASS; NO BENCHMARK DATA.** This provides an independent formal description and a separate executable route for selected ground fixtures, not evidence that BoardgameQA's solver uses it exactly.
 
 ## H / T / D / C / U
 
 - **H:** A second paper by Maher gives a metaprogram/compilation whose rule treatment can independently check the ground prototype's defeater fixture and inform a conformance implementation.
-- **T:** Read the primary metaprogram clauses and formal correctness results in Section 5–7, focusing on defeaters and `DL(∂||)` versus individual-defeat `DL(∂*||)`.
-- **D:** The source check is useful if it states unambiguously where defeaters enter the overrule/defeat conditions and establishes the compilation's relation to the proof theory.
+- **T:** Read the primary metaprogram clauses and formal correctness results in Section 5–7, then independently encode ground c1–c8 clauses and execute them under clingo on the authored suite. Compare three closures and 11 query labels to the direct prototype and hand expectations.
+- **D:** Source review is useful if it identifies defeater placement and proves compilation correspondence; executable fixture cross-check passes only if generated programs are stratified, each has one stable model, all closures match, and all labels match.
 - **C:** The paper's author is also a coauthor of the foundational logic; this is an independent formal presentation but not an independent implementation. It does not verify our code or the BoardgameQA solver mapping.
-- **U:** No code artifact was located in the paper's inspected content; no installed engine implements well-founded Datalog-negation in this environment. Runtime, conformance execution, and benchmark mapping remain open.
+- **U:** No implementation code artifact was located in the paper's inspected content. Clingo is a stable-model engine rather than a general WFS engine; the finite-ground programs are checked for stratification so its stable models coincide with WFS on these cases. General theories, non-hierarchical/cyclic cases, runtime, and benchmark mapping remain open.
 
 ## Primary source
 
@@ -26,12 +26,15 @@ For F8, a defeater headed `¬q` contributes an applicable opposite rule in c7 an
 ## Implications
 
 1. F8's hand expectation is supported by an explicit formal compilation, not solely by informal intuition. The unchanged pinned Silkie output is inconsistent with that reading on this fixture, and the temporary index mutation is a plausible narrow explanation.
-2. The fixture suite still needs an independent review. The direct prototype and the Datalog metaprogram should be implemented/evaluated as separate routes before the project labels any oracle result semantically validated.
+2. The direct prototype and the c1–c8 Datalog metaprogram have now been executed as separate routes and agree on all 11 authored query decisions. The suite still needs independent human review; its answers and the specialized encoding are hand-authored, so do not label the oracle fully validated.
 3. BoardgameQA's paper describes its solver as “based on” Maher et al. (2020). This 2021/2023 compilation paper concerns the same `DL(∂||)` proof theory but does not prove the benchmark used this metaprogram or its exact label adapter.
 4. No performance claim follows from the paper's asymptotic size result. A local executor comparison would need to include grounding, compilation, query strategy, full-path runtime and memory, and an appropriate modern lightweight baseline.
 
-## Reproduction / environment
+## Executable c1–c8 cross-check
 
-This is a source audit, not a computational run. The paper was queried via alphaXiv and bibliographic metadata cross-checked against arXiv/Crossref. The local environment has no `clingo`, `xsb`, or `souffle` executable and no installed `clingo` or `pyDatalog` Python package; no dependencies were installed. Continue by locating an authorized exact well-founded-Datalog runtime or documenting a second evaluator derived from c1–c8, then independently review its clauses against the paper before any benchmark payload access.
+The [attempt002 report](../results/boardgameqa_datalog_clingo_20261209_attempt002/README.md) specializes c1–c8 to nine authored ground theories and executes them with clingo 5.8.0. Each input rule-dependency graph is acyclic, and a checker validates an atom-level stratification of the generated ground program. All nine have exactly one stable model; Δ/λ/∂ closures match the direct prototype, and all 11 query labels match. For stratified normal programs stable and well-founded semantics coincide. The first harness attempt crashed from using an expired clingo model handle and is preserved as [attempt001](../results/boardgameqa_datalog_clingo_20261209_attempt001/README.md); attempt002 fixes it and is byte-for-byte reproducible.
+
+Clingo 5.8.0 (MIT), cffi 2.1.1, and pycparser 3.12 were installed only under `/tmp/legacy_revival_clingo_5_8_0`; no project dependency file changed. This tests the metaprogram mechanics on a narrow hierarchical fixture set. It is not a generic WFS execution result, performance test, benchmark oracle validation, or BoardgameQA solver correspondence.
+
 
 Overall research goal: **ACTIVE / NOT COMPLETE**.
