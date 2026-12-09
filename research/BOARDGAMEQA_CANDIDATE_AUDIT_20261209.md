@@ -1,6 +1,6 @@
 # BoardgameQA candidate audit — 2026-12-09
 
-Status: **PRIMARY-SOURCE SCREEN ONLY; NO DATA PAYLOAD ACCESSED; NOT PREREGISTERED.** Candidate for a future natural-language-to-defeasible-theory study. It is not experimental evidence for this project.
+Status: **PRIMARY-SOURCE SCREEN PLUS DATA-FREE MECHANICS FOLLOW-UP; NO DATA PAYLOAD ACCESSED; NO BENCHMARK EXPERIMENT REGISTERED.** Candidate for a future natural-language-to-defeasible-theory study. It is not experimental evidence for this project.
 
 ## H / T / D / C / U
 
@@ -8,7 +8,7 @@ Status: **PRIMARY-SOURCE SCREEN ONLY; NO DATA PAYLOAD ACCESSED; NOT PREREGISTERE
 - **T:** Audit the primary NeurIPS Datasets & Benchmarks paper and its stated public release. Establish task semantics, split protocol, label generation, vocabulary separation, licensing, and what a future full-path comparison would actually test. Do not inspect or download dataset members in this screen.
 - **D:** Advance to **data-free protocol design only**. A data-backed study is eligible only after selecting one exact release/subset and split, verifying the formal solver semantics against Maher et al. (2020), defining an independent executable oracle, and freezing label-quality, leakage, and full-cost controls. H1 (text→theory) and H3 (defeasible executor) must be separate; H2 requires a distinct compact transfer route. No decision threshold or data access is registered here.
 - **C:** The generated English may be template-bound; a learned system may memorize surface cues; the held-out entity/predicate vocabulary may not imply compositional or natural language generalization. The task's priority semantics may differ from classical marker passing, and publicly released test sets can be contaminated by model pretraining. A solver used during generation does not alone prove that its implementation or exact semantics are independently reproducible.
-- **U:** The archive itself, file schema, row identities, exact release version, source code availability, source/test overlap, pretraining exposure, and computational adequacy have not been checked. No payload or sample was opened; no rows, labels, metrics, or models were inspected.
+- **U:** The archive itself, file schema, row identities, exact release version, source/test overlap, pretraining exposure, and computational adequacy have not been checked. The official paper's links and a public GitHub repository search did not locate BoardgameQA-specific solver source, but code could still be in the uninspected ZIP or an unlinked release. No payload or sample was opened; no rows, labels, metrics, or models were inspected.
 
 ## Primary-source findings
 
@@ -36,7 +36,7 @@ No experiment is currently authorized by this candidate screen. No dataset bytes
 
 ## Decision
 
-**`ADVANCE_TO_DATA_FREE_PROTOCOL_DESIGN_ONLY`.** BoardgameQA is a credible but synthetic, public, source-grounded lead for defeasible reasoning and text-to-theory H1. It does not replace the independent semantic review gate on FAUSTUS R75 and is not evidence that FAUSTUS is revived. Next: verify exact source/semantics correspondence and implement a reviewed project oracle before any benchmark-row access; then assess whether a compact pilot is scientifically and computationally adequate. Overall goal remains **ACTIVE / NOT COMPLETE**.
+**`ADVANCE_TO_DATA_FREE_PROTOCOL_DESIGN_ONLY`.** BoardgameQA is a credible but synthetic, public, source-grounded lead for defeasible reasoning and text-to-theory H1. It does not replace the independent semantic review gate on FAUSTUS R75 and is not evidence that FAUSTUS is revived. Data-free direct and c1–c8/clingo mechanics checks now exist, including preregistered F9/F10, but they do not establish the generator's exact solver or labels. Next: resolve authoritative solver/label correspondence and obtain independent semantics review before any benchmark-row access; only then assess whether a compact pilot is scientifically and computationally adequate. See [public implementation screen](BOARDGAMEQA_PUBLIC_IMPLEMENTATION_SCREEN_20261209.md). Overall goal remains **ACTIVE / NOT COMPLETE**.
 
 ### Semantics follow-up (2026-12-09)
 

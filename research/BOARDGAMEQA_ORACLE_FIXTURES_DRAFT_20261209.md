@@ -1,6 +1,6 @@
 # BoardgameQA oracle fixtures — draft 001
 
-Status: **PROJECT FINITE-GROUND PROTOTYPE CODED; AUTHORED-FIXTURE MECHANICS PASS; RELATED-ENGINE DISAGREEMENT ON F8; NO BENCHMARK DATA USED.** F1–F7 were exercised against pinned Silkie and matched; F8 did not. Silkie is a related Billington implementation and does not establish that BoardgameQA's solver implements Maher et al. (2020) `DL(∂_{||})`.
+Status: **PROJECT FINITE-GROUND PROTOTYPE CODED; DIRECT AND c1–c8/CLINGO AUTHORED-FIXTURE CHECKS PASS; BOARDGAMEQA SOLVER MAPPING UNRESOLVED; NO BENCHMARK DATA USED.** F1–F7 matched pinned Silkie; original F8 did not. A temporary, isolated Silkie index change matches F8, and the formal c1–c8 route matches F1–F10 on selected hierarchical fixtures. Neither establishes that BoardgameQA's generator implements Maher et al. (2020) `DL(∂_{||})` exactly.
 
 ## Scope and label mapping
 
