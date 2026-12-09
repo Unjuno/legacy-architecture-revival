@@ -1,0 +1,151 @@
+{
+  "cases": [
+    {
+      "asp_program": "fact(l0).\nfact(l1).\nsup(r0,r1).\ndefinitely(l0) :- fact(l0).\ndefinitely(l1) :- fact(l1).\nlambda(l0) :- definitely(l0).\nlambda(l1) :- definitely(l1).\nlambda(l2) :- definitely(l2).\nlambda(l3) :- definitely(l3).\nlambda(l4) :- definitely(l4).\nlambda(l5) :- definitely(l5).\nlambda(l2) :- lambda(l0), not definitely(l5).\ndefeasibly(l0) :- definitely(l0).\ndefeasibly(l1) :- definitely(l1).\ndefeasibly(l2) :- definitely(l2).\ndefeasibly(l3) :- definitely(l3).\ndefeasibly(l4) :- definitely(l4).\ndefeasibly(l5) :- definitely(l5).\ndefeasibly(l2) :- defeasibly(l0), not definitely(l5), not overruled(l2).\noverruled(l5) :- lambda(l0), not defeated(r0).\noverruled(l2) :- lambda(l1), not defeated(r1).\ndefeated(r1) :- defeasibly(l0).\n#show definitely/1.\n#show lambda/1.\n#show defeasibly/1.\n",
+      "case": "F9_superior_rule_defeats_applicable_defeater",
+      "clingo_closures": {
+        "defeasibly": [
+          "a(x)",
+          "b(x)",
+          "q(x)"
+        ],
+        "definitely": [
+          "a(x)",
+          "b(x)"
+        ],
+        "lambda": [
+          "a(x)",
+          "b(x)",
+          "q(x)"
+        ]
+      },
+      "closure_match": true,
+      "compiled_ground_program_stratified": true,
+      "direct_closures": {
+        "defeasibly": [
+          "a(x)",
+          "b(x)",
+          "q(x)"
+        ],
+        "definitely": [
+          "a(x)",
+          "b(x)"
+        ],
+        "lambda": [
+          "a(x)",
+          "b(x)",
+          "q(x)"
+        ]
+      },
+      "hand_expected_closures": {
+        "defeasibly": [
+          "a(x)",
+          "b(x)",
+          "q(x)"
+        ],
+        "definitely": [
+          "a(x)",
+          "b(x)"
+        ],
+        "lambda": [
+          "a(x)",
+          "b(x)",
+          "q(x)"
+        ]
+      },
+      "input_hierarchical": true,
+      "queries": {
+        "q(x)": {
+          "clingo": "PROVED",
+          "direct": "PROVED",
+          "expected": "PROVED",
+          "match": true
+        },
+        "\u00acq(x)": {
+          "clingo": "DISPROVED",
+          "direct": "DISPROVED",
+          "expected": "DISPROVED",
+          "match": true
+        }
+      },
+      "stable_model_count": 1
+    },
+    {
+      "asp_program": "fact(l0).\ndefinitely(l0) :- fact(l0).\nlambda(l0) :- definitely(l0).\nlambda(l1) :- definitely(l1).\nlambda(l2) :- definitely(l2).\nlambda(l3) :- definitely(l3).\nlambda(l4) :- definitely(l4).\nlambda(l5) :- definitely(l5).\nlambda(l2) :- lambda(l0), not definitely(l5).\nlambda(l5) :- lambda(l1), not definitely(l2).\ndefeasibly(l0) :- definitely(l0).\ndefeasibly(l1) :- definitely(l1).\ndefeasibly(l2) :- definitely(l2).\ndefeasibly(l3) :- definitely(l3).\ndefeasibly(l4) :- definitely(l4).\ndefeasibly(l5) :- definitely(l5).\ndefeasibly(l2) :- defeasibly(l0), not definitely(l5), not overruled(l2).\ndefeasibly(l5) :- defeasibly(l1), not definitely(l2), not overruled(l5).\noverruled(l5) :- lambda(l0), not defeated(r0).\noverruled(l2) :- lambda(l1), not defeated(r1).\n#show definitely/1.\n#show lambda/1.\n#show defeasibly/1.\n",
+      "case": "F10_unsupported_opponent_body",
+      "clingo_closures": {
+        "defeasibly": [
+          "a(x)",
+          "q(x)"
+        ],
+        "definitely": [
+          "a(x)"
+        ],
+        "lambda": [
+          "a(x)",
+          "q(x)"
+        ]
+      },
+      "closure_match": true,
+      "compiled_ground_program_stratified": true,
+      "direct_closures": {
+        "defeasibly": [
+          "a(x)",
+          "q(x)"
+        ],
+        "definitely": [
+          "a(x)"
+        ],
+        "lambda": [
+          "a(x)",
+          "q(x)"
+        ]
+      },
+      "hand_expected_closures": {
+        "defeasibly": [
+          "a(x)",
+          "q(x)"
+        ],
+        "definitely": [
+          "a(x)"
+        ],
+        "lambda": [
+          "a(x)",
+          "q(x)"
+        ]
+      },
+      "input_hierarchical": true,
+      "queries": {
+        "q(x)": {
+          "clingo": "PROVED",
+          "direct": "PROVED",
+          "expected": "PROVED",
+          "match": true
+        },
+        "\u00acq(x)": {
+          "clingo": "DISPROVED",
+          "direct": "DISPROVED",
+          "expected": "DISPROVED",
+          "match": true
+        }
+      },
+      "stable_model_count": 1
+    }
+  ],
+  "clingo": "5.8.0",
+  "clingo_init_sha256": "fbe59743f9a18402d1dc58c149eaa0eb8f289ad96bb4a9b8a4d054854e9cd293",
+  "clingo_package_path": "/tmp/legacy_revival_clingo_5_8_0/clingo/__init__.py",
+  "git_head_at_run": "980fb1f9f5b4ff8bc0181f51c43850ab9879011c",
+  "h_t_d_c_u": {
+    "C": "Hand encodings and direct implementation may share an interpretation error; clingo independently executes the c1-c8 translation but is not a human review.",
+    "D": "Each case must be stratified, have exactly one model, and match hand expectations and direct closures.",
+    "H": "Direct closure and c1-c8/clingo agree on superior-defeater and unsupported-opponent boundaries.",
+    "T": "Run F9 and F10 through direct closures and ground c1-c8; compare three closures, q/\u00acq labels, stratification and stable-model count.",
+    "U": "Two small theories only; no variables, cyclic theories, dataset mapping, performance or H1/H2/H3 evaluation."
+  },
+  "preregistration": "research/BOARDGAMEQA_DATALOG_EXTENSION_PREREG_20261209.md",
+  "python": "3.12.14",
+  "runner_sha256": "cf8927261e0ce0ba48d0c989efc27459bcfc09ac572009b5d9ce3eb8d85a0aac",
+  "scope": "two preregistered finite-ground hierarchical theories; no BoardgameQA data",
+  "status": "PASS_PREREGISTERED_BOUNDARY_EXTENSION"
+}

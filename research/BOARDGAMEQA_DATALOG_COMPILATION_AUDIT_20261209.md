@@ -34,6 +34,8 @@ For F8, a defeater headed `¬q` contributes an applicable opposite rule in c7 an
 
 The [attempt002 report](../results/boardgameqa_datalog_clingo_20261209_attempt002/README.md) specializes c1–c8 to nine authored ground theories and executes them with clingo 5.8.0. Each input rule-dependency graph is acyclic, and a checker validates an atom-level stratification of the generated ground program. All nine have exactly one stable model; Δ/λ/∂ closures match the direct prototype, and all 11 query labels match. For stratified normal programs stable and well-founded semantics coincide. The first harness attempt crashed from using an expired clingo model handle and is preserved as [attempt001](../results/boardgameqa_datalog_clingo_20261209_attempt001/README.md); attempt002 fixes it and is byte-for-byte reproducible.
 
+The preregistered [F9/F10 extension](../results/boardgameqa_datalog_clingo_20261209_attempt003/README.md) adds a superior pro-rule defeating an applicable defeater and an unsupported opposing body. Both match hand expectations and the direct implementation under one-model stratified c1–c8 execution. This broadens selected fixture coverage but remains authored mechanics-only evidence.
+
 Clingo 5.8.0 (MIT), cffi 2.1.1, and pycparser 3.12 were installed only under `/tmp/legacy_revival_clingo_5_8_0`; no project dependency file changed. This tests the metaprogram mechanics on a narrow hierarchical fixture set. It is not a generic WFS execution result, performance test, benchmark oracle validation, or BoardgameQA solver correspondence.
 
 
