@@ -1,6 +1,6 @@
 # FraCaS pre-access scope and answer-policy gate (2026-12-10)
 
-Status: **PRE-ACCESS PROTOCOL; `NOT_READY_FOR_PAYLOAD`; no FraCaS item/XML/PDF example accessed.** This document fixes the inventory and scoring rules to apply only if the source-rights gate is later resolved. It does not register or run H1/H2/H3.
+Status: **PRE-ACCESS PROTOCOL; `NOT_READY_FOR_PAYLOAD`.** At initial protocol creation no FraCaS item/XML/PDF example had been accessed. Later, an author-side source search incidentally surfaced item-text excerpts without using them for analysis or scoring; see [Amendment 002](FRACAS_PREACCESS_SCOPE_AND_ANSWER_POLICY_AMENDMENT_002_20261210.md). The rights gate remains closed. This document fixes inventory and scoring rules only if rights/provenance are later resolved; it does not register or run H1/H2/H3.
 
 ## H / T / D / C / U
 

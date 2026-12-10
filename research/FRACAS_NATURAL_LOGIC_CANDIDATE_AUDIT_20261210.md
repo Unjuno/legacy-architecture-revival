@@ -1,6 +1,6 @@
 # FraCaS and Natural Logic candidate audit
 
-Date: 2026-12-10. Status: **CONDITIONAL_ADVANCE_TO_SOURCE_AND_PROTOCOL_PREFLIGHT_ONLY; NO DATA PAYLOAD ACCESSED.** This is a primary-source candidate screen. It neither registers nor runs H1/H2/H3 and it does not claim recovery of a historical failure cause.
+Date: 2026-12-10. Status at initial screen: **CONDITIONAL_ADVANCE_TO_SOURCE_AND_PROTOCOL_PREFLIGHT_ONLY; NO DATA PAYLOAD ACCESSED.** This is a primary-source candidate screen. It neither registers nor runs H1/H2/H3 and it does not claim recovery of a historical failure cause. A later search/fetch incidentally surfaced item-text excerpts; the current exposure and rights status are recorded in [pre-access policy Amendment 002](FRACAS_PREACCESS_SCOPE_AND_ANSWER_POLICY_AMENDMENT_002_20261210.md). No item text was used in an evaluation.
 
 ## H / T / D / C / U
 
@@ -36,7 +36,7 @@ Directly rechecking the primary 2007 PDF at Table 1 (p.195) corrected the draft'
 
 A data-free finite audit compared Boolean set-semantics possible outcomes against the source's stated conservative rules. Ambiguous possible outcomes were collapsed to `#`, which reproduces the stated laws; unspecified cells remain a project-derived completion and not a recovered historical composition table. Two initial mechanics drafts were rejected and preserved as diagnostics: the seven-label assumption failed, and uncollapsed possible-outcome composition contradicted `# ◦ r = #`. See [attempt001](../results/natlog_five_relation_mechanics_20261210_attempt001/README.md).
 
-The next scientific gate is now the parser/alignment path and full-route resource estimate; the narrow positive hypernym direction/polarity mapping has a data-free mechanics pass. The protocol remains draft because the mapping has not been calibrated on WHiC and no parser is available in the environment. No FraCaS/WHiC/model payload was accessed; no benchmark or H1/H2/H3 result exists.
+At the time of this initial audit, no FraCaS/WHiC/model payload had been accessed and no benchmark or H1/H2/H3 result existed. A later rights-source search incidentally surfaced FraCaS item-text excerpts; see [pre-access policy Amendment 002](FRACAS_PREACCESS_SCOPE_AND_ANSWER_POLICY_AMENDMENT_002_20261210.md). The next scientific gate remains the parser/alignment path and full-route resource estimate; the protocol is still draft because the mapping has not been calibrated on WHiC.
 
 ### WHiC-to-NatLog mapping follow-up (2026-12-10)
 
@@ -63,7 +63,7 @@ Decision: advance only to a **draft** H1 protocol. A/B/C would vary lexical rela
 
 ## Parser interface follow-up (2026-12-10)
 
-Three pre-data synthetic parser probes are archived separately. Attempt001 failed with structural/fixture issues. The predeclared attempt002 failed 10/11 exact fields because spaCy emitted legacy `dobj` while the plan expected internal UD-v2 `obj`; its polarity remained fail-closed. Primary UD v2 sources document the rename. Before attempt003, an amendment predeclared an exact-label bridge that retained raw labels; attempt003 passed 11/11 synthetic interface fields and replayed byte-identically. See [attempt001](../results/natlog_parser_synthetic_20261210_attempt001/README.md), [attempt002](../results/natlog_parser_synthetic_20261210_attempt002/README.md), and [attempt003](../results/natlog_parser_synthetic_20261210_attempt003/README.md). These hand-authored tests establish neither corpus coverage nor linguistic accuracy, historical NatLog equivalence, or H1/H2/H3. Full alignment/retrieval/composition/answer path and cost remain open; the protocol stays draft and no FraCaS/WHiC payload was accessed.
+Three pre-data synthetic parser probes are archived separately. Attempt001 failed with structural/fixture issues. The predeclared attempt002 failed 10/11 exact fields because spaCy emitted legacy `dobj` while the plan expected internal UD-v2 `obj`; its polarity remained fail-closed. Primary UD v2 sources document the rename. Before attempt003, an amendment predeclared an exact-label bridge that retained raw labels; attempt003 passed 11/11 synthetic interface fields and replayed byte-identically. See [attempt001](../results/natlog_parser_synthetic_20261210_attempt001/README.md), [attempt002](../results/natlog_parser_synthetic_20261210_attempt002/README.md), and [attempt003](../results/natlog_parser_synthetic_20261210_attempt003/README.md). These hand-authored tests establish neither corpus coverage nor linguistic accuracy, historical NatLog equivalence, or H1/H2/H3. Full alignment/retrieval/composition/answer path and cost remain open; the protocol stays draft. No full FraCaS/WHiC dataset payload was intentionally fetched; incidental FraCaS item-text snippets are recorded in Amendment 002.
 
 
 ## Complete-path synthetic preflight (2026-12-10)
