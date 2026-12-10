@@ -1,0 +1,3 @@
+# Archive addendum: attempt001 classification
+
+On review against the preregistered measurement method, attempt001 did not launch each head/seed in a fresh process and did not replay the run. Its RUSAGE_CHILDREN peak is cumulative and cannot be assigned to an arm. Preserve all timing values as exploratory; reclassify the run `PARTIAL_PASS_TIMING_ONLY_RSS_NOT_ISOLATED`. The amendment and isolated rerun are in [amendment001](../../research/NATLOG_SYNTHETIC_RESOURCE_PREFLIGHT_AMENDMENT_001_20261210.md) and [attempt002](../natlog_synthetic_resource_preflight_20261210_attempt002/README.md). This classification update does not alter raw timing output.

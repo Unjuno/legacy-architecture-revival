@@ -1,0 +1,1 @@
+Successful combined runner wall: 15.872004 s. Child aggregate usage from RUSAGE_CHILDREN: {"peak_rss_kib": 371016, "system_cpu_seconds": 2.685542, "user_cpu_seconds": 18.128716}. Parser profile child usage is cumulative and not per-child: {"peak_rss_kib": 391168, "system_cpu_seconds": 3.235551, "user_cpu_seconds": 21.987742}. No calibrated power meter; energy not measured.

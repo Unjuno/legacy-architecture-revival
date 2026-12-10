@@ -1,0 +1,22 @@
+{
+  "status": "PASS_ISOLATED_SYNTHETIC_RESOURCE_PREFLIGHT_ONLY",
+  "attempt": 2,
+  "seed_count": 5,
+  "data_accessed": false,
+  "real_model_fit": false,
+  "dense_fit_seconds": [
+    0.03558404499926837,
+    0.0327268479995837,
+    0.028484157999628223,
+    0.035799885999949765,
+    0.059850779000043985
+  ],
+  "sparse_fit_seconds": [
+    2.207246957001189,
+    1.9270968710006855,
+    2.4320345479991374,
+    1.9333946650003782,
+    2.084065035000094
+  ],
+  "amendment": "research/NATLOG_SYNTHETIC_RESOURCE_PREFLIGHT_AMENDMENT_001_20261210.md"
+}
