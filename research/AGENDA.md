@@ -1,5 +1,9 @@
 # Research agenda
 
+## WiC sense-context H1/H3 evaluation (2026-12-10)
+
+Frozen five-seed test scoring is complete. H1 fails: contextual MiniLM target vectors projected into the fixed HDC mechanism trail local HDC by 6.17pp (95% interval −10.37 to −1.87). H3 fails its conjunctive gate: local HDC beats the same-feature MLP by 4.69pp (95% +1.52 to +7.65) and uses a 2.5KB serialized state, but achieves only 1.38× warmed single-item latency improvement (required 2×); full-set throughput slightly favors the MLP. Peak RSS ties at a large 569MB process baseline and cannot establish memory advantage. MiniLM+MLP D reaches 58.45% but requires attention at inference. WiC tests same/different senses only; it is not NatLog or FAUSTUS evidence. H2 remains NOT_RUN. Raw rows/predictions remain outside Git; aggregate results, hashes, and post-hoc count cross-check are in [attempt002](../results/wic_sense_context_20261210_attempt002/README.md). Next: independent audit of the frozen runner/measurement implementation; then return to rights-cleared, semantically diagnostic NatLog/FAUSTUS evaluation. The overall objective remains ACTIVE / NOT COMPLETE.
+
 ## HDC/R80 archive revalidation (2026-12-10)
 
 The existing HDC/R80 records were rechecked without fitting models or reopening held-out datasets. R0's pilot and exact `run_02` reproduction verifiers pass (21 rows / 9,450 predictions); R80's six-seed ledger and the archived FewRel/digit manifests pass. R80 remains a task-specific development-screen failure, confirmation NOT_RUN. The FewRel source is not present, so R22–R25 source-level replays were not repeated. Do not rerun completed HDC candidates without new data or a materially distinct hypothesis. See [attempt001](../results/hdc_revalidation_20261210_attempt001/README.md). Next research candidate is the conditional FraCaS/Natural Logic source/protocol preflight below. Overall objective ACTIVE / NOT COMPLETE.

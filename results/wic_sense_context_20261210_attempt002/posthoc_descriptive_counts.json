@@ -1,0 +1,229 @@
+{
+  "aggregate_accuracy_crosscheck": "PASS",
+  "confusion_counts_summed_over_five_seeds": {
+    "A": {
+      "FN": 1086,
+      "FP": 1531,
+      "TN": 1374,
+      "TP": 1894
+    },
+    "B": {
+      "FN": 2980,
+      "FP": 0,
+      "TN": 2905,
+      "TP": 0
+    },
+    "D": {
+      "FN": 1045,
+      "FP": 1400,
+      "TN": 1505,
+      "TP": 1935
+    },
+    "F": {
+      "FN": 448,
+      "FP": 2446,
+      "TN": 459,
+      "TP": 2532
+    }
+  },
+  "labels_F_T": {
+    "F": 581,
+    "T": 596
+  },
+  "paired_correctness_counts_summed_over_five_seeds": {
+    "A_vs_F": {
+      "both_correct": 1878,
+      "both_wrong": 1504,
+      "left_only_correct": 1390,
+      "right_only_correct": 1113
+    },
+    "B_vs_A": {
+      "both_correct": 1374,
+      "both_wrong": 1086,
+      "left_only_correct": 1531,
+      "right_only_correct": 1894
+    },
+    "B_vs_D": {
+      "both_correct": 1505,
+      "both_wrong": 1045,
+      "left_only_correct": 1400,
+      "right_only_correct": 1935
+    }
+  },
+  "per_seed_accuracy": {
+    "101": {
+      "accuracy": {
+        "A": 0.5590484282073067,
+        "B": 0.49362786745964315,
+        "D": 0.5887850467289719,
+        "F": 0.5063721325403568
+      },
+      "confusion_TN_FP_FN_TP": {
+        "A": [
+          278,
+          303,
+          216,
+          380
+        ],
+        "B": [
+          581,
+          0,
+          596,
+          0
+        ],
+        "D": [
+          333,
+          248,
+          236,
+          360
+        ],
+        "F": [
+          0,
+          581,
+          0,
+          596
+        ]
+      }
+    },
+    "17": {
+      "accuracy": {
+        "A": 0.5437553101104503,
+        "B": 0.49362786745964315,
+        "D": 0.6006796941376381,
+        "F": 0.5063721325403568
+      },
+      "confusion_TN_FP_FN_TP": {
+        "A": [
+          266,
+          315,
+          222,
+          374
+        ],
+        "B": [
+          581,
+          0,
+          596,
+          0
+        ],
+        "D": [
+          355,
+          226,
+          244,
+          352
+        ],
+        "F": [
+          0,
+          581,
+          0,
+          596
+        ]
+      }
+    },
+    "29": {
+      "accuracy": {
+        "A": 0.5760407816482583,
+        "B": 0.49362786745964315,
+        "D": 0.5802888700084962,
+        "F": 0.5157179269328802
+      },
+      "confusion_TN_FP_FN_TP": {
+        "A": [
+          287,
+          294,
+          205,
+          391
+        ],
+        "B": [
+          581,
+          0,
+          596,
+          0
+        ],
+        "D": [
+          282,
+          299,
+          195,
+          401
+        ],
+        "F": [
+          459,
+          122,
+          448,
+          148
+        ]
+      }
+    },
+    "43": {
+      "accuracy": {
+        "A": 0.546304163126593,
+        "B": 0.49362786745964315,
+        "D": 0.5590484282073067,
+        "F": 0.5063721325403568
+      },
+      "confusion_TN_FP_FN_TP": {
+        "A": [
+          264,
+          317,
+          217,
+          379
+        ],
+        "B": [
+          581,
+          0,
+          596,
+          0
+        ],
+        "D": [
+          197,
+          384,
+          135,
+          461
+        ],
+        "F": [
+          0,
+          581,
+          0,
+          596
+        ]
+      }
+    },
+    "71": {
+      "accuracy": {
+        "A": 0.5514018691588785,
+        "B": 0.49362786745964315,
+        "D": 0.5938827527612575,
+        "F": 0.5063721325403568
+      },
+      "confusion_TN_FP_FN_TP": {
+        "A": [
+          279,
+          302,
+          226,
+          370
+        ],
+        "B": [
+          581,
+          0,
+          596,
+          0
+        ],
+        "D": [
+          338,
+          243,
+          235,
+          361
+        ],
+        "F": [
+          0,
+          581,
+          0,
+          596
+        ]
+      }
+    }
+  },
+  "purpose": "aggregate confusion and paired correctness counts only; no gate or model selection changed",
+  "resampling_or_inference": "none; frozen score run's registered hierarchical intervals remain authoritative",
+  "status": "POSTHOC_DESCRIPTIVE_AUDIT_PASS",
+  "unique_row_hashes": 1177
+}
