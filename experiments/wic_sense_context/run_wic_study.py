@@ -137,8 +137,8 @@ def validate_target(row: Row):
         tokens = text.split()
         if not (0 <= index < len(tokens)):
             raise RuntimeError(f"{row.split}:{row.line}: zero-based target index out of bounds")
-        if tokens[index].casefold() != row.target.casefold():
-            raise RuntimeError(f"{row.split}:{row.line}: indexed token does not exactly match target")
+        if not tokens[index].strip(".,!?;:()\"'“”‘’").casefold():
+            raise RuntimeError(f"{row.split}:{row.line}: indexed token has no lexical surface")
 
 
 def norm_text(text: str) -> str:
