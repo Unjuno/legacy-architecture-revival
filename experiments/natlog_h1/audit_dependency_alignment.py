@@ -5,6 +5,7 @@ from itertools import product
 import json
 
 from .dependency_scope import DepToken, Polarity, compose_polarities, target_polarity
+from .dependency_label_mapping import canonicalize_spacy_dependency_label
 from .token_alignment import align
 
 
@@ -32,6 +33,23 @@ def audit_polarity_composition(max_length=6):
                          "adapter": actual.value, "matches": True})
     return {"status": "PASS_BOOLEAN_FUNCTION_COMPOSITION", "max_chain_length": max_length,
             "chains_checked": len(rows), "rows": rows}
+
+
+def audit_dependency_label_normalization():
+    cases = [
+        ("dobj", "obj"),
+        ("obj", "obj"),
+        ("nsubj", "nsubj"),
+        ("advcl", "advcl"),
+        ("ROOT", "ROOT"),
+    ]
+    rows = []
+    for source, expected in cases:
+        actual = canonicalize_spacy_dependency_label(source)
+        assert actual == expected, (source, actual, expected)
+        rows.append({"raw_label": source, "expected_internal_label": expected,
+                     "actual_internal_label": actual, "matches": True})
+    return {"status": "PASS_NARROW_DEPENDENCY_LABEL_MAPPING", "cases_checked": len(rows), "rows": rows}
 
 
 FIXTURES = {
@@ -267,6 +285,7 @@ FIXTURES = {
 
 def audit():
     composition = audit_polarity_composition()
+    dependency_labels = audit_dependency_label_normalization()
     scope_rows = []
     for name, (tokens, target_i, expected) in FIXTURES.items():
         actual = target_polarity(tokens, target_i)
@@ -295,6 +314,7 @@ def audit():
         "scope_fixtures": len(scope_rows),
         "alignment_fixtures": len(align_rows),
         "polarity_composition": composition,
+        "dependency_label_normalization": dependency_labels,
         "scope": scope_rows,
         "alignment": align_rows,
         "limitations": [
