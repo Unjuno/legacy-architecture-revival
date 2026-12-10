@@ -4,7 +4,7 @@ Payload-derived files are written only under /tmp/legacy-whic-train-dev/fit_atte
 The held-out test split is neither opened nor enumerated.
 """
 from __future__ import annotations
-import hashlib, json, os, platform, resource, statistics, time, warnings
+import hashlib, io, json, os, platform, resource, statistics, time, warnings
 from collections import Counter, defaultdict
 from pathlib import Path
 import sys
@@ -137,14 +137,15 @@ def main():
       for i,y in enumerate(labels['dev']): f.write('\t'.join(map(str,[i,int(y),keys[i],int(ap[i]),*[int(x[i]) for x in predictions['B']],*[int(x[i]) for x in predictions['C']]]))+'\n')
     dev_metrics={'A':metric(labels['dev'],ap),'A_abstentions_counted_wrong':a_abstain}
     for arm in ('B','C'): dev_metrics[arm+'_seed_mean']={k:float(np.mean([x['metrics'][k] for x in fitrecords[arm]])) for k in ('accuracy','macro_f1','balanced_accuracy')}
+    feature_buffer=io.BytesIO(); np.save(feature_buffer,features); feature_bytes=feature_buffer.getvalue()
     report={'status':'PASS_DEVELOPMENT_FIT_GATE' if all(x['converged'] for a in fitrecords.values() for x in a) and all(len(set(x['coefficient_sha256'] for x in fitrecords[a]))>=2 for a in fitrecords) and time.perf_counter()-started<3600 else 'FAIL_OR_UNCERTAIN_DEVELOPMENT_FIT_GATE',
       'preregistration':'research/NATLOG_WHIC_H1_FIT_PREREGISTRATION_001_20261210.md','source_commit':'d3847c4009874017b39680d942755ebfcd0f6965','splits':{s:{**meta,'post_pair_exclusion':len(keep[s]),'parser_locatable_rows':locator_counts[s],'eligible_noun_rows':len(rows[s]),'label_counts':{str(i):int(sum(labels[s]==i)) for i in (0,1)}} for s,(_,meta) in raw.items()},
       'cross_split_pair_groups_removed':len(overlap),'fit_records':fitrecords,'dev_metrics':dev_metrics,'B_minus_C_cluster_bootstrap':cluster_bootstrap(labels['dev'],predictions['B'][0],predictions['C'][0],keys),
-      'warnings':warnings_list,'feature_sha256':sha((OUT/'minilm_features.npy').read_bytes()),'dev_prediction_sha256':sha(predpath.read_bytes()),'seconds_total':time.perf_counter()-started,'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+      'warnings':warnings_list,'feature_sha256':sha(feature_bytes),'dev_prediction_sha256':sha(predpath.read_bytes()),'seconds_total':time.perf_counter()-started,'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
       'environment':{'python':platform.python_version(),'platform':platform.platform(),'numpy':np.__version__,'scipy':scipy.__version__,'sklearn':sklearn.__version__,'torch':torch.__version__,'spacy':spacy.__version__,'spacy_model':en_core_web_sm.__version__,'cpu_threads':torch.get_num_threads(),'inter_op_threads':torch.get_num_interop_threads(),'device':'cpu','precision':'FP32'},
       'test_accessed':False,'test_fetched':False,'row_text_emitted':False,'models_and_payload_outputs_outside_git':True}
     OUT.mkdir(parents=True,exist_ok=False); (OUT/'models').mkdir()
-    np.save(OUT/'minilm_features.npy',features)
+    (OUT/'minilm_features.npy').write_bytes(feature_bytes)
     joblib.dump(v,OUT/'models/tfidf_vectorizer.joblib')
     for (arm,seed),model in fitted_models.items(): joblib.dump(model,OUT/f'models/{arm.lower()}_seed{seed}.joblib')
     (OUT/'dev_predictions.tsv').write_bytes(predpath.read_bytes()); predpath.unlink()

@@ -1,0 +1,5 @@
+# WHiC frozen-code replay attempt002
+
+Status: **FAIL_RUNNER_ERROR_NO_ARCHIVED_RESULT**. This attempt ran the preregistered committed runner from commit `a1b7ef2304d95f6402965002356277a5644627b6` on the pinned train/dev inputs only. It completed parsing, feature extraction, all ten head fits and dev evaluation in the Python process, then failed while assembling the aggregate report because the code attempted to hash `fit_attempt002/minilm_features.npy` before creating the output directory and writing that feature file. The process therefore saved no fitted models, feature cache, prediction file, or aggregate. No score from this process is treated as a result; model state disappeared with the process. Exact traceback is in `runner_error.txt`.
+
+No test path was read or opened. The failure is preserved. A narrow fix serializes the in-memory feature matrix into a buffer, hashes those exact `.npy` bytes before archive creation, then writes the same bytes after all report fields are ready. The next replay will use a separate `fit_attempt003` directory under a new amendment. Overall goal ACTIVE / NOT COMPLETE.

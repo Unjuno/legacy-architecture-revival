@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/legacy-architecture-revival/experiments/natlog_h1/run_whic_development_fit.py", line 157, in <module>
+    if __name__=='__main__': main()
+  File "/workspace/legacy-architecture-revival/experiments/natlog_h1/run_whic_development_fit.py", line 143, in main
+    'warnings':warnings_list,'feature_sha256':sha((OUT/'minilm_features.npy').read_bytes()),'dev_prediction_sha256':sha(predpath.read_bytes()),'seconds_total':time.perf_counter()-started,'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as handle:
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors)
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/legacy-whic-train-dev/fit_attempt002/minilm_features.npy'
