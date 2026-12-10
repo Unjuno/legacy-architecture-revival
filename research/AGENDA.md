@@ -1,5 +1,9 @@
 # Research agenda
 
+## Execution-cost evidence ledger (2026-12-10)
+
+Retrospective audit of R0/R24/R25/R61/R68/R69/R70/WiC separates measured request boundaries. Existing conditional H3 evidence is clearest at high query density on supplied one-step graphs (R69/R70, Q≥128); R68 fails at Q=8, R0 HDC does not beat its MLP comparator, and HDC speed/representation results do not establish end-to-end light serving. No timing was rerun or pooled. The ledger defines the cost fields required in future semantic studies: parse/encoder, alignment, lookup, inference, answer, offline build/training, serving amortization, break-even queries, backend and uncertainty. Next action: if advancing the Natural Logic candidate, first freeze a full-route cost and support-coverage protocol; keep test/FraCaS unopened while the candidate remains parked. R75 remains gated on independent semantic/trigger review. Overall objective ACTIVE / NOT COMPLETE. See  [ledger](EXECUTION_COST_EVIDENCE_LEDGER_20261210.md) and [archive](../results/execution_cost_evidence_ledger_20261210_attempt001/README.md).
+
 ## WHiC exploratory screen and label audit (2026-12-10)
 
 The train-only A/B/C development screen and frozen-code replay are complete. The first run is exploratory because its runner was not commit/hash-frozen before fitting; attempt003 now reproduces its predictions, fit records, metrics and bootstrap exactly. The common noun-gated dev set (n=1,631) produced A/B/C accuracy 33.54% / 80.13% / 83.32%, but balanced accuracy 58.92% / 52.95% / 50.18%; C predicts positive once. This reflects severe class imbalance, not evidence of semantic competence. The A vs B/C comparison changes the execution mechanism and lacks an H1 quality gate, so WHiC H1 is NOT_RUN. Separately, the project's WiC H1 test is FAIL.
