@@ -1,8 +1,8 @@
 # ABD candidate screen attempt 001
 
-**Outcome:** `CONDITIONAL_CANDIDATE; SOURCE_AND_RELEASE_METADATA_AUDITED; NO PAYLOAD ACCESSED; NO EXPERIMENT`.
+**Outcome:** `PARKED_PENDING_EVALUATOR_AUDIT; NO PAYLOAD ACCESSED; NO EXPERIMENT`.
 
-This archive records a source-only review of ABD, a finite first-order default-exception abduction benchmark. The decision and preregisterable H/T/D/C/U proposal are in [the research screen](../../research/ABD_FINITE_WORLD_ABDUCTION_CANDIDATE_SCREEN_20261210.md).
+This archive records a source-only review of ABD, a finite first-order default-exception abduction benchmark. The initial H/T/D/C/U proposal and updated parked decision are in [the research screen](../../research/ABD_FINITE_WORLD_ABDUCTION_CANDIDATE_SCREEN_20261210.md). A subsequent code audit found a potential ABD-Partial scoring defect; see [the evaluator audit](../../research/ABD_PUBLIC_EVALUATOR_AUDIT_20261210.md).
 
 ## Frozen source identifiers
 

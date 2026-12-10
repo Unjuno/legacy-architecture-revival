@@ -1,0 +1,28 @@
+# ABD public evaluator source audit (2026-12-10)
+
+## Outcome
+
+`PARK_AS_PERFORMANCE_CANDIDATE_PENDING_UPSTREAM_CLARIFICATION_OR_FIX; SOURCE-LEVEL FINDING; NO PAYLOAD; NO TEST EXECUTION`.
+
+The `abduction-v1.2` code has a concrete source-level mismatch in ABD-Partial training-world cost evaluation. The declared semantics and function names require the minimum abnormality cost over satisfying completions. The public evaluator instead calls the existential SAT validity checker and records the cost of the solver's first returned completion. That is not an optimization and may depend on solver/model choice. It can invalidate partial-regime parsimony gaps and any associated model comparison, while not by itself invalidating the existential validity bit. The exact magnitude and whether the published frozen cache was generated through the same path are unknown; no cache, benchmark, prediction or payload row was inspected.
+
+## Source chain
+
+Frozen source: official repository `SerafimBatzoglou/concept-synth`, release tag `abduction-v1.2`, dereferenced commit `e3a11edc1d757fe7a2d5a1dbb8e564e1e48d324b`.
+
+1. `src/concept_synth/abduction/abd_b1_z3_checker.py:598-620` implements `check_abd_partial_validity`. After SAT, it evaluates `alpha(a)` in `solver.model()` and returns this as `cost`. Its own comment at lines 604-605 says the best-case cost is computed “For simplicity” using the found model. A satisfiable model is a witness to existence, not a minimum-cost witness.
+2. The same checker defines `compute_abd_partial_alpha_best_cost` at lines 1339-1398+, constructing an Optimize objective to minimize the count of `alpha(a)` subject to the axioms. This is the operation the declared best-case semantics call for.
+3. `src/concept_synth/abduction/evaluate_abd_b1.py:470-519` calls `check_abd_partial_all_worlds`, reports each returned `result.cost`, sums it, and subtracts `optCost`. It imports `compute_abd_partial_alpha_best_cost` but does not call it in this evaluation path. `check_abd_partial_all_worlds` at checker lines 1464+ simply aggregates the validity checker costs.
+4. The release's source test `tests/test_abduction_smoke.py` compares selected partial/skeptical reevaluation to the frozen cache. Such parity can show that the public pipeline reproduces a cache, but it does not independently validate that the cost matches the minimum-completion definition. The source test itself reads payloads if run; it was not run here.
+
+## H/T/D/C/U
+
+- **H:** In an ABD-Partial case where two satisfying completions induce different `|alpha|`, the public evaluator's reported cost can exceed the actual best-case cost and may vary with solver behavior.
+- **T:** Data-free confirmation requires no benchmark rows: construct an authored two-element world and a tiny theory with two satisfying completions, one inducing alpha cost 0 and one cost 1; independently enumerate the finite completions and compare (a) validity checker cost and (b) the declared Optimize helper. Then inspect the exact evaluation call graph and an upstream maintainer clarification or fix. Any later cache reproduction is a separately gated activity.
+- **D:** Confirm the source-level defect if the independent completion enumeration finds different costs and the current public evaluator returns the nonminimum model cost. Clear the performance-candidate gate only after the canonical evaluation path computes the minimum and independent fixtures plus public tests verify that behavior, or the maintainers establish that canonical published cost reports used a distinct corrected implementation.
+- **C:** It is possible all released ABD-Partial alpha formulas are completion-invariant in their abnormality count, or the published canonical cache was produced by another corrected internal pipeline. Neither possibility can be inferred without inspecting payload or upstream provenance. The code's stated generic semantics nevertheless do not guarantee cost invariance.
+- **U:** No experiment or code test was executed. Whether the canonical paper tables/cache contain affected values is unknown. The issue is scoped to the generic public ABD-Partial evaluation route; do not generalize it to ABD-Full or ABD-Skeptical based on this finding.
+
+## Decision
+
+Keep ABD parked as a performance/evaluation candidate. Do not access benchmark payload or use its partial-regime performance numbers in this project until the upstream evaluation contract is clarified and the independent source-level fixture is written and passed. Structured reasoning remains a potentially distinct diagnostic, but this finding further weakens any immediate experiment case. The higher-priority gated property-inheritance / FAUSTUS-NatLog agenda is unchanged. Overall program `ACTIVE / NOT COMPLETE`.

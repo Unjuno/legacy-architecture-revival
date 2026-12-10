@@ -2,7 +2,7 @@
 
 ## Status
 
-`CONDITIONAL_CANDIDATE; SOURCE_AND_RELEASE_METADATA_AUDITED; NO PAYLOAD ACCESSED; NO EXPERIMENT`.
+`PARKED_PENDING_EVALUATOR_AUDIT; NO PAYLOAD ACCESSED; NO EXPERIMENT`.
 
 ABD is a structured first-order default-exception abduction benchmark. It is a promising distinct **symbolic execution / H3 diagnostic**: a system receives finite relational worlds and a fixed default theory, synthesizes one shared abnormality formula, and must satisfy exact validity and parsimony constraints. It does not include natural-language parsing or knowledge acquisition, so it is not a direct FAUSTUS end-to-end test and cannot establish H1, H2, or historical failure causes. No benchmark data, prompt examples, predictions, or model outputs were read or run for this screen.
 
@@ -21,7 +21,7 @@ ABD is a structured first-order default-exception abduction benchmark. It is a p
 
 ## Entry decision and limitations
 
-Proceed only to an independent metadata/code audit and data-free checker review. Before payload access, establish whether released train/development/test boundaries are truly independent; determine whether public prompt examples, cached outputs or released predictions expose confirmation instances; freeze exact hashes and allowed fields; and independently compare the Z3 checker with a separately written tiny-domain oracle. The record must preserve exploratory versus confirmation results. The data release does not by itself supply independent seeds or independent test data: seed replication alone cannot repair leakage or an absent split. If the audit finds no valid independent confirmation partition, park the benchmark as a mechanics-only structured diagnostic. It must not replace the higher-priority gated property-inheritance and FAUSTUS/NatLog work.
+The initial screen justified a data-free source audit only. That audit found a potential ABD-Partial cost-path defect, recorded in [the evaluator audit](ABD_PUBLIC_EVALUATOR_AUDIT_20261210.md). Do not access payload or use ABD partial performance values until an independent hand-enumerated fixture confirms the issue's scope and the canonical published evaluation path is clarified or corrected. Even if resolved, first establish whether released train/development/test boundaries are independent; whether public prompts, caches or predictions expose confirmation instances; freeze exact hashes/allowed fields; and independently compare Z3 semantics with a separate tiny-domain oracle. Preserve exploratory/confirmatory separation. Seed replication cannot repair leakage or an absent independent split. If no defensible confirmation partition remains, park ABD as mechanics-only. It must not replace the higher-priority gated property-inheritance and FAUSTUS/NatLog work.
 
 ## Reproduction references
 
