@@ -22,6 +22,8 @@ def rows(path):
 def replay(data_root:Path,models:Path,score_dir:Path, out:Path):
  verify_frozen_source(data_root)
  report=json.loads((score_dir/'development_score.json').read_text());rng=np.random.Generator(np.random.PCG64(101902));errors=[];summ=[]
+ input_manifest=json.loads((data_root/'input_manifest.json').read_text())
+ label_manifest=json.loads((data_root/'label_manifest.json').read_text())
  if report.get('input_manifest_sha256')!=sha(data_root/'input_manifest.json') or report.get('label_manifest_sha256')!=sha(data_root/'label_manifest.json'):
   errors.append('score data manifest hash mismatch')
  if report.get('training_report_sha256')!=sha(models/'training_report.json'):
@@ -37,11 +39,32 @@ def replay(data_root:Path,models:Path,score_dir:Path, out:Path):
   if sha(pred_path)!=rec['development_logits_sha256']:errors.append(f'{ps}/{seed} prediction hash mismatch')
   preds=list(rows(pred_path));bycell={c:[] for c in STRATA}
   pdir=data_root/f'program_{ps}'
-  expected_requests={r['graph_id']:r for r in rows(pdir/'development_requests.jsonl')}
-  expected_targets={r['graph_id']:{q['query_id']:bool(q['answer']) for q in r['targets']}
-                    for r in rows(pdir/'development_targets.jsonl')}
+  input_entry=next((x for x in input_manifest['splits']
+                    if int(x['program_seed'])==ps and x['split']=='development'),None)
+  label_entry=next((x for x in label_manifest['splits']
+                    if int(x['program_seed'])==ps and x['split']=='development'),None)
+  program_entry=next((x for x in input_manifest['programs'] if int(x['seed'])==ps),None)
+  if input_entry is None or label_entry is None or program_entry is None:
+   errors.append(f'{ps} source manifest entry missing');continue
+  source_paths=[(input_entry['inputs'],input_entry['inputs_sha256']),
+                (input_entry['audit'],input_entry['audit_sha256']),
+                (program_entry['path'],program_entry['sha256'])]
+  source_paths.extend((item['path'],item['sha256']) for item in label_entry['files'].values())
+  for rel,expected_sha in source_paths:
+   source_path=data_root/rel
+   if not source_path.is_file() or sha(source_path)!=expected_sha:
+    errors.append(f'{ps} source artifact hash mismatch: {rel}')
+  request_rows=list(rows(data_root/label_entry['files']['requests']['path']))
+  target_rows=list(rows(data_root/label_entry['files']['targets']['path']))
+  stratum_rows=list(rows(data_root/label_entry['files']['query_audit']['path']))
+  expected_requests={r['graph_id']:r for r in request_rows}
+  expected_targets={r['graph_id']:{q['query_id']:q['answer'] for q in r['targets']}
+                    for r in target_rows}
   expected_strata={r['graph_id']:{q['query_id']:list(q['stratum']) for q in r['strata']}
-                   for r in rows(pdir/'development_query_audit.jsonl')}
+                   for r in stratum_rows}
+  if (len(request_rows)!=800 or len(target_rows)!=800 or len(stratum_rows)!=800
+      or len(expected_requests)!=800 or len(expected_targets)!=800 or len(expected_strata)!=800):
+   errors.append(f'{ps} development source graph row/ID coverage mismatch')
   if set(expected_requests)!=set(expected_targets) or set(expected_requests)!=set(expected_strata):
    errors.append(f'{ps} development input/target/audit inventory mismatch')
   pred_by_id={}
@@ -51,7 +74,7 @@ def replay(data_root:Path,models:Path,score_dir:Path, out:Path):
    pred_by_id[gid]=graph
   if set(pred_by_id)!=set(expected_requests):errors.append(f'{ps}/{seed} prediction graph inventory mismatch')
   for gid,graph in pred_by_id.items():
-   if gid not in expected_requests:continue
+   if gid not in expected_requests or gid not in expected_targets or gid not in expected_strata:continue
    vals=graph.get('predictions',[]);cell_map={};got={}
    for q in vals:
     qid=q.get('query_id')
@@ -60,6 +83,8 @@ def replay(data_root:Path,models:Path,score_dir:Path, out:Path):
    if set(got)!=set(expected_targets[gid]) or set(got)!=set(expected_strata[gid]):
     errors.append(f'{ps}/{seed}/{gid} query inventory mismatch')
    expected_queries={q['query_id']:q for q in expected_requests[gid]['queries']}
+   if len(expected_queries)!=20 or len(expected_targets[gid])!=20 or len(expected_strata[gid])!=20:
+    errors.append(f'{ps}/{gid} development source query row/ID coverage mismatch')
    for qid,q in got.items():
     if qid not in expected_queries or qid not in expected_targets[gid] or qid not in expected_strata[gid]:
      continue
@@ -92,7 +117,7 @@ def replay(data_root:Path,models:Path,score_dir:Path, out:Path):
     errors.append(f'{ps}/{seed}/{cell} bootstrap replay mismatch')
   table=rec['probe_rows']
   if len(table)!=64:errors.append(f'{ps}/{seed} probe pair count mismatch')
-  program=json.loads((data_root/f'program_{ps}'/'program.json').read_text())
+  program=json.loads((data_root/program_entry['path']).read_text())
   bodymap={tuple(map(int,r['body'])):int(r['head']) for r in program['rules']}
   correct=0
   for i,row in enumerate(table):
