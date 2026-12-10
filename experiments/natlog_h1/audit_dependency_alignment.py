@@ -35,6 +35,13 @@ FIXTURES = {
         dep(3, "cats", "cat", "NOUN", "obj", 1),
         dep(4, "often", "often", "ADV", "advmod", 1),
     ], 3, Polarity.UNSUPPORTED),
+    "unrelated_object_quantifier_does_not_block_subject_target": ([
+        dep(0, "every", "every", "DET", "det", 1),
+        dep(1, "dog", "dog", "NOUN", "nsubj", 2),
+        dep(2, "barks", "bark", "VERB", "ROOT", None),
+        dep(3, "some", "some", "DET", "det", 4),
+        dep(4, "cat", "cat", "NOUN", "obj", 2),
+    ], 1, Polarity.DOWN),
     "orphan_target_rejected": ([
         dep(0, "dogs", "dog", "NOUN", "nsubj", 1),
         dep(1, "bark", "bark", "VERB", "ROOT", None),
@@ -145,7 +152,7 @@ def audit():
         "limitations": [
             "dependency structures are hand-authored and are not outputs of the pinned spaCy model",
             "only subject determiners, one simple clause, negation and if-antecedent scope are implemented",
-            "unknown determiners, unless, without/except, restrictive verbs, non-subject quantifier scopes and other constructions fail closed",
+            "object-quantified targets, unknown determiners, unless, without/except, restrictive verbs, and other unsupported constructions fail closed; unrelated object quantifiers are ignored only for a target inside the subject NP",
             "token-level Levenshtein alignment omits NatLog's parse-constituent span costs and has no semantic alignment oracle",
             "no FraCaS/WHiC rows, parser weights or model outputs accessed",
             "an independent audit found that the earlier version could default an orphan target to UP; root connectivity is now validated and orphan/multiple-root fixtures reject",

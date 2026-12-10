@@ -158,13 +158,19 @@ def target_polarity(tokens, target_i):
         clause_subtree = _descendants(clause.i, children)
         if target_i not in clause_subtree:
             continue
-        restrictor_sign, nuclear_sign = QUANTIFIER_RULES[q.lemma]
-        if nominal.dep in {"nsubj", "nsubjpass"}:
-            subject_subtree = _descendants(nominal.i, children)
-            sign = restrictor_sign if target_i in subject_subtree else nuclear_sign
-            relevant_q.append((q, sign, "subject"))
-        else:
+        subject_quantifier = nominal.dep in {"nsubj", "nsubjpass"}
+        subject_subtree = _descendants(nominal.i, children) if subject_quantifier else set()
+        # Quantifiers in a different NP do not scope into this subject
+        # restrictor. They are ignored only when the target is inside the
+        # subject NP; targets elsewhere in the clause remain unsupported.
+        target_in_subject = any(target_i in region for region in subject_regions)
+        if not subject_quantifier and target_in_subject:
+            continue
+        if not subject_quantifier:
             return ScopeResult(Polarity.UNSUPPORTED, (q.lemma,), "quantifier_dependency_shape_not_implemented")
+        restrictor_sign, nuclear_sign = QUANTIFIER_RULES[q.lemma]
+        sign = restrictor_sign if target_i in subject_subtree else nuclear_sign
+        relevant_q.append((q, sign, "subject"))
     for q, sign, role in relevant_q:
         signs.append(sign)
         operators.append(f"quantifier:{q.lemma}:{role}")
