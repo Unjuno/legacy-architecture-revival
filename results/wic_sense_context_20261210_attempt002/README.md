@@ -26,7 +26,7 @@ Accuracy is the mean over five seeds. Intervals are the preregistered 10,000-dra
 - **D diagnostic:** highest accuracy, 58.45%, but includes MiniLM at inference; serialized bundle plus head is 91,665,901 bytes. This is not a lightweight success.
 - **H2: NOT_RUN.** No structural conversion or teacher-to-classical transfer was assessed.
 
-Seedwise accuracies and the complete aggregate intervals are in [aggregate_metrics.json](aggregate_metrics.json). Raw row-level hashes/predictions remain outside Git at `/tmp/legacy-wic-v1/study/score/raw_predictions.jsonl`; no text or row-level predictions are published.
+Seedwise accuracies and the complete aggregate intervals are in [aggregate_metrics.json](aggregate_metrics.json). Independent score/bootstrap replay and row-hash verification are in [independent_replay.json](independent_replay.json), with source and measurement review in [WIC_EXECUTION_REPLAY_AUDIT_20261210.md](../../research/WIC_EXECUTION_REPLAY_AUDIT_20261210.md). Raw row-level hashes/predictions remain outside Git at `/tmp/legacy-wic-v1/study/score/raw_predictions.jsonl`; no text or row-level predictions are published.
 
 ## Runtime and limits
 
