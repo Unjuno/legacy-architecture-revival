@@ -1,0 +1,7 @@
+Preserved command-context failures for R21d attempt001
+
+1) The first runner-manifest check was launched from the repository root with:
+   sha256sum -c results/faustus_r21d_environment_repeat_20261210_attempt001/sha256sums.txt
+   It failed because the manifest paths are relative to the archive directory. No files were changed. Re-running `sha256sum -c sha256sums.txt` with this archive as the working directory passed all 64 entries.
+
+2) A later documentation/manifest command used repository-root paths while the shell working directory was this archive. It returned FileNotFoundError for `research/AGENDA.md` and for the nested `results/faustus_r21d_environment_repeat_20261210_attempt001/R21D_SHA256SUMS`; the empty-checksum invocation had no entries. It made no source or result changes. Re-running the command from the repository root created the final archive manifest; the final `R21D_SHA256SUMS` and runner `sha256sums.txt` both pass from this archive directory.
