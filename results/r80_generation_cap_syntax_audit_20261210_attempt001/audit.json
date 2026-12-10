@@ -1,0 +1,277 @@
+{
+  "cap_interpretation": "output sequence length >=257 includes T5 decoder-start token plus the configured 256 generated-token allowance; reaching this length does not prove EOS was absent because token IDs were not retained",
+  "cells": [
+    {
+      "at_generation_limit": 4,
+      "at_limit_parser_status_counts": {
+        "ParseError": 4
+      },
+      "below_generation_limit": 121,
+      "below_limit_parser_status_counts": {
+        "PARSED": 1,
+        "ParseError": 60,
+        "UnmatchedCharacter": 60
+      },
+      "kind": "premise",
+      "method": "A_random_t5",
+      "parser_status_counts": {
+        "PARSED": 1,
+        "ParseError": 64,
+        "UnmatchedCharacter": 60
+      },
+      "rows": 125,
+      "seed": 17
+    },
+    {
+      "at_generation_limit": 6,
+      "at_limit_parser_status_counts": {
+        "ParseError": 3,
+        "UnmatchedCharacter": 3
+      },
+      "below_generation_limit": 56,
+      "below_limit_parser_status_counts": {
+        "ParseError": 6,
+        "UnknownClause": 5,
+        "UnmatchedCharacter": 45
+      },
+      "kind": "qe",
+      "method": "A_random_t5",
+      "parser_status_counts": {
+        "ParseError": 9,
+        "UnknownClause": 5,
+        "UnmatchedCharacter": 48
+      },
+      "rows": 62,
+      "seed": 17
+    },
+    {
+      "at_generation_limit": 60,
+      "at_limit_parser_status_counts": {
+        "ParseError": 58,
+        "UnexpectedCharacter": 1,
+        "UnmatchedCharacter": 1
+      },
+      "below_generation_limit": 65,
+      "below_limit_parser_status_counts": {
+        "GroundingError": 4,
+        "PARSED": 2,
+        "ParseError": 21,
+        "UnmatchedCharacter": 38
+      },
+      "kind": "premise",
+      "method": "A_random_t5",
+      "parser_status_counts": {
+        "GroundingError": 4,
+        "PARSED": 2,
+        "ParseError": 79,
+        "UnexpectedCharacter": 1,
+        "UnmatchedCharacter": 39
+      },
+      "rows": 125,
+      "seed": 23
+    },
+    {
+      "at_generation_limit": 0,
+      "at_limit_parser_status_counts": {},
+      "below_generation_limit": 62,
+      "below_limit_parser_status_counts": {
+        "ParseError": 2,
+        "UnknownClause": 6,
+        "UnmatchedCharacter": 54
+      },
+      "kind": "qe",
+      "method": "A_random_t5",
+      "parser_status_counts": {
+        "ParseError": 2,
+        "UnknownClause": 6,
+        "UnmatchedCharacter": 54
+      },
+      "rows": 62,
+      "seed": 23
+    },
+    {
+      "at_generation_limit": 17,
+      "at_limit_parser_status_counts": {
+        "ParseError": 16,
+        "UnmatchedCharacter": 1
+      },
+      "below_generation_limit": 108,
+      "below_limit_parser_status_counts": {
+        "GroundingError": 1,
+        "PARSED": 6,
+        "ParseError": 52,
+        "UnmatchedCharacter": 49
+      },
+      "kind": "premise",
+      "method": "A_random_t5",
+      "parser_status_counts": {
+        "GroundingError": 1,
+        "PARSED": 6,
+        "ParseError": 68,
+        "UnmatchedCharacter": 50
+      },
+      "rows": 125,
+      "seed": 41
+    },
+    {
+      "at_generation_limit": 2,
+      "at_limit_parser_status_counts": {
+        "ParseError": 1,
+        "UnmatchedCharacter": 1
+      },
+      "below_generation_limit": 60,
+      "below_limit_parser_status_counts": {
+        "ParseError": 13,
+        "UnknownClause": 2,
+        "UnmatchedCharacter": 45
+      },
+      "kind": "qe",
+      "method": "A_random_t5",
+      "parser_status_counts": {
+        "ParseError": 14,
+        "UnknownClause": 2,
+        "UnmatchedCharacter": 46
+      },
+      "rows": 62,
+      "seed": 41
+    },
+    {
+      "at_generation_limit": 37,
+      "at_limit_parser_status_counts": {
+        "GroundingError": 1,
+        "ParseError": 36
+      },
+      "below_generation_limit": 88,
+      "below_limit_parser_status_counts": {
+        "PARSED": 40,
+        "ParseError": 48
+      },
+      "kind": "premise",
+      "method": "B_pretrained_flan_t5",
+      "parser_status_counts": {
+        "GroundingError": 1,
+        "PARSED": 40,
+        "ParseError": 84
+      },
+      "rows": 125,
+      "seed": 17
+    },
+    {
+      "at_generation_limit": 4,
+      "at_limit_parser_status_counts": {
+        "ParseError": 3,
+        "UnmatchedCharacter": 1
+      },
+      "below_generation_limit": 58,
+      "below_limit_parser_status_counts": {
+        "ParseError": 17,
+        "UnknownClause": 28,
+        "UnmatchedCharacter": 13
+      },
+      "kind": "qe",
+      "method": "B_pretrained_flan_t5",
+      "parser_status_counts": {
+        "ParseError": 20,
+        "UnknownClause": 28,
+        "UnmatchedCharacter": 14
+      },
+      "rows": 62,
+      "seed": 17
+    },
+    {
+      "at_generation_limit": 40,
+      "at_limit_parser_status_counts": {
+        "GroundingError": 1,
+        "ParseError": 39
+      },
+      "below_generation_limit": 85,
+      "below_limit_parser_status_counts": {
+        "PARSED": 33,
+        "ParseError": 48,
+        "UnmatchedCharacter": 4
+      },
+      "kind": "premise",
+      "method": "B_pretrained_flan_t5",
+      "parser_status_counts": {
+        "GroundingError": 1,
+        "PARSED": 33,
+        "ParseError": 87,
+        "UnmatchedCharacter": 4
+      },
+      "rows": 125,
+      "seed": 23
+    },
+    {
+      "at_generation_limit": 4,
+      "at_limit_parser_status_counts": {
+        "ParseError": 2,
+        "UnmatchedCharacter": 2
+      },
+      "below_generation_limit": 58,
+      "below_limit_parser_status_counts": {
+        "ParseError": 17,
+        "UnknownClause": 27,
+        "UnmatchedCharacter": 14
+      },
+      "kind": "qe",
+      "method": "B_pretrained_flan_t5",
+      "parser_status_counts": {
+        "ParseError": 19,
+        "UnknownClause": 27,
+        "UnmatchedCharacter": 16
+      },
+      "rows": 62,
+      "seed": 23
+    },
+    {
+      "at_generation_limit": 37,
+      "at_limit_parser_status_counts": {
+        "ParseError": 36,
+        "UnmatchedCharacter": 1
+      },
+      "below_generation_limit": 88,
+      "below_limit_parser_status_counts": {
+        "PARSED": 41,
+        "ParseError": 45,
+        "UnmatchedCharacter": 2
+      },
+      "kind": "premise",
+      "method": "B_pretrained_flan_t5",
+      "parser_status_counts": {
+        "PARSED": 41,
+        "ParseError": 81,
+        "UnmatchedCharacter": 3
+      },
+      "rows": 125,
+      "seed": 41
+    },
+    {
+      "at_generation_limit": 4,
+      "at_limit_parser_status_counts": {
+        "ParseError": 2,
+        "UnmatchedCharacter": 2
+      },
+      "below_generation_limit": 58,
+      "below_limit_parser_status_counts": {
+        "ParseError": 24,
+        "UnknownClause": 25,
+        "UnmatchedCharacter": 9
+      },
+      "kind": "qe",
+      "method": "B_pretrained_flan_t5",
+      "parser_status_counts": {
+        "ParseError": 26,
+        "UnknownClause": 25,
+        "UnmatchedCharacter": 11
+      },
+      "rows": 62,
+      "seed": 41
+    }
+  ],
+  "max_new_tokens": 256,
+  "prediction_rows": 1122,
+  "scope": "already-opened HAILFINDER development predictions only; no refit, tuning, or confirmation access",
+  "source_file": "predictions_all_six.jsonl",
+  "source_sha256": "38f2d0dbf6fb33ad8b5a6e2caafb64daf2c886909bf6a18fb7216e31d159c89d",
+  "status": "POSTHOC_DEVELOPMENT_DIAGNOSTIC"
+}
