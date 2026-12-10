@@ -92,8 +92,8 @@ def target_polarity(tokens, target_i):
     """Return effective polarity for a target in a narrow supported parse.
 
     Supported shapes: a single root clause, a subject-NP determiner from the
-    table, one `neg` on the root predicate or recognized `if`-antecedent,
-    and an `if`-marked `advcl` antecedent.
+    table, at most one `neg` on each of the root predicate and recognized
+    `if`-antecedent, and an `if`-marked `advcl` antecedent.
     Unknown subject determiners, malformed heads, multiple quantifier scopes,
     and `unless` return UNSUPPORTED.
     """
@@ -196,32 +196,34 @@ def target_polarity(tokens, target_i):
         signs.append(sign)
         operators.append(f"quantifier:{q.lemma}:{role}")
 
-    # Support one local negation in either the root clause or the recognized
-    # if-antecedent. A negation in one clause must not leak into the other.
+    # Support at most one local negation per recognized clause predicate. A
+    # negation in one clause must not leak into the other.
     negs = [t for t in tokens if t.dep == "neg"]
-    if len(negs) > 1:
+    neg_heads = [neg.head for neg in negs]
+    max_negations = 2 if conds else 1
+    if len(negs) > max_negations or len(set(neg_heads)) != len(neg_heads):
         return ScopeResult(Polarity.UNSUPPORTED, ("not",), "multiple_negation_tokens")
     if negs:
-        neg = negs[0]
-        if neg.head == root.i:
-            subject_ids = {t.i for t in tokens if t.dep in {"nsubj", "nsubjpass"} and t.head == root.i}
-            subject_scope = set().union(*(_descendants(i, children) for i in subject_ids)) if subject_ids else set()
-            in_negation_scope = (target_i in _descendants(root.i, children)
-                                 and target_i not in subject_scope
-                                 and not target_in_if_antecedent)
-        elif conds and neg.head == conds[0].head:
-            antecedent_root = by_id[conds[0].head]
-            antecedent_subjects = {t.i for t in tokens
-                                   if t.dep in {"nsubj", "nsubjpass"} and t.head == antecedent_root.i}
-            antecedent_subject_scope = (set().union(*(_descendants(i, children) for i in antecedent_subjects))
-                                        if antecedent_subjects else set())
-            in_negation_scope = (target_in_if_antecedent
-                                 and target_i not in antecedent_subject_scope)
-        else:
-            return ScopeResult(Polarity.UNSUPPORTED, ("not",), "unrecognized_negation_head")
-        if in_negation_scope and target.i != neg.i:
-            signs.append(Polarity.DOWN)
-            operators.append("negation")
+        for neg in negs:
+            if neg.head == root.i:
+                subject_ids = {t.i for t in tokens if t.dep in {"nsubj", "nsubjpass"} and t.head == root.i}
+                subject_scope = set().union(*(_descendants(i, children) for i in subject_ids)) if subject_ids else set()
+                in_negation_scope = (target_i in _descendants(root.i, children)
+                                     and target_i not in subject_scope
+                                     and not target_in_if_antecedent)
+            elif conds and neg.head == conds[0].head:
+                antecedent_root = by_id[conds[0].head]
+                antecedent_subjects = {t.i for t in tokens
+                                       if t.dep in {"nsubj", "nsubjpass"} and t.head == antecedent_root.i}
+                antecedent_subject_scope = (set().union(*(_descendants(i, children) for i in antecedent_subjects))
+                                            if antecedent_subjects else set())
+                in_negation_scope = (target_in_if_antecedent
+                                     and target_i not in antecedent_subject_scope)
+            else:
+                return ScopeResult(Polarity.UNSUPPORTED, ("not",), "unrecognized_negation_head")
+            if in_negation_scope and target.i != neg.i:
+                signs.append(Polarity.DOWN)
+                operators.append("negation")
 
     if not signs:
         return ScopeResult(Polarity.UP, (), "default_positive_scope_in_supported_single_clause")

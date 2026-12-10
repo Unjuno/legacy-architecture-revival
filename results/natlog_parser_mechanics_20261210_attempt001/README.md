@@ -18,7 +18,7 @@ The project uses one-cost token substitutions/insertions/deletions and zero-cost
 
 ## Environment and access boundary
 
-Python 3.12.14; Linux x86_64; 5 CPUs visible and in affinity. `environment.json` records one subprocess wall time; isolated RSS was not measured. No packages were installed. No parser/model weights, lexical database, benchmark payload, or external model were accessed. Verify from repository root with `sha256sum -c results/natlog_parser_mechanics_20261210_attempt001/SHA256SUMS`, or from this result directory with `sha256sum -c SHA256SUMS`. See `audit.json` for current fixture/composition output and limitations; `counterexample_before_fix.json` preserves the matrix-negation scope leak; `if_antecedent_negation_coverage_before_extension.json` preserves the earlier unsupported-coverage state.
+Python 3.12.14; Linux x86_64; 5 CPUs visible and in affinity. `environment.json` records one subprocess wall time; isolated RSS was not measured. No packages were installed. No parser/model weights, lexical database, benchmark payload, or external model were accessed. Verify from repository root with `sha256sum -c results/natlog_parser_mechanics_20261210_attempt001/SHA256SUMS`, or from this result directory with `sha256sum -c SHA256SUMS`. See `audit.json` for fixture/composition output and limitations; `counterexample_before_fix.json` preserves the matrix-negation scope leak; `if_antecedent_negation_coverage_before_extension.json` preserves the earlier unsupported-coverage state. `dependency_scope_at_archive.py` and `audit_dependency_alignment_at_archive.py` snapshot the code from commit `e946965`, so this historical result remains verifiable after subsequent implementation changes.
 
 ## Next gate
 

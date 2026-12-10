@@ -1,0 +1,1101 @@
+{
+  "amendment": "research/NATLOG_PARSER_SYNTHETIC_VALIDATION_AMENDMENT_001_20261210.md",
+  "case_count": 11,
+  "cases": [
+    {
+      "case_id": "S1",
+      "dep_match": true,
+      "dependency_tree": [
+        {
+          "dep": "det",
+          "head": 1,
+          "i": 0,
+          "lemma": "a",
+          "pos": "DET",
+          "text": "A"
+        },
+        {
+          "dep": "nsubj",
+          "head": 2,
+          "i": 1,
+          "lemma": "dog",
+          "pos": "NOUN",
+          "text": "dog"
+        },
+        {
+          "dep": "ROOT",
+          "head": null,
+          "i": 2,
+          "lemma": "bark",
+          "pos": "VERB",
+          "text": "barks"
+        },
+        {
+          "dep": "advmod",
+          "head": 2,
+          "i": 3,
+          "lemma": "loudly",
+          "pos": "ADV",
+          "text": "loudly"
+        },
+        {
+          "dep": "punct",
+          "head": 2,
+          "i": 4,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "text": "."
+        }
+      ],
+      "expected": {
+        "dep": "advmod",
+        "polarity": "up",
+        "pos": "ADV"
+      },
+      "matches_all_registered_fields": true,
+      "observed": {
+        "dep": "advmod",
+        "operators": [
+          "quantifier:a:subject"
+        ],
+        "polarity": "up",
+        "pos": "ADV",
+        "reason": "composed_supported_operators"
+      },
+      "polarity_match": true,
+      "pos_match": true,
+      "sentence": "A dog barks loudly.",
+      "target_count": 1,
+      "target_surface": "loudly"
+    },
+    {
+      "case_id": "S2",
+      "dep_match": true,
+      "dependency_tree": [
+        {
+          "dep": "det",
+          "head": 1,
+          "i": 0,
+          "lemma": "a",
+          "pos": "DET",
+          "text": "A"
+        },
+        {
+          "dep": "nsubj",
+          "head": 4,
+          "i": 1,
+          "lemma": "dog",
+          "pos": "NOUN",
+          "text": "dog"
+        },
+        {
+          "dep": "aux",
+          "head": 4,
+          "i": 2,
+          "lemma": "do",
+          "pos": "AUX",
+          "text": "does"
+        },
+        {
+          "dep": "neg",
+          "head": 4,
+          "i": 3,
+          "lemma": "not",
+          "pos": "PART",
+          "text": "not"
+        },
+        {
+          "dep": "ROOT",
+          "head": null,
+          "i": 4,
+          "lemma": "bark",
+          "pos": "VERB",
+          "text": "bark"
+        },
+        {
+          "dep": "advmod",
+          "head": 4,
+          "i": 5,
+          "lemma": "loudly",
+          "pos": "ADV",
+          "text": "loudly"
+        },
+        {
+          "dep": "punct",
+          "head": 4,
+          "i": 6,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "text": "."
+        }
+      ],
+      "expected": {
+        "dep": "advmod",
+        "polarity": "down",
+        "pos": "ADV"
+      },
+      "matches_all_registered_fields": true,
+      "observed": {
+        "dep": "advmod",
+        "operators": [
+          "quantifier:a:subject",
+          "negation"
+        ],
+        "polarity": "down",
+        "pos": "ADV",
+        "reason": "composed_supported_operators"
+      },
+      "polarity_match": true,
+      "pos_match": true,
+      "sentence": "A dog does not bark loudly.",
+      "target_count": 1,
+      "target_surface": "loudly"
+    },
+    {
+      "case_id": "S3",
+      "dep_match": true,
+      "dependency_tree": [
+        {
+          "dep": "mark",
+          "head": 2,
+          "i": 0,
+          "lemma": "if",
+          "pos": "SCONJ",
+          "text": "If"
+        },
+        {
+          "dep": "nsubj",
+          "head": 2,
+          "i": 1,
+          "lemma": "stock",
+          "pos": "NOUN",
+          "text": "stocks"
+        },
+        {
+          "dep": "advcl",
+          "head": 6,
+          "i": 2,
+          "lemma": "rise",
+          "pos": "VERB",
+          "text": "rise"
+        },
+        {
+          "dep": "punct",
+          "head": 6,
+          "i": 3,
+          "lemma": ",",
+          "pos": "PUNCT",
+          "text": ","
+        },
+        {
+          "dep": "det",
+          "head": 5,
+          "i": 4,
+          "lemma": "a",
+          "pos": "DET",
+          "text": "a"
+        },
+        {
+          "dep": "nsubj",
+          "head": 6,
+          "i": 5,
+          "lemma": "dog",
+          "pos": "NOUN",
+          "text": "dog"
+        },
+        {
+          "dep": "ROOT",
+          "head": null,
+          "i": 6,
+          "lemma": "bark",
+          "pos": "VERB",
+          "text": "barks"
+        },
+        {
+          "dep": "punct",
+          "head": 6,
+          "i": 7,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "text": "."
+        }
+      ],
+      "expected": {
+        "dep": "advcl",
+        "polarity": "down",
+        "pos": "VERB"
+      },
+      "matches_all_registered_fields": true,
+      "observed": {
+        "dep": "advcl",
+        "operators": [
+          "if.antecedent",
+          "quantifier:a:subject"
+        ],
+        "polarity": "down",
+        "pos": "VERB",
+        "reason": "composed_supported_operators"
+      },
+      "polarity_match": true,
+      "pos_match": true,
+      "sentence": "If stocks rise, a dog barks.",
+      "target_count": 1,
+      "target_surface": "rise"
+    },
+    {
+      "case_id": "S4",
+      "dep_match": true,
+      "dependency_tree": [
+        {
+          "dep": "mark",
+          "head": 4,
+          "i": 0,
+          "lemma": "if",
+          "pos": "SCONJ",
+          "text": "If"
+        },
+        {
+          "dep": "nsubj",
+          "head": 4,
+          "i": 1,
+          "lemma": "stock",
+          "pos": "NOUN",
+          "text": "stocks"
+        },
+        {
+          "dep": "aux",
+          "head": 4,
+          "i": 2,
+          "lemma": "do",
+          "pos": "AUX",
+          "text": "do"
+        },
+        {
+          "dep": "neg",
+          "head": 4,
+          "i": 3,
+          "lemma": "not",
+          "pos": "PART",
+          "text": "not"
+        },
+        {
+          "dep": "advcl",
+          "head": 8,
+          "i": 4,
+          "lemma": "rise",
+          "pos": "VERB",
+          "text": "rise"
+        },
+        {
+          "dep": "punct",
+          "head": 8,
+          "i": 5,
+          "lemma": ",",
+          "pos": "PUNCT",
+          "text": ","
+        },
+        {
+          "dep": "det",
+          "head": 7,
+          "i": 6,
+          "lemma": "a",
+          "pos": "DET",
+          "text": "a"
+        },
+        {
+          "dep": "nsubj",
+          "head": 8,
+          "i": 7,
+          "lemma": "dog",
+          "pos": "NOUN",
+          "text": "dog"
+        },
+        {
+          "dep": "ROOT",
+          "head": null,
+          "i": 8,
+          "lemma": "bark",
+          "pos": "VERB",
+          "text": "barks"
+        },
+        {
+          "dep": "punct",
+          "head": 8,
+          "i": 9,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "text": "."
+        }
+      ],
+      "expected": {
+        "dep": "advcl",
+        "polarity": "up",
+        "pos": "VERB"
+      },
+      "matches_all_registered_fields": true,
+      "observed": {
+        "dep": "advcl",
+        "operators": [
+          "if.antecedent",
+          "quantifier:a:subject",
+          "negation"
+        ],
+        "polarity": "up",
+        "pos": "VERB",
+        "reason": "composed_supported_operators"
+      },
+      "polarity_match": true,
+      "pos_match": true,
+      "sentence": "If stocks do not rise, a dog barks.",
+      "target_count": 1,
+      "target_surface": "rise"
+    },
+    {
+      "case_id": "S5",
+      "dep_match": true,
+      "dependency_tree": [
+        {
+          "dep": "mark",
+          "head": 2,
+          "i": 0,
+          "lemma": "if",
+          "pos": "SCONJ",
+          "text": "If"
+        },
+        {
+          "dep": "nsubj",
+          "head": 2,
+          "i": 1,
+          "lemma": "stock",
+          "pos": "NOUN",
+          "text": "stocks"
+        },
+        {
+          "dep": "advcl",
+          "head": 8,
+          "i": 2,
+          "lemma": "rise",
+          "pos": "VERB",
+          "text": "rise"
+        },
+        {
+          "dep": "punct",
+          "head": 8,
+          "i": 3,
+          "lemma": ",",
+          "pos": "PUNCT",
+          "text": ","
+        },
+        {
+          "dep": "det",
+          "head": 5,
+          "i": 4,
+          "lemma": "a",
+          "pos": "DET",
+          "text": "a"
+        },
+        {
+          "dep": "nsubj",
+          "head": 8,
+          "i": 5,
+          "lemma": "dog",
+          "pos": "NOUN",
+          "text": "dog"
+        },
+        {
+          "dep": "aux",
+          "head": 8,
+          "i": 6,
+          "lemma": "do",
+          "pos": "AUX",
+          "text": "does"
+        },
+        {
+          "dep": "neg",
+          "head": 8,
+          "i": 7,
+          "lemma": "not",
+          "pos": "PART",
+          "text": "not"
+        },
+        {
+          "dep": "ROOT",
+          "head": null,
+          "i": 8,
+          "lemma": "bark",
+          "pos": "VERB",
+          "text": "bark"
+        },
+        {
+          "dep": "punct",
+          "head": 8,
+          "i": 9,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "text": "."
+        }
+      ],
+      "expected": {
+        "dep": "advcl",
+        "polarity": "down",
+        "pos": "VERB"
+      },
+      "matches_all_registered_fields": true,
+      "observed": {
+        "dep": "advcl",
+        "operators": [
+          "if.antecedent",
+          "quantifier:a:subject"
+        ],
+        "polarity": "down",
+        "pos": "VERB",
+        "reason": "composed_supported_operators"
+      },
+      "polarity_match": true,
+      "pos_match": true,
+      "sentence": "If stocks rise, a dog does not bark.",
+      "target_count": 1,
+      "target_surface": "rise"
+    },
+    {
+      "case_id": "S6",
+      "dep_match": true,
+      "dependency_tree": [
+        {
+          "dep": "mark",
+          "head": 4,
+          "i": 0,
+          "lemma": "if",
+          "pos": "SCONJ",
+          "text": "If"
+        },
+        {
+          "dep": "nsubj",
+          "head": 4,
+          "i": 1,
+          "lemma": "stock",
+          "pos": "NOUN",
+          "text": "stocks"
+        },
+        {
+          "dep": "aux",
+          "head": 4,
+          "i": 2,
+          "lemma": "do",
+          "pos": "AUX",
+          "text": "do"
+        },
+        {
+          "dep": "neg",
+          "head": 4,
+          "i": 3,
+          "lemma": "not",
+          "pos": "PART",
+          "text": "not"
+        },
+        {
+          "dep": "advcl",
+          "head": 8,
+          "i": 4,
+          "lemma": "rise",
+          "pos": "VERB",
+          "text": "rise"
+        },
+        {
+          "dep": "punct",
+          "head": 8,
+          "i": 5,
+          "lemma": ",",
+          "pos": "PUNCT",
+          "text": ","
+        },
+        {
+          "dep": "det",
+          "head": 7,
+          "i": 6,
+          "lemma": "a",
+          "pos": "DET",
+          "text": "a"
+        },
+        {
+          "dep": "nsubj",
+          "head": 8,
+          "i": 7,
+          "lemma": "dog",
+          "pos": "NOUN",
+          "text": "dog"
+        },
+        {
+          "dep": "ROOT",
+          "head": null,
+          "i": 8,
+          "lemma": "bark",
+          "pos": "VERB",
+          "text": "barks"
+        },
+        {
+          "dep": "punct",
+          "head": 8,
+          "i": 9,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "text": "."
+        }
+      ],
+      "expected": {
+        "dep": "nsubj",
+        "polarity": "down",
+        "pos": "NOUN"
+      },
+      "matches_all_registered_fields": true,
+      "observed": {
+        "dep": "nsubj",
+        "operators": [
+          "if.antecedent",
+          "quantifier:a:subject"
+        ],
+        "polarity": "down",
+        "pos": "NOUN",
+        "reason": "composed_supported_operators"
+      },
+      "polarity_match": true,
+      "pos_match": true,
+      "sentence": "If stocks do not rise, a dog barks.",
+      "target_count": 1,
+      "target_surface": "stocks"
+    },
+    {
+      "case_id": "S7",
+      "dep_match": true,
+      "dependency_tree": [
+        {
+          "dep": "mark",
+          "head": 4,
+          "i": 0,
+          "lemma": "if",
+          "pos": "SCONJ",
+          "text": "If"
+        },
+        {
+          "dep": "nsubj",
+          "head": 4,
+          "i": 1,
+          "lemma": "stock",
+          "pos": "NOUN",
+          "text": "stocks"
+        },
+        {
+          "dep": "aux",
+          "head": 4,
+          "i": 2,
+          "lemma": "do",
+          "pos": "AUX",
+          "text": "do"
+        },
+        {
+          "dep": "neg",
+          "head": 4,
+          "i": 3,
+          "lemma": "not",
+          "pos": "PART",
+          "text": "not"
+        },
+        {
+          "dep": "advcl",
+          "head": 8,
+          "i": 4,
+          "lemma": "rise",
+          "pos": "VERB",
+          "text": "rise"
+        },
+        {
+          "dep": "punct",
+          "head": 8,
+          "i": 5,
+          "lemma": ",",
+          "pos": "PUNCT",
+          "text": ","
+        },
+        {
+          "dep": "det",
+          "head": 7,
+          "i": 6,
+          "lemma": "a",
+          "pos": "DET",
+          "text": "a"
+        },
+        {
+          "dep": "nsubj",
+          "head": 8,
+          "i": 7,
+          "lemma": "dog",
+          "pos": "NOUN",
+          "text": "dog"
+        },
+        {
+          "dep": "ROOT",
+          "head": null,
+          "i": 8,
+          "lemma": "bark",
+          "pos": "VERB",
+          "text": "barks"
+        },
+        {
+          "dep": "punct",
+          "head": 8,
+          "i": 9,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "text": "."
+        }
+      ],
+      "expected": {
+        "dep": "ROOT",
+        "polarity": "up",
+        "pos": "VERB"
+      },
+      "matches_all_registered_fields": true,
+      "observed": {
+        "dep": "ROOT",
+        "operators": [
+          "quantifier:a:subject"
+        ],
+        "polarity": "up",
+        "pos": "VERB",
+        "reason": "composed_supported_operators"
+      },
+      "polarity_match": true,
+      "pos_match": true,
+      "sentence": "If stocks do not rise, a dog barks.",
+      "target_count": 1,
+      "target_surface": "barks"
+    },
+    {
+      "case_id": "S8",
+      "dep_match": true,
+      "dependency_tree": [
+        {
+          "dep": "mark",
+          "head": 4,
+          "i": 0,
+          "lemma": "if",
+          "pos": "SCONJ",
+          "text": "If"
+        },
+        {
+          "dep": "nsubj",
+          "head": 4,
+          "i": 1,
+          "lemma": "stock",
+          "pos": "NOUN",
+          "text": "stocks"
+        },
+        {
+          "dep": "aux",
+          "head": 4,
+          "i": 2,
+          "lemma": "do",
+          "pos": "AUX",
+          "text": "do"
+        },
+        {
+          "dep": "neg",
+          "head": 4,
+          "i": 3,
+          "lemma": "not",
+          "pos": "PART",
+          "text": "not"
+        },
+        {
+          "dep": "advcl",
+          "head": 10,
+          "i": 4,
+          "lemma": "rise",
+          "pos": "VERB",
+          "text": "rise"
+        },
+        {
+          "dep": "punct",
+          "head": 10,
+          "i": 5,
+          "lemma": ",",
+          "pos": "PUNCT",
+          "text": ","
+        },
+        {
+          "dep": "det",
+          "head": 7,
+          "i": 6,
+          "lemma": "a",
+          "pos": "DET",
+          "text": "a"
+        },
+        {
+          "dep": "nsubj",
+          "head": 10,
+          "i": 7,
+          "lemma": "dog",
+          "pos": "NOUN",
+          "text": "dog"
+        },
+        {
+          "dep": "aux",
+          "head": 10,
+          "i": 8,
+          "lemma": "do",
+          "pos": "AUX",
+          "text": "does"
+        },
+        {
+          "dep": "neg",
+          "head": 10,
+          "i": 9,
+          "lemma": "not",
+          "pos": "PART",
+          "text": "not"
+        },
+        {
+          "dep": "ROOT",
+          "head": null,
+          "i": 10,
+          "lemma": "bark",
+          "pos": "VERB",
+          "text": "bark"
+        },
+        {
+          "dep": "punct",
+          "head": 10,
+          "i": 11,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "text": "."
+        }
+      ],
+      "expected": {
+        "dep": "advcl",
+        "polarity": "up",
+        "pos": "VERB"
+      },
+      "matches_all_registered_fields": true,
+      "observed": {
+        "dep": "advcl",
+        "operators": [
+          "if.antecedent",
+          "quantifier:a:subject",
+          "negation"
+        ],
+        "polarity": "up",
+        "pos": "VERB",
+        "reason": "composed_supported_operators"
+      },
+      "polarity_match": true,
+      "pos_match": true,
+      "sentence": "If stocks do not rise, a dog does not bark.",
+      "target_count": 1,
+      "target_surface": "rise"
+    },
+    {
+      "case_id": "S9",
+      "dep_match": true,
+      "dependency_tree": [
+        {
+          "dep": "mark",
+          "head": 4,
+          "i": 0,
+          "lemma": "if",
+          "pos": "SCONJ",
+          "text": "If"
+        },
+        {
+          "dep": "nsubj",
+          "head": 4,
+          "i": 1,
+          "lemma": "stock",
+          "pos": "NOUN",
+          "text": "stocks"
+        },
+        {
+          "dep": "aux",
+          "head": 4,
+          "i": 2,
+          "lemma": "do",
+          "pos": "AUX",
+          "text": "do"
+        },
+        {
+          "dep": "neg",
+          "head": 4,
+          "i": 3,
+          "lemma": "not",
+          "pos": "PART",
+          "text": "not"
+        },
+        {
+          "dep": "advcl",
+          "head": 10,
+          "i": 4,
+          "lemma": "rise",
+          "pos": "VERB",
+          "text": "rise"
+        },
+        {
+          "dep": "punct",
+          "head": 10,
+          "i": 5,
+          "lemma": ",",
+          "pos": "PUNCT",
+          "text": ","
+        },
+        {
+          "dep": "det",
+          "head": 7,
+          "i": 6,
+          "lemma": "a",
+          "pos": "DET",
+          "text": "a"
+        },
+        {
+          "dep": "nsubj",
+          "head": 10,
+          "i": 7,
+          "lemma": "dog",
+          "pos": "NOUN",
+          "text": "dog"
+        },
+        {
+          "dep": "aux",
+          "head": 10,
+          "i": 8,
+          "lemma": "do",
+          "pos": "AUX",
+          "text": "does"
+        },
+        {
+          "dep": "neg",
+          "head": 10,
+          "i": 9,
+          "lemma": "not",
+          "pos": "PART",
+          "text": "not"
+        },
+        {
+          "dep": "ROOT",
+          "head": null,
+          "i": 10,
+          "lemma": "bark",
+          "pos": "VERB",
+          "text": "bark"
+        },
+        {
+          "dep": "punct",
+          "head": 10,
+          "i": 11,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "text": "."
+        }
+      ],
+      "expected": {
+        "dep": "ROOT",
+        "polarity": "down",
+        "pos": "VERB"
+      },
+      "matches_all_registered_fields": true,
+      "observed": {
+        "dep": "ROOT",
+        "operators": [
+          "quantifier:a:subject",
+          "negation"
+        ],
+        "polarity": "down",
+        "pos": "VERB",
+        "reason": "composed_supported_operators"
+      },
+      "polarity_match": true,
+      "pos_match": true,
+      "sentence": "If stocks do not rise, a dog does not bark.",
+      "target_count": 1,
+      "target_surface": "bark"
+    },
+    {
+      "case_id": "S10",
+      "dep_match": true,
+      "dependency_tree": [
+        {
+          "dep": "mark",
+          "head": 3,
+          "i": 0,
+          "lemma": "if",
+          "pos": "SCONJ",
+          "text": "If"
+        },
+        {
+          "dep": "det",
+          "head": 2,
+          "i": 1,
+          "lemma": "every",
+          "pos": "DET",
+          "text": "every"
+        },
+        {
+          "dep": "nsubj",
+          "head": 3,
+          "i": 2,
+          "lemma": "stock",
+          "pos": "NOUN",
+          "text": "stock"
+        },
+        {
+          "dep": "advcl",
+          "head": 7,
+          "i": 3,
+          "lemma": "rise",
+          "pos": "VERB",
+          "text": "rises"
+        },
+        {
+          "dep": "punct",
+          "head": 7,
+          "i": 4,
+          "lemma": ",",
+          "pos": "PUNCT",
+          "text": ","
+        },
+        {
+          "dep": "det",
+          "head": 6,
+          "i": 5,
+          "lemma": "a",
+          "pos": "DET",
+          "text": "a"
+        },
+        {
+          "dep": "nsubj",
+          "head": 7,
+          "i": 6,
+          "lemma": "dog",
+          "pos": "NOUN",
+          "text": "dog"
+        },
+        {
+          "dep": "ROOT",
+          "head": null,
+          "i": 7,
+          "lemma": "bark",
+          "pos": "VERB",
+          "text": "barks"
+        },
+        {
+          "dep": "punct",
+          "head": 7,
+          "i": 8,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "text": "."
+        }
+      ],
+      "expected": {
+        "dep": "nsubj",
+        "polarity": "up",
+        "pos": "NOUN"
+      },
+      "matches_all_registered_fields": true,
+      "observed": {
+        "dep": "nsubj",
+        "operators": [
+          "if.antecedent",
+          "quantifier:every:subject",
+          "quantifier:a:subject"
+        ],
+        "polarity": "up",
+        "pos": "NOUN",
+        "reason": "composed_supported_operators"
+      },
+      "polarity_match": true,
+      "pos_match": true,
+      "sentence": "If every stock rises, a dog barks.",
+      "target_count": 1,
+      "target_surface": "stock"
+    },
+    {
+      "case_id": "S11",
+      "dep_match": false,
+      "dependency_tree": [
+        {
+          "dep": "nsubj",
+          "head": 1,
+          "i": 0,
+          "lemma": "dog",
+          "pos": "NOUN",
+          "text": "Dogs"
+        },
+        {
+          "dep": "ROOT",
+          "head": null,
+          "i": 1,
+          "lemma": "chase",
+          "pos": "VERB",
+          "text": "chase"
+        },
+        {
+          "dep": "det",
+          "head": 3,
+          "i": 2,
+          "lemma": "some",
+          "pos": "DET",
+          "text": "some"
+        },
+        {
+          "dep": "dobj",
+          "head": 1,
+          "i": 3,
+          "lemma": "cat",
+          "pos": "NOUN",
+          "text": "cats"
+        },
+        {
+          "dep": "punct",
+          "head": 1,
+          "i": 4,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "text": "."
+        }
+      ],
+      "expected": {
+        "dep": "obj",
+        "polarity": "unsupported",
+        "pos": "NOUN"
+      },
+      "matches_all_registered_fields": false,
+      "observed": {
+        "dep": "dobj",
+        "operators": [
+          "some"
+        ],
+        "polarity": "unsupported",
+        "pos": "NOUN",
+        "reason": "quantifier_dependency_shape_not_implemented"
+      },
+      "polarity_match": true,
+      "pos_match": true,
+      "sentence": "Dogs chase some cats.",
+      "target_count": 1,
+      "target_surface": "cats"
+    }
+  ],
+  "experiment_type": "predeclared_exploratory_synthetic_parser_adapter_compatibility",
+  "limitations": [
+    "all cases are authored synthetic sentences and are not sampled from a corpus",
+    "no independent linguistic annotator or phrase-structure parser was used",
+    "this checks only parser output compatibility with a narrow hand-built polarity adapter",
+    "no FraCaS, WHiC, WordNet database, external model API, or paid resource was accessed",
+    "this is not a full NatLog route, corpus accuracy, H1, H2, H3, or historical-cause result"
+  ],
+  "matched_count": 10,
+  "model_version": "3.8.0",
+  "parser": "spaCy en_core_web_sm",
+  "plan": "research/NATLOG_PARSER_SYNTHETIC_VALIDATION_PLAN_20261210.md",
+  "spacy_version": "3.8.0",
+  "status": "FAIL"
+}
