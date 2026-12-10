@@ -308,6 +308,24 @@
     {
       "actual": "unsupported",
       "expected": "unsupported",
+      "fixture": "never_operator_rejected",
+      "operators": [
+        "never"
+      ],
+      "reason": "operator_scope_not_implemented"
+    },
+    {
+      "actual": "unsupported",
+      "expected": "unsupported",
+      "fixture": "only_operator_rejected",
+      "operators": [
+        "only"
+      ],
+      "reason": "operator_scope_not_implemented"
+    },
+    {
+      "actual": "unsupported",
+      "expected": "unsupported",
       "fixture": "misattached_if_rejected",
       "operators": [
         "if"
@@ -351,6 +369,6 @@
       "reason": "operator_scope_not_implemented"
     }
   ],
-  "scope_fixtures": 24,
+  "scope_fixtures": 26,
   "status": "PASS_FAIL_CLOSED_SCOPE_FIXTURES"
 }

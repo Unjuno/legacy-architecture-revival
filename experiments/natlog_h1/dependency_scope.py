@@ -109,7 +109,10 @@ def target_polarity(tokens, target_i):
     # Only directly marked conditional antecedents are supported.
     if any(t.lemma == "unless" for t in tokens):
         return ScopeResult(Polarity.UNSUPPORTED, ("unless",), "unless_scope_not_implemented")
-    unsupported_markers = [t.lemma for t in tokens if t.lemma in {"without", "except", "lack", "fail", "prohibit", "fewer", "less"}]
+    unsupported_markers = [t.lemma for t in tokens if t.lemma in {
+        "without", "except", "lack", "fail", "prohibit", "fewer", "less",
+        "only", "never", "neither", "nor", "hardly", "scarcely", "barely",
+    }]
     if unsupported_markers:
         return ScopeResult(Polarity.UNSUPPORTED, tuple(unsupported_markers), "operator_scope_not_implemented")
     malformed_neg = [t for t in tokens if t.lemma == "not" and t.dep != "neg"]

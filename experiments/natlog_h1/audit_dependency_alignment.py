@@ -130,6 +130,16 @@ FIXTURES = {
         dep(1, "not", "not", "PART", "advmod", 2),
         dep(2, "bark", "bark", "VERB", "ROOT", None),
     ], 0, Polarity.UNSUPPORTED),
+    "never_operator_rejected": ([
+        dep(0, "dogs", "dog", "NOUN", "nsubj", 2),
+        dep(1, "never", "never", "ADV", "advmod", 2),
+        dep(2, "bark", "bark", "VERB", "ROOT", None),
+    ], 0, Polarity.UNSUPPORTED),
+    "only_operator_rejected": ([
+        dep(0, "only", "only", "ADV", "advmod", 2),
+        dep(1, "dogs", "dog", "NOUN", "nsubj", 2),
+        dep(2, "bark", "bark", "VERB", "ROOT", None),
+    ], 1, Polarity.UNSUPPORTED),
     "misattached_if_rejected": ([
         dep(0, "dogs", "dog", "NOUN", "nsubj", 1),
         dep(1, "bark", "bark", "VERB", "ROOT", None),
