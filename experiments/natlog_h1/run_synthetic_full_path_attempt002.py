@@ -62,12 +62,14 @@ def _convert_doc(doc):
             pos=token.pos_,
             dep=internal_dep,
             head=None if raw_dep == "ROOT" else token.head.i,
+            tag=token.tag_,
         ))
         raw_tokens.append({
             "i": token.i,
             "text": token.text,
             "lemma": token.lemma_.lower(),
             "pos": token.pos_,
+            "tag": token.tag_,
             "raw_dep": raw_dep,
             "adapter_dep": internal_dep,
             "head": None if raw_dep == "ROOT" else token.head.i,

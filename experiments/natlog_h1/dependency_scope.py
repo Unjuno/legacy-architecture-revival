@@ -24,6 +24,7 @@ class DepToken:
     pos: str
     dep: str
     head: int | None
+    tag: str | None = None
 
 
 @dataclass(frozen=True)
@@ -144,7 +145,7 @@ def target_polarity(tokens, target_i):
     signs, operators = [], []
 
     # Superlative adjectives are explicitly nonmonotone in the primary paper.
-    for adj in (t for t in tokens if t.pos == "JJS"):
+    for adj in (t for t in tokens if t.tag == "JJS" or t.pos == "JJS"):
         nominal = by_id.get(adj.head)
         if nominal is not None and target_i in _descendants(nominal.i, children):
             signs.append(Polarity.NONMONOTONE)

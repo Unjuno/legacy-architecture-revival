@@ -13,6 +13,7 @@ EXPECTED = {
     "X1": ("UNSUPPORTED_ALIGNMENT_SHAPE", None, None, None),
     "M1": ("UNSUPPORTED_POLARITY", None, None, None),
     "N1": ("UNSUPPORTED_POLARITY", None, None, None),
+    "D2": ("UNSUPPORTED_POLARITY", None, None, None),
     "L1": ("UNSUPPORTED_LEXICAL_RELATION", None, None, None),
 }
 
@@ -45,6 +46,12 @@ def verify(path: Path) -> dict:
                     errors.append(f"{case_id}:expected_single_insert_or_delete:{ops}")
                 if case_id == "M1" and len(nonkeep) != 2:
                     errors.append(f"{case_id}:expected_two_nonkeep_edits:{ops}")
+            if case_id == "N1":
+                tags = [t.get("tag") for t in row.get("premise_tree", []) if t.get("text", "").lower() == "tallest"]
+                if row.get("polarity") != "nonmonotone" or tags != ["JJS"]:
+                    errors.append(f"N1:superlative_tag_scope_mismatch:{tags}:{row.get('polarity')}")
+            if case_id == "D2" and "The" not in {t.get("text") for t in row.get("premise_tree", [])}:
+                errors.append("D2:missing_ordinary_determiner")
             if case_id == "L1" and row.get("lexical_relation") != "no_hypernym_relation":
                 errors.append(f"L1:expected_no_hypernym:{row.get('lexical_relation')}")
     return {"status": "PASS_FAIL_CLOSED_MECHANICS_ONLY" if not errors else "FAIL", "cases": len(rows),
