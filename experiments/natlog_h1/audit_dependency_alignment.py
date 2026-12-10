@@ -1,14 +1,37 @@
 """Run data-free dependency-scope and token-alignment mechanics fixtures."""
 
 from dataclasses import asdict
+from itertools import product
 import json
 
-from .dependency_scope import DepToken, Polarity, target_polarity
+from .dependency_scope import DepToken, Polarity, compose_polarities, target_polarity
 from .token_alignment import align
 
 
 def dep(i, text, lemma, pos, rel, head):
     return DepToken(i, text, lemma, pos, rel, head)
+
+
+def audit_polarity_composition(max_length=6):
+    """Exhaustively compare signed Boolean-function composition to parity."""
+    rows = []
+    alphabet = (Polarity.UP, Polarity.DOWN)
+    for length in range(max_length + 1):
+        for signs in product(alphabet, repeat=length):
+            # Independent order-theoretic oracle: strictly monotone maps are
+            # identity; strictly antitone maps are Boolean complement.
+            image_false, image_true = False, True
+            for sign in signs:
+                if sign == Polarity.DOWN:
+                    image_false, image_true = not image_false, not image_true
+            observed = Polarity.UP if image_false < image_true else Polarity.DOWN
+            expected = Polarity.UP if sum(s == Polarity.DOWN for s in signs) % 2 == 0 else Polarity.DOWN
+            actual = compose_polarities(signs)
+            assert observed == expected == actual, (signs, observed, expected, actual)
+            rows.append({"input_signs": [s.value for s in signs], "oracle": observed.value,
+                         "adapter": actual.value, "matches": True})
+    return {"status": "PASS_BOOLEAN_FUNCTION_COMPOSITION", "max_chain_length": max_length,
+            "chains_checked": len(rows), "rows": rows}
 
 
 FIXTURES = {
@@ -123,6 +146,15 @@ FIXTURES = {
         dep(5, "often", "often", "ADV", "advmod", 6),
         dep(6, "win", "win", "VERB", "ROOT", None),
     ], 5, Polarity.UP),
+    "matrix_negation_does_not_scope_if_antecedent": ([
+        dep(0, "if", "if", "SCONJ", "mark", 2),
+        dep(1, "stocks", "stock", "NOUN", "nsubj", 3),
+        dep(2, "rise", "rise", "VERB", "advcl", 6),
+        dep(3, "dogs", "dog", "NOUN", "nsubj", 6),
+        dep(4, "did", "do", "AUX", "aux", 6),
+        dep(5, "not", "not", "PART", "neg", 6),
+        dep(6, "bark", "bark", "VERB", "ROOT", None),
+    ], 2, Polarity.DOWN),
     "when_clause_rejected": ([
         dep(0, "when", "when", "SCONJ", "mark", 3),
         dep(1, "stocks", "stock", "NOUN", "nsubj", 3),
@@ -181,6 +213,7 @@ FIXTURES = {
 
 
 def audit():
+    composition = audit_polarity_composition()
     scope_rows = []
     for name, (tokens, target_i, expected) in FIXTURES.items():
         actual = target_polarity(tokens, target_i)
@@ -208,6 +241,7 @@ def audit():
         "status": "PASS_FAIL_CLOSED_SCOPE_FIXTURES_WITH_PROJECT_FEW_SIGNATURE",
         "scope_fixtures": len(scope_rows),
         "alignment_fixtures": len(align_rows),
+        "polarity_composition": composition,
         "scope": scope_rows,
         "alignment": align_rows,
         "limitations": [

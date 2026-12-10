@@ -148,11 +148,13 @@ def target_polarity(tokens, target_i):
         if nominal is not None and target_i in _descendants(nominal.i, children):
             signs.append(Polarity.NONMONOTONE)
             operators.append(f"superlative:{adj.lemma}")
+    target_in_if_antecedent = False
     if conds:
         cond_head = by_id[conds[0].head] if conds[0].head in by_id else None
         if cond_head is None or cond_head.dep != "advcl":
             return ScopeResult(Polarity.UNSUPPORTED, ("if",), "unrecognized_if_dependency_shape")
         if target_i in _descendants(cond_head.i, children):
+            target_in_if_antecedent = True
             signs.append(Polarity.DOWN)
             operators.append("if.antecedent")
 
@@ -203,7 +205,10 @@ def target_polarity(tokens, target_i):
             return ScopeResult(Polarity.UNSUPPORTED, ("not",), "unrecognized_negation_head")
         subject_ids = {t.i for t in tokens if t.dep in {"nsubj", "nsubjpass"} and t.head == root.i}
         subject_scope = set().union(*(_descendants(i, children) for i in subject_ids)) if subject_ids else set()
-        if target_i in _descendants(root.i, children) and target_i not in subject_scope and target.i != neg.i:
+        if (target_i in _descendants(root.i, children)
+                and target_i not in subject_scope
+                and target.i != neg.i
+                and not target_in_if_antecedent):
             signs.append(Polarity.DOWN)
             operators.append("negation")
 

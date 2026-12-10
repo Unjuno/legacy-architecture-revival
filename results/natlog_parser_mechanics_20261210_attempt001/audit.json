@@ -144,6 +144,1543 @@
     "the adapter accepts only content-word targets and rejects unknown determiners, malformed negation, malformed or non-if clause markers, coordination and embedded clauses",
     "few's subject-restrictor polarity depends on its project formalization; its existing fixtures exercise only the fixed-count rule and are not evidence about contextual English FEW"
   ],
+  "polarity_composition": {
+    "chains_checked": 127,
+    "max_chain_length": 6,
+    "rows": [
+      {
+        "adapter": "up",
+        "input_signs": [],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "up",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "up",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "up",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "up",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "down",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "down",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "down",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "down",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "up",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "up",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "up",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "up",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "down",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "down",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "down",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "down",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "up",
+          "up",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "up",
+          "up",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "up",
+          "up",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "up",
+          "up",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "up",
+          "down",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "up",
+          "down",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "up",
+          "down",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "up",
+          "down",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "down",
+          "up",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "down",
+          "up",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "down",
+          "up",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "down",
+          "up",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "down",
+          "down",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "down",
+          "down",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "down",
+          "down",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "down",
+          "down",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "up",
+          "up",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "up",
+          "up",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "up",
+          "up",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "up",
+          "up",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "up",
+          "down",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "up",
+          "down",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "up",
+          "down",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "up",
+          "down",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "down",
+          "up",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "down",
+          "up",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "down",
+          "up",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "down",
+          "up",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "down",
+          "down",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "down",
+          "down",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "down",
+          "down",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "down",
+          "down",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "up",
+          "up",
+          "up",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "up",
+          "up",
+          "up",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "up",
+          "up",
+          "up",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "up",
+          "up",
+          "up",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "up",
+          "up",
+          "down",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "up",
+          "up",
+          "down",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "up",
+          "up",
+          "down",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "up",
+          "up",
+          "down",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "up",
+          "down",
+          "up",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "up",
+          "down",
+          "up",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "up",
+          "down",
+          "up",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "up",
+          "down",
+          "up",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "up",
+          "down",
+          "down",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "up",
+          "down",
+          "down",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "up",
+          "down",
+          "down",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "up",
+          "down",
+          "down",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "down",
+          "up",
+          "up",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "down",
+          "up",
+          "up",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "down",
+          "up",
+          "up",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "down",
+          "up",
+          "up",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "down",
+          "up",
+          "down",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "down",
+          "up",
+          "down",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "down",
+          "up",
+          "down",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "down",
+          "up",
+          "down",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "down",
+          "down",
+          "up",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "down",
+          "down",
+          "up",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "down",
+          "down",
+          "up",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "down",
+          "down",
+          "up",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "down",
+          "down",
+          "down",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "down",
+          "down",
+          "down",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "up",
+          "down",
+          "down",
+          "down",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "up",
+          "down",
+          "down",
+          "down",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "up",
+          "up",
+          "up",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "up",
+          "up",
+          "up",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "up",
+          "up",
+          "up",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "up",
+          "up",
+          "up",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "up",
+          "up",
+          "down",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "up",
+          "up",
+          "down",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "up",
+          "up",
+          "down",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "up",
+          "up",
+          "down",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "up",
+          "down",
+          "up",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "up",
+          "down",
+          "up",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "up",
+          "down",
+          "up",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "up",
+          "down",
+          "up",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "up",
+          "down",
+          "down",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "up",
+          "down",
+          "down",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "up",
+          "down",
+          "down",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "up",
+          "down",
+          "down",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "down",
+          "up",
+          "up",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "down",
+          "up",
+          "up",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "down",
+          "up",
+          "up",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "down",
+          "up",
+          "up",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "down",
+          "up",
+          "down",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "down",
+          "up",
+          "down",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "down",
+          "up",
+          "down",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "down",
+          "up",
+          "down",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "down",
+          "down",
+          "up",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "down",
+          "down",
+          "up",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "down",
+          "down",
+          "up",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "down",
+          "down",
+          "up",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "down",
+          "down",
+          "down",
+          "up",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "up"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "down",
+          "down",
+          "down",
+          "up",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "down",
+        "input_signs": [
+          "down",
+          "down",
+          "down",
+          "down",
+          "down",
+          "up"
+        ],
+        "matches": true,
+        "oracle": "down"
+      },
+      {
+        "adapter": "up",
+        "input_signs": [
+          "down",
+          "down",
+          "down",
+          "down",
+          "down",
+          "down"
+        ],
+        "matches": true,
+        "oracle": "up"
+      }
+    ],
+    "status": "PASS_BOOLEAN_FUNCTION_COMPOSITION"
+  },
   "scope": [
     {
       "actual": "down",
@@ -298,6 +1835,15 @@
       "reason": "default_positive_scope_in_supported_single_clause"
     },
     {
+      "actual": "down",
+      "expected": "down",
+      "fixture": "matrix_negation_does_not_scope_if_antecedent",
+      "operators": [
+        "if.antecedent"
+      ],
+      "reason": "composed_supported_operators"
+    },
+    {
       "actual": "unsupported",
       "expected": "unsupported",
       "fixture": "when_clause_rejected",
@@ -388,6 +1934,6 @@
       "reason": "operator_scope_not_implemented"
     }
   ],
-  "scope_fixtures": 28,
+  "scope_fixtures": 29,
   "status": "PASS_FAIL_CLOSED_SCOPE_FIXTURES_WITH_PROJECT_FEW_SIGNATURE"
 }
