@@ -1,0 +1,11 @@
+{
+  "status": "FAIL_RUNNER_MISSING_MINILM_RESOURCE_STUB",
+  "failure_stage": "B_minilm_adapter_query",
+  "exception_type": "RuntimeError",
+  "exception": "MiniLM provider requires loaded encoder/tokenizer and fitted head",
+  "benchmark_payload_accessed": false,
+  "miniLM_weights_loaded": false,
+  "wordnet_queries_executed": true,
+  "wordnet_query_set": "nine previously preregistered noun pairs",
+  "cause": "The no-weight data-free runner called an adapter that requires an encoder/tokenizer without installing the registered mock feature extractor."
+}
