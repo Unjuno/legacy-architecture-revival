@@ -26,3 +26,7 @@ Frozen source: official repository `SerafimBatzoglou/concept-synth`, release tag
 ## Decision
 
 Keep ABD parked as a performance/evaluation candidate. Do not access benchmark payload or use its partial-regime performance numbers in this project until the upstream evaluation contract is clarified and the independent source-level fixture is written and passed. Structured reasoning remains a potentially distinct diagnostic, but this finding further weakens any immediate experiment case. The higher-priority gated property-inheritance / FAUSTUS-NatLog agenda is unchanged. Overall program `ACTIVE / NOT COMPLETE`.
+
+## Data-free semantic counterexample probe
+
+The preregistered exhaustive toy-world probe confirms that satisfying completion costs can differ: `[1,1,2]`, with best-case minimum 1 and a valid witness of cost 2. This establishes that an arbitrary satisfiable witness is not generically a substitute for minimization. It does not execute the upstream evaluator, show the specific solver returns the nonminimum witness, establish released-instance impact, or audit the frozen cache/paper tables. Protocol, script and raw result: [preregistration](ABD_PARTIAL_COST_PROBE_PREREGISTRATION_20261210.md), [runner](../experiments/abd_partial_cost/probe.py), [attempt001](../results/abd_partial_cost_probe_20261210_attempt001/README.md). ABD remains parked; no benchmark payload was accessed.
