@@ -5,7 +5,7 @@ from collections import defaultdict
 from pathlib import Path
 import numpy as np
 from sklearn.metrics import accuracy_score,balanced_accuracy_score,confusion_matrix,f1_score,precision_recall_fscore_support
-BASE=Path('/tmp/legacy-whic-train-dev'); RUN=BASE/'fit_attempt001'
+BASE=Path('/tmp/legacy-whic-train-dev'); RUN=BASE/__import__('os').environ.get('WHIC_FIT_RUN_TAG','fit_attempt001')
 
 def sha(b):return hashlib.sha256(b).hexdigest()
 def metric(y,p):

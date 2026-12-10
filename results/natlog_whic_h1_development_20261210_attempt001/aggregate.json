@@ -1,22 +1,61 @@
 {
-  "status": "PASS_DEVELOPMENT_FIT_GATE; H1_QUALITY_NOT_PASSED",
-  "source_commit": "d3847c4009874017b39680d942755ebfcd0f6965",
-  "test_fetched": false,
-  "test_accessed": false,
-  "cross_split_pair_groups_removed": 1,
-  "noun_gated_rows": {"train": 15002, "dev": 1631},
-  "label_counts": {"train": {"0": 11485, "1": 3517}, "dev": {"0": 1358, "1": 273}},
-  "routes": {
-    "A": {"accuracy": 0.33537706928264865, "balanced_accuracy": 0.5891771458781768, "macro_f1": 0.33530485677506283, "predicted_positive": 1341},
-    "B_mean_over_seeds_7301_7305": {"accuracy": 0.8013488657265482, "balanced_accuracy": 0.529511725388014, "macro_f1": 0.5282086993786158, "positive_recall": 0.12087912087912088, "predicted_positive": 117},
-    "C_mean_over_seeds_7301_7305": {"accuracy": 0.8332311465358677, "balanced_accuracy": 0.5018315018315018, "macro_f1": 0.458134240123511, "positive_recall": 0.003663003663003663, "predicted_positive": 1}
+  "B_minus_C_accuracy_pair_cluster_bootstrap_seed7301": {
+    "draws": 2000,
+    "mean": -0.03180961923399584,
+    "percentile_95_interval": [
+      -0.052360324321421896,
+      -0.0144323334680021
+    ],
+    "seed": 20261210
   },
-  "B_minus_C_accuracy_pair_cluster_bootstrap_seed7301": {"mean": -0.03180961923399584, "percentile_95_interval": [-0.052360324321421896, -0.0144323334680021], "draws": 2000, "seed": 20261210},
+  "H1": "NOT_RUN: execution mechanism varied across A vs B/C and no H1 quality threshold was preregistered",
   "all_ten_heads_converged": true,
-  "warning_count": 0,
-  "wall_seconds": 182.30105238199758,
-  "peak_rss_kib": 770204,
+  "cross_split_pair_groups_removed": 1,
   "independent_replay": "PASS_INDEPENDENT_DEVELOPMENT_REPLAY; 16/16 checks matched",
+  "interpretation": "Exploratory dev screening only; severe class imbalance and automatic WordNet-derived labels; no confirmatory H1/H2/H3 or NatLog system claim.",
+  "label_counts": {
+    "dev": {
+      "0": 1358,
+      "1": 273
+    },
+    "train": {
+      "0": 11485,
+      "1": 3517
+    }
+  },
+  "noun_gated_rows": {
+    "dev": 1631,
+    "train": 15002
+  },
+  "peak_rss_kib": 770204,
+  "preregistration_deviation": "Preregistration text existed before fit but runner and preregistration were not committed/hash-frozen before execution; first attempt is retrospective exploratory evidence",
+  "routes": {
+    "A": {
+      "accuracy": 0.33537706928264865,
+      "balanced_accuracy": 0.5891771458781768,
+      "macro_f1": 0.33530485677506283,
+      "predicted_positive": 1341
+    },
+    "B_mean_over_seeds_7301_7305": {
+      "accuracy": 0.8013488657265482,
+      "balanced_accuracy": 0.529511725388014,
+      "macro_f1": 0.5282086993786158,
+      "positive_recall": 0.12087912087912088,
+      "predicted_positive": 117
+    },
+    "C_mean_over_seeds_7301_7305": {
+      "accuracy": 0.8332311465358677,
+      "balanced_accuracy": 0.5018315018315018,
+      "macro_f1": 0.458134240123511,
+      "positive_recall": 0.003663003663003663,
+      "predicted_positive": 1
+    }
+  },
   "row_level_artifacts_committed": false,
-  "interpretation": "Exploratory dev screening only; severe class imbalance and automatic WordNet-derived labels; no confirmatory H1/H2/H3 or NatLog system claim."
+  "source_commit": "d3847c4009874017b39680d942755ebfcd0f6965",
+  "status": "EXPLORATORY_DEVELOPMENT_SCREEN; NO_H1_PASS_FAIL",
+  "test_accessed": false,
+  "test_fetched": false,
+  "wall_seconds": 182.30105238199758,
+  "warning_count": 0
 }

@@ -21,7 +21,9 @@ from transformers import AutoModel, AutoTokenizer
 from experiments.natlog_h1.whic_provider_adapters import WHiCRow, WordNetNounProvider, exact_unique_token, locate_target_token, miniLM_pair_features, parse_whic_tsv_line
 
 BASE=Path('/tmp/legacy-whic-train-dev')
-OUT=BASE/'fit_attempt001'
+RUN_TAG=os.environ.get('WHIC_FIT_RUN_TAG','fit_attempt001')
+if not RUN_TAG.replace('_','').isalnum(): raise ValueError('WHIC_FIT_RUN_TAG must be a simple alphanumeric/underscore tag')
+OUT=BASE/RUN_TAG
 MODEL=Path('/tmp/legacy-minilm-1110a243/model.safetensors')
 WN=Path('/tmp/legacy-wn30/dict')
 SEEDS=(7301,7302,7303,7304,7305)
