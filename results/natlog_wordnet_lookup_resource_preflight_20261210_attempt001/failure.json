@@ -1,0 +1,9 @@
+{
+  "status": "FAIL_READER_MISSING_LEXNAMES",
+  "archive_downloaded": true,
+  "archive_sha256_verified": true,
+  "archive_extracted": true,
+  "database_queries_completed": false,
+  "error": "NLTK 3.9.2 WordNetCorpusReader initialization raised OSError: No such file or directory: /tmp/legacy-wn30/dict/lexnames",
+  "diagnosis": "Official WNdb-3.0.tar.gz contains nine database files but not lexnames; NLTK corpus reader expects that auxiliary file. No WordNet query was completed."
+}
