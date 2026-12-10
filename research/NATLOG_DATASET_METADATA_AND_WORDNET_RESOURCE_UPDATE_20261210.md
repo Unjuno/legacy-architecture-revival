@@ -32,3 +32,9 @@ Attempt001 failed before any query because NLTK's reader requires the absent lex
 - H1/H2/H3 and full pipeline budget: NOT_RUN.
 
 Before any WHiC/FraCaS access, implement explicit static fallback and multi-sense conflict policies, freeze exact expected semantic cases before any new test, decide whether the custom DB reader is adequate, and design a non-coercive row/rights/leakage audit. Do not turn metadata sizes or warm lookup throughput into an accuracy or end-to-end efficiency claim. Overall research remains **ACTIVE / NOT COMPLETE**.
+
+## 16k-pair MiniLM resource projection (2026-12-10)
+
+A separately preregistered data-free attempt002 used 16,000 synthetic target-context pairs and the pinned MiniLM snapshot. Extracting 32,000 target vectors (batch 32, max length 128) took 137.56s at 232.62 contexts/s; the 49,152,000-byte float32 pair cache had SHA-256 `e9331bb8fbadc5017c3b48993ac12e27262e34fbbb2301a8a67e386a6420967d`. Five `lbfgs`, `C=1`, `tol=1e-4`, `max_iter=2,000` heads on balanced random labels converged in 35.61s total (272–334 iterations). Combined wall time was 173.93s and process peak RSS 626,584 KiB. A linear 5,695-pair test-feature phase projection is 48.96s, yielding about 223s for these synthetic B features and five heads across fit and score phases.
+
+This makes the MiniLM feature/head slice look feasible under the 60-minute phase cap; it does not establish convergence on WHiC labels, actual sequence lengths, leakage filtering, C sparse-head cost at scale, parser/WordNet route, FraCaS scope coverage or full joint memory. H1 remains NOT_RUN. See [amendment](NATLOG_WHIC_RESOURCE_PROJECTION_AMENDMENT_001_20261210.md) and [attempt002](../results/natlog_minilm_resource_projection_20261210_attempt002/README.md).
