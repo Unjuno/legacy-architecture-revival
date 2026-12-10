@@ -1,6 +1,6 @@
 # Draft H1 protocol: contextual lexical relations in a classical natural-logic engine
 
-Date: 2026-12-10. Status: **DRAFT_ONLY; NOT_REGISTERED; TRAIN/DEV INTEGRITY AUDITED ONLY; NO_MODEL_FIT; TEST_NOT_ACCESSED.** Synthetic head and parser resource probes occurred after the draft. Pinned WHiC train/dev rows were read only for strict schema, target-location counts and unordered pair overlap; no model fit, prediction, or dev scoring occurred. No WHiC test or FraCaS payload was opened. Do not fit or score until the pre-fit code, relation mapping, parser/alignment scope and independent verifier are frozen in a committed protocol amendment.
+Date: 2026-12-10. Status: **DRAFT_ONLY; NOT_REGISTERED; TRAIN/DEV INTEGRITY AUDITED ONLY; NO_MODEL_FIT; TEST_NOT_ACCESSED.** Synthetic head and parser resource probes occurred after the draft. Pinned WHiC train/dev rows were read only for strict schema, target-location counts and unordered pair overlap; no model fit, prediction, or dev scoring occurred. No WHiC test or FraCaS payload was opened. The 75-case denominator is subject to the source-only reconciliation in [FraCaS denominator amendment](FRACAS_DENOMINATOR_RECONCILIATION_20261210.md): its ID crosswalk to the current 346-entry/342-candidate-problem suite is not established, so no score or coverage claim can use it yet. Do not fit or score until the pre-fit code, relation mapping, parser/alignment scope and independent verifier are frozen in a committed protocol amendment.
 
 ## Scope
 
