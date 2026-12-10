@@ -24,4 +24,3 @@ The release and root README say data/code are MIT unless otherwise noted. Proven
 ## Integrity
 
 This archive intentionally contains no copied third-party data or code. Source identifiers and scope are recorded above. It is a research decision record, not a reproduction bundle or benchmark result.
-

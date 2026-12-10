@@ -27,4 +27,3 @@ Proceed only to an independent metadata/code audit and data-free checker review.
 
 - The official ABD README documents `concept-synth-abd-build-prompt`, `scripts/rebuild_eval_cache.sh`, and `scripts/reproduce_tables.sh`; do not run these before the access gate because they read benchmark/prediction payloads.
 - This screen used read-only Git metadata/source inspection and the official KR paper/proceedings pages only. It made no network model call, benchmark access, prediction, runtime measurement, or energy measurement.
-
