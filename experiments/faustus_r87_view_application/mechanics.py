@@ -117,16 +117,21 @@ def run_marker_engine(case):
                    set(zip(pair["path_b"], pair["path_b"][1:]))]
         if len(v_edges) != 1:
             continue
-        target = v_edges[0][1]
+        source, target = v_edges[0]
         repairs = slot in violating_slots and all(is_subtype(target, required, parents)
                                     for required in expected_set)
-        candidate_key = (slot, target)
+        # A V fact is a stored source-to-view mapping. Different V triples may
+        # reach the same target but remain distinct applications. Duplicate
+        # identical triples were normalized at the graph boundary above.
+        candidate_key = (slot, source, target)
         if candidate_key in seen_candidates:
             continue
         seen_candidates.add(candidate_key)
-        eligible.append({"id": f"view:{slot}:{target}",
+        mapping_id = f"{source}->{target}@{slot}"
+        eligible.append({"id": f"view:{mapping_id}",
                           "class": "View Application", "decision_key": slot,
-                          "candidate": target, "valid": True,
+                          "candidate": mapping_id, "candidate_type": target,
+                          "valid": True,
                           "rectifies_violation": repairs})
     # Reduce a partial type order to its maximal set before handing the
     # candidates to the repository's scalar-specificity agenda adapter.
@@ -135,8 +140,8 @@ def run_marker_engine(case):
                  row["rectifies_violation"]]
         maximal = {row["candidate"] for row in group if not any(
             other["candidate"] != row["candidate"] and
-            is_subtype(other["candidate"], row["candidate"], parents)
-            and not is_subtype(row["candidate"], other["candidate"], parents)
+            is_subtype(other["candidate_type"], row["candidate_type"], parents)
+            and not is_subtype(row["candidate_type"], other["candidate_type"], parents)
             for other in group)}
         for row in [r for r in eligible if r["decision_key"] == slot]:
             row["specificity"] = (1 if row["candidate"] in maximal else 0)
