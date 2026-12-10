@@ -1,0 +1,23 @@
+{
+  "hardware": "AMD EPYC 9V74; 5 exposed CPUs",
+  "license_notice_path": "results/natlog_wordnet_lookup_resource_preflight_20261210_attempt002/LICENSE_NOTICE.txt",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "source_files": {
+    "experiments/natlog_h1/provider_interface_mechanics.py": "f6db5c20cf17f9ff30a110c0272f9f499f064bae3adf3dd949182a392f76e169",
+    "experiments/natlog_h1/run_wordnet_shared_executor_smoke.py": "0587f6532fc39400c779d93dad335421a0bf44e5023a2dda0ed62ca6de514b44",
+    "experiments/natlog_h1/verify_wordnet_shared_executor_smoke.py": "f9fc342d21af8e1cf1288ff736b4352e50c5b7f60cc0ffc80bc18da7e823fcea",
+    "experiments/natlog_h1/whic_provider_adapters.py": "7f386e693824c7cd02e2e435794e6cae2db46c0d8a20476ff4c98871ea2e8a80"
+  },
+  "source_revision": "1a0bae2",
+  "wordnet_archive_sha256": "658b1ba191f5f98c2e9bae3e25c186013158f30ef779f191d2a44e5d25046dc8",
+  "wordnet_local_files": {
+    "data.noun": {
+      "bytes": 15300280,
+      "sha256": "489f145e0f68877c0be5bd0eb4117adaaac52f38f6204eb8d85dbe2158b614cc"
+    },
+    "index.noun": {
+      "bytes": 4786655,
+      "sha256": "a490d99d93d017bf4822fe2f0ffa51fd73911ce271dc7535fade21f8814b5a04"
+    }
+  }
+}

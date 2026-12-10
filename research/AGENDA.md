@@ -1,3 +1,7 @@
+## Active next actions
+
+**NatLog WordNet route connected (2026-12-10):** The actual local noun provider plus `ParsedNounOnlyStaticProvider` passes the common executor smoke and independent replay (attempt002); pointer semantics audit also passes for the pinned WordNet 3.0 noun database. These are five authored mechanics cases, not H1/H2/H3 or benchmark evidence. The timing is a single-run description only. The trained B/C model/vectorizer artifacts are absent from Git, so do not report learned-provider integration or refit the parked WHiC candidate on opened development data. Next: identify a fresh rights-cleared inference task and immutable train/dev provenance for a preregistered H1 with fixed executor, or advance FraCaS only after exact-artifact rights and answer-adapter gates. Keep test content sealed. See [readiness audit](NATLOG_PROVIDER_INTEGRATION_READINESS_20261210.md), [attempt002](../results/natlog_wordnet_shared_executor_20261210_attempt002/README.md), and [pointer audit](../results/natlog_wordnet_pointer_semantics_20261210_attempt001/README.md).
+
 # Research agenda
 
 ## FraCaS pre-access scope and answer-policy gate (2026-12-10)
