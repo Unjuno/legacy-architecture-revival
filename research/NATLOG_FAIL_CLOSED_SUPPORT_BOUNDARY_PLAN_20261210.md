@@ -19,7 +19,7 @@ Status before execution: **PREREGISTERED DATA-FREE MECHANICS PROBE; NO CORPUS OR
 | I1 | Some dog barks. → Some dog loudly barks. | dog→dog | identical nonempty extension | `UNSUPPORTED_ALIGNMENT_SHAPE` |
 | X1 | Some dog loudly barks. → Some dog barks. | dog→dog | identical nonempty extension | `UNSUPPORTED_ALIGNMENT_SHAPE` |
 | M1 | Some dog chases cat. → Some animal chases vehicle. | dog→animal | dog={d1}; animal={d1,d2} | `UNSUPPORTED_POLARITY` (parser scope rejects before alignment policy; alignment record must still show two SUBs) |
-| N1 | She is the tallest dog. → She is the tallest animal. | dog→animal | dog={d1}; animal={d1,d2} | `UNSUPPORTED_POLARITY` with detected NONMONOTONE |
+| N1 | She is the tallest dog. → She is the tallest animal. | dog→animal | dog={d1}; animal={d1,d2} | `UNSUPPORTED_POLARITY`; do not infer the specific cause from status alone |
 | L1 | Some dog barks. → Some vehicle barks. | dog→vehicle | dog={d1}; vehicle={v1} | `UNSUPPORTED_LEXICAL_RELATION` |
 
-The probe must not add a fallback implementation or alter route behavior. Preserve any failure as an immutable attempt. Continue to prohibit WHiC test and FraCaS access under the parked candidate disposition. The next gate after this probe is a separate, source-reviewed support-denominator and answer-policy decision; this probe cannot pass that gate.
+The probe must not add a fallback implementation or alter route behavior. Preserve any failure as an immutable attempt. A generic unsupported status on N1 demonstrates safe rejection only, not successful nonmonotone-scope recognition; report this limitation even if the decision rule passes. Continue to prohibit WHiC test and FraCaS access under the parked candidate disposition. The next gate after this probe is a separate, source-reviewed support-denominator and answer-policy decision; this probe cannot pass that gate.

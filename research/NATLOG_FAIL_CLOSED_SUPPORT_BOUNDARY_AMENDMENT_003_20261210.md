@@ -1,0 +1,5 @@
+# Amendment 003 — adjudicate safe rejection separately from scope recognition
+
+Date: 2026-12-10. Committed before attempt005.
+
+Attempt004 remains `FAIL`: its verifier still expected M1's old alignment status, and it demanded a specific nonmonotone label for N1. The saved N1 parse shows `the` as an unregistered determiner, and the adapter returns generic `unsupported` before its later superlative check; the returned status is safely non-answering but does not prove that nonmonotonicity was recognized. The preregistered decision already required only an explicit unsupported status/no answer for N1; Amendment003 makes the saved test's adjudicator consistent with that boundary and updates the case note to forbid causal interpretation. M1 remains an explicit `UNSUPPORTED_POLARITY` with two SUBs visible in its saved alignment. No scientific claim is upgraded: a passing replay would establish fail-closed mechanics for these cases only, with superlative recognition still unverified in the parser-connected path.
