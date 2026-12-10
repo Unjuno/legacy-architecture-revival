@@ -104,21 +104,38 @@ def target_polarity(tokens, target_i):
         return ScopeResult(Polarity.UNSUPPORTED, (), "dangling_head")
     children = _children(tokens)
     target = by_id[target_i]
+    if target.pos not in {"NOUN", "PROPN", "VERB", "ADJ", "ADV"}:
+        return ScopeResult(Polarity.UNSUPPORTED, (), "target_not_content_word")
     # Only directly marked conditional antecedents are supported.
     if any(t.lemma == "unless" for t in tokens):
         return ScopeResult(Polarity.UNSUPPORTED, ("unless",), "unless_scope_not_implemented")
     unsupported_markers = [t.lemma for t in tokens if t.lemma in {"without", "except", "lack", "fail", "prohibit", "fewer", "less"}]
     if unsupported_markers:
         return ScopeResult(Polarity.UNSUPPORTED, tuple(unsupported_markers), "operator_scope_not_implemented")
+    malformed_neg = [t for t in tokens if t.lemma == "not" and t.dep != "neg"]
+    if malformed_neg:
+        return ScopeResult(Polarity.UNSUPPORTED, ("not",), "unrecognized_negation_dependency")
     conds = [t for t in tokens if t.lemma == "if" and t.dep == "mark"]
+    malformed_if = [t for t in tokens if t.lemma == "if" and t.dep != "mark"]
+    if malformed_if:
+        return ScopeResult(Polarity.UNSUPPORTED, ("if",), "unrecognized_if_dependency_shape")
     if len(conds) > 1:
         return ScopeResult(Polarity.UNSUPPORTED, ("if",), "multiple_conditionals")
+    other_markers = [t.lemma for t in tokens if t.dep in {"mark", "cc"} and t.lemma != "if"]
+    if other_markers:
+        return ScopeResult(Polarity.UNSUPPORTED, tuple(other_markers), "unimplemented_clause_marker_or_coordination")
 
     root = _well_formed_single_root(tokens, by_id, children)
     if root is None:
         return ScopeResult(Polarity.UNSUPPORTED, (), "expected_one_root")
     if target_i not in _descendants(root.i, children):
         return ScopeResult(Polarity.UNSUPPORTED, (), "target_outside_rooted_parse")
+    clause_links = [t for t in tokens if t.dep in {"advcl", "ccomp", "xcomp", "relcl", "acl", "conj"}]
+    allowed_advcl = by_id.get(conds[0].head) if conds and conds[0].head in by_id else None
+    for link in clause_links:
+        if link.dep == "advcl" and allowed_advcl is not None and link.i == allowed_advcl.i:
+            continue
+        return ScopeResult(Polarity.UNSUPPORTED, (link.dep,), "unimplemented_embedded_or_coordinated_clause")
 
     signs, operators = [], []
 
@@ -139,11 +156,9 @@ def target_polarity(tokens, target_i):
     # Only subject-NP generalized quantifiers are implemented. Object
     # quantifiers and quantifier interactions require a separate scope model.
     qtokens = [t for t in tokens if t.dep == "det" and t.lemma in QUANTIFIER_RULES]
-    unknown_subject_dets = [t for t in tokens if t.dep == "det" and t.head in by_id
-                            and by_id[t.head].dep in {"nsubj", "nsubjpass"}
-                            and t.lemma not in QUANTIFIER_RULES]
-    if unknown_subject_dets:
-        return ScopeResult(Polarity.UNSUPPORTED, tuple(t.lemma for t in unknown_subject_dets), "unknown_subject_quantifier")
+    unknown_dets = [t for t in tokens if t.dep == "det" and t.lemma not in QUANTIFIER_RULES]
+    if unknown_dets:
+        return ScopeResult(Polarity.UNSUPPORTED, tuple(t.lemma for t in unknown_dets), "unknown_determiner")
     relevant_q = []
     subject_regions = []
     for noun in (t for t in tokens if t.dep in {"nsubj", "nsubjpass"}):

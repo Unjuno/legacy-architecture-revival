@@ -140,7 +140,8 @@
     "object-quantified targets, unknown determiners, unless, without/except, restrictive verbs, and other unsupported constructions fail closed; unrelated object quantifiers are ignored only for a target inside the subject NP",
     "token-level Levenshtein alignment omits NatLog's parse-constituent span costs and has no semantic alignment oracle",
     "no FraCaS/WHiC rows, parser weights or model outputs accessed",
-    "an independent audit found that the earlier version could default an orphan target to UP; root connectivity is now validated and orphan/multiple-root fixtures reject"
+    "an independent audit found that the earlier version could default an orphan target to UP; root connectivity is now validated and orphan/multiple-root fixtures reject",
+    "the adapter accepts only content-word targets and rejects unknown determiners, malformed negation, malformed or non-if clause markers, coordination and embedded clauses"
   ],
   "scope": [
     {
@@ -187,6 +188,22 @@
         "quantifier:every:subject"
       ],
       "reason": "composed_supported_operators"
+    },
+    {
+      "actual": "unsupported",
+      "expected": "unsupported",
+      "fixture": "unknown_object_determiner_rejected",
+      "operators": [
+        "the"
+      ],
+      "reason": "unknown_determiner"
+    },
+    {
+      "actual": "unsupported",
+      "expected": "unsupported",
+      "fixture": "functional_target_rejected",
+      "operators": [],
+      "reason": "target_not_content_word"
     },
     {
       "actual": "unsupported",
@@ -264,11 +281,56 @@
     {
       "actual": "unsupported",
       "expected": "unsupported",
+      "fixture": "when_clause_rejected",
+      "operators": [
+        "when"
+      ],
+      "reason": "unimplemented_clause_marker_or_coordination"
+    },
+    {
+      "actual": "unsupported",
+      "expected": "unsupported",
+      "fixture": "coordination_rejected",
+      "operators": [
+        "and"
+      ],
+      "reason": "unimplemented_clause_marker_or_coordination"
+    },
+    {
+      "actual": "unsupported",
+      "expected": "unsupported",
+      "fixture": "misattached_negation_rejected",
+      "operators": [
+        "not"
+      ],
+      "reason": "unrecognized_negation_dependency"
+    },
+    {
+      "actual": "unsupported",
+      "expected": "unsupported",
+      "fixture": "misattached_if_rejected",
+      "operators": [
+        "if"
+      ],
+      "reason": "unrecognized_if_dependency_shape"
+    },
+    {
+      "actual": "unsupported",
+      "expected": "unsupported",
+      "fixture": "embedded_clause_rejected",
+      "operators": [
+        "ccomp"
+      ],
+      "reason": "unimplemented_embedded_or_coordinated_clause"
+    },
+    {
+      "actual": "unsupported",
+      "expected": "unsupported",
       "fixture": "unknown_subject_determiner_rejected",
       "operators": [
         "the"
       ],
-      "reason": "unknown_subject_quantifier"
+      "reason": "unknown_determiner"
     },
     {
       "actual": "nonmonotone",
@@ -289,6 +351,6 @@
       "reason": "operator_scope_not_implemented"
     }
   ],
-  "scope_fixtures": 17,
-  "status": "PASS_FIXTURE_MECHANICS_AFTER_INDEPENDENT_AUDIT_FIX"
+  "scope_fixtures": 24,
+  "status": "PASS_FAIL_CLOSED_SCOPE_FIXTURES"
 }

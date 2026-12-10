@@ -42,6 +42,17 @@ FIXTURES = {
         dep(3, "some", "some", "DET", "det", 4),
         dep(4, "cat", "cat", "NOUN", "obj", 2),
     ], 1, Polarity.DOWN),
+    "unknown_object_determiner_rejected": ([
+        dep(0, "dogs", "dog", "NOUN", "nsubj", 2),
+        dep(1, "chase", "chase", "VERB", "ROOT", None),
+        dep(2, "the", "the", "DET", "det", 3),
+        dep(3, "cats", "cat", "NOUN", "obj", 1),
+    ], 3, Polarity.UNSUPPORTED),
+    "functional_target_rejected": ([
+        dep(0, "every", "every", "DET", "det", 1),
+        dep(1, "dog", "dog", "NOUN", "nsubj", 2),
+        dep(2, "barks", "bark", "VERB", "ROOT", None),
+    ], 0, Polarity.UNSUPPORTED),
     "orphan_target_rejected": ([
         dep(0, "dogs", "dog", "NOUN", "nsubj", 1),
         dep(1, "bark", "bark", "VERB", "ROOT", None),
@@ -101,6 +112,35 @@ FIXTURES = {
         dep(5, "often", "often", "ADV", "advmod", 6),
         dep(6, "win", "win", "VERB", "ROOT", None),
     ], 5, Polarity.UP),
+    "when_clause_rejected": ([
+        dep(0, "when", "when", "SCONJ", "mark", 3),
+        dep(1, "stocks", "stock", "NOUN", "nsubj", 3),
+        dep(2, "rise", "rise", "VERB", "ROOT", None),
+        dep(3, "fall", "fall", "VERB", "advcl", 2),
+    ], 1, Polarity.UNSUPPORTED),
+    "coordination_rejected": ([
+        dep(0, "dogs", "dog", "NOUN", "nsubj", 1),
+        dep(1, "bark", "bark", "VERB", "ROOT", None),
+        dep(2, "and", "and", "CCONJ", "cc", 1),
+        dep(3, "cats", "cat", "NOUN", "nsubj", 4),
+        dep(4, "sleep", "sleep", "VERB", "conj", 1),
+    ], 3, Polarity.UNSUPPORTED),
+    "misattached_negation_rejected": ([
+        dep(0, "dogs", "dog", "NOUN", "nsubj", 2),
+        dep(1, "not", "not", "PART", "advmod", 2),
+        dep(2, "bark", "bark", "VERB", "ROOT", None),
+    ], 0, Polarity.UNSUPPORTED),
+    "misattached_if_rejected": ([
+        dep(0, "dogs", "dog", "NOUN", "nsubj", 1),
+        dep(1, "bark", "bark", "VERB", "ROOT", None),
+        dep(2, "if", "if", "SCONJ", "advmod", 1),
+    ], 1, Polarity.UNSUPPORTED),
+    "embedded_clause_rejected": ([
+        dep(0, "dogs", "dog", "NOUN", "nsubj", 1),
+        dep(1, "know", "know", "VERB", "ROOT", None),
+        dep(2, "cats", "cat", "NOUN", "nsubj", 3),
+        dep(3, "sleep", "sleep", "VERB", "ccomp", 1),
+    ], 2, Polarity.UNSUPPORTED),
     "unknown_subject_determiner_rejected": ([
         dep(0, "the", "the", "DET", "det", 1),
         dep(1, "dog", "dog", "NOUN", "nsubj", 2),
@@ -144,7 +184,7 @@ def audit():
         align_rows.append({"premise": premise, "hypothesis": hypothesis, "cost": distance,
                            "operations": [asdict(e) for e in path]})
     return {
-        "status": "PASS_FIXTURE_MECHANICS_AFTER_INDEPENDENT_AUDIT_FIX",
+        "status": "PASS_FAIL_CLOSED_SCOPE_FIXTURES",
         "scope_fixtures": len(scope_rows),
         "alignment_fixtures": len(align_rows),
         "scope": scope_rows,
@@ -156,6 +196,7 @@ def audit():
             "token-level Levenshtein alignment omits NatLog's parse-constituent span costs and has no semantic alignment oracle",
             "no FraCaS/WHiC rows, parser weights or model outputs accessed",
             "an independent audit found that the earlier version could default an orphan target to UP; root connectivity is now validated and orphan/multiple-root fixtures reject",
+            "the adapter accepts only content-word targets and rejects unknown determiners, malformed negation, malformed or non-if clause markers, coordination and embedded clauses",
         ],
     }
 
