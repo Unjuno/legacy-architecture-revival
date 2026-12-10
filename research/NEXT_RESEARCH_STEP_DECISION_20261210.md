@@ -20,6 +20,12 @@ R75 is the best direct FAUSTUS semantic target, but the immediate next **executa
 - **C:** The synthetic task may be too templatic or easier than natural language; the label generator may favor its own representations; benchmark-level gains may not transfer to human semantics; or improvements may reflect feature capacity rather than a historically missing representation capability. The held-fixed executor, matched controls and independent generator/replay reduce but do not eliminate these alternatives.
 - **U:** No independent source review or production resource pass is currently recorded. Prior smoke forwards/profile checks do not establish integrated runtime, task accuracy or feasibility under the complete study budget. R75's human semantic review is separately absent.
 
+## Current-cycle gate audit update
+
+On 2026-12-10, the PR review list still contained no independent review of Packet013 or R75 r9. Local audit found that the study-wide `experiments/controlled_property_inheritance/CODE_SHA256SUMS` had one stale entry for the integrated orchestrator; the current runner had changed in later commits. The current runner hash was restored to that manifest and both the complete 44-line code manifest and Packet013's 16-role manifest now verify. This correction changes the exact review target, so the prior commit is not a valid source-review target. See [manifest correction 001](CONTROLLED_PROPERTY_INHERITANCE_CODE_MANIFEST_CORRECTION_001.md).
+
+The last full temporary resource projection is from 2026-12-08 and predates the final integrated runner streaming and output-ownership changes. Those changes have separate small mechanics reports but no complete five-seed integrated timing/RSS profile. The resource projection therefore remains `STALE_FOR_CURRENT_RUNNER` until a revised temporary full-run resource gate is preregistered and executed on a current exact code commit after its independent review. No registered generation is permitted. The older estimate of 17,525.7 CPU-s with 1.5× margin (<21,600) is historical profile evidence, not current go/no-go evidence.
+
 ## Order and stopping rules
 
 1. Do not generate registered worlds until the exact-commit independent source review is valid and the full temporary production/resource gate passes.

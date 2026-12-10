@@ -1,6 +1,6 @@
 # Controlled property-inheritance source audit packet 013
 
-Status: **prepared for independent review on the commit that contains this packet; not reviewed; registered data gate closed.** Packets 005–012 are retained as history. This packet provides the current reviewer checklist and a standard SHA-256 manifest that can be checked directly with `sha256sum -c`.
+Status: **superseded as an exact-commit review target by a later code-manifest correction; not reviewed; registered data gate closed.** Packets 005–012 are retained as history. Packet013's 16 code-role hashes remain valid for those code paths, but the whole-study `CODE_SHA256SUMS` was found to contain a stale integrated-runner hash and was corrected in [manifest correction 001](CONTROLLED_PROPERTY_INHERITANCE_CODE_MANIFEST_CORRECTION_001.md). Review Packet013's scope plus this additive correction against a new exact clean commit; do not treat the prior Packet013 target as reviewed or authorized.
 
 After committing this packet and manifest, review the exact clean HEAD; record the full `git rev-parse HEAD` and bind the review to that exact commit and all 16 code-role hashes in [`PACKET_013_SOURCE_SHA256SUMS`](CONTROLLED_PROPERTY_INHERITANCE_SOURCE_AUDIT_PACKET_013_SOURCE_SHA256SUMS). The manifest is standard `sha256sum` format and may be checked from repository root. Recompute all roles against `CODE_ROLE_PATHS` in `scripts/verify_controlled_property_run_manifest.py`. If any role changes after review, the report is stale.
 
