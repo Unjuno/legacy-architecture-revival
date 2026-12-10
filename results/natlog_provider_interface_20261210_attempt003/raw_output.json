@@ -1,0 +1,641 @@
+{
+  "cases": [
+    {
+      "A": {
+        "alignment_distance": 1,
+        "answer": "YES",
+        "edit_ops": [
+          "KEEP",
+          "SUB",
+          "KEEP",
+          "KEEP"
+        ],
+        "engine_trace": [
+          "tokenize_parse_and_label_normalization",
+          "premise_scope",
+          "token_alignment",
+          "lexical_provider_and_polarity_map",
+          "five_relation_composition",
+          "answer_decoding"
+        ],
+        "fallback_used": false,
+        "lexical_evidence": "LEFT_ENTAILS_RIGHT",
+        "polarity": "up",
+        "relation": "@",
+        "status": "PASS"
+      },
+      "A_provider_calls": 1,
+      "B": {
+        "alignment_distance": 1,
+        "answer": "YES",
+        "edit_ops": [
+          "KEEP",
+          "SUB",
+          "KEEP",
+          "KEEP"
+        ],
+        "engine_trace": [
+          "tokenize_parse_and_label_normalization",
+          "premise_scope",
+          "token_alignment",
+          "lexical_provider_and_polarity_map",
+          "five_relation_composition",
+          "answer_decoding"
+        ],
+        "fallback_used": false,
+        "lexical_evidence": "LEFT_ENTAILS_RIGHT",
+        "polarity": "up",
+        "relation": "@",
+        "status": "PASS"
+      },
+      "B_directional_calls": 2,
+      "B_fallback_calls": 0,
+      "C": {
+        "alignment_distance": 1,
+        "answer": "YES",
+        "edit_ops": [
+          "KEEP",
+          "SUB",
+          "KEEP",
+          "KEEP"
+        ],
+        "engine_trace": [
+          "tokenize_parse_and_label_normalization",
+          "premise_scope",
+          "token_alignment",
+          "lexical_provider_and_polarity_map",
+          "five_relation_composition",
+          "answer_decoding"
+        ],
+        "fallback_used": false,
+        "lexical_evidence": "LEFT_ENTAILS_RIGHT",
+        "polarity": "up",
+        "relation": "@",
+        "status": "PASS"
+      },
+      "C_directional_calls": 2,
+      "C_fallback_calls": 0,
+      "case": [
+        "Some dog barks.",
+        "Some animal barks.",
+        "dog",
+        "animal"
+      ],
+      "seconds": 0.025822288000199478
+    },
+    {
+      "A": {
+        "alignment_distance": 1,
+        "answer": "NO",
+        "edit_ops": [
+          "KEEP",
+          "SUB",
+          "KEEP",
+          "KEEP"
+        ],
+        "engine_trace": [
+          "tokenize_parse_and_label_normalization",
+          "premise_scope",
+          "token_alignment",
+          "lexical_provider_and_polarity_map",
+          "five_relation_composition",
+          "answer_decoding"
+        ],
+        "fallback_used": false,
+        "lexical_evidence": "LEFT_ENTAILS_RIGHT",
+        "polarity": "down",
+        "relation": "A",
+        "status": "PASS"
+      },
+      "A_provider_calls": 1,
+      "B": {
+        "alignment_distance": 1,
+        "answer": "NO",
+        "edit_ops": [
+          "KEEP",
+          "SUB",
+          "KEEP",
+          "KEEP"
+        ],
+        "engine_trace": [
+          "tokenize_parse_and_label_normalization",
+          "premise_scope",
+          "token_alignment",
+          "lexical_provider_and_polarity_map",
+          "five_relation_composition",
+          "answer_decoding"
+        ],
+        "fallback_used": false,
+        "lexical_evidence": "LEFT_ENTAILS_RIGHT",
+        "polarity": "down",
+        "relation": "A",
+        "status": "PASS"
+      },
+      "B_directional_calls": 2,
+      "B_fallback_calls": 0,
+      "C": {
+        "alignment_distance": 1,
+        "answer": "NO",
+        "edit_ops": [
+          "KEEP",
+          "SUB",
+          "KEEP",
+          "KEEP"
+        ],
+        "engine_trace": [
+          "tokenize_parse_and_label_normalization",
+          "premise_scope",
+          "token_alignment",
+          "lexical_provider_and_polarity_map",
+          "five_relation_composition",
+          "answer_decoding"
+        ],
+        "fallback_used": false,
+        "lexical_evidence": "LEFT_ENTAILS_RIGHT",
+        "polarity": "down",
+        "relation": "A",
+        "status": "PASS"
+      },
+      "C_directional_calls": 2,
+      "C_fallback_calls": 0,
+      "case": [
+        "Every dog barks.",
+        "Every animal barks.",
+        "dog",
+        "animal"
+      ],
+      "seconds": 0.016392879999330034
+    },
+    {
+      "A": {
+        "alignment_distance": 1,
+        "answer": "NO",
+        "edit_ops": [
+          "KEEP",
+          "SUB",
+          "KEEP",
+          "KEEP"
+        ],
+        "engine_trace": [
+          "tokenize_parse_and_label_normalization",
+          "premise_scope",
+          "token_alignment",
+          "lexical_provider_and_polarity_map",
+          "five_relation_composition",
+          "answer_decoding"
+        ],
+        "fallback_used": false,
+        "lexical_evidence": "RIGHT_ENTAILS_LEFT",
+        "polarity": "up",
+        "relation": "A",
+        "status": "PASS"
+      },
+      "A_provider_calls": 1,
+      "B": {
+        "alignment_distance": 1,
+        "answer": "NO",
+        "edit_ops": [
+          "KEEP",
+          "SUB",
+          "KEEP",
+          "KEEP"
+        ],
+        "engine_trace": [
+          "tokenize_parse_and_label_normalization",
+          "premise_scope",
+          "token_alignment",
+          "lexical_provider_and_polarity_map",
+          "five_relation_composition",
+          "answer_decoding"
+        ],
+        "fallback_used": false,
+        "lexical_evidence": "RIGHT_ENTAILS_LEFT",
+        "polarity": "up",
+        "relation": "A",
+        "status": "PASS"
+      },
+      "B_directional_calls": 2,
+      "B_fallback_calls": 0,
+      "C": {
+        "alignment_distance": 1,
+        "answer": "NO",
+        "edit_ops": [
+          "KEEP",
+          "SUB",
+          "KEEP",
+          "KEEP"
+        ],
+        "engine_trace": [
+          "tokenize_parse_and_label_normalization",
+          "premise_scope",
+          "token_alignment",
+          "lexical_provider_and_polarity_map",
+          "five_relation_composition",
+          "answer_decoding"
+        ],
+        "fallback_used": false,
+        "lexical_evidence": "RIGHT_ENTAILS_LEFT",
+        "polarity": "up",
+        "relation": "A",
+        "status": "PASS"
+      },
+      "C_directional_calls": 2,
+      "C_fallback_calls": 0,
+      "case": [
+        "Some animal barks.",
+        "Some dog barks.",
+        "animal",
+        "dog"
+      ],
+      "seconds": 0.019243237002228852
+    },
+    {
+      "A": {
+        "alignment_distance": 1,
+        "answer": "YES",
+        "edit_ops": [
+          "KEEP",
+          "SUB",
+          "KEEP",
+          "KEEP"
+        ],
+        "engine_trace": [
+          "tokenize_parse_and_label_normalization",
+          "premise_scope",
+          "token_alignment",
+          "lexical_provider_and_polarity_map",
+          "five_relation_composition",
+          "answer_decoding"
+        ],
+        "fallback_used": false,
+        "lexical_evidence": "LEFT_ENTAILS_RIGHT",
+        "polarity": "up",
+        "relation": "@",
+        "status": "PASS"
+      },
+      "A_provider_calls": 1,
+      "B": {
+        "alignment_distance": 1,
+        "answer": "YES",
+        "edit_ops": [
+          "KEEP",
+          "SUB",
+          "KEEP",
+          "KEEP"
+        ],
+        "engine_trace": [
+          "tokenize_parse_and_label_normalization",
+          "premise_scope",
+          "token_alignment",
+          "lexical_provider_and_polarity_map",
+          "five_relation_composition",
+          "answer_decoding"
+        ],
+        "fallback_used": true,
+        "lexical_evidence": "LEFT_ENTAILS_RIGHT",
+        "polarity": "up",
+        "relation": "@",
+        "status": "PASS"
+      },
+      "B_directional_calls": 2,
+      "B_fallback_calls": 1,
+      "C": {
+        "alignment_distance": 1,
+        "answer": "YES",
+        "edit_ops": [
+          "KEEP",
+          "SUB",
+          "KEEP",
+          "KEEP"
+        ],
+        "engine_trace": [
+          "tokenize_parse_and_label_normalization",
+          "premise_scope",
+          "token_alignment",
+          "lexical_provider_and_polarity_map",
+          "five_relation_composition",
+          "answer_decoding"
+        ],
+        "fallback_used": true,
+        "lexical_evidence": "LEFT_ENTAILS_RIGHT",
+        "polarity": "up",
+        "relation": "@",
+        "status": "PASS"
+      },
+      "C_directional_calls": 2,
+      "C_fallback_calls": 1,
+      "case": [
+        "Some dog barks.",
+        "Some animal barks.",
+        "dog",
+        "animal"
+      ],
+      "seconds": 0.016828800002258504
+    },
+    {
+      "A": {
+        "engine_trace": [
+          "tokenize_parse_and_label_normalization",
+          "premise_scope",
+          "token_alignment",
+          "lexical_provider_and_polarity_map",
+          "five_relation_composition",
+          "answer_decoding"
+        ],
+        "evidence": "AMBIGUOUS",
+        "fallback_used": false,
+        "status": "UNSUPPORTED_AMBIGUOUS"
+      },
+      "A_provider_calls": 1,
+      "B": {
+        "engine_trace": [
+          "tokenize_parse_and_label_normalization",
+          "premise_scope",
+          "token_alignment",
+          "lexical_provider_and_polarity_map",
+          "five_relation_composition",
+          "answer_decoding"
+        ],
+        "evidence": "AMBIGUOUS",
+        "fallback_used": false,
+        "status": "UNSUPPORTED_AMBIGUOUS"
+      },
+      "B_directional_calls": 2,
+      "B_fallback_calls": 0,
+      "C": {
+        "engine_trace": [
+          "tokenize_parse_and_label_normalization",
+          "premise_scope",
+          "token_alignment",
+          "lexical_provider_and_polarity_map",
+          "five_relation_composition",
+          "answer_decoding"
+        ],
+        "evidence": "AMBIGUOUS",
+        "fallback_used": false,
+        "status": "UNSUPPORTED_AMBIGUOUS"
+      },
+      "C_directional_calls": 2,
+      "C_fallback_calls": 0,
+      "case": [
+        "Some dog barks.",
+        "Some animal barks.",
+        "dog",
+        "animal"
+      ],
+      "seconds": 0.017208886001753854
+    },
+    {
+      "A": {
+        "alignment_distance": 2,
+        "edit_ops": [
+          "KEEP",
+          "INSERT",
+          "SUB",
+          "KEEP",
+          "KEEP"
+        ],
+        "engine_trace": [
+          "tokenize_parse_and_label_normalization",
+          "premise_scope",
+          "token_alignment",
+          "lexical_provider_and_polarity_map",
+          "five_relation_composition",
+          "answer_decoding"
+        ],
+        "status": "UNSUPPORTED_ALIGNMENT_SHAPE"
+      },
+      "A_provider_calls": 0,
+      "B": {
+        "alignment_distance": 2,
+        "edit_ops": [
+          "KEEP",
+          "INSERT",
+          "SUB",
+          "KEEP",
+          "KEEP"
+        ],
+        "engine_trace": [
+          "tokenize_parse_and_label_normalization",
+          "premise_scope",
+          "token_alignment",
+          "lexical_provider_and_polarity_map",
+          "five_relation_composition",
+          "answer_decoding"
+        ],
+        "status": "UNSUPPORTED_ALIGNMENT_SHAPE"
+      },
+      "B_directional_calls": 0,
+      "B_fallback_calls": 0,
+      "C": {
+        "alignment_distance": 2,
+        "edit_ops": [
+          "KEEP",
+          "INSERT",
+          "SUB",
+          "KEEP",
+          "KEEP"
+        ],
+        "engine_trace": [
+          "tokenize_parse_and_label_normalization",
+          "premise_scope",
+          "token_alignment",
+          "lexical_provider_and_polarity_map",
+          "five_relation_composition",
+          "answer_decoding"
+        ],
+        "status": "UNSUPPORTED_ALIGNMENT_SHAPE"
+      },
+      "C_directional_calls": 0,
+      "C_fallback_calls": 0,
+      "case": [
+        "Some dog barks.",
+        "Some old animal barks.",
+        "dog",
+        "animal"
+      ],
+      "seconds": 0.019118661002721637
+    }
+  ],
+  "checks": [
+    {
+      "case_index": 0,
+      "expected": [
+        "YES",
+        "YES",
+        "YES"
+      ],
+      "expected_directional_calls_B_C": [
+        2,
+        2
+      ],
+      "observed": [
+        "YES",
+        "YES",
+        "YES"
+      ],
+      "observed_directional_calls_B_C": [
+        2,
+        2
+      ],
+      "pass": true,
+      "provider_call_contract_pass": true,
+      "same_engine_trace": true
+    },
+    {
+      "case_index": 1,
+      "expected": [
+        "NO",
+        "NO",
+        "NO"
+      ],
+      "expected_directional_calls_B_C": [
+        2,
+        2
+      ],
+      "observed": [
+        "NO",
+        "NO",
+        "NO"
+      ],
+      "observed_directional_calls_B_C": [
+        2,
+        2
+      ],
+      "pass": true,
+      "provider_call_contract_pass": true,
+      "same_engine_trace": true
+    },
+    {
+      "case_index": 2,
+      "expected": [
+        "NO",
+        "NO",
+        "NO"
+      ],
+      "expected_directional_calls_B_C": [
+        2,
+        2
+      ],
+      "observed": [
+        "NO",
+        "NO",
+        "NO"
+      ],
+      "observed_directional_calls_B_C": [
+        2,
+        2
+      ],
+      "pass": true,
+      "provider_call_contract_pass": true,
+      "same_engine_trace": true
+    },
+    {
+      "case_index": 3,
+      "expected": [
+        "YES",
+        "YES",
+        "YES"
+      ],
+      "expected_directional_calls_B_C": [
+        2,
+        2
+      ],
+      "observed": [
+        "YES",
+        "YES",
+        "YES"
+      ],
+      "observed_directional_calls_B_C": [
+        2,
+        2
+      ],
+      "pass": true,
+      "provider_call_contract_pass": true,
+      "same_engine_trace": true
+    },
+    {
+      "case_index": 4,
+      "expected": [
+        "UNSUPPORTED_AMBIGUOUS",
+        "UNSUPPORTED_AMBIGUOUS",
+        "UNSUPPORTED_AMBIGUOUS"
+      ],
+      "expected_directional_calls_B_C": [
+        2,
+        2
+      ],
+      "observed": [
+        "UNSUPPORTED_AMBIGUOUS",
+        "UNSUPPORTED_AMBIGUOUS",
+        "UNSUPPORTED_AMBIGUOUS"
+      ],
+      "observed_directional_calls_B_C": [
+        2,
+        2
+      ],
+      "pass": true,
+      "provider_call_contract_pass": true,
+      "same_engine_trace": true
+    },
+    {
+      "case_index": 5,
+      "expected": [
+        "UNSUPPORTED_ALIGNMENT_SHAPE",
+        "UNSUPPORTED_ALIGNMENT_SHAPE",
+        "UNSUPPORTED_ALIGNMENT_SHAPE"
+      ],
+      "expected_directional_calls_B_C": [
+        0,
+        0
+      ],
+      "observed": [
+        "UNSUPPORTED_ALIGNMENT_SHAPE",
+        "UNSUPPORTED_ALIGNMENT_SHAPE",
+        "UNSUPPORTED_ALIGNMENT_SHAPE"
+      ],
+      "observed_directional_calls_B_C": [
+        0,
+        0
+      ],
+      "pass": true,
+      "provider_call_contract_pass": true,
+      "same_engine_trace": true
+    },
+    {
+      "case_index": "ambiguity_contract",
+      "expected": "AMBIGUOUS",
+      "observed": "AMBIGUOUS",
+      "pass": true
+    },
+    {
+      "case_index": "zero_direction_contract",
+      "expected": "FALLBACK_REQUIRED",
+      "observed": "FALLBACK_REQUIRED",
+      "pass": true
+    }
+  ],
+  "data_accessed": false,
+  "limitations": [
+    "authored fixtures only",
+    "B/C are deterministic stubs, not learned models",
+    "no WordNet queries, corpus rows, labels, data coverage or accuracy",
+    "five-relation unreported table cells and phrase-answer map remain project conventions"
+  ],
+  "model_fit": false,
+  "model_load_seconds": 0.4877546070019889,
+  "parser": {
+    "model": "3.8.0",
+    "spacy": "3.8.0"
+  },
+  "peak_rss_kib": 138112,
+  "protocol": "research/NATLOG_PROVIDER_INTERFACE_AMENDMENT_001_20261210.md",
+  "status": "PASS_SHARED_ENGINE_MECHANICS_ONLY",
+  "thread_oracle": {
+    "A": "static sense provider",
+    "B": "context directional stub",
+    "C": "sparse directional stub"
+  },
+  "total_seconds": 0.6024831790018652,
+  "wordnet_queries": 0
+}
