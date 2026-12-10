@@ -1,0 +1,31 @@
+# Next research step decision (2026-12-10)
+
+Status: **PROGRAM ACTIVE / NOT COMPLETE.** This decision selects the next executable research hypothesis while preserving the fact that its evaluation remains gated.
+
+## Candidate comparison and selection
+
+| Candidate | Research value | Executability now | Decision |
+|---|---|---|---|
+| FAUSTUS R75 v8 r9 semantic transfer | Nearest current route from language to a structured relation representation and fixed marker executor | Not executable: all 140 form judgments, 140 trigger/tag decisions and 66 overlap decisions remain blank; no rows may be generated | Keep as the primary natural-language FAUSTUS study, pending independent review |
+| Controlled property-inheritance representation study | Best current design for separating H1/H2/H3, with A/B/C/D/E/F/G/O controls and no third-party data rights | Not yet executable: Packet013 exact-commit source review is absent and integrated temporary runner/resource gate remains open | Select as the next conditional hypothesis; run its pre-data gates in order, then the frozen H1 lane if they pass |
+| SHRUTI event simulator | A bounded event-queue correction to R15's formula-dispatch limitation | R15b's six-case mechanics question is answered; no representation/performance hypothesis follows | Close this mechanics cycle; no further toy simulation without a new primary-source-grounded question |
+
+R75 is the best direct FAUSTUS semantic target, but the immediate next **executable** hypothesis is the controlled synthetic representation study because its protocol can independently test representation quality and transfer to a fixed classical executor. This is conditional on review and resource gates; it is not authorization to access registered data now. SHRUTI is not the next research lane because R15b has already answered only its narrowly frozen mechanics question.
+
+## Selected hypothesis (conditional on gates)
+
+- **H:** On generated property-inheritance worlds, replacing the classical A representation with the directly trained lightweight E representation while holding the classical executor and query workload fixed improves held-out answer accuracy; this is an H1 test only. It does not test whether a teacher-derived representation transfers (H2), whether the executor beats a lightweight neural model (H3), or why historical systems underperformed.
+- **T:** First validate an independent report against the exact clean commit and all 16 Packet013 code-role hashes. Then run the frozen integrated temporary production/resource gate without retaining registered inputs or outcomes. If it passes, generate only the registered training/development material under the preregistered command, verify it independently, and execute the preregistered H1 lane with its five seeds and independent cluster bootstrap. Keep H2/H3 and the O diagnostic separate and unopened unless their own registered gates pass.
+- **D:** `PASS` only if all frozen integrity/source/resource gates pass and the registered H1 accuracy gate specified in the preregistration is met with the registered confidence rule. `FAIL` if any preregistered adequacy or integrity gate fails. `UNCERTAIN` if the interval crosses the decision boundary or a measured resource estimate cannot support the registered run. `NOT_RUN` until an independent exact-commit review and temporary runner/resource gate both pass. No thresholds may be changed after inspecting outcomes.
+- **C:** The synthetic task may be too templatic or easier than natural language; the label generator may favor its own representations; benchmark-level gains may not transfer to human semantics; or improvements may reflect feature capacity rather than a historically missing representation capability. The held-fixed executor, matched controls and independent generator/replay reduce but do not eliminate these alternatives.
+- **U:** No independent source review or production resource pass is currently recorded. Prior smoke forwards/profile checks do not establish integrated runtime, task accuracy or feasibility under the complete study budget. R75's human semantic review is separately absent.
+
+## Order and stopping rules
+
+1. Do not generate registered worlds until the exact-commit independent source review is valid and the full temporary production/resource gate passes.
+2. If either gate fails, preserve the attempt, repair additively, obtain review of the changed source target and rerun the gate; do not substitute a mechanics fixture for the required review.
+3. If gates pass, run H1 only as frozen. H2, H3 and ideal-oracle O are separate claims and cannot be inferred from H1.
+4. In parallel, R75 stays the primary natural-language FAUSTUS route; do not generate until all independent r9 worksheets are complete and validated.
+5. R15b closes as bounded mechanics evidence. Do not present its six-case pass as a research-goal result.
+
+This decision chooses a conditional next hypothesis, not an overall stopping point. The program remains **ACTIVE / NOT COMPLETE**.
