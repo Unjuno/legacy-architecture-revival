@@ -29,7 +29,7 @@ def verify(path: Path) -> dict:
             continue
         status, polarity, relation, answer = expected
         if row.get("status") != status:
-            errors.append(f"{case_id}:status:{row.get('status')}!=${status}")
+            errors.append(f"{case_id}:status:{row.get('status')}!={status}")
         observed = row.get("observed", {})
         if status == "PASS":
             got = (row.get("status"), observed.get("polarity"), observed.get("composed_relation"), observed.get("answer"))
@@ -41,7 +41,7 @@ def verify(path: Path) -> dict:
             if case_id in {"I1", "X1", "M1"}:
                 ops = [item["op"] for item in row.get("alignment", [])]
                 nonkeep = [op for op in ops if op != "KEEP"]
-                if not (len(nonkeep) == 1 and nonkeep[0] in {"INSERT", "DELETE"}) and case_id != "M1":
+                if case_id in {"I1", "X1"} and not (len(nonkeep) == 1 and nonkeep[0] in {"INSERT", "DELETE"}):
                     errors.append(f"{case_id}:expected_single_insert_or_delete:{ops}")
                 if case_id == "M1" and len(nonkeep) != 2:
                     errors.append(f"{case_id}:expected_two_nonkeep_edits:{ops}")
