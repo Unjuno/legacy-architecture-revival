@@ -1,0 +1,70 @@
+{
+  "screen_status": "ADVANCE_TO_RELEASE_AND_SPLIT_DESIGN_ONLY",
+  "payload_access": "NOT_RUN",
+  "search_coverage": {
+    "workstreams": 3,
+    "queries": 6,
+    "num_results_per_query": 10,
+    "sources_reviewed": 60,
+    "query_angles": [
+      "Official full WiMCor corpus download and rights location",
+      "WiMCor split grouping and leakage evidence",
+      "Metonymy target mapping relation to FAUSTUS View Application"
+    ]
+  },
+  "primary_paper": {
+    "title": "A Large Harvested Corpus of Location Metonymy",
+    "authors": ["Kevin Alex Mathews", "Michael Strube"],
+    "venue": "LREC 2020",
+    "pages": "5678-5687",
+    "url": "https://aclanthology.org/2020.lrec-1.697/",
+    "pdf_url": "https://aclanthology.org/2020.lrec-1.697.pdf",
+    "dataset_license_claim": "CC BY-SA 3.0 Unported",
+    "code_license_claim": "GPLv3",
+    "reported_instances": 206000,
+    "reported_metonymic_pairs": 5404,
+    "fine_label": "specific Wikipedia article"
+  },
+  "author_repository": {
+    "url": "https://github.com/nlpAThits/WiMCor",
+    "license_metadata": "GPL-3.0",
+    "branch": "master",
+    "head_commit": "f9c0456fcd39d2a42b9c3b5839b992488295dee9",
+    "recursive_tree_sha": "f9c0456fcd39d2a42b9c3b5839b992488295dee9",
+    "release_count": 0,
+    "complete_corpus_present_in_tree": false,
+    "sample_files": [
+      {"path":"glove/sample_data/wiki_ARTIFACT_test.txt","size":279928,"blob":"c54ee21469154118a03059938c40f042127bf7b6"},
+      {"path":"glove/sample_data/wiki_ARTIFACT_train.txt","size":274122,"blob":"0d49b797b1d991f946b2dc55ecf1c1e3fc40e779"},
+      {"path":"glove/sample_data/wiki_EVENT_test.txt","size":107631,"blob":"20344c06da309ef42c7efad106bd9b3111d018a5"},
+      {"path":"glove/sample_data/wiki_EVENT_train.txt","size":292670,"blob":"44bab99f17a2583c0fb65757a8c02cb804177f53"},
+      {"path":"glove/sample_data/wiki_INSTITUTE_test.txt","size":262554,"blob":"e0b8d4147f0957a0b36a999b292b66536143a8d9"},
+      {"path":"glove/sample_data/wiki_INSTITUTE_train.txt","size":252736,"blob":"1c7a7793ac45b4787ab8aecbcf22c043aabafcf1"},
+      {"path":"glove/sample_data/wiki_LOCATION_test.txt","size":286620,"blob":"f67ef98d280da3756bb0df452cbbd67042e5cb42"},
+      {"path":"glove/sample_data/wiki_LOCATION_train.txt","size":282281,"blob":"2152846689e15a2ce522248ab46b595bbd4099ea"},
+      {"path":"glove/sample_data/wiki_TEAM_test.txt","size":203517,"blob":"3d4b8a89c42dc2a07a7f334b12ff17aa7d708eb8"},
+      {"path":"glove/sample_data/wiki_TEAM_train.txt","size":216062,"blob":"76d252224dd943c18d2a0dc49e525afb9abc9bf0"}
+    ],
+    "sample_file_bytes_total": 2458121
+  },
+  "human_quality_check": {
+    "random_sample_n": 200,
+    "both_reviewers_marked_all_labels_right": 177,
+    "rate": 0.885,
+    "wilson_95_interval": [0.833352831, 0.9221362677],
+    "reported_cohens_kappa": 0.05,
+    "reported_pabak": 0.78,
+    "note": "This is reviewer agreement on a limited sample, not an estimate of semantic truth or a row-level adjudication release."
+  },
+  "split": {
+    "paper_reported_ratio": "60/20/20",
+    "assignment_method": "NOT_SPECIFIED_IN_REVIEWED_TEXT",
+    "unit": "NOT_SPECIFIED_IN_REVIEWED_TEXT",
+    "pair_entity_document_disjointness": "NOT_ESTABLISHED"
+  },
+  "not_accessed": [
+    "all ten author-repository sample data file contents",
+    "any full WiMCor XML/CSV/JSON data file",
+    "any benchmark example or split row"
+  ]
+}

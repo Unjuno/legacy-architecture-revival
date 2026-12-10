@@ -2,6 +2,10 @@
 
 Date: 2026-12-08 update. Status: **program active; target architecture not yet established**.
 
+### WiMCor metonymy candidate follow-up (2026-12-10)
+
+The author paper's fine label is a specific Wikipedia article, so WiMCor is a better candidate for a bounded metonymic referent-resolution H1 than a binary-only metonymy corpus. The paper explicitly states CC BY-SA 3.0 for the data, but its author-linked repository currently contains only ten small sample files and code; the complete 206K dataset is absent from the current tree, no release asset exists, and the 60/20/20 partition method/grouping is unspecified. Labels are automatically constructed; two students checked a random 200 and both marked all labels right in 177 cases, with reported κ=.05/PABAK=.78. No payload was accessed. This does not measure View Application's violation/repair/agenda path and creates no H1/H2/H3 result. Disposition: release/split design only; require an exact full-corpus route and source-disjoint split before any payload. See [candidate audit](WIMCOR_METONYMY_CANDIDATE_FOLLOWUP_20261210.md) and [screen archive](../results/wimcor_source_candidate_screen_20261210_attempt001/README.md). Overall objective ACTIVE / NOT COMPLETE.
+
 ### R87 current-contract regression (2026-12-10)
 
 Amendment004 was committed before its confirmatory replay. The current source-target-slot verifier passed all 15 prior typed-graph fixtures and both integrity diagnostics; attempt004 records exact case facts, oracle/runtime outcomes, source commit, environment and copied dependencies with checksums. This resolves attempt003's old-verifier output-schema incompatibility across the finite fixture suite. It does not establish Norvig/KODIAK equivalence, language meaning, H1/H2/H3 or computational efficiency. The preregistered attempt is a project-mechanics consistency result, not evidence about the historical causes of system performance. See [amendment004](R87_VIEW_APPLICATION_MECHANICS_AMENDMENT_004.md) and [attempt004](../results/r87_view_mapping_identity_20261210_attempt004/README.md). Overall objective ACTIVE / NOT COMPLETE.

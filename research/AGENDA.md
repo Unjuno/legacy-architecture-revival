@@ -1,5 +1,9 @@
 # Research agenda
 
+## WiMCor metonymy candidate screen (2026-12-10)
+
+WiMCor has exact referent-article labels, unlike binary metonymy detection, and the primary paper declares CC BY-SA 3.0 data. However, its 60/20/20 split assignment/grouping method is unspecified, labels were automatically assigned with only a limited manual review, and the author-linked GitHub repository has ten small samples but not the full 206K corpus or release asset. No payload was accessed. Advance to source/release and split design only; do not model yet. This candidate is referent-resolution H1, not a full View Application benchmark. The next search should focus on datasets with an exact semantic target and author-controlled full release, and close the rights/split gates before any access. PR #1 also has no independent human review for current R75/R83 packets; those remain gated. See [WiMCor audit](WIMCOR_METONYMY_CANDIDATE_FOLLOWUP_20261210.md) and [archive](../results/wimcor_source_candidate_screen_20261210_attempt001/README.md). Overall objective ACTIVE / NOT COMPLETE.
+
 ## R87 current-contract regression outcome (2026-12-10)
 
 Amendment004's frozen replay passed all 15 legacy typed-graph fixtures and two integrity diagnostics using source-target-slot view identifiers. The exact inputs, runtime/oracle dependencies, report and checksums are archived. This resolves the old verifier's schema mismatch for the fixture suite only. No natural-language semantics, historical fidelity, H1/H2/H3 or efficiency was evaluated. Next: keep R98 language data gated for independent semantic review; continue data-free source/mechanics analysis or advance only a task with rights-cleared data and an independent semantic oracle. See [protocol](R87_VIEW_APPLICATION_MECHANICS_AMENDMENT_004.md) and [attempt004](../results/r87_view_mapping_identity_20261210_attempt004/README.md). The overall objective remains ACTIVE.
