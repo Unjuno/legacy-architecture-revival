@@ -84,7 +84,7 @@ def target_character_span(text: str, target: str, nlp=None) -> tuple[int, int]:
 
 
 def miniLM_pair_features(tokenizer, model, rows: Sequence[WHiCRow], *, batch_size=32,
-                         max_length=128, nlp=None) -> np.ndarray:
+                         max_length=128, nlp=None, target_spans=None) -> np.ndarray:
     """Encode ordered target-in-context pairs as concatenated 384+384 vectors."""
     import torch
 
@@ -93,13 +93,20 @@ def miniLM_pair_features(tokenizer, model, rows: Sequence[WHiCRow], *, batch_siz
     for row in rows:
         contexts.extend((row.context_left, row.context_right))
         targets.extend((row.target_left, row.target_right))
+    if target_spans is not None and len(target_spans) != len(contexts):
+        raise ValueError("target_spans must contain one (start,end) pair per context")
     out = np.empty((len(contexts), 384), dtype=np.float32)
     model.eval()
     with torch.inference_mode():
         for lo in range(0, len(contexts), batch_size):
             texts = contexts[lo:lo + batch_size]
             block_targets = targets[lo:lo + batch_size]
-            offsets_chars = [target_character_span(t, w, nlp=nlp) for t, w in zip(texts, block_targets)]
+            if target_spans is None:
+                offsets_chars = [target_character_span(t, w, nlp=nlp) for t, w in zip(texts, block_targets)]
+            else:
+                offsets_chars = target_spans[lo:lo + len(texts)]
+                if any(a < 0 or b <= a or b > len(text) for (a, b), text in zip(offsets_chars, texts)):
+                    raise ValueError("invalid precomputed target span")
             enc = tokenizer(texts, return_offsets_mapping=True, padding=True, truncation=True,
                             max_length=max_length, return_tensors="pt")
             offsets = enc.pop("offset_mapping").cpu().numpy()
@@ -131,8 +138,10 @@ class DirectionalHead:
         self.model = None
         self.tokenizer = None
         self.encoder = None
+        self.parser = None
 
-    def fit_tfidf(self, rows: Sequence[WHiCRow], *, seed: int):
+    def fit_tfidf(self, rows: Sequence[WHiCRow], *, seed: int, vectorizer=None,
+                  train_matrix=None):
         from sklearn.feature_extraction.text import TfidfVectorizer
         from sklearn.linear_model import LogisticRegression
         if self.representation != "tfidf":
@@ -141,9 +150,9 @@ class DirectionalHead:
         # negative as the converse positive or manufacture reverse labels.
         pair_docs = [_context_document(row, "left") + " [PAIR] " + _context_document(row, "right")
                      for row in rows]
-        self.vectorizer = TfidfVectorizer(ngram_range=(1, 2), min_df=1, max_features=50_000,
-                                          sublinear_tf=True, dtype=np.float32)
-        x = self.vectorizer.fit_transform(pair_docs)
+        self.vectorizer = vectorizer or TfidfVectorizer(ngram_range=(1, 2), min_df=1, max_features=50_000,
+                                                        sublinear_tf=True, dtype=np.float32)
+        x = self.vectorizer.fit_transform(pair_docs) if train_matrix is None else train_matrix
         self.model = LogisticRegression(solver="saga", max_iter=2_000, tol=1e-4, C=1.0,
                                         random_state=seed)
         y = np.asarray([row.label for row in rows], dtype=np.int64)
@@ -180,21 +189,38 @@ class DirectionalHead:
         if self.encoder is None or self.tokenizer is None or self.model is None:
             raise RuntimeError("MiniLM provider requires loaded encoder/tokenizer and fitted head")
         row = WHiCRow(left_context, left_word, right_context, right_word, 0)
-        feat = miniLM_pair_features(self.tokenizer, self.encoder, [row])
+        feat = miniLM_pair_features(self.tokenizer, self.encoder, [row], nlp=self.parser)
         return bool(self.model.predict(feat)[0] == 1)
 
     def __call__(self, query: Query) -> Evidence:
-        forward = self.predict_direction(query.left_word, query.left_context,
-                                         query.right_word, query.right_context)
-        reverse = self.predict_direction(query.right_word, query.right_context,
-                                         query.left_word, query.left_context)
-        if forward and not reverse:
-            return Evidence.LEFT_ENTAILS_RIGHT
-        if reverse and not forward:
-            return Evidence.RIGHT_ENTAILS_LEFT
-        if forward and reverse:
-            return Evidence.AMBIGUOUS
-        return Evidence.FALLBACK_REQUIRED
+        if self.model is None:
+            raise RuntimeError("directional head is not fitted")
+        if self.representation == "tfidf":
+            if self.vectorizer is None:
+                raise RuntimeError("TF-IDF vectorizer is not fitted")
+            left = f"{query.left_word} [TARGET] {query.left_context}"
+            right = f"{query.right_word} [TARGET] {query.right_context}"
+            docs = [left + " [PAIR] " + right, right + " [PAIR] " + left]
+            predictions = self.model.predict(self.vectorizer.transform(docs))
+        else:
+            if self.encoder is None or self.tokenizer is None:
+                raise RuntimeError("MiniLM provider requires loaded encoder/tokenizer")
+            row = WHiCRow(query.left_context, query.left_word, query.right_context,
+                          query.right_word, 0)
+            forward = miniLM_pair_features(self.tokenizer, self.encoder, [row], nlp=self.parser)
+            reverse = np.concatenate((forward[:, 384:], forward[:, :384]), axis=1)
+            predictions = self.model.predict(np.concatenate((forward, reverse), axis=0))
+        return _directional_evidence(bool(predictions[0] == 1), bool(predictions[1] == 1))
+
+
+def _directional_evidence(forward: bool, reverse: bool) -> Evidence:
+    if forward and reverse:
+        return Evidence.AMBIGUOUS
+    if forward:
+        return Evidence.LEFT_ENTAILS_RIGHT
+    if reverse:
+        return Evidence.RIGHT_ENTAILS_LEFT
+    return Evidence.FALLBACK_REQUIRED
 
 
 class WordNetNounProvider:

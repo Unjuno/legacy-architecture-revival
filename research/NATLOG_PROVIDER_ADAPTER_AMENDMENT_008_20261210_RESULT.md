@@ -1,0 +1,3 @@
+# NatLog shared directional feature result amendment008
+
+The preregistered data-free comparison passed all eight authored cases (four directional truth patterns × MiniLM and TF-IDF). Batched MiniLM performed one feature extraction and used exactly swapped concatenation for reverse direction; TF-IDF made one two-document transform. Evidence matched the separate-call reference for LEFT, RIGHT, ambiguous and fallback outcomes. No model weights, benchmark rows or WordNet files were loaded. This establishes only mechanics/parity, not measured speedup, quality, H1/H2/H3 or inference efficiency. See `experiments/natlog_h1/audit_shared_direction_features.py`. Overall goal ACTIVE / NOT COMPLETE.
