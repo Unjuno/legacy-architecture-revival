@@ -12,7 +12,7 @@ import en_core_web_sm
 import spacy
 
 from .provider_interface_mechanics import Evidence, execute_pair
-from .whic_provider_adapters import WordNetNounProvider
+from .whic_provider_adapters import ParsedNounOnlyStaticProvider, WordNetNounProvider
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -56,11 +56,12 @@ def run():
     start = time.perf_counter()
     wordnet = WordNetNounProvider(DB)
     wordnet_load_seconds = time.perf_counter() - start
+    static = ParsedNounOnlyStaticProvider(nlp, wordnet)
 
     outputs = []
     for case in CASES:
-        primary = FallbackProvider() if case["id"] == "W1" else CountingProvider(wordnet)
-        fallback = CountingProvider(wordnet) if case["id"] == "W1" else None
+        primary = FallbackProvider() if case["id"] == "W1" else CountingProvider(static)
+        fallback = CountingProvider(static) if case["id"] == "W1" else None
         t0 = time.perf_counter()
         result = execute_pair(nlp, TABLE, case["p"], case["h"], case["pt"], case["ht"], primary, fallback)
         outputs.append({"case_id": case["id"], "result": result,
