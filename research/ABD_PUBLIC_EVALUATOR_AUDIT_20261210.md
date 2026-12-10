@@ -15,6 +15,19 @@ Frozen source: official repository `SerafimBatzoglou/concept-synth`, release tag
 3. `src/concept_synth/abduction/evaluate_abd_b1.py:470-519` calls `check_abd_partial_all_worlds`, reports each returned `result.cost`, sums it, and subtracts `optCost`. It imports `compute_abd_partial_alpha_best_cost` but does not call it in this evaluation path. `check_abd_partial_all_worlds` at checker lines 1464+ simply aggregates the validity checker costs.
 4. The release's source test `tests/test_abduction_smoke.py` compares selected partial/skeptical reevaluation to the frozen cache. Such parity can show that the public pipeline reproduces a cache, but it does not independently validate that the cost matches the minimum-completion definition. The source test itself reads payloads if run; it was not run here.
 
+The release-artifact test checks file hashes/counts/schema. The smoke test's cache parity check is therefore a replay check, not an independent oracle for the definition of minimum completion cost. No release test was executed.
+
+### Source-file hashes at the pinned commit
+
+SHA-256 over the exact files returned by `git show <commit>:<path>`:
+
+| Path | SHA-256 |
+| --- | --- |
+| `src/concept_synth/abduction/abd_b1_z3_checker.py` | `0c3e93aa32af91f2a27e90221d1297cf81d61cc9d3d92e3c821f5a8cccca4274` |
+| `src/concept_synth/abduction/evaluate_abd_b1.py` | `873fdd012246d9c5f29594313eedee8c45fce642e1bc85d93bd34af1d97ff620` |
+| `tests/test_abduction_smoke.py` | `3f796c632a88efaa7a1158ef6865104dcfea944a7b38b80efeec8121ff1a8f52` |
+| `tests/test_abduction_release_artifacts.py` | `fc11d07f9539540f3843d5fd44c97994d190d50a0b5065202a9d69fdb763ab84` |
+
 ## H/T/D/C/U
 
 - **H:** In an ABD-Partial case where two satisfying completions induce different `|alpha|`, the public evaluator's reported cost can exceed the actual best-case cost and may vary with solver behavior.
