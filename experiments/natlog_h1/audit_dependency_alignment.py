@@ -70,6 +70,17 @@ FIXTURES = {
         dep(2, "barks", "bark", "VERB", "ROOT", None),
         dep(3, "loudly", "loudly", "ADV", "advmod", 2),
     ], 3, Polarity.DOWN),
+    "few_restrictor_down_under_fixed_count_formalization": ([
+        dep(0, "few", "few", "DET", "det", 1),
+        dep(1, "dog", "dog", "NOUN", "nsubj", 2),
+        dep(2, "barks", "bark", "VERB", "ROOT", None),
+    ], 1, Polarity.DOWN),
+    "few_scope_down_under_fixed_count_formalization": ([
+        dep(0, "few", "few", "DET", "det", 1),
+        dep(1, "dog", "dog", "NOUN", "nsubj", 2),
+        dep(2, "barks", "bark", "VERB", "ROOT", None),
+        dep(3, "loudly", "loudly", "ADV", "advmod", 2),
+    ], 3, Polarity.DOWN),
     "most_restrictor_nonmonotone": ([
         dep(0, "most", "most", "DET", "det", 1),
         dep(1, "dog", "dog", "NOUN", "nsubj", 2),
@@ -194,7 +205,7 @@ def audit():
         align_rows.append({"premise": premise, "hypothesis": hypothesis, "cost": distance,
                            "operations": [asdict(e) for e in path]})
     return {
-        "status": "PASS_FAIL_CLOSED_SCOPE_FIXTURES",
+        "status": "PASS_FAIL_CLOSED_SCOPE_FIXTURES_WITH_PROJECT_FEW_SIGNATURE",
         "scope_fixtures": len(scope_rows),
         "alignment_fixtures": len(align_rows),
         "scope": scope_rows,
@@ -207,6 +218,7 @@ def audit():
             "no FraCaS/WHiC rows, parser weights or model outputs accessed",
             "an independent audit found that the earlier version could default an orphan target to UP; root connectivity is now validated and orphan/multiple-root fixtures reject",
             "the adapter accepts only content-word targets and rejects unknown determiners, malformed negation, malformed or non-if clause markers, coordination and embedded clauses",
+            "few's subject-restrictor polarity depends on its project formalization; its existing fixtures exercise only the fixed-count rule and are not evidence about contextual English FEW",
         ],
     }
 

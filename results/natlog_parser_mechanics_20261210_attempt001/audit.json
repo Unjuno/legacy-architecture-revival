@@ -141,7 +141,8 @@
     "token-level Levenshtein alignment omits NatLog's parse-constituent span costs and has no semantic alignment oracle",
     "no FraCaS/WHiC rows, parser weights or model outputs accessed",
     "an independent audit found that the earlier version could default an orphan target to UP; root connectivity is now validated and orphan/multiple-root fixtures reject",
-    "the adapter accepts only content-word targets and rejects unknown determiners, malformed negation, malformed or non-if clause markers, coordination and embedded clauses"
+    "the adapter accepts only content-word targets and rejects unknown determiners, malformed negation, malformed or non-if clause markers, coordination and embedded clauses",
+    "few's subject-restrictor polarity depends on its project formalization; its existing fixtures exercise only the fixed-count rule and are not evidence about contextual English FEW"
   ],
   "scope": [
     {
@@ -225,6 +226,24 @@
       "fixture": "no_scope_down",
       "operators": [
         "quantifier:no:subject"
+      ],
+      "reason": "composed_supported_operators"
+    },
+    {
+      "actual": "down",
+      "expected": "down",
+      "fixture": "few_restrictor_down_under_fixed_count_formalization",
+      "operators": [
+        "quantifier:few:subject"
+      ],
+      "reason": "composed_supported_operators"
+    },
+    {
+      "actual": "down",
+      "expected": "down",
+      "fixture": "few_scope_down_under_fixed_count_formalization",
+      "operators": [
+        "quantifier:few:subject"
       ],
       "reason": "composed_supported_operators"
     },
@@ -369,6 +388,6 @@
       "reason": "operator_scope_not_implemented"
     }
   ],
-  "scope_fixtures": 26,
-  "status": "PASS_FAIL_CLOSED_SCOPE_FIXTURES"
+  "scope_fixtures": 28,
+  "status": "PASS_FAIL_CLOSED_SCOPE_FIXTURES_WITH_PROJECT_FEW_SIGNATURE"
 }

@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "experiments.natlog_h1.quantifier_monotonicity_audit"
+  ],
+  "cpu_affinity_count": 5,
+  "cpu_count": 5,
+  "measurement_scope": "data-free finite set enumeration only; no isolated RSS measurement",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "wall_seconds_single_run": 0.11598273799972958
+}

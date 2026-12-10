@@ -1,0 +1,640 @@
+{
+  "comparisons_per_direction_per_argument": 1296,
+  "domain_size": 4,
+  "few_relative_alternative": {
+    "arguments": [
+      {
+        "argument": 1,
+        "down_counterexample": [
+          {
+            "broad": [
+              0,
+              1,
+              2
+            ],
+            "broad_truth": true,
+            "narrow": [
+              0
+            ],
+            "narrow_truth": false,
+            "other_argument": [
+              0
+            ]
+          }
+        ],
+        "down_violation_count": 88,
+        "observed": "nonmonotone",
+        "up_counterexample": [
+          {
+            "broad": [
+              0
+            ],
+            "broad_truth": false,
+            "narrow": [],
+            "narrow_truth": true,
+            "other_argument": [
+              0
+            ]
+          }
+        ],
+        "up_violation_count": 253
+      },
+      {
+        "argument": 2,
+        "down_counterexample": [],
+        "down_violation_count": 0,
+        "observed": "down",
+        "up_counterexample": [
+          {
+            "broad": [
+              0
+            ],
+            "broad_truth": false,
+            "narrow": [],
+            "narrow_truth": true,
+            "other_argument": [
+              0
+            ]
+          }
+        ],
+        "up_violation_count": 465
+      }
+    ],
+    "semantics": "A is empty or |A intersection B|/|A| < 0.5"
+  },
+  "few_semantics": "|A intersection B| < 2 (fixed absolute threshold)",
+  "limitations": [
+    "exhaustive only over all subsets of a four-element finite domain",
+    "few uses a fixed absolute count threshold, not a context-sensitive natural-language model",
+    "mechanics audit does not validate parser structures or linguistic data",
+    "no FraCaS/WHiC rows, parser/model weights, or external model outputs accessed"
+  ],
+  "rows": [
+    {
+      "adapter_signature": [
+        "down",
+        "up"
+      ],
+      "arguments": [
+        {
+          "argument": 1,
+          "claimed": "down",
+          "down_counterexample": [],
+          "down_violation_count": 0,
+          "observed": "down",
+          "up_counterexample": [
+            {
+              "broad": [
+                0
+              ],
+              "broad_truth": false,
+              "narrow": [],
+              "narrow_truth": true,
+              "other_argument": []
+            }
+          ],
+          "up_violation_count": 369
+        },
+        {
+          "argument": 2,
+          "claimed": "up",
+          "down_counterexample": [
+            {
+              "broad": [
+                0
+              ],
+              "broad_truth": true,
+              "narrow": [],
+              "narrow_truth": false,
+              "other_argument": [
+                0
+              ]
+            }
+          ],
+          "down_violation_count": 369,
+          "observed": "up",
+          "up_counterexample": [],
+          "up_violation_count": 0
+        }
+      ],
+      "expected": [
+        "down",
+        "up"
+      ],
+      "matches_adapter": true,
+      "matches_source_interpretation": true,
+      "observed": [
+        "down",
+        "up"
+      ],
+      "quantifier": "every"
+    },
+    {
+      "adapter_signature": [
+        "down",
+        "up"
+      ],
+      "arguments": [
+        {
+          "argument": 1,
+          "claimed": "down",
+          "down_counterexample": [],
+          "down_violation_count": 0,
+          "observed": "down",
+          "up_counterexample": [
+            {
+              "broad": [
+                0
+              ],
+              "broad_truth": false,
+              "narrow": [],
+              "narrow_truth": true,
+              "other_argument": []
+            }
+          ],
+          "up_violation_count": 369
+        },
+        {
+          "argument": 2,
+          "claimed": "up",
+          "down_counterexample": [
+            {
+              "broad": [
+                0
+              ],
+              "broad_truth": true,
+              "narrow": [],
+              "narrow_truth": false,
+              "other_argument": [
+                0
+              ]
+            }
+          ],
+          "down_violation_count": 369,
+          "observed": "up",
+          "up_counterexample": [],
+          "up_violation_count": 0
+        }
+      ],
+      "expected": [
+        "down",
+        "up"
+      ],
+      "matches_adapter": true,
+      "matches_source_interpretation": true,
+      "observed": [
+        "down",
+        "up"
+      ],
+      "quantifier": "each"
+    },
+    {
+      "adapter_signature": [
+        "down",
+        "up"
+      ],
+      "arguments": [
+        {
+          "argument": 1,
+          "claimed": "down",
+          "down_counterexample": [],
+          "down_violation_count": 0,
+          "observed": "down",
+          "up_counterexample": [
+            {
+              "broad": [
+                0
+              ],
+              "broad_truth": false,
+              "narrow": [],
+              "narrow_truth": true,
+              "other_argument": []
+            }
+          ],
+          "up_violation_count": 369
+        },
+        {
+          "argument": 2,
+          "claimed": "up",
+          "down_counterexample": [
+            {
+              "broad": [
+                0
+              ],
+              "broad_truth": true,
+              "narrow": [],
+              "narrow_truth": false,
+              "other_argument": [
+                0
+              ]
+            }
+          ],
+          "down_violation_count": 369,
+          "observed": "up",
+          "up_counterexample": [],
+          "up_violation_count": 0
+        }
+      ],
+      "expected": [
+        "down",
+        "up"
+      ],
+      "matches_adapter": true,
+      "matches_source_interpretation": true,
+      "observed": [
+        "down",
+        "up"
+      ],
+      "quantifier": "all"
+    },
+    {
+      "adapter_signature": [
+        "up",
+        "up"
+      ],
+      "arguments": [
+        {
+          "argument": 1,
+          "claimed": "up",
+          "down_counterexample": [
+            {
+              "broad": [
+                0
+              ],
+              "broad_truth": true,
+              "narrow": [],
+              "narrow_truth": false,
+              "other_argument": [
+                0
+              ]
+            }
+          ],
+          "down_violation_count": 369,
+          "observed": "up",
+          "up_counterexample": [],
+          "up_violation_count": 0
+        },
+        {
+          "argument": 2,
+          "claimed": "up",
+          "down_counterexample": [
+            {
+              "broad": [
+                0
+              ],
+              "broad_truth": true,
+              "narrow": [],
+              "narrow_truth": false,
+              "other_argument": [
+                0
+              ]
+            }
+          ],
+          "down_violation_count": 369,
+          "observed": "up",
+          "up_counterexample": [],
+          "up_violation_count": 0
+        }
+      ],
+      "expected": [
+        "up",
+        "up"
+      ],
+      "matches_adapter": true,
+      "matches_source_interpretation": true,
+      "observed": [
+        "up",
+        "up"
+      ],
+      "quantifier": "some"
+    },
+    {
+      "adapter_signature": [
+        "up",
+        "up"
+      ],
+      "arguments": [
+        {
+          "argument": 1,
+          "claimed": "up",
+          "down_counterexample": [
+            {
+              "broad": [
+                0
+              ],
+              "broad_truth": true,
+              "narrow": [],
+              "narrow_truth": false,
+              "other_argument": [
+                0
+              ]
+            }
+          ],
+          "down_violation_count": 369,
+          "observed": "up",
+          "up_counterexample": [],
+          "up_violation_count": 0
+        },
+        {
+          "argument": 2,
+          "claimed": "up",
+          "down_counterexample": [
+            {
+              "broad": [
+                0
+              ],
+              "broad_truth": true,
+              "narrow": [],
+              "narrow_truth": false,
+              "other_argument": [
+                0
+              ]
+            }
+          ],
+          "down_violation_count": 369,
+          "observed": "up",
+          "up_counterexample": [],
+          "up_violation_count": 0
+        }
+      ],
+      "expected": [
+        "up",
+        "up"
+      ],
+      "matches_adapter": true,
+      "matches_source_interpretation": true,
+      "observed": [
+        "up",
+        "up"
+      ],
+      "quantifier": "a"
+    },
+    {
+      "adapter_signature": [
+        "up",
+        "up"
+      ],
+      "arguments": [
+        {
+          "argument": 1,
+          "claimed": "up",
+          "down_counterexample": [
+            {
+              "broad": [
+                0
+              ],
+              "broad_truth": true,
+              "narrow": [],
+              "narrow_truth": false,
+              "other_argument": [
+                0
+              ]
+            }
+          ],
+          "down_violation_count": 369,
+          "observed": "up",
+          "up_counterexample": [],
+          "up_violation_count": 0
+        },
+        {
+          "argument": 2,
+          "claimed": "up",
+          "down_counterexample": [
+            {
+              "broad": [
+                0
+              ],
+              "broad_truth": true,
+              "narrow": [],
+              "narrow_truth": false,
+              "other_argument": [
+                0
+              ]
+            }
+          ],
+          "down_violation_count": 369,
+          "observed": "up",
+          "up_counterexample": [],
+          "up_violation_count": 0
+        }
+      ],
+      "expected": [
+        "up",
+        "up"
+      ],
+      "matches_adapter": true,
+      "matches_source_interpretation": true,
+      "observed": [
+        "up",
+        "up"
+      ],
+      "quantifier": "an"
+    },
+    {
+      "adapter_signature": [
+        "down",
+        "down"
+      ],
+      "arguments": [
+        {
+          "argument": 1,
+          "claimed": "down",
+          "down_counterexample": [],
+          "down_violation_count": 0,
+          "observed": "down",
+          "up_counterexample": [
+            {
+              "broad": [
+                0
+              ],
+              "broad_truth": false,
+              "narrow": [],
+              "narrow_truth": true,
+              "other_argument": [
+                0
+              ]
+            }
+          ],
+          "up_violation_count": 369
+        },
+        {
+          "argument": 2,
+          "claimed": "down",
+          "down_counterexample": [],
+          "down_violation_count": 0,
+          "observed": "down",
+          "up_counterexample": [
+            {
+              "broad": [
+                0
+              ],
+              "broad_truth": false,
+              "narrow": [],
+              "narrow_truth": true,
+              "other_argument": [
+                0
+              ]
+            }
+          ],
+          "up_violation_count": 369
+        }
+      ],
+      "expected": [
+        "down",
+        "down"
+      ],
+      "matches_adapter": true,
+      "matches_source_interpretation": true,
+      "observed": [
+        "down",
+        "down"
+      ],
+      "quantifier": "no"
+    },
+    {
+      "adapter_signature": [
+        "down",
+        "down"
+      ],
+      "arguments": [
+        {
+          "argument": 1,
+          "claimed": "down",
+          "down_counterexample": [],
+          "down_violation_count": 0,
+          "observed": "down",
+          "up_counterexample": [
+            {
+              "broad": [
+                0,
+                1
+              ],
+              "broad_truth": false,
+              "narrow": [],
+              "narrow_truth": true,
+              "other_argument": [
+                0,
+                1
+              ]
+            }
+          ],
+          "up_violation_count": 357
+        },
+        {
+          "argument": 2,
+          "claimed": "down",
+          "down_counterexample": [],
+          "down_violation_count": 0,
+          "observed": "down",
+          "up_counterexample": [
+            {
+              "broad": [
+                0,
+                1
+              ],
+              "broad_truth": false,
+              "narrow": [],
+              "narrow_truth": true,
+              "other_argument": [
+                0,
+                1
+              ]
+            }
+          ],
+          "up_violation_count": 357
+        }
+      ],
+      "expected": [
+        "down",
+        "down"
+      ],
+      "matches_adapter": true,
+      "matches_source_interpretation": true,
+      "observed": [
+        "down",
+        "down"
+      ],
+      "quantifier": "few"
+    },
+    {
+      "adapter_signature": [
+        "nonmonotone",
+        "up"
+      ],
+      "arguments": [
+        {
+          "argument": 1,
+          "claimed": "nonmonotone",
+          "down_counterexample": [
+            {
+              "broad": [
+                0
+              ],
+              "broad_truth": true,
+              "narrow": [],
+              "narrow_truth": false,
+              "other_argument": [
+                0
+              ]
+            }
+          ],
+          "down_violation_count": 181,
+          "observed": "nonmonotone",
+          "up_counterexample": [
+            {
+              "broad": [
+                0,
+                1
+              ],
+              "broad_truth": false,
+              "narrow": [
+                0
+              ],
+              "narrow_truth": true,
+              "other_argument": [
+                0
+              ]
+            }
+          ],
+          "up_violation_count": 106
+        },
+        {
+          "argument": 2,
+          "claimed": "up",
+          "down_counterexample": [
+            {
+              "broad": [
+                0
+              ],
+              "broad_truth": true,
+              "narrow": [],
+              "narrow_truth": false,
+              "other_argument": [
+                0
+              ]
+            }
+          ],
+          "down_violation_count": 465,
+          "observed": "up",
+          "up_counterexample": [],
+          "up_violation_count": 0
+        }
+      ],
+      "expected": [
+        "nonmonotone",
+        "up"
+      ],
+      "matches_adapter": true,
+      "matches_source_interpretation": true,
+      "observed": [
+        "nonmonotone",
+        "up"
+      ],
+      "quantifier": "most"
+    }
+  ],
+  "source_basis": "MacCartney & Manning (2007), p.194: every, no/few as downward contexts; p.194-195: most restrictor argument nonmonotone and nuclear scope upward. The paper's cited sentence does not uniquely define a binary denotation for context-sensitive FEW; exact FEW restrictor signature is operationalized here and remains a project interpretation.",
+  "status": "PASS_FIXED_COUNT_FEW_MECHANICS; FEW_RESTRICTOR_FORMALIZATION_IS_PROJECT_CHOICE",
+  "subset_count": 16,
+  "subset_inclusion_pairs": 81
+}
