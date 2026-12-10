@@ -1,5 +1,9 @@
 # Research agenda
 
+## R87 current-contract regression outcome (2026-12-10)
+
+Amendment004's frozen replay passed all 15 legacy typed-graph fixtures and two integrity diagnostics using source-target-slot view identifiers. The exact inputs, runtime/oracle dependencies, report and checksums are archived. This resolves the old verifier's schema mismatch for the fixture suite only. No natural-language semantics, historical fidelity, H1/H2/H3 or efficiency was evaluated. Next: keep R98 language data gated for independent semantic review; continue data-free source/mechanics analysis or advance only a task with rights-cleared data and an independent semantic oracle. See [protocol](R87_VIEW_APPLICATION_MECHANICS_AMENDMENT_004.md) and [attempt004](../results/r87_view_mapping_identity_20261210_attempt004/README.md). The overall objective remains ACTIVE.
+
 ## R87 source-target mapping identity update (2026-12-10)
 
 Primary-source recheck of Norvig (1989) §9.3 led to amendment003: preserve source-target mapping identity in the relevant slot, while rank specificity by target type. The seven-case data-free diagnostic passed its independent finite oracle. The pre-existing 11-case verifier was run and stops on the first output-schema mismatch; its prior pass belongs to amendment002 only. Next: adapt all prior fixtures to the current output contract, independently verify every case, then decide whether a broader mechanics experiment is justified. Do not treat this as Norvig equivalence, semantic language evidence, H1/H2/H3 or efficiency. R98 language evaluation still needs independent semantic review. See [source recheck](R87_VIEW_IDENTITY_SOURCE_RECHECK_20261210.md), [amendment003](R87_VIEW_APPLICATION_MECHANICS_AMENDMENT_003.md), and [attempt003](../results/r87_view_mapping_identity_20261210_attempt003/README.md). Goal ACTIVE / NOT COMPLETE.
