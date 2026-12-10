@@ -1,0 +1,37 @@
+{
+  "access": "hand-authored dependency fixtures only; no parser/model/corpus payload",
+  "boundary": "single not token attached directly to recognized if-antecedent advcl root; multiple negations and other nested scopes remain unsupported",
+  "expected_after_extension": {
+    "operators": [
+      "if.antecedent",
+      "negation"
+    ],
+    "polarity": "up",
+    "reason": "conditional antecedent DOWN composed with local antecedent negation DOWN",
+    "target": "rise in if-antecedent"
+  },
+  "fixture": "if_antecedent_negation_composes_with_conditional",
+  "paired_controls_after_extension": [
+    {
+      "operators": [
+        "if.antecedent"
+      ],
+      "polarity": "down",
+      "target": "stocks (antecedent subject)"
+    },
+    {
+      "operators": [],
+      "polarity": "up",
+      "target": "bark (consequent predicate)"
+    },
+    {
+      "operators": [
+        "if.antecedent"
+      ],
+      "polarity": "down",
+      "target": "rise under matrix negation only"
+    }
+  ],
+  "reason_before_extension": "unrecognized_negation_head",
+  "status": "UNSUPPORTED_BEFORE_SCOPE_EXTENSION"
+}

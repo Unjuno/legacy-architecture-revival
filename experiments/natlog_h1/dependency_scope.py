@@ -91,8 +91,9 @@ QUANTIFIER_RULES = {
 def target_polarity(tokens, target_i):
     """Return effective polarity for a target in a narrow supported parse.
 
-    Supported shapes: one clause, a subject-NP determiner from the table,
-    optional `neg` on the predicate, and an `if`-marked `advcl` antecedent.
+    Supported shapes: a single root clause, a subject-NP determiner from the
+    table, one `neg` on the root predicate or recognized `if`-antecedent,
+    and an `if`-marked `advcl` antecedent.
     Unknown subject determiners, malformed heads, multiple quantifier scopes,
     and `unless` return UNSUPPORTED.
     """
@@ -195,20 +196,30 @@ def target_polarity(tokens, target_i):
         signs.append(sign)
         operators.append(f"quantifier:{q.lemma}:{role}")
 
-    # `not` is modeled only as a `neg` dependent of the single clause root.
+    # Support one local negation in either the root clause or the recognized
+    # if-antecedent. A negation in one clause must not leak into the other.
     negs = [t for t in tokens if t.dep == "neg"]
     if len(negs) > 1:
         return ScopeResult(Polarity.UNSUPPORTED, ("not",), "multiple_negation_tokens")
     if negs:
         neg = negs[0]
-        if neg.head != root.i:
+        if neg.head == root.i:
+            subject_ids = {t.i for t in tokens if t.dep in {"nsubj", "nsubjpass"} and t.head == root.i}
+            subject_scope = set().union(*(_descendants(i, children) for i in subject_ids)) if subject_ids else set()
+            in_negation_scope = (target_i in _descendants(root.i, children)
+                                 and target_i not in subject_scope
+                                 and not target_in_if_antecedent)
+        elif conds and neg.head == conds[0].head:
+            antecedent_root = by_id[conds[0].head]
+            antecedent_subjects = {t.i for t in tokens
+                                   if t.dep in {"nsubj", "nsubjpass"} and t.head == antecedent_root.i}
+            antecedent_subject_scope = (set().union(*(_descendants(i, children) for i in antecedent_subjects))
+                                        if antecedent_subjects else set())
+            in_negation_scope = (target_in_if_antecedent
+                                 and target_i not in antecedent_subject_scope)
+        else:
             return ScopeResult(Polarity.UNSUPPORTED, ("not",), "unrecognized_negation_head")
-        subject_ids = {t.i for t in tokens if t.dep in {"nsubj", "nsubjpass"} and t.head == root.i}
-        subject_scope = set().union(*(_descendants(i, children) for i in subject_ids)) if subject_ids else set()
-        if (target_i in _descendants(root.i, children)
-                and target_i not in subject_scope
-                and target.i != neg.i
-                and not target_in_if_antecedent):
+        if in_negation_scope and target.i != neg.i:
             signs.append(Polarity.DOWN)
             operators.append("negation")
 

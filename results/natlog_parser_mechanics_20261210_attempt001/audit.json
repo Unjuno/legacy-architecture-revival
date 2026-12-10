@@ -136,7 +136,7 @@
   "alignment_fixtures": 4,
   "limitations": [
     "dependency structures are hand-authored and are not outputs of the pinned spaCy model",
-    "only subject determiners, one simple clause, negation and if-antecedent scope are implemented",
+    "only subject determiners, one root clause, one local negation attached to the root or recognized if-antecedent, and if-antecedent scope are implemented; multiple negations and other nested scopes fail closed",
     "object-quantified targets, unknown determiners, unless, without/except, restrictive verbs, and other unsupported constructions fail closed; unrelated object quantifiers are ignored only for a target inside the subject NP",
     "token-level Levenshtein alignment omits NatLog's parse-constituent span costs and has no semantic alignment oracle",
     "no FraCaS/WHiC rows, parser weights or model outputs accessed",
@@ -1844,6 +1844,32 @@
       "reason": "composed_supported_operators"
     },
     {
+      "actual": "up",
+      "expected": "up",
+      "fixture": "if_antecedent_negation_composes_with_conditional",
+      "operators": [
+        "if.antecedent",
+        "negation"
+      ],
+      "reason": "composed_supported_operators"
+    },
+    {
+      "actual": "down",
+      "expected": "down",
+      "fixture": "antecedent_negation_does_not_scope_subject",
+      "operators": [
+        "if.antecedent"
+      ],
+      "reason": "composed_supported_operators"
+    },
+    {
+      "actual": "up",
+      "expected": "up",
+      "fixture": "antecedent_negation_does_not_scope_consequent",
+      "operators": [],
+      "reason": "default_positive_scope_in_supported_single_clause"
+    },
+    {
       "actual": "unsupported",
       "expected": "unsupported",
       "fixture": "when_clause_rejected",
@@ -1934,6 +1960,6 @@
       "reason": "operator_scope_not_implemented"
     }
   ],
-  "scope_fixtures": 29,
+  "scope_fixtures": 32,
   "status": "PASS_FAIL_CLOSED_SCOPE_FIXTURES_WITH_PROJECT_FEW_SIGNATURE"
 }
