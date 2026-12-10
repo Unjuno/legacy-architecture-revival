@@ -115,15 +115,69 @@ def audit(n=4, few_threshold=2):
         "fixed_count_rows": source_example_rows,
         "relative_fraction_counterexamples": relative_counterexamples,
     }
-    all_match = all(r["matches_adapter"] and r["matches_source_interpretation"] for r in rows)
+    fish = frozenset({0, 1, 2}) if n >= 3 else universe
+    sharks = frozenset({0, 1}) if n >= 2 else universe
+    boats = frozenset({0, 1}) if n >= 2 else universe
+    vehicles = universe
+    swims = frozenset({0, 1}) if n >= 2 else universe
+    moves = frozenset({0, 1, 2}) if n >= 3 else universe
+    every_restrictor_checks = [
+        {"predicate_extension": sorted(p),
+         "fish_every_p": denotation("every", fish, p),
+         "shark_every_p": denotation("every", sharks, p),
+         "entailment_holds": (not denotation("every", fish, p) or denotation("every", sharks, p))}
+        for p in sets
+    ]
+    fish_swims = fish
+    sharks_swim = sharks
+    most_boats_to_vehicles = [p for p in sets if denotation("most", boats, p) and not denotation("most", vehicles, p)]
+    most_vehicles_to_boats = [p for p in sets if denotation("most", vehicles, p) and not denotation("most", boats, p)]
+    source_examples = {
+        "every_fish_entails_every_shark": {
+            "primary_text_location": "MacCartney & Manning (2007), p.194-195",
+            "finite_encoding": {"domain": sorted(universe), "fish": sorted(fish), "sharks": sorted(sharks)},
+            "predicate_extensions_checked": len(sets),
+            "entailment_holds_for_all_predicates": all(x["entailment_holds"] for x in every_restrictor_checks),
+            "source_sentence_encoding": {"swims": sorted(fish_swims),
+                                         "every_fish_swims": denotation("every", fish, fish_swims),
+                                         "every_shark_swims": denotation("every", sharks, fish_swims),
+                                         "sentence_entailment_holds": (not denotation("every", fish, fish_swims) or denotation("every", sharks, fish_swims))},
+            "rows": every_restrictor_checks,
+        },
+        "every_shark_swims_entails_every_shark_moves": {
+            "primary_text_location": "MacCartney & Manning (2007), p.194-195",
+            "finite_encoding": {"domain": sorted(universe), "sharks": sorted(sharks), "swims": sorted(swims), "moves": sorted(moves)},
+            "antecedent_true": denotation("every", sharks, swims),
+            "consequent_true": denotation("every", sharks, moves),
+            "entailment_holds": (not denotation("every", sharks, swims) or denotation("every", sharks, moves)),
+            "scope_relation": "swims subset moves",
+        },
+        "most_boats_independent_of_most_vehicles": {
+            "primary_text_location": "MacCartney & Manning (2007), p.194",
+            "finite_encoding": {"domain": sorted(universe), "boats": sorted(boats), "vehicles": sorted(vehicles)},
+            "predicate_extensions_checked": len(sets),
+            "boats_entails_vehicles_counterexample": sorted(most_boats_to_vehicles[0]) if most_boats_to_vehicles else None,
+            "vehicles_entails_boats_counterexample": sorted(most_vehicles_to_boats[0]) if most_vehicles_to_boats else None,
+            "independence_demonstrated": bool(most_boats_to_vehicles and most_vehicles_to_boats),
+        },
+    }
+    source_examples_pass = n < 4 or (
+        source_examples["every_fish_entails_every_shark"]["entailment_holds_for_all_predicates"]
+        and source_examples["every_fish_entails_every_shark"]["source_sentence_encoding"]["sentence_entailment_holds"]
+        and source_examples["every_shark_swims_entails_every_shark_moves"]["entailment_holds"]
+        and source_examples["most_boats_independent_of_most_vehicles"]["independence_demonstrated"]
+    )
+    all_match = all(r["matches_adapter"] and r["matches_source_interpretation"] for r in rows) and source_examples_pass
     return {
         "status": "PASS_FIXED_COUNT_FEW_MECHANICS; FEW_RESTRICTOR_FORMALIZATION_IS_PROJECT_CHOICE" if all_match else "FAIL_QUANTIFIER_SIGNATURE_MISMATCH",
         "domain_size": n, "subset_count": len(sets),
         "subset_inclusion_pairs": sum(1 for a in sets for b in sets if a <= b),
         "comparisons_per_direction_per_argument": sum(1 for a in sets for b in sets if a <= b) * len(sets),
         "few_semantics": f"|A intersection B| < {few_threshold} (fixed absolute threshold)",
+        "additional_primary_examples_pass": source_examples_pass,
         "few_relative_alternative": {"semantics": "A is empty or |A intersection B|/|A| < 0.5", "arguments": few_relative},
         "source_example_check": source_example,
+        "additional_primary_example_checks": source_examples,
         "source_basis": "MacCartney & Manning (2007), p.194: every, no/few as downward contexts; p.194-195: most restrictor argument nonmonotone and nuclear scope upward. The paper's cited sentence does not uniquely define a binary denotation for context-sensitive FEW; exact FEW restrictor signature is operationalized here and remains a project interpretation.",
         "rows": rows,
         "limitations": [

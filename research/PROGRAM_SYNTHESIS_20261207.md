@@ -4,7 +4,7 @@ Date: 2026-12-08 update. Status: **program active; target architecture not yet e
 
 ### Quantifier monotonicity audit (2026-12-10)
 
-A finite truth-table audit over all subsets of a four-element universe checks the binary signatures used by the adapter. All nine match their explicit formalizations. Fixed-count `few` is DOWN/DOWN, but a relative-fraction alternative is NONMONOTONE/DOWN; the restrictor signature thus depends on the denotation. NatLog p.194 provides a downward restrictor example (“few athletes” entails “few sprinters”), but the fixed-count model remains a project formalization, not an established historical implementation. The adapter scope fixtures check only that chosen signature. See [audit](../results/natlog_quantifier_monotonicity_20261210_attempt001/README.md).
+A finite truth-table audit over all subsets of a four-element universe checks the binary signatures used by the adapter. All nine match their explicit formalizations. Fixed-count `few` is DOWN/DOWN, but a relative-fraction alternative is NONMONOTONE/DOWN; the restrictor signature thus depends on denotation. The finite check verifies the primary paper’s “few athletes entails few sprinters” example across all 16 predicate extensions: fixed-count preserves it, relative-fraction has counterexamples. It also verifies the two `every` examples and finds both-direction counterexamples for “most boats # most vehicles.” These are finite-model checks against selected source examples, not a historical implementation reproduction; `few` remains an explicit project formalization. See [audit](../results/natlog_quantifier_monotonicity_20261210_attempt001/README.md).
 
 ### NatLog mechanics correction (2026-12-10)
 
