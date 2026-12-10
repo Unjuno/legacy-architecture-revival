@@ -634,6 +634,189 @@
     }
   ],
   "source_basis": "MacCartney & Manning (2007), p.194: every, no/few as downward contexts; p.194-195: most restrictor argument nonmonotone and nuclear scope upward. The paper's cited sentence does not uniquely define a binary denotation for context-sensitive FEW; exact FEW restrictor signature is operationalized here and remains a project interpretation.",
+  "source_example_check": {
+    "finite_encoding": {
+      "athletes": [
+        0,
+        1,
+        2
+      ],
+      "domain": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sprinters": [
+        0
+      ]
+    },
+    "fixed_count_entailment_passes_all_predicates": true,
+    "fixed_count_rows": [
+      {
+        "broad_athletes_few": true,
+        "fixed_count_entailment_holds": true,
+        "narrow_sprinters_few": true,
+        "predicate_extension": []
+      },
+      {
+        "broad_athletes_few": true,
+        "fixed_count_entailment_holds": true,
+        "narrow_sprinters_few": true,
+        "predicate_extension": [
+          0
+        ]
+      },
+      {
+        "broad_athletes_few": true,
+        "fixed_count_entailment_holds": true,
+        "narrow_sprinters_few": true,
+        "predicate_extension": [
+          1
+        ]
+      },
+      {
+        "broad_athletes_few": true,
+        "fixed_count_entailment_holds": true,
+        "narrow_sprinters_few": true,
+        "predicate_extension": [
+          2
+        ]
+      },
+      {
+        "broad_athletes_few": true,
+        "fixed_count_entailment_holds": true,
+        "narrow_sprinters_few": true,
+        "predicate_extension": [
+          3
+        ]
+      },
+      {
+        "broad_athletes_few": false,
+        "fixed_count_entailment_holds": true,
+        "narrow_sprinters_few": true,
+        "predicate_extension": [
+          0,
+          1
+        ]
+      },
+      {
+        "broad_athletes_few": false,
+        "fixed_count_entailment_holds": true,
+        "narrow_sprinters_few": true,
+        "predicate_extension": [
+          0,
+          2
+        ]
+      },
+      {
+        "broad_athletes_few": true,
+        "fixed_count_entailment_holds": true,
+        "narrow_sprinters_few": true,
+        "predicate_extension": [
+          0,
+          3
+        ]
+      },
+      {
+        "broad_athletes_few": false,
+        "fixed_count_entailment_holds": true,
+        "narrow_sprinters_few": true,
+        "predicate_extension": [
+          1,
+          2
+        ]
+      },
+      {
+        "broad_athletes_few": true,
+        "fixed_count_entailment_holds": true,
+        "narrow_sprinters_few": true,
+        "predicate_extension": [
+          1,
+          3
+        ]
+      },
+      {
+        "broad_athletes_few": true,
+        "fixed_count_entailment_holds": true,
+        "narrow_sprinters_few": true,
+        "predicate_extension": [
+          2,
+          3
+        ]
+      },
+      {
+        "broad_athletes_few": false,
+        "fixed_count_entailment_holds": true,
+        "narrow_sprinters_few": true,
+        "predicate_extension": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "broad_athletes_few": false,
+        "fixed_count_entailment_holds": true,
+        "narrow_sprinters_few": true,
+        "predicate_extension": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "broad_athletes_few": false,
+        "fixed_count_entailment_holds": true,
+        "narrow_sprinters_few": true,
+        "predicate_extension": [
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "broad_athletes_few": false,
+        "fixed_count_entailment_holds": true,
+        "narrow_sprinters_few": true,
+        "predicate_extension": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "broad_athletes_few": false,
+        "fixed_count_entailment_holds": true,
+        "narrow_sprinters_few": true,
+        "predicate_extension": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "paper_example": "few athletes entails few sprinters",
+    "predicate_extensions_checked": 16,
+    "relative_fraction_counterexamples": [
+      {
+        "broad_athletes_few": true,
+        "narrow_sprinters_few": false,
+        "predicate_extension": [
+          0
+        ]
+      },
+      {
+        "broad_athletes_few": true,
+        "narrow_sprinters_few": false,
+        "predicate_extension": [
+          0,
+          3
+        ]
+      }
+    ]
+  },
   "status": "PASS_FIXED_COUNT_FEW_MECHANICS; FEW_RESTRICTOR_FORMALIZATION_IS_PROJECT_CHOICE",
   "subset_count": 16,
   "subset_inclusion_pairs": 81

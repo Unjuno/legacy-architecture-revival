@@ -14,7 +14,7 @@
 
 All nine adapter entries matched the exhaustive fixed-count/formal signatures on the four-element domain. For fixed-count `few`, the rule is `DOWN` in both arguments. Under the alternative definition “the restrictor is empty or fewer than half its members satisfy the scope,” exhaustive enumeration yields `NONMONOTONE` in the restrictor and `DOWN` in the scope. The first argument therefore depends on the chosen `few` denotation; this audit confirms the project rule's internal mechanics but does not prove that fixed-count is the historical NatLog implementation. The primary paper's `few athletes ⊨ few sprinters` example is evidence for restrictor-down behavior in that example, not proof of all natural-language uses.
 
-The audit checks all 16 subsets of a four-element universe. For each direction/argument it considers all 81 subset-inclusion pairs crossed with 16 settings of the other argument (1,296 comparisons). The JSON preserves violation counts and concrete counterexamples for the alternative formalization.
+The audit checks all 16 subsets of a four-element universe. For each direction/argument it considers all 81 subset-inclusion pairs crossed with 16 settings of the other argument (1,296 comparisons). It also encodes the source example as athletes `{0,1,2}` and sprinters `{0}` and checks all 16 possible predicate extensions: fixed-count `few` preserves the entailment for all 16, while the relative-fraction model gives counterexamples for predicates `{0}` and `{0,3}`. This validates the finite models against that stated example only; it does not establish the unique correct denotation. The JSON preserves violation counts and concrete counterexamples.
 
 ## Reproduction and environment
 

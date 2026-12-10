@@ -86,6 +86,35 @@ def audit(n=4, few_threshold=2):
         few_relative.append({"argument": arg, "observed": "up" if up_ok else "down" if down_ok else "nonmonotone",
                              "up_violation_count": up_failures, "down_violation_count": down_failures,
                              "up_counterexample": up_witness, "down_counterexample": down_witness})
+    # Model the paper's downward-restrictor example as entailment between
+    # generalized quantifiers: every predicate satisfying broad athletes
+    # under FEW must also satisfy narrow sprinters under FEW.
+    universe = frozenset(range(n))
+    broad_athletes = frozenset(range(max(1, n - 1)))
+    narrow_sprinters = frozenset({0}) if broad_athletes else frozenset()
+    source_example_rows = []
+    relative_counterexamples = []
+    for predicate in sets:
+        broad_fixed = denotation("few", broad_athletes, predicate, few_threshold, "fixed_count")
+        narrow_fixed = denotation("few", narrow_sprinters, predicate, few_threshold, "fixed_count")
+        broad_relative = denotation("few", broad_athletes, predicate, few_threshold, "relative_fraction")
+        narrow_relative = denotation("few", narrow_sprinters, predicate, few_threshold, "relative_fraction")
+        source_example_rows.append({"predicate_extension": sorted(predicate),
+                                    "broad_athletes_few": broad_fixed,
+                                    "narrow_sprinters_few": narrow_fixed,
+                                    "fixed_count_entailment_holds": (not broad_fixed or narrow_fixed)})
+        if broad_relative and not narrow_relative:
+            relative_counterexamples.append({"predicate_extension": sorted(predicate),
+                                             "broad_athletes_few": broad_relative,
+                                             "narrow_sprinters_few": narrow_relative})
+    source_example = {
+        "paper_example": "few athletes entails few sprinters",
+        "finite_encoding": {"domain": sorted(universe), "athletes": sorted(broad_athletes), "sprinters": sorted(narrow_sprinters)},
+        "predicate_extensions_checked": len(sets),
+        "fixed_count_entailment_passes_all_predicates": all(r["fixed_count_entailment_holds"] for r in source_example_rows),
+        "fixed_count_rows": source_example_rows,
+        "relative_fraction_counterexamples": relative_counterexamples,
+    }
     all_match = all(r["matches_adapter"] and r["matches_source_interpretation"] for r in rows)
     return {
         "status": "PASS_FIXED_COUNT_FEW_MECHANICS; FEW_RESTRICTOR_FORMALIZATION_IS_PROJECT_CHOICE" if all_match else "FAIL_QUANTIFIER_SIGNATURE_MISMATCH",
@@ -94,6 +123,7 @@ def audit(n=4, few_threshold=2):
         "comparisons_per_direction_per_argument": sum(1 for a in sets for b in sets if a <= b) * len(sets),
         "few_semantics": f"|A intersection B| < {few_threshold} (fixed absolute threshold)",
         "few_relative_alternative": {"semantics": "A is empty or |A intersection B|/|A| < 0.5", "arguments": few_relative},
+        "source_example_check": source_example,
         "source_basis": "MacCartney & Manning (2007), p.194: every, no/few as downward contexts; p.194-195: most restrictor argument nonmonotone and nuclear scope upward. The paper's cited sentence does not uniquely define a binary denotation for context-sensitive FEW; exact FEW restrictor signature is operationalized here and remains a project interpretation.",
         "rows": rows,
         "limitations": [
