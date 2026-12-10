@@ -1,0 +1,38 @@
+# MED monotonicity-inference candidate screen (2026-12-10)
+
+Status: **metadata and primary-paper screen only; no released MED file or rows accessed; candidate is conditional and not ready for evaluation.** This screen compares MED with the current R75 path without changing either protocol.
+
+## H / T / D / C / U
+
+- **H:** The Monotonicity Entailment Dataset (MED) may offer a more naturalistic external test of Natural Logic representation and composition than the authored, fixed-template R75 candidate, while remaining source-aligned with monotonicity inference.
+- **T:** Inspect only the primary ACL Anthology paper and the official `verypluming/MED` repository README/metadata. Do not open `MED.tsv`, `MED_ver_1.tsv`, any dataset archive, or split contents. Compare task definition, construction, version/license statements, split availability, and source provenance against R75 and prior HELP/MED screening.
+- **D:** Advance MED only to a conditional candidate. Do not access payload, fit, score, or claim rights-cleared use until source-specific permission, an immutable eligible subset, grouping/leakage policy, and a frozen full Natural Logic path are established. Because MED is a public 2019 test release with no untouched partition, it cannot be treated as confirmatory evidence against pretrained models without a separate contamination strategy. Keep R75 as the closer FAUSTUS marker-passing H1 candidate; MED is a Natural Logic adjunct, not a replacement or proof of full FAUSTUS revival.
+- **C:** The README's CC BY-SA 4.0 notice applies to the repository release as stated by its authors, but the same README says copyright in examples collected from published work remains with original authors or publishers. The primary paper says the human-oriented examples start from Parallel Meaning Bank sentences and the linguistics-oriented subset includes papers, GLUE Diagnostic, and FraCaS. A broad license badge does not resolve each source component. The benchmark's binary `entailment` / `neutral` labels collapse contradiction into neutral and are not Norvig's candidate-collision or accepted-inference labels.
+- **U:** Metadata cannot establish row-level source rights, exact duplicate/source-group leakage, model pretraining contamination, current parser coverage, semantic adequacy, or whether a classical executor can meet the project quality and efficiency thresholds. No H1/H2/H3, efficiency, historical-cause, or legal conclusion is made.
+
+## Findings
+
+| Dimension | MED | R75 comparison / consequence |
+|---|---|---|
+| Construct | Natural language premise-hypothesis monotonicity inference; lexical and syntactic interaction | More naturalistic than R75's fixed primitive-edge templates, but less specifically aligned with Norvig's marker-path candidate-collision proposal stage |
+| Released scale | Official README describes 5,382 pairs in `MED.tsv`: 4,068 crowd and 1,314 paper. The repository also lists historical `MED_ver_1.tsv`; its contents/count were not checked | Larger and more linguistically varied than R75's 140 authored forms; row count alone does not make it independent or representative |
+| Construction | Primary paper §3.1 describes PMB premise selection, crowdsourced polarized substitutions, automatic monotonicity-calculus labels plus three-worker validation; §3.2 adds examples from 11 linguistic publications, GLUE Diagnostic, and FraCaS | Provides a real-language transfer target, but includes mixed provenance and some labels are theory-generated rather than independent truth adjudications |
+| Split | Official repository lists `MED.tsv` and `MED_ver_1.tsv`; README does not document train/dev/test membership or a group split. The paper presents MED as an evaluation/test set | Treat the whole publicly released corpus as exposed. Any exploratory partition must group original premise/source and swap-related pairs; a private/fresh confirmatory set would still be needed |
+| Rights | Repository README states CC BY-SA 4.0 and disclaims/retains original authors' or publishers' copyright where applicable; primary paper identifies PMB, GLUE and FraCaS sources | `paper` subset is not cleared for this project by the repository-level notice alone. Even the crowd subset needs source-specific PMB and transformation/redistribution terms checked before payload use |
+| Execution compatibility | Requires parsing, scope/polarity, constituent alignment, lexical relation, composition and binary decoding | Current NatLog bridge has mechanics coverage on authored examples only; its support audit has unknown MED coverage. This must be measured before any accuracy denominator is frozen |
+
+The 1,314 `paper` items are consistent with the primary paper's reported 1,184 examples from linguistic publications plus 93 GLUE Diagnostic and 37 FraCaS items. This arithmetic is from paper/README metadata, not a fresh row count. The official repository lists current `MED.tsv` and historical `MED_ver_1.tsv`; it does not document an independent group-wise split. No data file was fetched or inspected.
+
+## Candidate-specific next gate
+
+Before any payload access, a source-only protocol addendum should specify whether the candidate is limited to crowd-origin examples; identify the exact PMB source version and applicable terms; exclude the paper/GLUE/FraCaS component unless each source is independently cleared; and set a premise/source-group split and duplicate/swap grouping rule. Separately freeze an end-to-end parser→scope→alignment→lexical evidence→composition→answer coverage audit and the H1 contrast with one fixed classical executor. A/B must differ only in the registered representation or evidence provider. Any public MED result remains exploratory unless a truly untouched source-group confirmation set is available.
+
+Do not use candidate rankings or paper numbers as a reason to reopen the previously parked WHiC test or the rights-gated FraCaS material. R75's exact independent human review gate also remains intact.
+
+## Sources
+
+1. Yanaka et al. (2019), “Can Neural Networks Understand Monotonicity Reasoning?”, *Proceedings of the 2019 ACL Workshop BlackboxNLP*, pp. 31–40. DOI: [10.18653/v1/W19-4804](https://doi.org/10.18653/v1/W19-4804), ACL Anthology: [W19-4804](https://aclanthology.org/W19-4804/). Primary-paper locations checked: §1 (task motivation and previous-set coverage), §2 / Tables 1–2 (polarity and operators), §3.1–3.2 (crowd and linguistic construction/provenance), §4 / Tables 8–9 (evaluation strata and reported model behavior). The ACL abstract reports state-of-the-art model accuracy below 55% on the new test set; this is historical paper evidence, not a result in this repository or a comparator for our study.
+2. Official release metadata: [verypluming/MED](https://github.com/verypluming/MED), README at repository commit `860ba36ce95ecba9f1ebe348d3d8cf1b3cba435a`, checked 2026-12-10. The README reports the 5,382/4,068/1,314 counts, field meanings, CC BY-SA 4.0, source-component disclaimer, and links to both TSV files. No TSV link was opened.
+3. HELP primary paper: Yanaka et al. (2019), “HELP: A Dataset for Identifying Shortcomings of Neural Models in Monotonicity Reasoning,” *Proceedings of the Eighth Joint Conference on Lexical and Computational Semantics*, pp. 250–255, DOI [10.18653/v1/S19-1027](https://doi.org/10.18653/v1/S19-1027). Mentioned here only to distinguish the earlier generated training/augmentation resource from MED's stated evaluation use; HELP rights and release terms are not assessed by this screen.
+
+Overall research remains **ACTIVE / NOT COMPLETE**. No dataset payload, model, or score was accessed or produced in this screen.
