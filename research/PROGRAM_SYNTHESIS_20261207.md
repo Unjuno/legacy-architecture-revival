@@ -2,6 +2,10 @@
 
 Date: 2026-12-08 update. Status: **program active; target architecture not yet established**.
 
+### NatLog mechanics correction (2026-12-10)
+
+The 2007 NatLog primary paper specifies five atomic edit labels, not seven. A finite Boolean-semantic audit with two independently structured enumeration routes now matches the source's stated conservative composition laws. The unreported table cells remain an explicit project-derived completion. This corrected a pre-data protocol/design error: no benchmark payload or model was accessed and no performance result was generated. Next gate is source-grounded polarity-sensitive mapping from WHiC's binary contextual hypernymy signal into the five NatLog edit labels, followed by parser/alignment scope and full-path CPU profiling. See [attempt001](../results/natlog_five_relation_mechanics_20261210_attempt001/README.md).
+
 ### HDC and R80 archive revalidation (2026-12-10)
 
 Fresh read-only checks reproduced the archived R0 verifier outcomes: 21 method/seed rows and all 9,450 clean predictions match exactly between the fixed pilot and `run_02`. The HDC/R80 ledger cross-audit is byte-identical to its prior report; checksum manifests for R57, R80, FewRel and digit re-verification archives pass. The six R80 development runs still score 0/60 numeric and solver-valid per seed, so the frozen gate rejects confirmation. R22–R25's source-level replay could not be repeated because `/tmp/fewrel_train_wiki.json` is absent; their archived replays and receipts were only hash-checked. No models were refit, no test split reopened, and no new architecture evidence is added. See [attempt001](../results/hdc_revalidation_20261210_attempt001/README.md). Overall objective ACTIVE / NOT COMPLETE.

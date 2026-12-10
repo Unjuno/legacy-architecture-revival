@@ -30,6 +30,14 @@ Before payload access, the next gate is to resolve whether the extracted CC BY 4
 
 Overall research objective remains **ACTIVE / NOT COMPLETE**.
 
+## 2026-12-10 mechanics/source correction addendum
+
+Directly rechecking the primary 2007 PDF at Table 1 (p.195) corrected the draft's relation inventory: NatLog defines five elementary edit labels (`=`, `@`, `A`, `#`, `|`), not seven. Section 3 (p.197) states selected conservative composition laws, including identity, independent absorption, forward/reverse transitivity, and `@ ◦ A = #`. The source is [ACL W07-1431](https://aclanthology.org/W07-1431/), DOI `10.3115/1654536.1654575`; the inspected PDF SHA-256 was `fa67e43b7559d5a98eace4ae2bed4f2264fda934eee73abfa30923c493783af3`.
+
+A data-free finite audit compared Boolean set-semantics possible outcomes against the source's stated conservative rules. Ambiguous possible outcomes were collapsed to `#`, which reproduces the stated laws; unspecified cells remain a project-derived completion and not a recovered historical composition table. Two initial mechanics drafts were rejected and preserved as diagnostics: the seven-label assumption failed, and uncollapsed possible-outcome composition contradicted `# ◦ r = #`. See [attempt001](../results/natlog_five_relation_mechanics_20261210_attempt001/README.md).
+
+The next scientific gate is now the lexical mapping, not more algebra work: WHiC provides binary contextual hypernymy, while NatLog requires five-way edit labels after token edit type and effective polarity. A source-grounded mapping must handle direction under upward/downward contexts and reject unsupported/nonmonotone constructions. No FraCaS/WHiC/model payload was accessed; no benchmark or H1/H2/H3 result exists. The H1 protocol remains `DRAFT_ONLY`.
+
 ## Search and access log
 
 - Search: four queries, ten result slots each, in two source-screen rounds; 40 result slots reviewed and deduplicated into the sources above.
