@@ -81,7 +81,8 @@ def _convert_doc(doc):
     for token in doc:
         dep = canonicalize_spacy_dependency_label(token.dep_)
         out.append(DepToken(token.i, token.text, token.lemma_.lower(), token.pos_, dep,
-                            None if token.dep_ == "ROOT" else token.head.i))
+                            None if token.dep_ == "ROOT" else token.head.i,
+                            tag=token.tag_))
     return tuple(out)
 
 
