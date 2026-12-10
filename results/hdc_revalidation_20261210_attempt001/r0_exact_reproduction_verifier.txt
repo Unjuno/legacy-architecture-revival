@@ -1,0 +1,10 @@
+REPRODUCED: 21 method/seed rows and all 9,450 clean predictions exactly match.
+Shared split: 1347 train / 450 test; Python 3.13.5 -> 3.12.14
+A_raw_HDC: accuracy=85.26%, batch1_median=11.58 us
+B_teacher_HDC: accuracy=96.44%, batch1_median=275.12 us
+C_distilled_HDC: accuracy=96.07%, batch1_median=16.31 us
+D_attention_teacher: accuracy=96.67%, batch1_median=222.80 us
+E_plain_MLP_HDC: accuracy=92.96%, batch1_median=16.29 us
+F_plain_MLP: accuracy=96.37%, batch1_median=7.44 us
+G_distilled_MLP: accuracy=97.78%, batch1_median=7.19 us
+Wall=42.616s, child peak RSS=430324 KiB
