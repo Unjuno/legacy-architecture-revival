@@ -11,7 +11,7 @@ EXPECTED = {
     "D1": ("PASS", "down", "A", "NO"),
     "I1": ("UNSUPPORTED_ALIGNMENT_SHAPE", None, None, None),
     "X1": ("UNSUPPORTED_ALIGNMENT_SHAPE", None, None, None),
-    "M1": ("UNSUPPORTED_ALIGNMENT_SHAPE", None, None, None),
+    "M1": ("UNSUPPORTED_POLARITY", None, None, None),
     "N1": ("UNSUPPORTED_POLARITY", None, None, None),
     "L1": ("UNSUPPORTED_LEXICAL_RELATION", None, None, None),
 }
