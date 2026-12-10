@@ -1,6 +1,6 @@
 # WordNet 3.0 lexical lookup resource preflight
 
-Date: 2026-12-10. Status before database access: **PREREGISTERED_RESOURCE_ONLY_SYNTHETIC_QUERIES**.
+Date: 2026-12-10. Initial status before database access: **PREREGISTERED_RESOURCE_ONLY_SYNTHETIC_QUERIES**. The original NLTK adapter failed in attempt001; amendment002 records the distinct direct-reader attempt and its limited outcome.
 
 ## H / T / D / C / U
 
@@ -12,7 +12,7 @@ Date: 2026-12-10. Status before database access: **PREREGISTERED_RESOURCE_ONLY_S
 
 ## Frozen lexical probes
 
-Use noun-only pairs and a local WordNet reader. Return `EQUIVALENT` for a shared synset, `LEFT_ENTAILS_RIGHT` if a left synset reaches a right synset through hypernym/instance-hypernym edges, `RIGHT_ENTAILS_LEFT` for the reverse, otherwise `NO_DIRECT_SYNSET_OR_HYPERNYM`. If multiple categories fire, preserve the complete observed category set rather than forcing one label.
+Use noun-only pairs and a local WordNet reader. Return `EQUIVALENT` for a shared synset, `LEFT_ENTAILS_RIGHT` if a left synset reaches a right synset through hypernym/instance-hypernym edges, `RIGHT_ENTAILS_LEFT` for the reverse, otherwise `NO_DIRECT_SYNSET_OR_HYPERNYM`. If multiple categories fire, preserve the complete observed category set rather than forcing one label. The probe pairs and broad purpose were frozen, but exact expected category per pair was not: after-run labels are exploratory, and attempt002 passes only the resource/output-structure gate.
 
 | Left lemma | Right lemma | Purpose / expected observable |
 |---|---|---|
