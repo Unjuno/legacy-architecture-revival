@@ -52,7 +52,7 @@ def main():
     model = AutoModel.from_pretrained(MODEL_DIR, local_files_only=True, use_safetensors=True).eval().cpu()
     load_s = time.perf_counter() - load0
     records = make_examples(PAIRS, 80422)
-    x = np.empty((PAIRS, 768), dtype=np.float32)
+    x = np.empty((len(records), 384), dtype=np.float32)
     feature0 = time.perf_counter()
     with torch.inference_mode():
         for lo in range(0, len(records), BATCH):
@@ -90,7 +90,7 @@ def main():
     fits_s = time.perf_counter()-fit0
     total_s = time.perf_counter()-wall0
     out = {'status':'PASS_RESOURCE_PROJECTION_ONLY' if total_s < 3600 and len(fit_rows)==5 else 'FAIL_RESOURCE_PROJECTION',
-           'registered_plan':'research/NATLOG_WHIС_RESOURCE_PROJECTION_AMENDMENT_001_20261210.md',
+           'registered_plan':'research/NATLOG_WHIC_RESOURCE_PROJECTION_AMENDMENT_001_20261210.md',
            'benchmark_data_accessed':False,'rows':PAIRS,'contexts':len(records),
            'context_generation_seed':80422,'fit_seeds':list(SEEDS),'sequence_max_length':MAX_LENGTH,
            'batch_contexts':BATCH,'precision':'FP32','device':'CPU','threads':5,
