@@ -36,7 +36,13 @@ Directly rechecking the primary 2007 PDF at Table 1 (p.195) corrected the draft'
 
 A data-free finite audit compared Boolean set-semantics possible outcomes against the source's stated conservative rules. Ambiguous possible outcomes were collapsed to `#`, which reproduces the stated laws; unspecified cells remain a project-derived completion and not a recovered historical composition table. Two initial mechanics drafts were rejected and preserved as diagnostics: the seven-label assumption failed, and uncollapsed possible-outcome composition contradicted `# ◦ r = #`. See [attempt001](../results/natlog_five_relation_mechanics_20261210_attempt001/README.md).
 
-The next scientific gate is now the lexical mapping, not more algebra work: WHiC provides binary contextual hypernymy, while NatLog requires five-way edit labels after token edit type and effective polarity. A source-grounded mapping must handle direction under upward/downward contexts and reject unsupported/nonmonotone constructions. No FraCaS/WHiC/model payload was accessed; no benchmark or H1/H2/H3 result exists. The H1 protocol remains `DRAFT_ONLY`.
+The next scientific gate is now the parser/alignment path and full-route resource estimate; the narrow positive hypernym direction/polarity mapping has a data-free mechanics pass. The protocol remains draft because the mapping has not been calibrated on WHiC and no parser is available in the environment. No FraCaS/WHiC/model payload was accessed; no benchmark or H1/H2/H3 result exists.
+
+### WHiC-to-NatLog mapping follow-up (2026-12-10)
+
+The two primary papers support a narrow mathematical bridge. WHiC §2.1, p.33 defines a positive item as `w_l ⇒ w_r` given the contextual word meanings; §2.3, pp.34–35 constructs positives from a WordNet hyponym and its hypernym with example contexts. The paper explicitly distinguishes this lexical relation task from sentence-pair RTE and notes its contexts can differ. NatLog §3, pp.195–197 incorporates effective monotonicity into its edit classifier and says hypernym substitution in a downward-monotone context yields reverse (`A`). The WHiC PDF SHA-256 is `52ae622ffebb9a5612b2c1e7ddfa6a5c3fe5afd6848c7bb2b09dfde4eeff749e`.
+
+A data-free adapter maps premise-word entailment to `@` in an upward context and `A` in a downward context; reversed lexical direction swaps the outputs; mutual entailment maps to `=`; negative WHiC predictions do not become `#` or `|` and require the shared static fallback. The 72 finite synthetic polarity cases pass. This establishes only inclusion/polarity mechanics, not classifier adequacy or context transfer. WHiC payload remains unopened and no model was trained. See [mapping attempt001](../results/natlog_hypernym_mapping_20261210_attempt001/README.md).
 
 ## Search and access log
 

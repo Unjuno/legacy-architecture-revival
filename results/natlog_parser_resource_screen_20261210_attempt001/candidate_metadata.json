@@ -1,0 +1,55 @@
+{
+  "status": "METADATA_CANDIDATE_ONLY_NOT_SELECTED",
+  "candidate": "spaCy en_core_web_sm 3.8.0",
+  "release_url": "https://github.com/explosion/spacy-models/releases/tag/en_core_web_sm-3.8.0",
+  "release_tag": "en_core_web_sm-3.8.0",
+  "model_card": "https://spacy.io/models/en#en_core_web_sm",
+  "wheel": {
+    "name": "en_core_web_sm-3.8.0-py3-none-any.whl",
+    "bytes": 12806118,
+    "upstream_published_sha256": "1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85",
+    "downloaded": false
+  },
+  "tarball": {
+    "name": "en_core_web_sm-3.8.0.tar.gz",
+    "bytes": 12806159,
+    "upstream_published_sha256": "14a2f31bc476af87019819ea8c9948fabdfd473a442edd6b1cba62bf0c2c0f55",
+    "downloaded": false
+  },
+  "source_declared_license": "MIT",
+  "source_declared_package_compatibility": "spaCy >=3.8.0,<3.9.0",
+  "source_declared_components": [
+    "tok2vec",
+    "tagger",
+    "parser",
+    "attribute_ruler",
+    "lemmatizer",
+    "ner"
+  ],
+  "source_declared_model_size": "12 MB",
+  "source_declared_cpu_optimized": true,
+  "source_declared_training_sources_include": [
+    "OntoNotes 5",
+    "ClearNLP constituent-to-dependency conversion",
+    "WordNet 3.0"
+  ],
+  "fit_for_this_protocol": "candidate only: provides a dependency parser, unlike the phrase-structure parser used by 2007 NatLog; a project-specific dependency-based monotonicity implementation would be required",
+  "other_unavailable_resource": "WordNet lexical database files are not installed in the current environment or repository; model training provenance does not supply a runtime WordNet database",
+  "access_boundary": "release metadata only; no wheel/tarball, package install, model weight, FraCaS or WHiC payload accessed",
+  "upstream_model_metadata_json": {
+    "url": "https://raw.githubusercontent.com/explosion/spacy-models/master/meta/en_core_web_sm-3.8.0.json",
+    "bytes": 10575,
+    "sha256": "62ca419ae6a35529f0f876b857b40ace9846e8c376d925b85cf2298b0e9577ee"
+  },
+  "release_asset_metadata_source": "GitHub release API for tag en_core_web_sm-3.8.0; digest in API asset field was null, but release notes published SHA-256 values recorded above",
+  "release_tag_immutable": false,
+  "release_published_at": "2024-09-30T10:00:50Z",
+  "release_updated_at": "2024-09-30T10:00:50Z",
+  "source_search_log": {
+    "exa_queries": 1,
+    "result_slots_reviewed": 5,
+    "official_princeton_pages_fetched": 3,
+    "github_release_metadata_fetched": 1,
+    "payload_accessed": false
+  }
+}
