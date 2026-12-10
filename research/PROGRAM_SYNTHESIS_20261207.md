@@ -4,6 +4,11 @@ Date: 2026-12-08 update. Status: **program active; target architecture not yet e
 
 ## Continuation update (2026-12-10, BoardgameQA source screen)
 
+### R87 View Application mechanics follow-up (2026-12-10)
+
+A preregistered finite extension compared the current View Application executor with its previously coded direct regex/type-lattice oracle over 384 configurations. It failed on 16 final decisions while matching all candidate path sets. The triggering bundle repeated the same `V` triple, contrary to its “two distinct edges” name. Source inspection located the drop at the `len(v_edges) != 1` filter. Amendment 002 made the prototype's graph-as-set and target-concept view identity explicit. A new five-case diagnostic then passed duplicate invariance, two distinct source paths to one selected target, reversed-direction rejection and no-violation control; the prior small mechanics suite also passes after normalization. This is a narrow implementation correction and finite consistency check, not evidence for or against Norvig/KODIAK semantics, language acquisition or H1/H2/H3. Keep attempt001's failure visible. R98 still needs independent semantic review before any language data or model work. See [attempt001](../results/r87_view_application_finite_extension_20261210_attempt001/README.md), [amendment002](R87_VIEW_APPLICATION_MECHANICS_AMENDMENT_002.md), and [attempt002](../results/r87_view_application_idempotence_20261210_attempt002/README.md).
+
+
 A bounded source search was completed for the synthetic BoardgameQA defeasible-reasoning candidate. The official paper's linked GitHub sources and public repository search surfaced no BoardgameQA-specific solver implementation. The linked dataset ZIP was deliberately not accessed. This leaves the generator's exact solver and label adapter unresolved.
 
 The selected hand-authored mechanics now have two agreeing routes: a finite-ground direct implementation and a specialization of Maher's c1–c8 Datalog¬ metaprogram executed in clingo. The latest preregistered F9/F10 boundary fixtures also pass. These are consistency checks on authored ground theories, not corpus-label validation, independent human semantic review, H1 performance, or efficiency evidence. The Silkie F8 mismatch and temporary one-line diagnosis remain in the record; they do not establish BoardgameQA solver correspondence.
