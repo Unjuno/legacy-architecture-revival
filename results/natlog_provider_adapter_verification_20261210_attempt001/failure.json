@@ -1,0 +1,10 @@
+{
+  "status": "FAIL_RUNNER_SAMPLE_COUNT_MISMATCH",
+  "failure_stage": "C_tfidf_synthetic_fit",
+  "exception_type": "ValueError",
+  "exception": "Found input variables with inconsistent numbers of samples: [24, 12]",
+  "benchmark_payload_accessed": false,
+  "wordnet_queries_executed": true,
+  "wordnet_query_set": "nine previously preregistered noun pairs",
+  "cause": "An unused 2N intermediate document list was constructed while the actual pair feature matrix and labels both had N rows."
+}

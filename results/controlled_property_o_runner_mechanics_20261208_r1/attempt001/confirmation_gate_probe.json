@@ -1,0 +1,9 @@
+{
+  "status": "PASS_MECHANICS_ONLY",
+  "mode": "registered",
+  "partition": "confirmation",
+  "input_path": "/tmp/NO_SUCH_CONFIRMATION.jsonl",
+  "authorization_supplied": false,
+  "evaluation_input_opened": false,
+  "rejection": "confirmation requires registered mode, development manifest, and authorization"
+}

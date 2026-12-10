@@ -1,0 +1,37 @@
+{
+  "status": "CONDITIONAL_ADVANCE_TO_SOURCE_AND_PROTOCOL_PREFLIGHT_ONLY",
+  "payload_access": "NOT_ACCESSED",
+  "hypotheses": {"H1": "NOT_RUN", "H2": "NOT_RUN", "H3": "NOT_RUN"},
+  "search": {"queries": 4, "results_per_query": 10, "result_slots_reviewed": 40, "rounds": 2},
+  "suite": {
+    "name": "FraCaS textual inference test suite",
+    "reported_numbered_items": 346,
+    "phenomenon_sections": 9,
+    "original_source": "FraCaS Consortium, Using the Framework, D1.6, January 1996, Chapter 3",
+    "machine_readable_author_conversion": "https://nlp.stanford.edu/~wcmac/downloads/",
+    "author_page_public_domain_statement": true,
+    "cc_by_4_license_visible_on_extracted_pdf": true,
+    "original_report_copyright_notice": "individual authors; reproduction requires permission",
+    "no_official_train_dev_confirmation_split": true,
+    "known_construct_limit": "later source literature identifies four numbered examples as linguistic illustrations rather than inference problems; item inventory not independently audited",
+    "labels": "yes/no/don't know plus conditional or other explanatory answers in some examples; exact inventory not audited"
+  },
+  "classical_system": {
+    "name": "Natural Logic for Textual Inference / NatLog",
+    "paper": "MacCartney & Manning (2007), ACL Workshop on Textual Entailment and Paraphrasing, pp. 193-200",
+    "mechanics": ["syntactic parse", "monotonicity marking", "lexical and constituent alignment", "edit-path search", "atomic entailment relation classification", "composition of relations"],
+    "stated_scope_limits": ["temporal", "causal", "paraphrase", "relation extraction", "model building/deep proof search"]
+  },
+  "accessed_sources": [
+    "https://gu-clasp.github.io/multifracas/",
+    "https://gu-clasp.github.io/multifracas/D16-test-suite-only.pdf",
+    "https://gu-clasp.github.io/multifracas/D16.pdf",
+    "https://nlp.stanford.edu/~wcmac/downloads/",
+    "https://aclanthology.org/W07-1431/",
+    "https://aclanthology.org/W07-1431.pdf",
+    "https://aclanthology.org/2020.lrec-1.721.pdf"
+  ],
+  "not_accessed": ["fracas.xml", "fracas-problems.dtd", "fracas-problems-to-html.xsl", "suite row payloads", "model outputs", "train/dev/test split artifacts"],
+  "rights_boundary": "CC BY 4.0 applies visibly to the extracted-suite PDF as distributed; licensing authority/lineage for the original consortium content and Stanford XML conversion has not been independently established. This is not legal advice.",
+  "next_gate": "Resolve artifact/provenance and exact item/answer policy before payload access; determine whether a bounded, statistically interpretable protocol is feasible."
+}

@@ -1,0 +1,266 @@
+{
+  "accuracy": 1.0,
+  "caution": "Parser patterns were authored directly from the declared grammar. This confirms finite-grammar ceiling potential, not independent semantic validity or general-language performance.",
+  "enumerated_declared_surfaces": 16,
+  "exact": 16,
+  "generated_benchmark_rows": 0,
+  "rows": [
+    {
+      "exact": true,
+      "expected": [
+        "parent",
+        "Alice",
+        "Bob"
+      ],
+      "family": "forward",
+      "id": "parent_1",
+      "predicted": [
+        "parent",
+        "Alice",
+        "Bob"
+      ],
+      "text": "Alice is the parent of Bob"
+    },
+    {
+      "exact": true,
+      "expected": [
+        "parent",
+        "Alice",
+        "Bob"
+      ],
+      "family": "forward",
+      "id": "parent_2",
+      "predicted": [
+        "parent",
+        "Alice",
+        "Bob"
+      ],
+      "text": "Alice is a parent to Bob"
+    },
+    {
+      "exact": true,
+      "expected": [
+        "parent",
+        "Alice",
+        "Bob"
+      ],
+      "family": "forward",
+      "id": "parent_3",
+      "predicted": [
+        "parent",
+        "Alice",
+        "Bob"
+      ],
+      "text": "Bob is the child of Alice"
+    },
+    {
+      "exact": true,
+      "expected": [
+        "parent",
+        "Alice",
+        "Bob"
+      ],
+      "family": "forward",
+      "id": "parent_4",
+      "predicted": [
+        "parent",
+        "Alice",
+        "Bob"
+      ],
+      "text": "Bob is Alice's child"
+    },
+    {
+      "exact": true,
+      "expected": [
+        "parent",
+        "Alice",
+        "Bob"
+      ],
+      "family": "heldout",
+      "id": "parent_5",
+      "predicted": [
+        "parent",
+        "Alice",
+        "Bob"
+      ],
+      "text": "Bob is the offspring of Alice"
+    },
+    {
+      "exact": true,
+      "expected": [
+        "parent",
+        "Alice",
+        "Bob"
+      ],
+      "family": "heldout",
+      "id": "parent_6",
+      "predicted": [
+        "parent",
+        "Alice",
+        "Bob"
+      ],
+      "text": "Alice is the progenitor of Bob"
+    },
+    {
+      "exact": true,
+      "expected": [
+        "sibling",
+        "Alice",
+        "Bob"
+      ],
+      "family": "forward",
+      "id": "sibling_1",
+      "predicted": [
+        "sibling",
+        "Alice",
+        "Bob"
+      ],
+      "text": "Alice and Bob are siblings"
+    },
+    {
+      "exact": true,
+      "expected": [
+        "sibling",
+        "Alice",
+        "Bob"
+      ],
+      "family": "forward",
+      "id": "sibling_2",
+      "predicted": [
+        "sibling",
+        "Alice",
+        "Bob"
+      ],
+      "text": "Alice is a sibling of Bob"
+    },
+    {
+      "exact": true,
+      "expected": [
+        "sibling",
+        "Alice",
+        "Bob"
+      ],
+      "family": "forward",
+      "id": "sibling_3",
+      "predicted": [
+        "sibling",
+        "Alice",
+        "Bob"
+      ],
+      "text": "Bob is Alice's sibling"
+    },
+    {
+      "exact": true,
+      "expected": [
+        "sibling",
+        "Alice",
+        "Bob"
+      ],
+      "family": "heldout",
+      "id": "sibling_4",
+      "predicted": [
+        "sibling",
+        "Alice",
+        "Bob"
+      ],
+      "text": "Alice and Bob are brothers"
+    },
+    {
+      "exact": true,
+      "expected": [
+        "sibling",
+        "Alice",
+        "Bob"
+      ],
+      "family": "heldout",
+      "id": "sibling_5",
+      "predicted": [
+        "sibling",
+        "Alice",
+        "Bob"
+      ],
+      "text": "Alice and Bob are sisters"
+    },
+    {
+      "exact": true,
+      "expected": [
+        "spouse",
+        "Alice",
+        "Bob"
+      ],
+      "family": "forward",
+      "id": "spouse_1",
+      "predicted": [
+        "spouse",
+        "Alice",
+        "Bob"
+      ],
+      "text": "Alice and Bob are married"
+    },
+    {
+      "exact": true,
+      "expected": [
+        "spouse",
+        "Alice",
+        "Bob"
+      ],
+      "family": "forward",
+      "id": "spouse_2",
+      "predicted": [
+        "spouse",
+        "Alice",
+        "Bob"
+      ],
+      "text": "Alice is married to Bob"
+    },
+    {
+      "exact": true,
+      "expected": [
+        "spouse",
+        "Alice",
+        "Bob"
+      ],
+      "family": "forward",
+      "id": "spouse_3",
+      "predicted": [
+        "spouse",
+        "Alice",
+        "Bob"
+      ],
+      "text": "Alice and Bob are spouses"
+    },
+    {
+      "exact": true,
+      "expected": [
+        "spouse",
+        "Alice",
+        "Bob"
+      ],
+      "family": "heldout",
+      "id": "spouse_4",
+      "predicted": [
+        "spouse",
+        "Alice",
+        "Bob"
+      ],
+      "text": "Alice wed Bob"
+    },
+    {
+      "exact": true,
+      "expected": [
+        "spouse",
+        "Alice",
+        "Bob"
+      ],
+      "family": "heldout",
+      "id": "spouse_5",
+      "predicted": [
+        "spouse",
+        "Alice",
+        "Bob"
+      ],
+      "text": "Alice is the spouse of Bob"
+    }
+  ],
+  "status": "DATA_FREE_DESIGN_CEILING_PROBE_ONLY"
+}

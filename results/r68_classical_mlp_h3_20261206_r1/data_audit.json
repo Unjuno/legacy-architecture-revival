@@ -1,0 +1,28 @@
+{
+  "config_sha256": "91e8b78069110a62ee84d92114b500feb0762965ba254c3eda7b017b89c7c6b1",
+  "data_hashes": {
+    "6713": {
+      "development": "f916b1d5b5e986d08d907930d50e01e837363043e447f258b2e27e91bd192286",
+      "train": "5d1b9644cc39405a6ed30da7bb3bb405cf368bc9b55a13ba77c7b33ac15bb491"
+    },
+    "6733": {
+      "development": "f38b33da3c2cf5fa0cf4cc7fffed3dfd217b4fbbbbfc581f0986f75152911301",
+      "train": "5437fe9ded014bbc58668d660f7a0afc17f9a89099b6ba7348a8c0e3a7a08a8b"
+    },
+    "6761": {
+      "development": "fd3719edd944c4e46256065569363b907d64d8f895391ead6371652bbb879ba6",
+      "train": "ed89d67fb2e9cebc475cbfeefadd73a4f044f63f030edc1c847bbae37c1baa68"
+    }
+  },
+  "errors": 0,
+  "first_errors": [],
+  "manifest_sha256": "60e41f67bc9de547436402150999f15d98f7a8d522a91d79aaddc2e638531968",
+  "programs": 3,
+  "split_entity_overlap": 0,
+  "status": "PASS",
+  "study_id": "R68",
+  "train_dev_clusters": {
+    "development": 3600,
+    "train": 18000
+  }
+}

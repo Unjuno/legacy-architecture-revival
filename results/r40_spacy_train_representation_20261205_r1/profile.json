@@ -1,0 +1,22 @@
+{
+  "status": "TRAIN_ONLY_PARSER_PARITY_PASS",
+  "train_sha256": "3177a5aa6de0b6a0f83a341f0929c5a0db85239cffa615dcf6fd36bd28e10258",
+  "stories": 180,
+  "fact_sentences": 13242,
+  "source_parse_errors": 0,
+  "A_event_counts": {
+    "move": 8412,
+    "pickup": 2505,
+    "drop": 2325
+  },
+  "B_unparsed": 0,
+  "A_B_tuple_mismatches": 0,
+  "miss_examples": [],
+  "mismatch_examples": [],
+  "parser_sha256": "54571b68d817a8dcb6c593c06d8a104ff24074d1e7edd8195ceae87e8dedb2b1",
+  "core_sha256": "e48de1fafa59464c381cb934a6e3e9733609fbb2de29f5b50b8704808db53d75",
+  "audit_runner_sha256": "377a0f8906ab93fe18c617571f1ff88c9f8978e76dab0a436f914adc0a606016",
+  "model_wheel_sha256": "1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85",
+  "model_artifact_sha256": "14a2f31bc476af87019819ea8c9948fabdfd473a442edd6b1cba62bf0c2c0f55",
+  "scope": "train-only parser coverage/parity; no fitting, validation/test, H1 decision or runtime comparison"
+}

@@ -1,0 +1,23 @@
+{
+  "protocol": "R84",
+  "status": "observed_local_environment_before_data_generation",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "networkx": "3.7",
+  "torch_training": "2.6.0+cpu",
+  "scipy": "1.17.0",
+  "threadpoolctl": "3.6.0",
+  "hardware": {
+    "visible_cpu_count": 5,
+    "gpu": null,
+    "visible_memory_gib": 17
+  },
+  "observed_on": "2026-12-07",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor (5 vCPUs visible, KVM)",
+  "kernel_os": "Linux 6.18.64 x86_64, glibc 2.41",
+  "clock_governor": "not exposed in container",
+  "networkx_use": "offline data generation and independent isomorphism audit only",
+  "torch_use": "offline MLP training only; timed MLP serving uses NumPy",
+  "timed_threads": 1,
+  "status_note": "Torch 2.6.0+cpu is the installed training backend; protocol currently names a compatible CPU build of torch 2.10.0. This mismatch must be adjudicated before the code-freeze commit and before data generation."
+}

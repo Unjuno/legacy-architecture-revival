@@ -1,0 +1,141 @@
+/home/agent/.local/lib/python3.12/site-packages/networkx/utils/backends.py:551: UserWarning: The hashes produced for directed graphs changed in version v3.5 due to a bugfix to track in and out edges separately (see documentation).
+  return self.orig_func(*args, **kwargs)
+/home/agent/.local/lib/python3.12/site-packages/networkx/algorithms/graph_hashing.py:211: UserWarning: The hashes produced for graphs without node or edge attributes changed in v3.5 due to a bugfix (see documentation).
+  node_labels = _init_node_labels(G, edge_attr, node_attr)
+{
+  "status": "GENERATED_UNVERIFIED",
+  "files": {
+    "confirm_inputs.jsonl": {
+      "bytes": 49809614,
+      "sha256": "a2432a7c7e4ba5aad860527ae6e485d4b634fb290adba806b5339e7bcd13834e"
+    },
+    "confirm_gold.jsonl": {
+      "bytes": 34884000,
+      "sha256": "8b0567d139319613b231d8d5eb19782f3a74aa59570a91e9b3edfbf559eaeea3"
+    },
+    "timing_subsets.jsonl": {
+      "bytes": 22663000,
+      "sha256": "46b0a346d27fb0d987ceb6e30ff62c755d32a7d1526413cd20ef1f04fcf9d287"
+    }
+  }
+}
+/home/agent/.local/lib/python3.12/site-packages/networkx/utils/backends.py:551: UserWarning: The hashes produced for directed graphs changed in version v3.5 due to a bugfix to track in and out edges separately (see documentation).
+  return self.orig_func(*args, **kwargs)
+/home/agent/.local/lib/python3.12/site-packages/networkx/algorithms/graph_hashing.py:211: UserWarning: The hashes produced for graphs without node or edge attributes changed in v3.5 due to a bugfix (see documentation).
+  node_labels = _init_node_labels(G, edge_attr, node_attr)
+{
+  "status": "PASS_R86_CONFIRM_DATA_AUDIT",
+  "theories": 1000,
+  "queries": 256000,
+  "stratum_counts": {
+    "negative": 128000,
+    "positive_depth_5": 32000,
+    "positive_depth_6": 32000,
+    "positive_depth_7": 32000,
+    "positive_depth_8": 32000
+  },
+  "r84_r85_topology_reference_count": 4000,
+  "isomorphism_same_wl_bucket_comparisons": 0,
+  "checkpoint_sha256": {
+    "8517": "c6e678ffe8f1d54f00cc2b837d4d7584de4db37061b611434cc8563e685365cc",
+    "8529": "db867f4539f6aa3460150062fa25e5cc7c8f7a34dd300985dc4294696143d27a",
+    "8543": "b28dbb8fd9a4f522eac6bd4534524daa0aa6532a74a37eef60e538821c69c063"
+  },
+  "code_lock_sha256": "3e1092de4f9c54b5b5ac7c861fe100f416735cb8ff53ff7317285a9aeb5398a7",
+  "oracle": "independent stdlib BFS plus independent integer-bitset fixed-point closure",
+  "status_note": "No route predictions or confirmation outcomes inspected."
+}
+{
+  "BFS_marker_mismatches": 0,
+  "GNN_parameter_count": 87169,
+  "GNN_prediction_count_for_7_repeats_all_Q": 7077000,
+  "GNN_projected_inference_hours_only": 0.5884166581835938,
+  "Q_subsets": {
+    "1": {
+      "positive_depth_5": 1
+    },
+    "16": {
+      "negative": 8,
+      "positive_depth_5": 2,
+      "positive_depth_6": 2,
+      "positive_depth_7": 2,
+      "positive_depth_8": 2
+    },
+    "256": {
+      "negative": 128,
+      "positive_depth_5": 32,
+      "positive_depth_6": 32,
+      "positive_depth_7": 32,
+      "positive_depth_8": 32
+    },
+    "64": {
+      "negative": 32,
+      "positive_depth_5": 8,
+      "positive_depth_6": 8,
+      "positive_depth_7": 8,
+      "positive_depth_8": 8
+    }
+  },
+  "checkpoint_sha256": "c6e678ffe8f1d54f00cc2b837d4d7584de4db37061b611434cc8563e685365cc",
+  "conservative_2x_total_projected_wall_hours": 1.191983610129394,
+  "edges": 31,
+  "fixture_GNN_batch1_query_median_ms": 0.265131,
+  "fixture_GNN_batch1_query_p95_ms": 0.400214,
+  "fixture_Q256_prediction_serialize_median_ms": 0.0989245,
+  "fixture_Q256_timing_serialize_median_ms": 0.0128895,
+  "fixture_filesystem_read_MB_s": 7948.1512625942605,
+  "fixture_filesystem_write_MB_s": 674.4176193223848,
+  "fixture_input_json_parse_median_ms": 0.184784,
+  "fixture_marker_full_path_seconds": 0.00020705300266854465,
+  "fixture_numpy_prediction_mismatches": 0,
+  "fixture_seed": 98600017,
+  "independent_candidate_selection_mismatches": 0,
+  "marker_fixture_prediction_mismatches": 0,
+  "nodes": 16,
+  "notes": "Single graph and 256 queries; filesystem rates use a disposable 32-MiB fixture file; doubled estimate remains extrapolation, not an H3 result.",
+  "projected_IO_hours": 0.0005969557699920071,
+  "projected_input_parse_hours": 0.0057488355555555554,
+  "projected_input_read_bytes": 5583536000,
+  "projected_prediction_output_bytes": 900452000,
+  "projected_prediction_serialization_hours": 0.0010485105555555554,
+  "projected_timing_output_bytes": 75124000,
+  "projected_timing_serialization_hours": 0.000180845,
+  "query_count": 256,
+  "representative_input_row_bytes": 49852,
+  "representative_prediction_row_bytes_Q256": 24355,
+  "representative_timing_row_bytes_Q256": 1873,
+  "route_prediction_count_for_7_repeats_all_Q": 9436000,
+  "status": "MECHANICS_ONLY_NO_CONFIRM_DATA",
+  "strata": {
+    "negative": 128,
+    "positive_depth_5": 32,
+    "positive_depth_6": 32,
+    "positive_depth_7": 32,
+    "positive_depth_8": 32
+  }
+}
+{
+  "status": "ROUTE_TIMING_COMPLETE_UNSCORED",
+  "runs": 112,
+  "rss_measured": 112
+}
+Traceback (most recent call last):
+  File "/workspace/legacy-architecture-revival/experiments/r86_marker_gnn_h3/verify_h3.py", line 182, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/legacy-architecture-revival/experiments/r86_marker_gnn_h3/verify_h3.py", line 181, in main
+    a.report.write_text(json.dumps(report,indent=2,sort_keys=True)+'\n');print(json.dumps({k:v for k,v in report.items() if k not in ('stratum_accuracy','reference_artifacts','speed_gnn_over_marker')},indent=2))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 377, in _iterencode_dict
+    raise TypeError(f'keys must be str, int, float, bool or None, '
+TypeError: keys must be str, int, float, bool or None, not tuple

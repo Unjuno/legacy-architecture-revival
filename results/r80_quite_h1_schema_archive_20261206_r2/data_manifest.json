@@ -1,0 +1,174 @@
+{
+  "archive_context": {
+    "license_note": "The pinned official repository README declares CC BY 4.0; the separately referenced data license file was absent at that commit. Retain this attribution and verify downstream redistribution terms.",
+    "purpose": "R80 generated fit/development training and evaluation data",
+    "source_attribution": "Schrader et al. (2024), QUITE: Quantifying Uncertainty in Natural Language Text in Bayesian Reasoning Scenarios, EMNLP 2024, DOI 10.18653/v1/2024.emnlp-main.153, source repository commit 2d5197b867452da937ab9cd44091ec962da8a0b4"
+  },
+  "builder_sha256": "d0ad4c9e356dd9dec7ff668c5b9e2c420b03ce4aceafd00f52270094b0801886",
+  "confirmation_created": false,
+  "confirmation_scored": false,
+  "development_groups": [
+    "HAILFINDER"
+  ],
+  "fit_groups": [
+    "ALARM",
+    "ASIA",
+    "CHILD",
+    "INSURANCE",
+    "MUNIN"
+  ],
+  "license": "CC BY 4.0 per pinned official README; retain attribution",
+  "metadata_git_blob_sha1": "0d568d0e7d92151994e374c2ffc55a6e6d3de55d",
+  "metadata_sha256": "19f9c3d23620f803f59d425f89f86c7a6875e84a8d1cf2a19831739b7f6d9818",
+  "official_test_requested": false,
+  "payload_bytes": 1444676,
+  "protocol_sha256": "fb89d1352f4dd2d1d9fdc292bbc59afa946fe641566481d50230aa5fa1460b93",
+  "registered_commit": "8b6416d28a6b8f80a639bbd30309d4569620715b",
+  "retained_source_rows": true,
+  "runner_sha256": "883d28ab12b0a975ab4b3b8048f6ef3af34330a7ff28d12ca54dead2ff8026a9",
+  "runtime": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "source_commit": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+  "source_file_sha256": {
+    "alarm0.json": "4c6948b938328f85c91b965b4b30e2599f3be3fdb7e054364ff69787cb3c0211",
+    "asia0.json": "1e14a1bf59a15acf2e2c1a50e343f359def1353bf889b1ade3a6a4ae457b1b63",
+    "child1.json": "4d7360cb17ecb2ba35db9123590a40918f9e2eda36c4b0cab26756b93844ec4b",
+    "child2.json": "74bbb2fd17fe0c53ef68b1a021530059f35a9608b53c6b6330b4d17adcef6938",
+    "hailfinder0.json": "a9f32ae1bbc9cd7271423675e66ea3ecf5957ee3f8660b2afb3d9632b887bf84",
+    "hailfinder2.json": "a96139abe6811428bc4b2f081be541897730a172fcc8d135fb65ff0d273d7edb",
+    "hailfinder3.json": "10852a4cd3bab8b2036e230edf5521ebe48eba1b730361879280b9ec1de94f90",
+    "insurance0.json": "4b9a2373b1b2b0cbba45bf65817b92e2844d5380fc0baa643a3e5433d1589113",
+    "insurance1.json": "ae8cbc406d4bd1207bb08393b4d4ae7629266b717660ae955392fbe924614164",
+    "insurance2.json": "f5b6d93d5bd01aa532353cd0b5e3843301d229b51622d6bbe597b4ae8fb0da46",
+    "munin0.json": "6ef527c745a3c3dd4ad0afd321e379aa765d32346f7df1e6000049c4a547f1e8",
+    "premises/alarm0.pl": "3a38fb1f0115e7af577922b5e088796c2c6c180ea989236d20c853263a4bc4f4",
+    "premises/asia0.pl": "279506c10ad1d45fcaf929a0260ce7a63718da4f1230dbbaa6a4df6d4cfc69f1",
+    "premises/child1.pl": "c130bb25b2f8887bbdfcb08ee79dc3e9499deefb620ec1a38910b44bec54d164",
+    "premises/child2.pl": "08db6424bd30a7898be3394fc0eee8878c6b247e0310b76d51960e19e7b1cb07",
+    "premises/hailfinder0.pl": "a2d431186073dcaa03130f26bf0bc67799b917f6f417ba4af1670882602cb232",
+    "premises/hailfinder2.pl": "bea592e7132e91b4bce7423f4666154ac0e5b4b8cf7f4bbb9fbf7beb10beaaa5",
+    "premises/hailfinder3.pl": "46b9dcd8a0cf287fb67f123637fb3becd5bb9482efbbab518ef1434c350e556e",
+    "premises/insurance0.pl": "ed73e3f79986d5bf6801f80c0cfe841852cd56f46b5273bccb5c81ea92809eb9",
+    "premises/insurance1.pl": "5b741b2acd56ed3726f6b877c8e4d46ef47f22586659955f319f0a72387a18cd",
+    "premises/insurance2.pl": "db3b4ff09cad5612b7c9f88658c8afd41d640471a876797286499e63b19597e9",
+    "premises/munin0.pl": "f7a15610781362ab7cecd5953190d4a824054b5fd7dccb24321115e090165940",
+    "qe/alarm0.pl": "f6370025101846cd209248a2ad4a5f8ff7ad18badc403d2850d95d5d03954677",
+    "qe/asia0.pl": "a9d4d02eebffcb99c8cc862d088ca7897228ac354f28e11de18f9b119ae4e26c",
+    "qe/child1.pl": "d1e560a20ef3f7f379ebece6079a3caa721537bbc0e7493ac69075cefd7bea91",
+    "qe/child2.pl": "cdeb4b756f813c706e750eb537f9c654d87a845b162baf434028e15bb752ab2b",
+    "qe/hailfinder0.pl": "c2b8568127ec6448b0dd3867639dccb1d483d8c440a23e9264782fbc1b28be66",
+    "qe/hailfinder2.pl": "095554911c6b53352724dfd7ead063d93c0486a8ddd687581d46d3b5f4ee6efe",
+    "qe/hailfinder3.pl": "661391dacbe8e2e0e7266f7567d553c0120638298c1a504095e1de459ea45360",
+    "qe/insurance0.pl": "f95e85008bc76138678de82d7ae19b09b9f00a3b29638cacd5db8dab15de6d74",
+    "qe/insurance1.pl": "e2d0b292ef9a72f7fda13b2b6dafb7a0f3d6a1b912fc76f2fb68e2103f2ba8be",
+    "qe/insurance2.pl": "484dec92ae91ba8727ed8868c27e7479e05f1e4b2ff34335657c69601cdae3e1",
+    "qe/munin0.pl": "15fc67ea37c44b246dd574aa99c4dd1bf3aff5d6f7e373dcde4101d2826cb480"
+  },
+  "splits": {
+    "development.jsonl": {
+      "bytes": 119199,
+      "rows": 187,
+      "sha256": "33094aaf48939741095d1bf6dd0d1ef3d1170d9c61ad3448cb7527f84f175ace"
+    },
+    "train.jsonl": {
+      "bytes": 296156,
+      "rows": 583,
+      "sha256": "c5e57edb750d9103b89753e08c495d35beec595643afb289b39b4ceba9a88f9d"
+    }
+  },
+  "stage": "DEVELOPMENT_ONLY",
+  "study": "R80 QUITE pretrained representation H1",
+  "subnetworks": {
+    "ALARM:alarm0": {
+      "file": "alarm0",
+      "group": "ALARM",
+      "premise_blocks": 39,
+      "premise_records": 39,
+      "qe_blocks": 18,
+      "qe_records": 18
+    },
+    "ASIA:asia0": {
+      "file": "asia0",
+      "group": "ASIA",
+      "premise_blocks": 18,
+      "premise_records": 18,
+      "qe_blocks": 8,
+      "qe_records": 8
+    },
+    "CHILD:child1": {
+      "file": "child1",
+      "group": "CHILD",
+      "premise_blocks": 29,
+      "premise_records": 29,
+      "qe_blocks": 19,
+      "qe_records": 19
+    },
+    "CHILD:child2": {
+      "file": "child2",
+      "group": "CHILD",
+      "premise_blocks": 44,
+      "premise_records": 44,
+      "qe_blocks": 17,
+      "qe_records": 17
+    },
+    "HAILFINDER:hailfinder0": {
+      "file": "hailfinder0",
+      "group": "HAILFINDER",
+      "premise_blocks": 71,
+      "premise_records": 71,
+      "qe_blocks": 18,
+      "qe_records": 18
+    },
+    "HAILFINDER:hailfinder2": {
+      "file": "hailfinder2",
+      "group": "HAILFINDER",
+      "premise_blocks": 36,
+      "premise_records": 36,
+      "qe_blocks": 24,
+      "qe_records": 24
+    },
+    "HAILFINDER:hailfinder3": {
+      "file": "hailfinder3",
+      "group": "HAILFINDER",
+      "premise_blocks": 18,
+      "premise_records": 18,
+      "qe_blocks": 20,
+      "qe_records": 20
+    },
+    "INSURANCE:insurance0": {
+      "file": "insurance0",
+      "group": "INSURANCE",
+      "premise_blocks": 50,
+      "premise_records": 50,
+      "qe_blocks": 25,
+      "qe_records": 25
+    },
+    "INSURANCE:insurance1": {
+      "file": "insurance1",
+      "group": "INSURANCE",
+      "premise_blocks": 117,
+      "premise_records": 117,
+      "qe_blocks": 20,
+      "qe_records": 20
+    },
+    "INSURANCE:insurance2": {
+      "file": "insurance2",
+      "group": "INSURANCE",
+      "premise_blocks": 119,
+      "premise_records": 119,
+      "qe_blocks": 26,
+      "qe_records": 26
+    },
+    "MUNIN:munin0": {
+      "file": "munin0",
+      "group": "MUNIN",
+      "premise_blocks": 14,
+      "premise_records": 14,
+      "qe_blocks": 20,
+      "qe_records": 20
+    }
+  },
+  "verifier_sha256": "1f8cc090a1ed791a22972581302bed01659b4e882e8ae7e99f5d6ecb44d7417d"
+}

@@ -1,0 +1,5 @@
+# R102 preregistration 002 — Amendment 003: budget exhaustion handling
+
+Registered 2026-12-08, before attempt-002 benchmark graph generation, target creation, or fitting. A final pre-data code review found that the earlier runner continued the selected model's post-fit development threshold and timing work after its aggregate training deadline had been reached. The first source freeze is retained but superseded; no attempt-002 benchmark data were generated under it.
+
+When the aggregate deadline is reached during a seed, stop the fit loop at the first observed boundary, preserve the last best checkpoint or the initial checkpoint if no full epoch completed, record the partial seed and progress, and skip final threshold calibration, development timing, and confirmation. Mark the screen `BUDGET_EXHAUSTED`; do not select a model or make H3/H_aux decisions. This enforces the cap established by Amendment 002 and changes no registered scientific hypothesis, fit criterion, or inference condition.

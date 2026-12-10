@@ -1,0 +1,344 @@
+[
+  {
+    "case": {
+      "actual_type": "Bad",
+      "disjoint": [
+        [
+          "Bad",
+          "Good"
+        ]
+      ],
+      "event": "event",
+      "expected_types": [
+        "Good"
+      ],
+      "expected_types_by_slot": {
+        "patient": [
+          "Good"
+        ]
+      },
+      "facts": [
+        [
+          "event",
+          "I",
+          "Frame"
+        ],
+        [
+          "Frame",
+          "S",
+          "patient"
+        ],
+        [
+          "patient",
+          "C",
+          "Good"
+        ],
+        [
+          "patient",
+          "F",
+          "filler"
+        ],
+        [
+          "filler",
+          "I",
+          "Bad"
+        ],
+        [
+          "Shared",
+          "D",
+          "Good"
+        ],
+        [
+          "Bad",
+          "V",
+          "Shared"
+        ]
+      ],
+      "filler": "filler",
+      "parents": {
+        "Bad": [],
+        "Good": [],
+        "Shared": [
+          "Good"
+        ]
+      }
+    },
+    "name": "one_view_fact"
+  },
+  {
+    "case": {
+      "actual_type": "Bad",
+      "disjoint": [
+        [
+          "Bad",
+          "Good"
+        ]
+      ],
+      "event": "event",
+      "expected_types": [
+        "Good"
+      ],
+      "expected_types_by_slot": {
+        "patient": [
+          "Good"
+        ]
+      },
+      "facts": [
+        [
+          "event",
+          "I",
+          "Frame"
+        ],
+        [
+          "Frame",
+          "S",
+          "patient"
+        ],
+        [
+          "patient",
+          "C",
+          "Good"
+        ],
+        [
+          "patient",
+          "F",
+          "filler"
+        ],
+        [
+          "filler",
+          "I",
+          "Bad"
+        ],
+        [
+          "Shared",
+          "D",
+          "Good"
+        ],
+        [
+          "Bad",
+          "V",
+          "Shared"
+        ],
+        [
+          "Bad",
+          "V",
+          "Shared"
+        ]
+      ],
+      "filler": "filler",
+      "parents": {
+        "Bad": [],
+        "Good": [],
+        "Shared": [
+          "Good"
+        ]
+      }
+    },
+    "name": "duplicate_view_fact"
+  },
+  {
+    "case": {
+      "actual_type": "BadLeaf",
+      "disjoint": [
+        [
+          "Bad",
+          "Good"
+        ]
+      ],
+      "event": "event",
+      "expected_types": [
+        "Good"
+      ],
+      "expected_types_by_slot": {
+        "patient": [
+          "Good"
+        ]
+      },
+      "facts": [
+        [
+          "event",
+          "I",
+          "Frame"
+        ],
+        [
+          "Frame",
+          "S",
+          "patient"
+        ],
+        [
+          "patient",
+          "C",
+          "Good"
+        ],
+        [
+          "patient",
+          "F",
+          "filler"
+        ],
+        [
+          "filler",
+          "I",
+          "BadLeaf"
+        ],
+        [
+          "BadLeaf",
+          "D",
+          "Bad"
+        ],
+        [
+          "BadLeaf",
+          "V",
+          "Shared"
+        ],
+        [
+          "Bad",
+          "V",
+          "Shared"
+        ],
+        [
+          "Shared",
+          "D",
+          "Good"
+        ]
+      ],
+      "filler": "filler",
+      "parents": {
+        "Bad": [],
+        "BadLeaf": [
+          "Bad"
+        ],
+        "Good": [],
+        "Shared": [
+          "Good"
+        ]
+      }
+    },
+    "name": "distinct_v_sources_same_target"
+  },
+  {
+    "case": {
+      "actual_type": "Bad",
+      "disjoint": [
+        [
+          "Bad",
+          "Good"
+        ]
+      ],
+      "event": "event",
+      "expected_types": [
+        "Good"
+      ],
+      "expected_types_by_slot": {
+        "patient": [
+          "Good"
+        ]
+      },
+      "facts": [
+        [
+          "event",
+          "I",
+          "Frame"
+        ],
+        [
+          "Frame",
+          "S",
+          "patient"
+        ],
+        [
+          "patient",
+          "C",
+          "Good"
+        ],
+        [
+          "patient",
+          "F",
+          "filler"
+        ],
+        [
+          "filler",
+          "I",
+          "Bad"
+        ],
+        [
+          "Shared",
+          "D",
+          "Good"
+        ],
+        [
+          "Shared",
+          "V",
+          "Bad"
+        ]
+      ],
+      "filler": "filler",
+      "parents": {
+        "Bad": [],
+        "Good": [],
+        "Shared": [
+          "Good"
+        ]
+      }
+    },
+    "name": "reversed_v_negative_control"
+  },
+  {
+    "case": {
+      "actual_type": "Good",
+      "disjoint": [],
+      "event": "event",
+      "expected_types": [
+        "Good"
+      ],
+      "expected_types_by_slot": {
+        "patient": [
+          "Good"
+        ]
+      },
+      "facts": [
+        [
+          "event",
+          "I",
+          "Frame"
+        ],
+        [
+          "Frame",
+          "S",
+          "patient"
+        ],
+        [
+          "patient",
+          "C",
+          "Good"
+        ],
+        [
+          "patient",
+          "F",
+          "filler"
+        ],
+        [
+          "filler",
+          "I",
+          "Good"
+        ],
+        [
+          "Shared",
+          "D",
+          "Good"
+        ],
+        [
+          "Good",
+          "V",
+          "Shared"
+        ]
+      ],
+      "filler": "filler",
+      "parents": {
+        "Good": [],
+        "Shared": [
+          "Good"
+        ]
+      }
+    },
+    "name": "no_violation_negative_control"
+  }
+]

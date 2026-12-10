@@ -1,0 +1,43 @@
+{
+  "overall": {
+    "oracle": {
+      "n": 810,
+      "accuracy": 1.0,
+      "positive_recall": 1.0,
+      "negative_specificity": 1.0
+    },
+    "degraded": {
+      "n": 810,
+      "accuracy": 0.674074074074074,
+      "positive_recall": 0.022222222222222223,
+      "negative_specificity": 1.0
+    }
+  },
+  "accuracy_by_class": {
+    "N1_near_miss": {
+      "oracle": 1.0,
+      "degraded": 1.0
+    },
+    "N2_disjoint": {
+      "oracle": 1.0,
+      "degraded": 1.0
+    },
+    "positive": {
+      "oracle": 1.0,
+      "degraded": 0.022222222222222223
+    }
+  },
+  "paired_accuracy_gain_oracle_minus_degraded": 0.32592592592592595,
+  "paired_bootstrap": {
+    "method": "resample paired base graphs within seed x class x path-shape; macro-average strata/classes/seeds",
+    "replicates": 10000,
+    "seed": 27182818,
+    "ci95_low": 0.3197530864197531,
+    "ci95_high": 0.3308641975308642
+  },
+  "per_seed_paired_gain": {
+    "111": 0.32222222222222224,
+    "222": 0.32592592592592595,
+    "333": 0.3296296296296296
+  }
+}

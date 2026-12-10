@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "/workspace/legacy-architecture-revival/experiments/natlog_h1/run_provider_interface_mechanics.py", line 94, in <module>
+    if __name__=='__main__': main()
+  File "/workspace/legacy-architecture-revival/experiments/natlog_h1/run_provider_interface_mechanics.py", line 76, in main
+    vals=(row['A']['answer'] or row['A']['status'],row['B']['answer'] or row['B']['status'],row['C']['answer'] or row['C']['status'])
+KeyError: 'answer'

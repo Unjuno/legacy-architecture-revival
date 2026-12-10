@@ -1,0 +1,131 @@
+{
+  "B_saga_fits": [
+    {
+      "coefficient_sha256": "50a4053e75e49344cf887ed68be7edd8971d06167f7f05bdefac51cdc86a5656",
+      "converged": true,
+      "finite": true,
+      "iterations": 544,
+      "seconds": 46.69786461500189,
+      "seed": 7301
+    },
+    {
+      "coefficient_sha256": "d7a1e7ca30f5af28e4ffdc985ec2d1a477adc19dedc525606b1b485f54ef0d43",
+      "converged": true,
+      "finite": true,
+      "iterations": 528,
+      "seconds": 44.44372333299907,
+      "seed": 7302
+    },
+    {
+      "coefficient_sha256": "7a790d8ed444047ca0a30bd82809607aa6fe1436fffce6a6f64bcbc98cbc3838",
+      "converged": true,
+      "finite": true,
+      "iterations": 539,
+      "seconds": 44.468845635001344,
+      "seed": 7303
+    },
+    {
+      "coefficient_sha256": "5c196ce05db269a207539c225bb0ebac72acda4d529c384e34c9b396e72d5ad9",
+      "converged": true,
+      "finite": true,
+      "iterations": 534,
+      "seconds": 44.3914357270005,
+      "seed": 7304
+    },
+    {
+      "coefficient_sha256": "27402133bd519cddb0c86055acce7105a9973c7f3cbc4f60e31512f3c6d028fc",
+      "converged": true,
+      "finite": true,
+      "iterations": 529,
+      "seconds": 44.68474373999925,
+      "seed": 7305
+    }
+  ],
+  "C_saga_fits": [
+    {
+      "coefficient_sha256": "b4589b300f070074091126b7a6657fa295219756438fb5723b9dbbda9e9f92df",
+      "converged": true,
+      "finite": true,
+      "iterations": 142,
+      "seconds": 1.376795915999537,
+      "seed": 7301
+    },
+    {
+      "coefficient_sha256": "40e20d7d52d8be042ee9ea059ba51649d4865950f22b6227be812ee47ff77556",
+      "converged": true,
+      "finite": true,
+      "iterations": 82,
+      "seconds": 0.848711104998074,
+      "seed": 7302
+    },
+    {
+      "coefficient_sha256": "f5b997ff1d94a915aa8316eba749137a2d922a860c45b72642f3eb5512e2c65a",
+      "converged": true,
+      "finite": true,
+      "iterations": 168,
+      "seconds": 1.6760795839982165,
+      "seed": 7303
+    },
+    {
+      "coefficient_sha256": "ce7187fc5102ca16cad96333b38af0ead41ac532016a843c48c61bce2b419213",
+      "converged": true,
+      "finite": true,
+      "iterations": 176,
+      "seconds": 1.9017972169967834,
+      "seed": 7304
+    },
+    {
+      "coefficient_sha256": "5c8acd4ef7c42103bdfb2f6d2fdeae0e6525e8ea7a2f38b0fd4deb4cd3f51e4a",
+      "converged": true,
+      "finite": true,
+      "iterations": 189,
+      "seconds": 2.038324797002133,
+      "seed": 7305
+    }
+  ],
+  "C_sparse_shape": [
+    16000,
+    48256
+  ],
+  "C_tfidf_vocabulary_size": 48256,
+  "benchmark_data_accessed": false,
+  "context_seed": 80422,
+  "contexts": 32000,
+  "environment": {
+    "batch_contexts": 32,
+    "device": "CPU",
+    "max_length": 128,
+    "numpy": "2.3.5",
+    "precision": "FP32",
+    "python": "3.12.14",
+    "sklearn": "1.8.0",
+    "threads": 5,
+    "torch": "2.6.0+cpu",
+    "transformers": "4.46.3"
+  },
+  "feature_cache_bytes": 49152000,
+  "feature_cache_sha256": "e9331bb8fbadc5017c3b48993ac12e27262e34fbbb2301a8a67e386a6420967d",
+  "fit_seeds": [
+    7301,
+    7302,
+    7303,
+    7304,
+    7305
+  ],
+  "label_seed": 80423,
+  "limits": [
+    "synthetic contexts and random labels",
+    "not real WHiC convergence or quality",
+    "does not include parser, WordNet fallback or full answer path",
+    "resource projection only"
+  ],
+  "miniLM_feature_seconds": 140.17296803800127,
+  "miniLM_model_load_seconds": 0.6202329599982477,
+  "model_weight_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+  "peak_rss_kib": 565776,
+  "registered_plan": "research/NATLOG_PROVIDER_ADAPTER_AMENDMENT_005_20261210.md",
+  "rows": 16000,
+  "starting_peak_rss_kib": 310148,
+  "status": "PASS_SEEDED_SYNTHETIC_RESOURCE_GATE",
+  "total_wall_seconds": 374.48547815799975
+}

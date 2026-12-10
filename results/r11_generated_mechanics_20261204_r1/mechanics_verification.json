@@ -1,0 +1,18 @@
+{
+  "error_count": 0,
+  "errors": [],
+  "status": "PASS",
+  "test_member_present": false,
+  "totals": {
+    "train": {
+      "facts": 107874,
+      "queries": 36732,
+      "stories": 1200
+    },
+    "validation": {
+      "facts": 4028,
+      "queries": 12420,
+      "stories": 400
+    }
+  }
+}

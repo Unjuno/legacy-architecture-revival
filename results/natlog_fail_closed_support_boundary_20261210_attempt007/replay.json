@@ -1,0 +1,10 @@
+{
+  "cases": 8,
+  "errors": [
+    "N1:status:PASS!=UNSUPPORTED_POLARITY",
+    "N1:unsupported_row_has_answer",
+    "N1:superlative_tag_scope_mismatch:['JJ']:None"
+  ],
+  "no_benchmark_oracle_used": true,
+  "status": "FAIL"
+}

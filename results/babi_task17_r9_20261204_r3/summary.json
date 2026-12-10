@@ -1,0 +1,74 @@
+{
+  "fact_rows": 1500,
+  "fit_and_inference_wall_seconds": 49.722007474003476,
+  "metrics": {
+    "canonical": {
+      "A": {
+        "accuracy": 1.0,
+        "correct": 3000,
+        "total": 3000
+      },
+      "B": {
+        "accuracy": 1.0,
+        "correct": 3000,
+        "total": 3000
+      },
+      "C": {
+        "accuracy": 1.0,
+        "correct": 3000,
+        "total": 3000
+      },
+      "O": {
+        "accuracy": 1.0,
+        "correct": 3000,
+        "total": 3000
+      }
+    },
+    "paraphrase": {
+      "A": {
+        "accuracy": 0.48,
+        "correct": 1440,
+        "total": 3000
+      },
+      "B": {
+        "accuracy": 0.6503333333333333,
+        "correct": 1951,
+        "total": 3000
+      },
+      "C": {
+        "accuracy": 0.631,
+        "correct": 1893,
+        "total": 3000
+      },
+      "O": {
+        "accuracy": 1.0,
+        "correct": 3000,
+        "total": 3000
+      }
+    }
+  },
+  "query_rows": 24000,
+  "relation_macro_f1": {
+    "canonical": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "O": 1.0
+    },
+    "paraphrase": {
+      "A": 0.0,
+      "B": 0.48574472369541316,
+      "C": 0.3688524590163934,
+      "O": 1.0
+    }
+  },
+  "scope": "synthetic positional relation extraction and fixed graph closure; no H3 or historical-cause claim",
+  "seeds": [
+    17,
+    23,
+    41
+  ],
+  "status": "TEST_PREDICTIONS_GENERATED_PENDING_INDEPENDENT_VERIFICATION",
+  "test_stories": 125,
+  "train_stories": 125
+}

@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "meaning": "streams, model distributions, 10,220 scores, EM traces and summary independently verified",
+  "training_sequences": 50000,
+  "models": 20,
+  "predictions": 10220,
+  "likelihood_traces": 20,
+  "mean_normalized_l1_error": {
+    "100": 0.11762060846836378,
+    "500": 0.0572862056893511,
+    "2000": 0.032679756143954936,
+    "10000": 0.010636833733617141
+  },
+  "all_models_normalized": true,
+  "checksums": {
+    "training_sequences.jsonl": "0c734b9b83af12fbba216ef258a5e72f634c707474c7f7c2efa903f44c4d5a4d",
+    "predictions.jsonl": "501c7965801fc080f4261e3275f61d4a1e364fef60f0d1617272da3b607ed5e3",
+    "fit_metrics.jsonl": "6cf670baecf50914020c1a91dde8a93892f7b547677ccb3952773c59580988f0",
+    "likelihood_traces.jsonl": "ff54e77f67911f1d44832fd70ee6213e06b1b474873791e69a9c22013dce0c07",
+    "summary.json": "88478943fa5bd4a326a6294a29dc0755fb82f0fb0206bde657d4e67959f46afd"
+  }
+}

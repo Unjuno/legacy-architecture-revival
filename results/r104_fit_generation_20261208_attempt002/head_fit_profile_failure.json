@@ -1,0 +1,7 @@
+{
+  "status": "FIT_PROFILE_RUN_FAILED_BEFORE_HEAD_FIT",
+  "failure": "run_encoder returned four values (mean features, pair features, timings, session) while caller unpacked three.",
+  "reached": "ONNX encoder inference and feature pooling completed.",
+  "not_reached": "No logistic head fitting, predictions, dev data, or metrics.",
+  "retry": "Correct return-value unpacking and use a fresh output directory."
+}

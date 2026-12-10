@@ -1,0 +1,50 @@
+{
+  "all_completions": [
+    {
+      "R(a,a)": false,
+      "R(b,a)": false,
+      "alpha_cost": 0,
+      "satisfies_theory": false
+    },
+    {
+      "R(a,a)": false,
+      "R(b,a)": true,
+      "alpha_cost": 1,
+      "satisfies_theory": true
+    },
+    {
+      "R(a,a)": true,
+      "R(b,a)": false,
+      "alpha_cost": 1,
+      "satisfies_theory": true
+    },
+    {
+      "R(a,a)": true,
+      "R(b,a)": true,
+      "alpha_cost": 2,
+      "satisfies_theory": true
+    }
+  ],
+  "alpha": "R(x,a)",
+  "best_case_minimum": 1,
+  "completion_count": 4,
+  "costs_not_invariant": true,
+  "domain": [
+    "a",
+    "b"
+  ],
+  "maximum_valid_witness_cost": 2,
+  "satisfying_completion_count": 3,
+  "scope": "semantic counterexample only; upstream Z3/evaluator not executed",
+  "semantic_counterexample_confirmed": true,
+  "theory": "exists x R(x,a)",
+  "unknown_atoms": [
+    "R(a,a)",
+    "R(b,a)"
+  ],
+  "valid_completion_costs": [
+    1,
+    1,
+    2
+  ]
+}

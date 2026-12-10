@@ -1,0 +1,127 @@
+{
+  "analysis_rows": 99998,
+  "atom_count_bins": {
+    "<=1": 640,
+    "<=12": 14635,
+    "<=2": 1393,
+    "<=20": 29238,
+    "<=3": 2089,
+    "<=4": 2295,
+    "<=5": 2668,
+    "<=8": 9937,
+    ">20": 37103
+  },
+  "batch_size": 512,
+  "batches": 196,
+  "bounded_labels": {
+    "DISPROVED": 1804,
+    "PROVED": 1822,
+    "UNKNOWN": 2150
+  },
+  "bounded_rows": 5776,
+  "core_null": {},
+  "dataset": "hitachi-nlp/FLDx2",
+  "dataset_revision": "4ed4bc0dac57ebe4b34020070f29f8105d672e57",
+  "delimiter_checks": 362761,
+  "delimiter_failures": 0,
+  "delimiter_valid": 362761,
+  "duplicate_fingerprints": 1,
+  "empty_formula_fields": {
+    "facts": 23,
+    "facts_formula": 23
+  },
+  "environment": {
+    "cpu_affinity_count": 5,
+    "cpu_count": 5,
+    "free_disk_bytes": 15440699392,
+    "memory_kib": {
+      "MemAvailable": {
+        "unit": "kB",
+        "value": 17613776
+      },
+      "MemTotal": {
+        "unit": "kB",
+        "value": 18440076
+      }
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "pyarrow": "18.1.0",
+    "python": "3.12.14"
+  },
+  "expected_rows": 100000,
+  "fact_id_alignment": 99998,
+  "fact_id_alignment_denominator": 99998,
+  "formula_operators": {
+    "#F#": 3954,
+    "&": 795501,
+    "->": 959509,
+    "v": 149572,
+    "\u00ac": 1760750
+  },
+  "gate": {
+    "criteria": {
+      "bounded_label_support": true,
+      "bounded_row_count": false,
+      "delimiter_integrity": true,
+      "fact_id_alignment": true,
+      "proof_list_alignment": true,
+      "required_non_null": true,
+      "row_count": true
+    },
+    "delimiter_integrity_rate": 1.0,
+    "fact_id_alignment_rate": 1.0,
+    "proof_list_alignment_rate": 1.0,
+    "required_non_null_rates": {
+      "facts": 1.0,
+      "facts_formula": 1.0,
+      "hypothesis": 1.0,
+      "hypothesis_formula": 1.0,
+      "proofs": 1.0,
+      "proofs_formula": 1.0,
+      "world_assump_label": 1.0
+    },
+    "status": "PREFLIGHT_FAIL"
+  },
+  "labels": {
+    "DISPROVED": 33424,
+    "PROVED": 33610,
+    "UNKNOWN": 32964
+  },
+  "no_raw_records_saved": true,
+  "path": "data/train-00000-of-00001.parquet",
+  "preview_exclusions": 2,
+  "preview_key_hashes": [
+    "cb31f23d85d6b80c01665766ad550e70f3e972a065d2d449b34d4ce977a09af1",
+    "ed6890e5f81ac073c680c48eab43f3f3316e8a53a4847430dfef0c85f380c361"
+  ],
+  "profiler": "scripts/profile_fldx2_train.py",
+  "proof_depth_bins": {
+    "<=0": 12885,
+    "<=1": 18042,
+    "<=2": 18081,
+    "<=3": 18026,
+    "null": 32964
+  },
+  "proof_length_mismatches": 0,
+  "proof_list_lengths": {
+    "0/0": 20764,
+    "1/1": 79234
+  },
+  "protocol": "research/R59_FLDX2_TRAIN_PREFLIGHT_PLAN.md",
+  "quantifier_formulas": 82140,
+  "rows": 100000,
+  "source_bytes": 146752870,
+  "source_sha256": "fd6c71ab50e05c0cc633cb8d7df3b03b9697d3e5afd0651b5460332e7fd2d429",
+  "status": "PREFLIGHT_FAIL",
+  "step_bins": {
+    "<=0": 12885,
+    "<=1": 18042,
+    "<=2": 10354,
+    "<=3": 12787,
+    "<=4": 6584,
+    "<=5": 5126,
+    "<=8": 1256,
+    "null": 32964
+  },
+  "timestamp_utc": "2026-12-05T18:38:43.218037+00:00"
+}

@@ -1,0 +1,41 @@
+# SHRUTI binding and multi-antecedent coverage audit
+
+Review date: 2026-12-04. Status: **SOURCE/GAP AUDIT COMPLETE; EXPANDED MECHANICS NOT_RUN**. This is a comparison of existing project semantics with primary-source claims, not an experiment or source-code reproduction.
+
+## Primary sources and exact claim boundaries
+
+1. Mani & Shastri (1992), “A Connectionist Solution to the Multiple Instantiation Problem Using Temporal Synchrony,” *Proceedings of the 14th Annual Conference of the Cognitive Science Society*, pp. 974–980. Author/institution-hosted PDF: <https://escholarship.org/content/qt05p5532d/qt05p5532d.pdf>, SHA-256 `ad582b97c6b80b1e81daf969ad920c9b670aae577a37bdd50e976dfeda1d3b5f`. The existing primary-source audit locates the k-bank/switch mechanics on pp. 977–979.
+2. Shastri (1993), “A Computational Model of Tractable Reasoning Taking Inspiration from Cognition,” *Proceedings of IJCAI-93*, pp. 202–207, §3.1 p. 204 and §4.1 pp. 204–205. PDF SHA-256 `d22aebfe6e541d372b3197fa3537bacb493c5c791813e29f1bdd2c8ed015abcb`.
+3. Mani & Shastri (1994), *Massively Parallel Simulation of Structured Connectionist Networks: An Interim Report*, UPenn MS-CIS-94-10 / LINC Lab 264; official report record: <https://repository.upenn.edu/cis_reports/492>. The implementation translated phases to integer markers and used asynchronous SPMD communication; it did not synchronize on each simulated oscillation.
+
+The project’s pinned extraction in [R3_SHRUTI_PRIMARY_SOURCE_AUDIT.md](R3_SHRUTI_PRIMARY_SOURCE_AUDIT.md) reports that the 1992 extension uses `k` banks per predicate and a `k`-ensemble switch; duplicate activations share a bank, unique activations occupy distinct banks, and activations beyond capacity are ignored. The paper gives approximate O(k²) network-size and O(k) switch-delay factors. For forward reasoning with `m` antecedent predicates, the cited matching structure may grow as O(k^m); the authors expect approximately `m=2` and discuss typed-variable compression. These are source claims about circuit structure/tractability under its assumptions, not CPU-runtime measurements.
+
+The 1993 formal bound is conditional on the specified reflexive yes/no inference class, balanced rules, threaded proof and simultaneous propagation. It is proportional to `V·|I|^V·d`, where `V` is maximum predicate arity and `|I|` is the number of distinct query constants. This is not a general complexity guarantee for arbitrary conjunctions or query workloads.
+
+## Existing coverage versus source claims
+
+| Existing artifact | Executed semantics | Coverage | What it does not establish |
+|---|---|---|---|
+| `experiments/shruti_cm5/bank_switch.py`; `R3_SHRUTI_BANK_SWITCH_PLAN.md` | finite banks and FIFO activation on unary predicates; two unary antecedents and one unary consequent | duplicate collapse, insertion-order bank allocation, finite capacity/overflow, exact small closure | general argument-position bindings, typed-variable compression, faithful k-ensemble circuit, arbitrary m-antecedent structure |
+| `experiments/shruti_cm5/k1_k2_phase_bank.py`; corresponding k1×k2 plan | finite entity phases; binary `edge(x,y)` plus unary `seed(x)` deriving unary `answer(y)`; bounded answer bank | one binary/unary join shape, phase identity and a separate bank-capacity parameter | complete source rule-network encoding, general predicate arity, all variable-sharing patterns, cost-faithful switch network |
+| `experiments/shruti_cm5/multiantecedent_join.py`; `R3_SHRUTI_MULTIANTECEDENT_JOIN_PLAN.md` | synthetic bank rows for m=2–4, k=1–5; shared chain variables across successive premise records | exact derivation parity; sparse indexed matching uses fewer partial extensions than Cartesian k^m enumeration; dense case emits all k^m outputs | integrated phase-to-bank allocation, per-predicate bank overflow, general argument-position patterns, typed-variable compression as an implemented circuit |
+| R3 KB scaling r3 | positive single-antecedent unary/binary Horn rules and query-directed search/closure | index/work scaling for the registered synthetic proof workload | multiple-instantiation circuit, multi-antecedent matching or type compression |
+| R3 mapping/traffic r2 | positive unary Horn workload, partition ownership and logical traffic | source-inspired owner placement tradeoff | oscillator phases, bank switch, argument joins, actual CM-5 messages or runtime |
+
+Thus the claim “SHRUTI bank/switch/multi-antecedent semantics have been tested” would overstate current evidence. Evidence supports several **finite project-authored mechanics subsets**, with exact audit status recorded in each archive. No present project artifact establishes faithful 1992 circuit behavior or a representation-driven improvement.
+
+## Audit decision and next experiment boundary
+
+The existing artifacts already test bank overflow on unary predicates, one binary/unary two-premise answer rule, and isolated multi-antecedent bank-row matching. Repeating those individual demonstrations would add little. The remaining implementation gap is integration: the multi-antecedent matcher does not consume phase-coded bindings produced by a per-predicate k-bank switch, and the phase/bank diagnostic does not exercise arbitrary variable sharing or m-antecedent joins. The next useful mechanics study should target this integration seam and report exact activation/derivation sets against a separately coded declarative oracle. Before implementation, re-read the pinned 1992 pages 977–979 and 1993 §§3.1/4.1 and transcribe each fixture’s predicate arity, variable identity, phase/binding relation, and expected switch activations. The source text must support each intended fixture; if it does not, keep that case explicitly project-defined and do not call it source-faithful.
+
+Candidate scope for a future registration: binary predicate bank entries keyed by phase-coded argument tuples; two- and three-antecedent positive rules; source-transcribed shared-variable patterns including `P(x,y)∧Q(y,z)→R(x,y,z)`; duplicate activation; bank capacity below and at the number of unique bindings. Record full ordered bank assignments, phase identities, candidate matches, firings, and ignored activations. Compare integrated bank execution with a declarative finite-domain join oracle. If type-indexed candidate compression is added, report it as a separate modern data-structure variant and keep semantic parity independent of operation counts. No speed claim until a matched end-to-end experiment counts representation, switch construction, join execution, and decoding.
+
+### H/T/D/C/U for the next mechanics study (proposal; NOT_RUN)
+
+- **H:** A finite phase/bank implementation of the source-supported binding cases produces the same ground derivation set as an independent declarative oracle when capacity is sufficient; below capacity, all deviations are attributable to explicitly logged overflow.
+- **T:** After page-level fixture transcription, implement the integrated phase/bank/join semantics only for source-supported rule patterns; generate small bounded domains for two- and three-antecedent variable joins; compare all answers, ordered bank assignments and derivation rows against a separately implemented relational oracle. Keep project-defined type-index compression separate from source-derived semantic checks.
+- **D:** `PASS_MECHANICS_ONLY` if full-capacity derivation/answer parity holds in every frozen case, and bounded-capacity outputs equal the registered bank-allocation semantics with exact ignored-event parity. Any omitted source detail is not a pass condition and remains `UNSPECIFIED`. No runtime or H1/H2/H3 threshold.
+- **C:** A declarative oracle and a finite implementation can agree while both abstract away timing, oscillator interference, k-ensemble dynamics, and CM-5 routing. Typed indices may be a modern implementation optimization rather than a recovered neural mechanism.
+- **U:** Hand-authored/project-generated small cases; no broad benchmark, learned representation, natural language, hardware replication, or historical-cause evidence. This mechanics study would only qualify a later performance design.
+
+Do not run the candidate study until the page-level fixture transcription is complete and its protocol/code are frozen. Overall project goal remains active.

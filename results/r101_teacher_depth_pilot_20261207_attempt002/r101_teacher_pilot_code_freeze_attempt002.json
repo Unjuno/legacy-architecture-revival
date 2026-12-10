@@ -1,0 +1,59 @@
+{
+  "files": [
+    {
+      "path": "research/R101_TEACHER_DEPTH_PILOT_PREREG_001.md",
+      "sha256": "85563e51810816dc4a34d1b98a9e3bd2eff5b01f951c93d3988694aebfee6dee"
+    },
+    {
+      "path": "experiments/r101_teacher_pilot/__init__.py",
+      "sha256": "33b71d464854b39701624eb38aba7ee1a91c7df11602ce40b1c1fadf037056c0"
+    },
+    {
+      "path": "experiments/r101_teacher_pilot/common.py",
+      "sha256": "2890277fdc51c74d9a049851effa6847c0551dcdf41e320b544b060ca3b31687"
+    },
+    {
+      "path": "experiments/r101_teacher_pilot/generate_inputs.py",
+      "sha256": "b1b88c9fc1f3bf28d4593c1473cf168814742e3cfabc872a5868033ec4dfd8b7"
+    },
+    {
+      "path": "experiments/r101_teacher_pilot/label_inputs.py",
+      "sha256": "0f1886954f7de27903f49491ad7df05b3912dbc583f404fd3ceee4994b71d82b"
+    },
+    {
+      "path": "experiments/r101_teacher_pilot/model.py",
+      "sha256": "ec89d2141de5546c05b8e21ee769f17f6bd0cdf45f0de5cefe17f685c003aed8"
+    },
+    {
+      "path": "experiments/r101_teacher_pilot/train.py",
+      "sha256": "82f3121261ae70ec417488c36940801aafe6a6ab30100761b700d93c2ce66d38"
+    },
+    {
+      "path": "experiments/r101_teacher_pilot/score.py",
+      "sha256": "fb62867109bae2a0af701a7ab125ca12a7c4996fc3b5fbd90992d77aa6ee9679"
+    },
+    {
+      "path": "scripts/smoke_r101_teacher_pilot.py",
+      "sha256": "03798f37512e245afbaf5c2445925482f697b2713f7717e518a7988a5cda3a68"
+    },
+    {
+      "path": "scripts/verify_r101_teacher_pilot_results.py",
+      "sha256": "69464703150282ac94e89f7fec389fd23a7d1f8392bf3ff85c8ad03fb2b291e5"
+    },
+    {
+      "path": "scripts/audit_r101_teacher_pilot_inputs.py",
+      "sha256": "85a180400a243b68f2fbc2d1340dafe0e2c9572ca2520fa768bc944fd5939620"
+    },
+    {
+      "path": "scripts/audit_r101_teacher_pilot_labels.py",
+      "sha256": "5be463ab9c23996abad760e1ea52a7677d9765efd89847f869d89e99e84b87a1"
+    },
+    {
+      "path": "scripts/freeze_r101_teacher_pilot.py",
+      "sha256": "a3ca7bd5db073e1ef6dc5c0cfdd3784b53924879845a8affee785d6b4a9bc92a"
+    }
+  ],
+  "git_commit": "b30f419c8c4a7a30e5370f08177a1566538db1ea",
+  "stage": "FROZEN_BEFORE_DATA",
+  "study_id": "R101_TEACHER_DEPTH_PILOT_001"
+}

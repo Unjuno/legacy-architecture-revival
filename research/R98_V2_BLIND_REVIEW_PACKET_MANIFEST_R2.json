@@ -1,0 +1,22 @@
+{
+  "case_rows": 5,
+  "clause_rows": 24,
+  "contract_sha256": "5cd59750c76de67fe090069853622889f18033c930fc928eab8e6d5c997dcd3f",
+  "excluded_gold_fields": [
+    "declared edge arrays",
+    "intended checks",
+    "mechanics expectations",
+    "A-v1/A-v2 outputs"
+  ],
+  "no_overwrite": true,
+  "phase_order": [
+    "review clause workbook first; do not inspect sidecar/case sheets or source gold",
+    "after clause annotations are frozen, derive D assertions from those annotations and complete sidecar sheet",
+    "derive case decisions from reviewer annotations and reviewed sidecars",
+    "only then unblind and compare against the frozen contract/oracle"
+  ],
+  "schema": "lar-r98-blind-review-packet-v2",
+  "sidecar_D_assertions_seeded_from_gold": false,
+  "sidecar_rows": 3,
+  "status": "BLANK_TWO_PHASE_PACKET_PENDING_INDEPENDENT_REVIEW"
+}

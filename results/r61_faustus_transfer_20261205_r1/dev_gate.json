@@ -1,0 +1,18 @@
+{
+  "authorized_hypotheses": {
+    "H1": true,
+    "H2": false,
+    "H3": true
+  },
+  "data_audit_sha256": "dc7c6758e3e5d40be755d568db29544376d22c8b0cebeeb9754ec7ee1ffabbbd",
+  "decision": "PASS_R61_DEV_ADEQUACY",
+  "development_manifest_sha256": "084f59cbef947cce30bb5da88a6fccc22b18106e3640edff4e0f97eb06044dd3",
+  "generator_sha256": "b4c86c4969955c6e27be4f45cc95cc9eb4f2bff2d612c060d869b033ec76befd",
+  "h2_audit_sha256": "c18869d5e319ff17bc8aa2af70fa2cb77677cc37a441e16dc984cccc2f5787e5",
+  "h2_summary_sha256": "9561de7ad8e2272d552da7b227b6cb53199b225cdc855dc5b7fb2a8556dc9f62",
+  "h3_audit_sha256": "d324e2d75ab8d1fd575e6fe9ff3b09b1981c7575906ae63fda5658447674a8bd",
+  "h3_summary_sha256": "e4d8ec8cc9d3eb25900e81b4bd4c742e9232f5794e54662d3259fa200c7081ad",
+  "prepared_by_code_sha256": "f18a16a30c5d4095f70485e3a0d526cc762c0ab915c50973b8decbbcbcc44f7c",
+  "python": "3.12.14",
+  "template_manifest_sha256": "9be387eb73214e178eb994bf42012710c62a9dee4d861a506476b67c0f8d578e"
+}

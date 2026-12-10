@@ -1,0 +1,54 @@
+{
+  "data_evaluated": false,
+  "errors": [],
+  "head_count": 9,
+  "heads": [
+    {
+      "bytes": 111497,
+      "name": "F_seed17",
+      "sha256": "d3d26a3b1af64643fc9052172b7978904aeab6f064fba706f23087cb020bb325"
+    },
+    {
+      "bytes": 111497,
+      "name": "F_seed29",
+      "sha256": "fb10c323dc57a396a2a734c44bf3562a02f0a92aade33dd68dfa071df3af1c49"
+    },
+    {
+      "bytes": 111497,
+      "name": "F_seed43",
+      "sha256": "8b368899db979bd3d4e50e2ae54b2b905e7d136848f5038eca496e65e1b47ab1"
+    },
+    {
+      "bytes": 16809,
+      "name": "B_mean_seed17",
+      "sha256": "3a4f77a1380c96837248bd196666022c573fa114721d243a89cd017d4354a464"
+    },
+    {
+      "bytes": 16809,
+      "name": "B_mean_seed29",
+      "sha256": "471d38c923a39b18457b60e508715e7479b83186e953b8fd82c4256e1030113c"
+    },
+    {
+      "bytes": 16809,
+      "name": "B_mean_seed43",
+      "sha256": "ea710207afdd0cd3c6c4844ccb40042bc1ce9a65dfbabb5b5f6fa6279ef5ba30"
+    },
+    {
+      "bytes": 62889,
+      "name": "B_pair_seed17",
+      "sha256": "377604063cb356cce9e259bd85c1c5c7e7d11ee19bf265a46940b184397a6a91"
+    },
+    {
+      "bytes": 62889,
+      "name": "B_pair_seed29",
+      "sha256": "1dd45f61b6a5f16b6ab811b8b5a71a7db2c5eee8a94f183ea23e4c4881e3ea5b"
+    },
+    {
+      "bytes": 62889,
+      "name": "B_pair_seed43",
+      "sha256": "68f3f1f72039faa94f88c4e980e9d0f280d40a5bd5c25e7a67672eca8a582c67"
+    }
+  ],
+  "profile_sha256": "3ce004952e09cbe785ddd288146a8d92be224f8597891d6cd23691f403a0f370",
+  "status": "PASS_FIT_HEAD_ARTIFACT_AUDIT"
+}

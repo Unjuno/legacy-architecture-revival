@@ -1,0 +1,13 @@
+# R101 mechanics amendment 001: three-relation exhaustive domain
+
+Registered: 2026-12-07, before implementation freeze and execution. Status: **DATA-FREE MECHANICS CHECK; NOT A PERFORMANCE EXPERIMENT.** Attempt 001 is preserved unchanged. This expands the finite correctness domain because the two-relation enumeration in attempt 001 contains only three acyclic rule tables.
+
+## H / T / D / C / U
+
+- **H:** On the complete finite domain of three relation symbols and two entities, for every acyclic rule table that maps each ordered relation pair to zero or one head, and every input-fact subset, C and O return the same least closure as the literal-round reference, while G matches every ground query. Closure is monotone under adding one absent input fact.
+- **T:** Enumerate all `4^9 = 262,144` candidate rule tables over `P={R0,R1,R2}` and all nine ordered body pairs, where each cell is `NO_RULE` or one of the three heads. Retain exactly tables whose body-to-head dependency graph is acyclic. For each retained table, enumerate all `2^12 = 4,096` subsets of the possible input facts over two entities `{a,b}`. Compare exact closures from separate C, O, and literal-round implementations; compare G for all 12 ground atoms; and check monotonicity for every absent single-fact addition. The finite domain is fixed before running the verifier. Run `python scripts/verify_r101_mechanics_engines_v2.py --output <new-output-path>`.
+- **D:** PASS only if all retained tables and input subsets are processed, all C/O/reference closures agree, every G answer equals membership in the O closure, all monotonicity pairs pass, and no error is recorded. Any mismatch is FAIL; cutoff is UNRESOLVED. This is only a bounded mechanics pass.
+- **C:** The code and formal contract remain within one project and share the same written semantics, so this is not independent human review or proof against specification error. Two entities cannot represent broad graph topology; the three-relation vocabulary is still tiny. A pass says nothing about asymptotic or hardware performance, semantic acquisition, teacher fidelity, H1/H2/H3, or history.
+- **U:** No data/model, learned representation, latency, throughput, memory, energy, or architecture comparison is part of this amendment. H1/H2/H3 remain NOT_RUN.
+
+The pre-run feasibility count is 88 acyclic tables, yielding 360,448 table/input cases and 4,325,376 ground-query checks; the independent report must reproduce these counts. The relation and entity symbols are names only, and no linguistic or external dataset content is included. Attempt 001 and any failure from this amendment remain immutable.

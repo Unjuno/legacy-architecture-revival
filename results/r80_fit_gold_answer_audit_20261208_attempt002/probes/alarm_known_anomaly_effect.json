@@ -1,0 +1,19 @@
+{
+  "baseline": {
+    "adapter_changes": 0,
+    "probability": 0.24668883199999997,
+    "status": "numeric"
+  },
+  "counterfactual": "Replace 0.5::pressure(zero) with 0.05::pressure(zero) in the known fit text/target discrepancy row only.",
+  "counterfactual_result": {
+    "adapter_changes": 0,
+    "probability": 0.24668883199999997,
+    "status": "numeric"
+  },
+  "interpretation_limit": "Single post-hoc intervention; no causal or historical claim.",
+  "modified_premise_record": 17,
+  "probability_difference": 0.0,
+  "status": "EXPLORATORY_NO_EFFECT_OBSERVED",
+  "study": "Post-hoc ALARM known-anomaly effect probe",
+  "target": "ALARM/alarm0 QE record 2"
+}

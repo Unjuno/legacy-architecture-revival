@@ -1,0 +1,23 @@
+{
+  "correct_count": 0,
+  "errors": {
+    "malformed_prediction": 32
+  },
+  "expected_h2_groups": [],
+  "expected_prediction_rows": 32,
+  "expected_routes": [
+    "A",
+    "B"
+  ],
+  "partition": "development",
+  "pooled_accuracy_descriptive_only": 0.0,
+  "prediction_count": 32,
+  "predictions_path_sha256": "62754106980b681ee1999a4b37eb7ea6e3c0aed85177bc1796c7907c68e49873",
+  "route_cells": {},
+  "routes": {},
+  "scope": "independent replay of saved predictions using registered route/Q-cell scope; no model generation is validated",
+  "status": "FAIL",
+  "strata": {},
+  "world_count": 1,
+  "worlds_path_sha256": "4166c097ccb84ebbdd84a82db3664d78caeefd472d78889514dbf98afc431790"
+}

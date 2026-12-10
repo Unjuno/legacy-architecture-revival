@@ -1,0 +1,8 @@
+{
+  "scoring_code_commit": "c17e42d13655219eaf90b9f7cbf5b55deb12a697",
+  "runner_sha256": "132965bf49913801cf107b1d8087a7b35a47891bf2c177acd387cadca7f52e47",
+  "pre_score_protocol_commit": "c2edfb755059125652ee30c97033864fce0066a3",
+  "pre_score_protocol_sha256": "831089f7ee0a11c73a034adbccbe5ea30841ac9b91f463f98f7b80c121628bf3",
+  "final_protocol_sha256_including_post_score_corrections": "ba4cd76e74c5bd9100a3d863eef01376c4828c8b0023326f629df362cff7220e",
+  "note": "The preregistered plan hash is from the commit immediately before fitting/scoring. Later append-only corrections document execution defects and do not change the registered hypotheses, data, models, thresholds, or evaluation."
+}

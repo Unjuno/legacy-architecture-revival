@@ -1,0 +1,245 @@
+{
+  "interpretation_limit": "This small train-template diagnostic measures label information in authored template wording. It is not H1, not a MiniLM result, not validation evidence, and not a test of general language understanding.",
+  "models": "fixed C=1 logistic regression over unigram word TF-IDF or character 3-5gram TF-IDF; no tuning",
+  "registry_path": "/workspace/legacy-architecture-revival/experiments/faustus_r75/template_registry_draft_v6.json",
+  "registry_sha256": "6f56c311116348fb3696e0b878c36b6993cb315b34617e63b8bacd97ced12420",
+  "results": {
+    "char_tfidf_3_5": {
+      "confusion_matrix_labels_gold_rows_predicted_columns": {
+        "counts": [
+          [
+            10,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            11,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "labels": [
+          "I",
+          "D",
+          "S",
+          "C",
+          "F"
+        ]
+      },
+      "folds": [
+        {
+          "accuracy": 1.0,
+          "fold": 1,
+          "heldout_lineages": [
+            "L002",
+            "L007",
+            "L012"
+          ],
+          "macro_f1": 1.0,
+          "n": 15
+        },
+        {
+          "accuracy": 0.9333333333333333,
+          "fold": 2,
+          "heldout_lineages": [
+            "L001",
+            "L006",
+            "L011"
+          ],
+          "macro_f1": 0.9314285714285715,
+          "n": 15
+        },
+        {
+          "accuracy": 0.8,
+          "fold": 3,
+          "heldout_lineages": [
+            "L005",
+            "L010"
+          ],
+          "macro_f1": 0.7933333333333333,
+          "n": 10
+        },
+        {
+          "accuracy": 0.9,
+          "fold": 4,
+          "heldout_lineages": [
+            "L004",
+            "L009"
+          ],
+          "macro_f1": 0.8933333333333333,
+          "n": 10
+        },
+        {
+          "accuracy": 1.0,
+          "fold": 5,
+          "heldout_lineages": [
+            "L003",
+            "L008"
+          ],
+          "macro_f1": 1.0,
+          "n": 10
+        }
+      ],
+      "pooled_accuracy": 0.9333333333333333,
+      "pooled_macro_f1": 0.933304347826087
+    },
+    "word_tfidf_unigram": {
+      "confusion_matrix_labels_gold_rows_predicted_columns": {
+        "counts": [
+          [
+            9,
+            2,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            10,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "labels": [
+          "I",
+          "D",
+          "S",
+          "C",
+          "F"
+        ]
+      },
+      "folds": [
+        {
+          "accuracy": 0.9333333333333333,
+          "fold": 1,
+          "heldout_lineages": [
+            "L002",
+            "L007",
+            "L012"
+          ],
+          "macro_f1": 0.9314285714285713,
+          "n": 15
+        },
+        {
+          "accuracy": 0.9333333333333333,
+          "fold": 2,
+          "heldout_lineages": [
+            "L001",
+            "L006",
+            "L011"
+          ],
+          "macro_f1": 0.9314285714285715,
+          "n": 15
+        },
+        {
+          "accuracy": 0.9,
+          "fold": 3,
+          "heldout_lineages": [
+            "L005",
+            "L010"
+          ],
+          "macro_f1": 0.8933333333333333,
+          "n": 10
+        },
+        {
+          "accuracy": 0.9,
+          "fold": 4,
+          "heldout_lineages": [
+            "L004",
+            "L009"
+          ],
+          "macro_f1": 0.8933333333333333,
+          "n": 10
+        },
+        {
+          "accuracy": 0.8,
+          "fold": 5,
+          "heldout_lineages": [
+            "L003",
+            "L008"
+          ],
+          "macro_f1": 0.7866666666666667,
+          "n": 10
+        }
+      ],
+      "pooled_accuracy": 0.9,
+      "pooled_macro_f1": 0.8982886388973345
+    }
+  },
+  "scope": "60 train-split template strings only; no validation/confirmation templates loaded into features, fitting, or selection; no corpus examples generated",
+  "script_sha256": "9f45f8dbea8db02eb380db3bda4b742d3f7b4be3f863c15a148852a43f1a24fa",
+  "software": {
+    "python": "3.12.14",
+    "scikit_learn": "1.8.0"
+  },
+  "splitter": "GroupKFold(n_splits=5), grouped by whole template lineage",
+  "status": "TRAIN_TEMPLATE_DIAGNOSTIC_ONLY",
+  "templates_per_label": {
+    "C": 12,
+    "D": 12,
+    "F": 12,
+    "I": 12,
+    "S": 12
+  },
+  "train_lineages": [
+    "L001",
+    "L002",
+    "L003",
+    "L004",
+    "L005",
+    "L006",
+    "L007",
+    "L008",
+    "L009",
+    "L010",
+    "L011",
+    "L012"
+  ]
+}

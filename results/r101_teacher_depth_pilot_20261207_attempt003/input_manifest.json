@@ -1,0 +1,87 @@
+{
+  "code_freeze_sha256": "1e29f86a2d9dc992f0a547433e08354fc1769c9d3f2dc43c4a21c318184816fa",
+  "labels_generated": false,
+  "programs": [
+    {
+      "path": "program_101/program.json",
+      "program_seed": 101,
+      "sha256": "1f53865a32e21f6815ec9d4412ca92b353130e989ca91966ce5a0164c7e607c3"
+    },
+    {
+      "path": "program_202/program.json",
+      "program_seed": 202,
+      "sha256": "4058ee76e986b1f533b699efeb4c5cc903445f4b819d1cd858807fcf0b82fc80"
+    },
+    {
+      "path": "program_303/program.json",
+      "program_seed": 303,
+      "sha256": "56a29d86c7f2af0ecdb410209170813987281258560b0039f302720223a76068"
+    }
+  ],
+  "rule_tables_are_separate_metadata": true,
+  "source_commit": "a812826f5e41c8418aeeb5fe218f9af9ace0d7d5",
+  "splits": [
+    {
+      "audit_path": "program_101/fit_audit_metadata.jsonl",
+      "audit_sha256": "31dfcfea97e088da07c2377088c1f8e43e5a66bbc729f426b1a7426df9ef1419",
+      "data_seed": 10101,
+      "graph_clusters": 1200,
+      "inputs_path": "program_101/fit_candidate_inputs.jsonl",
+      "inputs_sha256": "02987c48ff1c25342eb9c82a27fd9b005ce103237a4623fd7cb0b369002b8f02",
+      "program_seed": 101,
+      "split": "fit"
+    },
+    {
+      "audit_path": "program_101/development_audit_metadata.jsonl",
+      "audit_sha256": "9e20ea419d9be4bdb5a764de471dc98b3b789e63b006729bbe71c0b43b9d1dd8",
+      "data_seed": 10102,
+      "graph_clusters": 1200,
+      "inputs_path": "program_101/development_candidate_inputs.jsonl",
+      "inputs_sha256": "1768c06bd2c33f872f1bf6c784be5f5551b9c5109a5d8fbc791858d4a590687d",
+      "program_seed": 101,
+      "split": "development"
+    },
+    {
+      "audit_path": "program_202/fit_audit_metadata.jsonl",
+      "audit_sha256": "20ab87c6c79289366ff06b9f9d5574c3a6a446e3aad43b6b58f2882480df078e",
+      "data_seed": 20201,
+      "graph_clusters": 1200,
+      "inputs_path": "program_202/fit_candidate_inputs.jsonl",
+      "inputs_sha256": "5edf68f81e25720eeafd2c04fd17d45b1ec2876029652ebda809cfada3ac39ee",
+      "program_seed": 202,
+      "split": "fit"
+    },
+    {
+      "audit_path": "program_202/development_audit_metadata.jsonl",
+      "audit_sha256": "a98640fb4b8036ca32277ccda1cbe4254f157f4b7a41eac7e53a37eb35f31ac9",
+      "data_seed": 20202,
+      "graph_clusters": 1200,
+      "inputs_path": "program_202/development_candidate_inputs.jsonl",
+      "inputs_sha256": "888175eeffddbc16a89ad7c1e03b7e81a5ab4bf8dfa1a688563b44e1339cf514",
+      "program_seed": 202,
+      "split": "development"
+    },
+    {
+      "audit_path": "program_303/fit_audit_metadata.jsonl",
+      "audit_sha256": "6022bd0fcda72ae14a733562652393e870e5e9dda804f8f6cbc52973fc4bcce2",
+      "data_seed": 30301,
+      "graph_clusters": 1200,
+      "inputs_path": "program_303/fit_candidate_inputs.jsonl",
+      "inputs_sha256": "143da56b9a9289b1528fe3ad927ed28c8a32f8a3275680b42b5e54c9bf81dfa1",
+      "program_seed": 303,
+      "split": "fit"
+    },
+    {
+      "audit_path": "program_303/development_audit_metadata.jsonl",
+      "audit_sha256": "c45d559aaff504413627d28b148f75068a4aa684080ee6842e2dcf7ed282dbe1",
+      "data_seed": 30302,
+      "graph_clusters": 1200,
+      "inputs_path": "program_303/development_candidate_inputs.jsonl",
+      "inputs_sha256": "96f86f5f2bf6c0886c9ada272576ff2637e47c67899df148d95b80c79d53fc5e",
+      "program_seed": 303,
+      "split": "development"
+    }
+  ],
+  "stage": "INPUT_ONLY_PRE_LABEL",
+  "study_id": "R101_TEACHER_DEPTH_PILOT_001"
+}

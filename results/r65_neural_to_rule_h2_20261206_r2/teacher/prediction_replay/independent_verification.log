@@ -1,0 +1,1 @@
+{"H2_status": "NOT_RUN_TEACHER_INADEQUATE", "accuracy": {"11": 0.7879166666666667, "23": 0.795, "37": 0.7925}, "adequacy_gate_each_seed_at_least_0_95": false, "clusters_replayed": 1200, "errors": 0, "first_errors": [], "per_cluster_accuracy_rows": {"11": 1200, "23": 1200, "37": 1200}, "status": "PASS"}

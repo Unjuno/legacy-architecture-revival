@@ -1,0 +1,34 @@
+{
+  "error_count": 0,
+  "errors": [],
+  "input_hashes": {
+    "train": "90b3bde493bb8c64c694990321db54b2ec8201ad021ee1098f3838f5116995fb",
+    "validation": "16a9bfae66f7151e003f5c990b330f25e760fd61ece53fae2d77d0287848df4e"
+  },
+  "metrics_recomputed": {
+    "A": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "total": 36858
+    },
+    "B_B": {
+      "accuracy": 0.38686309620706494,
+      "correct": 14259,
+      "total": 36858
+    },
+    "B_C": {
+      "accuracy": 0.6908405230886103,
+      "correct": 25463,
+      "total": 36858
+    },
+    "O": {
+      "accuracy": 1.0,
+      "correct": 36858,
+      "total": 36858
+    }
+  },
+  "relation_prediction_rows": 24024,
+  "status": "PASS",
+  "test_member_present": false,
+  "validation_query_rows": 147432
+}

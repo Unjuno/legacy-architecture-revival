@@ -1,0 +1,43 @@
+{
+  "bootstrap_seeds": {
+    "H1": 910007,
+    "H2": 910009,
+    "H3": 910007
+  },
+  "checks": {
+    "H1_accuracy_difference": {
+      "all_10000_draws_equal_with_1e_14_tolerance": true,
+      "draw_sha256": "6af8c951b5ce3a45d94e281ff8f1bb144d7713bbb77e78a715f10166396b884e",
+      "interval": [
+        -0.2776190476190476,
+        0.09382142857142838
+      ],
+      "interval_equal_with_1e_14_tolerance": true,
+      "reference_draw_sha256": "47ba54f2b8399b09edf61945aa1698cb1a798013956b4463689567ac7af6c63d"
+    },
+    "H2_throughput_ratio": {
+      "all_10000_draws_equal_with_1e_14_tolerance": true,
+      "draw_sha256": "c42072b9f2a24d73a3d7948a15845796b075de464399af42d278deac89038632",
+      "interval": [
+        0.6966666666666665,
+        1.1666666666666667
+      ],
+      "interval_equal_with_1e_14_tolerance": true,
+      "reference_draw_sha256": "16d3ce956ff90e64b4ae26ef3aae6f468cd512faa52f127cbade65aec65cd4b1"
+    },
+    "H3_accuracy_difference": {
+      "all_10000_draws_equal_with_1e_14_tolerance": true,
+      "draw_sha256": "6af8c951b5ce3a45d94e281ff8f1bb144d7713bbb77e78a715f10166396b884e",
+      "interval": [
+        -0.2776190476190476,
+        0.09382142857142838
+      ],
+      "interval_equal_with_1e_14_tolerance": true,
+      "reference_draw_sha256": "47ba54f2b8399b09edf61945aa1698cb1a798013956b4463689567ac7af6c63d"
+    }
+  },
+  "replicates": 10000,
+  "scope": "synthetic only; no registered input or architecture result",
+  "status": "PASS_MECHANICS_ONLY",
+  "unpaired_cluster_inventory_rejected": true
+}

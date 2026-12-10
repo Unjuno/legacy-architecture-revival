@@ -1,0 +1,1 @@
+The corrected adjudicator proceeded through all checks and computed the screen status but failed at JSON serialization because memory_measurements keys were tuples. It wrote no report. No score or diagnostic inputs were changed; this attempt is archived separately.

@@ -1,0 +1,98 @@
+{
+  "correct_count": 0,
+  "direct_teacher_output_group_count": 15,
+  "direct_teacher_output_group_failures": 0,
+  "errors": {},
+  "expected_h2_groups": [
+    "11:development"
+  ],
+  "expected_prediction_rows": 210,
+  "expected_routes": [
+    "C",
+    "D"
+  ],
+  "partition": "development",
+  "pooled_accuracy_descriptive_only": 0.0,
+  "prediction_count": 210,
+  "predictions_path_sha256": "d70707eace45cfc83f962b69d8503527731d6fbf5c8e315c00fbd76480a57ef1",
+  "route_cells": {
+    "C|1": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 5
+    },
+    "C|16": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 80
+    },
+    "C|4": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 20
+    },
+    "D|1": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 5
+    },
+    "D|16": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 80
+    },
+    "D|4": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 20
+    }
+  },
+  "routes": {
+    "C": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 105
+    },
+    "D": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 105
+    }
+  },
+  "scope": "independent replay of predictions and strict raw Direct-D output alignment; does not validate model generation quality",
+  "status": "PASS",
+  "strata": {
+    "C|16|11|development|16": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 80
+    },
+    "C|1|11|development|16": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 5
+    },
+    "C|4|11|development|16": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 20
+    },
+    "D|16|11|development|16": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 80
+    },
+    "D|1|11|development|16": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 5
+    },
+    "D|4|11|development|16": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 20
+    }
+  },
+  "world_count": 100,
+  "worlds_path_sha256": "c4300e4d5c1c7bfd4dd0df204b996c1aba594d3f039431a1480d8469fd383e05"
+}

@@ -1,0 +1,13 @@
+{
+  "eligible_programs": [
+    6713,
+    6733,
+    6761
+  ],
+  "errors": 0,
+  "first_errors": [],
+  "measurements": 27,
+  "measurements_sha256": "7628e320c7f3b948604d80f9076b541e81d6f59facd7da42b850f80cdfed7859",
+  "status": "PASS",
+  "study_id": "R68"
+}

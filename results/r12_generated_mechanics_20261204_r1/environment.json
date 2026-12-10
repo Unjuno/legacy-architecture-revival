@@ -1,0 +1,10 @@
+{
+  "generator_protocol_commit": "8f6a5df594791a21ce80963d84bd8baa831bb0fc",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "test_generated_or_accessed": false,
+  "train_seed": 2026120410,
+  "train_stories": 200,
+  "validation_seed": 2026120411,
+  "validation_stories": 400
+}

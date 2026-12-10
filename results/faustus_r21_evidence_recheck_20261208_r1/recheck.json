@@ -1,0 +1,48 @@
+{
+  "cause": {
+    "current_sha256": "a5e571934e9254565f4cf7b2479da03765097a6a1d7e0d9c578b7d21554e96b2",
+    "file": "results/faustus_r21b_search_comparison_20261205_r1/README.md",
+    "finding": "README changed in 5c00277 while the archive SHA256SUMS entry remained at the original cf2f8db value; 0449a3d replay report incorrectly claimed all entries matched.",
+    "introduced_by_commit": "5c00277 Audit R21b path provenance asymmetry",
+    "manifest_sha256": "7b9c5a3a76ae19b7507d9d643ee997514e25e50c4841d5b0ca1e8e48baf04751"
+  },
+  "date_utc": "2026-12-08",
+  "environment": {
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "interpretation": {
+    "r21b": "The independent semantic/output recomputation passes for 60/60 graphs. Full archive integrity fails on one documentation hash. No timing was rerun.",
+    "r21c": "Independent path/descriptor verifier passes for 60/60; analysis reproduces the archived registered aggregate (Q0/M0 1.1383, 95% CI 1.1278\u20131.1477; Mpath/M0 1.1022, CI 1.0938\u20131.1106). The archived report says this is synthetic, host-specific executor evidence only, not H1/H2/H3.",
+    "scope": "Existing R21b and R21c already cover all five Table-2 properties on synthetic path graphs. Do not launch a duplicate all-five-property executor study. Remaining project gap is accurate language-to-structure acquisition and full-path H1/H2/H3 against competent lightweight baselines; R75/R101 human review gates remain."
+  },
+  "r21b": {
+    "archive_integrity_errors": [
+      {
+        "actual": "a5e571934e9254565f4cf7b2479da03765097a6a1d7e0d9c578b7d21554e96b2",
+        "expected": "7b9c5a3a76ae19b7507d9d643ee997514e25e50c4841d5b0ca1e8e48baf04751",
+        "path": "README.md"
+      }
+    ],
+    "expected_instances": 60,
+    "instances": 60,
+    "output_errors": 0,
+    "output_verifier_exit_code": 0,
+    "sha256sums_file_sha256": "48fabce41550e116627e367f7f49ebea7e897970802f8ce1eac73d7330738fc4",
+    "source_unchanged": true
+  },
+  "r21c": {
+    "error_count": 0,
+    "errors": [],
+    "expected_instances": 60,
+    "independent_audit": "PASS",
+    "instances": 60
+  },
+  "source_hashes": {
+    "r21b_replay_wrapper": "5bcc272d0a74beb460bdaf14a61696da99e255931867216bb2c2b23cc3cd8b9f",
+    "r21b_verifier": "ace07711083994b0a520f62a5ea26518d6fd4a10affe597c1c6740031e075fb8",
+    "r21c_verifier": "4aaa61745b5dbb254d0f5c7b9d66e2edd3d7b543bc8d4b624abf7cba16a521ad"
+  },
+  "status": "R21B_OUTPUT_REPLAY_PASS_ARCHIVE_INTEGRITY_FAIL; R21C_OUTPUT_VERIFICATION_PASS"
+}

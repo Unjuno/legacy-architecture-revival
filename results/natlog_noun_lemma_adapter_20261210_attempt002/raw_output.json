@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "model_version": "3.8.0",
+    "no_benchmark_payload": true,
+    "non_noun_does_not_query_wordnet": true,
+    "noun_lemmas_used": true,
+    "parser_version": "3.8.0",
+    "plural_pos_is_noun": true,
+    "plural_returns_relation": true,
+    "verb_abstains": true,
+    "wordnet_lookups": 0
+  },
+  "data_free": true,
+  "observed_noun_status": {
+    "left_lemma": "dog",
+    "left_pos": "NOUN",
+    "right_lemma": "animal",
+    "right_pos": "NOUN",
+    "status": "WORDNET_NOUN_QUERY"
+  },
+  "observed_verb_status": {
+    "left_pos": "VERB",
+    "right_pos": "VERB",
+    "status": "UNSUPPORTED_STATIC_NON_NOUN"
+  },
+  "status": "PASS_NOUN_LEMMA_ADAPTER_MECHANICS"
+}

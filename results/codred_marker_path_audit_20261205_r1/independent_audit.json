@@ -1,0 +1,14 @@
+{
+  "aggregate_profile_matches": true,
+  "audit": "PASS_R33_INDEPENDENT_TRAIN_PROFILE_REPLAY",
+  "decision_matches": true,
+  "dev_opened": false,
+  "raw_wikipedia_dumps_opened": false,
+  "source": {
+    "bytes": 9430185,
+    "git_blob_sha1": "3c52322a31255ae4bb344032b9600cf30545aa9d",
+    "sha256": "cfd34572d3b3ff771aaf6456a884aa6f61da44494d5502a6ea2ba7b6e9185853"
+  },
+  "test_opened": false,
+  "verifier_sha256": "8e8bc0cddd8065bb18270bc1dbd643dc607ef0514b19510dfe8fef96a1de639b"
+}

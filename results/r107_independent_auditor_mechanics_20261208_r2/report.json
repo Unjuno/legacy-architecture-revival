@@ -1,0 +1,16 @@
+{
+  "auditor_module_imports_generator_or_dfa": false,
+  "canonical_bytes_match": true,
+  "duplicate_input_rejected": true,
+  "generated_record_provenance_fixture": "HAND_AUTHORED_NON_REGISTERED_RECORD_AND_MANIFEST",
+  "generated_record_provenance_replay_executed": true,
+  "generator_imported_or_called": false,
+  "hand_calculated_ref_ref_proposal": "Reference Resolution",
+  "labels_or_models_created": 0,
+  "manifest_reference_rng_and_noise_index_known_answers": "PASS",
+  "regex_position_oracle_path_cases": 27,
+  "registered_graphs_created": 0,
+  "role_colored_duplicate_pair_detection": "PASS",
+  "semantic_gold_claim": false,
+  "status": "PASS_MECHANICS_ONLY"
+}

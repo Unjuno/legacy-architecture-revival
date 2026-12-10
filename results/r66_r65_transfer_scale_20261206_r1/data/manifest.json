@@ -1,0 +1,19 @@
+{
+  "config_sha256": "25b2355b052548a14527cb5efb2a6c6e9cdbedd2044ff7b20e2af23f153ee7da",
+  "data_seed": 7666,
+  "data_sha256": "ffbed4d634a2e5ad623548ac6f18abe430a068096ac0aed1b127340ed4a22981",
+  "entity_counts": [
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "generator_sha256": "b989d8a53299ff900c63b687c4d380dc85cadf20c7d0c73b93ebd73c4157fa60",
+  "hidden_program_seed": 7650,
+  "oracle_sha256": "bb6dc4ca022c54c464604ac20e08fc81b4b4ebc8956aede39672f9a4dd280c23",
+  "rows": 600,
+  "stage": "scale_data",
+  "study_id": "R66"
+}

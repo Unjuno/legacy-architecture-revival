@@ -1,0 +1,75 @@
+{
+  "cause": "The matrix-clause negation rule also applied to the if-antecedent target, so two DOWN signs incorrectly canceled. Negation scopes over the matrix predicate, not over the conditional antecedent.",
+  "data_boundary": "hand-authored synthetic dependency tree; no parser output or corpus/model payload",
+  "expected": "down",
+  "fixed_observed": "down",
+  "fixed_operators": [
+    "if.antecedent"
+  ],
+  "fixture": "matrix_negation_does_not_scope_if_antecedent",
+  "input_tokens": [
+    {
+      "dep": "mark",
+      "head": 2,
+      "i": 0,
+      "lemma": "if",
+      "pos": "SCONJ",
+      "text": "if"
+    },
+    {
+      "dep": "nsubj",
+      "head": 2,
+      "i": 1,
+      "lemma": "stock",
+      "pos": "NOUN",
+      "text": "stocks"
+    },
+    {
+      "dep": "advcl",
+      "head": 6,
+      "i": 2,
+      "lemma": "rise",
+      "pos": "VERB",
+      "text": "rise"
+    },
+    {
+      "dep": "nsubj",
+      "head": 6,
+      "i": 3,
+      "lemma": "dog",
+      "pos": "NOUN",
+      "text": "dogs"
+    },
+    {
+      "dep": "aux",
+      "head": 6,
+      "i": 4,
+      "lemma": "do",
+      "pos": "AUX",
+      "text": "did"
+    },
+    {
+      "dep": "neg",
+      "head": 6,
+      "i": 5,
+      "lemma": "not",
+      "pos": "PART",
+      "text": "not"
+    },
+    {
+      "dep": "ROOT",
+      "head": null,
+      "i": 6,
+      "lemma": "bark",
+      "pos": "VERB",
+      "text": "bark"
+    }
+  ],
+  "observed_before_fix": "up",
+  "observed_operators_before_fix": [
+    "if.antecedent",
+    "negation"
+  ],
+  "status": "REPRODUCED_PRE_FIX_SCOPE_LEAKAGE",
+  "target_i": 2
+}

@@ -1,0 +1,154 @@
+{
+  "ambiguous_outcome_rule": "collapse to independent (#)",
+  "composition_cells": 25,
+  "conservative_composition_table": {
+    "#|#": "#",
+    "#|=": "#",
+    "#|@": "#",
+    "#|A": "#",
+    "#||": "#",
+    "=|#": "#",
+    "=|=": "=",
+    "=|@": "@",
+    "=|A": "A",
+    "=||": "|",
+    "@|#": "#",
+    "@|=": "@",
+    "@|@": "@",
+    "@|A": "#",
+    "@||": "|",
+    "A|#": "#",
+    "A|=": "A",
+    "A|@": "#",
+    "A|A": "A",
+    "A||": "#",
+    "||#": "#",
+    "||=": "|",
+    "||@": "#",
+    "||A": "|",
+    "|||": "#"
+  },
+  "independent_truth_table_oracle": "PASS_16_387_064_triples",
+  "limitations": [
+    "unreported composition cells are project-derived by collapsing multiple possible outcomes to independent (#); they are not transcribed from the paper",
+    "does not implement parser, monotonicity projection, edit search, classifier or answer decoder",
+    "nontrivial proposition restriction excludes contradictory and tautological sentence meanings",
+    "not a reproduction of historical NatLog and not benchmark evidence"
+  ],
+  "realizable_nontrivial_proposition_triples_enumerated": 193,
+  "relation_labels": [
+    "=",
+    "@",
+    "A",
+    "#",
+    "|"
+  ],
+  "set_semantics_possible_composition_outcomes": {
+    "#|#": [
+      "#",
+      "=",
+      "@",
+      "A",
+      "|"
+    ],
+    "#|=": [
+      "#"
+    ],
+    "#|@": [
+      "#",
+      "@"
+    ],
+    "#|A": [
+      "#",
+      "A",
+      "|"
+    ],
+    "#||": [
+      "#",
+      "A",
+      "|"
+    ],
+    "=|#": [
+      "#"
+    ],
+    "=|=": [
+      "="
+    ],
+    "=|@": [
+      "@"
+    ],
+    "=|A": [
+      "A"
+    ],
+    "=||": [
+      "|"
+    ],
+    "@|#": [
+      "#",
+      "@",
+      "|"
+    ],
+    "@|=": [
+      "@"
+    ],
+    "@|@": [
+      "@"
+    ],
+    "@|A": [
+      "#",
+      "=",
+      "@",
+      "A",
+      "|"
+    ],
+    "@||": [
+      "|"
+    ],
+    "A|#": [
+      "#",
+      "A"
+    ],
+    "A|=": [
+      "A"
+    ],
+    "A|@": [
+      "#",
+      "=",
+      "@",
+      "A"
+    ],
+    "A|A": [
+      "A"
+    ],
+    "A||": [
+      "#",
+      "A",
+      "|"
+    ],
+    "||#": [
+      "#",
+      "@",
+      "|"
+    ],
+    "||=": [
+      "|"
+    ],
+    "||@": [
+      "#",
+      "@",
+      "|"
+    ],
+    "||A": [
+      "|"
+    ],
+    "|||": [
+      "#",
+      "=",
+      "@",
+      "A",
+      "|"
+    ]
+  },
+  "source_scope": "NatLog 2007 Table 1 labels; p.197 selected conservative composition laws",
+  "status": "PASS_FINITE_FIVE_RELATION_COARSE_COMPOSITION_RECONSTRUCTION"
+}

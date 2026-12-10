@@ -1,0 +1,12 @@
+{
+  "cases": {
+    "complete_interval_matrix_accepted": true,
+    "extract_seed_metrics": true,
+    "global_failure_blocks_all": true,
+    "incomplete_interval_matrix_rejected": true,
+    "missing_statistics_blocks_all": true,
+    "preserve_lane_independence": true
+  },
+  "scope": "synthetic replay summaries only; no registered data or model outputs",
+  "status": "PASS_MECHANICS_ONLY"
+}

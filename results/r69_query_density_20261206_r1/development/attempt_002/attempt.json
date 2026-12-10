@@ -1,0 +1,13 @@
+{
+  "study_id": "R69",
+  "attempt": 2,
+  "stage": "development",
+  "status": "FAILED_BEFORE_DATA_GENERATION",
+  "error": "FileExistsError from the generator's nonempty-output guard",
+  "cause": "The orchestration shell created stdout/stderr redirection files inside each requested output directory before invoking the generator, so the generator correctly refused to overwrite it.",
+  "data_emitted": false,
+  "audit_run": false,
+  "affected_cell": "program 6713, Q=32",
+  "other_cells_started": false,
+  "remedy": "Run generation with a nonexistent output directory and capture logs outside it; add logs only after generation/audit completes."
+}

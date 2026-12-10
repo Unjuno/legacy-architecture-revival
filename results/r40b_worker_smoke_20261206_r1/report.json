@@ -1,0 +1,14 @@
+{
+  "C_answer": "kitchen",
+  "C_runtime_modules": {
+    "spacy": false,
+    "torch": false,
+    "transformers": false
+  },
+  "C_worker_peak_rss_bytes": 112848896,
+  "fixture_count": 1,
+  "future_fact_excluded": true,
+  "model_bytes": 40445,
+  "scope": "project-authored fixture only; official test not opened",
+  "status": "PASS_SYNTHETIC_ONLY"
+}

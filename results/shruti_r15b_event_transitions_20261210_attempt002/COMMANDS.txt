@@ -1,0 +1,23 @@
+Environment capture:
+python - <<'PY'
+import json,platform,sys,os
+from pathlib import Path
+info={"python":sys.version,"platform":platform.platform(),"machine":platform.machine(),"processor":platform.processor(),"cpu_count":os.cpu_count()}
+Path('results/shruti_r15b_event_transitions_20261210_attempt002/environment.json').write_text(json.dumps(info,indent=2)+'\n')
+PY
+
+Event engine:
+python experiments/shruti_r15b/event_engine.py --manifest experiments/shruti_r15b/trace_manifest_v1.json --output results/shruti_r15b_event_transitions_20261210_attempt002/events.jsonl
+Exit: 0
+Stdout: {"manifest_version": 1, "cases": 6, "output": "results/shruti_r15b_event_transitions_20261210_attempt002/events.jsonl"}
+
+Independent verifier:
+python scripts/verify_shruti_r15b.py --manifest experiments/shruti_r15b/trace_manifest_v1.json --observed results/shruti_r15b_event_transitions_20261210_attempt002/events.jsonl --report results/shruti_r15b_event_transitions_20261210_attempt002/verification.json
+Exit: 0
+Stdout: {"registered_cases": 6, "observed_rows": 6, "passed_cases": 6, "failed_cases": 0, "decision": "PASS_BOUNDED_EVENT_TRANSITIONS"}
+
+Additional hardware metadata:
+lscpu
+Model name: AMD EPYC 9V74 80-Core Processor
+Visible CPUs: 5
+Virtualization and host load: not recorded; no performance measurements were collected.

@@ -1,0 +1,5 @@
+# Archive integrity addendum — attempt 001
+
+After attempt 001, attempt 002 corrected fit-label validation in the live helper. Attempt 001's original `SHA256SUMS` references the live source paths and therefore no longer matches those paths at the updated repository head. The original output and manifest are unchanged. Exact attempt-001 source snapshots have now been added under `source/`; `SOURCE_SNAPSHOT_SHA256SUMS` binds those copies to the original recorded hashes and the original `report.json`.
+
+To replay attempt 001 from the snapshot, temporarily place the archived `contracts.py` and fixture runner at their original import paths in an isolated checkout at commit `1945606`, then run the script. Do not overwrite the current attempt-002 helper. This addendum preserves the chronological correction and makes the original code reviewable. The archived runner was executed from an isolated temporary directory with the source-copied `marker_states.py`; its JSON report matched the archived attempt-001 `report.json` exactly. NetworkX 3.7 emitted the same directed-WL version warning.

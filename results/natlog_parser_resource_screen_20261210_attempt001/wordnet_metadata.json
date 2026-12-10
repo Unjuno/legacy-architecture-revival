@@ -1,0 +1,15 @@
+{
+  "status": "OFFICIAL_METADATA_SCREENED_PAYLOAD_NOT_ACCESSED",
+  "resource": "Princeton WordNet 3.0 database-only package",
+  "release": "3.0",
+  "official_current_version_page": "https://wordnet.princeton.edu/download/current-version",
+  "official_3_0_directory": "https://wordnetcode.princeton.edu/3.0/",
+  "database_only_artifact": "WNdb-3.0.tar.gz",
+  "official_directory_size_display": "10M",
+  "official_license_page": "https://wordnet.princeton.edu/license-and-commercial-use",
+  "license_summary_source_text": "Permission to use, copy, modify and distribute this software and database and its documentation for any purpose and without fee or royalty is granted subject to preserving the stated copyright/license notice and disclaimer; Princeton's name may not be used in advertising or publicity pertaining to distribution.",
+  "attribution": "WordNet 3.0 Copyright 2006 by Princeton University. All rights reserved.",
+  "status_of_hash": "not yet computed; artifact payload not downloaded",
+  "legal_note": "source metadata summary only; not legal advice",
+  "access_boundary": "official pages and directory listing only; no WordNet files or archive payload accessed"
+}

@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "returncode": 0,
+  "seconds_offline": 3.8561770920059644,
+  "command": [
+    "g++",
+    "-O3",
+    "-std=c++20",
+    "-pthread",
+    "/workspace/legacy-architecture-revival/experiments/shruti_cm5/native_runtime_r36.cpp",
+    "-lcrypto",
+    "-o",
+    "results/shruti_bitmap_state_20261205_r1/native_runtime_r36"
+  ],
+  "binary_sha256": "ed023849f3770a904a10c9e314a1c3cbcf6741d6a91e63be3e4a7bf3961e12cf",
+  "source_sha256": "84a0528933a77cc7a31ebeb1bb82863da3d205296ec59e9504527da7559ad110",
+  "gxx_version": "g++ (Debian 14.2.0-19) 14.2.0",
+  "openssl_version": "3.5.7"
+}

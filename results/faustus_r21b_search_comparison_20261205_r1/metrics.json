@@ -1,0 +1,3542 @@
+[
+  {
+    "seed": 1103,
+    "nodes": 200,
+    "degree": 2,
+    "path": "inputs/s1103_n200_d2.json",
+    "input_sha256": "40f17e4afd7350df9cb2d7bc37de5766f69efca113ba71574f5857b813508066",
+    "accepted_M": 286,
+    "accepted_Q": 286,
+    "accepted_hash_M": "e494b50bbed20dae65fb834b1c72f5a3e4496c88653beef3656b98dafc5cab01",
+    "accepted_hash_Q": "e494b50bbed20dae65fb834b1c72f5a3e4496c88653beef3656b98dafc5cab01",
+    "descriptor_M": 123,
+    "descriptor_Q": 123,
+    "descriptor_hash_M": "4159916e3f94dc23182295bf7b196dbbe8549b137a621c06ca40117820ffaf60",
+    "descriptor_hash_Q": "4159916e3f94dc23182295bf7b196dbbe8549b137a621c06ca40117820ffaf60",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 469,
+      "edge_transition_attempts": 1317
+    },
+    "Q_stats": {
+      "state_expansions": 1634,
+      "edge_transition_attempts": 3845
+    },
+    "M_components_ns": [
+      128309,
+      496032,
+      1390712
+    ],
+    "Q_components_ns": [
+      109652,
+      848032,
+      1218859
+    ],
+    "M_reps_ns": [
+      1953834,
+      1853064,
+      1954845,
+      1819786,
+      2023375,
+      1682673,
+      1786006,
+      1791133,
+      1850010,
+      1715301
+    ],
+    "Q_reps_ns": [
+      2249851,
+      2370168,
+      2385671,
+      2171394,
+      2274586,
+      2182230,
+      2227337,
+      2306754,
+      2268428,
+      2286675
+    ]
+  },
+  {
+    "seed": 1103,
+    "nodes": 200,
+    "degree": 8,
+    "path": "inputs/s1103_n200_d8.json",
+    "input_sha256": "161a258c5839a5c67392a25deefbad68fc24ce04a3459357d75a137530f5c204",
+    "accepted_M": 16746,
+    "accepted_Q": 16746,
+    "accepted_hash_M": "1ad566e9b7a45a0b28dd8d0634fd44af6894d596d38b3350cea81009687e2a7f",
+    "accepted_hash_Q": "1ad566e9b7a45a0b28dd8d0634fd44af6894d596d38b3350cea81009687e2a7f",
+    "descriptor_M": 756,
+    "descriptor_Q": 756,
+    "descriptor_hash_M": "5b43e486ab7fd05ecbb425938b9e56dbc1b9e5cc93e7e4ed4fb476c25f6f97e5",
+    "descriptor_hash_Q": "5b43e486ab7fd05ecbb425938b9e56dbc1b9e5cc93e7e4ed4fb476c25f6f97e5",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 22356,
+      "edge_transition_attempts": 195985
+    },
+    "Q_stats": {
+      "state_expansions": 59004,
+      "edge_transition_attempts": 370830
+    },
+    "M_components_ns": [
+      338259,
+      57484842,
+      43043882
+    ],
+    "Q_components_ns": [
+      576230,
+      45832226,
+      43802651
+    ],
+    "M_reps_ns": [
+      96009665,
+      88396439,
+      92593984,
+      88253580,
+      96452088,
+      103537845,
+      109822079,
+      85857849,
+      104340493,
+      105448338
+    ],
+    "Q_reps_ns": [
+      99370445,
+      87059838,
+      93663703,
+      102563547,
+      92377941,
+      110218003,
+      93306306,
+      109177154,
+      117289491,
+      106818820
+    ]
+  },
+  {
+    "seed": 1103,
+    "nodes": 200,
+    "degree": 32,
+    "path": "inputs/s1103_n200_d32.json",
+    "input_sha256": "5b279d4b25d15a98a643c01377acd691d94fe7ad7629526de30dfd2af8f8eee9",
+    "accepted_M": 39320,
+    "accepted_Q": 39320,
+    "accepted_hash_M": "1a22b2a86a6ffab8705a1b6bc33b9e228ccfce7f608e97b9e714a4f0c93d20db",
+    "accepted_hash_Q": "1a22b2a86a6ffab8705a1b6bc33b9e228ccfce7f608e97b9e714a4f0c93d20db",
+    "descriptor_M": 1185,
+    "descriptor_Q": 1185,
+    "descriptor_hash_M": "b39a4f0e77f18de8ae7faf2d1d7858c4880d98c47d654c925ad11c932dab6ffd",
+    "descriptor_hash_Q": "b39a4f0e77f18de8ae7faf2d1d7858c4880d98c47d654c925ad11c932dab6ffd",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 48175,
+      "edge_transition_attempts": 1576911
+    },
+    "Q_stats": {
+      "state_expansions": 134639,
+      "edge_transition_attempts": 3120371
+    },
+    "M_components_ns": [
+      1697425,
+      321512860,
+      108738463
+    ],
+    "Q_components_ns": [
+      2535922,
+      260588445,
+      99885649
+    ],
+    "M_reps_ns": [
+      393165085,
+      412852447,
+      447166824,
+      418970436,
+      432570474,
+      416072043,
+      460046637,
+      454111839,
+      460836300,
+      435005350
+    ],
+    "Q_reps_ns": [
+      396508439,
+      398778689,
+      402549894,
+      392067115,
+      385058843,
+      390582998,
+      408104535,
+      402276154,
+      399302262,
+      383221571
+    ]
+  },
+  {
+    "seed": 1103,
+    "nodes": 800,
+    "degree": 2,
+    "path": "inputs/s1103_n800_d2.json",
+    "input_sha256": "88fe00ee83b809861afe1022f87e0ab96c2e4cdce30865a1a56f4de7c7023082",
+    "accepted_M": 353,
+    "accepted_Q": 353,
+    "accepted_hash_M": "a7be4f66fe126c67ede4bf2d558e30e73f522de25f870a4528d6a784df48e020",
+    "accepted_hash_Q": "a7be4f66fe126c67ede4bf2d558e30e73f522de25f870a4528d6a784df48e020",
+    "descriptor_M": 148,
+    "descriptor_Q": 148,
+    "descriptor_hash_M": "15a21a6cbaaa828b18d910330a15cca9a4bf47e7bdc2f37269ab06830f742071",
+    "descriptor_hash_Q": "15a21a6cbaaa828b18d910330a15cca9a4bf47e7bdc2f37269ab06830f742071",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 552,
+      "edge_transition_attempts": 1379
+    },
+    "Q_stats": {
+      "state_expansions": 2046,
+      "edge_transition_attempts": 4404
+    },
+    "M_components_ns": [
+      610821,
+      590000,
+      1491571
+    ],
+    "Q_components_ns": [
+      473719,
+      1130409,
+      1456419
+    ],
+    "M_reps_ns": [
+      3393248,
+      2970724,
+      2863485,
+      2961099,
+      2999667,
+      2887962,
+      2808144,
+      2769307,
+      2747975,
+      3327731
+    ],
+    "Q_reps_ns": [
+      3632360,
+      3420128,
+      3752418,
+      3436231,
+      3736734,
+      3700931,
+      3441639,
+      3493195,
+      3428259,
+      3332287
+    ]
+  },
+  {
+    "seed": 1103,
+    "nodes": 800,
+    "degree": 8,
+    "path": "inputs/s1103_n800_d8.json",
+    "input_sha256": "c67c8e7f492f59d6914a04051baab2bbeea8378bc61bc769ed03929f53e4569d",
+    "accepted_M": 25064,
+    "accepted_Q": 25064,
+    "accepted_hash_M": "d1c332ad5349f7958b04285930fd560c2afe0c9b169b6e013f07a8b3d5ad195b",
+    "accepted_hash_Q": "d1c332ad5349f7958b04285930fd560c2afe0c9b169b6e013f07a8b3d5ad195b",
+    "descriptor_M": 1826,
+    "descriptor_Q": 1826,
+    "descriptor_hash_M": "a4ff68fbcc6c607f2cccc21bcfd79d10a317957cd0112c0d8fbf32c9f0a96976",
+    "descriptor_hash_Q": "a4ff68fbcc6c607f2cccc21bcfd79d10a317957cd0112c0d8fbf32c9f0a96976",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 34849,
+      "edge_transition_attempts": 285993
+    },
+    "Q_stats": {
+      "state_expansions": 77728,
+      "edge_transition_attempts": 433123
+    },
+    "M_components_ns": [
+      2388454,
+      73597580,
+      72890006
+    ],
+    "Q_components_ns": [
+      2645424,
+      67779634,
+      87359800
+    ],
+    "M_reps_ns": [
+      170875836,
+      170730612,
+      159690120,
+      160752287,
+      158695081,
+      158376882,
+      172659268,
+      156031290,
+      163317784,
+      159647116
+    ],
+    "Q_reps_ns": [
+      146549578,
+      148077132,
+      151042768,
+      148284638,
+      149154742,
+      146383483,
+      151672458,
+      147389517,
+      152120739,
+      150229858
+    ]
+  },
+  {
+    "seed": 1103,
+    "nodes": 800,
+    "degree": 32,
+    "path": "inputs/s1103_n800_d32.json",
+    "input_sha256": "9e405060aa8decfbd557e4123bb33239ad91ff178bcbef0af3ff5c7fb193b4c0",
+    "accepted_M": 157114,
+    "accepted_Q": 157114,
+    "accepted_hash_M": "74af3bf012e065781d2622cd0fb61cbafd0beefac6966afb6177ea38ba87b6fb",
+    "accepted_hash_Q": "74af3bf012e065781d2622cd0fb61cbafd0beefac6966afb6177ea38ba87b6fb",
+    "descriptor_M": 4741,
+    "descriptor_Q": 4741,
+    "descriptor_hash_M": "7aa86a8eab01412b0710d82b07c823dd924dcbe00a4dd9883e7793e1efef090e",
+    "descriptor_hash_Q": "7aa86a8eab01412b0710d82b07c823dd924dcbe00a4dd9883e7793e1efef090e",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 189917,
+      "edge_transition_attempts": 6113847
+    },
+    "Q_stats": {
+      "state_expansions": 536775,
+      "edge_transition_attempts": 12222387
+    },
+    "M_components_ns": [
+      15934305,
+      1977706350,
+      630896632
+    ],
+    "Q_components_ns": [
+      12530291,
+      1769934262,
+      600040057
+    ],
+    "M_reps_ns": [
+      2445558827,
+      2256954589,
+      2264158689,
+      2286425708,
+      2392892682,
+      2192952506,
+      2094763041,
+      2276033423,
+      2226809672,
+      2416157422
+    ],
+    "Q_reps_ns": [
+      2009844843,
+      2055070898,
+      1987580062,
+      2121234687,
+      1939358872,
+      1909222548,
+      1966100150,
+      1990475717,
+      1929823825,
+      2012340561
+    ]
+  },
+  {
+    "seed": 1201,
+    "nodes": 200,
+    "degree": 2,
+    "path": "inputs/s1201_n200_d2.json",
+    "input_sha256": "3f7623a442e6ae2c64b5ec48bd42af2d7e0f2072431779d46db627e00ceac84c",
+    "accepted_M": 301,
+    "accepted_Q": 301,
+    "accepted_hash_M": "3d82d426b9c8b1d02cf96053358a5529330501781e8c26decc8c78208f1acf82",
+    "accepted_hash_Q": "3d82d426b9c8b1d02cf96053358a5529330501781e8c26decc8c78208f1acf82",
+    "descriptor_M": 128,
+    "descriptor_Q": 128,
+    "descriptor_hash_M": "20fa644b5fb1b3ccd9721dca9711a2cc3cd2d7a7d00f4d5e5589785477a0d3cd",
+    "descriptor_hash_Q": "20fa644b5fb1b3ccd9721dca9711a2cc3cd2d7a7d00f4d5e5589785477a0d3cd",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 453,
+      "edge_transition_attempts": 1258
+    },
+    "Q_stats": {
+      "state_expansions": 1785,
+      "edge_transition_attempts": 4214
+    },
+    "M_components_ns": [
+      195529,
+      455102,
+      1469258
+    ],
+    "Q_components_ns": [
+      104594,
+      994067,
+      1274661
+    ],
+    "M_reps_ns": [
+      2095933,
+      1802320,
+      1932101,
+      2526188,
+      1791234,
+      2136773,
+      8489560,
+      1920034,
+      1778294,
+      1770973
+    ],
+    "Q_reps_ns": [
+      2453742,
+      2371189,
+      2682799,
+      3759208,
+      2280335,
+      2263971,
+      2406562,
+      2630422,
+      2314757,
+      2313584
+    ]
+  },
+  {
+    "seed": 1201,
+    "nodes": 200,
+    "degree": 8,
+    "path": "inputs/s1201_n200_d8.json",
+    "input_sha256": "2ddea2d0c2a1218088d8a59594c6f3457f0a5c6acad8df9c24fad658a74acde4",
+    "accepted_M": 7790,
+    "accepted_Q": 7790,
+    "accepted_hash_M": "77d92900f3f3637e889756dbf13d3029713635b51f4207e582d13b905b96972f",
+    "accepted_hash_Q": "77d92900f3f3637e889756dbf13d3029713635b51f4207e582d13b905b96972f",
+    "descriptor_M": 701,
+    "descriptor_Q": 701,
+    "descriptor_hash_M": "cb231191cf6e2f00ffcaa407dc667b231478956a016642dcfef6c1159674d0ec",
+    "descriptor_hash_Q": "cb231191cf6e2f00ffcaa407dc667b231478956a016642dcfef6c1159674d0ec",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 11060,
+      "edge_transition_attempts": 96511
+    },
+    "Q_stats": {
+      "state_expansions": 25240,
+      "edge_transition_attempts": 152570
+    },
+    "M_components_ns": [
+      350187,
+      18197507,
+      20509630
+    ],
+    "Q_components_ns": [
+      499207,
+      18450081,
+      21522946
+    ],
+    "M_reps_ns": [
+      42654002,
+      38191285,
+      42408870,
+      39025097,
+      44568017,
+      40251376,
+      42913746,
+      43963324,
+      38763962,
+      42284347
+    ],
+    "Q_reps_ns": [
+      49236497,
+      42125973,
+      42117290,
+      44062350,
+      42334231,
+      42097301,
+      41268427,
+      41542793,
+      44944512,
+      40728090
+    ]
+  },
+  {
+    "seed": 1201,
+    "nodes": 200,
+    "degree": 32,
+    "path": "inputs/s1201_n200_d32.json",
+    "input_sha256": "7711e96623ab188006ddbabd21b2839ea4171f3d8d3d20b766a8506123becce9",
+    "accepted_M": 38900,
+    "accepted_Q": 38900,
+    "accepted_hash_M": "60f62e56414c2ff1221ea5935de12e78bddf2aee54f6c142e436728efcd4dfdb",
+    "accepted_hash_Q": "60f62e56414c2ff1221ea5935de12e78bddf2aee54f6c142e436728efcd4dfdb",
+    "descriptor_M": 1194,
+    "descriptor_Q": 1194,
+    "descriptor_hash_M": "b35e16f325eed87bd37e7331ebc80df8212ae2f4a1ef62c8146ae4d91f199ea6",
+    "descriptor_hash_Q": "b35e16f325eed87bd37e7331ebc80df8212ae2f4a1ef62c8146ae4d91f199ea6",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 47500,
+      "edge_transition_attempts": 1553683
+    },
+    "Q_stats": {
+      "state_expansions": 133327,
+      "edge_transition_attempts": 3088663
+    },
+    "M_components_ns": [
+      1914386,
+      273333969,
+      110008879
+    ],
+    "Q_components_ns": [
+      2705904,
+      280576037,
+      100212602
+    ],
+    "M_reps_ns": [
+      436011311,
+      377014706,
+      394206281,
+      407954401,
+      429688748,
+      395141740,
+      396430262,
+      410316947,
+      403658170,
+      392609673
+    ],
+    "Q_reps_ns": [
+      388063696,
+      374035597,
+      394330543,
+      372318185,
+      398183811,
+      410829494,
+      374097613,
+      378950615,
+      377488276,
+      379298808
+    ]
+  },
+  {
+    "seed": 1201,
+    "nodes": 800,
+    "degree": 2,
+    "path": "inputs/s1201_n800_d2.json",
+    "input_sha256": "6db34d1f72833a220295fce75ced148e502cd515c17ae99bf1bc8ddb3ad11c8c",
+    "accepted_M": 227,
+    "accepted_Q": 227,
+    "accepted_hash_M": "545a845f1e4b8836b4eff05ff7dc4a65e978fc5510253c992a8e4418f230bb4e",
+    "accepted_hash_Q": "545a845f1e4b8836b4eff05ff7dc4a65e978fc5510253c992a8e4418f230bb4e",
+    "descriptor_M": 128,
+    "descriptor_Q": 128,
+    "descriptor_hash_M": "acc64ad6956152c2a1d7a47d55163caa2d29963f3716376abf4067e597109977",
+    "descriptor_hash_Q": "acc64ad6956152c2a1d7a47d55163caa2d29963f3716376abf4067e597109977",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 372,
+      "edge_transition_attempts": 937
+    },
+    "Q_stats": {
+      "state_expansions": 1408,
+      "edge_transition_attempts": 3128
+    },
+    "M_components_ns": [
+      550413,
+      421762,
+      1208984
+    ],
+    "Q_components_ns": [
+      488852,
+      690980,
+      1169866
+    ],
+    "M_reps_ns": [
+      2464498,
+      2727966,
+      2653717,
+      2422635,
+      2477096,
+      2283801,
+      2237562,
+      2251012,
+      2380764,
+      2323329
+    ],
+    "Q_reps_ns": [
+      6577338,
+      2836536,
+      2898878,
+      3226692,
+      2880391,
+      2986848,
+      2809306,
+      2707305,
+      2805730,
+      2684431
+    ]
+  },
+  {
+    "seed": 1201,
+    "nodes": 800,
+    "degree": 8,
+    "path": "inputs/s1201_n800_d8.json",
+    "input_sha256": "25ae36e2377a2eb70cee7b4123bb01312a4b7af498cf8dc4f20407d85105189f",
+    "accepted_M": 29095,
+    "accepted_Q": 29095,
+    "accepted_hash_M": "c39c67e1832e9465d1baf61f4755365fb211b70252afccdf68f498e78acb2d5c",
+    "accepted_hash_Q": "c39c67e1832e9465d1baf61f4755365fb211b70252afccdf68f498e78acb2d5c",
+    "descriptor_M": 1937,
+    "descriptor_Q": 1937,
+    "descriptor_hash_M": "4931c0f28ee3a3fb3b20ce20499d01147351154dffb976bdb0cf7de309ba9802",
+    "descriptor_hash_Q": "4931c0f28ee3a3fb3b20ce20499d01147351154dffb976bdb0cf7de309ba9802",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 40360,
+      "edge_transition_attempts": 332135
+    },
+    "Q_stats": {
+      "state_expansions": 91024,
+      "edge_transition_attempts": 510927
+    },
+    "M_components_ns": [
+      2216130,
+      75151724,
+      79798593
+    ],
+    "Q_components_ns": [
+      2616952,
+      78055560,
+      79991367
+    ],
+    "M_reps_ns": [
+      201270840,
+      173797824,
+      179926179,
+      174800043,
+      170719459,
+      165990208,
+      192941301,
+      186031812,
+      177079657,
+      197197414
+    ],
+    "Q_reps_ns": [
+      170507478,
+      163388291,
+      170860598,
+      167437244,
+      162658345,
+      164354084,
+      181417486,
+      173996246,
+      170448930,
+      169711602
+    ]
+  },
+  {
+    "seed": 1201,
+    "nodes": 800,
+    "degree": 32,
+    "path": "inputs/s1201_n800_d32.json",
+    "input_sha256": "f66d1aeb99243f5b769a5a7bc369a9363e86e8daf6d484187ba9f79ce37649bb",
+    "accepted_M": 156028,
+    "accepted_Q": 156028,
+    "accepted_hash_M": "4f27aeda2db65a5ab1f35c8c6cdb8e47a468b17e145a5902152a4f02c2f9aba9",
+    "accepted_hash_Q": "4f27aeda2db65a5ab1f35c8c6cdb8e47a468b17e145a5902152a4f02c2f9aba9",
+    "descriptor_M": 4727,
+    "descriptor_Q": 4727,
+    "descriptor_hash_M": "36d2c827cbc81d354a111b9eb39d940247b995a2d4e5d8f7291d1c5ac39b7ca2",
+    "descriptor_hash_Q": "36d2c827cbc81d354a111b9eb39d940247b995a2d4e5d8f7291d1c5ac39b7ca2",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 188883,
+      "edge_transition_attempts": 6080600
+    },
+    "Q_stats": {
+      "state_expansions": 532621,
+      "edge_transition_attempts": 12124046
+    },
+    "M_components_ns": [
+      15428574,
+      1690815009,
+      520122354
+    ],
+    "Q_components_ns": [
+      11848429,
+      1461944699,
+      486672038
+    ],
+    "M_reps_ns": [
+      2474659722,
+      2313544961,
+      2166894258,
+      2189052496,
+      2142199173,
+      2269046377,
+      2174177852,
+      2462036468,
+      2246812151,
+      2297562126
+    ],
+    "Q_reps_ns": [
+      1975176652,
+      2013736742,
+      1844346153,
+      2063683650,
+      1794255685,
+      1905554381,
+      1968848595,
+      1949985962,
+      2002853374,
+      1986113629
+    ]
+  },
+  {
+    "seed": 1301,
+    "nodes": 200,
+    "degree": 2,
+    "path": "inputs/s1301_n200_d2.json",
+    "input_sha256": "e706d99912554788a41dc4dd1a35a37cc3d0be4bb9cf10ceb49951f961bdd741",
+    "accepted_M": 275,
+    "accepted_Q": 275,
+    "accepted_hash_M": "8581eec946edfe54954f6b86c5dd449f7c631e7d6b603a10e1df45364c404941",
+    "accepted_hash_Q": "8581eec946edfe54954f6b86c5dd449f7c631e7d6b603a10e1df45364c404941",
+    "descriptor_M": 138,
+    "descriptor_Q": 138,
+    "descriptor_hash_M": "8325caddd54d0ffa23ed0505ac6fbe56b5fb070bb25b6b5ca9ff90052703b4ff",
+    "descriptor_hash_Q": "8325caddd54d0ffa23ed0505ac6fbe56b5fb070bb25b6b5ca9ff90052703b4ff",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 446,
+      "edge_transition_attempts": 1255
+    },
+    "Q_stats": {
+      "state_expansions": 1637,
+      "edge_transition_attempts": 3902
+    },
+    "M_components_ns": [
+      151153,
+      430936,
+      1349291
+    ],
+    "Q_components_ns": [
+      104965,
+      776876,
+      1134203
+    ],
+    "M_reps_ns": [
+      2045348,
+      1736482,
+      1754729,
+      1727379,
+      1704685,
+      1845173,
+      1742141,
+      1700899,
+      1726006,
+      1706739
+    ],
+    "Q_reps_ns": [
+      2316338,
+      2195400,
+      2191083,
+      2176051,
+      2548941,
+      2508591,
+      2178885,
+      2182551,
+      2142311,
+      2189171
+    ]
+  },
+  {
+    "seed": 1301,
+    "nodes": 200,
+    "degree": 8,
+    "path": "inputs/s1301_n200_d8.json",
+    "input_sha256": "102abdb95c8a9adada49569e28de606c1a14ee38ccb1f09833d425b2bc31a4eb",
+    "accepted_M": 15356,
+    "accepted_Q": 15356,
+    "accepted_hash_M": "a14e494ee184b680cda84f59f850c5c1add919cc32094331b01a2200760ac2a8",
+    "accepted_hash_Q": "a14e494ee184b680cda84f59f850c5c1add919cc32094331b01a2200760ac2a8",
+    "descriptor_M": 815,
+    "descriptor_Q": 815,
+    "descriptor_hash_M": "9fb650efa8b81e5f99dae02fc8bef39025d9c4fafedb4a886c4b69ea4461cbe0",
+    "descriptor_hash_Q": "9fb650efa8b81e5f99dae02fc8bef39025d9c4fafedb4a886c4b69ea4461cbe0",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 20883,
+      "edge_transition_attempts": 183381
+    },
+    "Q_stats": {
+      "state_expansions": 53716,
+      "edge_transition_attempts": 337084
+    },
+    "M_components_ns": [
+      378048,
+      38897064,
+      39572821
+    ],
+    "Q_components_ns": [
+      592624,
+      40406832,
+      43673402
+    ],
+    "M_reps_ns": [
+      78048232,
+      84874494,
+      80870257,
+      78971955,
+      77626900,
+      78390427,
+      87627116,
+      80818881,
+      77039553,
+      80586998
+    ],
+    "Q_reps_ns": [
+      80626606,
+      84700748,
+      85243008,
+      88764805,
+      84616854,
+      81100595,
+      85843845,
+      87157513,
+      88638448,
+      81999742
+    ]
+  },
+  {
+    "seed": 1301,
+    "nodes": 200,
+    "degree": 32,
+    "path": "inputs/s1301_n200_d32.json",
+    "input_sha256": "1e360debf9d886c72be3bc85f0c0d04efe320897bcf693f4b6d76c23771af1ae",
+    "accepted_M": 39311,
+    "accepted_Q": 39311,
+    "accepted_hash_M": "d1a4bb2c05e03620d7ec247e439a3c59bcf180727299dd589f49d385526ff6ae",
+    "accepted_hash_Q": "d1a4bb2c05e03620d7ec247e439a3c59bcf180727299dd589f49d385526ff6ae",
+    "descriptor_M": 1184,
+    "descriptor_Q": 1184,
+    "descriptor_hash_M": "c7a22f72ce390a0010b7c0fef85dcc5df276dfa8ae759ef52c76ef3faa3b3e42",
+    "descriptor_hash_Q": "c7a22f72ce390a0010b7c0fef85dcc5df276dfa8ae759ef52c76ef3faa3b3e42",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 48072,
+      "edge_transition_attempts": 1575164
+    },
+    "Q_stats": {
+      "state_expansions": 135075,
+      "edge_transition_attempts": 3138160
+    },
+    "M_components_ns": [
+      1629424,
+      285944909,
+      111922584
+    ],
+    "Q_components_ns": [
+      3236425,
+      274660188,
+      105065597
+    ],
+    "M_reps_ns": [
+      503950277,
+      413098968,
+      433337996,
+      402214107,
+      409549440,
+      402251455,
+      439692798,
+      439886524,
+      400627749,
+      409110485
+    ],
+    "Q_reps_ns": [
+      429444766,
+      401277555,
+      372654451,
+      376067216,
+      386976904,
+      413975464,
+      375773372,
+      370854786,
+      383554662,
+      386670699
+    ]
+  },
+  {
+    "seed": 1301,
+    "nodes": 800,
+    "degree": 2,
+    "path": "inputs/s1301_n800_d2.json",
+    "input_sha256": "01bffeaf19a575c8dcf0f9dbb660337c2e71e70f6d6bc3f8a40acc7fc24aec86",
+    "accepted_M": 232,
+    "accepted_Q": 232,
+    "accepted_hash_M": "b6b62d7a5e3f5eff7c45998ffd08debbe956f6d23ecd39eebe8cfd1dbafa3da2",
+    "accepted_hash_Q": "b6b62d7a5e3f5eff7c45998ffd08debbe956f6d23ecd39eebe8cfd1dbafa3da2",
+    "descriptor_M": 122,
+    "descriptor_Q": 122,
+    "descriptor_hash_M": "ceffc7ddf874fafec930910579ca18e849749917e221d9af3d5b1ee81407038a",
+    "descriptor_hash_Q": "ceffc7ddf874fafec930910579ca18e849749917e221d9af3d5b1ee81407038a",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 360,
+      "edge_transition_attempts": 913
+    },
+    "Q_stats": {
+      "state_expansions": 1384,
+      "edge_transition_attempts": 3089
+    },
+    "M_components_ns": [
+      558675,
+      358068,
+      1227000
+    ],
+    "Q_components_ns": [
+      478105,
+      676077,
+      1107334
+    ],
+    "M_reps_ns": [
+      2518856,
+      2295156,
+      2271380,
+      2233285,
+      2365660,
+      2264050,
+      2377348,
+      2229509,
+      2324530,
+      2275947
+    ],
+    "Q_reps_ns": [
+      2685302,
+      2676228,
+      2683969,
+      2664792,
+      2772060,
+      2706353,
+      2737208,
+      2653184,
+      2686885,
+      3015579
+    ]
+  },
+  {
+    "seed": 1301,
+    "nodes": 800,
+    "degree": 8,
+    "path": "inputs/s1301_n800_d8.json",
+    "input_sha256": "91ac67e9335098ee74da1c34d2740330c0c0cae1149f2eb87770711eed657205",
+    "accepted_M": 15297,
+    "accepted_Q": 15297,
+    "accepted_hash_M": "a59982625411cb0121c6a2ee5dc580c79446ea2126bfb27f1d378d5b6d3b26bc",
+    "accepted_hash_Q": "a59982625411cb0121c6a2ee5dc580c79446ea2126bfb27f1d378d5b6d3b26bc",
+    "descriptor_M": 1472,
+    "descriptor_Q": 1472,
+    "descriptor_hash_M": "e7a7dfc0868c98800c2182a3d75345c9ef59a6a3e23001911652da8193a9f1d9",
+    "descriptor_hash_Q": "e7a7dfc0868c98800c2182a3d75345c9ef59a6a3e23001911652da8193a9f1d9",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 22227,
+      "edge_transition_attempts": 182608
+    },
+    "Q_stats": {
+      "state_expansions": 46421,
+      "edge_transition_attempts": 256156
+    },
+    "M_components_ns": [
+      6142412,
+      57060372,
+      45152584
+    ],
+    "Q_components_ns": [
+      2507319,
+      42912509,
+      41945092
+    ],
+    "M_reps_ns": [
+      94321644,
+      93245196,
+      85836185,
+      91835365,
+      100501421,
+      98149201,
+      100542461,
+      92142929,
+      90884122,
+      97920874
+    ],
+    "Q_reps_ns": [
+      88604018,
+      90520566,
+      92310027,
+      87913931,
+      97759496,
+      85180157,
+      87814644,
+      92405026,
+      94459998,
+      83634667
+    ]
+  },
+  {
+    "seed": 1301,
+    "nodes": 800,
+    "degree": 32,
+    "path": "inputs/s1301_n800_d32.json",
+    "input_sha256": "26b974307ecbf4bdb758dfc55762a936ccc3b5978e7fce45192ae6a489f6deab",
+    "accepted_M": 157530,
+    "accepted_Q": 157530,
+    "accepted_hash_M": "1d6ce5bb0387e3bc926879acc8d71b365920a68a1e4f0e0886b754eab9dd9fb7",
+    "accepted_hash_Q": "1d6ce5bb0387e3bc926879acc8d71b365920a68a1e4f0e0886b754eab9dd9fb7",
+    "descriptor_M": 4735,
+    "descriptor_Q": 4735,
+    "descriptor_hash_M": "336d12cafb761da63dc07dd45cfeabbed7196a7fe85c00b49ceaf3ede13b4aff",
+    "descriptor_hash_Q": "336d12cafb761da63dc07dd45cfeabbed7196a7fe85c00b49ceaf3ede13b4aff",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 190414,
+      "edge_transition_attempts": 6130892
+    },
+    "Q_stats": {
+      "state_expansions": 536522,
+      "edge_transition_attempts": 12202788
+    },
+    "M_components_ns": [
+      24933884,
+      1722094813,
+      528601807
+    ],
+    "Q_components_ns": [
+      11290350,
+      1441422536,
+      523028344
+    ],
+    "M_reps_ns": [
+      2243937900,
+      2370536225,
+      2154391230,
+      2381139435,
+      2342895434,
+      2385909144,
+      2259776902,
+      2255451634,
+      2123559305,
+      2145435792
+    ],
+    "Q_reps_ns": [
+      1999646876,
+      2264778157,
+      1953009977,
+      2101284362,
+      1881084450,
+      2060020262,
+      1974766708,
+      2049799284,
+      1877786983,
+      1881982154
+    ]
+  },
+  {
+    "seed": 1409,
+    "nodes": 200,
+    "degree": 2,
+    "path": "inputs/s1409_n200_d2.json",
+    "input_sha256": "84a3c9f5d72ba67c8682c3f22a1ee3fd5b55eac839df6272620eb15532b69d71",
+    "accepted_M": 324,
+    "accepted_Q": 324,
+    "accepted_hash_M": "d8f7e1338fb6580e16279791df2ee79638fb17e4be158e015c4f42f9ae691f1c",
+    "accepted_hash_Q": "d8f7e1338fb6580e16279791df2ee79638fb17e4be158e015c4f42f9ae691f1c",
+    "descriptor_M": 135,
+    "descriptor_Q": 135,
+    "descriptor_hash_M": "d2f30a839734c15a93fc652943cb299b6f039a0834a34585deee7ce9dc514fca",
+    "descriptor_hash_Q": "d2f30a839734c15a93fc652943cb299b6f039a0834a34585deee7ce9dc514fca",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 534,
+      "edge_transition_attempts": 1487
+    },
+    "Q_stats": {
+      "state_expansions": 1898,
+      "edge_transition_attempts": 4436
+    },
+    "M_components_ns": [
+      197271,
+      522021,
+      1487214
+    ],
+    "Q_components_ns": [
+      107719,
+      888140,
+      1232478
+    ],
+    "M_reps_ns": [
+      2044567,
+      1916417,
+      1873814,
+      1865693,
+      1879043,
+      1900284,
+      1894515,
+      1881636,
+      1915506,
+      1900424
+    ],
+    "Q_reps_ns": [
+      2441141,
+      2437977,
+      2439490,
+      2417607,
+      2396947,
+      2398359,
+      2375224,
+      2410146,
+      2413352,
+      2378570
+    ]
+  },
+  {
+    "seed": 1409,
+    "nodes": 200,
+    "degree": 8,
+    "path": "inputs/s1409_n200_d8.json",
+    "input_sha256": "c1dd58a4fe2cc4bd5da64552e5615a55b11ff2577da6a47dd0c4b619347c92c6",
+    "accepted_M": 12832,
+    "accepted_Q": 12832,
+    "accepted_hash_M": "1b29ebeee51367adcb8c9f24cefe1c0916975b88d8ccc7aeb8b18704adb38b12",
+    "accepted_hash_Q": "1b29ebeee51367adcb8c9f24cefe1c0916975b88d8ccc7aeb8b18704adb38b12",
+    "descriptor_M": 738,
+    "descriptor_Q": 738,
+    "descriptor_hash_M": "3419b919bf1701457fef8e50f664ebaf83618d44500b00eb9199bcfd0a1cf820",
+    "descriptor_hash_Q": "3419b919bf1701457fef8e50f664ebaf83618d44500b00eb9199bcfd0a1cf820",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 17448,
+      "edge_transition_attempts": 153032
+    },
+    "Q_stats": {
+      "state_expansions": 43985,
+      "edge_transition_attempts": 273709
+    },
+    "M_components_ns": [
+      333792,
+      32244956,
+      33362466
+    ],
+    "Q_components_ns": [
+      539696,
+      32147823,
+      32159260
+    ],
+    "M_reps_ns": [
+      67432004,
+      62302406,
+      67113364,
+      64981468,
+      61589203,
+      65355139,
+      61412323,
+      67487206,
+      61072951,
+      64375975
+    ],
+    "Q_reps_ns": [
+      66287426,
+      76221933,
+      66627698,
+      72316861,
+      66447521,
+      71699861,
+      90496596,
+      66413902,
+      70465750,
+      65340649
+    ]
+  },
+  {
+    "seed": 1409,
+    "nodes": 200,
+    "degree": 32,
+    "path": "inputs/s1409_n200_d32.json",
+    "input_sha256": "9944bfa691c4a8f72a88c8f9249134b499fb85804e8f3097616789e8a699970b",
+    "accepted_M": 39192,
+    "accepted_Q": 39192,
+    "accepted_hash_M": "8ad202f95beaf8f7089422a9ba32a998aad356926f20c374f31713aaa9bcdfe0",
+    "accepted_hash_Q": "8ad202f95beaf8f7089422a9ba32a998aad356926f20c374f31713aaa9bcdfe0",
+    "descriptor_M": 1192,
+    "descriptor_Q": 1192,
+    "descriptor_hash_M": "08354455b5baf40b08e404d2032c752d5dac05a44a6092d939e9e781c765b2d1",
+    "descriptor_hash_Q": "08354455b5baf40b08e404d2032c752d5dac05a44a6092d939e9e781c765b2d1",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 48075,
+      "edge_transition_attempts": 1574990
+    },
+    "Q_stats": {
+      "state_expansions": 134235,
+      "edge_transition_attempts": 3114110
+    },
+    "M_components_ns": [
+      1569436,
+      266642885,
+      104154848
+    ],
+    "Q_components_ns": [
+      2686794,
+      261832978,
+      97557344
+    ],
+    "M_reps_ns": [
+      392847698,
+      403517329,
+      418869482,
+      436889356,
+      430821538,
+      410959818,
+      442264881,
+      419291210,
+      407393924,
+      414878950
+    ],
+    "Q_reps_ns": [
+      371736685,
+      420523865,
+      378880051,
+      382877498,
+      387441515,
+      392933814,
+      376950296,
+      371127959,
+      399468960,
+      376472475
+    ]
+  },
+  {
+    "seed": 1409,
+    "nodes": 800,
+    "degree": 2,
+    "path": "inputs/s1409_n800_d2.json",
+    "input_sha256": "b75179c03ca01fb02e5c7a3107ffdb2115c41465ecf8f919b7a24e009a2b5488",
+    "accepted_M": 205,
+    "accepted_Q": 205,
+    "accepted_hash_M": "db903c0a347852d6d7edd8e9c1c5b576c454d0f2d9757ac70f062dc283d59a03",
+    "accepted_hash_Q": "db903c0a347852d6d7edd8e9c1c5b576c454d0f2d9757ac70f062dc283d59a03",
+    "descriptor_M": 97,
+    "descriptor_Q": 97,
+    "descriptor_hash_M": "8b6283e6ad044b159e89f821ae6c6ba840e379a7be5f56df1611c7f2e77b57bd",
+    "descriptor_hash_Q": "8b6283e6ad044b159e89f821ae6c6ba840e379a7be5f56df1611c7f2e77b57bd",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 350,
+      "edge_transition_attempts": 903
+    },
+    "Q_stats": {
+      "state_expansions": 1263,
+      "edge_transition_attempts": 2852
+    },
+    "M_components_ns": [
+      559326,
+      326512,
+      1037932
+    ],
+    "Q_components_ns": [
+      461321,
+      643680,
+      908831
+    ],
+    "M_reps_ns": [
+      2191213,
+      2114631,
+      2141520,
+      2125206,
+      2093850,
+      2201048,
+      2127630,
+      2123713,
+      2078787,
+      2139928
+    ],
+    "Q_reps_ns": [
+      2645725,
+      2479790,
+      2579927,
+      2465949,
+      2584324,
+      2491727,
+      2563342,
+      2484006,
+      2576432,
+      2630076
+    ]
+  },
+  {
+    "seed": 1409,
+    "nodes": 800,
+    "degree": 8,
+    "path": "inputs/s1409_n800_d8.json",
+    "input_sha256": "3f08fe536a155d2ad54ba445202c8030bd07eff252ca9bec1269cbe9e8b6c14c",
+    "accepted_M": 35618,
+    "accepted_Q": 35618,
+    "accepted_hash_M": "15a24e87a1b9eb989cc8b5ac1807d208b1f2110fb20f49eba15ef14477be2d6e",
+    "accepted_hash_Q": "15a24e87a1b9eb989cc8b5ac1807d208b1f2110fb20f49eba15ef14477be2d6e",
+    "descriptor_M": 2091,
+    "descriptor_Q": 2091,
+    "descriptor_hash_M": "fe348c16c5927d25172fe7375bd15e96d87ac2a17c3d06c81a57c67b0ced37ee",
+    "descriptor_hash_Q": "fe348c16c5927d25172fe7375bd15e96d87ac2a17c3d06c81a57c67b0ced37ee",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 49762,
+      "edge_transition_attempts": 409417
+    },
+    "Q_stats": {
+      "state_expansions": 116404,
+      "edge_transition_attempts": 664915
+    },
+    "M_components_ns": [
+      2132517,
+      100464129,
+      99868650
+    ],
+    "Q_components_ns": [
+      2852790,
+      103051627,
+      91570154
+    ],
+    "M_reps_ns": [
+      221277709,
+      237302343,
+      225864244,
+      223624178,
+      224837830,
+      260935221,
+      240406966,
+      230749494,
+      244951773,
+      232775133
+    ],
+    "Q_reps_ns": [
+      207695181,
+      251724172,
+      203567509,
+      209133804,
+      248938742,
+      212297222,
+      216975666,
+      219511789,
+      223116549,
+      213307493
+    ]
+  },
+  {
+    "seed": 1409,
+    "nodes": 800,
+    "degree": 32,
+    "path": "inputs/s1409_n800_d32.json",
+    "input_sha256": "2e58ba2572f380f9ea5854ddd5d2e98232851e6d28fb8175d68603300474f884",
+    "accepted_M": 157535,
+    "accepted_Q": 157535,
+    "accepted_hash_M": "a329a4f9140fb19949ac8f0d7cb6859c3b3c199e1cec2be2a00413d98adcd33f",
+    "accepted_hash_Q": "a329a4f9140fb19949ac8f0d7cb6859c3b3c199e1cec2be2a00413d98adcd33f",
+    "descriptor_M": 4739,
+    "descriptor_Q": 4739,
+    "descriptor_hash_M": "581a2c2e9970b6df8f4601c73194b9bbd863dcd3e39a22b8ea45e8b1c1fd1965",
+    "descriptor_hash_Q": "581a2c2e9970b6df8f4601c73194b9bbd863dcd3e39a22b8ea45e8b1c1fd1965",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 190487,
+      "edge_transition_attempts": 6132131
+    },
+    "Q_stats": {
+      "state_expansions": 537080,
+      "edge_transition_attempts": 12218587
+    },
+    "M_components_ns": [
+      16248649,
+      1814930833,
+      609807280
+    ],
+    "Q_components_ns": [
+      12924895,
+      1510994356,
+      511815618
+    ],
+    "M_reps_ns": [
+      2413041371,
+      2522432581,
+      2276900929,
+      2683812395,
+      2426164078,
+      2746795189,
+      2535749049,
+      2236935433,
+      2113701467,
+      2279614703
+    ],
+    "Q_reps_ns": [
+      2092517027,
+      2056722096,
+      2530384896,
+      2226931723,
+      2129983476,
+      2193786031,
+      2063383490,
+      2146620117,
+      1886447140,
+      1988186253
+    ]
+  },
+  {
+    "seed": 1511,
+    "nodes": 200,
+    "degree": 2,
+    "path": "inputs/s1511_n200_d2.json",
+    "input_sha256": "6189d054ca544b66c76361128db0a1a98069ded78ec91f191adeb83a8ae7b692",
+    "accepted_M": 244,
+    "accepted_Q": 244,
+    "accepted_hash_M": "c8eb7bc2d345e1621b2ccdcd29b2a8bba49c3c22531d147409f5666e3e1c8c66",
+    "accepted_hash_Q": "c8eb7bc2d345e1621b2ccdcd29b2a8bba49c3c22531d147409f5666e3e1c8c66",
+    "descriptor_M": 109,
+    "descriptor_Q": 109,
+    "descriptor_hash_M": "db2bb920a7924519367eed8e6d8a8bfec7a025f59cb6ccfaf3e5eb95a8ac6f57",
+    "descriptor_hash_Q": "db2bb920a7924519367eed8e6d8a8bfec7a025f59cb6ccfaf3e5eb95a8ac6f57",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 427,
+      "edge_transition_attempts": 1174
+    },
+    "Q_stats": {
+      "state_expansions": 1469,
+      "edge_transition_attempts": 3462
+    },
+    "M_components_ns": [
+      194858,
+      412990,
+      1060946
+    ],
+    "Q_components_ns": [
+      114579,
+      949301,
+      1070700
+    ],
+    "M_reps_ns": [
+      1893725,
+      3638679,
+      2125838,
+      1673580,
+      1687280,
+      1580132,
+      1573883,
+      1686669,
+      1549046,
+      1718557
+    ],
+    "Q_reps_ns": [
+      2007202,
+      2103774,
+      2267817,
+      2036255,
+      1975235,
+      1972391,
+      2101261,
+      1985890,
+      4343100,
+      2457717
+    ]
+  },
+  {
+    "seed": 1511,
+    "nodes": 200,
+    "degree": 8,
+    "path": "inputs/s1511_n200_d8.json",
+    "input_sha256": "62fc9169bcffe515e0a43e78c11b4cdc99c410b85f0953ecb996c020a70b44a5",
+    "accepted_M": 12599,
+    "accepted_Q": 12599,
+    "accepted_hash_M": "db03efe49f9d85d19a78cda4015c598f4467ef47d95b78a2c06de9eacc55b0dc",
+    "accepted_hash_Q": "db03efe49f9d85d19a78cda4015c598f4467ef47d95b78a2c06de9eacc55b0dc",
+    "descriptor_M": 802,
+    "descriptor_Q": 802,
+    "descriptor_hash_M": "a9f63211decc173f0d5a1c555ce1de0e73c5bf038e2510d73e55e3255a55bd44",
+    "descriptor_hash_Q": "a9f63211decc173f0d5a1c555ce1de0e73c5bf038e2510d73e55e3255a55bd44",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 17015,
+      "edge_transition_attempts": 149610
+    },
+    "Q_stats": {
+      "state_expansions": 42871,
+      "edge_transition_attempts": 266823
+    },
+    "M_components_ns": [
+      436444,
+      34550981,
+      37977397
+    ],
+    "Q_components_ns": [
+      657060,
+      33798189,
+      34165402
+    ],
+    "M_reps_ns": [
+      72409112,
+      69608168,
+      65541597,
+      66799774,
+      77436480,
+      69469835,
+      99686614,
+      59438089,
+      63559731,
+      63211880
+    ],
+    "Q_reps_ns": [
+      69420642,
+      76661807,
+      71251444,
+      76281186,
+      66488354,
+      70449991,
+      67285531,
+      72664008,
+      66753258,
+      69980304
+    ]
+  },
+  {
+    "seed": 1511,
+    "nodes": 200,
+    "degree": 32,
+    "path": "inputs/s1511_n200_d32.json",
+    "input_sha256": "6b3777edeb785ec9b360d6c6973430a2558f7326c9ae410bbc7283b53e88b35f",
+    "accepted_M": 38699,
+    "accepted_Q": 38699,
+    "accepted_hash_M": "229b1f2a7f1c7a11f64f1e6db5fe0fa8866c5987b195d254ef7188a2ba5fcd10",
+    "accepted_hash_Q": "229b1f2a7f1c7a11f64f1e6db5fe0fa8866c5987b195d254ef7188a2ba5fcd10",
+    "descriptor_M": 1190,
+    "descriptor_Q": 1190,
+    "descriptor_hash_M": "1bac1f7037cb31197785a6c4c26454e4a0acd9712489ffe845d9480f3d666569",
+    "descriptor_hash_Q": "1bac1f7037cb31197785a6c4c26454e4a0acd9712489ffe845d9480f3d666569",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 47383,
+      "edge_transition_attempts": 1550279
+    },
+    "Q_stats": {
+      "state_expansions": 132475,
+      "edge_transition_attempts": 3068555
+    },
+    "M_components_ns": [
+      1598168,
+      258509905,
+      103285617
+    ],
+    "Q_components_ns": [
+      2489903,
+      259247842,
+      100769667
+    ],
+    "M_reps_ns": [
+      399762340,
+      386651579,
+      398668466,
+      422342771,
+      416632317,
+      414749089,
+      457516752,
+      414239020,
+      412870541,
+      397296636
+    ],
+    "Q_reps_ns": [
+      395208306,
+      368807966,
+      359674343,
+      361373638,
+      428420367,
+      384668194,
+      374445408,
+      401371122,
+      414350006,
+      385109774
+    ]
+  },
+  {
+    "seed": 1511,
+    "nodes": 800,
+    "degree": 2,
+    "path": "inputs/s1511_n800_d2.json",
+    "input_sha256": "af838ecfa61ce6698b8f5f542c076142eb2119a7d89db1dfc0a51b2fa177262a",
+    "accepted_M": 224,
+    "accepted_Q": 224,
+    "accepted_hash_M": "af105736a069f0e1a6bbd1d74f5fbedec0250deaeee59d1e6c3b816937d7ba9c",
+    "accepted_hash_Q": "af105736a069f0e1a6bbd1d74f5fbedec0250deaeee59d1e6c3b816937d7ba9c",
+    "descriptor_M": 126,
+    "descriptor_Q": 126,
+    "descriptor_hash_M": "c038f8f9e179f298f6971223d9b376d8a3c2e3faf5dc7db6d794772caba29c58",
+    "descriptor_hash_Q": "c038f8f9e179f298f6971223d9b376d8a3c2e3faf5dc7db6d794772caba29c58",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 353,
+      "edge_transition_attempts": 900
+    },
+    "Q_stats": {
+      "state_expansions": 1476,
+      "edge_transition_attempts": 3321
+    },
+    "M_components_ns": [
+      593926,
+      308405,
+      1151089
+    ],
+    "Q_components_ns": [
+      502882,
+      741384,
+      1082687
+    ],
+    "M_reps_ns": [
+      2290750,
+      2527088,
+      2457166,
+      2433160,
+      2771309,
+      2255798,
+      2281577,
+      2487009,
+      2278272,
+      2618383
+    ],
+    "Q_reps_ns": [
+      2796066,
+      6562283,
+      2985135,
+      3257807,
+      3490049,
+      2990793,
+      3053045,
+      2836685,
+      3050641,
+      3267651
+    ]
+  },
+  {
+    "seed": 1511,
+    "nodes": 800,
+    "degree": 8,
+    "path": "inputs/s1511_n800_d8.json",
+    "input_sha256": "9d83b09f9d0d1f48ed1527acdce757464567b310958c4959230a3a61ec3add4a",
+    "accepted_M": 45309,
+    "accepted_Q": 45309,
+    "accepted_hash_M": "feaadcab3ed9d144d555238090dcd454b69c6ba868766df61a03d2782bfc53bd",
+    "accepted_hash_Q": "feaadcab3ed9d144d555238090dcd454b69c6ba868766df61a03d2782bfc53bd",
+    "descriptor_M": 2175,
+    "descriptor_Q": 2175,
+    "descriptor_hash_M": "2cd030158a0a67be53346e8b7b1d37a09b27ff893b05021433548461d2634fe3",
+    "descriptor_hash_Q": "2cd030158a0a67be53346e8b7b1d37a09b27ff893b05021433548461d2634fe3",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 61319,
+      "edge_transition_attempts": 502790
+    },
+    "Q_stats": {
+      "state_expansions": 152756,
+      "edge_transition_attempts": 882906
+    },
+    "M_components_ns": [
+      1854707,
+      136060876,
+      129033106
+    ],
+    "Q_components_ns": [
+      3055017,
+      140147746,
+      151065345
+    ],
+    "M_reps_ns": [
+      322314991,
+      276383500,
+      286107647,
+      282511803,
+      323799061,
+      288446528,
+      288456123,
+      323679174,
+      291173863,
+      276574311
+    ],
+    "Q_reps_ns": [
+      270360874,
+      265772403,
+      279819329,
+      267592729,
+      273080026,
+      270337840,
+      274059451,
+      263563415,
+      268218443,
+      262029160
+    ]
+  },
+  {
+    "seed": 1511,
+    "nodes": 800,
+    "degree": 32,
+    "path": "inputs/s1511_n800_d32.json",
+    "input_sha256": "e6d4952c0437f555c2b42789d696cfc02ae964f5087647914db654386cfa8df1",
+    "accepted_M": 152420,
+    "accepted_Q": 152420,
+    "accepted_hash_M": "b37ae4e8124000edf68a14df3c896a8a0bd47d7562d40d8e5894217b22d23603",
+    "accepted_hash_Q": "b37ae4e8124000edf68a14df3c896a8a0bd47d7562d40d8e5894217b22d23603",
+    "descriptor_M": 4752,
+    "descriptor_Q": 4752,
+    "descriptor_hash_M": "768bf76b0ba44b561ddeb0f303c1f7743b9c9bbb992b83f170ad1a3accf9664e",
+    "descriptor_hash_Q": "768bf76b0ba44b561ddeb0f303c1f7743b9c9bbb992b83f170ad1a3accf9664e",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 184506,
+      "edge_transition_attempts": 5938994
+    },
+    "Q_stats": {
+      "state_expansions": 522756,
+      "edge_transition_attempts": 11920703
+    },
+    "M_components_ns": [
+      17391200,
+      1579311747,
+      533928084
+    ],
+    "Q_components_ns": [
+      12135577,
+      1347168110,
+      478542898
+    ],
+    "M_reps_ns": [
+      2194612747,
+      2226577943,
+      2130320722,
+      2302601082,
+      2124103875,
+      2063162695,
+      2159184154,
+      2065993601,
+      2055884268,
+      2139164942
+    ],
+    "Q_reps_ns": [
+      1831890911,
+      2008198518,
+      1926749012,
+      2055185637,
+      2018685974,
+      1983649487,
+      1981794577,
+      1878663215,
+      1858697653,
+      1913761815
+    ]
+  },
+  {
+    "seed": 1601,
+    "nodes": 200,
+    "degree": 2,
+    "path": "inputs/s1601_n200_d2.json",
+    "input_sha256": "2ac859a628371dd48cedc192ea76fdbc7f275d139bf25fdbdc27d0c78dccf8a3",
+    "accepted_M": 224,
+    "accepted_Q": 224,
+    "accepted_hash_M": "e8afe22e545ba9418bcfa594af4046bfa385e24c6fad45ef388d67164b80d34c",
+    "accepted_hash_Q": "e8afe22e545ba9418bcfa594af4046bfa385e24c6fad45ef388d67164b80d34c",
+    "descriptor_M": 108,
+    "descriptor_Q": 108,
+    "descriptor_hash_M": "f334a121024f821398e62a1683e95eadd6d4057cb69edbb4f666c3c1e347caaf",
+    "descriptor_hash_Q": "f334a121024f821398e62a1683e95eadd6d4057cb69edbb4f666c3c1e347caaf",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 352,
+      "edge_transition_attempts": 975
+    },
+    "Q_stats": {
+      "state_expansions": 1363,
+      "edge_transition_attempts": 3270
+    },
+    "M_components_ns": [
+      148098,
+      320231,
+      1003397
+    ],
+    "Q_components_ns": [
+      110753,
+      656267,
+      947966
+    ],
+    "M_reps_ns": [
+      1509263,
+      1505488,
+      1488392,
+      1684651,
+      1596561,
+      1592666,
+      1487390,
+      1571725,
+      1567248,
+      1485477
+    ],
+    "Q_reps_ns": [
+      1862894,
+      1886028,
+      1898386,
+      1874491,
+      2065693,
+      1883324,
+      1902052,
+      1985174,
+      1884135,
+      1895712
+    ]
+  },
+  {
+    "seed": 1601,
+    "nodes": 200,
+    "degree": 8,
+    "path": "inputs/s1601_n200_d8.json",
+    "input_sha256": "017b000bc35903fce7a518770efc8d71adf4b1e97732b0918f4eb6eaa8d12a98",
+    "accepted_M": 15501,
+    "accepted_Q": 15501,
+    "accepted_hash_M": "16ff2f16b7306be03b591b0a40d12290890d96d39c32228780b2a5ed5881fe4e",
+    "accepted_hash_Q": "16ff2f16b7306be03b591b0a40d12290890d96d39c32228780b2a5ed5881fe4e",
+    "descriptor_M": 739,
+    "descriptor_Q": 739,
+    "descriptor_hash_M": "0c44ab8b7f025cec19accea74da0ef3052c18abdf04b0c671f0f367176dae012",
+    "descriptor_hash_Q": "0c44ab8b7f025cec19accea74da0ef3052c18abdf04b0c671f0f367176dae012",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 20315,
+      "edge_transition_attempts": 178193
+    },
+    "Q_stats": {
+      "state_expansions": 51128,
+      "edge_transition_attempts": 312805
+    },
+    "M_components_ns": [
+      410785,
+      36262151,
+      39033422
+    ],
+    "Q_components_ns": [
+      568328,
+      37291446,
+      37905721
+    ],
+    "M_reps_ns": [
+      89152051,
+      78813884,
+      79695522,
+      82025584,
+      89568975,
+      87154559,
+      86497331,
+      73605502,
+      78412923,
+      81208681
+    ],
+    "Q_reps_ns": [
+      79911911,
+      89492292,
+      86529347,
+      79859374,
+      80228046,
+      82332947,
+      110895286,
+      86782440,
+      82487955,
+      76510720
+    ]
+  },
+  {
+    "seed": 1601,
+    "nodes": 200,
+    "degree": 32,
+    "path": "inputs/s1601_n200_d32.json",
+    "input_sha256": "e50dc7c7ba71383a42efd89ad3fd3ef27c725eb00f83a2a4e8e8f52e27cbe4e0",
+    "accepted_M": 39360,
+    "accepted_Q": 39360,
+    "accepted_hash_M": "cdd3f18afe19c78c71bb551aa5333792f4bb9656e5eb4267babeef916aa87a8c",
+    "accepted_hash_Q": "cdd3f18afe19c78c71bb551aa5333792f4bb9656e5eb4267babeef916aa87a8c",
+    "descriptor_M": 1187,
+    "descriptor_Q": 1187,
+    "descriptor_hash_M": "4d426a2931b9f871dccd060c75d1013d4ed72498ba24c839b30318a4b96ad819",
+    "descriptor_hash_Q": "4d426a2931b9f871dccd060c75d1013d4ed72498ba24c839b30318a4b96ad819",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 48304,
+      "edge_transition_attempts": 1582670
+    },
+    "Q_stats": {
+      "state_expansions": 135082,
+      "edge_transition_attempts": 3136384
+    },
+    "M_components_ns": [
+      1978033,
+      265153080,
+      106398668
+    ],
+    "Q_components_ns": [
+      3533955,
+      298072997,
+      106454955
+    ],
+    "M_reps_ns": [
+      413513047,
+      400184706,
+      464838303,
+      428824452,
+      452900857,
+      423233006,
+      454326582,
+      459275871,
+      457045676,
+      498779218
+    ],
+    "Q_reps_ns": [
+      388537919,
+      386291591,
+      385867627,
+      391157050,
+      462964899,
+      409597304,
+      394475784,
+      436210224,
+      388579237,
+      451886751
+    ]
+  },
+  {
+    "seed": 1601,
+    "nodes": 800,
+    "degree": 2,
+    "path": "inputs/s1601_n800_d2.json",
+    "input_sha256": "5b8f8504a93421f031cd0ec426167685c0ba0a9b769831b3abacdf0ee87974c1",
+    "accepted_M": 224,
+    "accepted_Q": 224,
+    "accepted_hash_M": "98be4ca4fd4db31253c6067ab5c3e1c11c446c350c5a2c49e5d834db85b567d2",
+    "accepted_hash_Q": "98be4ca4fd4db31253c6067ab5c3e1c11c446c350c5a2c49e5d834db85b567d2",
+    "descriptor_M": 119,
+    "descriptor_Q": 119,
+    "descriptor_hash_M": "c22c60b0695bf588af76617b905da226644a4f99822760565b014181e8a60972",
+    "descriptor_hash_Q": "c22c60b0695bf588af76617b905da226644a4f99822760565b014181e8a60972",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 355,
+      "edge_transition_attempts": 904
+    },
+    "Q_stats": {
+      "state_expansions": 1376,
+      "edge_transition_attempts": 3059
+    },
+    "M_components_ns": [
+      583741,
+      305611,
+      1180362
+    ],
+    "Q_components_ns": [
+      474761,
+      696738,
+      1078411
+    ],
+    "M_reps_ns": [
+      2319622,
+      2377667,
+      2385079,
+      2282277,
+      4493409,
+      2225934,
+      2287385,
+      2288997,
+      2314264,
+      2204983
+    ],
+    "Q_reps_ns": [
+      2697750,
+      6472178,
+      2854772,
+      3021337,
+      2736017,
+      2660375,
+      2718270,
+      2709697,
+      2640416,
+      2669628
+    ]
+  },
+  {
+    "seed": 1601,
+    "nodes": 800,
+    "degree": 8,
+    "path": "inputs/s1601_n800_d8.json",
+    "input_sha256": "4e745c9285e278017873d152431f2d5c29683a8c8535e86c2b9aa7691c2a7812",
+    "accepted_M": 25125,
+    "accepted_Q": 25125,
+    "accepted_hash_M": "e96d6aa76ff3b91c961441390943caf259ea162cf009eaad31616e2389900c54",
+    "accepted_hash_Q": "e96d6aa76ff3b91c961441390943caf259ea162cf009eaad31616e2389900c54",
+    "descriptor_M": 1962,
+    "descriptor_Q": 1962,
+    "descriptor_hash_M": "99a1ac435c7e56028ea531ea5bc70a253f1ced74358994243481b7c3fe4ed2ef",
+    "descriptor_hash_Q": "99a1ac435c7e56028ea531ea5bc70a253f1ced74358994243481b7c3fe4ed2ef",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 36733,
+      "edge_transition_attempts": 301732
+    },
+    "Q_stats": {
+      "state_expansions": 77264,
+      "edge_transition_attempts": 429015
+    },
+    "M_components_ns": [
+      2222298,
+      69571815,
+      72799997
+    ],
+    "Q_components_ns": [
+      2651261,
+      68910450,
+      70863420
+    ],
+    "M_reps_ns": [
+      160236678,
+      185020288,
+      166604276,
+      169588724,
+      160371430,
+      158446371,
+      162095864,
+      171583397,
+      173349801,
+      179257827
+    ],
+    "Q_reps_ns": [
+      149496845,
+      184074999,
+      153503895,
+      193193804,
+      149003173,
+      145687506,
+      150271501,
+      151159855,
+      175388193,
+      203969945
+    ]
+  },
+  {
+    "seed": 1601,
+    "nodes": 800,
+    "degree": 32,
+    "path": "inputs/s1601_n800_d32.json",
+    "input_sha256": "ffd0815fa43f9748cc474baff176fe9723bf56ccddd03eea27b241d96b92fbbd",
+    "accepted_M": 156567,
+    "accepted_Q": 156567,
+    "accepted_hash_M": "bf1e59c6f75b495f46ac1b668f0430b51fe903c94171920399d4cca90099560d",
+    "accepted_hash_Q": "bf1e59c6f75b495f46ac1b668f0430b51fe903c94171920399d4cca90099560d",
+    "descriptor_M": 4733,
+    "descriptor_Q": 4733,
+    "descriptor_hash_M": "ce359176d0b1800f51bc667f87dae3fc2cd837cead25f027421879bef225a4ea",
+    "descriptor_hash_Q": "ce359176d0b1800f51bc667f87dae3fc2cd837cead25f027421879bef225a4ea",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 189450,
+      "edge_transition_attempts": 6098239
+    },
+    "Q_stats": {
+      "state_expansions": 533927,
+      "edge_transition_attempts": 12146897
+    },
+    "M_components_ns": [
+      16872154,
+      2115048812,
+      620886475
+    ],
+    "Q_components_ns": [
+      13956073,
+      1515058025,
+      463441562
+    ],
+    "M_reps_ns": [
+      2149553413,
+      2193746336,
+      2121832950,
+      2150403500,
+      2445341076,
+      2289695701,
+      2240956249,
+      2156065533,
+      2058535845,
+      2143061145
+    ],
+    "Q_reps_ns": [
+      1900156407,
+      2077738353,
+      1902588277,
+      1925113263,
+      2052791569,
+      2007401040,
+      1929503219,
+      2076651468,
+      1817211778,
+      2004459741
+    ]
+  },
+  {
+    "seed": 1709,
+    "nodes": 200,
+    "degree": 2,
+    "path": "inputs/s1709_n200_d2.json",
+    "input_sha256": "9f2b2acf477763eb8aafe7300fc44cca8be81e819e50b7a15a89ef8143724323",
+    "accepted_M": 226,
+    "accepted_Q": 226,
+    "accepted_hash_M": "559d81375aa6101d528de32913140bdc1765af7687bef9c62e3fe48e34e50668",
+    "accepted_hash_Q": "559d81375aa6101d528de32913140bdc1765af7687bef9c62e3fe48e34e50668",
+    "descriptor_M": 104,
+    "descriptor_Q": 104,
+    "descriptor_hash_M": "6b75a63f047106519e43843dc79ccd36264ebf67e21a8ec8bfe4390cf67e1fb9",
+    "descriptor_hash_Q": "6b75a63f047106519e43843dc79ccd36264ebf67e21a8ec8bfe4390cf67e1fb9",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 367,
+      "edge_transition_attempts": 1019
+    },
+    "Q_stats": {
+      "state_expansions": 1369,
+      "edge_transition_attempts": 3247
+    },
+    "M_components_ns": [
+      175058,
+      373972,
+      980998
+    ],
+    "Q_components_ns": [
+      109993,
+      653664,
+      912216
+    ],
+    "M_reps_ns": [
+      1557359,
+      1459304,
+      1450922,
+      1479433,
+      1466034,
+      1483400,
+      1468858,
+      1474556,
+      1484681,
+      1485733
+    ],
+    "Q_reps_ns": [
+      1849189,
+      1903489,
+      1870751,
+      1845784,
+      1833436,
+      1881567,
+      1836701,
+      1860426,
+      1875689,
+      1838984
+    ]
+  },
+  {
+    "seed": 1709,
+    "nodes": 200,
+    "degree": 8,
+    "path": "inputs/s1709_n200_d8.json",
+    "input_sha256": "b0947444e6493d4518e814ef31f4957a3e06560da19d453e5e844ee0f92e202a",
+    "accepted_M": 13932,
+    "accepted_Q": 13932,
+    "accepted_hash_M": "30391a0266b9860f3714c0121a12826be26947e48c38fb921b4a33096e708c0c",
+    "accepted_hash_Q": "30391a0266b9860f3714c0121a12826be26947e48c38fb921b4a33096e708c0c",
+    "descriptor_M": 772,
+    "descriptor_Q": 772,
+    "descriptor_hash_M": "4e836119b10b7c6589ebceb7f05da2dc9bce99d56f6c4a740294a600ca4f9b4a",
+    "descriptor_hash_Q": "4e836119b10b7c6589ebceb7f05da2dc9bce99d56f6c4a740294a600ca4f9b4a",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 19452,
+      "edge_transition_attempts": 169743
+    },
+    "Q_stats": {
+      "state_expansions": 51117,
+      "edge_transition_attempts": 324715
+    },
+    "M_components_ns": [
+      378328,
+      34938835,
+      34699612
+    ],
+    "Q_components_ns": [
+      577913,
+      38209202,
+      37835500
+    ],
+    "M_reps_ns": [
+      79771131,
+      68439568,
+      71570649,
+      77376777,
+      69241781,
+      73050373,
+      72873982,
+      75304409,
+      72497807,
+      73719601
+    ],
+    "Q_reps_ns": [
+      78707051,
+      85062871,
+      73739359,
+      79834245,
+      85858236,
+      76133072,
+      74190425,
+      74865260,
+      74195332,
+      74585619
+    ]
+  },
+  {
+    "seed": 1709,
+    "nodes": 200,
+    "degree": 32,
+    "path": "inputs/s1709_n200_d32.json",
+    "input_sha256": "41ed5965ca1a8375e06efd2c77f1421529f4a19d3f1b89cc5b45417d1e7308ea",
+    "accepted_M": 39800,
+    "accepted_Q": 39800,
+    "accepted_hash_M": "3939816bc3348a1d659bfa38f5753972c30d4105962aa8d34e82a265a310bbd4",
+    "accepted_hash_Q": "3939816bc3348a1d659bfa38f5753972c30d4105962aa8d34e82a265a310bbd4",
+    "descriptor_M": 1195,
+    "descriptor_Q": 1195,
+    "descriptor_hash_M": "160f5249efa49ba6300aa3d2f18857a074f85aff6abffac3a07caf8c881b8993",
+    "descriptor_hash_Q": "160f5249efa49ba6300aa3d2f18857a074f85aff6abffac3a07caf8c881b8993",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 48707,
+      "edge_transition_attempts": 1593728
+    },
+    "Q_stats": {
+      "state_expansions": 136787,
+      "edge_transition_attempts": 3173448
+    },
+    "M_components_ns": [
+      1575114,
+      268449284,
+      107412877
+    ],
+    "Q_components_ns": [
+      2576973,
+      270541663,
+      129559763
+    ],
+    "M_reps_ns": [
+      435070245,
+      406617053,
+      438573045,
+      411653645,
+      438411716,
+      439570560,
+      468218007,
+      436192089,
+      467470658,
+      538470436
+    ],
+    "Q_reps_ns": [
+      385423693,
+      383156367,
+      386834756,
+      387532626,
+      438842781,
+      426755332,
+      414862588,
+      459508422,
+      403016622,
+      390754777
+    ]
+  },
+  {
+    "seed": 1709,
+    "nodes": 800,
+    "degree": 2,
+    "path": "inputs/s1709_n800_d2.json",
+    "input_sha256": "d211f3bfca57ee05fe612d657f9a5bf29defaa3b508da0043f3b4c252e0bd50c",
+    "accepted_M": 229,
+    "accepted_Q": 229,
+    "accepted_hash_M": "32ec161a52c745b3e60edf653394add3338c393b76c3cb966071d1d832b1598b",
+    "accepted_hash_Q": "32ec161a52c745b3e60edf653394add3338c393b76c3cb966071d1d832b1598b",
+    "descriptor_M": 102,
+    "descriptor_Q": 102,
+    "descriptor_hash_M": "1f6870a4084701cf4a09244f091aec130cbe571cf1ad456d56be489bba83820d",
+    "descriptor_hash_Q": "1f6870a4084701cf4a09244f091aec130cbe571cf1ad456d56be489bba83820d",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 375,
+      "edge_transition_attempts": 914
+    },
+    "Q_stats": {
+      "state_expansions": 1362,
+      "edge_transition_attempts": 2934
+    },
+    "M_components_ns": [
+      589249,
+      323788,
+      1066534
+    ],
+    "Q_components_ns": [
+      469743,
+      652954,
+      1038082
+    ],
+    "M_reps_ns": [
+      2480410,
+      2229830,
+      2161860,
+      2228669,
+      2303890,
+      2135311,
+      2128121,
+      2156262,
+      2136423,
+      2158656
+    ],
+    "Q_reps_ns": [
+      2906489,
+      2696429,
+      2531506,
+      6585829,
+      2708857,
+      2664302,
+      2502894,
+      2627298,
+      2542382,
+      2545587
+    ]
+  },
+  {
+    "seed": 1709,
+    "nodes": 800,
+    "degree": 8,
+    "path": "inputs/s1709_n800_d8.json",
+    "input_sha256": "5a330ee187978ceaca2d903b305f401b7f08288ac187dad72483e6913c4fcf0b",
+    "accepted_M": 11652,
+    "accepted_Q": 11652,
+    "accepted_hash_M": "a671e50749f6da638f36693f889b007f572636195c96291d6031d811df5c5420",
+    "accepted_hash_Q": "a671e50749f6da638f36693f889b007f572636195c96291d6031d811df5c5420",
+    "descriptor_M": 1442,
+    "descriptor_Q": 1442,
+    "descriptor_hash_M": "b9b679743a5f6ca2261aab36081f57917b10650840650c3d9e2dde17c2352908",
+    "descriptor_hash_Q": "b9b679743a5f6ca2261aab36081f57917b10650840650c3d9e2dde17c2352908",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 17683,
+      "edge_transition_attempts": 145790
+    },
+    "Q_stats": {
+      "state_expansions": 36551,
+      "edge_transition_attempts": 205388
+    },
+    "M_components_ns": [
+      2198945,
+      28390477,
+      37798890
+    ],
+    "Q_components_ns": [
+      2500410,
+      36128937,
+      35270410
+    ],
+    "M_reps_ns": [
+      77125766,
+      77542331,
+      79444819,
+      73199552,
+      78563408,
+      74936916,
+      74081033,
+      81144528,
+      86246576,
+      87625802
+    ],
+    "Q_reps_ns": [
+      67297923,
+      68318169,
+      70541701,
+      67893472,
+      70633235,
+      66389684,
+      66739559,
+      66914167,
+      70504265,
+      113575316
+    ]
+  },
+  {
+    "seed": 1709,
+    "nodes": 800,
+    "degree": 32,
+    "path": "inputs/s1709_n800_d32.json",
+    "input_sha256": "832286487f4cbb76e204079d529a2174ed97499fbd78439d105f07258c08b0d3",
+    "accepted_M": 157400,
+    "accepted_Q": 157400,
+    "accepted_hash_M": "9404f91517876987fc5ac7d2a871e398d19f7eac8531dc922f7b2aac53d1ef74",
+    "accepted_hash_Q": "9404f91517876987fc5ac7d2a871e398d19f7eac8531dc922f7b2aac53d1ef74",
+    "descriptor_M": 4741,
+    "descriptor_Q": 4741,
+    "descriptor_hash_M": "3684e0a0dfafca79740ba321a4fd79b968a838ff84a3c008eedb56d10557e3c4",
+    "descriptor_hash_Q": "3684e0a0dfafca79740ba321a4fd79b968a838ff84a3c008eedb56d10557e3c4",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 190167,
+      "edge_transition_attempts": 6123764
+    },
+    "Q_stats": {
+      "state_expansions": 535397,
+      "edge_transition_attempts": 12172770
+    },
+    "M_components_ns": [
+      8837201,
+      1744798043,
+      623305788
+    ],
+    "Q_components_ns": [
+      13220843,
+      1557333862,
+      511726156
+    ],
+    "M_reps_ns": [
+      2148399365,
+      2250110635,
+      2272041190,
+      2232738599,
+      2239986207,
+      2834480048,
+      2607487430,
+      2223516165,
+      2211202307,
+      2252709976
+    ],
+    "Q_reps_ns": [
+      1827746489,
+      1932006893,
+      1901723619,
+      2026457779,
+      1908590883,
+      2106645822,
+      2021635178,
+      2047902113,
+      1834194933,
+      1903172972
+    ]
+  },
+  {
+    "seed": 1801,
+    "nodes": 200,
+    "degree": 2,
+    "path": "inputs/s1801_n200_d2.json",
+    "input_sha256": "30df5899ea8979d7716732a1227f08a4a8fd8ad8723455a16aac72c3e700299e",
+    "accepted_M": 288,
+    "accepted_Q": 288,
+    "accepted_hash_M": "81fdc3ae424a5e878e47dcc423aaa402198d009d7c7057e8e3bb5aae10788f4e",
+    "accepted_hash_Q": "81fdc3ae424a5e878e47dcc423aaa402198d009d7c7057e8e3bb5aae10788f4e",
+    "descriptor_M": 133,
+    "descriptor_Q": 133,
+    "descriptor_hash_M": "c78eb4b66972a04623b961c526a376c4575b443521d2945e016be1bfc181a412",
+    "descriptor_hash_Q": "c78eb4b66972a04623b961c526a376c4575b443521d2945e016be1bfc181a412",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 441,
+      "edge_transition_attempts": 1228
+    },
+    "Q_stats": {
+      "state_expansions": 1658,
+      "edge_transition_attempts": 3908
+    },
+    "M_components_ns": [
+      173606,
+      437946,
+      1363582
+    ],
+    "Q_components_ns": [
+      122581,
+      756236,
+      1120152
+    ],
+    "M_reps_ns": [
+      1820036,
+      1848237,
+      1752655,
+      1775560,
+      1898622,
+      1977337,
+      1930067,
+      1834216,
+      1907985,
+      1777853
+    ],
+    "Q_reps_ns": [
+      2213396,
+      2561139,
+      2211923,
+      2299212,
+      2321835,
+      2203121,
+      2287425,
+      2330588,
+      2241737,
+      2291962
+    ]
+  },
+  {
+    "seed": 1801,
+    "nodes": 200,
+    "degree": 8,
+    "path": "inputs/s1801_n200_d8.json",
+    "input_sha256": "110c07b7a0ce1f09ec96bc29e76146e0f45592e449de9f50b08de43ded49e216",
+    "accepted_M": 13370,
+    "accepted_Q": 13370,
+    "accepted_hash_M": "4639a3b6dc6f4d91d3fc5708760fb85c433ec7a7a080af77b4b9cc2a6902b10b",
+    "accepted_hash_Q": "4639a3b6dc6f4d91d3fc5708760fb85c433ec7a7a080af77b4b9cc2a6902b10b",
+    "descriptor_M": 711,
+    "descriptor_Q": 711,
+    "descriptor_hash_M": "8b76a1c1d078fa069a6ba110ddfa0dd59c1d4ee2fe6853dd722da0dd30a5d8ab",
+    "descriptor_hash_Q": "8b76a1c1d078fa069a6ba110ddfa0dd59c1d4ee2fe6853dd722da0dd30a5d8ab",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 18176,
+      "edge_transition_attempts": 159154
+    },
+    "Q_stats": {
+      "state_expansions": 45391,
+      "edge_transition_attempts": 280392
+    },
+    "M_components_ns": [
+      345710,
+      32748567,
+      37876563
+    ],
+    "Q_components_ns": [
+      625924,
+      36579669,
+      36455306
+    ],
+    "M_reps_ns": [
+      76186153,
+      74722854,
+      76703207,
+      74618271,
+      68970477,
+      73133901,
+      65885976,
+      70457372,
+      70391635,
+      74964662
+    ],
+    "Q_reps_ns": [
+      70205841,
+      69774715,
+      68439504,
+      69517045,
+      68421568,
+      68351815,
+      77070750,
+      69775756,
+      75755889,
+      73733065
+    ]
+  },
+  {
+    "seed": 1801,
+    "nodes": 200,
+    "degree": 32,
+    "path": "inputs/s1801_n200_d32.json",
+    "input_sha256": "5c4d3e6eb960db3e926c3ae574bbf35498f966041c4adf3a1449bd0b4dd6110e",
+    "accepted_M": 39327,
+    "accepted_Q": 39327,
+    "accepted_hash_M": "81bcbd5cb499d3f2bd4c13e106466e9ac3af60c7bf8002dbd77048533f27f7af",
+    "accepted_hash_Q": "81bcbd5cb499d3f2bd4c13e106466e9ac3af60c7bf8002dbd77048533f27f7af",
+    "descriptor_M": 1187,
+    "descriptor_Q": 1187,
+    "descriptor_hash_M": "b01c638df33b46d6fb02270afdea2ed80275e697ce84bb3ff8cfcc307d41fd57",
+    "descriptor_hash_Q": "b01c638df33b46d6fb02270afdea2ed80275e697ce84bb3ff8cfcc307d41fd57",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 48263,
+      "edge_transition_attempts": 1582682
+    },
+    "Q_stats": {
+      "state_expansions": 134438,
+      "edge_transition_attempts": 3119288
+    },
+    "M_components_ns": [
+      1877120,
+      275271942,
+      123087030
+    ],
+    "Q_components_ns": [
+      3143077,
+      294655140,
+      111219604
+    ],
+    "M_reps_ns": [
+      413180741,
+      464207527,
+      503647110,
+      435090622,
+      421681590,
+      452834125,
+      451137011,
+      422258532,
+      437828906,
+      425807060
+    ],
+    "Q_reps_ns": [
+      382488947,
+      404666036,
+      402936494,
+      405246357,
+      433231679,
+      381079349,
+      411712325,
+      401734687,
+      445607344,
+      423685314
+    ]
+  },
+  {
+    "seed": 1801,
+    "nodes": 800,
+    "degree": 2,
+    "path": "inputs/s1801_n800_d2.json",
+    "input_sha256": "d3d14f9958021072bc2b622c9c44c33151f231b904fd77c5924d773e127964f9",
+    "accepted_M": 186,
+    "accepted_Q": 186,
+    "accepted_hash_M": "ba0fa092a8303c9824c696f6e0d048a5e8555c193232be55f588c5bbc12ec9cc",
+    "accepted_hash_Q": "ba0fa092a8303c9824c696f6e0d048a5e8555c193232be55f588c5bbc12ec9cc",
+    "descriptor_M": 103,
+    "descriptor_Q": 103,
+    "descriptor_hash_M": "2b671073a8d819a124aa28d23cb2aae17f556196576af7233fbdcd46708f48be",
+    "descriptor_hash_Q": "2b671073a8d819a124aa28d23cb2aae17f556196576af7233fbdcd46708f48be",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 309,
+      "edge_transition_attempts": 788
+    },
+    "Q_stats": {
+      "state_expansions": 1180,
+      "edge_transition_attempts": 2686
+    },
+    "M_components_ns": [
+      577873,
+      293253,
+      974238
+    ],
+    "Q_components_ns": [
+      526828,
+      680634,
+      947428
+    ],
+    "M_reps_ns": [
+      2346072,
+      2102052,
+      2115071,
+      2360283,
+      2111205,
+      2234557,
+      4117586,
+      2031447,
+      2041212,
+      2025730
+    ],
+    "Q_reps_ns": [
+      2366462,
+      2420612,
+      2411528,
+      2529893,
+      2805019,
+      2787894,
+      2494852,
+      2333493,
+      2290960,
+      2345120
+    ]
+  },
+  {
+    "seed": 1801,
+    "nodes": 800,
+    "degree": 8,
+    "path": "inputs/s1801_n800_d8.json",
+    "input_sha256": "c65dfbe1d552547d9aea2b4c0285a4edf9aad5907e2c8040de120a53d532aa94",
+    "accepted_M": 19465,
+    "accepted_Q": 19465,
+    "accepted_hash_M": "370a1cb40922ca9850b6296fbe17abddbfdd9fb79db959896e60021f1dd48172",
+    "accepted_hash_Q": "370a1cb40922ca9850b6296fbe17abddbfdd9fb79db959896e60021f1dd48172",
+    "descriptor_M": 1825,
+    "descriptor_Q": 1825,
+    "descriptor_hash_M": "e2bcb13bc11ec9f7466168ced93fda7bb2b1032cbef1a2493a0735ff8403b795",
+    "descriptor_hash_Q": "e2bcb13bc11ec9f7466168ced93fda7bb2b1032cbef1a2493a0735ff8403b795",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 28008,
+      "edge_transition_attempts": 230615
+    },
+    "Q_stats": {
+      "state_expansions": 61045,
+      "edge_transition_attempts": 343063
+    },
+    "M_components_ns": [
+      2226937,
+      57860149,
+      56045099
+    ],
+    "Q_components_ns": [
+      2883916,
+      53064152,
+      61772692
+    ],
+    "M_reps_ns": [
+      119765916,
+      124580191,
+      124227680,
+      120172466,
+      121202246,
+      127223501,
+      126089657,
+      122090816,
+      121654704,
+      118080389
+    ],
+    "Q_reps_ns": [
+      114286732,
+      118319332,
+      119776783,
+      109310208,
+      167545650,
+      122164325,
+      111203402,
+      119305157,
+      118437515,
+      108643144
+    ]
+  },
+  {
+    "seed": 1801,
+    "nodes": 800,
+    "degree": 32,
+    "path": "inputs/s1801_n800_d32.json",
+    "input_sha256": "fc54f72fbc5811932b6ef0541e7fb0f3b40e1332c2a4047f908ee90621be9d8c",
+    "accepted_M": 156161,
+    "accepted_Q": 156161,
+    "accepted_hash_M": "9309f67d824b0fe5681e6f8872251ac492d31f2224fcf4069ab2c1be7faff7a9",
+    "accepted_hash_Q": "9309f67d824b0fe5681e6f8872251ac492d31f2224fcf4069ab2c1be7faff7a9",
+    "descriptor_M": 4742,
+    "descriptor_Q": 4742,
+    "descriptor_hash_M": "bd06e130d4d831d03ae561946067441a4978c16db512b41f279cf74012658dee",
+    "descriptor_hash_Q": "bd06e130d4d831d03ae561946067441a4978c16db512b41f279cf74012658dee",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 188904,
+      "edge_transition_attempts": 6082357
+    },
+    "Q_stats": {
+      "state_expansions": 533871,
+      "edge_transition_attempts": 12161509
+    },
+    "M_components_ns": [
+      15749670,
+      1671493153,
+      569904080
+    ],
+    "Q_components_ns": [
+      12735211,
+      1408098691,
+      503961271
+    ],
+    "M_reps_ns": [
+      2239481632,
+      2517521081,
+      2366950417,
+      2413271837,
+      2428679182,
+      2197817637,
+      2168632101,
+      2106484769,
+      2173584434,
+      2520281451
+    ],
+    "Q_reps_ns": [
+      1886762163,
+      2130397698,
+      2077596913,
+      1973786088,
+      1922098176,
+      2048904446,
+      1909895993,
+      1955278002,
+      1920480795,
+      2119429893
+    ]
+  },
+  {
+    "seed": 1901,
+    "nodes": 200,
+    "degree": 2,
+    "path": "inputs/s1901_n200_d2.json",
+    "input_sha256": "95f73dd6af5683fca388f40e1204bc1ab1498679899468998b069436afdc0da9",
+    "accepted_M": 300,
+    "accepted_Q": 300,
+    "accepted_hash_M": "7d40a91f1317f2429628ee9f702e92cb15cb7ad055ec4e7c396609c6edfd1743",
+    "accepted_hash_Q": "7d40a91f1317f2429628ee9f702e92cb15cb7ad055ec4e7c396609c6edfd1743",
+    "descriptor_M": 138,
+    "descriptor_Q": 138,
+    "descriptor_hash_M": "ca0aeefde23cdb9e66d878de165d95f180ece5222f41a1722e2d318411455b6d",
+    "descriptor_hash_Q": "ca0aeefde23cdb9e66d878de165d95f180ece5222f41a1722e2d318411455b6d",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 502,
+      "edge_transition_attempts": 1383
+    },
+    "Q_stats": {
+      "state_expansions": 1758,
+      "edge_transition_attempts": 4157
+    },
+    "M_components_ns": [
+      192574,
+      497314,
+      1379555
+    ],
+    "Q_components_ns": [
+      119937,
+      806981,
+      1201703
+    ],
+    "M_reps_ns": [
+      1867545,
+      1879243,
+      1814297,
+      1832343,
+      1816310,
+      1997648,
+      1883770,
+      1818793,
+      1835338,
+      1816430
+    ],
+    "Q_reps_ns": [
+      2392330,
+      2392080,
+      2366873,
+      2444818,
+      2284581,
+      2279754,
+      2382716,
+      2314585,
+      2268197,
+      2284141
+    ]
+  },
+  {
+    "seed": 1901,
+    "nodes": 200,
+    "degree": 8,
+    "path": "inputs/s1901_n200_d8.json",
+    "input_sha256": "94d5030a436111a1bc6ad26d78cd41ad4c6fcca829ca96af0f314cba85fcdae2",
+    "accepted_M": 13682,
+    "accepted_Q": 13682,
+    "accepted_hash_M": "45ced9fc590704b83825487a964d77acf63e856cab97156bb94a90eabfa1c37f",
+    "accepted_hash_Q": "45ced9fc590704b83825487a964d77acf63e856cab97156bb94a90eabfa1c37f",
+    "descriptor_M": 780,
+    "descriptor_Q": 780,
+    "descriptor_hash_M": "973fba000b6f2bde199570cccf97305c80b6e152ef3daad4d15f1bf728b9b5fe",
+    "descriptor_hash_Q": "973fba000b6f2bde199570cccf97305c80b6e152ef3daad4d15f1bf728b9b5fe",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 18552,
+      "edge_transition_attempts": 163808
+    },
+    "Q_stats": {
+      "state_expansions": 45275,
+      "edge_transition_attempts": 279228
+    },
+    "M_components_ns": [
+      370267,
+      34778078,
+      35667500
+    ],
+    "Q_components_ns": [
+      601157,
+      33566749,
+      35053394
+    ],
+    "M_reps_ns": [
+      85747907,
+      79172955,
+      75019947,
+      78588402,
+      74445830,
+      69594441,
+      72746493,
+      73940195,
+      67403449,
+      72617302
+    ],
+    "Q_reps_ns": [
+      71329812,
+      70651261,
+      72393602,
+      70866319,
+      71411292,
+      79533597,
+      70491154,
+      76884458,
+      77472756,
+      71773126
+    ]
+  },
+  {
+    "seed": 1901,
+    "nodes": 200,
+    "degree": 32,
+    "path": "inputs/s1901_n200_d32.json",
+    "input_sha256": "7f6a2d9f65898723cbe2fa3b8b47cc9987b716286ce25be10b4594c238b2c052",
+    "accepted_M": 38574,
+    "accepted_Q": 38574,
+    "accepted_hash_M": "e988cb1a86e7f978642302362a0c3ce15c7fdefec845c37482f20203e06e8f32",
+    "accepted_hash_Q": "e988cb1a86e7f978642302362a0c3ce15c7fdefec845c37482f20203e06e8f32",
+    "descriptor_M": 1188,
+    "descriptor_Q": 1188,
+    "descriptor_hash_M": "ebef9840b0ba01cbb7eaa88ad8cf6dd0a236946ff420e82d6d0d77f6febf0851",
+    "descriptor_hash_Q": "ebef9840b0ba01cbb7eaa88ad8cf6dd0a236946ff420e82d6d0d77f6febf0851",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 47307,
+      "edge_transition_attempts": 1552147
+    },
+    "Q_stats": {
+      "state_expansions": 131896,
+      "edge_transition_attempts": 3061933
+    },
+    "M_components_ns": [
+      2073179,
+      273313643,
+      131994817
+    ],
+    "Q_components_ns": [
+      2783497,
+      259361826,
+      98113473
+    ],
+    "M_reps_ns": [
+      413661206,
+      411621456,
+      552843840,
+      401458349,
+      461664586,
+      423143936,
+      411604289,
+      403763530,
+      417573898,
+      445885763
+    ],
+    "Q_reps_ns": [
+      367921264,
+      379977273,
+      370909977,
+      386933595,
+      389095776,
+      396072291,
+      393471164,
+      370616770,
+      368060329,
+      377436964
+    ]
+  },
+  {
+    "seed": 1901,
+    "nodes": 800,
+    "degree": 2,
+    "path": "inputs/s1901_n800_d2.json",
+    "input_sha256": "fa683515e8e4aa8be0f7974f5db330621ba5661df816686eca504f50b13a491b",
+    "accepted_M": 225,
+    "accepted_Q": 225,
+    "accepted_hash_M": "9e18894eb0ba7ffead5de4aa7e73930844afea1aaaea7d1a5bbff32db5824b58",
+    "accepted_hash_Q": "9e18894eb0ba7ffead5de4aa7e73930844afea1aaaea7d1a5bbff32db5824b58",
+    "descriptor_M": 109,
+    "descriptor_Q": 109,
+    "descriptor_hash_M": "d154772be1eb4ea012835d0e856e0112f4d01bf891351c35b3fd9adc51e86254",
+    "descriptor_hash_Q": "d154772be1eb4ea012835d0e856e0112f4d01bf891351c35b3fd9adc51e86254",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 380,
+      "edge_transition_attempts": 979
+    },
+    "Q_stats": {
+      "state_expansions": 1376,
+      "edge_transition_attempts": 3122
+    },
+    "M_components_ns": [
+      554939,
+      331369,
+      1091210
+    ],
+    "Q_components_ns": [
+      531163,
+      714514,
+      1027957
+    ],
+    "M_reps_ns": [
+      2274196,
+      2219836,
+      2232514,
+      2173507,
+      2196681,
+      2223712,
+      2160529,
+      2192916,
+      2197252,
+      2186266
+    ],
+    "Q_reps_ns": [
+      6422096,
+      2735437,
+      2964514,
+      2597422,
+      2739002,
+      2751420,
+      2677631,
+      2577092,
+      2668959,
+      2605855
+    ]
+  },
+  {
+    "seed": 1901,
+    "nodes": 800,
+    "degree": 8,
+    "path": "inputs/s1901_n800_d8.json",
+    "input_sha256": "2bc43acca30191b10f2efd5f51559bca5e7e7592b688174b435cafddbf1f737c",
+    "accepted_M": 18182,
+    "accepted_Q": 18182,
+    "accepted_hash_M": "8dd501efb8adaee30f072a1c1b03d449f7252174b1e78cae6c459a4feaca80ff",
+    "accepted_hash_Q": "8dd501efb8adaee30f072a1c1b03d449f7252174b1e78cae6c459a4feaca80ff",
+    "descriptor_M": 1862,
+    "descriptor_Q": 1862,
+    "descriptor_hash_M": "010a34dc705150cdc207bc815066e016bd0e653dc72ab3788d60bede77406741",
+    "descriptor_hash_Q": "010a34dc705150cdc207bc815066e016bd0e653dc72ab3788d60bede77406741",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 26521,
+      "edge_transition_attempts": 217601
+    },
+    "Q_stats": {
+      "state_expansions": 55365,
+      "edge_transition_attempts": 306112
+    },
+    "M_components_ns": [
+      2293023,
+      49182611,
+      54529530
+    ],
+    "Q_components_ns": [
+      2665242,
+      45690288,
+      59000177
+    ],
+    "M_reps_ns": [
+      116079200,
+      111903248,
+      115696295,
+      111013836,
+      117796253,
+      109366165,
+      130635921,
+      113206834,
+      116724705,
+      110535553
+    ],
+    "Q_reps_ns": [
+      100559980,
+      107306996,
+      103328666,
+      109940001,
+      101269128,
+      107877217,
+      109855790,
+      102236788,
+      108927851,
+      100144290
+    ]
+  },
+  {
+    "seed": 1901,
+    "nodes": 800,
+    "degree": 32,
+    "path": "inputs/s1901_n800_d32.json",
+    "input_sha256": "a034102475ca2039de5fc78c21b3e7665d920b28e5a5bbda848e1d69aa34cb38",
+    "accepted_M": 157081,
+    "accepted_Q": 157081,
+    "accepted_hash_M": "70b53ba4380681f07327c5e605f1f249dd3656b9d33dc4605333d3b653af561a",
+    "accepted_hash_Q": "70b53ba4380681f07327c5e605f1f249dd3656b9d33dc4605333d3b653af561a",
+    "descriptor_M": 4743,
+    "descriptor_Q": 4743,
+    "descriptor_hash_M": "25e520dc0eeee43d4eee99128dc95daa45802e9ca638144c04bd7ac895d220cc",
+    "descriptor_hash_Q": "25e520dc0eeee43d4eee99128dc95daa45802e9ca638144c04bd7ac895d220cc",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 189990,
+      "edge_transition_attempts": 6114411
+    },
+    "Q_stats": {
+      "state_expansions": 537191,
+      "edge_transition_attempts": 12233131
+    },
+    "M_components_ns": [
+      16893778,
+      1836835143,
+      569560000
+    ],
+    "Q_components_ns": [
+      12995996,
+      1388700081,
+      501323336
+    ],
+    "M_reps_ns": [
+      2182229805,
+      2369260006,
+      2388370259,
+      2457015435,
+      2392326596,
+      2329931601,
+      2199580762,
+      2162787478,
+      2196225888,
+      2246644898
+    ],
+    "Q_reps_ns": [
+      1849977589,
+      2010361644,
+      1959811801,
+      1975607966,
+      1931542138,
+      1994501351,
+      1863750777,
+      1979390394,
+      1937821787,
+      1945825837
+    ]
+  },
+  {
+    "seed": 2003,
+    "nodes": 200,
+    "degree": 2,
+    "path": "inputs/s2003_n200_d2.json",
+    "input_sha256": "09bae8a2fc979b04bca03e83df1059341717b4534ab965b67e8cfc185fa3dca2",
+    "accepted_M": 348,
+    "accepted_Q": 348,
+    "accepted_hash_M": "70356bb3cc71aa3b098286ccca24a7a780d53ceffd3645a64dd0866f564151a5",
+    "accepted_hash_Q": "70356bb3cc71aa3b098286ccca24a7a780d53ceffd3645a64dd0866f564151a5",
+    "descriptor_M": 159,
+    "descriptor_Q": 159,
+    "descriptor_hash_M": "a44e959bcfca85aa1aa15b2a119012f0a60d66421e886a479cea441ca49c1df1",
+    "descriptor_hash_Q": "a44e959bcfca85aa1aa15b2a119012f0a60d66421e886a479cea441ca49c1df1",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 514,
+      "edge_transition_attempts": 1428
+    },
+    "Q_stats": {
+      "state_expansions": 1763,
+      "edge_transition_attempts": 4019
+    },
+    "M_components_ns": [
+      237590,
+      551374,
+      1740838
+    ],
+    "Q_components_ns": [
+      122651,
+      827421,
+      1399685
+    ],
+    "M_reps_ns": [
+      2344279,
+      2187468,
+      2003957,
+      2122442,
+      2136623,
+      2034152,
+      1988364,
+      2075252,
+      2011378,
+      2022955
+    ],
+    "Q_reps_ns": [
+      2765931,
+      2554189,
+      2467591,
+      2685272,
+      2486179,
+      2544855,
+      2443395,
+      2525787,
+      2443295,
+      2469253
+    ]
+  },
+  {
+    "seed": 2003,
+    "nodes": 200,
+    "degree": 8,
+    "path": "inputs/s2003_n200_d8.json",
+    "input_sha256": "b2ab1a0dff2a445ddf6371b97d853bde87ceca41b057827348a0863477b47c5c",
+    "accepted_M": 11139,
+    "accepted_Q": 11139,
+    "accepted_hash_M": "d9a35b5dbedd411110dae65a8db94e58588fbcbf3ad6f3e6875e7ba782bd3b86",
+    "accepted_hash_Q": "d9a35b5dbedd411110dae65a8db94e58588fbcbf3ad6f3e6875e7ba782bd3b86",
+    "descriptor_M": 738,
+    "descriptor_Q": 738,
+    "descriptor_hash_M": "a0262f5471041d7950fc152e309af654c0087abf03c57a231211ba818c9e96cc",
+    "descriptor_hash_Q": "a0262f5471041d7950fc152e309af654c0087abf03c57a231211ba818c9e96cc",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 15827,
+      "edge_transition_attempts": 137620
+    },
+    "Q_stats": {
+      "state_expansions": 37587,
+      "edge_transition_attempts": 229663
+    },
+    "M_components_ns": [
+      420020,
+      31038830,
+      29077856
+    ],
+    "Q_components_ns": [
+      556381,
+      28420986,
+      28910168
+    ],
+    "M_reps_ns": [
+      60812141,
+      66808148,
+      58805661,
+      61413700,
+      57871411,
+      60891808,
+      62958278,
+      55038783,
+      60467723,
+      61859877
+    ],
+    "Q_reps_ns": [
+      58278452,
+      60384871,
+      57635683,
+      57217357,
+      57658257,
+      63703147,
+      59001700,
+      66479984,
+      58555040,
+      65310840
+    ]
+  },
+  {
+    "seed": 2003,
+    "nodes": 200,
+    "degree": 32,
+    "path": "inputs/s2003_n200_d32.json",
+    "input_sha256": "2030d3c31b668992948dd435623284135edb822a894b17669c131c4bb1c011e6",
+    "accepted_M": 39324,
+    "accepted_Q": 39324,
+    "accepted_hash_M": "158ba6beeb769c4ed36882f8327ef28343ab20f80619949454a342c63368a43e",
+    "accepted_hash_Q": "158ba6beeb769c4ed36882f8327ef28343ab20f80619949454a342c63368a43e",
+    "descriptor_M": 1190,
+    "descriptor_Q": 1190,
+    "descriptor_hash_M": "215ae9ee5367583861b148d14da10fdc61533f16290fc0469b7ff7ce1e1b6073",
+    "descriptor_hash_Q": "215ae9ee5367583861b148d14da10fdc61533f16290fc0469b7ff7ce1e1b6073",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 48163,
+      "edge_transition_attempts": 1575410
+    },
+    "Q_stats": {
+      "state_expansions": 134951,
+      "edge_transition_attempts": 3128230
+    },
+    "M_components_ns": [
+      1743503,
+      281252989,
+      114493957
+    ],
+    "Q_components_ns": [
+      2650937,
+      292429977,
+      110811568
+    ],
+    "M_reps_ns": [
+      426908387,
+      402191728,
+      500065840,
+      426280184,
+      426897329,
+      461580213,
+      445947566,
+      399987963,
+      411133699,
+      455141216
+    ],
+    "Q_reps_ns": [
+      379304849,
+      378234570,
+      390909355,
+      379609716,
+      419800627,
+      385795822,
+      401962978,
+      406668791,
+      379673946,
+      376868862
+    ]
+  },
+  {
+    "seed": 2003,
+    "nodes": 800,
+    "degree": 2,
+    "path": "inputs/s2003_n800_d2.json",
+    "input_sha256": "400d907693411f02337fa2c0244e2c033a3f593cf4e46c3d061c3a88c916f6b9",
+    "accepted_M": 207,
+    "accepted_Q": 207,
+    "accepted_hash_M": "901e72db36cd374b9265beb7148e3690ae66fd127ae46a5b3a35fd22bb120d7d",
+    "accepted_hash_Q": "901e72db36cd374b9265beb7148e3690ae66fd127ae46a5b3a35fd22bb120d7d",
+    "descriptor_M": 110,
+    "descriptor_Q": 110,
+    "descriptor_hash_M": "9b8d99b2d65cd7e22391d3c756a7db04afdc7154cf880420758369d0c5ae4af6",
+    "descriptor_hash_Q": "9b8d99b2d65cd7e22391d3c756a7db04afdc7154cf880420758369d0c5ae4af6",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 349,
+      "edge_transition_attempts": 874
+    },
+    "Q_stats": {
+      "state_expansions": 1313,
+      "edge_transition_attempts": 2904
+    },
+    "M_components_ns": [
+      608588,
+      326672,
+      1056368
+    ],
+    "Q_components_ns": [
+      554178,
+      689798,
+      1021968
+    ],
+    "M_reps_ns": [
+      2428182,
+      2165515,
+      2220446,
+      2150543,
+      2132626,
+      2199735,
+      2289998,
+      2217802,
+      2145705,
+      2238362
+    ],
+    "Q_reps_ns": [
+      6537835,
+      2677841,
+      2593606,
+      2510444,
+      2512426,
+      2664461,
+      2833440,
+      3011103,
+      2621557,
+      2713673
+    ]
+  },
+  {
+    "seed": 2003,
+    "nodes": 800,
+    "degree": 8,
+    "path": "inputs/s2003_n800_d8.json",
+    "input_sha256": "c57c0d74b6f9fd1a38248b477051edbf5dd4abed75781770fa8b0f617a2e93c0",
+    "accepted_M": 23461,
+    "accepted_Q": 23461,
+    "accepted_hash_M": "ff32033302b912fea98b9efb5fb2518eb99699c40e2b7ded59c6340bd0ef7277",
+    "accepted_hash_Q": "ff32033302b912fea98b9efb5fb2518eb99699c40e2b7ded59c6340bd0ef7277",
+    "descriptor_M": 1846,
+    "descriptor_Q": 1846,
+    "descriptor_hash_M": "6e624a7efb8672aeecb94ae2f23a275fb8982c4057fef882498dd3edcd0ea563",
+    "descriptor_hash_Q": "6e624a7efb8672aeecb94ae2f23a275fb8982c4057fef882498dd3edcd0ea563",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 34031,
+      "edge_transition_attempts": 279477
+    },
+    "Q_stats": {
+      "state_expansions": 73670,
+      "edge_transition_attempts": 412799
+    },
+    "M_components_ns": [
+      2350899,
+      70727562,
+      73640220
+    ],
+    "Q_components_ns": [
+      2670400,
+      64047117,
+      72690468
+    ],
+    "M_reps_ns": [
+      159434279,
+      142000670,
+      138887636,
+      138437211,
+      138498282,
+      148498205,
+      147683161,
+      152005999,
+      144297618,
+      147956806
+    ],
+    "Q_reps_ns": [
+      175189602,
+      131408693,
+      135971013,
+      136103920,
+      150058192,
+      145127561,
+      139521752,
+      135420692,
+      142692630,
+      142255324
+    ]
+  },
+  {
+    "seed": 2003,
+    "nodes": 800,
+    "degree": 32,
+    "path": "inputs/s2003_n800_d32.json",
+    "input_sha256": "00bdbaf07ec39cacc18e969da98add52b54242144830cc57af854236f08b8f98",
+    "accepted_M": 158085,
+    "accepted_Q": 158085,
+    "accepted_hash_M": "0bd4f18fcc5212e30e3ecdf44ab23595faa9066a88de65cbb991b74ac92400fd",
+    "accepted_hash_Q": "0bd4f18fcc5212e30e3ecdf44ab23595faa9066a88de65cbb991b74ac92400fd",
+    "descriptor_M": 4754,
+    "descriptor_Q": 4754,
+    "descriptor_hash_M": "fb4090258754c63ab4f347c7113e3171d24cd288bc6b085468479653fca3516d",
+    "descriptor_hash_Q": "fb4090258754c63ab4f347c7113e3171d24cd288bc6b085468479653fca3516d",
+    "accepted_exact": true,
+    "descriptor_exact": true,
+    "M_stats": {
+      "state_expansions": 190801,
+      "edge_transition_attempts": 6143411
+    },
+    "Q_stats": {
+      "state_expansions": 538824,
+      "edge_transition_attempts": 12259107
+    },
+    "M_components_ns": [
+      10209512,
+      2012181111,
+      595282439
+    ],
+    "Q_components_ns": [
+      13406998,
+      1551328403,
+      491813360
+    ],
+    "M_reps_ns": [
+      2224473243,
+      2238753004,
+      2160724415,
+      2258664589,
+      2182651053,
+      2351059931,
+      2189831069,
+      2245449976,
+      2268449814,
+      2306295849
+    ],
+    "Q_reps_ns": [
+      1919560470,
+      1974074929,
+      1874631564,
+      1978425386,
+      1999593077,
+      2311913505,
+      1896710362,
+      1877077577,
+      2082917797,
+      1949701429
+    ]
+  }
+]

@@ -1,0 +1,4646 @@
+{
+  "confirmation_read": false,
+  "status": "EXPLORATORY_POST_SCREEN_ERROR_STRATA",
+  "systems": {
+    "A": {
+      "deterministic": {
+        "direction_accuracy_by_gold_relation": {
+          "assigned_to": {
+            "accuracy": 0.25,
+            "correct": 2400,
+            "n": 9600
+          },
+          "contains": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 9600
+          },
+          "derived_from": {
+            "accuracy": 0.5,
+            "correct": 4800,
+            "n": 9600
+          },
+          "precedes": {
+            "accuracy": 0.75,
+            "correct": 7200,
+            "n": 9600
+          }
+        },
+        "exact_query_pair_accuracy_by_orientation": {
+          "forward": {
+            "accuracy": 0.041666666666666664,
+            "correct": 100,
+            "n": 2400
+          },
+          "reverse": {
+            "accuracy": 0.041666666666666664,
+            "correct": 100,
+            "n": 2400
+          }
+        },
+        "exact_query_pair_accuracy_by_schema_orientation": {
+          "0:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "0:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "10:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "10:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "11:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "11:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "12:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "12:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "13:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "13:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "14:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "14:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "15:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "15:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "16:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "16:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "17:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "17:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "18:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "18:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "19:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "19:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "1:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "1:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "20:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "20:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "21:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "21:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "22:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "22:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "23:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "23:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "2:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "2:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "3:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "3:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "4:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "4:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "5:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "5:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "6:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "6:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "7:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "7:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "8:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "8:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "9:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "9:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          }
+        },
+        "joint_edge_accuracy_by_dev_template_id": {
+          "assigned_to:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "assigned_to:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "assigned_to:t8": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "assigned_to:t9": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "contains:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "contains:t8": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "contains:t9": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t8": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t9": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "precedes:t10": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "precedes:t11": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "precedes:t8": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "precedes:t9": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          }
+        },
+        "most_common_joint_prediction_errors": [
+          {
+            "count": 7200,
+            "gold_direction": "source_first",
+            "gold_relation": "contains",
+            "pred_direction": "none",
+            "pred_relation": "ABSTAIN"
+          },
+          {
+            "count": 7200,
+            "gold_direction": "source_first",
+            "gold_relation": "precedes",
+            "pred_direction": "source_first",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_first",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "precedes",
+            "pred_direction": "source_first",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "assigned_to",
+            "pred_direction": "none",
+            "pred_relation": "ABSTAIN"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "assigned_to",
+            "pred_direction": "none",
+            "pred_relation": "ABSTAIN"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_first",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "derived_from",
+            "pred_direction": "none",
+            "pred_relation": "ABSTAIN"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "contains",
+            "pred_direction": "none",
+            "pred_relation": "ABSTAIN"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "derived_from",
+            "pred_direction": "none",
+            "pred_relation": "ABSTAIN"
+          }
+        ],
+        "relation_accuracy_by_gold_relation": {
+          "assigned_to": {
+            "accuracy": 0.25,
+            "correct": 2400,
+            "n": 9600
+          },
+          "contains": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 9600
+          },
+          "derived_from": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 9600
+          },
+          "precedes": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          }
+        }
+      }
+    },
+    "B_mean": {
+      "17": {
+        "direction_accuracy_by_gold_relation": {
+          "assigned_to": {
+            "accuracy": 0.5,
+            "correct": 4800,
+            "n": 9600
+          },
+          "contains": {
+            "accuracy": 0.5,
+            "correct": 4800,
+            "n": 9600
+          },
+          "derived_from": {
+            "accuracy": 0.5,
+            "correct": 4800,
+            "n": 9600
+          },
+          "precedes": {
+            "accuracy": 0.25,
+            "correct": 2400,
+            "n": 9600
+          }
+        },
+        "exact_query_pair_accuracy_by_orientation": {
+          "forward": {
+            "accuracy": 0.125,
+            "correct": 300,
+            "n": 2400
+          },
+          "reverse": {
+            "accuracy": 0.125,
+            "correct": 300,
+            "n": 2400
+          }
+        },
+        "exact_query_pair_accuracy_by_schema_orientation": {
+          "0:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "0:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "10:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "10:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "11:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "11:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "12:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "12:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "13:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "13:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "14:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "14:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "15:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "15:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "16:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "16:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "17:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "17:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "18:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "18:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "19:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "19:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "1:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "1:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "20:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "20:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "21:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "21:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "22:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "22:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "23:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "23:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "2:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "2:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "3:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "3:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "4:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "4:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "5:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "5:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "6:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "6:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "7:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "7:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "8:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "8:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "9:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "9:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          }
+        },
+        "joint_edge_accuracy_by_dev_template_id": {
+          "assigned_to:t10": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "assigned_to:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "assigned_to:t8": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "assigned_to:t9": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "contains:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "contains:t8": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t9": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "derived_from:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t8": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "derived_from:t9": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "precedes:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "precedes:t11": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "precedes:t8": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "precedes:t9": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          }
+        },
+        "most_common_joint_prediction_errors": [
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "contains",
+            "pred_direction": "source_first",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "precedes",
+            "pred_direction": "source_second",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_second",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_first",
+            "pred_relation": "derived_from"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "precedes",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "precedes",
+            "pred_direction": "source_first",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_second",
+            "pred_relation": "derived_from"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "contains",
+            "pred_direction": "source_second",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "contains",
+            "pred_direction": "source_first",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_first",
+            "pred_relation": "derived_from"
+          }
+        ],
+        "relation_accuracy_by_gold_relation": {
+          "assigned_to": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "contains": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "derived_from": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "precedes": {
+            "accuracy": 0.75,
+            "correct": 7200,
+            "n": 9600
+          }
+        }
+      },
+      "29": {
+        "direction_accuracy_by_gold_relation": {
+          "assigned_to": {
+            "accuracy": 0.5,
+            "correct": 4800,
+            "n": 9600
+          },
+          "contains": {
+            "accuracy": 0.5,
+            "correct": 4800,
+            "n": 9600
+          },
+          "derived_from": {
+            "accuracy": 0.5,
+            "correct": 4800,
+            "n": 9600
+          },
+          "precedes": {
+            "accuracy": 0.25,
+            "correct": 2400,
+            "n": 9600
+          }
+        },
+        "exact_query_pair_accuracy_by_orientation": {
+          "forward": {
+            "accuracy": 0.125,
+            "correct": 300,
+            "n": 2400
+          },
+          "reverse": {
+            "accuracy": 0.125,
+            "correct": 300,
+            "n": 2400
+          }
+        },
+        "exact_query_pair_accuracy_by_schema_orientation": {
+          "0:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "0:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "10:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "10:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "11:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "11:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "12:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "12:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "13:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "13:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "14:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "14:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "15:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "15:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "16:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "16:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "17:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "17:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "18:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "18:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "19:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "19:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "1:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "1:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "20:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "20:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "21:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "21:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "22:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "22:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "23:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "23:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "2:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "2:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "3:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "3:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "4:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "4:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "5:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "5:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "6:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "6:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "7:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "7:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "8:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "8:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "9:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "9:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          }
+        },
+        "joint_edge_accuracy_by_dev_template_id": {
+          "assigned_to:t10": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "assigned_to:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "assigned_to:t8": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "assigned_to:t9": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "contains:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "contains:t8": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t9": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "derived_from:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t8": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "derived_from:t9": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "precedes:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "precedes:t11": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "precedes:t8": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "precedes:t9": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          }
+        },
+        "most_common_joint_prediction_errors": [
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "contains",
+            "pred_direction": "source_first",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "precedes",
+            "pred_direction": "source_second",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_second",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_first",
+            "pred_relation": "derived_from"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "precedes",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "precedes",
+            "pred_direction": "source_first",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_second",
+            "pred_relation": "derived_from"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "contains",
+            "pred_direction": "source_second",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "contains",
+            "pred_direction": "source_first",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_first",
+            "pred_relation": "derived_from"
+          }
+        ],
+        "relation_accuracy_by_gold_relation": {
+          "assigned_to": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "contains": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "derived_from": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "precedes": {
+            "accuracy": 0.75,
+            "correct": 7200,
+            "n": 9600
+          }
+        }
+      },
+      "43": {
+        "direction_accuracy_by_gold_relation": {
+          "assigned_to": {
+            "accuracy": 0.5,
+            "correct": 4800,
+            "n": 9600
+          },
+          "contains": {
+            "accuracy": 0.5,
+            "correct": 4800,
+            "n": 9600
+          },
+          "derived_from": {
+            "accuracy": 0.5,
+            "correct": 4800,
+            "n": 9600
+          },
+          "precedes": {
+            "accuracy": 0.25,
+            "correct": 2400,
+            "n": 9600
+          }
+        },
+        "exact_query_pair_accuracy_by_orientation": {
+          "forward": {
+            "accuracy": 0.125,
+            "correct": 300,
+            "n": 2400
+          },
+          "reverse": {
+            "accuracy": 0.125,
+            "correct": 300,
+            "n": 2400
+          }
+        },
+        "exact_query_pair_accuracy_by_schema_orientation": {
+          "0:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "0:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "10:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "10:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "11:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "11:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "12:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "12:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "13:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "13:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "14:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "14:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "15:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "15:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "16:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "16:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "17:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "17:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "18:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "18:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "19:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "19:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "1:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "1:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "20:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "20:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "21:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "21:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "22:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "22:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "23:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "23:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "2:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "2:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "3:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "3:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "4:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "4:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "5:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "5:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "6:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "6:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "7:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "7:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "8:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "8:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "9:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "9:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          }
+        },
+        "joint_edge_accuracy_by_dev_template_id": {
+          "assigned_to:t10": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "assigned_to:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "assigned_to:t8": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "assigned_to:t9": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "contains:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "contains:t8": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t9": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "derived_from:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t8": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "derived_from:t9": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "precedes:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "precedes:t11": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "precedes:t8": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "precedes:t9": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          }
+        },
+        "most_common_joint_prediction_errors": [
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "contains",
+            "pred_direction": "source_first",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "precedes",
+            "pred_direction": "source_second",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_second",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_first",
+            "pred_relation": "derived_from"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "precedes",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "precedes",
+            "pred_direction": "source_first",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_second",
+            "pred_relation": "derived_from"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "contains",
+            "pred_direction": "source_second",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "contains",
+            "pred_direction": "source_first",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_first",
+            "pred_relation": "derived_from"
+          }
+        ],
+        "relation_accuracy_by_gold_relation": {
+          "assigned_to": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "contains": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "derived_from": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "precedes": {
+            "accuracy": 0.75,
+            "correct": 7200,
+            "n": 9600
+          }
+        }
+      }
+    },
+    "B_pair": {
+      "17": {
+        "direction_accuracy_by_gold_relation": {
+          "assigned_to": {
+            "accuracy": 0.5,
+            "correct": 4800,
+            "n": 9600
+          },
+          "contains": {
+            "accuracy": 0.25,
+            "correct": 2400,
+            "n": 9600
+          },
+          "derived_from": {
+            "accuracy": 0.25,
+            "correct": 2400,
+            "n": 9600
+          },
+          "precedes": {
+            "accuracy": 0.5,
+            "correct": 4800,
+            "n": 9600
+          }
+        },
+        "exact_query_pair_accuracy_by_orientation": {
+          "forward": {
+            "accuracy": 0.08333333333333333,
+            "correct": 200,
+            "n": 2400
+          },
+          "reverse": {
+            "accuracy": 0.08333333333333333,
+            "correct": 200,
+            "n": 2400
+          }
+        },
+        "exact_query_pair_accuracy_by_schema_orientation": {
+          "0:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "0:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "10:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "10:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "11:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "11:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "12:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "12:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "13:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "13:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "14:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "14:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "15:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "15:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "16:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "16:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "17:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "17:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "18:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "18:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "19:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "19:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "1:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "1:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "20:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "20:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "21:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "21:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "22:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "22:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "23:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "23:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "2:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "2:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "3:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "3:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "4:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "4:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "5:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "5:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "6:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "6:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "7:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "7:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "8:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "8:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "9:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "9:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          }
+        },
+        "joint_edge_accuracy_by_dev_template_id": {
+          "assigned_to:t10": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "assigned_to:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "assigned_to:t8": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "assigned_to:t9": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "contains:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "contains:t8": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t9": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t8": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "derived_from:t9": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "precedes:t10": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "precedes:t11": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "precedes:t8": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "precedes:t9": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          }
+        },
+        "most_common_joint_prediction_errors": [
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "contains",
+            "pred_direction": "source_second",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "precedes",
+            "pred_direction": "source_first",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_second",
+            "pred_relation": "derived_from"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_second",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "precedes",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "contains",
+            "pred_direction": "source_first",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_first",
+            "pred_relation": "derived_from"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "contains",
+            "pred_direction": "source_first",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "precedes",
+            "pred_direction": "source_second",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_first",
+            "pred_relation": "derived_from"
+          }
+        ],
+        "relation_accuracy_by_gold_relation": {
+          "assigned_to": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "contains": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "derived_from": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "precedes": {
+            "accuracy": 0.75,
+            "correct": 7200,
+            "n": 9600
+          }
+        }
+      },
+      "29": {
+        "direction_accuracy_by_gold_relation": {
+          "assigned_to": {
+            "accuracy": 0.5,
+            "correct": 4800,
+            "n": 9600
+          },
+          "contains": {
+            "accuracy": 0.25,
+            "correct": 2400,
+            "n": 9600
+          },
+          "derived_from": {
+            "accuracy": 0.25,
+            "correct": 2400,
+            "n": 9600
+          },
+          "precedes": {
+            "accuracy": 0.5,
+            "correct": 4800,
+            "n": 9600
+          }
+        },
+        "exact_query_pair_accuracy_by_orientation": {
+          "forward": {
+            "accuracy": 0.08333333333333333,
+            "correct": 200,
+            "n": 2400
+          },
+          "reverse": {
+            "accuracy": 0.08333333333333333,
+            "correct": 200,
+            "n": 2400
+          }
+        },
+        "exact_query_pair_accuracy_by_schema_orientation": {
+          "0:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "0:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "10:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "10:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "11:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "11:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "12:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "12:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "13:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "13:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "14:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "14:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "15:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "15:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "16:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "16:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "17:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "17:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "18:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "18:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "19:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "19:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "1:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "1:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "20:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "20:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "21:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "21:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "22:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "22:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "23:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "23:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "2:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "2:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "3:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "3:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "4:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "4:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "5:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "5:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "6:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "6:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "7:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "7:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "8:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "8:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "9:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "9:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          }
+        },
+        "joint_edge_accuracy_by_dev_template_id": {
+          "assigned_to:t10": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "assigned_to:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "assigned_to:t8": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "assigned_to:t9": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "contains:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "contains:t8": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t9": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t8": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "derived_from:t9": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "precedes:t10": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "precedes:t11": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "precedes:t8": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "precedes:t9": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          }
+        },
+        "most_common_joint_prediction_errors": [
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "contains",
+            "pred_direction": "source_second",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "precedes",
+            "pred_direction": "source_first",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_second",
+            "pred_relation": "derived_from"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_second",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "precedes",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "contains",
+            "pred_direction": "source_first",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_first",
+            "pred_relation": "derived_from"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "contains",
+            "pred_direction": "source_first",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "precedes",
+            "pred_direction": "source_second",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_first",
+            "pred_relation": "derived_from"
+          }
+        ],
+        "relation_accuracy_by_gold_relation": {
+          "assigned_to": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "contains": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "derived_from": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "precedes": {
+            "accuracy": 0.75,
+            "correct": 7200,
+            "n": 9600
+          }
+        }
+      },
+      "43": {
+        "direction_accuracy_by_gold_relation": {
+          "assigned_to": {
+            "accuracy": 0.5,
+            "correct": 4800,
+            "n": 9600
+          },
+          "contains": {
+            "accuracy": 0.25,
+            "correct": 2400,
+            "n": 9600
+          },
+          "derived_from": {
+            "accuracy": 0.25,
+            "correct": 2400,
+            "n": 9600
+          },
+          "precedes": {
+            "accuracy": 0.5,
+            "correct": 4800,
+            "n": 9600
+          }
+        },
+        "exact_query_pair_accuracy_by_orientation": {
+          "forward": {
+            "accuracy": 0.08333333333333333,
+            "correct": 200,
+            "n": 2400
+          },
+          "reverse": {
+            "accuracy": 0.08333333333333333,
+            "correct": 200,
+            "n": 2400
+          }
+        },
+        "exact_query_pair_accuracy_by_schema_orientation": {
+          "0:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "0:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "10:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "10:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "11:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "11:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "12:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "12:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "13:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "13:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "14:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "14:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "15:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "15:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "16:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "16:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "17:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "17:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "18:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "18:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "19:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "19:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "1:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "1:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "20:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "20:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "21:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "21:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "22:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "22:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "23:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "23:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "2:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "2:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "3:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "3:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "4:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "4:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "5:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "5:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "6:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "6:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "7:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "7:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "8:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "8:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "9:forward": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          },
+          "9:reverse": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 100
+          }
+        },
+        "joint_edge_accuracy_by_dev_template_id": {
+          "assigned_to:t10": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "assigned_to:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "assigned_to:t8": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "assigned_to:t9": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "contains:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "contains:t8": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t9": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t8": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "derived_from:t9": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "precedes:t10": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "precedes:t11": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "precedes:t8": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "precedes:t9": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          }
+        },
+        "most_common_joint_prediction_errors": [
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "contains",
+            "pred_direction": "source_second",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "precedes",
+            "pred_direction": "source_first",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_second",
+            "pred_relation": "derived_from"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_second",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "precedes",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "contains",
+            "pred_direction": "source_first",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_first",
+            "pred_relation": "derived_from"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "contains",
+            "pred_direction": "source_first",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "precedes",
+            "pred_direction": "source_second",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_first",
+            "pred_relation": "derived_from"
+          }
+        ],
+        "relation_accuracy_by_gold_relation": {
+          "assigned_to": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "contains": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "derived_from": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "precedes": {
+            "accuracy": 0.75,
+            "correct": 7200,
+            "n": 9600
+          }
+        }
+      }
+    },
+    "F": {
+      "17": {
+        "direction_accuracy_by_gold_relation": {
+          "assigned_to": {
+            "accuracy": 0.5,
+            "correct": 4800,
+            "n": 9600
+          },
+          "contains": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "derived_from": {
+            "accuracy": 0.75,
+            "correct": 7200,
+            "n": 9600
+          },
+          "precedes": {
+            "accuracy": 0.25,
+            "correct": 2400,
+            "n": 9600
+          }
+        },
+        "exact_query_pair_accuracy_by_orientation": {
+          "forward": {
+            "accuracy": 0.3333333333333333,
+            "correct": 800,
+            "n": 2400
+          },
+          "reverse": {
+            "accuracy": 0.3333333333333333,
+            "correct": 800,
+            "n": 2400
+          }
+        },
+        "exact_query_pair_accuracy_by_schema_orientation": {
+          "0:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "0:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "10:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "10:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "11:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "11:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "12:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "12:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "13:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "13:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "14:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "14:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "15:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "15:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "16:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "16:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "17:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "17:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "18:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "18:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "19:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "19:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "1:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "1:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "20:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "20:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "21:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "21:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "22:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "22:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "23:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "23:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "2:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "2:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "3:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "3:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "4:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "4:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "5:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "5:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "6:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "6:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "7:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "7:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "8:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "8:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "9:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "9:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          }
+        },
+        "joint_edge_accuracy_by_dev_template_id": {
+          "assigned_to:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "assigned_to:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "assigned_to:t8": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "assigned_to:t9": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t10": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t11": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t8": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t9": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "derived_from:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t11": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "derived_from:t8": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t9": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "precedes:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "precedes:t11": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "precedes:t8": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "precedes:t9": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          }
+        },
+        "most_common_joint_prediction_errors": [
+          {
+            "count": 7200,
+            "gold_direction": "source_first",
+            "gold_relation": "contains",
+            "pred_direction": "source_first",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "precedes",
+            "pred_direction": "source_second",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_first",
+            "pred_relation": "derived_from"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "precedes",
+            "pred_direction": "source_first",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_second",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "precedes",
+            "pred_direction": "source_first",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_second",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "contains",
+            "pred_direction": "source_second",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_first",
+            "pred_relation": "derived_from"
+          }
+        ],
+        "relation_accuracy_by_gold_relation": {
+          "assigned_to": {
+            "accuracy": 0.75,
+            "correct": 7200,
+            "n": 9600
+          },
+          "contains": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "derived_from": {
+            "accuracy": 0.75,
+            "correct": 7200,
+            "n": 9600
+          },
+          "precedes": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          }
+        }
+      },
+      "29": {
+        "direction_accuracy_by_gold_relation": {
+          "assigned_to": {
+            "accuracy": 0.5,
+            "correct": 4800,
+            "n": 9600
+          },
+          "contains": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "derived_from": {
+            "accuracy": 0.75,
+            "correct": 7200,
+            "n": 9600
+          },
+          "precedes": {
+            "accuracy": 0.25,
+            "correct": 2400,
+            "n": 9600
+          }
+        },
+        "exact_query_pair_accuracy_by_orientation": {
+          "forward": {
+            "accuracy": 0.3333333333333333,
+            "correct": 800,
+            "n": 2400
+          },
+          "reverse": {
+            "accuracy": 0.3333333333333333,
+            "correct": 800,
+            "n": 2400
+          }
+        },
+        "exact_query_pair_accuracy_by_schema_orientation": {
+          "0:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "0:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "10:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "10:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "11:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "11:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "12:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "12:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "13:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "13:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "14:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "14:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "15:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "15:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "16:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "16:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "17:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "17:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "18:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "18:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "19:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "19:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "1:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "1:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "20:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "20:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "21:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "21:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "22:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "22:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "23:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "23:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "2:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "2:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "3:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "3:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "4:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "4:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "5:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "5:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "6:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "6:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "7:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "7:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "8:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "8:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "9:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "9:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          }
+        },
+        "joint_edge_accuracy_by_dev_template_id": {
+          "assigned_to:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "assigned_to:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "assigned_to:t8": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "assigned_to:t9": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t10": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t11": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t8": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t9": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "derived_from:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t11": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "derived_from:t8": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t9": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "precedes:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "precedes:t11": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "precedes:t8": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "precedes:t9": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          }
+        },
+        "most_common_joint_prediction_errors": [
+          {
+            "count": 7200,
+            "gold_direction": "source_first",
+            "gold_relation": "contains",
+            "pred_direction": "source_first",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "precedes",
+            "pred_direction": "source_second",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_first",
+            "pred_relation": "derived_from"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "precedes",
+            "pred_direction": "source_first",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_second",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "precedes",
+            "pred_direction": "source_first",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_second",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "contains",
+            "pred_direction": "source_second",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_first",
+            "pred_relation": "derived_from"
+          }
+        ],
+        "relation_accuracy_by_gold_relation": {
+          "assigned_to": {
+            "accuracy": 0.75,
+            "correct": 7200,
+            "n": 9600
+          },
+          "contains": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "derived_from": {
+            "accuracy": 0.75,
+            "correct": 7200,
+            "n": 9600
+          },
+          "precedes": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          }
+        }
+      },
+      "43": {
+        "direction_accuracy_by_gold_relation": {
+          "assigned_to": {
+            "accuracy": 0.5,
+            "correct": 4800,
+            "n": 9600
+          },
+          "contains": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "derived_from": {
+            "accuracy": 0.75,
+            "correct": 7200,
+            "n": 9600
+          },
+          "precedes": {
+            "accuracy": 0.25,
+            "correct": 2400,
+            "n": 9600
+          }
+        },
+        "exact_query_pair_accuracy_by_orientation": {
+          "forward": {
+            "accuracy": 0.3333333333333333,
+            "correct": 800,
+            "n": 2400
+          },
+          "reverse": {
+            "accuracy": 0.3333333333333333,
+            "correct": 800,
+            "n": 2400
+          }
+        },
+        "exact_query_pair_accuracy_by_schema_orientation": {
+          "0:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "0:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "10:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "10:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "11:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "11:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "12:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "12:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "13:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "13:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "14:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "14:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "15:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "15:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "16:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "16:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "17:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "17:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "18:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "18:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "19:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "19:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "1:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "1:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "20:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "20:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "21:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "21:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "22:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "22:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "23:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "23:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "2:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "2:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "3:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "3:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "4:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "4:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "5:forward": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "5:reverse": {
+            "accuracy": 0.5,
+            "correct": 50,
+            "n": 100
+          },
+          "6:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "6:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "7:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "7:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "8:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "8:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "9:forward": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          },
+          "9:reverse": {
+            "accuracy": 0.25,
+            "correct": 25,
+            "n": 100
+          }
+        },
+        "joint_edge_accuracy_by_dev_template_id": {
+          "assigned_to:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "assigned_to:t11": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "assigned_to:t8": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "assigned_to:t9": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t10": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t11": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t8": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "contains:t9": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "derived_from:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t11": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "derived_from:t8": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "derived_from:t9": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "precedes:t10": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "precedes:t11": {
+            "accuracy": 1.0,
+            "correct": 2400,
+            "n": 2400
+          },
+          "precedes:t8": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          },
+          "precedes:t9": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 2400
+          }
+        },
+        "most_common_joint_prediction_errors": [
+          {
+            "count": 7200,
+            "gold_direction": "source_first",
+            "gold_relation": "contains",
+            "pred_direction": "source_first",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "precedes",
+            "pred_direction": "source_second",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 4800,
+            "gold_direction": "source_first",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_first",
+            "pred_relation": "derived_from"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "precedes",
+            "pred_direction": "source_first",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_second",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "precedes",
+            "pred_direction": "source_first",
+            "pred_relation": "precedes"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_second",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "contains",
+            "pred_direction": "source_second",
+            "pred_relation": "contains"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_first",
+            "gold_relation": "assigned_to",
+            "pred_direction": "source_first",
+            "pred_relation": "assigned_to"
+          },
+          {
+            "count": 2400,
+            "gold_direction": "source_second",
+            "gold_relation": "derived_from",
+            "pred_direction": "source_first",
+            "pred_relation": "derived_from"
+          }
+        ],
+        "relation_accuracy_by_gold_relation": {
+          "assigned_to": {
+            "accuracy": 0.75,
+            "correct": 7200,
+            "n": 9600
+          },
+          "contains": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          },
+          "derived_from": {
+            "accuracy": 0.75,
+            "correct": 7200,
+            "n": 9600
+          },
+          "precedes": {
+            "accuracy": 1.0,
+            "correct": 9600,
+            "n": 9600
+          }
+        }
+      }
+    }
+  },
+  "thresholds_changed": false
+}

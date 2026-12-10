@@ -1,0 +1,11 @@
+{
+  "benchmark_claim": false,
+  "fixture_sha256": "ee3530896f2ff17d0f4e9fe7528f3dd4f133066c3e683be9695ca404bf5c2e16",
+  "generator_sha256": "de6200977d89e8ea9a3e6b153d1d193040f65ef6d5f7173046f607ba0c70c13b",
+  "invalid_records_rejected": 6,
+  "model_run": false,
+  "parser_sha256": "cd946580d89f33fbad950b45a41967fce800697c5f99bb8f6b7637db9f27681c",
+  "payload_accessed": false,
+  "status": "FIXTURE_GENERATED_AWAITING_INDEPENDENT_SOLVER_REPLAY",
+  "study": "R80 typed-record authored mechanics fixture"
+}

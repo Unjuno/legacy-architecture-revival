@@ -1,0 +1,172 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "name": "no_violation_with_view",
+      "pair_count": 1,
+      "decision": {
+        "status": "NO_VIOLATION",
+        "views": []
+      }
+    },
+    {
+      "name": "one_repair",
+      "pair_count": 1,
+      "decision": {
+        "status": "ACCEPT",
+        "views": [
+          "Repair1"
+        ]
+      }
+    },
+    {
+      "name": "no_repair_path_valid_alternate_c",
+      "pair_count": 1,
+      "decision": {
+        "status": "NO_REPAIR",
+        "views": []
+      }
+    },
+    {
+      "name": "repair_plus_nonrepair",
+      "pair_count": 2,
+      "decision": {
+        "status": "ACCEPT",
+        "views": [
+          "Both"
+        ]
+      }
+    },
+    {
+      "name": "specificity_chain",
+      "pair_count": 2,
+      "decision": {
+        "status": "ACCEPT",
+        "views": [
+          "Repair2"
+        ]
+      }
+    },
+    {
+      "name": "incomparable_tie",
+      "pair_count": 2,
+      "decision": {
+        "status": "DEFER",
+        "views": [
+          "A",
+          "B"
+        ]
+      }
+    },
+    {
+      "name": "d_star_depth_0",
+      "pair_count": 1,
+      "decision": {
+        "status": "ACCEPT",
+        "views": [
+          "Good"
+        ]
+      }
+    },
+    {
+      "name": "d_star_depth_1",
+      "pair_count": 1,
+      "decision": {
+        "status": "ACCEPT",
+        "views": [
+          "Good"
+        ]
+      }
+    },
+    {
+      "name": "d_star_depth_2",
+      "pair_count": 1,
+      "decision": {
+        "status": "ACCEPT",
+        "views": [
+          "Good"
+        ]
+      }
+    },
+    {
+      "name": "d_star_depth_3_cycle_and_deadend",
+      "pair_count": 1,
+      "decision": {
+        "status": "ACCEPT",
+        "views": [
+          "Good"
+        ]
+      }
+    },
+    {
+      "name": "wrong_direction_v",
+      "pair_count": 0,
+      "decision": {
+        "status": "NO_REPAIR",
+        "views": []
+      }
+    },
+    {
+      "name": "inherited_disjoint_bad_leaf",
+      "pair_count": 1,
+      "decision": {
+        "status": "ACCEPT",
+        "views": [
+          "Good"
+        ]
+      }
+    },
+    {
+      "name": "gold_metadata_poisoned_no_runtime_leak",
+      "pair_count": 1,
+      "decision": {
+        "status": "ACCEPT",
+        "views": [
+          "Repair1"
+        ]
+      }
+    },
+    {
+      "name": "missing_role_assignment_indeterminate",
+      "pair_count": 1,
+      "decision": {
+        "status": "INDETERMINATE",
+        "views": []
+      }
+    },
+    {
+      "name": "missing_actual_type_indeterminate",
+      "pair_count": 0,
+      "decision": {
+        "status": "INDETERMINATE",
+        "views": []
+      }
+    },
+    {
+      "name": "legacy_dfa_provenance_loss_diagnostic",
+      "oracle_pairs": 2,
+      "legacy_dfa_pairs": 1,
+      "interpretation": "known partial-helper under-enumeration; not an H1 result"
+    },
+    {
+      "name": "corrupt_decision_label_rejected",
+      "status": "PASS",
+      "claimed": {
+        "status": "NO_REPAIR",
+        "views": []
+      },
+      "oracle": {
+        "status": "ACCEPT",
+        "views": [
+          "Repair1"
+        ]
+      }
+    },
+    {
+      "name": "same_origin_collision_excluded",
+      "pair_count": 0,
+      "decision": "NOT_APPLICABLE"
+    }
+  ],
+  "scope": "data-free typed-graph mechanics only"
+}

@@ -1,0 +1,40 @@
+{
+  "confirmation_authorized": true,
+  "errors": [],
+  "per_seed": {
+    "41": {
+      "accuracy": {
+        "marker": 1.0,
+        "mlp": 1.0,
+        "teacher": 0.999375
+      },
+      "marker_dev_floor_pass": true,
+      "mlp_adequacy_pass": true,
+      "teacher_adequacy_pass": true
+    },
+    "53": {
+      "accuracy": {
+        "marker": 1.0,
+        "mlp": 1.0,
+        "teacher": 0.9997916666666666
+      },
+      "marker_dev_floor_pass": true,
+      "mlp_adequacy_pass": true,
+      "teacher_adequacy_pass": true
+    },
+    "67": {
+      "accuracy": {
+        "marker": 1.0,
+        "mlp": 1.0,
+        "teacher": 0.9992708333333333
+      },
+      "marker_dev_floor_pass": true,
+      "mlp_adequacy_pass": true,
+      "teacher_adequacy_pass": true
+    }
+  },
+  "program_seed": 6713,
+  "scope": "train/dev adequacy only; no H3 confirmation outcome",
+  "status": "PASS_DEV_GATE",
+  "study_id": "R68"
+}

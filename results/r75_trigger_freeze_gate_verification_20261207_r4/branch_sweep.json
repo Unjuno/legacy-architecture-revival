@@ -1,0 +1,106 @@
+{
+  "baseline": {
+    "error_count": 0,
+    "prior_cue_overlap_count": 0,
+    "review_error_count": 0,
+    "status": "PASS_FREEZE_GATE",
+    "synthetic_overlap_adjudications": 66
+  },
+  "classification": "invented metadata fixture only; not a semantic review or candidate approval",
+  "evaluation_data_read": false,
+  "fits_run": 0,
+  "labels_generated": 0,
+  "limitations": [
+    "All reviewer roles, dates, rationales, and overlap decisions are fabricated test metadata.",
+    "This does not validate human independence, semantic correctness, caller behavior, or every malformed JSON branch.",
+    "Temporary synthetic registries are deleted and must never be copied into the actual R75 candidate."
+  ],
+  "model_assets_read": false,
+  "negative_cases": [
+    {
+      "case": "mismatched_reviewed_phrase",
+      "diagnostic_examples": [
+        "L001/I: reviewed trigger phrases differ from primary_triggers"
+      ],
+      "expected_diagnostic": "reviewed trigger phrases differ from primary_triggers",
+      "status": "FAIL_DO_NOT_GENERATE",
+      "target_diagnostic_found": true
+    },
+    {
+      "case": "invalid_iso_date",
+      "diagnostic_examples": [
+        "L001/I: trigger review date and rationale are required"
+      ],
+      "expected_diagnostic": "trigger review date and rationale are required",
+      "status": "FAIL_DO_NOT_GENERATE",
+      "target_diagnostic_found": true
+    },
+    {
+      "case": "missing_overlap",
+      "diagnostic_examples": [
+        "missing trigger overlap adjudication: ('I', 'class', ('train', 'validation'))"
+      ],
+      "expected_diagnostic": "missing trigger overlap adjudication",
+      "status": "FAIL_DO_NOT_GENERATE",
+      "target_diagnostic_found": true
+    },
+    {
+      "case": "duplicate_overlap",
+      "diagnostic_examples": [
+        "duplicate trigger overlap adjudication: ('I', 'class', ('train', 'validation'))"
+      ],
+      "expected_diagnostic": "duplicate trigger overlap adjudication",
+      "status": "FAIL_DO_NOT_GENERATE",
+      "target_diagnostic_found": true
+    },
+    {
+      "case": "unexpected_overlap",
+      "diagnostic_examples": [
+        "unexpected trigger overlap adjudication: ('I', 'synthetic extra phrase', ('train', 'validation'))"
+      ],
+      "expected_diagnostic": "unexpected trigger overlap adjudication",
+      "status": "FAIL_DO_NOT_GENERATE",
+      "target_diagnostic_found": true
+    },
+    {
+      "case": "revise_overlap",
+      "diagnostic_examples": [
+        "trigger overlap ('I', 'class', ('train', 'validation')): decision must be ACCEPT_NECESSARY_CUE to pass freeze gate"
+      ],
+      "expected_diagnostic": "decision must be ACCEPT_NECESSARY_CUE",
+      "status": "FAIL_DO_NOT_GENERATE",
+      "target_diagnostic_found": true
+    },
+    {
+      "case": "malformed_split_pair",
+      "diagnostic_examples": [
+        "trigger overlap adjudication has an invalid label, phrase, or split_pair"
+      ],
+      "expected_diagnostic": "trigger overlap adjudication has an invalid label, phrase, or split_pair",
+      "status": "FAIL_DO_NOT_GENERATE",
+      "target_diagnostic_found": true
+    },
+    {
+      "case": "non_independent_trigger_role",
+      "diagnostic_examples": [
+        "L001/I: trigger reviewer role must identify an independent human"
+      ],
+      "expected_diagnostic": "trigger reviewer role must identify an independent human",
+      "status": "FAIL_DO_NOT_GENERATE",
+      "target_diagnostic_found": true
+    },
+    {
+      "case": "non_independent_semantic_role",
+      "diagnostic_examples": [
+        "L001/I: reviewer_role must identify an independent human reviewer"
+      ],
+      "expected_diagnostic": "reviewer_role must identify an independent human reviewer",
+      "status": "FAIL_DO_NOT_GENERATE",
+      "target_diagnostic_found": true
+    }
+  ],
+  "predictions_generated": 0,
+  "schema": "R75_SYNTHETIC_TRIGGER_GATE_SMOKE_V1",
+  "status": "PASS_NEGATIVE_BRANCH_SWEEP",
+  "task_rows_generated": 0
+}

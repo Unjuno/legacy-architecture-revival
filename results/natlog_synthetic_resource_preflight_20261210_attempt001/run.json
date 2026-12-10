@@ -1,0 +1,27 @@
+{
+  "status": "PARTIAL_PASS_TIMING_ONLY_RSS_NOT_ISOLATED",
+  "attempt": 1,
+  "hypotheses": "registered in research/NATLOG_SYNTHETIC_RESOURCE_PREFLIGHT_20261210.md",
+  "data_payload_accessed": false,
+  "model_trained_on_real_data": false,
+  "seed_count": 5,
+  "dense_fit_seconds": [
+    0.03504414400049427,
+    0.05134452200036321,
+    0.03666976599924965,
+    0.041778337999858195,
+    0.04089548900083173
+  ],
+  "sparse_fit_seconds": [
+    2.4540372399987973,
+    2.1711573459997453,
+    2.1204502639993734,
+    2.181295747999684,
+    2.1522687159995257
+  ],
+  "limitations": [
+    "fresh process per arm/seed requirement was not met",
+    "cumulative peak RSS is not attributable to each arm",
+    "replay reproducibility was not established"
+  ]
+}

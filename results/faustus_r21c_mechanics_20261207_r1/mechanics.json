@@ -1,0 +1,12 @@
+{
+  "status": "PASS_MECHANICS_ONLY",
+  "timing": "NOT_RUN",
+  "fixtures": 3,
+  "methods": [
+    "M0",
+    "Mpath",
+    "Q0"
+  ],
+  "first_fixture_setup_attempt": "FAIL: 128-node fixture was below witness-node capacity required by the inherited graph generator; no score or timing was produced. Corrected to 200 nodes before this archived attempt.",
+  "independent_verifier_command": "python scripts/verify_faustus_r21c.py results/faustus_r21c_mechanics_20261207_r1"
+}

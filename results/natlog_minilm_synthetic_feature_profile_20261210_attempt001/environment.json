@@ -1,0 +1,15 @@
+{
+  "python": "3.12.14",
+  "torch": "2.6.0+cpu",
+  "transformers": "4.46.3",
+  "safetensors": "0.8.0",
+  "tokenizers": "0.20.3",
+  "numpy": "2.3.5",
+  "scikit_learn": "1.8.0",
+  "cpu": "AMD EPYC 9V74",
+  "visible_cpu_count": 5,
+  "threads": 5,
+  "device": "CPU",
+  "model_dir": "/tmp/legacy-minilm-1110a243 (not committed)",
+  "peak_rss_kib": 592476
+}

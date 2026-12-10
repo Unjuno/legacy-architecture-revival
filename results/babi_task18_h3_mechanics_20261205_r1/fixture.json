@@ -1,0 +1,19 @@
+{
+  "fixture": "PASS",
+  "questions": 3,
+  "expected_classical": [
+    "yes",
+    "yes",
+    "no"
+  ],
+  "rgcn_fixture_labels": [
+    "yes",
+    "yes",
+    "no"
+  ],
+  "torch_import_seconds": 0.0006709589943056926,
+  "fixture_entity_count": 9,
+  "model_load_seconds": 0.003195900993887335,
+  "fixture_sha256": "a719b7ad03cfcce1bcc085d831d6dfda5d0c211243034ba5642843681867aee6",
+  "test_member_accessed": false
+}

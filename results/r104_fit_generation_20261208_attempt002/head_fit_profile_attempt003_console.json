@@ -1,0 +1,137 @@
+{
+  "clusters": 12000,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "cpu_model": "NOT_AVAILABLE",
+  "encoder": {
+    "onnx_seconds": 0.47643924699514173,
+    "pooling_seconds": 0.002594382007373497,
+    "session_tokenizer_init_seconds": 0.09483853602432646,
+    "tokenizer_seconds": 0.0017654449911788106,
+    "unique_text_count": 32
+  },
+  "facts": 96000,
+  "feature_dimensions": {
+    "B_mean": 384,
+    "B_pair": 1536,
+    "F": 2751
+  },
+  "fit_seconds": {
+    "B_mean_seed17": {
+      "relation": 0.8046099650091492,
+      "source_first": 0.5336745200038422
+    },
+    "B_mean_seed29": {
+      "relation": 0.6522473920194898,
+      "source_first": 0.5557386369910091
+    },
+    "B_mean_seed43": {
+      "relation": 0.6589275389851537,
+      "source_first": 0.5258295529929455
+    },
+    "B_pair_seed17": {
+      "relation": 2.911344043997815,
+      "source_first": 2.09016980000888
+    },
+    "B_pair_seed29": {
+      "relation": 2.7735563370224554,
+      "source_first": 2.0337010890070815
+    },
+    "B_pair_seed43": {
+      "relation": 2.7544338919979054,
+      "source_first": 1.974460156983696
+    },
+    "F_seed17": {
+      "relation": 2.117551386996638,
+      "source_first": 0.6555441420059651
+    },
+    "F_seed29": {
+      "relation": 2.0684619180101436,
+      "source_first": 0.7028032240050379
+    },
+    "F_seed43": {
+      "relation": 2.1122552349988837,
+      "source_first": 0.6015330670052208
+    }
+  },
+  "fit_sha256": "0e2655196aad749a7b37d1b2c52041d848fbce6e59cdaa30caf87264da0d8a0f",
+  "heads": [
+    "F_seed17",
+    "B_mean_seed17",
+    "B_pair_seed17",
+    "F_seed29",
+    "B_mean_seed29",
+    "B_pair_seed29",
+    "F_seed43",
+    "B_mean_seed43",
+    "B_pair_seed43"
+  ],
+  "manifest_sha256": "c81ca8c77c9c59d8b5c0817521cb2cae0e2b404e4886c784ff02e03005a192a8",
+  "model_sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+  "no_dev_or_confirmation_read": true,
+  "no_predictions_or_metrics_written": true,
+  "numpy": "2.3.5",
+  "onnxruntime": "1.32.0",
+  "peak_rss_kib": 2702664,
+  "process_cpu_seconds": 103.036183686,
+  "read_seconds": 0.9407206180039793,
+  "relation_counts": {
+    "assigned_to": 24000,
+    "contains": 24000,
+    "derived_from": 24000,
+    "precedes": 24000
+  },
+  "script_sha256": "b7efc70d789d9d25b832db2d51b617422c0631d2cc0138d9d3f9dbdcc643d9f9",
+  "source_first_counts": {
+    "false": 36072,
+    "true": 59928
+  },
+  "status": "FIT_ONLY_HEADS_TRAINED_NO_EVALUATION",
+  "tfidf_seconds": 6.164058738999302,
+  "tokenizer_sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+  "unique_marked_texts": 32,
+  "wall_seconds": 34.98098140300135,
+  "warnings": {
+    "B_mean_seed17": {
+      "relation": [],
+      "source_first": []
+    },
+    "B_mean_seed29": {
+      "relation": [],
+      "source_first": []
+    },
+    "B_mean_seed43": {
+      "relation": [],
+      "source_first": []
+    },
+    "B_pair_seed17": {
+      "relation": [],
+      "source_first": []
+    },
+    "B_pair_seed29": {
+      "relation": [],
+      "source_first": []
+    },
+    "B_pair_seed43": {
+      "relation": [],
+      "source_first": []
+    },
+    "F_seed17": {
+      "relation": [],
+      "source_first": []
+    },
+    "F_seed29": {
+      "relation": [],
+      "source_first": []
+    },
+    "F_seed43": {
+      "relation": [],
+      "source_first": []
+    }
+  }
+}

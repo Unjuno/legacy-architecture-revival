@@ -1,0 +1,118 @@
+{
+  "audit_script_sha256": "420f998ba5b9d6fedb79e38ab6713c73d9daa64b31785eee704ab40c7abf2bc0",
+  "environment": {
+    "all_locked_packages_installed_at_exact_versions": true,
+    "avx2_available": true,
+    "cpu0_scaling_governor": null,
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "expected_versions": {
+      "numpy": "2.3.5",
+      "onnxruntime": "1.32.0",
+      "scikit_learn": "1.8.0",
+      "tokenizers": "0.23.3"
+    },
+    "hypervisor_vendor": "KVM",
+    "locked_package_version_mismatches": {},
+    "logical_cpu_count": 5,
+    "missing_locked_packages": [],
+    "package_versions": {
+      "numpy": "2.3.5",
+      "onnxruntime": "1.32.0",
+      "scikit_learn": "1.8.0",
+      "tokenizers": "0.23.3"
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "requirements_lock": "experiments/faustus_r75/requirements-lock.txt",
+    "requirements_lock_has_hashes": true,
+    "requirements_lock_sha256": "f8ade0ee384b48233dc4dbbdb993c661016371608530dd954bf6469eebb8a4ef",
+    "requirements_lock_version_match": true,
+    "requirements_lock_versions": {
+      "numpy": "2.3.5",
+      "onnxruntime": "1.32.0",
+      "scikit_learn": "1.8.0",
+      "tokenizers": "0.23.3"
+    },
+    "runtime_providers": [
+      "CPUExecutionProvider"
+    ],
+    "version_match": true
+  },
+  "interpretation_limits": [
+    "This is not an H1 model fit, validation result, or performance benchmark.",
+    "The executor CPU and local environment do not by themselves freeze the future benchmark environment.",
+    "AVX2 is reported because the pinned ONNX artifact is AVX2-specific; different hardware requires a pre-registered artifact change."
+  ],
+  "model": {
+    "artifact_results": {
+      "onnx/model_quint8_avx2.onnx": {
+        "bytes": 23046789,
+        "exists": true,
+        "expected_sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+        "sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21"
+      },
+      "tokenizer.json": {
+        "bytes": 466247,
+        "exists": true,
+        "expected_sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+        "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      }
+    },
+    "id": "sentence-transformers/all-MiniLM-L6-v2",
+    "local_model_dir": "/tmp/r64_minilm_model",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  },
+  "scope": "pinned-artifact integrity and one neutral-string CPU inference; no R75 templates or benchmark rows loaded or generated",
+  "smoke_inference": {
+    "dynamic_output_finite": true,
+    "dynamic_output_shape": [
+      1,
+      13,
+      384
+    ],
+    "finite_output": true,
+    "output_shapes": [
+      [
+        1,
+        128,
+        384
+      ]
+    ],
+    "session_inter_op_threads": 1,
+    "session_intra_op_threads": 1
+  },
+  "status": "RUNTIME_SMOKE_PASS_DATA_FREE",
+  "tokenization": {
+    "active_token_count": 13,
+    "configured_padding": {
+      "direction": "right",
+      "length": 128,
+      "pad_id": 0,
+      "pad_to_multiple_of": null,
+      "pad_token": "[PAD]",
+      "pad_type_id": 0
+    },
+    "configured_truncation": {
+      "direction": "right",
+      "max_length": 128,
+      "strategy": "longest_first",
+      "stride": 0
+    },
+    "dynamic_sequence_length": 13,
+    "input_sequence_length": 128,
+    "neutral_sample": "A source entity has a relation to a target entity.",
+    "note": "the pinned tokenizer JSON statically pads short inputs to 128 tokens; dynamic sequence length changes this quantized encoder output even with identical active token IDs, so preserve and record the padding policy",
+    "same_active_token_ids": true,
+    "same_tensor_after_manual_dynamic_padding": true,
+    "static_vs_dynamic_pooled_output": {
+      "cosine_similarity": 0.9931119680404663,
+      "max_abs_difference": 0.08533364534378052,
+      "mean_abs_difference": 0.0240375604480505
+    },
+    "static_vs_manual_repadding_pooled_output": {
+      "cosine_similarity": 1.0000001192092896,
+      "max_abs_difference": 0.0,
+      "mean_abs_difference": 0.0
+    }
+  }
+}

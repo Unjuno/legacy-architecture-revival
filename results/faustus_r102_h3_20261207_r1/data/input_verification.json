@@ -1,0 +1,12 @@
+{
+  "input_graphs": 240,
+  "target_files": 0,
+  "audit_files": 240,
+  "independent_oracle": "regex-position BFS; no R102 executor imports",
+  "phase": "prelabel_input_audit",
+  "status": "PASS",
+  "error_count": 0,
+  "errors": [],
+  "input_manifest_sha256": "c8a85e3c282ba490400ee0833e2a452c00bda517c0932bb542dd2c374e7cac82",
+  "audit_manifest_sha256": "20a3edf268b6090c59f8d004b7f462d6403e6d4200c3c37b89c62ef261a22269"
+}

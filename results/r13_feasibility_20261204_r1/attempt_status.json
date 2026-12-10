@@ -1,0 +1,16 @@
+{
+  "status": "FAILED",
+  "source_revision": "dce87dcf622f32ac943723fdfc4ac582144fb836",
+  "train_stories_sha256": "323471eff9996a59bccd1c6a2e3bd83dc1289a526a764fabc2c3e8c840453bda",
+  "validation_stories_sha256": "6804917cfc013676bc259d361c752df8479aa9101de38773f799a8a4686fda88",
+  "model_id": "distilbert/distilbert-base-uncased",
+  "model_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+  "fit_seeds": [
+    17,
+    23,
+    41
+  ],
+  "batch_size": 32,
+  "exception_type": "ValueError",
+  "exception": "missing target/reference marker token"
+}

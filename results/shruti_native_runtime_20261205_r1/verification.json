@@ -1,0 +1,15 @@
+{
+  "status": "R35_INDEPENDENT_AUDIT_PASS",
+  "cell_count": 120,
+  "saved_answer_rows": 122880,
+  "input_files": 60,
+  "failures": [],
+  "independent_checks": [
+    "seed-regenerated TSV",
+    "agenda least-fixed-point oracle",
+    "independent SplitMix owner assignment",
+    "event routing and operation replay",
+    "per-owner SHA-256 closure digests",
+    "archive hashes"
+  ]
+}

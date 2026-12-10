@@ -1,0 +1,12 @@
+{
+  "status": "FAIL_MECHANICS",
+  "scope": "temporary synthetic extraction fixture only",
+  "fixture_error": "FileNotFoundError reading exact_report.json because the verifier exited before writing it.",
+  "independent_verifier_probe": {
+    "return_code": 1,
+    "error": "TypeError: unhashable type: 'list' in the per-world predicted-edge Counter; starred tuple unpacking produced a list used as a key.",
+    "registered_data_accessed": false,
+    "models_loaded": false
+  },
+  "corrective_action": "Convert the route prediction key tail to a tuple before Counter construction."
+}

@@ -1,0 +1,3 @@
+# Quarantine notice: reserved seed/ID overlap
+
+This historical prototype archive reused an R107 `107xxx` split seed or `split/seed/index` identifier reserved by the draft for a future registered dataset. The intended source was shape-only or manually constructed, and the full production generator was not used, but provenance independence from a future graph with the same ID cannot be guaranteed. Do not use this artifact as an independent result, label/quality evidence, or final resource gate. Preserve the original report and source snapshot unchanged. See [R107 reserved seed/ID namespace quarantine](../../research/R107_RESERVED_SEED_REUSE_QUARANTINE_20261208.md).

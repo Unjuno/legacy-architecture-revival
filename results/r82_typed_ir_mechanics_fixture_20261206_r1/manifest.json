@@ -1,0 +1,11 @@
+{
+  "benchmark_claim": false,
+  "confirmation_created": false,
+  "fixture_sha256": "7574c128422c83f8430be5d9dda0ee37b1f467d0106683b3103c8798172c9fcb",
+  "generator_sha256": "5e388b6c2e6176d43298e80f059e3b352bab80b0477991e7d639d013e9ebe776",
+  "invalid_records_rejected": 4,
+  "queries": 4,
+  "record_parser_sha256": "a755b017cd34dfcaecc6795a5dbe22a30a853195faff12d9e776ba91ee59d010",
+  "status": "FIXTURE_GENERATED_NOT_BENCHMARK_EVIDENCE",
+  "study": "R82 compact typed-record mechanics fixture"
+}

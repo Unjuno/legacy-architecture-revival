@@ -1,0 +1,39 @@
+{
+  "all_runs_within_cap": true,
+  "all_same_clean_commit": true,
+  "all_same_profile_hash": true,
+  "cap_cpu_seconds": 14400,
+  "classification": "data-free exploratory profile repeatability screen; not H1/H2/H3",
+  "cross_screen_comparison": "Not causal: screen 002 explicitly fixed model/NumPy seed, while screen 001 did not record an explicit model seed; CV differences cannot be attributed solely to timing-window length.",
+  "decision": "PASS_STABLE_MICROPROFILE",
+  "fits": 0,
+  "labeler_parity": "PASS: label RNG replay matched 9 sequential in-memory graph fixtures",
+  "labels_generated": false,
+  "limitations": [
+    "single host and day",
+    "five sequential repeats",
+    "one fixed synthetic in-memory fixture",
+    "projection is not actual nine-fit runtime",
+    "no independent host/load sample",
+    "does not authorize task data generation"
+  ],
+  "max_cpu_seconds": 7059.7596060000005,
+  "mean_cpu_seconds": 6358.780145520001,
+  "median_cpu_seconds": 6347.248144199999,
+  "min_cpu_seconds": 5794.7194782000015,
+  "predictions": 0,
+  "projected_cpu_seconds": [
+    7059.7596060000005,
+    5794.7194782000015,
+    6347.248144199999,
+    6189.445913400002,
+    6402.727585799999
+  ],
+  "registered_plan": "research/R101_PILOT002_PROFILE_REPEATABILITY_PLAN_002.md",
+  "registration_timing": "Plan and implementation co-committed before measurement (commit 0d98ed615782fba600b374430b32c09dad297ea5); repository history verifies pre-measurement freeze but does not independently verify plan-before-implementation ordering within the session.",
+  "rows_generated": 0,
+  "run_count": 5,
+  "sample_cv_percent": 7.207869890756395,
+  "sample_sd_cpu_seconds": 458.3325995283318,
+  "study_id": "R101_PILOT002_PROFILE_REPEATABILITY_002"
+}

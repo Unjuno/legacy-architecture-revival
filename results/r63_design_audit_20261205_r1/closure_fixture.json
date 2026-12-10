@@ -1,0 +1,20 @@
+{
+  "bulk_generation": "NOT_IMPLEMENTED",
+  "dataset_generated": false,
+  "schema_count": 24,
+  "status": "PASS_CLOSURE_SAMPLER_FIXTURE",
+  "true_candidates": [
+    [
+      "contains",
+      "a",
+      "c"
+    ],
+    [
+      "contains",
+      "d",
+      "f"
+    ]
+  ],
+  "unknown_candidate_count": 28,
+  "wrong_unknown_excluded": true
+}

@@ -1,0 +1,22 @@
+{
+  "clock_governor": "NOT_AVAILABLE",
+  "cpu_count": 5,
+  "cpu_model": "NOT_AVAILABLE",
+  "development_sha256": "2d8feaa5cdd94e68fa0a149293be60e899f3a3abe951e241dc52c2bb995b5bd8",
+  "energy": "NOT_MEASURED",
+  "generator_sha256": "546e8923e9aeaf7a639be8c61854d7a382e6ad81fb3339f8d938a08875120233",
+  "joblib": "1.6.0",
+  "manifest_sha256": "3b09e1bf93565b8235fab5e1d22c22eb93b93d26f76afaca144ec4b08204e19b",
+  "model_sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+  "numpy": "2.3.5",
+  "onnxruntime": "1.32.0",
+  "peak_rss_kib": 1390276,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "runner_sha256": "87f3a7bfbd5e60dc45ebdfd22f44e0c7c59e25d4c7df01104ec64a88d639175e",
+  "sklearn": "1.8.0",
+  "tokenizer_sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+  "tokenizers": "0.23.3",
+  "train_sha256": "056f0981de9c74792155abf47020761015b8acf2e9109a97c41c697adfcbd777",
+  "verifier_sha256": "afb962459d7f60e741b2bf9771b4428f20d62b5b1ab62b91ca65fad8e72df3e0"
+}

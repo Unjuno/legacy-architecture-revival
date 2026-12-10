@@ -1,0 +1,12 @@
+{
+  "access_boundary": "No corpus, WordNet database, or external API accessed; MIT parser model only",
+  "cpu_affinity_count": 5,
+  "cpu_count": 5,
+  "failure": "KeyError: relation",
+  "model": {"name": "en_core_web_sm", "version": "3.8.0", "license": "MIT", "wheel_sha256": "1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85"},
+  "python": "3.12.14",
+  "requirements_lock": "requirements.lock",
+  "spacy_version": "3.8.0",
+  "status": "FAIL_RUNNER_ERROR_NO_CASE_RESULT",
+  "measurement_scope": "model startup and first case execution until output-comparison exception"
+}

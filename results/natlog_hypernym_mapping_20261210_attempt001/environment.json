@@ -1,0 +1,11 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "logical_cpu_count": 5,
+  "affinity_cpu_count": 5,
+  "wall_seconds_subprocess": 0.01771242999984679,
+  "wrapper_peak_rss_kib": 9600,
+  "payload_accessed": false,
+  "model_run": false
+}

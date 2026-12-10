@@ -1,0 +1,68 @@
+{
+  "compute_projection": {
+    "dev_step_cpu_seconds_mean": 0.0074665890833333455,
+    "nodes_per_query_graph": 32,
+    "parameters": 175505,
+    "profile_batch_clusters": 8,
+    "queries_per_batch": 64,
+    "registered_cap_cpu_seconds": 14400,
+    "train_step_cpu_seconds_mean": 0.02384722075000001,
+    "within_budget_projection": true,
+    "worst_case_development_steps_9_models": 81000,
+    "worst_case_projected_cpu_seconds": 2536.4185965000015,
+    "worst_case_train_steps_9_models": 81000
+  },
+  "data_rows_generated": 0,
+  "environment": {
+    "cpu_quota": "400000 100000",
+    "numpy": "2.3.5",
+    "peak_rss_kib": 289476,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "processor": "",
+    "profile_cpu_seconds": 1.2861489699999997,
+    "python": "3.12.14",
+    "threads": 1,
+    "torch": "2.6.0+cpu",
+    "visible_cpus": 5
+  },
+  "model_training_performed": false,
+  "schema_programs": [
+    {
+      "candidate_pairs_per_head": 992,
+      "edges": 21,
+      "nodes": 32,
+      "program_seed": 101,
+      "witness_shortest_depths": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4
+      }
+    },
+    {
+      "candidate_pairs_per_head": 992,
+      "edges": 21,
+      "nodes": 32,
+      "program_seed": 202,
+      "witness_shortest_depths": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4
+      }
+    },
+    {
+      "candidate_pairs_per_head": 992,
+      "edges": 21,
+      "nodes": 32,
+      "program_seed": 303,
+      "witness_shortest_depths": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4
+      }
+    }
+  ],
+  "status": "PASS_DATA_FREE_SCHEMA_AND_BUDGET"
+}

@@ -1,0 +1,86 @@
+{
+  "fixtures": [
+    {
+      "decoded": "<unk>\"type\":\"qe\",\"evidence\":[[\"copper\",\"true\"],[\"cedar\",\"false\"]],\"query\":[\"harbor\",\"true\"]<unk>",
+      "fixture": "qe",
+      "grammar": "json",
+      "roundtrip_exact": false,
+      "text": "{\"type\":\"qe\",\"evidence\":[[\"copper\",\"true\"],[\"cedar\",\"false\"]],\"query\":[\"harbor\",\"true\"]}",
+      "token_count": 55,
+      "unk_count": 2
+    },
+    {
+      "decoded": "TYPE qe E copper true E cedar false Q harbor true",
+      "fixture": "qe",
+      "grammar": "typed_lines",
+      "roundtrip_exact": true,
+      "text": "TYPE qe E copper true E cedar false Q harbor true",
+      "token_count": 16,
+      "unk_count": 0
+    },
+    {
+      "decoded": "qe | copper=true ; cedar=false | harbor=true",
+      "fixture": "qe",
+      "grammar": "compact_delimited",
+      "roundtrip_exact": true,
+      "text": "qe | copper=true ; cedar=false | harbor=true",
+      "token_count": 21,
+      "unk_count": 0
+    },
+    {
+      "decoded": "<unk>qe><unk>e>copper=true<unk>/e><unk>e>cedar=false<unk>/e><unk>q>harbor=true<unk>/q><unk>/qe>",
+      "fixture": "qe",
+      "grammar": "xml",
+      "roundtrip_exact": false,
+      "text": "<qe><e>copper=true</e><e>cedar=false</e><q>harbor=true</q></qe>",
+      "token_count": 47,
+      "unk_count": 8
+    },
+    {
+      "decoded": "<unk>\"type\":\"cpt\",\"child\":\"harbor\",\"parents\":[[\"copper\",\"true\"],[\"cedar\",\"false\"]],\"p_true\":0.70<unk>",
+      "fixture": "cpt",
+      "grammar": "json",
+      "roundtrip_exact": false,
+      "text": "{\"type\":\"cpt\",\"child\":\"harbor\",\"parents\":[[\"copper\",\"true\"],[\"cedar\",\"false\"]],\"p_true\":0.70}",
+      "token_count": 57,
+      "unk_count": 2
+    },
+    {
+      "decoded": "TYPE cpt CHILD harbor PARENTS copper true cedar false PROB 0.70",
+      "fixture": "cpt",
+      "grammar": "typed_lines",
+      "roundtrip_exact": true,
+      "text": "TYPE cpt CHILD harbor PARENTS copper true cedar false PROB 0.70",
+      "token_count": 23,
+      "unk_count": 0
+    },
+    {
+      "decoded": "cpt | harbor | copper=true ; cedar=false | 0.70",
+      "fixture": "cpt",
+      "grammar": "compact_delimited",
+      "roundtrip_exact": true,
+      "text": "cpt | harbor | copper=true ; cedar=false | 0.70",
+      "token_count": 22,
+      "unk_count": 0
+    },
+    {
+      "decoded": "<unk>cpt><unk>child>harbor<unk>/child><unk>parent>copper=true<unk>/parent><unk>parent>cedar=false<unk>/parent><unk>prob>0.70<unk>/prob><unk>/cpt>",
+      "fixture": "cpt",
+      "grammar": "xml",
+      "roundtrip_exact": false,
+      "text": "<cpt><child>harbor</child><parent>copper=true</parent><parent>cedar=false</parent><prob>0.70</prob></cpt>",
+      "token_count": 57,
+      "unk_count": 10
+    }
+  ],
+  "limitations": [
+    "Two hand-authored strings per grammar only; not a corpus or semantic evaluation.",
+    "No model inference, training, corpus access, timing, or grammar selection claim.",
+    "A candidate grammar requires new preregistration and independent semantic review before data generation."
+  ],
+  "model": "google/flan-t5-small",
+  "revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+  "status": "EXPLORATORY_DATA_FREE_TOKENIZER_AUDIT",
+  "tokenizer_class": "T5TokenizerFast",
+  "tokenizer_vocab_size": 32100
+}

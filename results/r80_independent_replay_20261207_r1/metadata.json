@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-07",
+  "status": "INDEPENDENT_REPLAY_PASS",
+  "study": "R80 QUITE pretrained representation H1 development screen",
+  "method": "saved-prediction ProbLog replay; no neural model retraining",
+  "data_archive": "results/r80_quite_h1_schema_archive_20261206_r2",
+  "run_archive": "results/r80_quite_h1_run_20261206_attempt001_partial",
+  "verifier": "experiments/r80_quite_h1/verify_h1_gate_schema_v2.py",
+  "verifier_sha256": "972df7437260fbcdd447c966e8bf8b560162e3a3d6b8b0a87f8b7e0f7b99440a",
+  "prediction_sha256": "38f2d0dbf6fb33ad8b5a6e2caafb64daf2c886909bf6a18fb7216e31d159c89d",
+  "replayed_prediction_rows": 1122,
+  "replayed_query_executions": 372,
+  "gold_oracle_exact": true,
+  "all_seed_metrics_match_registered_summary": true,
+  "all_B_seeds_solver_valid_ge_95pct": false,
+  "continue_to_confirmation": false,
+  "confirmation_scored": false,
+  "official_test_scored": false,
+  "h1_confirmation": "NOT_RUN",
+  "h2": "NOT_TESTED",
+  "h3": "NOT_TESTED",
+  "replay_environment": {
+    "os": "Linux x86_64 kernel 6.18.64",
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "problog": "2.3.0"
+  },
+  "replay_report_sha256": "f6b2db002b4a0699eafe03502a2caacda039bc2621a0537307b966e167b7637b"
+}

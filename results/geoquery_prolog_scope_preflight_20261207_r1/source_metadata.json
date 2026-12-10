@@ -1,0 +1,35 @@
+{
+  "not_accessed": [
+    "geoqueries250 payload",
+    "geoqueries880 payload",
+    "geobase payload",
+    "geoquery implementation payload",
+    "WASP XML corpus",
+    "all utterances and logical-form examples"
+  ],
+  "observed_utc_date": "2026-12-07",
+  "scope": "official source documentation only; no dataset payload accessed",
+  "sources": [
+    {
+      "bytes": 2191,
+      "id": "ut_geoquery_data_page",
+      "observation": "States GPL 2.0 for listed Prolog-format files geobase, geoqueries880, geoqueries250, and geoquery; states geoqueries250 is a subset of 880 and the version originally used in the cited paper/dissertation.",
+      "sha256": "ea81ac29433bf7088ff2a8e90a1dfe387b2d6f6eed4c8301753a6338db8ee991",
+      "url": "https://www.cs.utexas.edu/~ml/nldata/geoquery.html"
+    },
+    {
+      "bytes": 31898,
+      "id": "wasp_user_manual",
+      "observation": "Documents Geoquery corpus in the WASP distribution, including data/geo-funql/corpus.xml and prior annotation/use history; no explicit data license was identified in this scope review.",
+      "sha256": "21cc28216914170ec0265b55826aad2e48ee761dd7049298691fcf4c03ffcba3",
+      "url": "https://www.cs.utexas.edu/~ml/wasp/manual.html"
+    },
+    {
+      "bytes": 15657,
+      "id": "geoquery_funql_documentation",
+      "observation": "Documents original and functional query language lineage and the included Prolog translation/execution script; no corpus license statement for the XML was identified.",
+      "sha256": "ca2ad3167ae6cfef2d98e281df5f25dfb4199e638d358a11e7c3839f39adcd07",
+      "url": "https://www.cs.utexas.edu/~ml/wasp/geo-funql.html"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "program_seed": 303,
+  "relation_vocabulary": {
+    "base": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "derived": [
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "rules": [
+    {
+      "body": [
+        0,
+        1
+      ],
+      "head": 4
+    },
+    {
+      "body": [
+        4,
+        3
+      ],
+      "head": 5
+    },
+    {
+      "body": [
+        1,
+        5
+      ],
+      "head": 6
+    },
+    {
+      "body": [
+        3,
+        6
+      ],
+      "head": 7
+    }
+  ]
+}

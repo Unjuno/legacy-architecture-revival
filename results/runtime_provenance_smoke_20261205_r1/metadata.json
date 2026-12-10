@@ -1,0 +1,9 @@
+{
+  "purpose": "synthetic-only regression check for metadata-based installed model hashing",
+  "benchmark_data_accessed": false,
+  "validation_or_test_accessed": false,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "script_sha256": "affcb2eaffe67e30057f66e65caf0b45ae19c1240086480f9f4c3a06243b8510",
+  "utility_sha256": "481402d4c8a2a9eb1107716cfeb0fd0e4e5120f4e96c58212d1858a2170a0d00"
+}

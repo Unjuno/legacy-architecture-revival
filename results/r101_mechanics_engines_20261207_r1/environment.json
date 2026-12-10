@@ -1,0 +1,16 @@
+{
+  "command": "python scripts/verify_r101_mechanics_engines.py --output /tmp/r101_mechanics_verify_20261207.json",
+  "date_utc": "2026-12-07",
+  "external_runtime_dependencies": "none; Python standard library only",
+  "git_head_at_run": "70238c9c098e78dba3407b14467c2ab39f503714",
+  "implementation": "CPython",
+  "network_or_external_compute": "not used",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "selected_ml_package_presence_not_used": {
+    "numpy": "installed",
+    "pytest": null,
+    "sklearn": "installed",
+    "torch": "installed"
+  }
+}

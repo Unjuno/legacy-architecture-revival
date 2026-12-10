@@ -1,0 +1,85 @@
+{
+  "bounded_fixture_pass": true,
+  "paper_restriction": {
+    "passed": true,
+    "violations": []
+  },
+  "rules": [
+    {
+      "conclusion": "fly(a)",
+      "id": "r1",
+      "justifications": [
+        "not injured(a)"
+      ],
+      "prerequisites": [
+        "bird(a)"
+      ]
+    },
+    {
+      "conclusion": "not fly(a)",
+      "id": "r2",
+      "justifications": [],
+      "prerequisites": [
+        "injured(a)"
+      ]
+    }
+  ],
+  "scope": "bounded hand-authored propositional semantic fixture; not general proof, benchmark, or efficiency evidence",
+  "stages": [
+    {
+      "candidate_fixed_points": [
+        [
+          "bird(a)",
+          "fly(a)"
+        ]
+      ],
+      "facts": [
+        "bird(a)"
+      ],
+      "fly_label": "T",
+      "forward_extension": [
+        "bird(a)",
+        "fly(a)"
+      ],
+      "methods_agree": true,
+      "proof_trace": [
+        {
+          "conclusion": "fly(a)",
+          "rule": "r1"
+        }
+      ],
+      "stage": "initial",
+      "swim_label": "M",
+      "unique_extension_count": 1
+    },
+    {
+      "candidate_fixed_points": [
+        [
+          "bird(a)",
+          "injured(a)",
+          "not fly(a)"
+        ]
+      ],
+      "facts": [
+        "bird(a)",
+        "injured(a)"
+      ],
+      "fly_label": "F",
+      "forward_extension": [
+        "bird(a)",
+        "injured(a)",
+        "not fly(a)"
+      ],
+      "methods_agree": true,
+      "proof_trace": [
+        {
+          "conclusion": "not fly(a)",
+          "rule": "r2"
+        }
+      ],
+      "stage": "after_injury_update",
+      "swim_label": "M",
+      "unique_extension_count": 1
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "command": "Python urllib download from author URLs; pdfinfo; pdftotext -layout; page/section spot check",
+  "date_utc": "2026-12-07",
+  "external_packages": "none",
+  "git_head_at_review": "7d9f999f8406f6f2d718b33f20d408caa8d1d4c0",
+  "network": "public HTTPS only; no paid service or external compute",
+  "pdfinfo": "available",
+  "pdftotext": "available",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+}

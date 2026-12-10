@@ -1,0 +1,10 @@
+{
+  "attempt": 2,
+  "study_id": "R66b",
+  "status": "ADJUDICATION_SERIALIZATION_ABORTED_BEFORE_REPORT",
+  "failure": "Frozen adjudicator reached report serialization but memory_measurements used tuple keys, which JSON object keys do not permit.",
+  "accuracy_or_latency_outputs_changed": false,
+  "memory_outputs_changed": false,
+  "report_created": false,
+  "action": "Preserve attempt. Amend adjudicator to serialize route/seed keys as stable strings and add validation that output is JSON serializable before writing. Commit/push prior to rerun against identical immutable inputs."
+}

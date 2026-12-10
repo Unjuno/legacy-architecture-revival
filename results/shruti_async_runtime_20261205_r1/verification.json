@@ -1,0 +1,9 @@
+{
+  "status": "R34_INDEPENDENT_AUDIT_PASS",
+  "cell_count": 120,
+  "balanced_cell_count": 80,
+  "saved_answer_rows": 122880,
+  "input_files": 60,
+  "failures": [],
+  "independent_oracle": "agenda least-fixed-point; async event routing replay coded separately from runner"
+}

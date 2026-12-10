@@ -1,0 +1,14 @@
+{
+  "experiments/r85_gnn_adequacy/README.md": "680b012ec5c5cb2256731858016704efe26f646e1aa52d341b74f3b30f02d32f",
+  "experiments/r85_gnn_adequacy/audit_data.py": "5987c1c9912701de8455748be16da37ac22b48f1f695e21b3d963480311973a9",
+  "experiments/r85_gnn_adequacy/common.py": "b8dc5322dc6f519ce558fd99935cc5bc8a80808c2d7b01b2a13b3508a0509c9f",
+  "experiments/r85_gnn_adequacy/environment.json": "8206864b2fd2cf79178efb34c469e57eb9b1bd57a21ea807866b1201a2e60ca1",
+  "experiments/r85_gnn_adequacy/evaluate_dev.py": "7644a9d8f59e042a06b4db11bf3e2f20fa0d8af8ce5ff8ed38d0cb198836c6bf",
+  "experiments/r85_gnn_adequacy/generate_fit_dev.py": "b3e9f28329b967e827f633b7bf2abe9caa790eeea84b46bc01f56087fe137929",
+  "experiments/r85_gnn_adequacy/generator_fixture.py": "93445ed007a8e769a9d91cf20610de8c21950cea81b903b53ea1e42c70d8bca8",
+  "experiments/r85_gnn_adequacy/mechanics_fixture.py": "98bdb9ce9b7d21392c105016ee7030990531be67d5df2d6ee6a769aea7a261cf",
+  "experiments/r85_gnn_adequacy/model.py": "8bfb5864aed286e880e5e589edd2cbe14eded0b95b117159c26a863a2f247b56",
+  "experiments/r85_gnn_adequacy/train.py": "494f2868143d6c09344ba1fbda8f96c213c3e297a01306f0560b05cc5ef4bac3",
+  "experiments/r85_gnn_adequacy/verify_dev.py": "de8d14113bb66ec832cd9caab679b3953b6104c47e430fde8d7a1946e81bf438",
+  "research/R85_GRAPH_EQUIVARIANT_ADEQUACY_PLAN.md": "0b036564261fce26fa2703ece3c3e64239e2c9f8e48b31b79763b6c53b626df2"
+}

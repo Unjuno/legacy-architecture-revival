@@ -1,0 +1,79 @@
+{
+  "bootstrap": {
+    "accuracy_metric": "paired exact two-title accuracy difference, marker minus BM25",
+    "accuracy_seed": 314159,
+    "interval": "percentile 95%",
+    "latency_metric": "median per-query BM25/marker latency ratio",
+    "latency_seed": 314159,
+    "replicates": 10000
+  },
+  "counts": {
+    "bridge_rows": 5918,
+    "bridge_rows_ten_contexts": 5899,
+    "bridge_rows_two_support_titles": 5918,
+    "eligible_rows": 5899,
+    "excluded_bridge_wrong_context_count": 19,
+    "total_rows": 7405
+  },
+  "dataset": {
+    "attribution": "Yang et al. (2018), HotpotQA",
+    "input_file": "hotpotqa_distractor_validation_1908d6af.parquet",
+    "input_sha256": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6",
+    "license": "CC BY-SA 4.0",
+    "path": "distractor/validation-00000-of-00001.parquet",
+    "repository": "hotpotqa/hotpot_qa",
+    "revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+    "split": "distractor/validation"
+  },
+  "environment": {
+    "backends": "Python standard library BM25 and marker propagation",
+    "batch_size": 1,
+    "clock_control": "not pinned; cloud virtual CPU",
+    "cpu_count_exposed": 5,
+    "cpu_model": "AMD EPYC 9V74; 5 CPUs exposed (lscpu)",
+    "numpy": "2.3.5",
+    "parquet_read_threads": 1,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "precision": "Python float64 for metrics; Python float for scoring",
+    "processes": 1,
+    "processor": "not reported by platform module",
+    "pyarrow": "22.0.0",
+    "python": "3.12.14",
+    "repository_commit": "a26285fddd71b3e93e72b94a6752b241b3798d34",
+    "runner_sha256": "8dbe04c6f93002563400cb865f74355d0a538dd2dfcb126c7e00c16bdd2d93be"
+  },
+  "limits": [
+    "public benchmark split; not blind confirmation",
+    "document title retrieval only; no answer generation or sentence-level proof evaluation",
+    "no learned extractor; H1 and H2 not tested",
+    "latency is CPU/environment-specific; clocks not pinned",
+    "method operation counts are different units"
+  ],
+  "measurement": {
+    "harness_peak_rss_bytes": 352178176,
+    "latency_scope": "question tokenization, per-query index/graph construction, ranking and result formatting; Parquet loading excluded",
+    "per_pass_wall_seconds": {
+      "bm25": [
+        2.008720456,
+        2.056012685,
+        2.01975799,
+        1.992683682,
+        1.990472157
+      ],
+      "marker": [
+        5.542738452,
+        5.652434717,
+        5.548536199,
+        5.502852101,
+        5.490379738
+      ]
+    },
+    "persistent_index_bytes": 0,
+    "schedule": "interleaved per query, alternating method order by query and repeat",
+    "timing_repeats": 5,
+    "warmup_examples": 50
+  },
+  "protocol": "research/R1_HOTPOTQA_EVIDENCE_RETRIEVAL_PLAN.md",
+  "status": "UNCERTAIN",
+  "study": "R1 HotpotQA supporting-document retrieval pilot"
+}

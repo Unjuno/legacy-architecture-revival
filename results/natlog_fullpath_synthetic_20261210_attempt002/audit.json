@@ -1,0 +1,332 @@
+{
+  "answer_decoder_project_convention": {
+    "#": "UNKNOWN",
+    "=": "YES",
+    "@": "YES",
+    "A": "NO",
+    "|": "NO"
+  },
+  "case_count": 2,
+  "cases": [
+    {
+      "case_id": "U1",
+      "expected": {
+        "answer": "YES",
+        "polarity": "up",
+        "relation": "@"
+      },
+      "hypothesis": "Some animal barks.",
+      "hypothesis_tree": [
+        {
+          "adapter_dep": "det",
+          "head": 1,
+          "i": 0,
+          "lemma": "some",
+          "pos": "DET",
+          "raw_dep": "det",
+          "text": "Some"
+        },
+        {
+          "adapter_dep": "nsubj",
+          "head": 2,
+          "i": 1,
+          "lemma": "animal",
+          "pos": "NOUN",
+          "raw_dep": "nsubj",
+          "text": "animal"
+        },
+        {
+          "adapter_dep": "ROOT",
+          "head": null,
+          "i": 2,
+          "lemma": "bark",
+          "pos": "VERB",
+          "raw_dep": "ROOT",
+          "text": "barks"
+        },
+        {
+          "adapter_dep": "punct",
+          "head": 2,
+          "i": 3,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "raw_dep": "punct",
+          "text": "."
+        }
+      ],
+      "matches": {
+        "answer": true,
+        "polarity": true,
+        "relation": true
+      },
+      "observed": {
+        "alignment": [
+          {
+            "hypothesis_i": 0,
+            "hypothesis_lemma": "some",
+            "op": "KEEP",
+            "premise_i": 0,
+            "premise_lemma": "some"
+          },
+          {
+            "hypothesis_i": 1,
+            "hypothesis_lemma": "animal",
+            "op": "SUB",
+            "premise_i": 1,
+            "premise_lemma": "dog"
+          },
+          {
+            "hypothesis_i": 2,
+            "hypothesis_lemma": "bark",
+            "op": "KEEP",
+            "premise_i": 2,
+            "premise_lemma": "bark"
+          },
+          {
+            "hypothesis_i": 3,
+            "hypothesis_lemma": ".",
+            "op": "KEEP",
+            "premise_i": 3,
+            "premise_lemma": "."
+          }
+        ],
+        "alignment_distance": 1,
+        "answer": "YES",
+        "composed_relation": "@",
+        "edit_relation": "@",
+        "lexical_relation": "premise_concept_subset_hypothesis_concept",
+        "polarity": "up",
+        "polarity_operators": [
+          "quantifier:some:subject"
+        ]
+      },
+      "premise": "Some dog barks.",
+      "premise_tree": [
+        {
+          "adapter_dep": "det",
+          "head": 1,
+          "i": 0,
+          "lemma": "some",
+          "pos": "DET",
+          "raw_dep": "det",
+          "text": "Some"
+        },
+        {
+          "adapter_dep": "nsubj",
+          "head": 2,
+          "i": 1,
+          "lemma": "dog",
+          "pos": "NOUN",
+          "raw_dep": "nsubj",
+          "text": "dog"
+        },
+        {
+          "adapter_dep": "ROOT",
+          "head": null,
+          "i": 2,
+          "lemma": "bark",
+          "pos": "VERB",
+          "raw_dep": "ROOT",
+          "text": "barks"
+        },
+        {
+          "adapter_dep": "punct",
+          "head": 2,
+          "i": 3,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "raw_dep": "punct",
+          "text": "."
+        }
+      ],
+      "stages": {
+        "answer_decoding_seconds": 4.3000000005122274e-07,
+        "five_relation_composition_seconds": 3.2539992389502004e-06,
+        "full_case_seconds": 0.008809262999420753,
+        "premise_scope_seconds": 4.974400144419633e-05,
+        "synthetic_lexical_relation_and_polarity_map_seconds": 1.2389000403345563e-05,
+        "token_alignment_seconds": 5.537300057767425e-05,
+        "tokenize_parse_and_label_normalization_seconds": 0.008607572999608237
+      },
+      "status": "PASS",
+      "synthetic_extensions": {
+        "hypothesis": [
+          "d1",
+          "d2"
+        ],
+        "premise": [
+          "d1"
+        ]
+      }
+    },
+    {
+      "case_id": "D1",
+      "expected": {
+        "answer": "NO",
+        "polarity": "down",
+        "relation": "A"
+      },
+      "hypothesis": "Every animal barks.",
+      "hypothesis_tree": [
+        {
+          "adapter_dep": "det",
+          "head": 1,
+          "i": 0,
+          "lemma": "every",
+          "pos": "DET",
+          "raw_dep": "det",
+          "text": "Every"
+        },
+        {
+          "adapter_dep": "nsubj",
+          "head": 2,
+          "i": 1,
+          "lemma": "animal",
+          "pos": "NOUN",
+          "raw_dep": "nsubj",
+          "text": "animal"
+        },
+        {
+          "adapter_dep": "ROOT",
+          "head": null,
+          "i": 2,
+          "lemma": "bark",
+          "pos": "VERB",
+          "raw_dep": "ROOT",
+          "text": "barks"
+        },
+        {
+          "adapter_dep": "punct",
+          "head": 2,
+          "i": 3,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "raw_dep": "punct",
+          "text": "."
+        }
+      ],
+      "matches": {
+        "answer": true,
+        "polarity": true,
+        "relation": true
+      },
+      "observed": {
+        "alignment": [
+          {
+            "hypothesis_i": 0,
+            "hypothesis_lemma": "every",
+            "op": "KEEP",
+            "premise_i": 0,
+            "premise_lemma": "every"
+          },
+          {
+            "hypothesis_i": 1,
+            "hypothesis_lemma": "animal",
+            "op": "SUB",
+            "premise_i": 1,
+            "premise_lemma": "dog"
+          },
+          {
+            "hypothesis_i": 2,
+            "hypothesis_lemma": "bark",
+            "op": "KEEP",
+            "premise_i": 2,
+            "premise_lemma": "bark"
+          },
+          {
+            "hypothesis_i": 3,
+            "hypothesis_lemma": ".",
+            "op": "KEEP",
+            "premise_i": 3,
+            "premise_lemma": "."
+          }
+        ],
+        "alignment_distance": 1,
+        "answer": "NO",
+        "composed_relation": "A",
+        "edit_relation": "A",
+        "lexical_relation": "premise_concept_subset_hypothesis_concept",
+        "polarity": "down",
+        "polarity_operators": [
+          "quantifier:every:subject"
+        ]
+      },
+      "premise": "Every dog barks.",
+      "premise_tree": [
+        {
+          "adapter_dep": "det",
+          "head": 1,
+          "i": 0,
+          "lemma": "every",
+          "pos": "DET",
+          "raw_dep": "det",
+          "text": "Every"
+        },
+        {
+          "adapter_dep": "nsubj",
+          "head": 2,
+          "i": 1,
+          "lemma": "dog",
+          "pos": "NOUN",
+          "raw_dep": "nsubj",
+          "text": "dog"
+        },
+        {
+          "adapter_dep": "ROOT",
+          "head": null,
+          "i": 2,
+          "lemma": "bark",
+          "pos": "VERB",
+          "raw_dep": "ROOT",
+          "text": "barks"
+        },
+        {
+          "adapter_dep": "punct",
+          "head": 2,
+          "i": 3,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "raw_dep": "punct",
+          "text": "."
+        }
+      ],
+      "stages": {
+        "answer_decoding_seconds": 2.310007403139025e-07,
+        "five_relation_composition_seconds": 1.9730014173546806e-06,
+        "full_case_seconds": 0.005195870000534342,
+        "premise_scope_seconds": 2.765099998214282e-05,
+        "synthetic_lexical_relation_and_polarity_map_seconds": 6.6590000642463565e-06,
+        "token_alignment_seconds": 3.5072000173386186e-05,
+        "tokenize_parse_and_label_normalization_seconds": 0.005114228000820731
+      },
+      "status": "PASS",
+      "synthetic_extensions": {
+        "hypothesis": [
+          "d1",
+          "d2"
+        ],
+        "premise": [
+          "d1"
+        ]
+      }
+    }
+  ],
+  "composition_source": "results/natlog_five_relation_mechanics_20261210_attempt001/audit.json; project-derived completion for unreported cells",
+  "experiment_type": "predeclared_data_free_synthetic_complete_path_mechanics",
+  "limitations": [
+    "the lexical relation provider receives artificial finite extensions directly; no learned lexical model or WordNet resource",
+    "only one content-word substitution plus identity edits is supported",
+    "only two synthetic sentence pairs are evaluated",
+    "answer mapping and unreported composition cells are project conventions",
+    "no corpus accuracy, H1, H2, H3, historical equivalence, or comparative efficiency claim",
+    "timing excludes external resource retrieval and full model-training costs"
+  ],
+  "model_load_seconds": 0.45526155199877394,
+  "model_version": "3.8.0",
+  "parser": "spaCy en_core_web_sm",
+  "passed_cases": 2,
+  "plan": "research/NATLOG_FULL_PATH_SYNTHETIC_PREFLIGHT_20261210.md",
+  "plan_amendment": "research/NATLOG_FULL_PATH_SYNTHETIC_PREFLIGHT_AMENDMENT_001_20261210.md",
+  "spacy_version": "3.8.0",
+  "status": "PASS_ROUTE_WIRING_ONLY"
+}

@@ -1,0 +1,3 @@
+# Data and model notice
+
+All task examples in `inputs/` are generated locally by `experiments/r7_extraction_h1/generate.py`; they contain synthetic nonce entities and no copied external text. The REBEL checkpoint is `Babelscape/rebel-large`, revision `44eb6cb4585df284ce6c4d6a7013f83fe473c052`, whose model card declares CC BY-NC-SA 4.0. The checkpoint weights are not redistributed here. This validation archive is published for noncommercial research with attribution to Huguet Cabot and Navigli's REBEL work and under the checkpoint's applicable attribution/share-alike terms. It grants no commercial-use rights.

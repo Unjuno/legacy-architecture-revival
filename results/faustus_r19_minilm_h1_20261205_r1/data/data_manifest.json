@@ -1,0 +1,21 @@
+{
+  "protocol": "R19_FAUSTUS_MINILM_H1_PLAN",
+  "stage": "validation_only_test_not_generated",
+  "generator_sha256": "16be8cd887e08b0bf7fcb93fbc23f4bfc30b1e27593ea8cc6b1e4ac1dd839a49",
+  "task_source_sha256": "ed4551d13d577c7ee15a49b0ca021b4a7b6b4e2ced8549ca6bea41123d627752",
+  "engine_source_sha256": "c1fd5e3802f1752651b1f85ee18afe39bf85af83ec3a4ac300103019e61a1a2e",
+  "template_manifest_sha256": "3c9904afd6eb3046360b0ff93533300792856d2600add4631968f86214118de5",
+  "model_manifest_sha256": "ec578f13bc202a9697f53b5bbf3fbd34510a0f4b18b5f2290ef6f6ce2328aa86",
+  "train_validation_sha256": "ed1eba906e2721d8512413f848178f32b6668d295630ef7a7a99401bc16af388",
+  "validation_queries_sha256": "27ec808dd46d1b6f89af8eaf397629f0b1132015b44cb7bf488bcbcccae3ad30",
+  "train_rows": 1600,
+  "validation_relation_rows": 800,
+  "validation_graph_queries": 405,
+  "validation_graph_seeds": [
+    591,
+    592,
+    593
+  ],
+  "entity_namespaces_disjoint": true,
+  "test_generated": false
+}

@@ -1,0 +1,107 @@
+{
+  "environment": {
+    "device": "cpu",
+    "peak_rss_kib": 786772,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "precision": "float32",
+    "python": "3.12.14",
+    "threads": 1,
+    "torch": "2.6.0+cpu"
+  },
+  "expected_h2_groups": [
+    "11:development",
+    "23:development",
+    "37:development",
+    "53:development",
+    "71:development"
+  ],
+  "generation_error_count": 0,
+  "input_hashes": {
+    "worlds": "395d425d76709df966e3be73909c4310e6eb211c0bbc4ef7061c58090b370af8"
+  },
+  "model": {
+    "files": [
+      {
+        "bytes": 307867048,
+        "filename": "model.safetensors",
+        "sha256": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749"
+      },
+      {
+        "bytes": 2424064,
+        "filename": "tokenizer.json",
+        "git_blob_sha1": "fc669fbad1a6a82119ca3e1fa75db33ee22ca47d",
+        "sha256": "fe2ebbbbde2985be723e0ce18217853e4020c5e9d35bd07be2c27ab9d3ead57a"
+      },
+      {
+        "bytes": 1401,
+        "filename": "config.json",
+        "git_blob_sha1": "360a0073f29a105ced4a366cda27e668b11bb73b",
+        "sha256": "439aa0fecf5a5546a1def68b1fc45e538e2c94528ce805378daf091e2bf6e4de"
+      }
+    ],
+    "model_id": "google/flan-t5-small",
+    "revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+    "weight_sha256": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749"
+  },
+  "output_hashes": {
+    "extractions.jsonl": "052eb9de5f710532a7d5b49dcebea62c4bcbf7130ce39b197ac42c9283ceeba1",
+    "predictions.jsonl": "20fa0694e61bef4266a98979fa6c22453e8f41b6556acd7f1ab4dafe80d5c7ec",
+    "timing_records.jsonl": "629a726b25c162cbd631b39d59edbdb488d057b763e1680b547252761d21a608"
+  },
+  "partition": "development",
+  "processing_errors": [],
+  "prompt_sha256": {
+    "C": "07a362642e012ca7a3b00225f5b7a649215073bb527c1fafc90264d012a706e2",
+    "D": "27c5a6ac50c4b1e82204c534249e035a9666a8785565816459867e422605aca9"
+  },
+  "routes": [
+    "C",
+    "D"
+  ],
+  "scope": "H2 C/D only on the preregistered five-world 16-entity sample; no quality, speed, or H2 adjudication",
+  "selected_world_ids": [
+    "s11_development_n16_w000006",
+    "s11_development_n16_w000042",
+    "s11_development_n16_w000051",
+    "s11_development_n16_w000061",
+    "s11_development_n16_w000076",
+    "s23_development_n16_w000001",
+    "s23_development_n16_w000023",
+    "s23_development_n16_w000054",
+    "s23_development_n16_w000055",
+    "s23_development_n16_w000085",
+    "s37_development_n16_w000014",
+    "s37_development_n16_w000025",
+    "s37_development_n16_w000036",
+    "s37_development_n16_w000090",
+    "s37_development_n16_w000093",
+    "s53_development_n16_w000022",
+    "s53_development_n16_w000024",
+    "s53_development_n16_w000035",
+    "s53_development_n16_w000080",
+    "s53_development_n16_w000085",
+    "s71_development_n16_w000004",
+    "s71_development_n16_w000064",
+    "s71_development_n16_w000072",
+    "s71_development_n16_w000078",
+    "s71_development_n16_w000093"
+  ],
+  "selection_count_per_group": 5,
+  "status": "PASS_MECHANICS_ONLY",
+  "study_id": "controlled_property_inheritance_001",
+  "warmup_profile": {
+    "entities": 16,
+    "extraction_rows_discarded": 1,
+    "prediction_rows_discarded": 42,
+    "process_cpu_ns": 1975884454,
+    "profile_partition": "train",
+    "profile_seed": 909091,
+    "routes": [
+      "C",
+      "D"
+    ],
+    "timing_group_count_discarded": 6,
+    "timing_rows_discarded": 6,
+    "wall_ns": 1977012587
+  }
+}

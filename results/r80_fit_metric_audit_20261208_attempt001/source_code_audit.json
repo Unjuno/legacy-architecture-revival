@@ -1,0 +1,30 @@
+{
+  "answer_generation_search": "rg across pinned repository Python/ipynb source found source JSON answers copied by data/quite.py and downstream consumers; no code that generates the original answer labels was located. This is a bounded repository audit, not proof that no external generation process existed.",
+  "files": {
+    "README.md": {
+      "relevant_lines": "100-110",
+      "sha256": "358ab34f3391f4a04726231f7a789224e9d57b43b0f0fbdc4c90d468d4f5a6a1"
+    },
+    "data/quite.py": {
+      "relevant_lines": "329-342",
+      "sha256": "ea8fbfd1c0aa4640ee492e252ecbf011558a60c022d860f98e6100078c9ab7a1"
+    },
+    "src/experiments/src/neuro_symbolic_generator.py": {
+      "relevant_lines": "268-285",
+      "sha256": "4169c4b0b1a7839d363a086c265902affc91314bb74b4c9c362b03d0eace12ee"
+    },
+    "src/experiments/src/numeric_evaluator.py": {
+      "relevant_lines": "43-55,129-155",
+      "sha256": "aeeeed40346e40bad5ac5e706e7ebc23d41f22beb7720a770e06b6623edd759a"
+    }
+  },
+  "primary_paper": {
+    "arxiv": "2410.10449",
+    "citation": "Schrader et al. (2024), QUITE: Quantifying Uncertainty in Natural Language Text in Bayesian Reasoning Scenarios",
+    "claims_boundary": "Paper states high-level source of labels and manual QA, but does not provide an answer-generation code path or precision/tolerance rule in inspected sections.",
+    "doi": "10.18653/v1/2024.emnlp-main.153",
+    "relevant_sections": "\u00a73.3.2 pp. 5\u20136 (randomly sampled evidence, question, ground-truth probability from underlying subnetwork); \u00a73.4 p. 6 (all QE pairs manually checked/corrected); Appendix D pp. 15\u201316 (standard query/1 example)."
+  },
+  "source_commit": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+  "source_repository": "https://github.com/boschresearch/quite-emnlp24"
+}

@@ -1,0 +1,5322 @@
+{
+  "status": "EXPLORATORY_MECHANISM_DIAGNOSTIC",
+  "protocol": "R4c_HRR_NOISY_QUERY_PLAN",
+  "not_h1_h2_h3": true,
+  "registered_commit": "9e845d9334dabac97e27a8045c5483189cf9b8b5",
+  "data_file": "episodes.jsonl",
+  "data_sha256": "3986bbacfa698f23093c2fbfbfa32db8a371dc5c0a40dbb33382239ab0610b5c",
+  "episodes": 750,
+  "queries_per_episode": 4,
+  "codebook_seeds": [
+    31,
+    37,
+    41
+  ],
+  "dimensions": [
+    512,
+    1024,
+    2048,
+    4096
+  ],
+  "snr_db": [
+    null,
+    20,
+    10,
+    5,
+    0
+  ],
+  "primary_slice": {
+    "fact_count": 16,
+    "snr_db": 10
+  },
+  "mechanics": [
+    {
+      "seed": 31,
+      "dimension": 512,
+      "all_64_pair_codes_unique_by_exact_nearest": true
+    },
+    {
+      "seed": 31,
+      "dimension": 1024,
+      "all_64_pair_codes_unique_by_exact_nearest": true
+    },
+    {
+      "seed": 31,
+      "dimension": 2048,
+      "all_64_pair_codes_unique_by_exact_nearest": true
+    },
+    {
+      "seed": 31,
+      "dimension": 4096,
+      "all_64_pair_codes_unique_by_exact_nearest": true
+    },
+    {
+      "seed": 37,
+      "dimension": 512,
+      "all_64_pair_codes_unique_by_exact_nearest": true
+    },
+    {
+      "seed": 37,
+      "dimension": 1024,
+      "all_64_pair_codes_unique_by_exact_nearest": true
+    },
+    {
+      "seed": 37,
+      "dimension": 2048,
+      "all_64_pair_codes_unique_by_exact_nearest": true
+    },
+    {
+      "seed": 37,
+      "dimension": 4096,
+      "all_64_pair_codes_unique_by_exact_nearest": true
+    },
+    {
+      "seed": 41,
+      "dimension": 512,
+      "all_64_pair_codes_unique_by_exact_nearest": true
+    },
+    {
+      "seed": 41,
+      "dimension": 1024,
+      "all_64_pair_codes_unique_by_exact_nearest": true
+    },
+    {
+      "seed": 41,
+      "dimension": 2048,
+      "all_64_pair_codes_unique_by_exact_nearest": true
+    },
+    {
+      "seed": 41,
+      "dimension": 4096,
+      "all_64_pair_codes_unique_by_exact_nearest": true
+    }
+  ],
+  "cells": [
+    {
+      "codebook_seed": 31,
+      "dimension": 512,
+      "n_facts": 8,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.951,
+      "hrr_episode_bootstrap_95_ci": [
+        0.937,
+        0.964
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.063,
+        -0.036
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 512,
+      "n_facts": 8,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.949,
+      "hrr_episode_bootstrap_95_ci": [
+        0.934,
+        0.962
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.066,
+        -0.038
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 512,
+      "n_facts": 8,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.954,
+      "hrr_episode_bootstrap_95_ci": [
+        0.94,
+        0.967
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.06,
+        -0.033
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 512,
+      "n_facts": 8,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.954,
+      "hrr_episode_bootstrap_95_ci": [
+        0.9399749999999999,
+        0.967
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.060024999999999995,
+        -0.033
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 512,
+      "n_facts": 8,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.94,
+      "hrr_episode_bootstrap_95_ci": [
+        0.925975,
+        0.953
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.074025,
+        -0.047
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.915,
+      "hrr_episode_bootstrap_95_ci": [
+        0.9,
+        0.931
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.1,
+        -0.069
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.916,
+      "hrr_episode_bootstrap_95_ci": [
+        0.9,
+        0.931
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.1,
+        -0.069
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.904,
+      "hrr_episode_bootstrap_95_ci": [
+        0.887,
+        0.921
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.113,
+        -0.079
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.901,
+      "hrr_episode_bootstrap_95_ci": [
+        0.883975,
+        0.919
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.116025,
+        -0.081
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.86,
+      "hrr_episode_bootstrap_95_ci": [
+        0.839,
+        0.881
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.161,
+        -0.119
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 512,
+      "n_facts": 32,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.758,
+      "hrr_episode_bootstrap_95_ci": [
+        0.7319749999999999,
+        0.784
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.268025,
+        -0.216
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 512,
+      "n_facts": 32,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.758,
+      "hrr_episode_bootstrap_95_ci": [
+        0.732,
+        0.783
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.268,
+        -0.217
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 512,
+      "n_facts": 32,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.743,
+      "hrr_episode_bootstrap_95_ci": [
+        0.7169749999999999,
+        0.77
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.28302499999999997,
+        -0.23
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 512,
+      "n_facts": 32,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.704,
+      "hrr_episode_bootstrap_95_ci": [
+        0.677,
+        0.73
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.323,
+        -0.27
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 512,
+      "n_facts": 32,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.643,
+      "hrr_episode_bootstrap_95_ci": [
+        0.615,
+        0.67
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.385,
+        -0.33
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 1024,
+      "n_facts": 8,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.955,
+      "hrr_episode_bootstrap_95_ci": [
+        0.941,
+        0.968
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.059,
+        -0.032
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 1024,
+      "n_facts": 8,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.957,
+      "hrr_episode_bootstrap_95_ci": [
+        0.944,
+        0.9690249999999998
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.056,
+        -0.030975000000000138
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 1024,
+      "n_facts": 8,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.952,
+      "hrr_episode_bootstrap_95_ci": [
+        0.938,
+        0.965
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.062,
+        -0.035
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 1024,
+      "n_facts": 8,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.951,
+      "hrr_episode_bootstrap_95_ci": [
+        0.937,
+        0.964
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.063,
+        -0.036
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 1024,
+      "n_facts": 8,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.953,
+      "hrr_episode_bootstrap_95_ci": [
+        0.938,
+        0.966
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.062,
+        -0.034
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.923,
+      "hrr_episode_bootstrap_95_ci": [
+        0.906,
+        0.938
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.094,
+        -0.062
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.926,
+      "hrr_episode_bootstrap_95_ci": [
+        0.911,
+        0.941
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.089,
+        -0.059
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.926,
+      "hrr_episode_bootstrap_95_ci": [
+        0.909,
+        0.942
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.091,
+        -0.058
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.924,
+      "hrr_episode_bootstrap_95_ci": [
+        0.907,
+        0.939
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.093,
+        -0.061
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.922,
+      "hrr_episode_bootstrap_95_ci": [
+        0.905975,
+        0.9370249999999999
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.094025,
+        -0.06297500000000014
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 1024,
+      "n_facts": 32,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.822,
+      "hrr_episode_bootstrap_95_ci": [
+        0.798,
+        0.845
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.202,
+        -0.155
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 1024,
+      "n_facts": 32,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.824,
+      "hrr_episode_bootstrap_95_ci": [
+        0.801,
+        0.847
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.199,
+        -0.153
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 1024,
+      "n_facts": 32,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.824,
+      "hrr_episode_bootstrap_95_ci": [
+        0.8,
+        0.847
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.2,
+        -0.153
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 1024,
+      "n_facts": 32,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.817,
+      "hrr_episode_bootstrap_95_ci": [
+        0.794,
+        0.838
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.206,
+        -0.162
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 1024,
+      "n_facts": 32,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.775,
+      "hrr_episode_bootstrap_95_ci": [
+        0.75,
+        0.799
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.25,
+        -0.201
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 2048,
+      "n_facts": 8,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.953,
+      "hrr_episode_bootstrap_95_ci": [
+        0.94,
+        0.965
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.06,
+        -0.035
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 2048,
+      "n_facts": 8,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.953,
+      "hrr_episode_bootstrap_95_ci": [
+        0.939,
+        0.966
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.061,
+        -0.034
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 2048,
+      "n_facts": 8,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.955,
+      "hrr_episode_bootstrap_95_ci": [
+        0.942,
+        0.968
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.058,
+        -0.032
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 2048,
+      "n_facts": 8,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.949,
+      "hrr_episode_bootstrap_95_ci": [
+        0.935,
+        0.962
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.065,
+        -0.038
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 2048,
+      "n_facts": 8,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.953,
+      "hrr_episode_bootstrap_95_ci": [
+        0.939,
+        0.966
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.061,
+        -0.034
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.934,
+      "hrr_episode_bootstrap_95_ci": [
+        0.919,
+        0.948
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.081,
+        -0.052
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.933,
+      "hrr_episode_bootstrap_95_ci": [
+        0.917,
+        0.947
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.083,
+        -0.053
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.926,
+      "hrr_episode_bootstrap_95_ci": [
+        0.91,
+        0.941
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.09,
+        -0.059
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.934,
+      "hrr_episode_bootstrap_95_ci": [
+        0.919,
+        0.949
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.081,
+        -0.051
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.934,
+      "hrr_episode_bootstrap_95_ci": [
+        0.918,
+        0.948
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.082,
+        -0.052
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 2048,
+      "n_facts": 32,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.843,
+      "hrr_episode_bootstrap_95_ci": [
+        0.82,
+        0.865
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.18,
+        -0.135
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 2048,
+      "n_facts": 32,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.845,
+      "hrr_episode_bootstrap_95_ci": [
+        0.822,
+        0.868
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.178,
+        -0.132
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 2048,
+      "n_facts": 32,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.842,
+      "hrr_episode_bootstrap_95_ci": [
+        0.818,
+        0.864
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.182,
+        -0.136
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 2048,
+      "n_facts": 32,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.839,
+      "hrr_episode_bootstrap_95_ci": [
+        0.816,
+        0.862
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.184,
+        -0.138
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 2048,
+      "n_facts": 32,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.835,
+      "hrr_episode_bootstrap_95_ci": [
+        0.812,
+        0.858
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.188,
+        -0.142
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 4096,
+      "n_facts": 8,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.952,
+      "hrr_episode_bootstrap_95_ci": [
+        0.937,
+        0.966
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.063,
+        -0.034
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 4096,
+      "n_facts": 8,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.95,
+      "hrr_episode_bootstrap_95_ci": [
+        0.935,
+        0.9630249999999998
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.065,
+        -0.03697500000000013
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 4096,
+      "n_facts": 8,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.95,
+      "hrr_episode_bootstrap_95_ci": [
+        0.936,
+        0.964
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.064,
+        -0.036
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 4096,
+      "n_facts": 8,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.95,
+      "hrr_episode_bootstrap_95_ci": [
+        0.935,
+        0.9630249999999998
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.065,
+        -0.03697500000000013
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 4096,
+      "n_facts": 8,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.958,
+      "hrr_episode_bootstrap_95_ci": [
+        0.944,
+        0.97
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.056,
+        -0.03
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.925,
+      "hrr_episode_bootstrap_95_ci": [
+        0.909,
+        0.941
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.091,
+        -0.059
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.925,
+      "hrr_episode_bootstrap_95_ci": [
+        0.908,
+        0.941
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.092,
+        -0.059
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.927,
+      "hrr_episode_bootstrap_95_ci": [
+        0.912,
+        0.943
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.088,
+        -0.057
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.923,
+      "hrr_episode_bootstrap_95_ci": [
+        0.907,
+        0.939
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.093,
+        -0.061
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.926,
+      "hrr_episode_bootstrap_95_ci": [
+        0.911,
+        0.9410249999999998
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.089,
+        -0.05897500000000013
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 4096,
+      "n_facts": 32,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.854,
+      "hrr_episode_bootstrap_95_ci": [
+        0.832,
+        0.875
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.168,
+        -0.125
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 4096,
+      "n_facts": 32,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.85,
+      "hrr_episode_bootstrap_95_ci": [
+        0.828,
+        0.871
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.172,
+        -0.129
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 4096,
+      "n_facts": 32,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.845,
+      "hrr_episode_bootstrap_95_ci": [
+        0.825,
+        0.866
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.175,
+        -0.134
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 4096,
+      "n_facts": 32,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.851,
+      "hrr_episode_bootstrap_95_ci": [
+        0.83,
+        0.873
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.17,
+        -0.127
+      ]
+    },
+    {
+      "codebook_seed": 31,
+      "dimension": 4096,
+      "n_facts": 32,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.848,
+      "hrr_episode_bootstrap_95_ci": [
+        0.8269749999999999,
+        0.8680249999999998
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.17302499999999998,
+        -0.13197500000000015
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 512,
+      "n_facts": 8,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.951,
+      "hrr_episode_bootstrap_95_ci": [
+        0.937,
+        0.965
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.063,
+        -0.035
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 512,
+      "n_facts": 8,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.952,
+      "hrr_episode_bootstrap_95_ci": [
+        0.937975,
+        0.966
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.062025,
+        -0.034
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 512,
+      "n_facts": 8,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.95,
+      "hrr_episode_bootstrap_95_ci": [
+        0.935,
+        0.963
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.065,
+        -0.037
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 512,
+      "n_facts": 8,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.949,
+      "hrr_episode_bootstrap_95_ci": [
+        0.935,
+        0.962
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.065,
+        -0.038
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 512,
+      "n_facts": 8,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.945,
+      "hrr_episode_bootstrap_95_ci": [
+        0.93,
+        0.958
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.07,
+        -0.042
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.907,
+      "hrr_episode_bootstrap_95_ci": [
+        0.889,
+        0.924
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.111,
+        -0.076
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.906,
+      "hrr_episode_bootstrap_95_ci": [
+        0.888,
+        0.923
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.112,
+        -0.077
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.908,
+      "hrr_episode_bootstrap_95_ci": [
+        0.89,
+        0.924
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.11,
+        -0.076
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.905,
+      "hrr_episode_bootstrap_95_ci": [
+        0.886,
+        0.923
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.114,
+        -0.077
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.84,
+      "hrr_episode_bootstrap_95_ci": [
+        0.817,
+        0.861
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.183,
+        -0.139
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 512,
+      "n_facts": 32,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.736,
+      "hrr_episode_bootstrap_95_ci": [
+        0.707,
+        0.765
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.293,
+        -0.235
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 512,
+      "n_facts": 32,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.738,
+      "hrr_episode_bootstrap_95_ci": [
+        0.709,
+        0.766
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.291,
+        -0.234
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 512,
+      "n_facts": 32,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.728,
+      "hrr_episode_bootstrap_95_ci": [
+        0.701,
+        0.755
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.299,
+        -0.245
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 512,
+      "n_facts": 32,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.686,
+      "hrr_episode_bootstrap_95_ci": [
+        0.659,
+        0.714
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.341,
+        -0.286
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 512,
+      "n_facts": 32,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.608,
+      "hrr_episode_bootstrap_95_ci": [
+        0.577,
+        0.6380249999999998
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.423,
+        -0.3619750000000001
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 1024,
+      "n_facts": 8,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.949,
+      "hrr_episode_bootstrap_95_ci": [
+        0.935,
+        0.962
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.065,
+        -0.038
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 1024,
+      "n_facts": 8,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.948,
+      "hrr_episode_bootstrap_95_ci": [
+        0.934975,
+        0.961
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.065025,
+        -0.039
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 1024,
+      "n_facts": 8,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.943,
+      "hrr_episode_bootstrap_95_ci": [
+        0.927975,
+        0.958
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.07202499999999999,
+        -0.042
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 1024,
+      "n_facts": 8,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.943,
+      "hrr_episode_bootstrap_95_ci": [
+        0.928,
+        0.957
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.072,
+        -0.043
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 1024,
+      "n_facts": 8,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.952,
+      "hrr_episode_bootstrap_95_ci": [
+        0.939,
+        0.965
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.061,
+        -0.035
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.919,
+      "hrr_episode_bootstrap_95_ci": [
+        0.902975,
+        0.935
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.097025,
+        -0.065
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.92,
+      "hrr_episode_bootstrap_95_ci": [
+        0.903,
+        0.935
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.097,
+        -0.065
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.927,
+      "hrr_episode_bootstrap_95_ci": [
+        0.911,
+        0.942
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.089,
+        -0.058
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.918,
+      "hrr_episode_bootstrap_95_ci": [
+        0.9,
+        0.934
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.1,
+        -0.066
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.924,
+      "hrr_episode_bootstrap_95_ci": [
+        0.908,
+        0.939
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.092,
+        -0.061
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 1024,
+      "n_facts": 32,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.842,
+      "hrr_episode_bootstrap_95_ci": [
+        0.817,
+        0.865
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.183,
+        -0.135
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 1024,
+      "n_facts": 32,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.841,
+      "hrr_episode_bootstrap_95_ci": [
+        0.818,
+        0.864
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.182,
+        -0.136
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 1024,
+      "n_facts": 32,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.837,
+      "hrr_episode_bootstrap_95_ci": [
+        0.816,
+        0.858
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.184,
+        -0.142
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 1024,
+      "n_facts": 32,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.823,
+      "hrr_episode_bootstrap_95_ci": [
+        0.798,
+        0.847
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.202,
+        -0.153
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 1024,
+      "n_facts": 32,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.784,
+      "hrr_episode_bootstrap_95_ci": [
+        0.759,
+        0.807
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.241,
+        -0.193
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 2048,
+      "n_facts": 8,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.946,
+      "hrr_episode_bootstrap_95_ci": [
+        0.932,
+        0.959
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.068,
+        -0.041
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 2048,
+      "n_facts": 8,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.946,
+      "hrr_episode_bootstrap_95_ci": [
+        0.932,
+        0.959
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.068,
+        -0.041
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 2048,
+      "n_facts": 8,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.948,
+      "hrr_episode_bootstrap_95_ci": [
+        0.934,
+        0.961
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.066,
+        -0.039
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 2048,
+      "n_facts": 8,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.949,
+      "hrr_episode_bootstrap_95_ci": [
+        0.935,
+        0.962
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.065,
+        -0.038
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 2048,
+      "n_facts": 8,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.95,
+      "hrr_episode_bootstrap_95_ci": [
+        0.935,
+        0.963
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.065,
+        -0.037
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.928,
+      "hrr_episode_bootstrap_95_ci": [
+        0.912,
+        0.945
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.088,
+        -0.055
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.931,
+      "hrr_episode_bootstrap_95_ci": [
+        0.914,
+        0.946
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.086,
+        -0.054
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.931,
+      "hrr_episode_bootstrap_95_ci": [
+        0.915,
+        0.946
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.085,
+        -0.054
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.928,
+      "hrr_episode_bootstrap_95_ci": [
+        0.913,
+        0.944
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.087,
+        -0.056
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.921,
+      "hrr_episode_bootstrap_95_ci": [
+        0.904,
+        0.937
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.096,
+        -0.063
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 2048,
+      "n_facts": 32,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.85,
+      "hrr_episode_bootstrap_95_ci": [
+        0.827,
+        0.873
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.173,
+        -0.127
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 2048,
+      "n_facts": 32,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.853,
+      "hrr_episode_bootstrap_95_ci": [
+        0.829,
+        0.8750249999999998
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.171,
+        -0.12497500000000014
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 2048,
+      "n_facts": 32,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.843,
+      "hrr_episode_bootstrap_95_ci": [
+        0.819,
+        0.8650249999999998
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.181,
+        -0.13497500000000015
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 2048,
+      "n_facts": 32,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.847,
+      "hrr_episode_bootstrap_95_ci": [
+        0.8249749999999999,
+        0.869
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.175025,
+        -0.131
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 2048,
+      "n_facts": 32,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.853,
+      "hrr_episode_bootstrap_95_ci": [
+        0.83,
+        0.876
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.17,
+        -0.124
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 4096,
+      "n_facts": 8,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.942,
+      "hrr_episode_bootstrap_95_ci": [
+        0.927,
+        0.9560249999999998
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.073,
+        -0.04397500000000013
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 4096,
+      "n_facts": 8,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.944,
+      "hrr_episode_bootstrap_95_ci": [
+        0.928,
+        0.959
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.072,
+        -0.041
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 4096,
+      "n_facts": 8,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.946,
+      "hrr_episode_bootstrap_95_ci": [
+        0.93,
+        0.96
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.07,
+        -0.04
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 4096,
+      "n_facts": 8,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.944,
+      "hrr_episode_bootstrap_95_ci": [
+        0.929,
+        0.958
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.071,
+        -0.042
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 4096,
+      "n_facts": 8,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.957,
+      "hrr_episode_bootstrap_95_ci": [
+        0.942,
+        0.97
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.058,
+        -0.03
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.934,
+      "hrr_episode_bootstrap_95_ci": [
+        0.919,
+        0.948
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.081,
+        -0.052
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.932,
+      "hrr_episode_bootstrap_95_ci": [
+        0.917,
+        0.946
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.083,
+        -0.054
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.936,
+      "hrr_episode_bootstrap_95_ci": [
+        0.922,
+        0.949
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.078,
+        -0.051
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.93,
+      "hrr_episode_bootstrap_95_ci": [
+        0.914,
+        0.945
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.086,
+        -0.055
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.937,
+      "hrr_episode_bootstrap_95_ci": [
+        0.923,
+        0.951
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.077,
+        -0.049
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 4096,
+      "n_facts": 32,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.843,
+      "hrr_episode_bootstrap_95_ci": [
+        0.822,
+        0.864
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.178,
+        -0.136
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 4096,
+      "n_facts": 32,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.843,
+      "hrr_episode_bootstrap_95_ci": [
+        0.8199749999999999,
+        0.865
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.180025,
+        -0.135
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 4096,
+      "n_facts": 32,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.836,
+      "hrr_episode_bootstrap_95_ci": [
+        0.813,
+        0.857
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.187,
+        -0.143
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 4096,
+      "n_facts": 32,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.839,
+      "hrr_episode_bootstrap_95_ci": [
+        0.816,
+        0.862
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.184,
+        -0.138
+      ]
+    },
+    {
+      "codebook_seed": 37,
+      "dimension": 4096,
+      "n_facts": 32,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.841,
+      "hrr_episode_bootstrap_95_ci": [
+        0.82,
+        0.862
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.18,
+        -0.138
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 512,
+      "n_facts": 8,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.948,
+      "hrr_episode_bootstrap_95_ci": [
+        0.934,
+        0.962
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.066,
+        -0.038
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 512,
+      "n_facts": 8,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.951,
+      "hrr_episode_bootstrap_95_ci": [
+        0.937,
+        0.964
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.063,
+        -0.036
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 512,
+      "n_facts": 8,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.946,
+      "hrr_episode_bootstrap_95_ci": [
+        0.932,
+        0.959
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.068,
+        -0.041
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 512,
+      "n_facts": 8,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.955,
+      "hrr_episode_bootstrap_95_ci": [
+        0.942,
+        0.967
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.058,
+        -0.033
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 512,
+      "n_facts": 8,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.952,
+      "hrr_episode_bootstrap_95_ci": [
+        0.939,
+        0.965
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.061,
+        -0.035
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.915,
+      "hrr_episode_bootstrap_95_ci": [
+        0.899,
+        0.931
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.101,
+        -0.069
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.915,
+      "hrr_episode_bootstrap_95_ci": [
+        0.899975,
+        0.931
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.100025,
+        -0.069
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.91,
+      "hrr_episode_bootstrap_95_ci": [
+        0.892,
+        0.926
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.108,
+        -0.074
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.904,
+      "hrr_episode_bootstrap_95_ci": [
+        0.887,
+        0.921
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.113,
+        -0.079
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.861,
+      "hrr_episode_bootstrap_95_ci": [
+        0.842,
+        0.881
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.158,
+        -0.119
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 512,
+      "n_facts": 32,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.774,
+      "hrr_episode_bootstrap_95_ci": [
+        0.746,
+        0.8
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.254,
+        -0.2
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 512,
+      "n_facts": 32,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.769,
+      "hrr_episode_bootstrap_95_ci": [
+        0.742,
+        0.795
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.258,
+        -0.205
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 512,
+      "n_facts": 32,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.773,
+      "hrr_episode_bootstrap_95_ci": [
+        0.747,
+        0.798
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.253,
+        -0.202
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 512,
+      "n_facts": 32,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.734,
+      "hrr_episode_bootstrap_95_ci": [
+        0.705,
+        0.762
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.295,
+        -0.238
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 512,
+      "n_facts": 32,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.65,
+      "hrr_episode_bootstrap_95_ci": [
+        0.619,
+        0.681
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.381,
+        -0.319
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 1024,
+      "n_facts": 8,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.949,
+      "hrr_episode_bootstrap_95_ci": [
+        0.935,
+        0.962
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.065,
+        -0.038
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 1024,
+      "n_facts": 8,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.947,
+      "hrr_episode_bootstrap_95_ci": [
+        0.933,
+        0.961
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.067,
+        -0.039
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 1024,
+      "n_facts": 8,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.947,
+      "hrr_episode_bootstrap_95_ci": [
+        0.933,
+        0.961
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.067,
+        -0.039
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 1024,
+      "n_facts": 8,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.948,
+      "hrr_episode_bootstrap_95_ci": [
+        0.934,
+        0.961
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.066,
+        -0.039
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 1024,
+      "n_facts": 8,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.945,
+      "hrr_episode_bootstrap_95_ci": [
+        0.93,
+        0.958
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.07,
+        -0.042
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.932,
+      "hrr_episode_bootstrap_95_ci": [
+        0.916975,
+        0.946
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.083025,
+        -0.054
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.932,
+      "hrr_episode_bootstrap_95_ci": [
+        0.917,
+        0.946
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.083,
+        -0.054
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.934,
+      "hrr_episode_bootstrap_95_ci": [
+        0.918,
+        0.949
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.082,
+        -0.051
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.935,
+      "hrr_episode_bootstrap_95_ci": [
+        0.92,
+        0.949
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.08,
+        -0.051
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.928,
+      "hrr_episode_bootstrap_95_ci": [
+        0.912,
+        0.943
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.088,
+        -0.057
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 1024,
+      "n_facts": 32,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.832,
+      "hrr_episode_bootstrap_95_ci": [
+        0.81,
+        0.855
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.19,
+        -0.145
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 1024,
+      "n_facts": 32,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.836,
+      "hrr_episode_bootstrap_95_ci": [
+        0.812975,
+        0.8570249999999998
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.187025,
+        -0.14297500000000013
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 1024,
+      "n_facts": 32,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.825,
+      "hrr_episode_bootstrap_95_ci": [
+        0.802,
+        0.847
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.198,
+        -0.153
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 1024,
+      "n_facts": 32,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.816,
+      "hrr_episode_bootstrap_95_ci": [
+        0.792,
+        0.839
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.208,
+        -0.161
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 1024,
+      "n_facts": 32,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.784,
+      "hrr_episode_bootstrap_95_ci": [
+        0.758975,
+        0.811
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.241025,
+        -0.189
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 2048,
+      "n_facts": 8,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.948,
+      "hrr_episode_bootstrap_95_ci": [
+        0.935,
+        0.96
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.065,
+        -0.04
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 2048,
+      "n_facts": 8,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.949,
+      "hrr_episode_bootstrap_95_ci": [
+        0.935,
+        0.962
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.065,
+        -0.038
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 2048,
+      "n_facts": 8,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.949,
+      "hrr_episode_bootstrap_95_ci": [
+        0.936,
+        0.961
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.064,
+        -0.039
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 2048,
+      "n_facts": 8,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.946,
+      "hrr_episode_bootstrap_95_ci": [
+        0.932,
+        0.959
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.068,
+        -0.041
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 2048,
+      "n_facts": 8,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.957,
+      "hrr_episode_bootstrap_95_ci": [
+        0.945,
+        0.968
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.055,
+        -0.032
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.92,
+      "hrr_episode_bootstrap_95_ci": [
+        0.902,
+        0.9370249999999999
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.098,
+        -0.06297500000000014
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.922,
+      "hrr_episode_bootstrap_95_ci": [
+        0.906,
+        0.937
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.094,
+        -0.063
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.92,
+      "hrr_episode_bootstrap_95_ci": [
+        0.903,
+        0.936
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.097,
+        -0.064
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.919,
+      "hrr_episode_bootstrap_95_ci": [
+        0.9,
+        0.937
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.1,
+        -0.063
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.915,
+      "hrr_episode_bootstrap_95_ci": [
+        0.897,
+        0.932
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.103,
+        -0.068
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 2048,
+      "n_facts": 32,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.828,
+      "hrr_episode_bootstrap_95_ci": [
+        0.804,
+        0.851
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.196,
+        -0.149
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 2048,
+      "n_facts": 32,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.829,
+      "hrr_episode_bootstrap_95_ci": [
+        0.806,
+        0.852
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.194,
+        -0.148
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 2048,
+      "n_facts": 32,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.833,
+      "hrr_episode_bootstrap_95_ci": [
+        0.809,
+        0.857
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.191,
+        -0.143
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 2048,
+      "n_facts": 32,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.832,
+      "hrr_episode_bootstrap_95_ci": [
+        0.808,
+        0.855
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.192,
+        -0.145
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 2048,
+      "n_facts": 32,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.83,
+      "hrr_episode_bootstrap_95_ci": [
+        0.807,
+        0.854
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.193,
+        -0.146
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 4096,
+      "n_facts": 8,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.953,
+      "hrr_episode_bootstrap_95_ci": [
+        0.941,
+        0.964
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.059,
+        -0.036
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 4096,
+      "n_facts": 8,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.948,
+      "hrr_episode_bootstrap_95_ci": [
+        0.936,
+        0.961
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.064,
+        -0.039
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 4096,
+      "n_facts": 8,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.951,
+      "hrr_episode_bootstrap_95_ci": [
+        0.938,
+        0.964
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.062,
+        -0.036
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 4096,
+      "n_facts": 8,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.946,
+      "hrr_episode_bootstrap_95_ci": [
+        0.933,
+        0.959
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.067,
+        -0.041
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 4096,
+      "n_facts": 8,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.945,
+      "hrr_episode_bootstrap_95_ci": [
+        0.931,
+        0.958
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.069,
+        -0.042
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.927,
+      "hrr_episode_bootstrap_95_ci": [
+        0.911,
+        0.943
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.089,
+        -0.057
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.926,
+      "hrr_episode_bootstrap_95_ci": [
+        0.909,
+        0.941
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.091,
+        -0.059
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.929,
+      "hrr_episode_bootstrap_95_ci": [
+        0.913,
+        0.944
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.087,
+        -0.056
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.93,
+      "hrr_episode_bootstrap_95_ci": [
+        0.914,
+        0.945
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.086,
+        -0.055
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.933,
+      "hrr_episode_bootstrap_95_ci": [
+        0.918,
+        0.947
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.082,
+        -0.053
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 4096,
+      "n_facts": 32,
+      "snr_db": null,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.855,
+      "hrr_episode_bootstrap_95_ci": [
+        0.834,
+        0.875
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.166,
+        -0.125
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 4096,
+      "n_facts": 32,
+      "snr_db": 20,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.855,
+      "hrr_episode_bootstrap_95_ci": [
+        0.836,
+        0.874
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.164,
+        -0.126
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 4096,
+      "n_facts": 32,
+      "snr_db": 10,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.861,
+      "hrr_episode_bootstrap_95_ci": [
+        0.841,
+        0.88
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.159,
+        -0.12
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 4096,
+      "n_facts": 32,
+      "snr_db": 5,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.851,
+      "hrr_episode_bootstrap_95_ci": [
+        0.83,
+        0.871
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.17,
+        -0.129
+      ]
+    },
+    {
+      "codebook_seed": 41,
+      "dimension": 4096,
+      "n_facts": 32,
+      "snr_db": 0,
+      "n_episodes": 250,
+      "n_queries": 1000,
+      "bootstrap_resamples": 2000,
+      "hrr_accuracy": 0.856,
+      "hrr_episode_bootstrap_95_ci": [
+        0.834,
+        0.878
+      ],
+      "pair_decoder_accuracy": 1.0,
+      "pair_decoder_episode_bootstrap_95_ci": [
+        1.0,
+        1.0
+      ],
+      "paired_hrr_minus_pair_95_ci": [
+        -0.166,
+        -0.122
+      ]
+    }
+  ],
+  "timings": [
+    {
+      "seed": 31,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 181952607,
+      "all_times_ns": [
+        183874141,
+        181952607,
+        182807462,
+        179614307,
+        181398131
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 31,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 4147001,
+      "all_times_ns": [
+        4359265,
+        4210936,
+        4147001,
+        4119391,
+        3993615
+      ],
+      "pair_codebook_build_ns": 1414446
+    },
+    {
+      "seed": 31,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "oracle_dict",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 326802,
+      "all_times_ns": [
+        291189,
+        501490,
+        275847,
+        390907,
+        326802
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 31,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 190368726,
+      "all_times_ns": [
+        190368726,
+        185312469,
+        192792639,
+        194940339,
+        179829966
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 31,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 3875670,
+      "all_times_ns": [
+        3936620,
+        3902010,
+        3842011,
+        3875670,
+        3875420
+      ],
+      "pair_codebook_build_ns": 1414446
+    },
+    {
+      "seed": 31,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 235118917,
+      "all_times_ns": [
+        232369398,
+        235118917,
+        237085939,
+        248781965,
+        232133031
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 31,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 5208562,
+      "all_times_ns": [
+        5258225,
+        5204135,
+        5208562,
+        5322810,
+        5133541
+      ],
+      "pair_codebook_build_ns": 1919703
+    },
+    {
+      "seed": 31,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "oracle_dict",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 270539,
+      "all_times_ns": [
+        270539,
+        290118,
+        264731,
+        312451,
+        258101
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 31,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 236192388,
+      "all_times_ns": [
+        240024029,
+        236980079,
+        234402688,
+        236192388,
+        235764186
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 31,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 5389329,
+      "all_times_ns": [
+        5389329,
+        5177405,
+        5313257,
+        5391141,
+        9243081
+      ],
+      "pair_codebook_build_ns": 1919703
+    },
+    {
+      "seed": 31,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 358598467,
+      "all_times_ns": [
+        356494306,
+        359404519,
+        357849860,
+        358598467,
+        377230413
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 31,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 9261253,
+      "all_times_ns": [
+        9386347,
+        9160854,
+        9325757,
+        9261253,
+        9147574
+      ],
+      "pair_codebook_build_ns": 2888370
+    },
+    {
+      "seed": 31,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "oracle_dict",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 310169,
+      "all_times_ns": [
+        310169,
+        326283,
+        273274,
+        264581,
+        316308
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 31,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 365778695,
+      "all_times_ns": [
+        359902053,
+        362148371,
+        365778695,
+        397504687,
+        388995360
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 31,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 10021391,
+      "all_times_ns": [
+        10421232,
+        10021391,
+        10775925,
+        9572850,
+        9991387
+      ],
+      "pair_codebook_build_ns": 2888370
+    },
+    {
+      "seed": 31,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 678073308,
+      "all_times_ns": [
+        674810264,
+        684694423,
+        670385549,
+        688254076,
+        678073308
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 31,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 19636264,
+      "all_times_ns": [
+        19391723,
+        19067635,
+        20226084,
+        19652228,
+        19636264
+      ],
+      "pair_codebook_build_ns": 5437794
+    },
+    {
+      "seed": 31,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "oracle_dict",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 271150,
+      "all_times_ns": [
+        362105,
+        271150,
+        294104,
+        261115,
+        264290
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 31,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 676372205,
+      "all_times_ns": [
+        695997150,
+        676372205,
+        670723064,
+        672705146,
+        695586559
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 31,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 19528515,
+      "all_times_ns": [
+        21381180,
+        18702025,
+        19066533,
+        19528515,
+        19577477
+      ],
+      "pair_codebook_build_ns": 5437794
+    },
+    {
+      "seed": 37,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 183876468,
+      "all_times_ns": [
+        182624391,
+        187613024,
+        195863773,
+        182068881,
+        183876468
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 37,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 3895800,
+      "all_times_ns": [
+        3926356,
+        3908309,
+        3895800,
+        3880868,
+        3893698
+      ],
+      "pair_codebook_build_ns": 1636685
+    },
+    {
+      "seed": 37,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "oracle_dict",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 272412,
+      "all_times_ns": [
+        272412,
+        283598,
+        264600,
+        276538,
+        263599
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 37,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 186648901,
+      "all_times_ns": [
+        186648901,
+        189190171,
+        186522785,
+        186364342,
+        196388427
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 37,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 3877734,
+      "all_times_ns": [
+        3882971,
+        3877734,
+        3859677,
+        4121964,
+        3861971
+      ],
+      "pair_codebook_build_ns": 1636685
+    },
+    {
+      "seed": 37,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 249023524,
+      "all_times_ns": [
+        249023524,
+        243886438,
+        252508203,
+        248448120,
+        253026589
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 37,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 5521019,
+      "all_times_ns": [
+        5560297,
+        7196032,
+        5521019,
+        5505797,
+        5413460
+      ],
+      "pair_codebook_build_ns": 2088573
+    },
+    {
+      "seed": 37,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "oracle_dict",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 271611,
+      "all_times_ns": [
+        271611,
+        263919,
+        274616,
+        280164,
+        258031
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 37,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 241452534,
+      "all_times_ns": [
+        254815028,
+        239434006,
+        237072400,
+        241452534,
+        250482483
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 37,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 5291381,
+      "all_times_ns": [
+        5291381,
+        5233765,
+        5526688,
+        5462994,
+        5125235
+      ],
+      "pair_codebook_build_ns": 2088573
+    },
+    {
+      "seed": 37,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 380681277,
+      "all_times_ns": [
+        375312575,
+        380527719,
+        380681277,
+        387678079,
+        386698173
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 37,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 9855391,
+      "all_times_ns": [
+        10375108,
+        9855391,
+        9957031,
+        9478074,
+        9734883
+      ],
+      "pair_codebook_build_ns": 2720223
+    },
+    {
+      "seed": 37,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "oracle_dict",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 290669,
+      "all_times_ns": [
+        301795,
+        289497,
+        604783,
+        290669,
+        286302
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 37,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 375670486,
+      "all_times_ns": [
+        374659802,
+        391860591,
+        374040448,
+        378047348,
+        375670486
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 37,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 12524701,
+      "all_times_ns": [
+        13480408,
+        14206849,
+        12524701,
+        9198167,
+        9238066
+      ],
+      "pair_codebook_build_ns": 2720223
+    },
+    {
+      "seed": 37,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 696729404,
+      "all_times_ns": [
+        657645572,
+        662505555,
+        696729404,
+        715088885,
+        711031121
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 37,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 18801138,
+      "all_times_ns": [
+        18801138,
+        18749672,
+        18590948,
+        19987549,
+        18944940
+      ],
+      "pair_codebook_build_ns": 5030074
+    },
+    {
+      "seed": 37,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "oracle_dict",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 280774,
+      "all_times_ns": [
+        294154,
+        265962,
+        279182,
+        290349,
+        280774
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 37,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 674173765,
+      "all_times_ns": [
+        682500861,
+        676814780,
+        658592776,
+        667871821,
+        674173765
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 37,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 19661638,
+      "all_times_ns": [
+        18709874,
+        19661638,
+        21175712,
+        24036270,
+        19407534
+      ],
+      "pair_codebook_build_ns": 5030074
+    },
+    {
+      "seed": 41,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 190183454,
+      "all_times_ns": [
+        189661774,
+        188849876,
+        190183454,
+        191807110,
+        199860696
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 41,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 4183284,
+      "all_times_ns": [
+        4097667,
+        4273007,
+        4104998,
+        5363124,
+        4183284
+      ],
+      "pair_codebook_build_ns": 1659619
+    },
+    {
+      "seed": 41,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "oracle_dict",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 331869,
+      "all_times_ns": [
+        353131,
+        305241,
+        289757,
+        331869,
+        1093584
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 41,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 193592765,
+      "all_times_ns": [
+        189668253,
+        193592765,
+        188327966,
+        196209166,
+        194509749
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 41,
+      "dimension": 512,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 4002196,
+      "all_times_ns": [
+        4058119,
+        4013514,
+        3919094,
+        4002196,
+        3987585
+      ],
+      "pair_codebook_build_ns": 1659619
+    },
+    {
+      "seed": 41,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 259145222,
+      "all_times_ns": [
+        264634113,
+        255818292,
+        247289785,
+        259145222,
+        259516247
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 41,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 5760802,
+      "all_times_ns": [
+        5912544,
+        5760802,
+        5818928,
+        5408332,
+        5269486
+      ],
+      "pair_codebook_build_ns": 2016061
+    },
+    {
+      "seed": 41,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "oracle_dict",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 278431,
+      "all_times_ns": [
+        278431,
+        379299,
+        274825,
+        267545,
+        279502
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 41,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 244236689,
+      "all_times_ns": [
+        235018616,
+        230888061,
+        244236689,
+        251471776,
+        279701285
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 41,
+      "dimension": 1024,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 5558994,
+      "all_times_ns": [
+        5778447,
+        5876853,
+        5388011,
+        5514838,
+        5558994
+      ],
+      "pair_codebook_build_ns": 2016061
+    },
+    {
+      "seed": 41,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 377423311,
+      "all_times_ns": [
+        387690664,
+        383994678,
+        377423311,
+        376088053,
+        376012911
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 41,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 9647210,
+      "all_times_ns": [
+        9984538,
+        9884609,
+        9647210,
+        9030821,
+        8934109
+      ],
+      "pair_codebook_build_ns": 2759007
+    },
+    {
+      "seed": 41,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "oracle_dict",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 299041,
+      "all_times_ns": [
+        307243,
+        283027,
+        299041,
+        281855,
+        304279
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 41,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 375752161,
+      "all_times_ns": [
+        375752161,
+        373503563,
+        379687657,
+        381984827,
+        374778785
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 41,
+      "dimension": 2048,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 9505945,
+      "all_times_ns": [
+        10490698,
+        9465776,
+        9228776,
+        9505945,
+        11829413
+      ],
+      "pair_codebook_build_ns": 2759007
+    },
+    {
+      "seed": 41,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 655282502,
+      "all_times_ns": [
+        665195116,
+        721675810,
+        645880882,
+        654203801,
+        655282502
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 41,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 18535886,
+      "all_times_ns": [
+        19213475,
+        19969801,
+        18535886,
+        18285607,
+        18523919
+      ],
+      "pair_codebook_build_ns": 5188875
+    },
+    {
+      "seed": 41,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": null,
+      "method": "oracle_dict",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 279382,
+      "all_times_ns": [
+        300002,
+        279382,
+        277440,
+        290589,
+        278902
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 41,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "hrr",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 670910628,
+      "all_times_ns": [
+        670910628,
+        659928794,
+        652278112,
+        871297673,
+        695630703
+      ],
+      "pair_codebook_build_ns": null
+    },
+    {
+      "seed": 41,
+      "dimension": 4096,
+      "n_facts": 16,
+      "snr_db": 10,
+      "method": "pair_decoder",
+      "repetitions": 5,
+      "median_250_episode_pass_ns": 19841684,
+      "all_times_ns": [
+        20191021,
+        19841684,
+        19567771,
+        20902821,
+        18778586
+      ],
+      "pair_codebook_build_ns": 5188875
+    }
+  ],
+  "persistent_bytes": {
+    "512": {
+      "hrr_entity_relation_codebooks": 40960,
+      "pair_decoder_precomputed_pair_code_table": 131072,
+      "one_episode_hrr_memory_vector": 2048,
+      "one_episode_packed_symbolic_triple_payload_by_fact_count": {
+        "8": 24,
+        "16": 48,
+        "32": 96
+      }
+    },
+    "1024": {
+      "hrr_entity_relation_codebooks": 81920,
+      "pair_decoder_precomputed_pair_code_table": 262144,
+      "one_episode_hrr_memory_vector": 4096,
+      "one_episode_packed_symbolic_triple_payload_by_fact_count": {
+        "8": 24,
+        "16": 48,
+        "32": 96
+      }
+    },
+    "2048": {
+      "hrr_entity_relation_codebooks": 163840,
+      "pair_decoder_precomputed_pair_code_table": 524288,
+      "one_episode_hrr_memory_vector": 8192,
+      "one_episode_packed_symbolic_triple_payload_by_fact_count": {
+        "8": 24,
+        "16": 48,
+        "32": 96
+      }
+    },
+    "4096": {
+      "hrr_entity_relation_codebooks": 327680,
+      "pair_decoder_precomputed_pair_code_table": 1048576,
+      "one_episode_hrr_memory_vector": 16384,
+      "one_episode_packed_symbolic_triple_payload_by_fact_count": {
+        "8": 24,
+        "16": 48,
+        "32": 96
+      }
+    }
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "threadpoolctl": "3.6.0",
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      }
+    ],
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "threads": 1,
+    "peak_rss_kib": 148644
+  },
+  "runner_sha256": "9952b564778d7d9d57e6056e23b24c4036518902561b0ee0113a1cdebea95ba9"
+}

@@ -1,0 +1,14 @@
+{
+  "study_id": "R69",
+  "attempt": 5,
+  "stage": "development",
+  "program_seed": 6713,
+  "query_count": 8,
+  "status": "INDEPENDENT_REPLAY_AUDIT_FAILED",
+  "replay_report": "results/r69_query_density_20261206_r1/development_evaluation/program_6713_q8_rerun1/replay.json",
+  "observations": "All 14,400 saved prediction rows exactly matched independent replay; cluster accuracies and bootstrap computation reached the timing audit. The audit reported six timing_coverage errors because it compared graph-major cluster timing to repeat-major flat timing in order.",
+  "root_cause": "Evaluation stores three timing repeats with rep as the outer loop, while cluster_samples_ms groups by cluster; both arrays contain the same measurements but in a different order.",
+  "data_or_model_error": false,
+  "remedy": "Compare timing samples as a multiset after checking three samples per graph and exact value coverage; preserve this failed replay output and write the corrected replay to a distinct path.",
+  "confirmation_data_generated_or_scored": false
+}

@@ -1,0 +1,23 @@
+{
+  "audit_date": "2026-12-07",
+  "status": "PASS_R32_INDEPENDENT_H1_TEST_REPLAY",
+  "data_source_commit": "5369a3bc47f99e836c1bf2a71e7ebd3bf3de1be7",
+  "data_sha256_match": true,
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "model_artifact_hashes_match": true,
+  "model_array_sha256_match": true,
+  "replayed_test_rows": 454,
+  "replayed_ordered_pairs": 13653,
+  "sentence_clusters": 452,
+  "bootstrap_draws": 10000,
+  "all_gold_A_B_predictions_match": true,
+  "bootstrap_draws_match": true,
+  "old_train_result_sha_predicate": "OMITTED_IN_TEMPORARY_VERIFIER_COPY_DUE_POST-RUN_METADATA-CORRECTION_HASH_DRIFT; model array and all source/model hashes remain enforced",
+  "hidden_test_accessed": false,
+  "H1": "PASS_PUBLIC_TEST",
+  "H2": "NOT_RUN",
+  "H3": "NOT_RUN",
+  "fresh_report_sha256": "1c2438465f4c9fa7327e2983ba0ae28165364eb905add1def93408b32efdbbd8",
+  "executed_temporary_verifier_sha256": "42d894a1d0ce5b13b97d124cbd668e02b64fe9439ad57f78b24ddccb49b4d48f",
+  "committed_portable_verifier_sha256": "1325d1a42e4717db6eaa41f7691f30288292d0c5b563a46ec924a2d9188f007d"
+}

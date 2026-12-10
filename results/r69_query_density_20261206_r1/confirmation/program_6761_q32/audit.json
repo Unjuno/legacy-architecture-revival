@@ -1,0 +1,34 @@
+{
+  "clusters": 600,
+  "data_sha256": "35c6cddcf28d84b0e334fad4faa56c9d5600ec6f3d0979ee190a38a44badbca5",
+  "entity_namespaces_disjoint_within_split": true,
+  "error_count": 0,
+  "first_errors": [],
+  "label_counts": {
+    "4:FALSE": 2400,
+    "4:TRUE": 2400,
+    "5:FALSE": 2400,
+    "5:TRUE": 2400,
+    "6:FALSE": 2400,
+    "6:TRUE": 2400,
+    "7:FALSE": 2400,
+    "7:TRUE": 2400
+  },
+  "manifest_sha256": "eaf68d545d975f8e4613152b6ece4fd32cd01328b54e3eaba13f204d3ede0452",
+  "minimum_pool_coverage": {
+    "4_negative": 3689,
+    "4_positive": 43,
+    "5_negative": 3692,
+    "5_positive": 44,
+    "6_negative": 3692,
+    "6_positive": 43,
+    "7_negative": 3687,
+    "7_positive": 45
+  },
+  "oracle_use": "audit-only rule generation from registered synthetic program seed",
+  "program_seed": 6761,
+  "query_count": 32,
+  "stage": "confirmation",
+  "status": "PASS",
+  "study_id": "R69"
+}

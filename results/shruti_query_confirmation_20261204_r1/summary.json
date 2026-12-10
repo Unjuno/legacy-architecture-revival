@@ -1,0 +1,21 @@
+{
+  "status": "EXECUTED_PENDING_INDEPENDENT_VERIFICATION",
+  "scope": "synthetic three-antecedent join screen; marker-inspired IDs only; no broad architecture/H1/H2/H3 claim",
+  "cells": 40,
+  "queries_per_cell": 500,
+  "total_queries": 20000,
+  "k_values": [
+    16,
+    64,
+    256,
+    1024
+  ],
+  "strata": [
+    "sparse",
+    "dense"
+  ],
+  "full_capacity": 1024,
+  "primary_metric": "complete_path_seconds phase_coded/indexed_tuple",
+  "bootstrap_seed_clusters": 5,
+  "whole_run_wall_seconds_descriptive": 4.347247603000142
+}

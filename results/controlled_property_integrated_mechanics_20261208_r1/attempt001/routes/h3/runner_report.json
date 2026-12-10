@@ -1,0 +1,67 @@
+{
+  "environment": {
+    "device": "cpu",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "threads": 1,
+    "torch": "2.6.0+cpu"
+  },
+  "fit_configuration": {
+    "G": {
+      "architecture": {
+        "activation": "ReLU",
+        "dropout": 0.0,
+        "hidden_features": 128,
+        "input": "flattened_entity_category_and_category_value_adjacency_plus_query_one_hot",
+        "output": "value_class",
+        "type": "mlp"
+      },
+      "batch_size": 512,
+      "epochs": 20,
+      "learning_rate": 0.001,
+      "optimizer": "AdamW",
+      "seed_policy": "registered_seed_per_head_scale",
+      "threads": 1,
+      "training_precision": "float32",
+      "weight_decay": 0.01
+    }
+  },
+  "input_hashes": {
+    "fit_worlds": "9790713e001b3a8efc1b2593602f5cbc96cd291d84565883df9ded31d39526cf",
+    "worlds": "a0e8d142d87ee2036d6d7e22a840375f4eb7bb2b3f9bf6379a48f5ae0985975d"
+  },
+  "learned_artifacts": [
+    {
+      "bytes": 111424,
+      "format": "safetensors",
+      "path": "results/controlled_property_integrated_mechanics_20261208_r1/attempt001/routes/h3/models/G/seed_11/scale_16/head.safetensors",
+      "route": "G",
+      "scale_entities": 16,
+      "seed": 11,
+      "sha256": "b7d164553a5be1154af276d19bbd30dfc1eb58501155e00b60561cbe442903d0"
+    },
+    {
+      "bytes": 1622952,
+      "format": "safetensors",
+      "path": "results/controlled_property_integrated_mechanics_20261208_r1/attempt001/routes/h3/models/G/seed_11/scale_64/head.safetensors",
+      "route": "G",
+      "scale_entities": 64,
+      "seed": 11,
+      "sha256": "7c460ddba7db64f4caf876b608e405d2b13cedd0beeb7c94534404ceed053c44"
+    }
+  ],
+  "output_hashes": {
+    "extractions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "predictions.jsonl": "e100221c757b753f0765cfcaa92fffe381c62bd2de8786d3399e1e5e772f43ee",
+    "timing_records.jsonl": "d5e4ecc27dc248cc607050ed26da2b1066209117e97ef2125d9e3c80e63f0339"
+  },
+  "partition": "development",
+  "routes": [
+    "E",
+    "G"
+  ],
+  "scope": "H3 structured graph/query lane only; no text extraction, H1, H2, or efficiency adjudication",
+  "status": "PASS_MECHANICS_ONLY",
+  "study_id": "controlled_property_inheritance_001"
+}

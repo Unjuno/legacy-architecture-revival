@@ -1,0 +1,19 @@
+{
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "scikit_learn": "1.8.0",
+  "spacy": "3.8.0",
+  "parser_model": "en_core_web_sm 3.8.0",
+  "model_wheel_sha256": "1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85",
+  "cpu_model": "AMD EPYC 9V74",
+  "visible_cpus": 5,
+  "ram_visible_gib": 17,
+  "threads": {
+    "OMP_NUM_THREADS": 5,
+    "OPENBLAS_NUM_THREADS": 5,
+    "MKL_NUM_THREADS": 5
+  },
+  "data_accessed": false,
+  "measurement_method": "fresh process per dense/sparse seed, parser and lookup; resource.getrusage(RUSAGE_SELF).ru_maxrss"
+}

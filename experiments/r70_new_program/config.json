@@ -1,0 +1,21 @@
+{
+  "study_id": "R70",
+  "version": 1,
+  "program_seeds": [6803, 6827, 6841],
+  "teacher_seeds": [41, 53, 67],
+  "mlp_seeds": [41, 53, 67],
+  "split_clusters": {"train": 6000, "fit_development": 1200, "development": 300, "confirmation": 600},
+  "train_entity_count_ranges_even_half_open": [16, 24],
+  "fit_development_entity_count_ranges_even_half_open": [24, 40],
+  "development_confirmation_entities": 62,
+  "development_confirmation_edges": 132,
+  "queries_per_cluster": {"train": 8, "development": [128, 256], "confirmation": [128, 256]},
+  "split_seed_offsets": {"train": 1, "fit_development": 2, "development": 92, "confirmation": 93},
+  "bootstrap": {"resamples": 10000, "accuracy_base_seed": 701314, "latency_base_seed": 711314, "unit": "graph_cluster"},
+  "runtime": {"batch_size": 1, "threads": 1, "precision": "FP32", "timing_repeats": 3, "warmup_requests": 20},
+  "teacher": {"architecture": "R67 query-marked 2-layer width-64 R-GCN", "width": 64, "learning_rate": 0.001, "weight_decay": 0.0001, "batch_clusters": 16, "maximum_epochs": 80, "early_stopping_patience": 8},
+  "mlp": {"input_features": 20, "hidden_width": 64, "hidden_layers": 2, "architecture": "20->64->64->1 ReLU", "seeds": [41, 53, 67], "learning_rate": 0.001, "weight_decay": 0.0001, "batch_queries": 256, "epochs": 100, "optimizer": "Adam", "loss": "binary_cross_entropy_with_logits", "final_epoch_only": true},
+  "program_sampler": "R65 v3 seeded permutation of 16 ordered relation pairs; four per derived relation",
+  "generator_rng": "NumPy PCG64 / default_rng",
+  "energy": "NOT_MEASURED_UNLESS_CALIBRATED_METER_AVAILABLE"
+}

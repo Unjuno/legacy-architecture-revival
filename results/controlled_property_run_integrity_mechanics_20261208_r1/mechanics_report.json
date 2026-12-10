@@ -1,0 +1,78 @@
+{
+  "gate_finalizer": {
+    "cases": {
+      "extract_seed_metrics": true,
+      "global_failure_blocks_all": true,
+      "preserve_lane_independence": true
+    },
+    "scope": "synthetic replay summaries only; no registered data or model outputs",
+    "status": "PASS_MECHANICS_ONLY"
+  },
+  "run_manifest": {
+    "cases": {
+      "artifact_byte_change_rejected": {
+        "errors": [
+          "artifact_predictions_hash_mismatch:data/development/predictions.jsonl",
+          "prediction_replay_hash_mismatch"
+        ],
+        "pass": true
+      },
+      "commit_tree_blob_resolves": {
+        "pass": true,
+        "sha256": "aa06b38573211dc3f8008ef1e67984a02f7fa21606cf78e47b5bee06b9857875"
+      },
+      "confirmation_authorization_manifest_hash_mismatch_rejected": {
+        "errors": [
+          "development_authorization_manifest_hash_mismatch"
+        ],
+        "pass": true
+      },
+      "confirmation_without_authorization_rejected": {
+        "errors": [
+          "development_authorization_not_pass"
+        ],
+        "pass": true
+      },
+      "cross_report_hash_mismatch_rejected": {
+        "errors": [
+          "artifact_prediction_replay_hash_mismatch:reports/development/prediction_replay.json",
+          "artifact_statistics_result_hash_mismatch:reports/development/statistics.json",
+          "prediction_replay_hash_mismatch",
+          "prediction_replay_not_pass",
+          "prediction_replay_route_mismatch",
+          "statistics_replay_hash_mismatch",
+          "statistics_result_not_pass"
+        ],
+        "pass": true
+      },
+      "hash_bound_eligible_confirmation_bundle": {
+        "errors": [],
+        "pass": true
+      },
+      "valid_development_bundle": {
+        "errors": [],
+        "pass": true
+      },
+      "wrong_pinned_model_identity_rejected": {
+        "errors": [
+          "pinned_model_identity_mismatch:minilm"
+        ],
+        "pass": true
+      }
+    },
+    "scope": "temporary synthetic bundle files only; no registered data or model outputs",
+    "status": "PASS_MECHANICS_ONLY"
+  },
+  "scope": "synthetic temporary bundles and records only; no registered data or model outputs",
+  "status": "PASS_MECHANICS_ONLY",
+  "timing": {
+    "cases": {
+      "component_sum_mutation_rejected": true,
+      "duplicate_timing_rejected": true,
+      "missing_timing_rejected": true,
+      "valid_paired_timing_bundle": true
+    },
+    "scope": "synthetic temporary records only; no model outputs or registered data",
+    "status": "PASS_MECHANICS_ONLY"
+  }
+}

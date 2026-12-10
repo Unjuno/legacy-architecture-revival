@@ -1,0 +1,137 @@
+{
+  "learned_synthetic_checks": {
+    "B_minilm_head": {
+      "binary_predictions": true,
+      "coefficient_hashes": [
+        "9a56bcc380a182d137ac547c3c5188f5e43a01682f8a13b7839008a704aadb75",
+        "3ec7e8bad205f9c2fc66d39a86124dad468afa544de3d38d58b3ba126707bb44",
+        "fde4850e8f642576d3c4027242e22ae118ced501a354ad181cdb23c203c28a96",
+        "26c9de771080bd3a88b3e2fae2ddf2800c45b1647d51f9fb68de9f0ee0a491ec",
+        "40a8699d59060118ed5c31eb78c350280c56c2ddba223fa23086f4efebb86872"
+      ],
+      "direct_prediction": 0,
+      "evidence_valid": true,
+      "exactly_two_swapped_calls": true,
+      "feature_shape": [
+        256,
+        768
+      ],
+      "finite_coefficients": true,
+      "fit_iterations_by_seed": [
+        342,
+        339,
+        345,
+        337,
+        384
+      ],
+      "observed_direction_calls": [
+        [
+          "token0",
+          "target0"
+        ],
+        [
+          "target0",
+          "token0"
+        ]
+      ],
+      "prediction_count": 256,
+      "query_evidence": "FALLBACK_REQUIRED",
+      "reverse_feature_prediction": 0,
+      "unique_coefficient_hashes": 5
+    },
+    "C_tfidf": {
+      "coefficient_hashes": [
+        "41019b522ff76cd987dc7aa0924ee23ae4f28ece75ab944f5c729bc95f044e9d",
+        "bc0b9e218fc0b993ff323559eddae17e712d68a5433d15a73d45ca45aa02f690",
+        "afffa0858b9f6330d3078ae90c5e69ab074586a9caebe82443468bf7ff819724",
+        "6f3934dcb9892950c4bf27da75cc2af9cfceba8f2f6458b354891846b0f5299d",
+        "1621399d78b570296979fd5c5e25c25c73926a24956aac36da0c8e5851acaf63"
+      ],
+      "evidence_valid": true,
+      "fit_iterations_by_seed": [
+        276,
+        332,
+        269,
+        338,
+        343
+      ],
+      "query_evidence": "FALLBACK_REQUIRED",
+      "rows": 256,
+      "unique_coefficient_hashes": 5,
+      "vocabulary_size": 3596
+    }
+  },
+  "miniLM_encoder_loaded": false,
+  "new_lexical_queries_added": false,
+  "registered_plan": "research/NATLOG_PROVIDER_ADAPTER_AMENDMENT_001_20261210.md",
+  "seconds": 2.7912197609985014,
+  "status": "PASS_DATA_FREE_PROVIDER_ADAPTERS",
+  "synthetic_fit_only": true,
+  "whic_fracas_payload_accessed": false,
+  "wordnet_example_sentences_used": false,
+  "wordnet_existing_registered_cases": [
+    {
+      "expected": "LEFT_ENTAILS_RIGHT",
+      "left": "sparrow",
+      "observed": "LEFT_ENTAILS_RIGHT",
+      "pass": true,
+      "right": "bird"
+    },
+    {
+      "expected": "RIGHT_ENTAILS_LEFT",
+      "left": "bird",
+      "observed": "RIGHT_ENTAILS_LEFT",
+      "pass": true,
+      "right": "sparrow"
+    },
+    {
+      "expected": "LEFT_ENTAILS_RIGHT",
+      "left": "salmon",
+      "observed": "LEFT_ENTAILS_RIGHT",
+      "pass": true,
+      "right": "fish"
+    },
+    {
+      "expected": "RIGHT_ENTAILS_LEFT",
+      "left": "fish",
+      "observed": "RIGHT_ENTAILS_LEFT",
+      "pass": true,
+      "right": "salmon"
+    },
+    {
+      "expected": "LEFT_ENTAILS_RIGHT",
+      "left": "dolphin",
+      "observed": "LEFT_ENTAILS_RIGHT",
+      "pass": true,
+      "right": "mammal"
+    },
+    {
+      "expected": "RIGHT_ENTAILS_LEFT",
+      "left": "mammal",
+      "observed": "RIGHT_ENTAILS_LEFT",
+      "pass": true,
+      "right": "dolphin"
+    },
+    {
+      "expected": "LEFT_ENTAILS_RIGHT",
+      "left": "robin",
+      "observed": "LEFT_ENTAILS_RIGHT",
+      "pass": true,
+      "right": "bird"
+    },
+    {
+      "expected": "RIGHT_ENTAILS_LEFT",
+      "left": "bird",
+      "observed": "RIGHT_ENTAILS_LEFT",
+      "pass": true,
+      "right": "robin"
+    },
+    {
+      "expected": "OOV",
+      "left": "legacy_unseen_wn_audit_probe_2026",
+      "observed": "OOV",
+      "pass": true,
+      "right": "fish"
+    }
+  ]
+}

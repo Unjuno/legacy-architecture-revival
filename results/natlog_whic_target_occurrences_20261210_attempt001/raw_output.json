@@ -1,0 +1,68 @@
+{
+  "cross_split_overlap_groups_excluded": 1,
+  "eligibility_policy_changed": false,
+  "labels_used_for_diagnostic": false,
+  "model_fit": false,
+  "registered_plan": "research/NATLOG_WHIC_TRAIN_DEV_INTEGRITY_AMENDMENT_002_20261210.md",
+  "row_text_or_target_strings_emitted": false,
+  "splits": {
+    "dev": {
+      "bytes": 162799,
+      "eligible_count_matches_attempt001": true,
+      "git_blob": "218291676128b058fb5553a89cb4e78d9274d597",
+      "left_target_occurrence_buckets_by_right_bucket": {
+        "0": {
+          "0": 35,
+          "1": 210,
+          "2+": 1
+        },
+        "1": {
+          "0": 222,
+          "1": 1217,
+          "2+": 12
+        },
+        "2+": {
+          "0": 0,
+          "1": 1,
+          "2+": 0
+        }
+      },
+      "matrix_total_matches_remaining_rows": true,
+      "rows_after_pair_exclusion": 1698,
+      "rows_with_both_targets_unique": 1217,
+      "rows_with_left_target_not_unique": 247,
+      "rows_with_right_target_not_unique": 270,
+      "sha256": "48718ab116fdc3e47b97e5f0f80ee40086a3af918db022c3f50ad318f1e29186"
+    },
+    "train": {
+      "bytes": 1521231,
+      "eligible_count_matches_attempt001": true,
+      "git_blob": "a504076cb1a35cebac32ea11bf6bd2984c58bb91",
+      "left_target_occurrence_buckets_by_right_bucket": {
+        "0": {
+          "0": 385,
+          "1": 1796,
+          "2+": 0
+        },
+        "1": {
+          "0": 1999,
+          "1": 11475,
+          "2+": 11
+        },
+        "2+": {
+          "0": 8,
+          "1": 36,
+          "2+": 0
+        }
+      },
+      "matrix_total_matches_remaining_rows": true,
+      "rows_after_pair_exclusion": 15710,
+      "rows_with_both_targets_unique": 11475,
+      "rows_with_left_target_not_unique": 2225,
+      "rows_with_right_target_not_unique": 2403,
+      "sha256": "4055318b5ee5bde0fb3c240dd7f939840dd0fd88a4c58822242b8cbc47a10972"
+    }
+  },
+  "status": "PASS_TARGET_OCCURRENCE_AGGREGATE_ONLY",
+  "test_accessed": false
+}

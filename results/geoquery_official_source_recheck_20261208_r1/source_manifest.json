@@ -1,0 +1,24 @@
+{
+  "checked_at_utc": "2026-12-08T07:43:17.430629+00:00",
+  "checker_sha256": "0f4f67f362a26adae77ffcf5adf0b46a08e421d8db86ae34c9c738c1a56a0d3e",
+  "content_type": "text/html",
+  "corpus_payload_requested": false,
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "final_url": "https://www.cs.utexas.edu/~ml/nldata/geoquery.html",
+  "gpl_2_0_notice_present": true,
+  "http_status": 200,
+  "matches_previously_recorded_page_hash": true,
+  "official_ftp_links_listed": [
+    "ftp://ftp.cs.utexas.edu/pub/mooney/nl-ilp-data/geosystem/geobase",
+    "ftp://ftp.cs.utexas.edu/pub/mooney/nl-ilp-data/geosystem/geoqueries880",
+    "ftp://ftp.cs.utexas.edu/pub/mooney/nl-ilp-data/geosystem/geoqueries250",
+    "ftp://ftp.cs.utexas.edu/pub/mooney/nl-ilp-data/geosystem/geoqueries250",
+    "ftp://ftp.cs.utexas.edu/pub/mooney/nl-ilp-data/geosystem/geoquery"
+  ],
+  "page_bytes": 2191,
+  "page_sha256": "ea81ac29433bf7088ff2a8e90a1dfe387b2d6f6eed4c8301753a6338db8ee991",
+  "requested_url": "https://www.cs.utexas.edu/~ml/nldata/geoquery.html"
+}

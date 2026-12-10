@@ -1,0 +1,1281 @@
+{
+  "all_development_cells_qualify": true,
+  "all_probe_tables_recovered": false,
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 101901,
+  "development_cells": [
+    {
+      "depth": 1,
+      "graph_clusters": 1200,
+      "model_seed": 41001,
+      "program_seed": 101,
+      "qualifies": true,
+      "query_accuracy": 0.9991666666666666,
+      "simultaneous_95_lower_bound": 0.9970833333333333
+    },
+    {
+      "depth": 2,
+      "graph_clusters": 1200,
+      "model_seed": 41001,
+      "program_seed": 101,
+      "qualifies": true,
+      "query_accuracy": 0.99875,
+      "simultaneous_95_lower_bound": 0.99625
+    },
+    {
+      "depth": 3,
+      "graph_clusters": 1200,
+      "model_seed": 41001,
+      "program_seed": 101,
+      "qualifies": true,
+      "query_accuracy": 0.9995833333333334,
+      "simultaneous_95_lower_bound": 0.9979166666666667
+    },
+    {
+      "depth": 4,
+      "graph_clusters": 1200,
+      "model_seed": 41001,
+      "program_seed": 101,
+      "qualifies": true,
+      "query_accuracy": 0.9995833333333334,
+      "simultaneous_95_lower_bound": 0.9979166666666667
+    },
+    {
+      "depth": 1,
+      "graph_clusters": 1200,
+      "model_seed": 41003,
+      "program_seed": 101,
+      "qualifies": true,
+      "query_accuracy": 0.99875,
+      "simultaneous_95_lower_bound": 0.99625
+    },
+    {
+      "depth": 2,
+      "graph_clusters": 1200,
+      "model_seed": 41003,
+      "program_seed": 101,
+      "qualifies": true,
+      "query_accuracy": 0.9979166666666667,
+      "simultaneous_95_lower_bound": 0.9945833333333334
+    },
+    {
+      "depth": 3,
+      "graph_clusters": 1200,
+      "model_seed": 41003,
+      "program_seed": 101,
+      "qualifies": true,
+      "query_accuracy": 0.99875,
+      "simultaneous_95_lower_bound": 0.9961568287037037
+    },
+    {
+      "depth": 4,
+      "graph_clusters": 1200,
+      "model_seed": 41003,
+      "program_seed": 101,
+      "qualifies": true,
+      "query_accuracy": 1.0,
+      "simultaneous_95_lower_bound": 1.0
+    },
+    {
+      "depth": 1,
+      "graph_clusters": 1200,
+      "model_seed": 41007,
+      "program_seed": 101,
+      "qualifies": true,
+      "query_accuracy": 0.9991666666666666,
+      "simultaneous_95_lower_bound": 0.9970833333333333
+    },
+    {
+      "depth": 2,
+      "graph_clusters": 1200,
+      "model_seed": 41007,
+      "program_seed": 101,
+      "qualifies": true,
+      "query_accuracy": 1.0,
+      "simultaneous_95_lower_bound": 1.0
+    },
+    {
+      "depth": 3,
+      "graph_clusters": 1200,
+      "model_seed": 41007,
+      "program_seed": 101,
+      "qualifies": true,
+      "query_accuracy": 1.0,
+      "simultaneous_95_lower_bound": 1.0
+    },
+    {
+      "depth": 4,
+      "graph_clusters": 1200,
+      "model_seed": 41007,
+      "program_seed": 101,
+      "qualifies": true,
+      "query_accuracy": 1.0,
+      "simultaneous_95_lower_bound": 1.0
+    },
+    {
+      "depth": 1,
+      "graph_clusters": 1200,
+      "model_seed": 41001,
+      "program_seed": 202,
+      "qualifies": true,
+      "query_accuracy": 0.9995833333333334,
+      "simultaneous_95_lower_bound": 0.9979166666666667
+    },
+    {
+      "depth": 2,
+      "graph_clusters": 1200,
+      "model_seed": 41001,
+      "program_seed": 202,
+      "qualifies": true,
+      "query_accuracy": 0.9991666666666666,
+      "simultaneous_95_lower_bound": 0.9970833333333333
+    },
+    {
+      "depth": 3,
+      "graph_clusters": 1200,
+      "model_seed": 41001,
+      "program_seed": 202,
+      "qualifies": true,
+      "query_accuracy": 0.9991666666666666,
+      "simultaneous_95_lower_bound": 0.9970833333333333
+    },
+    {
+      "depth": 4,
+      "graph_clusters": 1200,
+      "model_seed": 41001,
+      "program_seed": 202,
+      "qualifies": true,
+      "query_accuracy": 1.0,
+      "simultaneous_95_lower_bound": 1.0
+    },
+    {
+      "depth": 1,
+      "graph_clusters": 1200,
+      "model_seed": 41003,
+      "program_seed": 202,
+      "qualifies": true,
+      "query_accuracy": 1.0,
+      "simultaneous_95_lower_bound": 1.0
+    },
+    {
+      "depth": 2,
+      "graph_clusters": 1200,
+      "model_seed": 41003,
+      "program_seed": 202,
+      "qualifies": true,
+      "query_accuracy": 0.99875,
+      "simultaneous_95_lower_bound": 0.99625
+    },
+    {
+      "depth": 3,
+      "graph_clusters": 1200,
+      "model_seed": 41003,
+      "program_seed": 202,
+      "qualifies": true,
+      "query_accuracy": 0.9995833333333334,
+      "simultaneous_95_lower_bound": 0.9979166666666667
+    },
+    {
+      "depth": 4,
+      "graph_clusters": 1200,
+      "model_seed": 41003,
+      "program_seed": 202,
+      "qualifies": true,
+      "query_accuracy": 1.0,
+      "simultaneous_95_lower_bound": 1.0
+    },
+    {
+      "depth": 1,
+      "graph_clusters": 1200,
+      "model_seed": 41007,
+      "program_seed": 202,
+      "qualifies": true,
+      "query_accuracy": 0.9979166666666667,
+      "simultaneous_95_lower_bound": 0.9945833333333334
+    },
+    {
+      "depth": 2,
+      "graph_clusters": 1200,
+      "model_seed": 41007,
+      "program_seed": 202,
+      "qualifies": true,
+      "query_accuracy": 0.99875,
+      "simultaneous_95_lower_bound": 0.9958333333333333
+    },
+    {
+      "depth": 3,
+      "graph_clusters": 1200,
+      "model_seed": 41007,
+      "program_seed": 202,
+      "qualifies": true,
+      "query_accuracy": 0.9979166666666667,
+      "simultaneous_95_lower_bound": 0.9945833333333334
+    },
+    {
+      "depth": 4,
+      "graph_clusters": 1200,
+      "model_seed": 41007,
+      "program_seed": 202,
+      "qualifies": true,
+      "query_accuracy": 0.99875,
+      "simultaneous_95_lower_bound": 0.99625
+    },
+    {
+      "depth": 1,
+      "graph_clusters": 1200,
+      "model_seed": 41001,
+      "program_seed": 303,
+      "qualifies": true,
+      "query_accuracy": 0.9970833333333333,
+      "simultaneous_95_lower_bound": 0.9933333333333333
+    },
+    {
+      "depth": 2,
+      "graph_clusters": 1200,
+      "model_seed": 41001,
+      "program_seed": 303,
+      "qualifies": true,
+      "query_accuracy": 0.9991666666666666,
+      "simultaneous_95_lower_bound": 0.9966666666666667
+    },
+    {
+      "depth": 3,
+      "graph_clusters": 1200,
+      "model_seed": 41001,
+      "program_seed": 303,
+      "qualifies": true,
+      "query_accuracy": 0.9995833333333334,
+      "simultaneous_95_lower_bound": 0.9979166666666667
+    },
+    {
+      "depth": 4,
+      "graph_clusters": 1200,
+      "model_seed": 41001,
+      "program_seed": 303,
+      "qualifies": true,
+      "query_accuracy": 1.0,
+      "simultaneous_95_lower_bound": 1.0
+    },
+    {
+      "depth": 1,
+      "graph_clusters": 1200,
+      "model_seed": 41003,
+      "program_seed": 303,
+      "qualifies": true,
+      "query_accuracy": 0.9975,
+      "simultaneous_95_lower_bound": 0.99375
+    },
+    {
+      "depth": 2,
+      "graph_clusters": 1200,
+      "model_seed": 41003,
+      "program_seed": 303,
+      "qualifies": true,
+      "query_accuracy": 0.9991666666666666,
+      "simultaneous_95_lower_bound": 0.9970833333333333
+    },
+    {
+      "depth": 3,
+      "graph_clusters": 1200,
+      "model_seed": 41003,
+      "program_seed": 303,
+      "qualifies": true,
+      "query_accuracy": 0.9995833333333334,
+      "simultaneous_95_lower_bound": 0.9979166666666667
+    },
+    {
+      "depth": 4,
+      "graph_clusters": 1200,
+      "model_seed": 41003,
+      "program_seed": 303,
+      "qualifies": true,
+      "query_accuracy": 1.0,
+      "simultaneous_95_lower_bound": 1.0
+    },
+    {
+      "depth": 1,
+      "graph_clusters": 1200,
+      "model_seed": 41007,
+      "program_seed": 303,
+      "qualifies": true,
+      "query_accuracy": 0.9991666666666666,
+      "simultaneous_95_lower_bound": 0.9970833333333333
+    },
+    {
+      "depth": 2,
+      "graph_clusters": 1200,
+      "model_seed": 41007,
+      "program_seed": 303,
+      "qualifies": true,
+      "query_accuracy": 1.0,
+      "simultaneous_95_lower_bound": 1.0
+    },
+    {
+      "depth": 3,
+      "graph_clusters": 1200,
+      "model_seed": 41007,
+      "program_seed": 303,
+      "qualifies": true,
+      "query_accuracy": 1.0,
+      "simultaneous_95_lower_bound": 1.0
+    },
+    {
+      "depth": 4,
+      "graph_clusters": 1200,
+      "model_seed": 41007,
+      "program_seed": 303,
+      "qualifies": true,
+      "query_accuracy": 1.0,
+      "simultaneous_95_lower_bound": 1.0
+    }
+  ],
+  "development_predictions_path": "development_predictions.jsonl",
+  "development_predictions_sha256": "cc4e6c12e2dba2ffca4aaa43a82c48910c68a90ca4b5fcee2804b82206f248b1",
+  "independent_label_audit_sha256": "fd767a2988e41548efd3d2b1cecf32de0f9df18bfc3a1975b250cb5f9954ac66",
+  "probe_cells": [
+    {
+      "correct_head_labels": 252,
+      "exact_pair_vectors": 60,
+      "exact_table_recovery": false,
+      "head_labels": 256,
+      "mismatches": [
+        {
+          "body_pair": [
+            0,
+            4
+          ],
+          "expected_vector": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "logits": [
+            -26.120656967163086,
+            -21.62646484375,
+            -27.558788299560547,
+            -27.344627380371094
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "body_pair": [
+            1,
+            3
+          ],
+          "expected_vector": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            7.906580448150635,
+            -1.3660688400268555,
+            6.25000524520874,
+            -0.9011666178703308
+          ],
+          "prediction_vector": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "body_pair": [
+            1,
+            5
+          ],
+          "expected_vector": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "logits": [
+            -35.2225456237793,
+            -34.50960922241211,
+            -36.8539924621582,
+            -33.789405822753906
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "body_pair": [
+            6,
+            2
+          ],
+          "expected_vector": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "logits": [
+            -58.68227767944336,
+            -52.63899230957031,
+            -59.83892822265625,
+            -57.17720413208008
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "model_seed": 41001,
+      "pairs": 64,
+      "program_seed": 101
+    },
+    {
+      "correct_head_labels": 252,
+      "exact_pair_vectors": 60,
+      "exact_table_recovery": false,
+      "head_labels": 256,
+      "mismatches": [
+        {
+          "body_pair": [
+            0,
+            4
+          ],
+          "expected_vector": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "logits": [
+            -18.313823699951172,
+            -13.338081359863281,
+            -16.318008422851562,
+            -17.005830764770508
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "body_pair": [
+            1,
+            3
+          ],
+          "expected_vector": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            6.904603004455566,
+            5.8949689865112305,
+            -0.46968507766723633,
+            -9.034857749938965
+          ],
+          "prediction_vector": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "body_pair": [
+            1,
+            5
+          ],
+          "expected_vector": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "logits": [
+            -19.847883224487305,
+            -15.386802673339844,
+            -18.45947265625,
+            -19.158456802368164
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "body_pair": [
+            6,
+            2
+          ],
+          "expected_vector": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "logits": [
+            -23.66584014892578,
+            -18.915082931518555,
+            -21.54697608947754,
+            -19.886152267456055
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "model_seed": 41003,
+      "pairs": 64,
+      "program_seed": 101
+    },
+    {
+      "correct_head_labels": 251,
+      "exact_pair_vectors": 59,
+      "exact_table_recovery": false,
+      "head_labels": 256,
+      "mismatches": [
+        {
+          "body_pair": [
+            0,
+            3
+          ],
+          "expected_vector": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            -10.386689186096191,
+            1.561937928199768,
+            -8.672176361083984,
+            -21.308237075805664
+          ],
+          "prediction_vector": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "body_pair": [
+            0,
+            4
+          ],
+          "expected_vector": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "logits": [
+            -30.958154678344727,
+            -24.512121200561523,
+            -26.449140548706055,
+            -33.797428131103516
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "body_pair": [
+            1,
+            3
+          ],
+          "expected_vector": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            10.220670700073242,
+            2.36871075630188,
+            -12.267117500305176,
+            -26.240083694458008
+          ],
+          "prediction_vector": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "body_pair": [
+            1,
+            5
+          ],
+          "expected_vector": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "logits": [
+            -48.06068420410156,
+            -48.22560501098633,
+            -50.23808288574219,
+            -49.90725326538086
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "body_pair": [
+            6,
+            2
+          ],
+          "expected_vector": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "logits": [
+            -33.64186477661133,
+            -26.81861686706543,
+            -28.544361114501953,
+            -32.93680191040039
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "model_seed": 41007,
+      "pairs": 64,
+      "program_seed": 101
+    },
+    {
+      "correct_head_labels": 253,
+      "exact_pair_vectors": 61,
+      "exact_table_recovery": false,
+      "head_labels": 256,
+      "mismatches": [
+        {
+          "body_pair": [
+            4,
+            3
+          ],
+          "expected_vector": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "logits": [
+            -20.158802032470703,
+            -22.11692237854004,
+            -15.375235557556152,
+            -20.387470245361328
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "body_pair": [
+            5,
+            2
+          ],
+          "expected_vector": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "logits": [
+            -17.389169692993164,
+            -20.01487922668457,
+            -13.061660766601562,
+            -16.77735137939453
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "body_pair": [
+            6,
+            1
+          ],
+          "expected_vector": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "logits": [
+            -29.89142608642578,
+            -33.41677474975586,
+            -26.883127212524414,
+            -31.248512268066406
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "model_seed": 41001,
+      "pairs": 64,
+      "program_seed": 202
+    },
+    {
+      "correct_head_labels": 253,
+      "exact_pair_vectors": 61,
+      "exact_table_recovery": false,
+      "head_labels": 256,
+      "mismatches": [
+        {
+          "body_pair": [
+            4,
+            3
+          ],
+          "expected_vector": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "logits": [
+            -23.9947566986084,
+            -20.3370418548584,
+            -19.997817993164062,
+            -26.759204864501953
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "body_pair": [
+            5,
+            2
+          ],
+          "expected_vector": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "logits": [
+            -21.217531204223633,
+            -17.509159088134766,
+            -16.951772689819336,
+            -24.250614166259766
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "body_pair": [
+            6,
+            1
+          ],
+          "expected_vector": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "logits": [
+            -36.638614654541016,
+            -31.991106033325195,
+            -31.374181747436523,
+            -35.29049301147461
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "model_seed": 41003,
+      "pairs": 64,
+      "program_seed": 202
+    },
+    {
+      "correct_head_labels": 246,
+      "exact_pair_vectors": 59,
+      "exact_table_recovery": false,
+      "head_labels": 256,
+      "mismatches": [
+        {
+          "body_pair": [
+            2,
+            0
+          ],
+          "expected_vector": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            6.938065528869629,
+            6.834441661834717,
+            6.775233268737793,
+            6.263462066650391
+          ],
+          "prediction_vector": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "body_pair": [
+            2,
+            4
+          ],
+          "expected_vector": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            1.3162713050842285,
+            1.3062125444412231,
+            1.1296733617782593,
+            0.5830332040786743
+          ],
+          "prediction_vector": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "body_pair": [
+            4,
+            3
+          ],
+          "expected_vector": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "logits": [
+            -8.363274574279785,
+            -8.340361595153809,
+            -8.432112693786621,
+            -8.673076629638672
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "body_pair": [
+            5,
+            2
+          ],
+          "expected_vector": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "logits": [
+            -11.789713859558105,
+            -11.750482559204102,
+            -11.837067604064941,
+            -12.040621757507324
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "body_pair": [
+            6,
+            1
+          ],
+          "expected_vector": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "logits": [
+            -11.527765274047852,
+            -11.481690406799316,
+            -11.56484317779541,
+            -11.776750564575195
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "model_seed": 41007,
+      "pairs": 64,
+      "program_seed": 202
+    },
+    {
+      "correct_head_labels": 251,
+      "exact_pair_vectors": 60,
+      "exact_table_recovery": false,
+      "head_labels": 256,
+      "mismatches": [
+        {
+          "body_pair": [
+            0,
+            1
+          ],
+          "expected_vector": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            9.402877807617188,
+            -2.4753785133361816,
+            3.1965670585632324,
+            3.7166907787323
+          ],
+          "prediction_vector": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "body_pair": [
+            1,
+            5
+          ],
+          "expected_vector": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "logits": [
+            -17.2871036529541,
+            -19.756540298461914,
+            -20.023099899291992,
+            -20.25827980041504
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "body_pair": [
+            3,
+            6
+          ],
+          "expected_vector": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "logits": [
+            -10.513877868652344,
+            -13.785421371459961,
+            -13.910792350769043,
+            -14.135890007019043
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "body_pair": [
+            4,
+            3
+          ],
+          "expected_vector": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "logits": [
+            -18.710187911987305,
+            -20.734146118164062,
+            -21.399938583374023,
+            -21.66340446472168
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "model_seed": 41001,
+      "pairs": 64,
+      "program_seed": 303
+    },
+    {
+      "correct_head_labels": 251,
+      "exact_pair_vectors": 60,
+      "exact_table_recovery": false,
+      "head_labels": 256,
+      "mismatches": [
+        {
+          "body_pair": [
+            0,
+            1
+          ],
+          "expected_vector": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "logits": [
+            6.772014617919922,
+            -1.312742829322815,
+            3.01250958442688,
+            0.25689733028411865
+          ],
+          "prediction_vector": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "body_pair": [
+            1,
+            5
+          ],
+          "expected_vector": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "logits": [
+            -50.21808624267578,
+            -42.487586975097656,
+            -50.69391632080078,
+            -46.89992904663086
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "body_pair": [
+            3,
+            6
+          ],
+          "expected_vector": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "logits": [
+            -19.389450073242188,
+            -15.497766494750977,
+            -19.932231903076172,
+            -16.734050750732422
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "body_pair": [
+            4,
+            3
+          ],
+          "expected_vector": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "logits": [
+            -23.988418579101562,
+            -18.812482833862305,
+            -24.551925659179688,
+            -21.13739013671875
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "model_seed": 41003,
+      "pairs": 64,
+      "program_seed": 303
+    },
+    {
+      "correct_head_labels": 253,
+      "exact_pair_vectors": 61,
+      "exact_table_recovery": false,
+      "head_labels": 256,
+      "mismatches": [
+        {
+          "body_pair": [
+            1,
+            5
+          ],
+          "expected_vector": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "logits": [
+            -34.25919723510742,
+            -28.20013999938965,
+            -43.465206146240234,
+            -40.50004959106445
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "body_pair": [
+            3,
+            6
+          ],
+          "expected_vector": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "logits": [
+            -24.957311630249023,
+            -18.048002243041992,
+            -32.96957015991211,
+            -30.464406967163086
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "body_pair": [
+            4,
+            3
+          ],
+          "expected_vector": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "logits": [
+            -30.506383895874023,
+            -24.025388717651367,
+            -38.37456130981445,
+            -35.2611083984375
+          ],
+          "prediction_vector": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "model_seed": 41007,
+      "pairs": 64,
+      "program_seed": 303
+    }
+  ],
+  "probe_predictions_path": "probe_predictions.jsonl",
+  "probe_predictions_sha256": "9a7b17a60ec63233a9f7cfb7a511635cafc08d5d2fecd37fc47e89f6fe378865",
+  "simultaneous_alpha_tail": 0.001388888888888889,
+  "status": "FAIL_ADEQUACY",
+  "study_id": "R101_TEACHER_DEPTH_PILOT_001"
+}

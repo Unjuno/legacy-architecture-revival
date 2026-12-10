@@ -1,0 +1,103 @@
+{
+  "HAILFINDER_requested": false,
+  "WEP_or_additional_QE_requested": false,
+  "aligned_subnetworks": 8,
+  "answer_values_or_ids_or_text_retained": false,
+  "evidence_nonempty": 153,
+  "field_names_seen": {
+    "answer": 153,
+    "evidences": 153,
+    "id": 153,
+    "query": 153,
+    "reasoning_types": 153,
+    "sampled_nodes": 26
+  },
+  "group_profiles": {
+    "ALARM": {
+      "count_aligned_subnetworks": 1,
+      "qe_records": 18,
+      "qe_target_blocks": 18,
+      "subnetworks": 1,
+      "usable_query_and_evidence_fields": 18
+    },
+    "ASIA": {
+      "count_aligned_subnetworks": 1,
+      "qe_records": 8,
+      "qe_target_blocks": 8,
+      "subnetworks": 1,
+      "usable_query_and_evidence_fields": 8
+    },
+    "CHILD": {
+      "count_aligned_subnetworks": 2,
+      "qe_records": 36,
+      "qe_target_blocks": 36,
+      "subnetworks": 2,
+      "usable_query_and_evidence_fields": 36
+    },
+    "INSURANCE": {
+      "count_aligned_subnetworks": 3,
+      "qe_records": 71,
+      "qe_target_blocks": 71,
+      "subnetworks": 3,
+      "usable_query_and_evidence_fields": 71
+    },
+    "MUNIN": {
+      "count_aligned_subnetworks": 1,
+      "qe_records": 20,
+      "qe_target_blocks": 20,
+      "subnetworks": 1,
+      "usable_query_and_evidence_fields": 20
+    }
+  },
+  "groups_requested": [
+    "ALARM",
+    "ASIA",
+    "CHILD",
+    "INSURANCE",
+    "MUNIN"
+  ],
+  "interpretation": "Field/schema feasibility only; no semantic alignment or parser accuracy claim.",
+  "metadata_git_blob_sha1": "0d568d0e7d92151994e374c2ffc55a6e6d3de55d",
+  "metadata_sha256": "19f9c3d23620f803f59d425f89f86c7a6875e84a8d1cf2a19831739b7f6d9818",
+  "model_fit_or_prediction": false,
+  "official_validation_or_test_requested": false,
+  "payload_bytes": 420319,
+  "protocol_sha256": "d9ee8fa552698d8143417b6f47284e7de10365ef4e9ab2707953a172da09b22b",
+  "query_evidence_field_type_counts": {
+    "evidences=array": 153,
+    "evidences[]=string": 391,
+    "query=string": 153
+  },
+  "query_nonempty": 153,
+  "registered_commit": "c3a258b3162166cf88bf02dc4ac83a905f86c3a2",
+  "reserved_DIABETES_HEPAR2_requested": false,
+  "run": "R79 QUITE train-only QE schema audit",
+  "runner_sha256": "84e138de0a2057c8360bd1597ad15f96f3bea835271a4fa0e6cdbabee330db80",
+  "runtime": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "selected_subnetworks": 8,
+  "source_commit": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+  "source_file_sha256": {
+    "ALARM:alarm0:json": "4c6948b938328f85c91b965b4b30e2599f3be3fdb7e054364ff69787cb3c0211",
+    "ALARM:alarm0:qe_pl": "f6370025101846cd209248a2ad4a5f8ff7ad18badc403d2850d95d5d03954677",
+    "ASIA:asia0:json": "1e14a1bf59a15acf2e2c1a50e343f359def1353bf889b1ade3a6a4ae457b1b63",
+    "ASIA:asia0:qe_pl": "a9d4d02eebffcb99c8cc862d088ca7897228ac354f28e11de18f9b119ae4e26c",
+    "CHILD:child1:json": "4d7360cb17ecb2ba35db9123590a40918f9e2eda36c4b0cab26756b93844ec4b",
+    "CHILD:child1:qe_pl": "d1e560a20ef3f7f379ebece6079a3caa721537bbc0e7493ac69075cefd7bea91",
+    "CHILD:child2:json": "74bbb2fd17fe0c53ef68b1a021530059f35a9608b53c6b6330b4d17adcef6938",
+    "CHILD:child2:qe_pl": "cdeb4b756f813c706e750eb537f9c654d87a845b162baf434028e15bb752ab2b",
+    "INSURANCE:insurance0:json": "4b9a2373b1b2b0cbba45bf65817b92e2844d5380fc0baa643a3e5433d1589113",
+    "INSURANCE:insurance0:qe_pl": "f95e85008bc76138678de82d7ae19b09b9f00a3b29638cacd5db8dab15de6d74",
+    "INSURANCE:insurance1:json": "ae8cbc406d4bd1207bb08393b4d4ae7629266b717660ae955392fbe924614164",
+    "INSURANCE:insurance1:qe_pl": "e2d0b292ef9a72f7fda13b2b6dafb7a0f3d6a1b912fc76f2fb68e2103f2ba8be",
+    "INSURANCE:insurance2:json": "f5b6d93d5bd01aa532353cd0b5e3843301d229b51622d6bbe597b4ae8fb0da46",
+    "INSURANCE:insurance2:qe_pl": "484dec92ae91ba8727ed8868c27e7479e05f1e4b2ff34335657c69601cdae3e1",
+    "MUNIN:munin0:json": "6ef527c745a3c3dd4ad0afd321e379aa765d32346f7df1e6000049c4a547f1e8",
+    "MUNIN:munin0:qe_pl": "15fc67ea37c44b246dd574aa99c4dd1bf3aff5d6f7e373dcde4101d2826cb480"
+  },
+  "status": "PASS_SCHEMA_FEASIBILITY",
+  "total_qe_records": 153,
+  "usable_query_and_evidence_fields": 153
+}

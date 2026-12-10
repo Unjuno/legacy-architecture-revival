@@ -1,0 +1,33 @@
+{
+  "status": "EXECUTED_PENDING_INDEPENDENT_VERIFICATION",
+  "scope": "synthetic finite phase identity \u00d7 predicate bank capacity; no performance/H1/H2/H3 claim",
+  "cells": 75,
+  "seeds": [
+    13,
+    29,
+    47,
+    71,
+    101
+  ],
+  "k1": [
+    2,
+    4,
+    6
+  ],
+  "k2": [
+    1,
+    2,
+    3,
+    4,
+    6
+  ],
+  "wall_seconds_descriptive": 0.004613246004737448,
+  "peak_rss_kib": 12416,
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "",
+    "logical_cpus": 5,
+    "backend": "single-process Python standard library"
+  }
+}

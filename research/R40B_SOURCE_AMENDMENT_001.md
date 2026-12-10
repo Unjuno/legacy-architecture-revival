@@ -1,0 +1,7 @@
+# R40b source amendment 001: portable pinned model verification
+
+Recorded 2026-12-06, before the R40b test member was read or hashed. The first attempt to verify the reconstructed R40 environment through the original R40 `check_freeze()` failed with `FROZEN RUN BLOCKED: installed spaCy/model artifact mismatch`. The exact official `en_core_web_sm` 3.8.0 wheel was downloaded from the public Explosion release and its SHA-256 matched the value frozen in R40 (`1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85`).
+
+The original `model_tree_sha256` includes generated `__pycache__/*.pyc` files. Those bytecode files embed virtual-environment paths, so the stored tree digest is not portable across environments even with the same wheel. The canonical tree digest excluding `__pycache__` is `790f7d5c235e1667bda3fce5cad75fbbb2958d5b147702024cd948d494602502`, matching the wheel contents. R40b leaves the historical freeze manifest and result untouched, verifies all its frozen source-code/train/archive hashes and package versions, checks the official wheel SHA and canonical model tree, and checks the three C model artifact hashes against R40's archive inventory. The verification implementation is included in the R40b code freeze.
+
+This amendment changes only the environment portability check. It does not change the task, models, serving path, thresholds, bootstrap, test member, or test-access sequence.

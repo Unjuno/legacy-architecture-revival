@@ -1,0 +1,69 @@
+{
+  "config_sha256": "91e8b78069110a62ee84d92114b500feb0762965ba254c3eda7b017b89c7c6b1",
+  "confirmation_generated": false,
+  "generator_sha256": "ebd5944a79100d6e0c5d1e2437d40670baccbc8eedd63a838f7caea810aedec4",
+  "oracle_policy": "auditor-only; prohibited to teacher, extraction and student",
+  "programs": [
+    {
+      "oracle_sha256": "a6f8164e1ce3be71c93cff09558d18d62cd2ef1f648429f3c6d974119508672d",
+      "program_config_sha256": "f7369489fa386889e2a73dddee37bf96b6af987459aae7dc441684594c81f30b",
+      "program_seed": 6713,
+      "splits": {
+        "development": {
+          "clusters": 1200,
+          "data_seed": 67132,
+          "path": "development.jsonl",
+          "sha256": "f916b1d5b5e986d08d907930d50e01e837363043e447f258b2e27e91bd192286"
+        },
+        "train": {
+          "clusters": 6000,
+          "data_seed": 67131,
+          "path": "train.jsonl",
+          "sha256": "5d1b9644cc39405a6ed30da7bb3bb405cf368bc9b55a13ba77c7b33ac15bb491"
+        }
+      }
+    },
+    {
+      "oracle_sha256": "4a335382a76f6bf8c995e3934d35ce46fb2a216b04274a2c179e11ecb376ceb2",
+      "program_config_sha256": "5a8ff56594314488251a0ddc664360fdac314ef712f8cacbe4b3bb482d8f42e9",
+      "program_seed": 6733,
+      "splits": {
+        "development": {
+          "clusters": 1200,
+          "data_seed": 67332,
+          "path": "development.jsonl",
+          "sha256": "f38b33da3c2cf5fa0cf4cc7fffed3dfd217b4fbbbbfc581f0986f75152911301"
+        },
+        "train": {
+          "clusters": 6000,
+          "data_seed": 67331,
+          "path": "train.jsonl",
+          "sha256": "5437fe9ded014bbc58668d660f7a0afc17f9a89099b6ba7348a8c0e3a7a08a8b"
+        }
+      }
+    },
+    {
+      "oracle_sha256": "1e67224cc222f6bc5cbbb042085d433ce2b3b4f36bc8edb78bc6dd632f8552e5",
+      "program_config_sha256": "338ea18d29357e36cb1ca62e1e4c9d438b7e5cab2b2241657c4f4ab537ae8771",
+      "program_seed": 6761,
+      "splits": {
+        "development": {
+          "clusters": 1200,
+          "data_seed": 67612,
+          "path": "development.jsonl",
+          "sha256": "fd3719edd944c4e46256065569363b907d64d8f895391ead6371652bbb879ba6"
+        },
+        "train": {
+          "clusters": 6000,
+          "data_seed": 67611,
+          "path": "train.jsonl",
+          "sha256": "ed89d67fb2e9cebc475cbfeefadd73a4f044f63f030edc1c847bbae37c1baa68"
+        }
+      }
+    }
+  ],
+  "source_generator_sha256": "bb81b8bd3119015923b45f33197986b80c658a377be69720cbd0cc1e3df35bee",
+  "source_teacher_config_sha256": "50675275b0ae777327efe983b631a046a23a639d5d291e56988a12342a8a51e3",
+  "stage": "development",
+  "study_id": "R68"
+}

@@ -1,0 +1,93 @@
+{
+  "limitations": [
+    "This cross-audit validates saved verifier outputs and file manifests; it is not a second model execution.",
+    "The HDC result conclusions remain task- and route-specific as stated in their archived reports."
+  ],
+  "manifest_checks": [
+    {
+      "entries": 3,
+      "errors": [],
+      "manifest": "results/r80_replay_reverification_20261208_r1/SHA256SUMS",
+      "status": "PASS"
+    },
+    {
+      "entries": 8,
+      "errors": [],
+      "manifest": "results/hdc_fewrel_train_reverification_20261208_r1/SHA256SUMS",
+      "status": "PASS"
+    },
+    {
+      "entries": 6,
+      "errors": [],
+      "manifest": "results/hdc_digit_archive_reverification_20261208_r1/SHA256SUMS",
+      "status": "PASS"
+    }
+  ],
+  "manifest_status": "PASS",
+  "r80": {
+    "confirmation_scored": false,
+    "errors": [],
+    "gold_oracle_exact": true,
+    "ledger_status": "PASS",
+    "per_seed": [
+      {
+        "all_program_exact_match_rate": 0.0,
+        "answerable_qe": 60,
+        "method": "A_random_t5",
+        "numeric_accuracy": 0.0,
+        "seed": 17,
+        "solver_valid_count": 0,
+        "solver_valid_rate": 0.0
+      },
+      {
+        "all_program_exact_match_rate": 0.0,
+        "answerable_qe": 60,
+        "method": "A_random_t5",
+        "numeric_accuracy": 0.0,
+        "seed": 23,
+        "solver_valid_count": 0,
+        "solver_valid_rate": 0.0
+      },
+      {
+        "all_program_exact_match_rate": 0.0,
+        "answerable_qe": 60,
+        "method": "A_random_t5",
+        "numeric_accuracy": 0.0,
+        "seed": 41,
+        "solver_valid_count": 0,
+        "solver_valid_rate": 0.0
+      },
+      {
+        "all_program_exact_match_rate": 0.0,
+        "answerable_qe": 60,
+        "method": "B_pretrained_flan_t5",
+        "numeric_accuracy": 0.0,
+        "seed": 17,
+        "solver_valid_count": 0,
+        "solver_valid_rate": 0.0
+      },
+      {
+        "all_program_exact_match_rate": 0.0,
+        "answerable_qe": 60,
+        "method": "B_pretrained_flan_t5",
+        "numeric_accuracy": 0.0,
+        "seed": 23,
+        "solver_valid_count": 0,
+        "solver_valid_rate": 0.0
+      },
+      {
+        "all_program_exact_match_rate": 0.0,
+        "answerable_qe": 60,
+        "method": "B_pretrained_flan_t5",
+        "numeric_accuracy": 0.0,
+        "seed": 41,
+        "solver_valid_count": 0,
+        "solver_valid_rate": 0.0
+      }
+    ],
+    "prediction_rows": 1122,
+    "problog_replayed_qes": 372,
+    "source_verifier_status": "INDEPENDENT_PROBLOG_REPLAY_MATCH"
+  },
+  "scope": "archive and seed-ledger cross-audit; no raw data/model execution"
+}

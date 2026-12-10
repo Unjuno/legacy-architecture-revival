@@ -1,0 +1,21 @@
+{
+  "checkpoint_sha256": {
+    "17": "aa6659515571aa84e35e428b3badb3f85bef7e72b17517016d0efee8d8b94516",
+    "23": "9960d9bcb0b1e1c954539348a67dd1b3c3e121aa9f30188fb943c849f739014f",
+    "41": "7dd3a215bd7c1c391eb50dc0bd8358a952bb9616a892dc2abd72f0c209339208"
+  },
+  "confirmation_accessed": false,
+  "gold_graph_oracle_checks": 1200,
+  "prediction_mismatches": 0,
+  "prediction_rows": 3600,
+  "python": "3.12.14",
+  "replayed_rows": 3600,
+  "replayed_seed_accuracy": {
+    "17": 1.0,
+    "23": 1.0,
+    "41": 1.0
+  },
+  "status": "PASS_R61_H3_INDEPENDENT_REPLAY",
+  "summary_matches_replay": true,
+  "torch": "2.6.0+cpu"
+}

@@ -1,0 +1,197 @@
+{
+  "scope": "documentation and split-index metadata only; excludes all corpus examples and labels",
+  "observed_utc_date": "2026-12-07",
+  "addendum_utc_date": "2026-12-07",
+  "sources": {
+    "ut_geoquery_data_page": {
+      "url": "https://www.cs.utexas.edu/~ml/nldata/geoquery.html",
+      "final_url": "https://www.cs.utexas.edu/~ml/nldata/geoquery.html",
+      "content_type": "text/html",
+      "bytes": 2191,
+      "sha256": "ea81ac29433bf7088ff2a8e90a1dfe387b2d6f6eed4c8301753a6338db8ee991",
+      "license_scope_observation": "Page says 'This data is made available under GPL 2.0' and lists the official geobase, geoqueries880, geoqueries250, and geoquery Prolog-format files. It does not explicitly name the separately hosted WASP FunQL corpus.xml."
+    },
+    "ut_geoquery_demo_page": {
+      "url": "https://www.cs.utexas.edu/~ml/geo.html",
+      "final_url": "https://www.cs.utexas.edu/~ml/geo.html",
+      "content_type": "text/html",
+      "bytes": 4417,
+      "sha256": "d2ff6b203be9893c321a5d7a643c70e5587acfe897fc6ab5e88e643aeaf40d06",
+      "note": "Official page describes approximately 800 Prolog facts and 880 natural-language/formal-query pairs; CHILL used Prolog while other systems used an equivalent variable-free functional query language. No payload opened."
+    },
+    "ut_chill_software_page": {
+      "url": "https://www.cs.utexas.edu/~ml/chill.html",
+      "final_url": "https://www.cs.utexas.edu/~ml/chill.html",
+      "content_type": "text/html",
+      "bytes": 7575,
+      "sha256": "db64ea4cd6815449d8ac93fa698412fc7f44ba7e500b50e1515160711907ae1f"
+    },
+    "acl_code_readme": {
+      "url": "https://raw.githubusercontent.com/google-research/language/bcc90d312aa355f507ed128e39b7f6ea4b709537/language/compgen/nqg/README.md",
+      "final_url": "https://raw.githubusercontent.com/google-research/language/bcc90d312aa355f507ed128e39b7f6ea4b709537/language/compgen/nqg/README.md",
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 16271,
+      "sha256": "11d2c4e89f701198d2e2c23f690d32261c1927c3389ece56e4af5a65d1dd6ceb"
+    },
+    "acl_code_license": {
+      "url": "https://raw.githubusercontent.com/google-research/language/bcc90d312aa355f507ed128e39b7f6ea4b709537/LICENSE",
+      "final_url": "https://raw.githubusercontent.com/google-research/language/bcc90d312aa355f507ed128e39b7f6ea4b709537/LICENSE",
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "csl_geoquery_split_tree": {
+      "url": "https://api.github.com/repos/google-research/language/git/trees/bcc90d312aa355f507ed128e39b7f6ea4b709537?recursive=1",
+      "pinned_commit": "bcc90d312aa355f507ed128e39b7f6ea4b709537",
+      "tree_truncated": false,
+      "entries": [
+        {
+          "path": "language/compgen/csl/tasks/geoquery/splits/length.json",
+          "type": "blob",
+          "size": 7861,
+          "git_blob_sha": "2c28ba7b93b92a451cf8a06802a4e48c40ba74d8"
+        },
+        {
+          "path": "language/compgen/csl/tasks/geoquery/splits/template_1.json",
+          "type": "blob",
+          "size": 7861,
+          "git_blob_sha": "71e39f6a0ffe5051ba9b4673e6a5b37857a68c2d"
+        },
+        {
+          "path": "language/compgen/csl/tasks/geoquery/splits/template_2.json",
+          "type": "blob",
+          "size": 7861,
+          "git_blob_sha": "7b580d680d0ba32eb759a83fb69a8cab417f17c7"
+        },
+        {
+          "path": "language/compgen/csl/tasks/geoquery/splits/template_3.json",
+          "type": "blob",
+          "size": 7861,
+          "git_blob_sha": "ae6284eb5bbbf6e06d6627a961151e0c1c29a17d"
+        },
+        {
+          "path": "language/compgen/csl/tasks/geoquery/splits/tmcd_1.json",
+          "type": "blob",
+          "size": 7861,
+          "git_blob_sha": "45102f2af12d683a748f92d6a41b4445de5c4e2c"
+        },
+        {
+          "path": "language/compgen/csl/tasks/geoquery/splits/tmcd_2.json",
+          "type": "blob",
+          "size": 7861,
+          "git_blob_sha": "b3eaa0ff008c8ff8aef4f8a40a99c858c37f55d0"
+        },
+        {
+          "path": "language/compgen/csl/tasks/geoquery/splits/tmcd_3.json",
+          "type": "blob",
+          "size": 7861,
+          "git_blob_sha": "3fb2698c88bc5d671cb5242aeee053fa991c4fee"
+        }
+      ],
+      "note": "Pinned CSL split JSON blobs were fetched and parsed for keys, counts, disjointness, and union size. They contain example indices only; raw index lists were not retained. This is metadata, not example/label access."
+    },
+    "csl_geoquery_split_manifest_audit": {
+      "pinned_commit": "bcc90d312aa355f507ed128e39b7f6ea4b709537",
+      "directory": "language/compgen/csl/tasks/geoquery/splits/",
+      "manifests": {
+        "length.json": {"bytes": 7861, "sha256": "bfe1ea81769f9f8c424a77e907b6e57b0dfae66482b97a73301f51dc3e07a3b4", "split_counts": {"train": 440, "dev": 110, "test": 330}, "pairwise_overlap": 0, "union_size": 880},
+        "template_1.json": {"bytes": 7861, "sha256": "754c79278ce1beeeab03f6e627e425fe7f1d8977a1f55edaff67396ae4adb795", "split_counts": {"train": 438, "dev": 110, "test": 332}, "pairwise_overlap": 0, "union_size": 880},
+        "template_2.json": {"bytes": 7861, "sha256": "37718b1315afc1aaed9e272f4eae3ff53ee309de29aad02197bed65d9ad999f4", "split_counts": {"train": 439, "dev": 110, "test": 331}, "pairwise_overlap": 0, "union_size": 880},
+        "template_3.json": {"bytes": 7861, "sha256": "ff066cefe85c6d8b08771764650c500ca8b467a5011ba551cab666632d52d8f6", "split_counts": {"train": 440, "dev": 110, "test": 330}, "pairwise_overlap": 0, "union_size": 880},
+        "tmcd_1.json": {"bytes": 7861, "sha256": "ca1612c00ab8de1ea62a5b18bd54dff8255bfb35e33c7c65fd681593fc083955", "split_counts": {"train": 440, "dev": 110, "test": 330}, "pairwise_overlap": 0, "union_size": 880},
+        "tmcd_2.json": {"bytes": 7861, "sha256": "d334725fce0c014551fe47d8d708f266bd6987279f30c99b1ca336413a863b27", "split_counts": {"train": 440, "dev": 110, "test": 330}, "pairwise_overlap": 0, "union_size": 880},
+        "tmcd_3.json": {"bytes": 7861, "sha256": "49793305f646a1cd9993f65e91cdd53292219d4e3285dc6db598093a4049bec6", "split_counts": {"train": 440, "dev": 110, "test": 330}, "pairwise_overlap": 0, "union_size": 880}
+      },
+      "note": "These files are under the separate CSL subtree; do not use them as the ACL 2021 NQG paper splits. They contain three-way metadata partitions. A prior audit incorrectly associated these with ACL 2021 and is corrected in the research memo addendum."
+    },
+    "acl_geoquery_splitter": {
+      "url": "https://raw.githubusercontent.com/google-research/language/bcc90d312aa355f507ed128e39b7f6ea4b709537/language/compgen/nqg/tasks/split_dataset.py",
+      "pinned_commit": "bcc90d312aa355f507ed128e39b7f6ea4b709537",
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 1863,
+      "sha256": "18be9e42bf1aafc5b03b6acbe8590060077e9c5ab42b03e9541506fcf1e37c26",
+      "note": "Code writes a separate TSV for each split key; no corpus input was supplied or processed."
+    },
+    "acl2021_nqg_geoquery_split_manifests": {
+      "pinned_commit": "bcc90d312aa355f507ed128e39b7f6ea4b709537",
+      "directory": "language/compgen/nqg/tasks/geoquery/splits/",
+      "manifests": {
+        "standard.json": {"bytes": 7846, "sha256": "e05d48357694bfa7ce9b9257cc05aa413dc843b483af8b1a462f30cbebe8fbc8", "split_counts": {"train": 600, "test": 280}, "pairwise_overlap": 0, "union_size": 880},
+        "length_1.json": {"bytes": 7846, "sha256": "7908c912927f20f692c3edb102d6bc944652d0345a2f51682f3b7ed703973be4", "split_counts": {"train": 440, "test": 440}, "pairwise_overlap": 0, "union_size": 880},
+        "template_1.json": {"bytes": 7846, "sha256": "7549bcc721ac8102de5a513baab5d3d4f438033a552328ddfe7c0284929ab9e0", "split_counts": {"train": 441, "test": 439}, "pairwise_overlap": 0, "union_size": 880},
+        "tmcd_1.json": {"bytes": 7846, "sha256": "49f83b36d7b9c468b3a98c52356e9d8b337d40c420e982e1e1db40abedea7a9e", "split_counts": {"train": 440, "test": 440}, "pairwise_overlap": 0, "union_size": 880}
+      },
+      "note": "These NQG manifests match the ACL 2021 paper's reported compositional train/test counts exactly. The NQG README links to the ACL 2021 paper and says these are the paper splits. Standard is 600/280; Appendix B.1 describes a separate random 500/100 train/validation partition for T5 tuning. IDs only; no corpus rows/labels accessed."
+    },
+    "acl_geoquery_configs": {
+      "pinned_commit": "bcc90d312aa355f507ed128e39b7f6ea4b709537",
+      "model_config": {"path": "language/compgen/csl/tasks/geoquery/model_config.json", "bytes": 286, "sha256": "dc2401550abb1908402e18905037f04cf513bc6c5a36d3672395ffe2aacb15df"},
+      "induction_config": {"path": "language/compgen/csl/tasks/geoquery/induction_config.json", "bytes": 278, "sha256": "9220d8ed28173919e306a6b193af3fae3cc23d436e28dbecc3d51fd62a8d25dd"},
+      "augment_config": {"path": "language/compgen/csl/tasks/geoquery/augment_config.json", "bytes": 131, "sha256": "e86f592a06d8bdaf9a49bc400b8c419eb9014388af3bd12d26d9173308b45688"},
+      "note": "Pinned task configs were read and hashed. They specify model/induction/augmentation parameters but do not explain split-ID handling or dev evaluation."
+    },
+    "acl_geoquery_split_history": {
+      "api_url": "https://api.github.com/repos/google-research/language/commits?path=language/compgen/csl/tasks/geoquery/splits/length.json&per_page=100",
+      "observed_commits": [{"sha": "bcc90d312aa355f507ed128e39b7f6ea4b709537", "date": "2022-03-16T21:41:17Z", "message": "Initial release of code for CSL paper."}],
+      "note": "Public path history exposes only the initial paper-code release; no preceding split-generation commits or rationale were available in this path history."
+    },
+    "acl_csl_readme": {
+      "url": "https://raw.githubusercontent.com/google-research/language/bcc90d312aa355f507ed128e39b7f6ea4b709537/language/compgen/csl/README.md",
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 4294,
+      "sha256": "25c8daf0ddcb45b33e0740e535369396fb9e117ecb3dbc9ff19542ed8088cc02",
+      "note": "The CSL subtree README identifies a separate paper, 'Improving Compositional Generalization with Latent Structure and Data Augmentation.' Its split files are not the ACL 2021 NQG paper manifests."
+    },
+    "acl_paper_split_tuning_appendix": {
+      "url": "https://aclanthology.org/2021.acl-long.75.pdf",
+      "final_url": "https://aclanthology.org/2021.acl-long.75.pdf",
+      "content_type": "application/pdf",
+      "bytes": 501674,
+      "sha256": "479d835b2aeab2a8ae268a9760883aba984d5c8e185595d952af1a867ca06f54",
+      "reviewed_pages": "§5.1 pp. 925-926; Appendix B.1 (PDF page 13 / printed p. 936)",
+      "findings": "Paper reports compositional split train/test counts totaling 880 and describes T5 tuning on a random standard split of 500 train/100 validation. Reviewed appendix does not explain dev partition usage for length/template/TMCD splits."
+    },
+    "acl_geoquery_wasp_page": {
+      "url": "https://www.cs.utexas.edu/~ml/wasp/geo-funql.html",
+      "final_url": "https://www.cs.utexas.edu/~ml/wasp/geo-funql.html",
+      "content_type": "text/html",
+      "bytes": 15657,
+      "sha256": "ca2ad3167ae6cfef2d98e281df5f25dfb4199e638d358a11e7c3839f39adcd07",
+      "note": "Documented FunQL background only; no explicit corpus license statement found."
+    },
+    "acl_geoquery_wasp_manual": {
+      "url": "https://www.cs.utexas.edu/~ml/wasp/manual.html",
+      "final_url": "https://www.cs.utexas.edu/~ml/wasp/manual.html",
+      "content_type": "text/html",
+      "bytes": 31898,
+      "sha256": "21cc28216914170ec0265b55826aad2e48ee761dd7049298691fcf4c03ffcba3",
+      "note": "Documents GeoQuery and RoboCup corpora included in the WASP distribution and says they were used in Kate et al. (2005) and Wong & Mooney (2006); describes XML corpora and multilingual GeoQuery examples. No explicit data license found on the reviewed page."
+    },
+    "ai_lab_chill_listing": {
+      "url": "https://www.cs.utexas.edu/~ai-lab/?CHILL=",
+      "final_url": "https://www.cs.utexas.edu/~ai-lab/?CHILL=",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 3559,
+      "sha256": "576a694e658d20edbb56e761ef66474d5384e7292f2d1f5cb5d3bd6393691ccb",
+      "download_links": [
+        {
+          "href": "http://www.cs.utexas.edu/~ml/chill.html",
+          "label": "TAR"
+        }
+      ]
+    },
+    "chill_description": {
+      "url": "https://www.cs.utexas.edu/~ml/chill.html",
+      "final_url": "https://www.cs.utexas.edu/~ml/chill.html",
+      "content_type": "text/html",
+      "bytes": 7575,
+      "sha256": "db64ea4cd6815449d8ac93fa698412fc7f44ba7e500b50e1515160711907ae1f"
+    },
+    "chill_ftp_probe": {
+      "url": "ftp://ftp.cs.utexas.edu/pub/mooney/chill/",
+      "outcome": "ConnectionRefusedError [Errno 111] Connection refused",
+      "operation": "anonymous FTP directory listing only; no files retrieved",
+      "date_utc": "2026-12-07"
+    }
+  }
+}

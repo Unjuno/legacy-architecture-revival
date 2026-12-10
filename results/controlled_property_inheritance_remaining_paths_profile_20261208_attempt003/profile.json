@@ -1,0 +1,145 @@
+{
+  "bootstrap_dummy_outcome_summaries": {
+    "h1_h3_world_cluster": {
+      "clusters_per_seed": 700,
+      "draw_sha256": "7d38862d9a12a3339ba8b77cd1fe642cf8a0bc15faf09e66ecf39e31ca4ca9b9",
+      "replicates": 10000
+    },
+    "h2_kb_cluster": {
+      "clusters_per_seed": 5,
+      "draw_sha256": "dceeab7f61705aa292797eb58bf458eb04713825dfa1ff81627039bffd3b0ffe",
+      "replicates": 10000
+    }
+  },
+  "budget_projection": {
+    "cap_cpu_seconds": 21600,
+    "generation_audit_five_seed_cpu_seconds": 40.636522595,
+    "other_profiled_paths_five_seed_cpu_seconds": 29.91192089,
+    "previously_measured_component_subtotal_cpu_seconds": 11577.4,
+    "remaining_other_path_raw_allowance_cpu_seconds": 2781.963477405,
+    "total_projected_raw_cpu_seconds": 11647.948443484998,
+    "total_with_1_5x_margin_cpu_seconds": 17471.922665227496
+  },
+  "h1_fact_count": 42000,
+  "h2_parser_and_marker_query_rows": 420,
+  "h2_selected_world_count": 10,
+  "h3_query_count": 35700,
+  "limitations": [
+    "BIO tags are synthesized from profile-only annotations; decoder timing is not extraction accuracy",
+    "MLP weights are random and untrained; inference timing is not H3 quality",
+    "valid synthetic outputs are used; parser timing is not teacher adequacy or malformed-output rate",
+    "MiniLM and FLAN weights and their measured encoder/generation costs are covered by earlier profiles, not this run",
+    "one nonregistered profile seed; no registered task outcomes or labels are accessed"
+  ],
+  "peak_process_rss_kib": 315188,
+  "phases": {
+    "bootstrap_h1_h3_10000": {
+      "process_cpu_seconds": 0.2306377590000004,
+      "wall_seconds": 0.2306551010115072
+    },
+    "bootstrap_h2_kb_10000": {
+      "process_cpu_seconds": 0.010890273999999422,
+      "wall_seconds": 0.010893191007198766
+    },
+    "generate_confirmation": {
+      "bytes": 9822280,
+      "process_cpu_seconds": 0.5736015129999998,
+      "sha256": "6dd8e1e6e13be37c0d6da8504c855d32545f5d938cd68e9bfee00d9fb31c95bb",
+      "wall_seconds": 0.5736445870134048,
+      "worlds": 500
+    },
+    "generate_development": {
+      "bytes": 3952380,
+      "process_cpu_seconds": 0.2308232699999997,
+      "sha256": "80f9ef57e28d57bdb813f62f507b6941fcd99c90b7fe09846f74ca6ac2bb7662",
+      "wall_seconds": 0.23090444097761065,
+      "worlds": 200
+    },
+    "h1_affine_head_maxlen64_batch256": {
+      "max_tokens_per_sentence": 64,
+      "nonpadding_tokens_profiled": 300000,
+      "process_cpu_seconds": 0.981502688,
+      "sentences": 42000,
+      "wall_seconds": 0.9816400599956978
+    },
+    "h1_bio_decode_graph_query_marker_and_record": {
+      "facts": 42000,
+      "process_cpu_seconds": 0.5472213340000001,
+      "wall_seconds": 0.547359238989884
+    },
+    "h2_strict_direct_extract_parse_and_marker": {
+      "process_cpu_seconds": 0.011034798999999929,
+      "route_query_rows": 420,
+      "selected_small_worlds": 10,
+      "wall_seconds": 0.011037094984203577
+    },
+    "h3_marker_registered_q_cells": {
+      "process_cpu_seconds": 0.03152425499999989,
+      "query_rows": 35700,
+      "wall_seconds": 0.031528677995083854
+    },
+    "h3_mlp_batch_one_inference": {
+      "output_digest": "71726c9684ce68a8424e062ed68a04c11b82c05b199d503d2d24170fe258dd7d",
+      "process_cpu_seconds": 2.3363533800000003,
+      "query_rows": 35700,
+      "wall_seconds": 2.341554366023047
+    },
+    "h3_mlp_q_batched_inference": {
+      "output_digest": "27b89cc7f0ba67a1314c56f3bc03a0c29b8a5f0d026b60bf0a1fad6fe04e274b",
+      "process_cpu_seconds": 0.540556756,
+      "query_rows": 35700,
+      "wall_seconds": 0.5415325869980734
+    },
+    "h3_oracle_graph_and_feature_base": {
+      "process_cpu_seconds": 0.027253496000000155,
+      "wall_seconds": 0.02725588800967671,
+      "worlds": 700
+    },
+    "independent_integrity_replay": {
+      "accuracy_scored": false,
+      "gold_labels_loaded_or_compared": false,
+      "parent_process_cpu_seconds": 0.0008276839999998842,
+      "peak_rss_kib": 314932,
+      "process_cpu_seconds": 0.940035965,
+      "records": 64120,
+      "sha256": "9ee46503c477459e6a61733636acb1d68c4dcea77406f746f981e5de0b34adef",
+      "status": "PASS_PROFILE_INTEGRITY_ONLY",
+      "wall_seconds": 0.9403716240194626
+    },
+    "read_and_parse_synthetic_profile_jsonl": {
+      "process_cpu_seconds": 0.3253734719999999,
+      "wall_seconds": 0.3254953489813488,
+      "worlds": 700
+    }
+  },
+  "pretrained_model_weights_loaded_or_invoked": false,
+  "profile_only": true,
+  "profile_partition_hashes": [
+    "80f9ef57e28d57bdb813f62f507b6941fcd99c90b7fe09846f74ca6ac2bb7662",
+    "6dd8e1e6e13be37c0d6da8504c855d32545f5d938cd68e9bfee00d9fb31c95bb"
+  ],
+  "profile_seed": 909091,
+  "profile_world_count": 700,
+  "random_untrained_mlp_heads_invoked": true,
+  "registered_data_generated": false,
+  "registered_seeds_used": false,
+  "runtime": {
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "source_sha256": {
+    "auditor": "9e56b680fc9c8d42c6e2bd740c2f8cda96659fe5cb56c7a19b2b2b2f87d1eed8",
+    "generator": "aa06b38573211dc3f8008ef1e67984a02f7fa21606cf78e47b5bee06b9857875",
+    "profile_script": "e56b13732eaee9b7e1277a856128bfcac2afc182ee86173b5bd24274cb293756",
+    "replay_script": "e102e589da2243217d8ab299d55fba2a3af1ef2136aef79c57cb7038de59c19a",
+    "runtime": "605bc1948a2d2f995bbdb3847736e9286bf570a02aceba56e2d9cc6e80ab8419",
+    "study_spec": "48562eaab9cbb2ce046adf22e34f10bb9012ac3757cc8e9fc2fb66c89417317c"
+  },
+  "status": "PASS_REMAINING_PATHS_PROFILE_ONLY",
+  "task_accuracy_or_gold_comparison": false,
+  "teacher_outputs_used": false,
+  "total_process_cpu_seconds": 5.855724363999999,
+  "total_wall_seconds": 6.871471966995159,
+  "trained_h3_model_used": false
+}

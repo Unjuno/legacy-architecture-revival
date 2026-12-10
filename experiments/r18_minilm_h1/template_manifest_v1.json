@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "status": "FROZEN_BEFORE_DATA_GENERATION",
+  "source_to_target_order": "The first named entity is the directed relation source/head and the second named entity is the target/tail, regardless of their textual order in the sentence.",
+  "relation_labels": ["parent_of", "part_of", "located_in", "works_for"],
+  "template_split": {
+    "train_only": [0, 1, 2, 3],
+    "evaluation_only": [4, 5, 6, 7],
+    "parser_A_covered_evaluation_ids": [4, 5],
+    "parser_A_uncovered_evaluation_ids": [6, 7]
+  },
+  "templates": {
+    "parent_of": [
+      "{head} is a parent of {tail}.",
+      "{head} is the mother or father of {tail}.",
+      "{head} has a child named {tail}.",
+      "{head} is the legal parent of {tail}.",
+      "{head} is {tail}'s parent.",
+      "{head} is the birth parent of {tail}.",
+      "{tail} has {head} as a parent.",
+      "{head} is {tail}'s parent by adoption."
+    ],
+    "part_of": [
+      "{head} is part of {tail}.",
+      "{head} is a component of {tail}.",
+      "{head} belongs to {tail} as one of its constituent pieces.",
+      "{head} forms a portion of {tail}.",
+      "{tail} includes {head} as one of its parts.",
+      "{tail} contains {head}.",
+      "The larger unit {tail} comprises {head}.",
+      "The whole {tail} has {head} as a component."
+    ],
+    "located_in": [
+      "{head} is located in {tail}.",
+      "{head} lies within {tail}.",
+      "{head} can be found inside {tail}.",
+      "{head} occupies a place inside {tail}.",
+      "{tail} is the place where {head} is situated.",
+      "{head} is situated within {tail}.",
+      "{tail} is where {head} is located.",
+      "The position of {head} is inside {tail}."
+    ],
+    "works_for": [
+      "{head} works for {tail}.",
+      "{head} is employed by {tail}.",
+      "{head} is an employee at {tail}.",
+      "{head} has {tail} as an employer.",
+      "{tail} employs {head}.",
+      "{head} has a job with {tail}.",
+      "{head} is on the payroll of {tail}.",
+      "{tail} is the employer of {head}."
+    ]
+  },
+  "semantic_review": {
+    "status": "PREGENERATION_PROJECT_REVIEW_RECORDED",
+    "note": "A pre-generation review checked that each sentence entails the listed directed edge and that head/tail mentions remain unambiguous; see research/R18_TEMPLATE_SEMANTIC_AUDIT.md. The templates are project-authored and are not licensed benchmark prose. Do not edit them after any R18 generated examples or model outputs are inspected."
+  }
+}

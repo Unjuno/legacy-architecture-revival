@@ -1,0 +1,14 @@
+{
+  "attempt": 1,
+  "development_confirmation_test_accessed": false,
+  "efficiency_claim": false,
+  "model_run": false,
+  "official_metric_sha256": "b1c157e8aea08b8edb1a4215b6bd33f2ab611fe6d64bceea36fd0fcbf56404e4",
+  "runner": "experiments/r80_typed_records/audit_official_fit_metric.py",
+  "runner_sha256": "8a088c4b2c955d55d8ff5ba860872ec9972fb15b2c2f2a494343c73cbf000d33",
+  "saved_prediction_run": "results/r80_fit_ast_ir_roundtrip_20261208_attempt003",
+  "source_code_audit_sha256": "5c3ef528c2ad283d7169dea3e2e779f781f6d9797ad458a51f623e81b42a017c",
+  "source_commit": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+  "status": "OFFICIAL_METRIC_REPLAY_COMPLETE_FIT_ONLY",
+  "study": "R80 official fit metric replay"
+}

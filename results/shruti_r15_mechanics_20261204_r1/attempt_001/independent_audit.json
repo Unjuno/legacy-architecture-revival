@@ -1,0 +1,454 @@
+{
+  "case_results": [
+    {
+      "assertion": "SA-01",
+      "case_id": "SA01-A",
+      "manifest_expected": {
+        "period": 12,
+        "width": 3
+      },
+      "manifest_match": true,
+      "oracle_expected": {
+        "period": 12,
+        "width": 3
+      },
+      "simulator_match": true,
+      "simulator_observed": {
+        "period": 12,
+        "width": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "assertion": "SA-01",
+      "case_id": "SA01-B",
+      "manifest_expected": {
+        "period": 12,
+        "width": 3
+      },
+      "manifest_match": true,
+      "oracle_expected": {
+        "period": 12,
+        "width": 3
+      },
+      "simulator_match": true,
+      "simulator_observed": {
+        "period": 12,
+        "width": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "assertion": "SA-02",
+      "case_id": "SA02-short",
+      "manifest_expected": {
+        "emit": false
+      },
+      "manifest_match": true,
+      "oracle_expected": {
+        "emit": false
+      },
+      "simulator_match": true,
+      "simulator_observed": {
+        "emit": false
+      },
+      "status": "PASS"
+    },
+    {
+      "assertion": "SA-02",
+      "case_id": "SA02-full",
+      "manifest_expected": {
+        "emit": true
+      },
+      "manifest_match": true,
+      "oracle_expected": {
+        "emit": true
+      },
+      "simulator_match": true,
+      "simulator_observed": {
+        "emit": true
+      },
+      "status": "PASS"
+    },
+    {
+      "assertion": "SA-02",
+      "case_id": "SA02-interrupted",
+      "manifest_expected": {
+        "emit": false
+      },
+      "manifest_match": true,
+      "oracle_expected": {
+        "emit": false
+      },
+      "simulator_match": true,
+      "simulator_observed": {
+        "emit": false
+      },
+      "status": "PASS"
+    },
+    {
+      "assertion": "SA-03",
+      "case_id": "SA03-any-first",
+      "manifest_expected": {
+        "emit": true
+      },
+      "manifest_match": true,
+      "oracle_expected": {
+        "emit": true
+      },
+      "simulator_match": true,
+      "simulator_observed": {
+        "emit": true
+      },
+      "status": "PASS"
+    },
+    {
+      "assertion": "SA-03",
+      "case_id": "SA03-any-second",
+      "manifest_expected": {
+        "emit": true
+      },
+      "manifest_match": true,
+      "oracle_expected": {
+        "emit": true
+      },
+      "simulator_match": true,
+      "simulator_observed": {
+        "emit": true
+      },
+      "status": "PASS"
+    },
+    {
+      "assertion": "SA-04",
+      "case_id": "SA04-overlap",
+      "manifest_expected": {
+        "blocked": true
+      },
+      "manifest_match": true,
+      "oracle_expected": {
+        "blocked": true
+      },
+      "simulator_match": true,
+      "simulator_observed": {
+        "blocked": true
+      },
+      "status": "PASS"
+    },
+    {
+      "assertion": "SA-04",
+      "case_id": "SA04-disjoint",
+      "manifest_expected": {
+        "blocked": false
+      },
+      "manifest_match": true,
+      "oracle_expected": {
+        "blocked": false
+      },
+      "simulator_match": true,
+      "simulator_observed": {
+        "blocked": false
+      },
+      "status": "PASS"
+    },
+    {
+      "assertion": "SA-05",
+      "case_id": "SA05-disabled",
+      "manifest_expected": {
+        "select": false
+      },
+      "manifest_match": true,
+      "oracle_expected": {
+        "select": false
+      },
+      "simulator_match": true,
+      "simulator_observed": {
+        "select": false
+      },
+      "status": "PASS"
+    },
+    {
+      "assertion": "SA-06",
+      "case_id": "SA06-match",
+      "manifest_expected": {
+        "survivors": [
+          2
+        ]
+      },
+      "manifest_match": true,
+      "oracle_expected": {
+        "survivors": [
+          2
+        ]
+      },
+      "simulator_match": true,
+      "simulator_observed": {
+        "survivors": [
+          2
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "assertion": "SA-06",
+      "case_id": "SA06-mismatch",
+      "manifest_expected": {
+        "survivors": []
+      },
+      "manifest_match": true,
+      "oracle_expected": {
+        "survivors": []
+      },
+      "simulator_match": true,
+      "simulator_observed": {
+        "survivors": []
+      },
+      "status": "PASS"
+    },
+    {
+      "assertion": "SA-07",
+      "case_id": "SA07-all-bound",
+      "manifest_expected": {
+        "selector_indices": [
+          1,
+          2
+        ]
+      },
+      "manifest_match": true,
+      "oracle_expected": {
+        "selector_indices": [
+          1,
+          2
+        ]
+      },
+      "simulator_match": true,
+      "simulator_observed": {
+        "selector_indices": [
+          1,
+          2
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "assertion": "SA-07",
+      "case_id": "SA07-first-unbound",
+      "manifest_expected": {
+        "selector_indices": []
+      },
+      "manifest_match": true,
+      "oracle_expected": {
+        "selector_indices": []
+      },
+      "simulator_match": true,
+      "simulator_observed": {
+        "selector_indices": []
+      },
+      "status": "PASS"
+    },
+    {
+      "assertion": "SA-07",
+      "case_id": "SA07-mixed-first",
+      "manifest_expected": {
+        "selector_indices": [
+          1,
+          2
+        ]
+      },
+      "manifest_match": true,
+      "oracle_expected": {
+        "selector_indices": [
+          1,
+          2
+        ]
+      },
+      "simulator_match": true,
+      "simulator_observed": {
+        "selector_indices": [
+          1,
+          2
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "assertion": "SA-08",
+      "case_id": "SA08-next-ensemble",
+      "manifest_expected": {
+        "enabled_ensemble": 2
+      },
+      "manifest_match": true,
+      "oracle_expected": {
+        "enabled_ensemble": 2
+      },
+      "simulator_match": true,
+      "simulator_observed": {
+        "enabled_ensemble": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "assertion": "SA-09",
+      "case_id": "SA09-duplicate",
+      "manifest_expected": {
+        "route": 1
+      },
+      "manifest_match": true,
+      "oracle_expected": {
+        "route": 1
+      },
+      "simulator_match": true,
+      "simulator_observed": {
+        "route": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "assertion": "SA-10",
+      "case_id": "SA10-priority",
+      "manifest_expected": {
+        "allocations": [
+          [
+            1,
+            [
+              "A",
+              "B"
+            ]
+          ],
+          [
+            2,
+            [
+              "C",
+              "D"
+            ]
+          ],
+          [
+            3,
+            [
+              "E",
+              "F"
+            ]
+          ]
+        ],
+        "overflow": [
+          [
+            "G",
+            "H"
+          ]
+        ]
+      },
+      "manifest_match": true,
+      "oracle_expected": {
+        "allocations": [
+          [
+            1,
+            [
+              "A",
+              "B"
+            ]
+          ],
+          [
+            2,
+            [
+              "C",
+              "D"
+            ]
+          ],
+          [
+            3,
+            [
+              "E",
+              "F"
+            ]
+          ]
+        ],
+        "overflow": [
+          [
+            "G",
+            "H"
+          ]
+        ]
+      },
+      "simulator_match": true,
+      "simulator_observed": {
+        "allocations": [
+          [
+            1,
+            [
+              "A",
+              "B"
+            ]
+          ],
+          [
+            2,
+            [
+              "C",
+              "D"
+            ]
+          ],
+          [
+            3,
+            [
+              "E",
+              "F"
+            ]
+          ]
+        ],
+        "overflow": [
+          [
+            "G",
+            "H"
+          ]
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "assertion": "SA-11",
+      "case_id": "SA11-duplicate-after-allocation",
+      "manifest_expected": {
+        "route": 2
+      },
+      "manifest_match": true,
+      "oracle_expected": {
+        "route": 2
+      },
+      "simulator_match": true,
+      "simulator_observed": {
+        "route": 2
+      },
+      "status": "PASS"
+    }
+  ],
+  "claim_boundary": [
+    "biological timing calibration",
+    "full Appendix B simulation reproduction",
+    "CM-5 reproduction",
+    "runtime advantage",
+    "H1",
+    "H2",
+    "H3",
+    "historical failure causation"
+  ],
+  "extra_cases": [],
+  "manifest_version": 2,
+  "missing_cases": [],
+  "n_fail": 0,
+  "n_observed": 19,
+  "n_pass": 19,
+  "n_registered": 19,
+  "overall": "PASS_MECHANICS_ASSERTIONS",
+  "unscored": [
+    {
+      "id": "SA02-output-width",
+      "reason": "source literally states tau-and pulse width is pi; unusual relative to omega elsewhere, preserve but defer exact waveform interpretation"
+    },
+    {
+      "id": "SA12-raster-node-states",
+      "reason": "Appendix B low-resolution symbol map does not uniquely yield exact node activation labels"
+    },
+    {
+      "id": "boundary-pulse-ties",
+      "reason": "source does not establish a universal exact-boundary event tie convention"
+    }
+  ]
+}

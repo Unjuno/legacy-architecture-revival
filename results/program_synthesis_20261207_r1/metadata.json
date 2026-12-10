@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-07",
+  "scope": "Independent re-execution of archived R0 exact reproduction verifiers and R80 saved-prediction replay; cross-study synthesis is not a new benchmark.",
+  "r0": {
+    "historical_archive": "results/hdc_digits_pilot",
+    "reproduction_archive": "results/hdc_digits_reproduction_20261204/run_02",
+    "verifier_script": "scripts/verify_hdc_reproduction.py",
+    "historical_run_verifier": "scripts/verify_hdc.py",
+    "result": "PASS: 21 method/seed rows and all 9450 clean predictions match"
+  },
+  "r80": {
+    "data_archive": "results/r80_quite_h1_schema_archive_20261206_r2",
+    "run_archive": "results/r80_quite_h1_run_20261206_attempt001_partial",
+    "verifier_script": "experiments/r80_quite_h1/verify_h1_gate_schema_v2.py",
+    "environment": "/tmp/legacy-r80-verify-venv (Python 3.12; pinned requirements lock)",
+    "result": "PASS: fresh replay verification JSON byte-identical to results/r80_independent_replay_20261207_r1/verification.json",
+    "replayed_prediction_rows": 1122,
+    "replayed_query_executions": 372,
+    "pretrained_development_gate": "FAIL_ADEQUACY; each seed 0/60 numeric answers and 0/60 solver-valid queries",
+    "confirmation": "NOT_RUN"
+  },
+  "limitations": [
+    "This archive verifies saved outputs and exact reproduction; it does not retrain neural models or create new evaluation data.",
+    "HDC timing is descriptive and machine-dependent; no new speed claim is made.",
+    "The R80 verifier shares its registered answer-path implementation; this replay validates saved predictions and gate arithmetic, not neural generation or historical cause."
+  ]
+}

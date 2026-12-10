@@ -1,0 +1,30 @@
+{
+  "status": "TRAIN_ONLY_MECHANICS_SCREEN",
+  "train_sha256": "3177a5aa6de0b6a0f83a341f0929c5a0db85239cffa615dcf6fd36bd28e10258",
+  "runner_sha256": "ee8761371ca502361177b2d2da5e3c1ec0742bce831f6dea85b88672c425c6bc",
+  "core_sha256": "9ceffe4b4fd96279d3086fa7e040947b5ddfed849778962b1b9df095346d5f0b",
+  "stories": 180,
+  "questions": 900,
+  "exact_accuracy": 0.9977777777777778,
+  "correct": 898,
+  "event_counts": {
+    "move": 8412,
+    "pickup": 2505,
+    "drop": 2325
+  },
+  "unparsed_fact_count": 0,
+  "unparsed_unique_fact_count": 0,
+  "unparsed_fact_examples": [],
+  "support_fact_event_coverage": 1.0,
+  "support_fact_event_count": 2700,
+  "support_fact_total": 2700,
+  "source_format_error_count": 0,
+  "source_format_errors": [],
+  "fixture": {
+    "status": "PASS",
+    "fixtures": 2,
+    "event_rows": 8,
+    "state_update_release_and_no_future_leakage": "PASS"
+  },
+  "scope": "train only; no learned model, validation or test access"
+}

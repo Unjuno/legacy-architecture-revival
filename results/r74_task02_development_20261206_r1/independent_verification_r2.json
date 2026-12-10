@@ -1,0 +1,16 @@
+{
+  "H1_candidate_ready": false,
+  "H2_candidate_ready": true,
+  "errors": [
+    "code_hash:scripts/verify_r74_task02_validation.py",
+    "checksum_coverage"
+  ],
+  "routes_replayed": 5,
+  "status": "FAIL",
+  "study_id": "R74",
+  "task2_train_payload_opened": false,
+  "test_payload_opened": false,
+  "validation_independent_confirmation": false,
+  "validation_queries": 100,
+  "validation_stories": 20
+}

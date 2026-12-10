@@ -1,0 +1,21 @@
+{
+  "clusters_by_entity_count": {
+    "32": 100,
+    "64": 100,
+    "128": 100,
+    "256": 100,
+    "512": 100,
+    "1024": 100
+  },
+  "data_sha256": "6ed5d231a922936072bd177528e53844e38092e24d92d3dfdec11b2bd078a193",
+  "errors": 0,
+  "extracted_table_matches_oracle": true,
+  "first_errors": [],
+  "queries": 4800,
+  "rows": 600,
+  "source_sha256": "c47c5b505a4613d196481ddca65067e20da0d03bd61ca798756b9fe66239070d",
+  "status": "PASS",
+  "study_id": "R66b",
+  "teacher_program_seed": 6530,
+  "unique_entities": 201600
+}

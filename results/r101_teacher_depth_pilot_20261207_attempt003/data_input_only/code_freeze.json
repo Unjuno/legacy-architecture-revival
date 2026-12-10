@@ -1,0 +1,63 @@
+{
+  "files": [
+    {
+      "path": "research/R101_TEACHER_DEPTH_PILOT_PREREG_001.md",
+      "sha256": "91dd500ecdcbcfb21755937f6f2a073467e012f33946252545c25132205ef451"
+    },
+    {
+      "path": "research/R101_TEACHER_DEPTH_PILOT_PREREG_001_AMENDMENT_001.md",
+      "sha256": "9e03f402ba036cf4fc0ca6a58557be7d0a0fefddf1d50d5c6be3549cee180595"
+    },
+    {
+      "path": "experiments/r101_teacher_pilot/__init__.py",
+      "sha256": "33b71d464854b39701624eb38aba7ee1a91c7df11602ce40b1c1fadf037056c0"
+    },
+    {
+      "path": "experiments/r101_teacher_pilot/common.py",
+      "sha256": "c7156f50957b7493f6cb72010df360c8eee6c11848445fd1f737e0888468ec42"
+    },
+    {
+      "path": "experiments/r101_teacher_pilot/generate_inputs.py",
+      "sha256": "5cf800538bea0c5f141ca07f469ce36b216d136f14e8dc3a3cc44a598bc03243"
+    },
+    {
+      "path": "experiments/r101_teacher_pilot/label_inputs.py",
+      "sha256": "0f1886954f7de27903f49491ad7df05b3912dbc583f404fd3ceee4994b71d82b"
+    },
+    {
+      "path": "experiments/r101_teacher_pilot/model.py",
+      "sha256": "ec89d2141de5546c05b8e21ee769f17f6bd0cdf45f0de5cefe17f685c003aed8"
+    },
+    {
+      "path": "experiments/r101_teacher_pilot/train.py",
+      "sha256": "82f3121261ae70ec417488c36940801aafe6a6ab30100761b700d93c2ce66d38"
+    },
+    {
+      "path": "experiments/r101_teacher_pilot/score.py",
+      "sha256": "fb62867109bae2a0af701a7ab125ca12a7c4996fc3b5fbd90992d77aa6ee9679"
+    },
+    {
+      "path": "scripts/smoke_r101_teacher_pilot.py",
+      "sha256": "2a229062753c0ba028cdff583521495bf7dc3ee1b40382db8e7b45b16989310d"
+    },
+    {
+      "path": "scripts/verify_r101_teacher_pilot_results.py",
+      "sha256": "69464703150282ac94e89f7fec389fd23a7d1f8392bf3ff85c8ad03fb2b291e5"
+    },
+    {
+      "path": "scripts/audit_r101_teacher_pilot_inputs.py",
+      "sha256": "961e0564a39abe96f2bc733bd6b65e6c8182861ffbec3ee26df4d9ae871c4402"
+    },
+    {
+      "path": "scripts/audit_r101_teacher_pilot_labels.py",
+      "sha256": "5be463ab9c23996abad760e1ea52a7677d9765efd89847f869d89e99e84b87a1"
+    },
+    {
+      "path": "scripts/freeze_r101_teacher_pilot.py",
+      "sha256": "09a81449807f9a5de8a83378bf93f854e1ccc4675c4632eb5ca079c597d22636"
+    }
+  ],
+  "git_commit": "a812826f5e41c8418aeeb5fe218f9af9ace0d7d5",
+  "stage": "FROZEN_BEFORE_DATA",
+  "study_id": "R101_TEACHER_DEPTH_PILOT_001"
+}

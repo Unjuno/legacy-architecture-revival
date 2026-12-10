@@ -1,0 +1,60 @@
+{
+  "benchmark_claim": false,
+  "cases": [
+    {
+      "absolute_difference": 0.0,
+      "case": 0,
+      "expected": 0.656,
+      "independent_oracle_posterior": 0.656,
+      "status": "PASS",
+      "typed_posterior": 0.656
+    },
+    {
+      "absolute_difference": 0.0,
+      "case": 1,
+      "expected": 0.82,
+      "independent_oracle_posterior": 0.8200000000000001,
+      "status": "PASS",
+      "typed_posterior": 0.8200000000000001
+    },
+    {
+      "absolute_difference": 0.0,
+      "case": 2,
+      "expected": 0.8666666666666667,
+      "independent_oracle_posterior": 0.8666666666666667,
+      "status": "PASS",
+      "typed_posterior": 0.8666666666666667
+    },
+    {
+      "absolute_difference": 0.0,
+      "case": 3,
+      "expected": 0.6,
+      "independent_oracle_posterior": 0.6,
+      "status": "PASS",
+      "typed_posterior": 0.6
+    },
+    {
+      "absolute_difference": 0.0,
+      "case": 4,
+      "expected": 1.0,
+      "independent_oracle_posterior": 1.0,
+      "status": "PASS",
+      "typed_posterior": 1.0
+    },
+    {
+      "absolute_difference": 0.0,
+      "case": 5,
+      "expected": 0.42,
+      "independent_oracle_posterior": 0.41999999999999993,
+      "status": "PASS",
+      "typed_posterior": 0.41999999999999993
+    }
+  ],
+  "fixture_sha256": "ee3530896f2ff17d0f4e9fe7528f3dd4f133066c3e683be9695ca404bf5c2e16",
+  "invalid_records_rejected_by_generator": 6,
+  "model_run": false,
+  "payload_accessed": false,
+  "problog_version": "2.3.0",
+  "status": "PASS_MECHANICS_ONLY",
+  "study": "R80 typed-record authored mechanics fixture"
+}

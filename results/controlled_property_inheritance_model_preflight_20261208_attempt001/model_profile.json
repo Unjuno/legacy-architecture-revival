@@ -1,0 +1,514 @@
+{
+  "data_boundary": {
+    "H1": "NOT_RUN",
+    "H2": "NOT_RUN",
+    "H3": "NOT_RUN",
+    "babi_data_accessed": false,
+    "confirmation_generated": false,
+    "registered_dataset_generated": false,
+    "task_accuracy_scored": false,
+    "training_run": false
+  },
+  "download_and_hash_parent_cpu_seconds": 4.505449,
+  "host": {
+    "cpu_threads": 5,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "model_artifacts": {
+    "flan_t5_small": {
+      "download_wall_seconds": 8.928903,
+      "expected_lfs_sha256": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749",
+      "files": [
+        {
+          "bytes": 1,
+          "path": ".cache/huggingface/.gitignore",
+          "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/config.json.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 100,
+          "path": ".cache/huggingface/download/config.json.metadata",
+          "sha256": "6998600d3e4a53ee9affa90ce96c8fa53ea170ba71a0961994ef6f706bada853"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/generation_config.json.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 101,
+          "path": ".cache/huggingface/download/generation_config.json.metadata",
+          "sha256": "57ffde32f7a95eb32abd3e28a1e1d7000d86420f1c57da60d91e32566ef13512"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/model.safetensors.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 125,
+          "path": ".cache/huggingface/download/model.safetensors.metadata",
+          "sha256": "177406651e218c39aec8d26299a557a836505a7c652b40aa7942db84294db8a2"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/special_tokens_map.json.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 100,
+          "path": ".cache/huggingface/download/special_tokens_map.json.metadata",
+          "sha256": "f2bac4f1dc5c1f041d3fd882e7ec2b09cd275ff60891eb1628d4e2bcf3239b4e"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/spiece.model.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 125,
+          "path": ".cache/huggingface/download/spiece.model.metadata",
+          "sha256": "84b6da2b5482472c01191564484511587ad74d1bee01e39aa59bf22251199b8b"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/tokenizer.json.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 101,
+          "path": ".cache/huggingface/download/tokenizer.json.metadata",
+          "sha256": "ae75f3d206386d3828cc6d1995b1a431a1aa8f5179782b8df8c67646238523d8"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/tokenizer_config.json.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 99,
+          "path": ".cache/huggingface/download/tokenizer_config.json.metadata",
+          "sha256": "b3acd137298aed0f5e2826dff5597aec6146f002c9c85f1cc05928a2f2bc7a49"
+        },
+        {
+          "bytes": 1401,
+          "path": "config.json",
+          "sha256": "439aa0fecf5a5546a1def68b1fc45e538e2c94528ce805378daf091e2bf6e4de"
+        },
+        {
+          "bytes": 147,
+          "path": "generation_config.json",
+          "sha256": "f5a1c7e2be8092018d8835128987edf0111637dd98e90599cc80310fef75d95a"
+        },
+        {
+          "bytes": 307867048,
+          "path": "model.safetensors",
+          "sha256": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749"
+        },
+        {
+          "bytes": 2201,
+          "path": "special_tokens_map.json",
+          "sha256": "5c87151ef0f72a99d1f766a4c418bd2a1f90aaa30a8e22fe5eca9641daebb64f"
+        },
+        {
+          "bytes": 791656,
+          "path": "spiece.model",
+          "sha256": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86"
+        },
+        {
+          "bytes": 2424064,
+          "path": "tokenizer.json",
+          "sha256": "fe2ebbbbde2985be723e0ce18217853e4020c5e9d35bd07be2c27ab9d3ead57a"
+        },
+        {
+          "bytes": 2539,
+          "path": "tokenizer_config.json",
+          "sha256": "fcde0f79bffda3688119c94330866a8fbf8de20ae65a8c492c9bd47c704655a0"
+        }
+      ],
+      "local_directory_bytes": 311089808,
+      "model_id": "google/flan-t5-small",
+      "model_safetensors_bytes": 307867048,
+      "model_safetensors_sha256": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749",
+      "revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+      "status": "PASS_HASH_VERIFIED"
+    },
+    "minilm": {
+      "download_wall_seconds": 8.198813,
+      "expected_lfs_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "files": [
+        {
+          "bytes": 1,
+          "path": ".cache/huggingface/.gitignore",
+          "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/1_Pooling/config.json.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 101,
+          "path": ".cache/huggingface/download/1_Pooling/config.json.metadata",
+          "sha256": "ad4b44c5a0c20ca554c46f64705fedd5fc0b7b4d89752adf289c1cc902318259"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/config.json.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 101,
+          "path": ".cache/huggingface/download/config.json.metadata",
+          "sha256": "7cb550f6b585621944c75e985928fe64e651c71f203a7e33e41996fdb7f50d1e"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/config_sentence_transformers.json.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 101,
+          "path": ".cache/huggingface/download/config_sentence_transformers.json.metadata",
+          "sha256": "dd0ac72facbb2b07129502aec1929fd4b4ae2ceb86efcad3d0c0a2cf71dd18fb"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/model.safetensors.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 125,
+          "path": ".cache/huggingface/download/model.safetensors.metadata",
+          "sha256": "e1ade2f820128224eeaa77eef396db54124b6aaebf0569632aca22be2001b7f0"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/modules.json.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 100,
+          "path": ".cache/huggingface/download/modules.json.metadata",
+          "sha256": "acfa12975afbf39ba6233d15b354fb57ff3c41b3b18dca647a56ae7e5990727f"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/sentence_bert_config.json.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 101,
+          "path": ".cache/huggingface/download/sentence_bert_config.json.metadata",
+          "sha256": "d4147322518c284e38a3036e0b83b6276fa2da73fb62278296190d971fc2318a"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/special_tokens_map.json.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 100,
+          "path": ".cache/huggingface/download/special_tokens_map.json.metadata",
+          "sha256": "edb69b2e3f3425e8a6fea28c26ddda4d6ee602314ffebbc9573a77a0362bd0c9"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/tokenizer.json.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 100,
+          "path": ".cache/huggingface/download/tokenizer.json.metadata",
+          "sha256": "c35309059523d437248ff8e0aa761ae703d7c771af1e00e9bb607c0b502bdf86"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/tokenizer_config.json.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 100,
+          "path": ".cache/huggingface/download/tokenizer_config.json.metadata",
+          "sha256": "dc0e62de0b7ecd3e11bfa2404c59499c4e83703551a622f7de4392e6d9bfc2a9"
+        },
+        {
+          "bytes": 0,
+          "path": ".cache/huggingface/download/vocab.txt.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 101,
+          "path": ".cache/huggingface/download/vocab.txt.metadata",
+          "sha256": "262d13d813e66601caf118eb3883eba0f13ca95c166bcc945352bb1939c67392"
+        },
+        {
+          "bytes": 190,
+          "path": "1_Pooling/config.json",
+          "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23"
+        },
+        {
+          "bytes": 612,
+          "path": "config.json",
+          "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41"
+        },
+        {
+          "bytes": 116,
+          "path": "config_sentence_transformers.json",
+          "sha256": "061ca9d39661d6c6d6de5ba27f79a1cd5770ea247f8d46412a68a498dc5ac9f3"
+        },
+        {
+          "bytes": 90868376,
+          "path": "model.safetensors",
+          "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+        },
+        {
+          "bytes": 349,
+          "path": "modules.json",
+          "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+        },
+        {
+          "bytes": 53,
+          "path": "sentence_bert_config.json",
+          "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7"
+        },
+        {
+          "bytes": 112,
+          "path": "special_tokens_map.json",
+          "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3"
+        },
+        {
+          "bytes": 466247,
+          "path": "tokenizer.json",
+          "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+        },
+        {
+          "bytes": 350,
+          "path": "tokenizer_config.json",
+          "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b"
+        },
+        {
+          "bytes": 231508,
+          "path": "vocab.txt",
+          "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+        }
+      ],
+      "local_directory_bytes": 91568944,
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "model_safetensors_bytes": 90868376,
+      "model_safetensors_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "status": "PASS_HASH_VERIFIED"
+    }
+  },
+  "model_profiles": {
+    "flan_t5_small": {
+      "child_system_cpu_seconds": 1.336187,
+      "child_user_cpu_seconds": 9.317649,
+      "cuda_available": false,
+      "device": "cpu",
+      "fixture_scope": "one in-memory synthetic train-world input; annotations were not accessed; no correctness or answer metric",
+      "forward_median_seconds": 0.185959,
+      "forward_p95_seconds_empirical": 0.220849,
+      "forward_seconds": [
+        0.18363,
+        0.172814,
+        0.187931,
+        0.185959,
+        0.229079
+      ],
+      "input": {
+        "decoding": "greedy deterministic",
+        "fact_sentences": 24,
+        "max_input_tokens": 512,
+        "max_new_tokens": 8,
+        "question_count": 1
+      },
+      "input_token_count": 249,
+      "input_token_ids_sha256": "59df90b7975a05f6031937dca7adc8c07f310e33efccfd46b158cccdf1563ea8",
+      "model_class": "T5ForConditionalGeneration",
+      "model_id": "google/flan-t5-small",
+      "model_key": "flan_t5_small",
+      "model_load_seconds": 1.359363,
+      "numpy_version": "2.3.5",
+      "outputs_token_counts_and_hashes_only": [
+        {
+          "token_count": 3,
+          "token_ids_sha256": "3bcb5d6abee57f32fb8353377f52849bfd85fb20e02172f23da9ab41290dad90"
+        },
+        {
+          "token_count": 3,
+          "token_ids_sha256": "3bcb5d6abee57f32fb8353377f52849bfd85fb20e02172f23da9ab41290dad90"
+        },
+        {
+          "token_count": 3,
+          "token_ids_sha256": "3bcb5d6abee57f32fb8353377f52849bfd85fb20e02172f23da9ab41290dad90"
+        },
+        {
+          "token_count": 3,
+          "token_ids_sha256": "3bcb5d6abee57f32fb8353377f52849bfd85fb20e02172f23da9ab41290dad90"
+        },
+        {
+          "token_count": 3,
+          "token_ids_sha256": "3bcb5d6abee57f32fb8353377f52849bfd85fb20e02172f23da9ab41290dad90"
+        }
+      ],
+      "peak_rss_kib": 633928,
+      "revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+      "scale_profiles": null,
+      "status": "PASS_CPU_PROFILE",
+      "timed_repetitions": 5,
+      "tokenizer_class": "T5TokenizerFast",
+      "torch_interop_threads": 1,
+      "torch_threads": 5,
+      "torch_version": "2.6.0+cpu",
+      "transformers_version": "4.46.3",
+      "warmup_output_token_count": 3,
+      "warmup_output_token_ids_sha256": "3bcb5d6abee57f32fb8353377f52849bfd85fb20e02172f23da9ab41290dad90",
+      "weight_file_bytes": 307867048,
+      "weight_file_sha256": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749",
+      "worker_wall_seconds": 5.239953
+    },
+    "minilm": {
+      "child_system_cpu_seconds": 1.6016,
+      "child_user_cpu_seconds": 11.108697,
+      "cuda_available": false,
+      "device": "cpu",
+      "fixture_scope": "one in-memory synthetic train-world input; annotations were not accessed; no correctness or answer metric",
+      "forward_median_seconds": null,
+      "forward_p95_seconds_empirical": null,
+      "forward_seconds": null,
+      "input": "two temporary fact batches at 16 and 64 entities; labels not accessed",
+      "input_token_count": null,
+      "input_token_ids_sha256": null,
+      "model_class": "BertModel",
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "model_key": "minilm",
+      "model_load_seconds": 1.411992,
+      "numpy_version": "2.3.5",
+      "outputs_token_counts_and_hashes_only": null,
+      "peak_rss_kib": 406684,
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "scale_profiles": {
+        "16": {
+          "forward_median_seconds": 0.07688,
+          "forward_p95_seconds_empirical": 0.083468,
+          "forward_seconds": [
+            0.078346,
+            0.084749,
+            0.048116,
+            0.071501,
+            0.07688
+          ],
+          "input": {
+            "batch_size": 24,
+            "fact_sentences": 24,
+            "max_length": 64,
+            "pooling": "attention-mask mean"
+          },
+          "input_token_count": 312,
+          "input_token_ids_sha256": "470df502c018cf787ebd85774603b8a337c6bc7df74ef29483eb87ab1122333e",
+          "outputs_token_counts_and_hashes_only": [
+            {
+              "pooled_sha256": "9ab518ddf3aac2c286f746be5efefc0eada100c76cbc21f93d050408d363e748",
+              "pooled_value_count": 9216
+            },
+            {
+              "pooled_sha256": "9ab518ddf3aac2c286f746be5efefc0eada100c76cbc21f93d050408d363e748",
+              "pooled_value_count": 9216
+            },
+            {
+              "pooled_sha256": "9ab518ddf3aac2c286f746be5efefc0eada100c76cbc21f93d050408d363e748",
+              "pooled_value_count": 9216
+            },
+            {
+              "pooled_sha256": "9ab518ddf3aac2c286f746be5efefc0eada100c76cbc21f93d050408d363e748",
+              "pooled_value_count": 9216
+            },
+            {
+              "pooled_sha256": "9ab518ddf3aac2c286f746be5efefc0eada100c76cbc21f93d050408d363e748",
+              "pooled_value_count": 9216
+            }
+          ],
+          "timed_repetitions": 5,
+          "warmup_pooled_sha256": "9ab518ddf3aac2c286f746be5efefc0eada100c76cbc21f93d050408d363e748",
+          "warmup_pooled_value_count": 9216
+        },
+        "64": {
+          "forward_median_seconds": 0.242032,
+          "forward_p95_seconds_empirical": 0.257975,
+          "forward_seconds": [
+            0.242032,
+            0.246725,
+            0.260788,
+            0.222398,
+            0.219304
+          ],
+          "input": {
+            "batch_size": 96,
+            "fact_sentences": 96,
+            "max_length": 64,
+            "pooling": "attention-mask mean"
+          },
+          "input_token_count": 1248,
+          "input_token_ids_sha256": "18c673c68a228d9004cd0a7a83976d4d8b4c43191d882d67d8d78c6b14342859",
+          "outputs_token_counts_and_hashes_only": [
+            {
+              "pooled_sha256": "324943d5c8b06be4aab8989a3782ec9bef0e149a5590c3833e077cac03a9b76a",
+              "pooled_value_count": 36864
+            },
+            {
+              "pooled_sha256": "324943d5c8b06be4aab8989a3782ec9bef0e149a5590c3833e077cac03a9b76a",
+              "pooled_value_count": 36864
+            },
+            {
+              "pooled_sha256": "324943d5c8b06be4aab8989a3782ec9bef0e149a5590c3833e077cac03a9b76a",
+              "pooled_value_count": 36864
+            },
+            {
+              "pooled_sha256": "324943d5c8b06be4aab8989a3782ec9bef0e149a5590c3833e077cac03a9b76a",
+              "pooled_value_count": 36864
+            },
+            {
+              "pooled_sha256": "324943d5c8b06be4aab8989a3782ec9bef0e149a5590c3833e077cac03a9b76a",
+              "pooled_value_count": 36864
+            }
+          ],
+          "timed_repetitions": 5,
+          "warmup_pooled_sha256": "324943d5c8b06be4aab8989a3782ec9bef0e149a5590c3833e077cac03a9b76a",
+          "warmup_pooled_value_count": 36864
+        }
+      },
+      "status": "PASS_CPU_PROFILE",
+      "timed_repetitions": null,
+      "tokenizer_class": "BertTokenizerFast",
+      "torch_interop_threads": 1,
+      "torch_threads": 5,
+      "torch_version": "2.6.0+cpu",
+      "transformers_version": "4.46.3",
+      "warmup_output_token_count": null,
+      "warmup_output_token_ids_sha256": null,
+      "weight_file_bytes": 90868376,
+      "weight_file_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "worker_wall_seconds": 5.928445
+    }
+  },
+  "preflight_plan": "research/CONTROLLED_PROPERTY_INHERITANCE_MODEL_PREFLIGHT_PLAN_001.md",
+  "resources": {
+    "child_process_cpu_seconds": 23.364133,
+    "errors": [],
+    "max_isolated_worker_peak_rss_kib": 633928,
+    "parent_peak_rss_kib": 361340,
+    "parent_process_cpu_seconds": 4.518495,
+    "total_process_cpu_seconds": 27.882628,
+    "total_wall_seconds": 29.07603
+  },
+  "scope": "data-free CPU model load and synthetic-input resource profile; no task accuracy",
+  "status": "PASS_DATA_FREE_RESOURCE_PROFILE",
+  "study_id": "controlled_property_inheritance_001"
+}

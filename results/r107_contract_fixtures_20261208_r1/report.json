@@ -1,0 +1,22 @@
+{
+  "counter_rng_repeatability": "PASS",
+  "fixture_definition_sha256": "ccfeac4e1d366196520231ca05f93a1e2117f6ed201d9bf9307efbcceab8a007",
+  "graph_isomorphism_and_query_transport": "PASS",
+  "iterator_query_order_and_duplicate_rejection": "PASS",
+  "limitations": [
+    "Both the DFA and regex oracle implement the same transcription of Norvig (1989) Table 2; the oracle is algorithmically separate, not an independent semantic annotation.",
+    "Positive hand-authored paths and Table-3 pairings do not test false positives, exhaustive graph behavior, or semantic validity.",
+    "No graph corpus, labels, model, predictions, accuracy, throughput, or architecture comparison was produced."
+  ],
+  "networkx_version": "3.7",
+  "path_counts_by_property": {
+    "Constraint": 3,
+    "Elaboration": 9,
+    "Filler": 3,
+    "Ref": 3,
+    "View": 9
+  },
+  "path_fixture_count": 27,
+  "status": "PASS_MECHANICS_ONLY",
+  "table3_pairings": 5
+}

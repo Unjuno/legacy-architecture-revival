@@ -1,0 +1,167 @@
+{
+  "cells": [
+    [
+      256,
+      2
+    ],
+    [
+      256,
+      8
+    ],
+    [
+      800,
+      2
+    ],
+    [
+      800,
+      8
+    ]
+  ],
+  "cgroup_cpu_max": "400000 100000",
+  "confirmation_shape_probe": {
+    "available_cgroup_memory_bytes": 17179869184,
+    "conditions": [
+      {
+        "degree": 2,
+        "edge_count": 669,
+        "k16_model_forward_median_seconds": 0.06444109001313336,
+        "k16_model_forward_seconds": [
+          0.058760933985468,
+          0.06444109001313336,
+          0.06538747099693865
+        ],
+        "markers": 40,
+        "nodes": 256
+      },
+      {
+        "degree": 8,
+        "edge_count": 2193,
+        "k16_model_forward_median_seconds": 0.09253074700245634,
+        "k16_model_forward_seconds": [
+          0.09130024298792705,
+          0.09299332700902596,
+          0.09253074700245634
+        ],
+        "markers": 40,
+        "nodes": 256
+      },
+      {
+        "degree": 2,
+        "edge_count": 1758,
+        "k16_model_forward_median_seconds": 0.17642610298935324,
+        "k16_model_forward_seconds": [
+          0.1759744200098794,
+          0.18654630798846483,
+          0.17642610298935324
+        ],
+        "markers": 40,
+        "nodes": 800
+      },
+      {
+        "degree": 8,
+        "edge_count": 6546,
+        "k16_model_forward_median_seconds": 0.28705225198064,
+        "k16_model_forward_seconds": [
+          0.2763399449759163,
+          0.30023455098853447,
+          0.28705225198064
+        ],
+        "markers": 40,
+        "nodes": 800
+      },
+      {
+        "degree": 32,
+        "edge_count": 25674,
+        "k16_model_forward_median_seconds": 0.8977285939909052,
+        "k16_model_forward_seconds": [
+          0.8977285939909052,
+          0.9287575449852739,
+          0.7876318130001891
+        ],
+        "markers": 40,
+        "nodes": 800
+      },
+      {
+        "degree": 8,
+        "edge_count": 12947,
+        "k16_model_forward_median_seconds": 0.6667999420023989,
+        "k16_model_forward_seconds": [
+          0.6319105639995541,
+          0.6667999420023989,
+          0.6874559579882771
+        ],
+        "markers": 40,
+        "nodes": 1600
+      }
+    ],
+    "peak_rss_after_platform_units": 1460796,
+    "peak_rss_before_platform_units": 1460796,
+    "peak_rss_increase_platform_units": 0
+  },
+  "deterministic_algorithms": true,
+  "development_graphs_registered": 40,
+  "fit_graphs_registered": 80,
+  "graph_count": 8,
+  "per_arm": {
+    "E": {
+      "dev_pass_8_graphs_median_seconds": 2.0635104770190082,
+      "dev_pass_8_graphs_seconds": [
+        2.0635104770190082,
+        2.03828901599627,
+        2.1307696209987625
+      ],
+      "fit_epoch_8_graphs_median_seconds": 3.4149558790086303,
+      "fit_epoch_8_graphs_seconds": [
+        1.6835486339987256,
+        3.4149558790086303,
+        4.676117030001478
+      ],
+      "postfit_dev_timing_harness_8_graphs_median_seconds": 43.02109927200945,
+      "postfit_dev_timing_harness_8_graphs_seconds": [
+        41.45225523298723,
+        43.02109927200945,
+        43.41168919700431
+      ],
+      "projected_30_epochs_5_models_seconds_including_postfit_dev": 7797.181920002913
+    },
+    "P": {
+      "dev_pass_8_graphs_median_seconds": 2.0341941520164255,
+      "dev_pass_8_graphs_seconds": [
+        2.0341941520164255,
+        1.8992985619988758,
+        2.094105786003638
+      ],
+      "fit_epoch_8_graphs_median_seconds": 3.418773431010777,
+      "fit_epoch_8_graphs_seconds": [
+        1.9157320100057404,
+        3.418773431010777,
+        4.760373799974332
+      ],
+      "postfit_dev_timing_harness_8_graphs_median_seconds": 39.4387857959955,
+      "postfit_dev_timing_harness_8_graphs_seconds": [
+        39.6824598670064,
+        38.414247704989975,
+        39.4387857959955
+      ],
+      "projected_30_epochs_5_models_seconds_including_postfit_dev": 7690.630259228783
+    }
+  },
+  "probe_seeds": [
+    780001,
+    780002,
+    780003,
+    780004,
+    780005,
+    780006,
+    780007,
+    780008
+  ],
+  "profile_method": "one exact-loss/update epoch and both-depth dev forward pass; 3 repeats after warmup",
+  "projected_seconds_with_safety": 19359.76522403962,
+  "projected_seconds_without_safety": 15487.812179231696,
+  "safety_factor": 1.25,
+  "scope": "in-memory synthetic shape/runtime probe only; no benchmark files or registered seeds",
+  "status": "EXCEEDS_BUDGET",
+  "thread_count": 1,
+  "training_cap_seconds": 14400
+}

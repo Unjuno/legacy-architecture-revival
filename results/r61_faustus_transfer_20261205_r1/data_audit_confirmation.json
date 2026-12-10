@@ -1,0 +1,81 @@
+{
+  "confirmation_accessed": true,
+  "data_manifest_sha256": "8b1545060935e5ad051a5aa8f7febef202169195af6edbcba0666da995fc618d",
+  "generator_sha256": "b4c86c4969955c6e27be4f45cc95cc9eb4f2bff2d612c060d869b033ec76befd",
+  "python": "3.12.14",
+  "raw_text_retained_in_audit": false,
+  "splits": {
+    "confirmation": {
+      "facts": 11975,
+      "queries": 4000,
+      "relation_counts": {
+        "located_in": 2927,
+        "parent_of": 2997,
+        "part_of": 3023,
+        "works_for": 3028
+      },
+      "relation_share": {
+        "located_in": 0.2444258872651357,
+        "parent_of": 0.2502713987473904,
+        "part_of": 0.2524425887265136,
+        "works_for": 0.25286012526096036
+      },
+      "stories": 2000,
+      "template_ids_used": [
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "development": {
+      "facts": 3608,
+      "queries": 1200,
+      "relation_counts": {
+        "located_in": 900,
+        "parent_of": 873,
+        "part_of": 911,
+        "works_for": 924
+      },
+      "relation_share": {
+        "located_in": 0.24944567627494457,
+        "parent_of": 0.24196230598669624,
+        "part_of": 0.25249445676274945,
+        "works_for": 0.25609756097560976
+      },
+      "stories": 600,
+      "template_ids_used": [
+        6,
+        7
+      ]
+    },
+    "train": {
+      "facts": 36011,
+      "queries": 12000,
+      "relation_counts": {
+        "located_in": 8985,
+        "parent_of": 8890,
+        "part_of": 9043,
+        "works_for": 9093
+      },
+      "relation_share": {
+        "located_in": 0.24950709505428897,
+        "parent_of": 0.2468690122462581,
+        "part_of": 0.2511177140318236,
+        "works_for": 0.2525061786676293
+      },
+      "stories": 6000,
+      "template_ids_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "stage": "confirmation",
+  "status": "PASS_R61_DATA_AUDIT",
+  "template_sha256": "9be387eb73214e178eb994bf42012710c62a9dee4d861a506476b67c0f8d578e"
+}

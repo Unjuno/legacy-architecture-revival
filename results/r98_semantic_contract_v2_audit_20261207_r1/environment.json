@@ -1,0 +1,14 @@
+{
+  "command": "python scripts/audit_r98_semantic_contract_v2.py",
+  "date_utc": "2026-12-07",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "scope": "schema and node-kind consistency only; not an independent semantic review",
+  "sha256": {
+    "experiments/faustus_r87_view_application/r98_semantic_contract_v2.json": "0c681906b3a8fb22d662ce723c4962d39af979a9ac1732f821e6417b062456ad",
+    "results/r98_semantic_contract_v2_audit_20261207_r1/audit_output.json": "b454d3d87fa2f2acc872930259b01873099d3d26b442ab50db144d1f6d28d2a7",
+    "scripts/audit_r98_semantic_contract_v2.py": "09990e29427739b5463a07ead263dd0a3935978926d9729af4c87e1d6e274169"
+  },
+  "status": "STRUCTURAL_CONSISTENCY_PASS",
+  "study_id": "R98_SEMANTIC_CONTRACT_V2_AUDIT"
+}

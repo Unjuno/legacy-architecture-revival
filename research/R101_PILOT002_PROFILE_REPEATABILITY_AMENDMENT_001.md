@@ -1,0 +1,7 @@
+# R101 pilot 002 profile repeatability comparability amendment 001
+
+Date: 2026-12-07. This amendment records an interpretation limitation discovered while archiving screen 002. It does not alter either screen's frozen run-level decision thresholds, measurements, or archived raw reports.
+
+Screen 001 ran the frozen three-step `smoke_r101_teacher_pilot002.py`. That script did not explicitly set a model initialization seed in `cpu_profile()`, and its archived reports do not record the model seed. Screen 002's independent long-profile script explicitly sets Torch and NumPy seeds to 1,904,041, and uses 30 timing repetitions. Although both profiles include the same fixture shape and collator in timed steps, the seed-control difference is a second protocol change. Therefore the observed sample CV difference (10.80% in screen 001 vs 7.21% in screen 002) cannot be causally attributed to longer timing windows alone.
+
+The within-screen screen-002 result remains `PASS_STABLE_MICROPROFILE`: all five runs met its preregistered checks and its sample CV criterion. This is a descriptive repeatability result for the registered 30-step/fixed-seed protocol on one host, not a paired comparison or a general runtime guarantee. A causal test of window length would require a new preregistered factorial/repeated design with seed handling fixed across window lengths and fresh runs; it is not needed to retain screen 002's standalone result. No task data, labels, fits, or predictions were generated. R101's independent exact-source review gate remains closed.

@@ -1,0 +1,3 @@
+{"correct": true, "gold": "kitchen", "latency_ns": 2000000, "line_id": 2, "method": "C_seed4102", "predicted": "kitchen", "story_id": 0}
+{"correct": true, "gold": "kitchen", "latency_ns": 2000000, "line_id": 3, "method": "C_seed4102", "predicted": "kitchen", "story_id": 1}
+{"correct": true, "gold": "kitchen", "latency_ns": 2000000, "line_id": 4, "method": "C_seed4102", "predicted": "kitchen", "story_id": 2}

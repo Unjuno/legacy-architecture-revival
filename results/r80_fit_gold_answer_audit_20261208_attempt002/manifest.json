@@ -1,0 +1,21 @@
+{
+  "alarm_anomaly_probe_runner": "experiments/r80_typed_records/probe_alarm_known_anomaly_effect.py",
+  "alarm_anomaly_probe_runner_sha256": "ea1c5ce9185d2af37fb6b954ca0144970ffdfdc134b301a5e301dd468ef7a909",
+  "alarm_anomaly_probe_sha256": "d1c56b3f4355172611633b797bdc1867312dfc2e736c154c2de18fbc85902032",
+  "attempt": 2,
+  "counterfactual_runner": "probes/probe_runner.py",
+  "counterfactual_runner_sha256": "7b5284530f8eeee79c54ce57dcc32df282f3a8fe25052c8eb64cec0c34f6eefb",
+  "counterfactual_sha256": "9101679c1fe4cced9913447aa18b6d8021adfbe79c1d8a8db2070e086ec4d52a",
+  "development_confirmation_test_accessed": false,
+  "efficiency_claim": false,
+  "model_run": false,
+  "numeric_tolerance": 1e-06,
+  "runner": "audit_runner.py",
+  "runner_sha256": "e0dec368ca67ce3bb6a9f0583e01911b8f565f555fcdc5f5aa47c33c7e1ee364",
+  "source_commit": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+  "stage": "EXISTING_FIT_ONLY",
+  "status": "FAIL_FIT_GOLD_ANSWERS_EXPLORATORY",
+  "study": "R80 official fit-answer audit",
+  "tolerance_preregistered": false,
+  "verification_sha256": "270279ca427ecc028834e1cb1a76ea33308aa6534c23498b3346ffeccf7baf17"
+}

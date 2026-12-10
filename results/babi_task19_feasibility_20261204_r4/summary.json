@@ -1,0 +1,77 @@
+{
+  "status": "FEASIBILITY_PASS",
+  "confirmatory_h3": false,
+  "test_member_read_or_hashed": false,
+  "train_used_for_fit": false,
+  "registered_commit": "098a22b7a4861d6397eb02016a86526202476926",
+  "source_archive_sha256": "0364ebde659f14d11bc21744516c5ec49d3d06cb692733f66680771244998898",
+  "train": {
+    "bytes": 2227487,
+    "sha256": "59854cc0f60642e16f5c8d887dd4d4b1a44b072e2499f1605119f0f88309097d",
+    "lines": 54000,
+    "stories": 9000,
+    "questions": 9000,
+    "input_parse_seconds": 0.09225203382084146,
+    "parse_seconds_including_gold": 0.11357863899684162,
+    "path": "tasks_1-20_v1-2/en-valid-10k/qa19_train.txt",
+    "fact_count_question_coverage": {
+      "5": 9000
+    }
+  },
+  "validation": {
+    "bytes": 247559,
+    "sha256": "b188a6a68134cc3662e8b4efa1e0d8d1e594400063c69b4f090f9a5825593719",
+    "lines": 6000,
+    "stories": 1000,
+    "questions": 1000,
+    "input_parse_seconds": 0.01795757306535961,
+    "parse_seconds_including_gold": 0.019945314001233783,
+    "path": "tasks_1-20_v1-2/en-valid-10k/qa19_valid.txt",
+    "scoring_wall_s": 0.0070516409978154115,
+    "marker_cap_hits": 0
+  },
+  "metrics": {
+    "bfs": {
+      "accuracy": 1.0,
+      "story_cluster_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "failed_questions": 0,
+      "mean_graph_build_ms": 0.002007926956139272,
+      "mean_search_ms": 0.0016883669813978486,
+      "mean_answer_serialization_ms": 0.00012287094796192832,
+      "mean_graph_build_plus_search_ms": 0.0036962939375371207,
+      "mean_graph_build_search_and_answer_serialization_ms": 0.003819164885499049,
+      "amortized_parser_ms_per_question": 0.01795757306535961,
+      "mean_end_to_end_ms": 0.02177673795085866,
+      "mean_expansions": 4.511,
+      "failure_examples": []
+    },
+    "marker": {
+      "accuracy": 1.0,
+      "story_cluster_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "failed_questions": 0,
+      "mean_graph_build_ms": 0.002007926956139272,
+      "mean_search_ms": 0.00221314895679825,
+      "mean_answer_serialization_ms": 0.00011319501209072769,
+      "mean_graph_build_plus_search_ms": 0.004221075912937522,
+      "mean_graph_build_search_and_answer_serialization_ms": 0.00433427092502825,
+      "amortized_parser_ms_per_question": 0.01795757306535961,
+      "mean_end_to_end_ms": 0.022291843990387864,
+      "mean_expansions": 4.908,
+      "failure_examples": []
+    }
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "threads": 1,
+    "peak_rss_kib": 48504
+  },
+  "attribution": "Facebook, Inc., bAbI tasks v1.2, CC BY 3.0; Weston et al. (2015), arXiv:1502.05698"
+}

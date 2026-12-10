@@ -1,0 +1,5 @@
+# Addendum: exact trigger-overlap worksheet
+
+To make the 66 required overlap decisions reviewable without manually extracting them from the validator's JSON, a third blank worksheet was generated from the same v8 r8 candidate: [`R75_CANDIDATE_V8_R8_TRIGGER_OVERLAP_WORKSHEET.csv`](../../research/R75_CANDIDATE_V8_R8_TRIGGER_OVERLAP_WORKSHEET.csv). It contains exactly 66 normalized phrase × split-pair rows and the corresponding form IDs/texts on both sides, with decision, independent reviewer role, date, and rationale fields blank. Its exporter is `scripts/export_faustus_r75_trigger_overlap_worksheet.py`.
+
+The overlap list is derived from the author's current `primary_triggers` inventory and must be treated as a review aid only. It does not validate those phrases or decide whether reuse is necessary. The worksheet binds to candidate SHA-256 `d6725c732762b77d78f6947af44bc0aae6928c069b74d922d2ec2f9f8b3e0bdc`; if the candidate changes, regenerate/review all affected materials. Data-generation status remains closed.

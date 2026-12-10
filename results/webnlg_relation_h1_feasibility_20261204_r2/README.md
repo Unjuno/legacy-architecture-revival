@@ -1,0 +1,6 @@
+
+## Correction: invalid source inventory
+
+A later inspection of pinned GitLab tree metadata found that this run used only `1triples` XML files because the source filter omitted the upstream `<category>.xml` filenames used for sizes 2–7. Although all three DistilBERT seeds trained and the archive contains their outputs, the run did not evaluate the preregistered seven-size sample. Its `FEASIBILITY_FAIL_CANDIDATE_ONLY` metric label is therefore superseded for scientific interpretation: **invalid execution / protocol NOT_RUN**, not a candidate result. The independent verifier also recorded a failed audit; one discovered verifier bug was selected-entry reconstruction order, now corrected in the updated verifier. Preserve the raw output, checkpoints, and failed audit as an implementation-debug record. Do not include these metrics in H1/H2/H3 evidence.
+
+A further audit found a pair-metric implementation error: relation strings were treated as character tuples in the runner, and the independent verifier detected pair-label/prediction discrepancies. See the full [r2 correction](CORRECTION.md). The original `analysis.json` is retained without alteration; its pair metrics and feasibility status are invalid.

@@ -1,0 +1,7 @@
+{
+  "status": "HARNESS_IDENTITY_FAIL",
+  "cause": "Synthetic harness selected seeds 11, 23, 37, 53, 71; independent replay requires the frozen study seed inventory 11, 22, 33, 44, 55.",
+  "route_execution": "All route runners completed before prediction replay rejected the seed inventory.",
+  "interpretation": "Harness identity mismatch only; not an architecture or task-quality result.",
+  "preserved_raw_attempt": "attempt001_failed_seed_inventory/"
+}

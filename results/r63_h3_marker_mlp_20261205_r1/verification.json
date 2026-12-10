@@ -1,0 +1,48 @@
+{
+  "cell_max": 100,
+  "cell_min": 100,
+  "cells": 48,
+  "confirmation_rows": 4800,
+  "confirmation_sha256": "2b069172fdf041d753719eddd134c29588fe5211a317d56cf4c4515063b3ad2d",
+  "dev_confirmation_entity_overlap": 0,
+  "dev_sha256": "2d8feaa5cdd94e68fa0a149293be60e899f3a3abe951e241dc52c2bb995b5bd8",
+  "errors": 0,
+  "fact_relation_counts": {
+    "assigned_to": 9600,
+    "contains": 9600,
+    "derived_from": 9600,
+    "precedes": 9600
+  },
+  "first_errors": [],
+  "labels": {
+    "TRUE": 4800,
+    "UNKNOWN": 4800
+  },
+  "manifest_sha256": "3b09e1bf93565b8235fab5e1d22c22eb93b93d26f76afaca144ec4b08204e19b",
+  "rule_template_cell_count": 192,
+  "rule_template_cell_max": 25,
+  "rule_template_cell_min": 25,
+  "status": "PASS",
+  "template_counts": {
+    "fact": {
+      "12": 9690,
+      "13": 9615,
+      "14": 9484,
+      "15": 9611
+    },
+    "query": {
+      "12": 2400,
+      "13": 2400,
+      "14": 2400,
+      "15": 2400
+    },
+    "rule": {
+      "12": 1200,
+      "13": 1200,
+      "14": 1200,
+      "15": 1200
+    }
+  },
+  "train_confirmation_entity_overlap": 0,
+  "train_sha256": "056f0981de9c74792155abf47020761015b8acf2e9109a97c41c697adfcbd777"
+}

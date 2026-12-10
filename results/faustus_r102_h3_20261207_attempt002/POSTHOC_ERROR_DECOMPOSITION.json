@@ -1,0 +1,478 @@
+{
+  "scope": "development_only_posthoc_descriptive",
+  "confirmation_read": false,
+  "arms": {
+    "E": {
+      "8": {
+        "pooled_micro_f1": 0.6131481349217398,
+        "pooled_exact_set_accuracy": 0.0,
+        "pooled_fp_per_marker_graph": 193.907625,
+        "property_metrics": [
+          {
+            "property": "Elaboration",
+            "precision": 0.6135895428258108,
+            "recall": 0.772934638943763,
+            "f1": 0.6841057919933987,
+            "tp": 543860,
+            "fp": 342498,
+            "fn": 159770
+          },
+          {
+            "property": "Ref",
+            "precision": 0.4250833360567339,
+            "recall": 0.8627202255109232,
+            "f1": 0.5695402660594898,
+            "tp": 208114,
+            "fp": 281470,
+            "fn": 33116
+          },
+          {
+            "property": "Filler",
+            "precision": 0.22410575796733462,
+            "recall": 0.7207659751613127,
+            "f1": 0.3419041961298646,
+            "tp": 103884,
+            "fp": 359665,
+            "fn": 40246
+          },
+          {
+            "property": "View",
+            "precision": 0.6108292864771193,
+            "recall": 0.831200568965665,
+            "f1": 0.7041763366331603,
+            "tp": 485018,
+            "fp": 309014,
+            "fn": 98497
+          },
+          {
+            "property": "Constraint",
+            "precision": 0.40853890029868767,
+            "recall": 0.8380970254292953,
+            "f1": 0.5493107170203541,
+            "tp": 178632,
+            "fp": 258614,
+            "fn": 34508
+          }
+        ],
+        "cells": {
+          "256_2": {
+            "micro_f1": 0.44461458365234435,
+            "exact_set_accuracy": 0.0,
+            "fp_per_marker_graph": 6.4145,
+            "tp": 7259,
+            "fp": 12829,
+            "fn": 5306,
+            "exact_correct": 0,
+            "exact_total": 2000
+          },
+          "256_8": {
+            "micro_f1": 0.7007284286062189,
+            "exact_set_accuracy": 0.0,
+            "fp_per_marker_graph": 169.3285,
+            "tp": 549575,
+            "fp": 338657,
+            "fn": 130775,
+            "exact_correct": 0,
+            "exact_total": 2000
+          },
+          "800_2": {
+            "micro_f1": 0.44119836248604394,
+            "exact_set_accuracy": 0.0,
+            "fp_per_marker_graph": 6.4005,
+            "tp": 7113,
+            "fp": 12801,
+            "fn": 5217,
+            "exact_correct": 0,
+            "exact_total": 2000
+          },
+          "800_8": {
+            "micro_f1": 0.5751307202819195,
+            "exact_set_accuracy": 0.0,
+            "fp_per_marker_graph": 593.487,
+            "tp": 955561,
+            "fp": 1186974,
+            "fn": 224839,
+            "exact_correct": 0,
+            "exact_total": 2000
+          }
+        },
+        "seed_mean_cell_micro_f1": [
+          {
+            "model_seed": 104001,
+            "mean_cell_micro_f1": 0.4970772000967095
+          },
+          {
+            "model_seed": 104003,
+            "mean_cell_micro_f1": 0.5639036393682056
+          },
+          {
+            "model_seed": 104007,
+            "mean_cell_micro_f1": 0.5617090751830415
+          },
+          {
+            "model_seed": 104009,
+            "mean_cell_micro_f1": 0.5439138924613622
+          },
+          {
+            "model_seed": 104011,
+            "mean_cell_micro_f1": 0.5327278078838206
+          }
+        ],
+        "seed_mean_sd": 0.027171440229385807
+      },
+      "16": {
+        "pooled_micro_f1": 0.6272829725743087,
+        "pooled_exact_set_accuracy": 0.000125,
+        "pooled_fp_per_marker_graph": 187.26075,
+        "property_metrics": [
+          {
+            "property": "Elaboration",
+            "precision": 0.6283361974727907,
+            "recall": 0.765429273908162,
+            "f1": 0.690140384845792,
+            "tp": 538579,
+            "fp": 318572,
+            "fn": 165051
+          },
+          {
+            "property": "Ref",
+            "precision": 0.4437419273787978,
+            "recall": 0.9371098122124114,
+            "f1": 0.6022875625442938,
+            "tp": 226059,
+            "fp": 283379,
+            "fn": 15171
+          },
+          {
+            "property": "Filler",
+            "precision": 0.2389532234227865,
+            "recall": 0.7785402067577881,
+            "f1": 0.3656725172879014,
+            "tp": 112211,
+            "fp": 357383,
+            "fn": 31919
+          },
+          {
+            "property": "View",
+            "precision": 0.6224568072419374,
+            "recall": 0.8093245246480382,
+            "f1": 0.7036962256939503,
+            "tp": 472253,
+            "fp": 286439,
+            "fn": 111262
+          },
+          {
+            "property": "Constraint",
+            "precision": 0.4386258054181054,
+            "recall": 0.9249460448531481,
+            "f1": 0.5950624513278076,
+            "tp": 197143,
+            "fp": 252313,
+            "fn": 15997
+          }
+        ],
+        "cells": {
+          "256_2": {
+            "micro_f1": 0.45470096937577564,
+            "exact_set_accuracy": 0.0,
+            "fp_per_marker_graph": 5.235,
+            "tp": 6778,
+            "fp": 10470,
+            "fn": 5787,
+            "exact_correct": 0,
+            "exact_total": 2000
+          },
+          "256_8": {
+            "micro_f1": 0.70667099091594,
+            "exact_set_accuracy": 0.0,
+            "fp_per_marker_graph": 175.2525,
+            "tp": 563256,
+            "fp": 350505,
+            "fn": 117094,
+            "exact_correct": 0,
+            "exact_total": 2000
+          },
+          "800_2": {
+            "micro_f1": 0.4498685186433821,
+            "exact_set_accuracy": 0.0005,
+            "fp_per_marker_graph": 5.33,
+            "tp": 6672,
+            "fp": 10660,
+            "fn": 5658,
+            "exact_correct": 1,
+            "exact_total": 2000
+          },
+          "800_8": {
+            "micro_f1": 0.5918336950118881,
+            "exact_set_accuracy": 0.0,
+            "fp_per_marker_graph": 563.2255,
+            "tp": 969539,
+            "fp": 1126451,
+            "fn": 210861,
+            "exact_correct": 0,
+            "exact_total": 2000
+          }
+        },
+        "seed_mean_cell_micro_f1": [
+          {
+            "model_seed": 104001,
+            "mean_cell_micro_f1": 0.5071126607635045
+          },
+          {
+            "model_seed": 104003,
+            "mean_cell_micro_f1": 0.5511901365386573
+          },
+          {
+            "model_seed": 104007,
+            "mean_cell_micro_f1": 0.5780559020533006
+          },
+          {
+            "model_seed": 104009,
+            "mean_cell_micro_f1": 0.5661352457246215
+          },
+          {
+            "model_seed": 104011,
+            "mean_cell_micro_f1": 0.5461775789643523
+          }
+        ],
+        "seed_mean_sd": 0.026937325494961764
+      }
+    },
+    "P": {
+      "8": {
+        "pooled_micro_f1": 0.6158789656102862,
+        "pooled_exact_set_accuracy": 0.0,
+        "pooled_fp_per_marker_graph": 177.868875,
+        "property_metrics": [
+          {
+            "property": "Elaboration",
+            "precision": 0.6064602505993657,
+            "recall": 0.7750948651990393,
+            "f1": 0.6804856654817414,
+            "tp": 545380,
+            "fp": 353904,
+            "fn": 158250
+          },
+          {
+            "property": "Ref",
+            "precision": 0.473487096203296,
+            "recall": 0.7541640757783029,
+            "f1": 0.5817401008540941,
+            "tp": 181927,
+            "fp": 202301,
+            "fn": 59303
+          },
+          {
+            "property": "Filler",
+            "precision": 0.22174317970151966,
+            "recall": 0.6772913342121696,
+            "f1": 0.3341022657266069,
+            "tp": 97618,
+            "fp": 342612,
+            "fn": 46512
+          },
+          {
+            "property": "View",
+            "precision": 0.5978820906005491,
+            "recall": 0.834439560251236,
+            "f1": 0.696626303827948,
+            "tp": 486908,
+            "fp": 327480,
+            "fn": 96607
+          },
+          {
+            "property": "Constraint",
+            "precision": 0.4491716034340294,
+            "recall": 0.7523740264614808,
+            "f1": 0.5625172102323053,
+            "tp": 160361,
+            "fp": 196654,
+            "fn": 52779
+          }
+        ],
+        "cells": {
+          "256_2": {
+            "micro_f1": 0.46140922684049596,
+            "exact_set_accuracy": 0.0,
+            "fp_per_marker_graph": 5.165,
+            "tp": 6866,
+            "fp": 10330,
+            "fn": 5699,
+            "exact_correct": 0,
+            "exact_total": 2000
+          },
+          "256_8": {
+            "micro_f1": 0.7039884171638933,
+            "exact_set_accuracy": 0.0,
+            "fp_per_marker_graph": 158.8575,
+            "tp": 542145,
+            "fp": 317715,
+            "fn": 138205,
+            "exact_correct": 0,
+            "exact_total": 2000
+          },
+          "800_2": {
+            "micro_f1": 0.4620701572490064,
+            "exact_set_accuracy": 0.0,
+            "fp_per_marker_graph": 4.96,
+            "tp": 6685,
+            "fp": 9920,
+            "fn": 5645,
+            "exact_correct": 0,
+            "exact_total": 2000
+          },
+          "800_8": {
+            "micro_f1": 0.576072540670873,
+            "exact_set_accuracy": 0.0,
+            "fp_per_marker_graph": 542.493,
+            "tp": 916498,
+            "fp": 1084986,
+            "fn": 263902,
+            "exact_correct": 0,
+            "exact_total": 2000
+          }
+        },
+        "seed_mean_cell_micro_f1": [
+          {
+            "model_seed": 104001,
+            "mean_cell_micro_f1": 0.5648371639422509
+          },
+          {
+            "model_seed": 104003,
+            "mean_cell_micro_f1": 0.5792213522991936
+          },
+          {
+            "model_seed": 104007,
+            "mean_cell_micro_f1": 0.5585986319224737
+          },
+          {
+            "model_seed": 104009,
+            "mean_cell_micro_f1": 0.5594704757258178
+          },
+          {
+            "model_seed": 104011,
+            "mean_cell_micro_f1": 0.47446566133812984
+          }
+        ],
+        "seed_mean_sd": 0.041554613349013746
+      },
+      "16": {
+        "pooled_micro_f1": 0.6157607590593408,
+        "pooled_exact_set_accuracy": 0.00075,
+        "pooled_fp_per_marker_graph": 199.99475,
+        "property_metrics": [
+          {
+            "property": "Elaboration",
+            "precision": 0.6179346260512982,
+            "recall": 0.7774043176101075,
+            "f1": 0.6885567818132039,
+            "tp": 547005,
+            "fp": 338210,
+            "fn": 156625
+          },
+          {
+            "property": "Ref",
+            "precision": 0.4233738406677135,
+            "recall": 0.9075571031795382,
+            "f1": 0.5773942490024238,
+            "tp": 218930,
+            "fp": 298178,
+            "fn": 22300
+          },
+          {
+            "property": "Filler",
+            "precision": 0.22704484624262317,
+            "recall": 0.7698258516616943,
+            "f1": 0.3506673282534425,
+            "tp": 110955,
+            "fp": 377737,
+            "fn": 33175
+          },
+          {
+            "property": "View",
+            "precision": 0.6092398047917766,
+            "recall": 0.8170484049253233,
+            "f1": 0.6980053643167523,
+            "tp": 476760,
+            "fp": 305789,
+            "fn": 106755
+          },
+          {
+            "property": "Constraint",
+            "precision": 0.4128059481798796,
+            "recall": 0.9236886553439054,
+            "f1": 0.5706033831889737,
+            "tp": 196875,
+            "fp": 280044,
+            "fn": 16265
+          }
+        ],
+        "cells": {
+          "256_2": {
+            "micro_f1": 0.49964401550510246,
+            "exact_set_accuracy": 0.001,
+            "fp_per_marker_graph": 3.2005,
+            "tp": 6316,
+            "fp": 6401,
+            "fn": 6249,
+            "exact_correct": 2,
+            "exact_total": 2000
+          },
+          "256_8": {
+            "micro_f1": 0.7041698235245586,
+            "exact_set_accuracy": 0.0,
+            "fp_per_marker_graph": 174.209,
+            "tp": 559045,
+            "fp": 348418,
+            "fn": 121305,
+            "exact_correct": 0,
+            "exact_total": 2000
+          },
+          "800_2": {
+            "micro_f1": 0.49936649364450075,
+            "exact_set_accuracy": 0.002,
+            "fp_per_marker_graph": 3.014,
+            "tp": 6109,
+            "fp": 6028,
+            "fn": 6221,
+            "exact_correct": 4,
+            "exact_total": 2000
+          },
+          "800_8": {
+            "micro_f1": 0.5761577088689759,
+            "exact_set_accuracy": 0.0,
+            "fp_per_marker_graph": 619.5555,
+            "tp": 979055,
+            "fp": 1239111,
+            "fn": 201345,
+            "exact_correct": 0,
+            "exact_total": 2000
+          }
+        },
+        "seed_mean_cell_micro_f1": [
+          {
+            "model_seed": 104001,
+            "mean_cell_micro_f1": 0.5712243058048152
+          },
+          {
+            "model_seed": 104003,
+            "mean_cell_micro_f1": 0.5722000029325627
+          },
+          {
+            "model_seed": 104007,
+            "mean_cell_micro_f1": 0.5882735491500948
+          },
+          {
+            "model_seed": 104009,
+            "mean_cell_micro_f1": 0.6029646375479205
+          },
+          {
+            "model_seed": 104011,
+            "mean_cell_micro_f1": 0.4989850393686747
+          }
+        ],
+        "seed_mean_sd": 0.04005175674887911
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "correct_count": 0,
+  "errors": {},
+  "expected_h2_groups": [],
+  "expected_prediction_rows": 32,
+  "expected_routes": [
+    "A",
+    "B"
+  ],
+  "partition": "development",
+  "pooled_accuracy_descriptive_only": 0.0,
+  "prediction_count": 32,
+  "predictions_path_sha256": "22c14f0eb9b286fbbfcb1325941df4483027217fa78628d6b4a4b8c852ed727a",
+  "route_cells": {
+    "A|all": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 16
+    },
+    "B|all": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 16
+    }
+  },
+  "routes": {
+    "A": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 16
+    },
+    "B": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 16
+    }
+  },
+  "scope": "independent replay of saved predictions using registered route/Q-cell scope; no model generation is validated",
+  "status": "PASS",
+  "strata": {
+    "A|all|11|development|16": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 16
+    },
+    "B|all|11|development|16": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 16
+    }
+  },
+  "world_count": 1,
+  "worlds_path_sha256": "4166c097ccb84ebbdd84a82db3664d78caeefd472d78889514dbf98afc431790"
+}

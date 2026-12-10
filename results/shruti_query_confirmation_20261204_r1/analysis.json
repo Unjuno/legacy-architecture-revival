@@ -1,0 +1,78 @@
+{
+  "status": "FAIL_NARROW_SCREEN",
+  "correctness": "QUERY_AUDIT_PASS",
+  "cells": 40,
+  "query_cases": 20000,
+  "paired_operation_totals": {
+    "phase_coded": {
+      "index_probes": 310803,
+      "bucket_rows_visited": 1848072,
+      "partial_extensions": 1848072,
+      "proofs": 12179
+    },
+    "indexed_tuple": {
+      "index_probes": 310803,
+      "bucket_rows_visited": 1848072,
+      "partial_extensions": 1848072,
+      "proofs": 12179
+    }
+  },
+  "ratios_phase_coded_over_indexed_tuple": {
+    "complete_path_seconds": {
+      "mean_cell_ratio": 1.155253907364296,
+      "median_cell_ratio": 1.1227988182424302,
+      "mean_seed_cluster_ratio": 1.1552539073642958,
+      "seed_cluster_bootstrap_95_ci": [
+        1.0823445803553011,
+        1.2281632343732904
+      ],
+      "seed_cluster_means": {
+        "107": 1.2348446619212845,
+        "211": 1.2660952670722376,
+        "307": 1.0887588423477037,
+        "401": 1.0476344516008447,
+        "503": 1.1389363138794089
+      }
+    },
+    "median_query_batch_seconds": {
+      "mean_cell_ratio": 0.9832016860292582,
+      "median_cell_ratio": 0.9785528979655987,
+      "mean_seed_cluster_ratio": 0.9832016860292582,
+      "seed_cluster_bootstrap_95_ci": [
+        0.9473143099542091,
+        1.014200382647584
+      ],
+      "seed_cluster_means": {
+        "107": 1.011511492703767,
+        "211": 1.0228046996214437,
+        "307": 1.0023695285874994,
+        "401": 0.9564540353167319,
+        "503": 0.9228686739168488
+      }
+    },
+    "peak_rss_kib": {
+      "mean_cell_ratio": 0.9996599562317507,
+      "median_cell_ratio": 1.0,
+      "mean_seed_cluster_ratio": 0.9996599562317507,
+      "seed_cluster_bootstrap_95_ci": [
+        0.9989620219394828,
+        1.000232551432538
+      ],
+      "seed_cluster_means": {
+        "107": 0.9999857759777598,
+        "211": 0.9999803240249754,
+        "307": 1.000565952932092,
+        "401": 0.9982831538824877,
+        "503": 0.9994845743414387
+      }
+    }
+  },
+  "bootstrap": {
+    "unit": "seed cluster; 8 cells per seed (4 k values \u00d7 2 strata)",
+    "replicates": 20000,
+    "python_rng": "random.Random(20261205)",
+    "interval": "percentile order statistics 499 and 19,499 (zero-based)"
+  },
+  "decision_rule": "PASS only if complete-path 95% upper ratio <1.0, exact parity, and peak-RSS 95% upper ratio <=1.0; FAIL if complete-path lower ratio >1.0 or correctness failure; otherwise UNCERTAIN.",
+  "boundary": "Synthetic single-host join data structure comparison; not source-faithful SHRUTI, H1/H2, or broad H3."
+}

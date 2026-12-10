@@ -1,0 +1,5 @@
+{"checkpoint_sha256": "c6ea4ba6355c7a1b1524faf5c6d854a6e6d1259215f57150d63c0f006eea5381", "epoch": 1, "mean_batch_loss": 0.6387968537699126, "seconds": 1056.4092716799933, "steps": 621}
+{"checkpoint_sha256": "1fbd09c45fa095d158c329a763b2fe6e030272d3e9b2857ba2956d3800841bb6", "epoch": 2, "mean_batch_loss": 0.012440772790026111, "seconds": 981.5651560169936, "steps": 621}
+{"checkpoint_sha256": "2af0ef3ffcb6356688da1f1be2159918eda1142de0675d568916f60b72f091a0", "epoch": 3, "mean_batch_loss": 0.0037527446555488874, "seconds": 1037.2278124489967, "steps": 621}
+{"checkpoint_sha256": "9f2f89ab3c1a77bc93c21a30beeac2ff2f1a93c0c10400680008c41d5917fe6c", "epoch": 4, "mean_batch_loss": 0.0023851183861036745, "seconds": 982.4518700360059, "steps": 621}
+{"checkpoint_sha256": "251cc32ac8237838bdabfd8216f69fc6585e060e0896d911ab2045c20d71fb6d", "epoch": 5, "mean_batch_loss": 0.001769385817884385, "seconds": 1014.7601554889989, "steps": 621}

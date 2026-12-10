@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-07",
+  "status": "PASS_PRE_DATA_MECHANICS_ONLY",
+  "protocol_status": "DRAFT_NOT_REGISTERED",
+  "fixtures": {
+    "logic_cases": 6,
+    "round_trip_forms": 3,
+    "malformed_inputs_rejected": 3
+  },
+  "command": "python -m experiments.r83_logic_inference.mechanics_fixture",
+  "observed_output": "PASS: 6 hand-authored logic fixtures; 3 rule roundtrips; 3 malformed inputs rejected",
+  "corpus_generated": false,
+  "model_loaded_or_trained": false,
+  "h1": "NOT_RUN",
+  "h2": "NOT_RUN",
+  "h3": "NOT_RUN",
+  "sha256": {
+    "experiments/r83_logic_inference/controlled_language.py": "9313fc9e2a942bacbfc8bd4024cc45f79277810eb3f967a67a83be2e8f03d175",
+    "experiments/r83_logic_inference/executor.py": "fb65eb954ec30f33928f92035802198a38828a304f0a842ae004318a0b8bfb48",
+    "experiments/r83_logic_inference/mechanics_fixture.py": "84aba2c3a63576d569e1eccffe3da1f7a0f5b408598cbdf70a1670983169ac0a",
+    "experiments/r83_logic_inference/oracle.py": "bd84f286b6dbbf18f0ef59e243a9d6b79736d42dd7815cab6117602e292b83b1",
+    "experiments/r83_logic_inference/semantics.py": "7d26249d37a0a132524bdcfd15171dbf066c673fdffec7da2bf884a9c6e70e52"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "logical_cpu_count": 5,
+    "pretrained_model_cached": false,
+    "network_used": false
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "batch_size": 256,
+  "deterministic_algorithms": true,
+  "epochs": 50,
+  "features": 288,
+  "fit_sha256": "12ab1a276c683b4cec1b0fea175dccd5402e8bf79b11619d61e14160c4138be9",
+  "model_seeds": [
+    17,
+    29,
+    43
+  ],
+  "models": [
+    {
+      "parameters": 53633,
+      "seed": 17,
+      "sha256": "66a7d3d75bedb7f72d3b4b7747981d025f3d7d7f96154da2592082f9524174ff",
+      "train_accuracy_torch": 1.0,
+      "weights": "seed_17.npz"
+    },
+    {
+      "parameters": 53633,
+      "seed": 29,
+      "sha256": "0fefefe29c479e4e411e7285d03df300419d7997666bd56efd16b5ac8c36bf60",
+      "train_accuracy_torch": 1.0,
+      "weights": "seed_29.npz"
+    },
+    {
+      "parameters": 53633,
+      "seed": 43,
+      "sha256": "014e8274e7cf4f4344e4f98516bb93ca898452d60f946f25e1ed05ecd20bc99f",
+      "train_accuracy_torch": 0.99996875,
+      "weights": "seed_43.npz"
+    }
+  ],
+  "optimizer": "Adam(lr=0.001, betas=(0.9,0.999), eps=1e-8, weight_decay=0)",
+  "train_rows": 32000
+}

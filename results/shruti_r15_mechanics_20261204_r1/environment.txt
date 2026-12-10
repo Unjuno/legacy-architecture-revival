@@ -1,0 +1,14 @@
+Execution environment
+Date: 2026-12-04 UTC
+Python: 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+Platform: Linux-6.18.64-x86_64-with-glibc2.41
+Machine: x86_64
+Dependencies: Python standard library only
+Attempt 001 produced the same 19 observations and an audit without duplicate-ID rejection; retained as the initial attempt.
+Attempt 002 is canonical and adds duplicate-ID rejection in the independent verifier.
+Randomness: none; deterministic exhaustive fixtures
+Timing/resource metrics: not collected by design
+
+Canonical run commands from repository root:
+python experiments/shruti_cm5/r15_event_simulator.py --manifest experiments/shruti_cm5/r15_trace_manifest_v2.json --output results/shruti_r15_mechanics_20261204_r1/attempt_002/simulator_events.jsonl
+python scripts/verify_shruti_r15.py --manifest experiments/shruti_cm5/r15_trace_manifest_v2.json --observed results/shruti_r15_mechanics_20261204_r1/attempt_002/simulator_events.jsonl --report results/shruti_r15_mechanics_20261204_r1/attempt_002/independent_audit.json

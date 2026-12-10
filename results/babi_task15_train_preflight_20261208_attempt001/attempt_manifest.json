@@ -1,0 +1,36 @@
+{
+  "registered_protocol": "research/BABI_TASK15_TRAIN_SOURCE_ALIGNMENT_PREFLIGHT_20261208.md",
+  "registered_commit": "403b27f",
+  "registered_audit_script": "scripts/audit_babi_task15_train.py",
+  "registered_parser_sha256": "bdca48fcc642b897475259a25a9f57cf2d13356ff02aed7f0dde3cf56f345d76",
+  "posthoc_diagnostic_script": "scripts/diagnose_babi_task15_train_posthoc.py",
+  "posthoc_diagnostic_script_sha256": "efb10dfd70d77d0219e8446135f1e12cef71d8f0758a2f68b27ca6f3e63a8fcd",
+  "registered_archive_sha256_preverified_before_data_access": "0364ebde659f14d11bc21744516c5ec49d3d06cb692733f66680771244998898",
+  "member": "tasks_1-20_v1-2/en/qa15_basic-deduction_train.txt",
+  "member_sha256": "e856ebfdcce4dd7d617c1d10f985e96a0850c0ca18e9a19a017cb710d135ed3d",
+  "member_bytes": 87688,
+  "command": "python scripts/audit_babi_task15_train.py --report results/babi_task15_train_preflight_20261208_attempt001/audit.json",
+  "exit_code": 2,
+  "status": "FAIL_SOURCE_ALIGNMENT",
+  "protocol_conformance_status": "UNCERTAIN_IMPLEMENTATION_DEVIATION",
+  "protocol_conformance_addendum": "results/babi_task15_train_preflight_20261208_attempt001/DECISION_CONFORMANCE_ADDENDUM.md",
+  "interpretation_status": "REWRITE_SOURCE_MISMATCH_NOT_DATASET_FAILURE",
+  "source_relationship_addendum": "results/babi_task15_train_preflight_20261208_attempt001/SOURCE_RELATIONSHIP_ADDENDUM.md",
+  "posthoc_diagnostic_status": "POSTHOC_TRAIN_ONLY_DIAGNOSTIC_NOT_A_GATE_RESULT",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux x86_64",
+    "kernel": "6.18.64"
+  },
+  "data_boundary": {
+    "train_member_extracted": true,
+    "test_member_extracted_or_parsed": false,
+    "other_variant_extracted_or_parsed": false,
+    "model_loaded": false,
+    "raw_example_written": false
+  },
+  "H1": "NOT_RUN",
+  "H2": "NOT_RUN",
+  "H3": "NOT_RUN",
+  "historical_cause": "NOT_ESTABLISHED"
+}

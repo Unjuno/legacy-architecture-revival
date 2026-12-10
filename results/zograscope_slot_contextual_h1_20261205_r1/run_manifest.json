@@ -1,0 +1,90 @@
+{
+  "access_boundary": {
+    "graph_dump": false,
+    "official_eval_members": false,
+    "raw_text_archived": false
+  },
+  "baseline_archive": "results/zograscope_slot_structure_h3_20261205_r1",
+  "baseline_independent_audit": "PASS_INDEPENDENT_SLOT_SCREEN_AUDIT",
+  "baseline_method": "audited WFA-compatible linear one-state output readout",
+  "baseline_registered_commit": "354153d0266d3be457791abb6fee65cb6b5b5e64",
+  "batch1_timed_rows_per_seed": 30,
+  "batch1_warmup_calls_per_seed": 3,
+  "checkpoint_bytes": 267954768,
+  "cpu_count": 5,
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "dtype": "float32",
+  "embedding_dimension": 768,
+  "encoder_batch_size": 32,
+  "encoder_seconds_all_2905_rows": 154.89134502901288,
+  "fold_file_sha256": "cbc9cff7ee0c3516eb55470f57adc417f4aa6fc8a830361abb644e002345065b",
+  "limitations": [
+    "train-only exploratory H1; validation was already used by H3",
+    "not H2 deployment evidence",
+    "per-method RSS and energy not measured"
+  ],
+  "max_length": 128,
+  "model_artifacts": {
+    "config.json": "69c94b0222d5d1f4b0ad027ca7416cdafb98378cbbb8305d0bf47c9365c60c83",
+    "model.safetensors": "5e3f1108e3cb34ee048634875d8482665b65ac713291a7e32396fb18f6ff0063",
+    "tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+    "tokenizer_config.json": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+    "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "model_id": "distilbert/distilbert-base-uncased",
+  "model_load_seconds": 0.6319521310069831,
+  "model_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+  "numpy": "2.5.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "readout": {
+    "alpha": 1e-05,
+    "class": "sklearn.linear_model.SGDClassifier",
+    "l2_normalized_features": true,
+    "loss": "log_loss",
+    "max_iter": 1000,
+    "random_state": "fold seed",
+    "tol": 0.0001
+  },
+  "registered_commit": "49169c392b5c9ae69d4969b726d3ed2f75520eee",
+  "reports": [
+    {
+      "classes": 400,
+      "contextual_fit_seconds": 26.024806975998217,
+      "converged": true,
+      "epochs": 39,
+      "seed": 17,
+      "train_rows": 1946,
+      "validation_rows": 959
+    },
+    {
+      "classes": 400,
+      "contextual_fit_seconds": 27.111182461987482,
+      "converged": true,
+      "epochs": 48,
+      "seed": 23,
+      "train_rows": 1950,
+      "validation_rows": 955
+    },
+    {
+      "classes": 400,
+      "contextual_fit_seconds": 25.315806554004666,
+      "converged": true,
+      "epochs": 39,
+      "seed": 29,
+      "train_rows": 1941,
+      "validation_rows": 964
+    }
+  ],
+  "scikit_learn": "1.6.1",
+  "source": {
+    "bytes": 1514016,
+    "git_blob": "f126b8ad663ca81c37547650efad99247a4288ce",
+    "sha256": "b889c4b6866d0750b89bde4ef13a20cd920cb7da4ba83262106d43a38c62b77d"
+  },
+  "status": "TRAIN_ONLY_SLOT_CONTEXTUAL_H1_SCREEN",
+  "threads": 1,
+  "tokenizers": "0.20.3",
+  "torch": "2.6.0+cpu",
+  "transformers": "4.46.3"
+}

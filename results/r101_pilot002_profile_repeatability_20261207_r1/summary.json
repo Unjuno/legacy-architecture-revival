@@ -1,0 +1,64 @@
+{
+  "all_within_cap": true,
+  "cpu_cap_seconds": 14400,
+  "implementation_sha256": {
+    "experiments/r101_teacher_pilot002/mechanics.py": "579692cd3888b4b3f6ad234bae75076ca7427c5cf5e75481733266189ed6ba9e",
+    "experiments/r101_teacher_pilot002/model.py": "3984ab6add0d95b0653e3110a72cee61b81da743725f35b15d8b015288392d26",
+    "scripts/audit_r101_teacher_pilot002_mechanics.py": "2be465e5d3eaf74197b22ddd341b92966e927c3ba94ff83cf3b6e20bf7d85335",
+    "scripts/smoke_r101_teacher_pilot002.py": "08b4b39f00ae43062c2eeaf8e61ae0635b26fdc05ce06c85f7b2099f58f01cf3"
+  },
+  "interpretation": "Single-host data-free feasibility microprofile; CV is descriptive, not a confidence interval or guarantee of actual nine-fit runtime.",
+  "labels_generated": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "max_cpu_seconds": 11037.137075999995,
+  "mean_cpu_seconds": 10080.8142084,
+  "median_cpu_seconds": 10330.673183999992,
+  "min_cpu_seconds": 8325.682884000002,
+  "model_fits": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "predeclared_plan": "research/R101_PILOT002_PROFILE_REPEATABILITY_PLAN_001.md",
+  "projected_cpu_seconds": [
+    11037.137075999995,
+    10871.794026000001,
+    9838.783872000004,
+    8325.682884000002,
+    10330.673183999992
+  ],
+  "run_count": 5,
+  "run_statuses": [
+    "PASS_DATA_FREE_SCHEMA_AND_BUDGET",
+    "PASS_DATA_FREE_SCHEMA_AND_BUDGET",
+    "PASS_DATA_FREE_SCHEMA_AND_BUDGET",
+    "PASS_DATA_FREE_SCHEMA_AND_BUDGET",
+    "PASS_DATA_FREE_SCHEMA_AND_BUDGET"
+  ],
+  "same_source_commit": "9eda040e2e44a64ae93c9fe4b0decbc470a2b0b6",
+  "sample_cv": 0.10800435737851935,
+  "sample_sd_cpu_seconds": 1088.7718604304891,
+  "status": "PASS_BUDGET_UNSTABLE",
+  "study_id": "R101_PILOT002_PROFILE_REPEATABILITY_001",
+  "task_rows_generated": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "working_tree_dirty": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "cases": {
+    "confirmation_without_gate_or_development_manifest_rejected": {
+      "pass": true,
+      "returncode": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/legacy-architecture-revival/scripts/run_controlled_property_h3.py\", line 332, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/workspace/legacy-architecture-revival/scripts/run_controlled_property_h3.py\", line 241, in main\n    raise ValueError(\"confirmation requires registered mode, a development manifest, and authorization\")\nValueError: confirmation requires registered mode, a development manifest, and authorization\n"
+    },
+    "registered_h3_training_and_independent_replay": {
+      "checks": {
+        "component_sums_match_elapsed": true,
+        "extraction_replay_pass": true,
+        "mechanics_status_labeled": true,
+        "prediction_replay_pass": true,
+        "route_cell_coverage": true,
+        "timing_pair_coverage": true,
+        "timing_replay_pass": true,
+        "two_scale_heads_saved": true
+      },
+      "pass": true,
+      "returncode": 0
+    }
+  },
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/legacy-architecture-revival/scripts/run_controlled_property_h3.py",
+    "--fit-worlds",
+    "/tmp/controlled_property_h3_runner_f8tjffzt/fit.jsonl",
+    "--worlds",
+    "/tmp/controlled_property_h3_runner_f8tjffzt/eval.jsonl",
+    "--output-dir",
+    "/tmp/controlled_property_h3_runner_f8tjffzt/out",
+    "--mode",
+    "mechanics-only"
+  ],
+  "prediction_rows": 204,
+  "replay_errors": {
+    "extraction": {},
+    "prediction": {},
+    "timing": {}
+  },
+  "returncode": 0,
+  "scope": "two temporary generated worlds and one seed; no registered data or hypothesis outcome",
+  "status": "PASS_MECHANICS_ONLY",
+  "stderr": "",
+  "stdout": "{\"learned_heads\": 2, \"partition\": \"development\", \"prediction_rows\": 204, \"status\": \"PASS_MECHANICS_ONLY\", \"timing_rows\": 12}",
+  "timing_records": 12
+}

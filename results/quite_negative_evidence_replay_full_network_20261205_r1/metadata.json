@@ -1,0 +1,26 @@
+{
+  "run": "R55 QUITE full-network negative-answer evidence replay",
+  "execution_date": "2026-12-05",
+  "command": "PYTHONPATH=/tmp/problog-r54 python scripts/audit_quite_negative_evidence_replay_full_network.py --output results/quite_negative_evidence_replay_full_network_20261205_r1/profile.json",
+  "preregister_commit": "f093487",
+  "source_commit": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+  "problog_version": "2.3.0",
+  "problog_wheel_sha256": "8d18beae480bce9f54037dfa9cf8c058da874524c118d8ffae96fd210b68e71e",
+  "installed_problog_tree_sha256": "ab82411555d59504d9adc92a09dd506d5bb9900f142cebd368251169ed13f8e5",
+  "metadata_git_blob_sha1": "0d568d0e7d92151994e374c2ffc55a6e6d3de55d",
+  "metadata_sha256": "19f9c3d23620f803f59d425f89f86c7a6875e84a8d1cf2a19831739b7f6d9818",
+  "runner_sha256": "5915fc073ce40cc7f422659b71c79139439bb7f564857fb315ccdfc6ca4dbe0b",
+  "plan_sha256": "6b849e8ac231a9a6f23877ac7c95da260906ac35913340ad47fe3e5d7cff1e70",
+  "payload_requests": {
+    "json": 13,
+    "premises": 5,
+    "qe": 5
+  },
+  "outcomes": {
+    "inconsistent_evidence": 10,
+    "invalid_probability": 0,
+    "no_query_result": 0,
+    "other_solver_error": 0,
+    "valid_probability": 0
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "development_source_sha256": "33094aaf48939741095d1bf6dd0d1ef3d1170d9c61ad3448cb7527f84f175ace",
+  "full_predicted_premise_plus_predicted_qe": {
+    "ParseError": 44,
+    "UnmatchedCharacter": 18
+  },
+  "gold_premises_plus_predicted_qe": {
+    "ParseError": 19,
+    "UnknownClause": 27,
+    "UnmatchedCharacter": 16
+  },
+  "interpretation": "Both generated components independently make every answer path syntactically unusable on this development screen. This localizes the observed failure to both parsers but does not identify why training failed or establish a general architecture limitation. No model selection, tuning, threshold changes, or confirmation access follow.",
+  "method": "B_pretrained_flan_t5",
+  "predicted_premises_plus_gold_qe": {
+    "ParseError": 44,
+    "UnmatchedCharacter": 18
+  },
+  "prediction_sha256": "ac35be8ab7ce70d17838aad8df2c25b32722124d631bdab78db2d3e722bf843c",
+  "problog": "2.3.0",
+  "python": "3.12.14",
+  "qe_count": 62,
+  "seed": 23,
+  "status": "DIAGNOSTIC_ONLY_NO_TUNING",
+  "study": "R80 posthoc parser-component syntax audit"
+}

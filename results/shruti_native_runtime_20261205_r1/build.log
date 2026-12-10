@@ -1,0 +1,4 @@
+COMMAND: g++ -O3 -std=c++20 -pthread /workspace/legacy-architecture-revival/experiments/shruti_cm5/native_runtime.cpp -lcrypto -o results/shruti_native_runtime_20261205_r1/native_runtime
+STDOUT:
+
+STDERR:

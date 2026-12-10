@@ -1,0 +1,21 @@
+# Controlled property-inheritance study — Amendment 006: full-count generator and audit resource profile
+
+Registered 2026-12-08, before the resource-profile run and before any registered train/development/confirmation dataset generation, model fitting, or task scoring. This amendment adds a data-free budget measurement only. It does not alter task data, seed lists, the H1/H2/H3 hypotheses, thresholds, or the closed data gate.
+
+## H / T / D / C / U
+
+- **H:** The frozen generator and independent auditor can produce and verify the revised five-seed workload within the remaining 2,822.6 measured process-CPU-second allowance for omitted paths, after applying the shared 1.5× margin.
+- **T:** Use a dedicated profile-only seed (`909090`, absent from the registered seed list) to generate train/development/confirmation partition files at the exact Amendment 003 per-seed counts: 2,000/200/500 worlds, balanced over 16/64 entities. Run the actual frozen generator and independent auditor; the auditor's seed allow-list is extended only in the profiling process to admit the profile-only seed. Keep all files under a temporary directory, record file sizes and hashes, and delete them after the run. Record phase wall/process CPU, peak process RSS, runtime and script/spec hashes. Verify the auditor returns zero errors and expected counts. Do not fit or invoke models, score predictions, use registered seeds, or retain generated text/data.
+- **D:** `PASS_GENERATOR_AUDIT_PROFILE_ONLY` if all three profile partitions generate and pass the independent audit with exact counts and zero errors, peak RSS is below 12 GiB, and total phase CPU plus 1.5× margin is ≤21,600 seconds. `NOT_RUN_BUDGET_EXCEEDED` if measured generation/audit alone exceeds its available allowance (2,822.6 measured CPU-seconds), and `FAIL_PROFILE_MECHANICS` if generation/audit mechanics fail. A pass bounds only the measured generation and audit code paths; the overall data gate stays closed until the remaining decoder, marker, H3 inference, replay and statistics paths are measured or conservatively bounded.
+- **C:** One profile-only seed does not measure across-seed variance; the exact full workload count and graph scales reduce count extrapolation, but seed-dependent randomized matching may affect generation cost. Temporary-file I/O and cache state may vary. Report each partition phase separately and retain 1.5× margin; do not infer task quality.
+- **U:** This does not evaluate labels as model outcomes, teacher adequacy, extraction validity, H1/H2/H3, end-to-end efficiency, energy, historical failure causes, or production data quality. It is a systems profile of synthetic profile-only worlds, not a registered experiment and not approval to generate registered data.
+
+## Frozen workload and data boundary
+
+Profile-only seed: `909090`. Partition counts per seed: train 2,000; development 200; confirmation 500. Each partition is balanced equally across 16- and 64-entity scales. The profile reuses the frozen study specification and generator; the auditor is the committed independent implementation. A process-local allow-list addition is required because the auditor intentionally rejects unknown seeds. The profile seed does not enter registered outputs, model training, or task evaluation. The generated files exist only in a temporary directory and are removed after recording metadata.
+
+The registered five-seed design still has 13,500 total worlds at these counts. This one-seed exact-count profile cannot measure all five random realizations, so the 1.5× margin remains in force. The profile's budget allowance is 2,822.6 measured CPU-seconds for generator plus auditor at the Amendment 005 calculation; if this alone exceeds that amount, stop before registered data generation and amend the study before proceeding.
+
+## Reproduction
+
+Run `python scripts/profile_controlled_property_generation_audit.py --report results/controlled_property_inheritance_generation_audit_profile_20261208_attempt001/profile.json`. The script refuses an existing report path, generates to temporary storage, and records hashes rather than retaining the generated JSONL. `CODE_SHA256SUMS`, `DESIGN_SHA256SUMS`, result `SHA256SUMS`, environment metadata, and exact command bind the attempt.

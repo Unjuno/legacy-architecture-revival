@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-07",
+  "status": "PASS_DESIGN_FIXTURE_ONLY",
+  "protocol_status": "NOT_REGISTERED",
+  "corpus_generated": false,
+  "model_used_for_quality": false,
+  "fixture": {
+    "fit_cue_forms_parsed": "8/8",
+    "heldout_cues_unparsed": "8/8",
+    "shared_no_edge_control_parsed": true,
+    "query_count": 10,
+    "classical_parser_accuracy": "8/10",
+    "gold_graph_accuracy": "10/10"
+  },
+  "h1": "NOT_RUN",
+  "h2": "NOT_RUN",
+  "h3": "NOT_RUN",
+  "sha256": {
+    "experiments/r83_logic_inference/baseline_a.py": "6c5676e853c6e3492a5aa5c1cdad1cc3292425c9e47c92ab7e2d3f0ba2e99195",
+    "experiments/r83_logic_inference/cue_families.json": "20843065eb96f9a18dc426bb177cb7df2ab7219ed64cb77734b48a4023cd45c7",
+    "experiments/r83_logic_inference/lexical_design_fixture.py": "0713fefb4d464ceba56b817c7e3e8eaab3d5813c68617dafee4328c36b73d8c3"
+  }
+}

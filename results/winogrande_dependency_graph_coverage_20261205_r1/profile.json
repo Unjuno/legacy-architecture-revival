@@ -1,0 +1,112 @@
+{
+  "status": "FAIL_OR_UNCERTAIN",
+  "interpretation": "train-only dependency connectivity feasibility, not semantic or prediction quality",
+  "rows": 9248,
+  "rows_with_exactly_one_parsed_blank_and_dependency_tree": 7241,
+  "slot_parse_fraction": 0.7829801038062284,
+  "rows_with_paths_to_both_options": 7167,
+  "both_option_path_fraction": 0.7749783737024222,
+  "rows_with_path_to_one_option": 72,
+  "rows_with_paths_to_neither_option": 2,
+  "blank_token_count_distribution": {
+    "1": 9248
+  },
+  "blank_dependency_labels": {
+    "ROOT": 13,
+    "advcl": 2,
+    "appos": 2,
+    "attr": 24,
+    "compound": 191,
+    "conj": 25,
+    "dative": 32,
+    "dep": 2,
+    "det": 3,
+    "dobj": 404,
+    "nmod": 17,
+    "npadvmod": 2,
+    "nsubj": 7477,
+    "nsubjpass": 425,
+    "pobj": 543,
+    "poss": 83,
+    "punct": 2,
+    "quantmod": 1
+  },
+  "blank_pos_labels": {
+    "ADJ": 4,
+    "ADP": 21,
+    "DET": 4,
+    "NOUN": 3731,
+    "PART": 1,
+    "PRON": 4852,
+    "PROPN": 287,
+    "PUNCT": 345,
+    "X": 3
+  },
+  "option_mention_spans": {
+    "option_mention_spans_option1": 7252,
+    "option_mention_spans_option2": 7224
+  },
+  "shortest_path_length_counts": {
+    "1": 18,
+    "2": 245,
+    "3": 4776,
+    "4": 3837,
+    "5": 2938,
+    "6": 1496,
+    "7": 676,
+    "8": 280,
+    "9": 104,
+    "10": 25,
+    "11": 7,
+    "12": 2,
+    "13": 2
+  },
+  "train_member": "winogrande_1.1/train_debiased.jsonl",
+  "train_member_sha256": "c6d40c05ee57ee9ca6c101afd6429b134b779e10bfaf2c3b89109d5f8ea75b89",
+  "requested_ranges": [
+    {
+      "range": [
+        3395470,
+        3395491
+      ],
+      "bytes": 22,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 3395470-3395491/3395492"
+    },
+    {
+      "range": [
+        3393309,
+        3395469
+      ],
+      "bytes": 2161,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 3393309-3395469/3395492"
+    },
+    {
+      "range": [
+        2792428,
+        2792457
+      ],
+      "bytes": 30,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 2792428-2792457/3395492"
+    },
+    {
+      "range": [
+        2792525,
+        3387485
+      ],
+      "bytes": 594961,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 2792525-3387485/3395492"
+    }
+  ],
+  "label_field_used": false,
+  "separate_label_file_requested": false,
+  "dev_or_test_payload_requested": false,
+  "text_or_ids_saved": false,
+  "spacy_version": "3.8.0",
+  "model_version": "3.8.0",
+  "model_tree_sha256": "c76f66236c59b15d4845365d5a2471d427317b9474dd1e8f68a9ef9165c54bab",
+  "script_sha256": "d9c1357d7299260d7a8da4c952d562ec3bf302912c8e41d689fad9cb37660a44"
+}

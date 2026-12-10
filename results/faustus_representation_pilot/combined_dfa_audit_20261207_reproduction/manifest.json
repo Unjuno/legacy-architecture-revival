@@ -1,0 +1,377 @@
+{
+  "status": "SYNTHETIC_COMBINED_VS_DISJOINT_DFA_NOT_CONFIRMATORY",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "seeds": [
+    401,
+    409,
+    419
+  ],
+  "nodes": [
+    300,
+    600
+  ],
+  "base_out_degrees": [
+    4,
+    12
+  ],
+  "marker_counts": [
+    10,
+    30
+  ],
+  "configurations": [
+    {
+      "seed": 401,
+      "nodes": 300,
+      "base_out_degree": 4,
+      "marker_count": 10,
+      "total_graph_edges": 1239,
+      "marker_property_counts": {
+        "Elaboration": 2,
+        "Ref": 2,
+        "Filler": 2,
+        "View": 2,
+        "Constraint": 2
+      }
+    },
+    {
+      "seed": 401,
+      "nodes": 300,
+      "base_out_degree": 4,
+      "marker_count": 30,
+      "total_graph_edges": 1324,
+      "marker_property_counts": {
+        "Elaboration": 6,
+        "Ref": 6,
+        "Filler": 6,
+        "View": 6,
+        "Constraint": 6
+      }
+    },
+    {
+      "seed": 401,
+      "nodes": 300,
+      "base_out_degree": 12,
+      "marker_count": 10,
+      "total_graph_edges": 3641,
+      "marker_property_counts": {
+        "Elaboration": 2,
+        "Ref": 2,
+        "Filler": 2,
+        "View": 2,
+        "Constraint": 2
+      }
+    },
+    {
+      "seed": 401,
+      "nodes": 300,
+      "base_out_degree": 12,
+      "marker_count": 30,
+      "total_graph_edges": 3710,
+      "marker_property_counts": {
+        "Elaboration": 6,
+        "Ref": 6,
+        "Filler": 6,
+        "View": 6,
+        "Constraint": 6
+      }
+    },
+    {
+      "seed": 401,
+      "nodes": 600,
+      "base_out_degree": 4,
+      "marker_count": 10,
+      "total_graph_edges": 2448,
+      "marker_property_counts": {
+        "Elaboration": 2,
+        "Ref": 2,
+        "Filler": 2,
+        "View": 2,
+        "Constraint": 2
+      }
+    },
+    {
+      "seed": 401,
+      "nodes": 600,
+      "base_out_degree": 4,
+      "marker_count": 30,
+      "total_graph_edges": 2517,
+      "marker_property_counts": {
+        "Elaboration": 6,
+        "Ref": 6,
+        "Filler": 6,
+        "View": 6,
+        "Constraint": 6
+      }
+    },
+    {
+      "seed": 401,
+      "nodes": 600,
+      "base_out_degree": 12,
+      "marker_count": 10,
+      "total_graph_edges": 7241,
+      "marker_property_counts": {
+        "Elaboration": 2,
+        "Ref": 2,
+        "Filler": 2,
+        "View": 2,
+        "Constraint": 2
+      }
+    },
+    {
+      "seed": 401,
+      "nodes": 600,
+      "base_out_degree": 12,
+      "marker_count": 30,
+      "total_graph_edges": 7319,
+      "marker_property_counts": {
+        "Elaboration": 6,
+        "Ref": 6,
+        "Filler": 6,
+        "View": 6,
+        "Constraint": 6
+      }
+    },
+    {
+      "seed": 409,
+      "nodes": 300,
+      "base_out_degree": 4,
+      "marker_count": 10,
+      "total_graph_edges": 1242,
+      "marker_property_counts": {
+        "Elaboration": 2,
+        "Ref": 2,
+        "Filler": 2,
+        "View": 2,
+        "Constraint": 2
+      }
+    },
+    {
+      "seed": 409,
+      "nodes": 300,
+      "base_out_degree": 4,
+      "marker_count": 30,
+      "total_graph_edges": 1311,
+      "marker_property_counts": {
+        "Elaboration": 6,
+        "Ref": 6,
+        "Filler": 6,
+        "View": 6,
+        "Constraint": 6
+      }
+    },
+    {
+      "seed": 409,
+      "nodes": 300,
+      "base_out_degree": 12,
+      "marker_count": 10,
+      "total_graph_edges": 3645,
+      "marker_property_counts": {
+        "Elaboration": 2,
+        "Ref": 2,
+        "Filler": 2,
+        "View": 2,
+        "Constraint": 2
+      }
+    },
+    {
+      "seed": 409,
+      "nodes": 300,
+      "base_out_degree": 12,
+      "marker_count": 30,
+      "total_graph_edges": 3716,
+      "marker_property_counts": {
+        "Elaboration": 6,
+        "Ref": 6,
+        "Filler": 6,
+        "View": 6,
+        "Constraint": 6
+      }
+    },
+    {
+      "seed": 409,
+      "nodes": 600,
+      "base_out_degree": 4,
+      "marker_count": 10,
+      "total_graph_edges": 2438,
+      "marker_property_counts": {
+        "Elaboration": 2,
+        "Ref": 2,
+        "Filler": 2,
+        "View": 2,
+        "Constraint": 2
+      }
+    },
+    {
+      "seed": 409,
+      "nodes": 600,
+      "base_out_degree": 4,
+      "marker_count": 30,
+      "total_graph_edges": 2521,
+      "marker_property_counts": {
+        "Elaboration": 6,
+        "Ref": 6,
+        "Filler": 6,
+        "View": 6,
+        "Constraint": 6
+      }
+    },
+    {
+      "seed": 409,
+      "nodes": 600,
+      "base_out_degree": 12,
+      "marker_count": 10,
+      "total_graph_edges": 7235,
+      "marker_property_counts": {
+        "Elaboration": 2,
+        "Ref": 2,
+        "Filler": 2,
+        "View": 2,
+        "Constraint": 2
+      }
+    },
+    {
+      "seed": 409,
+      "nodes": 600,
+      "base_out_degree": 12,
+      "marker_count": 30,
+      "total_graph_edges": 7312,
+      "marker_property_counts": {
+        "Elaboration": 6,
+        "Ref": 6,
+        "Filler": 6,
+        "View": 6,
+        "Constraint": 6
+      }
+    },
+    {
+      "seed": 419,
+      "nodes": 300,
+      "base_out_degree": 4,
+      "marker_count": 10,
+      "total_graph_edges": 1232,
+      "marker_property_counts": {
+        "Elaboration": 2,
+        "Ref": 2,
+        "Filler": 2,
+        "View": 2,
+        "Constraint": 2
+      }
+    },
+    {
+      "seed": 419,
+      "nodes": 300,
+      "base_out_degree": 4,
+      "marker_count": 30,
+      "total_graph_edges": 1304,
+      "marker_property_counts": {
+        "Elaboration": 6,
+        "Ref": 6,
+        "Filler": 6,
+        "View": 6,
+        "Constraint": 6
+      }
+    },
+    {
+      "seed": 419,
+      "nodes": 300,
+      "base_out_degree": 12,
+      "marker_count": 10,
+      "total_graph_edges": 3634,
+      "marker_property_counts": {
+        "Elaboration": 2,
+        "Ref": 2,
+        "Filler": 2,
+        "View": 2,
+        "Constraint": 2
+      }
+    },
+    {
+      "seed": 419,
+      "nodes": 300,
+      "base_out_degree": 12,
+      "marker_count": 30,
+      "total_graph_edges": 3717,
+      "marker_property_counts": {
+        "Elaboration": 6,
+        "Ref": 6,
+        "Filler": 6,
+        "View": 6,
+        "Constraint": 6
+      }
+    },
+    {
+      "seed": 419,
+      "nodes": 600,
+      "base_out_degree": 4,
+      "marker_count": 10,
+      "total_graph_edges": 2436,
+      "marker_property_counts": {
+        "Elaboration": 2,
+        "Ref": 2,
+        "Filler": 2,
+        "View": 2,
+        "Constraint": 2
+      }
+    },
+    {
+      "seed": 419,
+      "nodes": 600,
+      "base_out_degree": 4,
+      "marker_count": 30,
+      "total_graph_edges": 2512,
+      "marker_property_counts": {
+        "Elaboration": 6,
+        "Ref": 6,
+        "Filler": 6,
+        "View": 6,
+        "Constraint": 6
+      }
+    },
+    {
+      "seed": 419,
+      "nodes": 600,
+      "base_out_degree": 12,
+      "marker_count": 10,
+      "total_graph_edges": 7238,
+      "marker_property_counts": {
+        "Elaboration": 2,
+        "Ref": 2,
+        "Filler": 2,
+        "View": 2,
+        "Constraint": 2
+      }
+    },
+    {
+      "seed": 419,
+      "nodes": 600,
+      "base_out_degree": 12,
+      "marker_count": 30,
+      "total_graph_edges": 7312,
+      "marker_property_counts": {
+        "Elaboration": 6,
+        "Ref": 6,
+        "Filler": 6,
+        "View": 6,
+        "Constraint": 6
+      }
+    }
+  ],
+  "construction": "random background edges, then one path-per-marker witness to shared hub; each D* in {0,1,2}",
+  "methods": [
+    "combined Figure 8 nine-state DFA",
+    "five disjoint Table 2 path DFAs"
+  ],
+  "costs": [
+    "unique marker/concept/state expansions",
+    "outgoing edge transition attempts",
+    "recognition wall time"
+  ],
+  "limitations": [
+    "synthetic planted paths",
+    "no KODIAK semantics, parser, or dynamic antipromiscuity",
+    "same BFS scheduler; not generic graph-search or neural baseline",
+    "timing uncontrolled; no memory/energy comparison",
+    "not an H1/H2/H3 test"
+  ]
+}

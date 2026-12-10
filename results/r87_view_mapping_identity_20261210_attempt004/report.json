@@ -1,0 +1,270 @@
+{
+  "checks": [
+    {
+      "decision": {
+        "status": "NO_VIOLATION",
+        "views": []
+      },
+      "name": "no_violation_with_view",
+      "oracle_pairs": [
+        [
+          "patient",
+          "Good",
+          "Repair1"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "decision": {
+        "status": "ACCEPT",
+        "views": [
+          "Bad->Repair1@patient"
+        ]
+      },
+      "name": "one_repair",
+      "oracle_pairs": [
+        [
+          "patient",
+          "Bad",
+          "Repair1"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "decision": {
+        "status": "NO_REPAIR",
+        "views": []
+      },
+      "name": "no_repair_path_valid_alternate_c",
+      "oracle_pairs": [
+        [
+          "patient",
+          "Bad",
+          "OtherTarget"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "decision": {
+        "status": "ACCEPT",
+        "views": [
+          "Bad->Both@patient"
+        ]
+      },
+      "name": "repair_plus_nonrepair",
+      "oracle_pairs": [
+        [
+          "patient",
+          "Bad",
+          "Both"
+        ],
+        [
+          "patient",
+          "Bad",
+          "OtherTarget"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "decision": {
+        "status": "ACCEPT",
+        "views": [
+          "Bad->Repair2@patient"
+        ]
+      },
+      "name": "specificity_chain",
+      "oracle_pairs": [
+        [
+          "patient",
+          "Bad",
+          "Repair1"
+        ],
+        [
+          "patient",
+          "Bad",
+          "Repair2"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "decision": {
+        "status": "DEFER",
+        "views": [
+          "Bad->A@patient",
+          "Bad->B@patient"
+        ]
+      },
+      "name": "incomparable_tie",
+      "oracle_pairs": [
+        [
+          "patient",
+          "Bad",
+          "A"
+        ],
+        [
+          "patient",
+          "Bad",
+          "B"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "decision": {
+        "status": "ACCEPT",
+        "views": [
+          "Bad->Good@patient"
+        ]
+      },
+      "name": "d_star_depth_0",
+      "oracle_pairs": [
+        [
+          "patient",
+          "Bad",
+          "Good"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "decision": {
+        "status": "ACCEPT",
+        "views": [
+          "BadLeaf->Good@patient"
+        ]
+      },
+      "name": "d_star_depth_1",
+      "oracle_pairs": [
+        [
+          "patient",
+          "BadLeaf",
+          "Good"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "decision": {
+        "status": "ACCEPT",
+        "views": [
+          "BadLeaf->Good@patient"
+        ]
+      },
+      "name": "d_star_depth_2",
+      "oracle_pairs": [
+        [
+          "patient",
+          "BadLeaf",
+          "Good"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "decision": {
+        "status": "ACCEPT",
+        "views": [
+          "BadLeaf->Good@patient"
+        ]
+      },
+      "name": "d_star_depth_3_cycle_and_deadend",
+      "oracle_pairs": [
+        [
+          "patient",
+          "BadLeaf",
+          "Good"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "decision": {
+        "status": "NO_REPAIR",
+        "views": []
+      },
+      "name": "wrong_direction_v",
+      "oracle_pairs": [],
+      "status": "PASS"
+    },
+    {
+      "decision": {
+        "status": "ACCEPT",
+        "views": [
+          "BadLeaf->Good@patient"
+        ]
+      },
+      "name": "inherited_disjoint_bad_leaf",
+      "oracle_pairs": [
+        [
+          "patient",
+          "BadLeaf",
+          "Good"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "decision": {
+        "status": "ACCEPT",
+        "views": [
+          "Bad->Repair1@patient"
+        ]
+      },
+      "name": "gold_metadata_poisoned_no_runtime_leak",
+      "oracle_pairs": [
+        [
+          "patient",
+          "Bad",
+          "Repair1"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "decision": {
+        "status": "INDETERMINATE",
+        "views": []
+      },
+      "name": "missing_role_assignment_indeterminate",
+      "oracle_pairs": [
+        [
+          "patient",
+          "Bad",
+          "Repair1"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "decision": {
+        "status": "INDETERMINATE",
+        "views": []
+      },
+      "name": "missing_actual_type_indeterminate",
+      "oracle_pairs": [],
+      "status": "PASS"
+    },
+    {
+      "legacy_dfa_pairs": 1,
+      "name": "legacy_dfa_provenance_loss_diagnostic",
+      "oracle_pairs": 2,
+      "status": "PASS_DIAGNOSTIC"
+    },
+    {
+      "name": "corrupt_decision_label_rejected",
+      "status": "PASS"
+    }
+  ],
+  "diagnostic_count": 2,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "registered_case_count": 15,
+  "scope": "data-free typed-graph mechanics and output contract only",
+  "source_commit": "4fdab139fae8ef4f37faf0095529b28b6c088565",
+  "status": "PASS_CURRENT_CONTRACT"
+}

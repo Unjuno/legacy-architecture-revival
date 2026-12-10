@@ -1,0 +1,22 @@
+{
+  "source_url": "https://pilehvar.github.io/wic/package/WiC_dataset.zip",
+  "http_status": 200,
+  "archive_bytes": 275984,
+  "archive_sha256": "f1a2fb67d903c5b9b1180f1035d4228f7c0254e8f5f868d556235457046bd4b2",
+  "license": "CC BY-NC 4.0",
+  "zip_members_metadata_only": {
+    "README.txt": 2226,
+    "dev/": 0,
+    "dev/dev.data.txt": 63639,
+    "dev/dev.gold.txt": 1276,
+    "test/": 0,
+    "test/test.data.txt": 138961,
+    "test/test.gold.txt": 2800,
+    "train/": 0,
+    "train/train.data.txt": 503722,
+    "train/train.gold.txt": 10856
+  },
+  "zip_members_opened_before_fit": [],
+  "lock_scope": "archive bytes and ZIP central directory only; no member payload read",
+  "primary_paper": "Pilehvar & Camacho-Collados (2019), DOI 10.18653/v1/N19-1128, arXiv:1808.09121"
+}

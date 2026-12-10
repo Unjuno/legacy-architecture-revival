@@ -1,0 +1,6 @@
+{
+  "exit_code": 1,
+  "interpretation": "H2 runner refused confirmation before reading its worlds path because development authorization was absent.",
+  "missing_confirmation_world_was_not_opened": true,
+  "stderr": "Traceback (most recent call last):\n  File \"/workspace/legacy-architecture-revival/scripts/run_controlled_property_h2.py\", line 333, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/workspace/legacy-architecture-revival/scripts/run_controlled_property_h2.py\", line 245, in main\n    dev_manifest, authorization = authorize_confirmation(args)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/legacy-architecture-revival/scripts/run_controlled_property_h2.py\", line 210, in authorize_confirmation\n    raise ValueError(\"confirmation requires registered mode, development manifest, and authorization\")\nValueError: confirmation requires registered mode, development manifest, and authorization\n"
+}

@@ -1,0 +1,98 @@
+{
+  "command": "python scripts/audit_quite_negative_multiplicity.py --output results/quite_negative_sentinel_diagnostic_20261205_r1/profile.json",
+  "execution_date": "2026-12-05",
+  "groups": {
+    "ALARM": {
+      "distinct_negative_values": 0,
+      "largest_multiplicity": 0,
+      "negative_answers": 0,
+      "subnetworks": 1
+    },
+    "ASIA": {
+      "distinct_negative_values": 0,
+      "largest_multiplicity": 0,
+      "negative_answers": 0,
+      "subnetworks": 1
+    },
+    "CHILD": {
+      "distinct_negative_values": 1,
+      "largest_multiplicity": 1,
+      "negative_answers": 1,
+      "subnetworks": 2
+    },
+    "HAILFINDER": {
+      "distinct_negative_values": 1,
+      "largest_multiplicity": 2,
+      "negative_answers": 2,
+      "subnetworks": 3
+    },
+    "INSURANCE": {
+      "distinct_negative_values": 1,
+      "largest_multiplicity": 2,
+      "negative_answers": 2,
+      "subnetworks": 3
+    },
+    "MUNIN": {
+      "distinct_negative_values": 1,
+      "largest_multiplicity": 3,
+      "negative_answers": 3,
+      "subnetworks": 1
+    },
+    "SACHS": {
+      "distinct_negative_values": 0,
+      "largest_multiplicity": 0,
+      "negative_answers": 0,
+      "subnetworks": 1
+    },
+    "WATER": {
+      "distinct_negative_values": 1,
+      "largest_multiplicity": 2,
+      "negative_answers": 2,
+      "subnetworks": 1
+    }
+  },
+  "json_payload_requests": 13,
+  "metadata_git_blob_sha1": "0d568d0e7d92151994e374c2ffc55a6e6d3de55d",
+  "metadata_sha256": "19f9c3d23620f803f59d425f89f86c7a6875e84a8d1cf2a19831739b7f6d9818",
+  "models_fit_or_predictions_made": false,
+  "official_validation_or_test_payloads_requested": false,
+  "overall": {
+    "distinct_negative_values": 1,
+    "largest_multiplicity": 10,
+    "negative_answers": 10
+  },
+  "partitions": {
+    "fit": {
+      "answers_total": 215,
+      "distinct_negative_values": 1,
+      "json_sha256": "5da37e0cd608b53e3b2c9db140a9152e421826e523603421ab2457cc834705ab",
+      "largest_multiplicity": 8,
+      "negative_answers": 8,
+      "nonfinite_or_nonnumeric": 0
+    },
+    "validation": {
+      "answers_total": 23,
+      "distinct_negative_values": 1,
+      "json_sha256": "94909e119ff58d0f7c5f66d77940d4ddfafb84226be8be42ee86f71be6d08dbb",
+      "largest_multiplicity": 2,
+      "negative_answers": 2,
+      "nonfinite_or_nonnumeric": 0
+    }
+  },
+  "plan_sha256": "2acd310fb4e5247dabfaeee25b18cb87091fca000f73d14733b35aa670668786",
+  "problog_payloads_requested": false,
+  "protocol_commit": "cfc6a8f",
+  "retained_answer_ids_or_text": false,
+  "retained_negative_numeric_values": false,
+  "run": "R53 QUITE negative-answer multiplicity diagnostic",
+  "runner_sha256": "d252834271c4b0691efa03a07722813fb3b65a3122404667349e3ce626cd094b",
+  "runtime": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "selected_subnetworks": 13,
+  "single_sentinel_pattern_supported": true,
+  "source_commit": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+  "status": "SINGLE_SENTINEL_PATTERN_SUPPORTED",
+  "unapproved_groups_requested": false
+}
