@@ -1,0 +1,174 @@
+"""Narrow dependency-tree scope adapter prototype for NatLog H1.
+
+The fixtures are manually authored dependency trees, not output from spaCy or
+the FraCaS benchmark. This module deliberately rejects operator structures it
+does not recognize instead of guessing a polarity.
+"""
+
+from dataclasses import dataclass
+from enum import Enum
+
+
+class Polarity(str, Enum):
+    UP = "up"
+    DOWN = "down"
+    NONMONOTONE = "nonmonotone"
+    UNSUPPORTED = "unsupported"
+
+
+@dataclass(frozen=True)
+class DepToken:
+    i: int
+    text: str
+    lemma: str
+    pos: str
+    dep: str
+    head: int | None
+
+
+@dataclass(frozen=True)
+class ScopeResult:
+    polarity: Polarity
+    operators: tuple[str, ...]
+    reason: str
+
+
+def _children(tokens):
+    result = {t.i: [] for t in tokens}
+    for t in tokens:
+        if t.head is not None:
+            result[t.head].append(t.i)
+    return result
+
+
+def _descendants(root, children):
+    seen, stack = set(), [root]
+    while stack:
+        cur = stack.pop()
+        if cur in seen:
+            continue
+        seen.add(cur)
+        stack.extend(children.get(cur, ()))
+    return seen
+
+
+def compose_polarities(signs):
+    """Compose ↑/↓ operators; nonmonotonicity and unknowns fail closed."""
+    signs = tuple(Polarity(x) for x in signs)
+    if Polarity.UNSUPPORTED in signs:
+        return Polarity.UNSUPPORTED
+    if Polarity.NONMONOTONE in signs:
+        return Polarity.NONMONOTONE
+    return Polarity.UP if signs.count(Polarity.DOWN) % 2 == 0 else Polarity.DOWN
+
+
+QUANTIFIER_RULES = {
+    "every": (Polarity.DOWN, Polarity.UP),
+    "each": (Polarity.DOWN, Polarity.UP),
+    "all": (Polarity.DOWN, Polarity.UP),
+    "some": (Polarity.UP, Polarity.UP),
+    "a": (Polarity.UP, Polarity.UP),
+    "an": (Polarity.UP, Polarity.UP),
+    "no": (Polarity.DOWN, Polarity.DOWN),
+    "few": (Polarity.DOWN, Polarity.DOWN),
+    "most": (Polarity.NONMONOTONE, Polarity.UP),
+}
+
+
+def target_polarity(tokens, target_i):
+    """Return effective polarity for a target in a narrow supported parse.
+
+    Supported shapes: one clause, a subject-NP determiner from the table,
+    optional `neg` on the predicate, and an `if`-marked `advcl` antecedent.
+    Unknown subject determiners, malformed heads, multiple quantifier scopes,
+    and `unless` return UNSUPPORTED.
+    """
+    tokens = tuple(tokens)
+    by_id = {t.i: t for t in tokens}
+    if len(by_id) != len(tokens) or target_i not in by_id:
+        return ScopeResult(Polarity.UNSUPPORTED, (), "invalid_or_missing_token_id")
+    if any(t.head is not None and t.head not in by_id for t in tokens):
+        return ScopeResult(Polarity.UNSUPPORTED, (), "dangling_head")
+    children = _children(tokens)
+    target = by_id[target_i]
+    # Only directly marked conditional antecedents are supported.
+    if any(t.lemma == "unless" for t in tokens):
+        return ScopeResult(Polarity.UNSUPPORTED, ("unless",), "unless_scope_not_implemented")
+    unsupported_markers = [t.lemma for t in tokens if t.lemma in {"without", "except", "lack", "fail", "prohibit", "fewer", "less"}]
+    if unsupported_markers:
+        return ScopeResult(Polarity.UNSUPPORTED, tuple(unsupported_markers), "operator_scope_not_implemented")
+    conds = [t for t in tokens if t.lemma == "if" and t.dep == "mark"]
+    if len(conds) > 1:
+        return ScopeResult(Polarity.UNSUPPORTED, ("if",), "multiple_conditionals")
+
+    clause_roots = [t for t in tokens if t.dep == "ROOT"]
+    if len(clause_roots) != 1:
+        return ScopeResult(Polarity.UNSUPPORTED, (), "expected_one_root")
+    root = clause_roots[0]
+
+    signs, operators = [], []
+
+    # Superlative adjectives are explicitly nonmonotone in the primary paper.
+    for adj in (t for t in tokens if t.pos == "JJS"):
+        nominal = by_id.get(adj.head)
+        if nominal is not None and target_i in _descendants(nominal.i, children):
+            signs.append(Polarity.NONMONOTONE)
+            operators.append(f"superlative:{adj.lemma}")
+    if conds:
+        cond_head = by_id[conds[0].head] if conds[0].head in by_id else None
+        if cond_head is None or cond_head.dep != "advcl":
+            return ScopeResult(Polarity.UNSUPPORTED, ("if",), "unrecognized_if_dependency_shape")
+        if target_i in _descendants(cond_head.i, children):
+            signs.append(Polarity.DOWN)
+            operators.append("if.antecedent")
+
+    # Only subject-NP generalized quantifiers are implemented. Object
+    # quantifiers and quantifier interactions require a separate scope model.
+    qtokens = [t for t in tokens if t.dep == "det" and t.lemma in QUANTIFIER_RULES]
+    unknown_subject_dets = [t for t in tokens if t.dep == "det" and t.head in by_id
+                            and by_id[t.head].dep in {"nsubj", "nsubjpass"}
+                            and t.lemma not in QUANTIFIER_RULES]
+    if unknown_subject_dets:
+        return ScopeResult(Polarity.UNSUPPORTED, tuple(t.lemma for t in unknown_subject_dets), "unknown_subject_quantifier")
+    relevant_q = []
+    subject_regions = []
+    for noun in (t for t in tokens if t.dep in {"nsubj", "nsubjpass"}):
+        subject_regions.append(_descendants(noun.i, children))
+    for q in qtokens:
+        nominal = by_id.get(q.head)
+        if nominal is None:
+            return ScopeResult(Polarity.UNSUPPORTED, (q.lemma,), "quantifier_head_missing")
+        clause = by_id.get(nominal.head)
+        if clause is None:
+            return ScopeResult(Polarity.UNSUPPORTED, (q.lemma,), "subject_clause_head_missing")
+        clause_subtree = _descendants(clause.i, children)
+        if target_i not in clause_subtree:
+            continue
+        restrictor_sign, nuclear_sign = QUANTIFIER_RULES[q.lemma]
+        if nominal.dep in {"nsubj", "nsubjpass"}:
+            subject_subtree = _descendants(nominal.i, children)
+            sign = restrictor_sign if target_i in subject_subtree else nuclear_sign
+            relevant_q.append((q, sign, "subject"))
+        else:
+            return ScopeResult(Polarity.UNSUPPORTED, (q.lemma,), "quantifier_dependency_shape_not_implemented")
+    for q, sign, role in relevant_q:
+        signs.append(sign)
+        operators.append(f"quantifier:{q.lemma}:{role}")
+
+    # `not` is modeled only as a `neg` dependent of the single clause root.
+    negs = [t for t in tokens if t.dep == "neg"]
+    if len(negs) > 1:
+        return ScopeResult(Polarity.UNSUPPORTED, ("not",), "multiple_negation_tokens")
+    if negs:
+        neg = negs[0]
+        if neg.head != root.i:
+            return ScopeResult(Polarity.UNSUPPORTED, ("not",), "unrecognized_negation_head")
+        subject_ids = {t.i for t in tokens if t.dep in {"nsubj", "nsubjpass"} and t.head == root.i}
+        subject_scope = set().union(*(_descendants(i, children) for i in subject_ids)) if subject_ids else set()
+        if target_i in _descendants(root.i, children) and target_i not in subject_scope and target.i != neg.i:
+            signs.append(Polarity.DOWN)
+            operators.append("negation")
+
+    if not signs:
+        return ScopeResult(Polarity.UP, (), "default_positive_scope_in_supported_single_clause")
+    return ScopeResult(compose_polarities(signs), tuple(operators), "composed_supported_operators")

@@ -1,0 +1,270 @@
+{
+  "alignment": [
+    {
+      "cost": 1,
+      "hypothesis": [
+        "every",
+        "animal",
+        "barks"
+      ],
+      "operations": [
+        {
+          "hypothesis_i": 0,
+          "hypothesis_lemma": "every",
+          "op": "KEEP",
+          "premise_i": 0,
+          "premise_lemma": "every"
+        },
+        {
+          "hypothesis_i": 1,
+          "hypothesis_lemma": "animal",
+          "op": "SUB",
+          "premise_i": 1,
+          "premise_lemma": "dog"
+        },
+        {
+          "hypothesis_i": 2,
+          "hypothesis_lemma": "barks",
+          "op": "KEEP",
+          "premise_i": 2,
+          "premise_lemma": "barks"
+        }
+      ],
+      "premise": [
+        "every",
+        "dog",
+        "barks"
+      ]
+    },
+    {
+      "cost": 1,
+      "hypothesis": [
+        "dog",
+        "often",
+        "barks"
+      ],
+      "operations": [
+        {
+          "hypothesis_i": 0,
+          "hypothesis_lemma": "dog",
+          "op": "KEEP",
+          "premise_i": 0,
+          "premise_lemma": "dog"
+        },
+        {
+          "hypothesis_i": 1,
+          "hypothesis_lemma": "often",
+          "op": "INSERT",
+          "premise_i": null,
+          "premise_lemma": null
+        },
+        {
+          "hypothesis_i": 2,
+          "hypothesis_lemma": "barks",
+          "op": "KEEP",
+          "premise_i": 1,
+          "premise_lemma": "barks"
+        }
+      ],
+      "premise": [
+        "dog",
+        "barks"
+      ]
+    },
+    {
+      "cost": 1,
+      "hypothesis": [
+        "dog",
+        "barks"
+      ],
+      "operations": [
+        {
+          "hypothesis_i": null,
+          "hypothesis_lemma": null,
+          "op": "DELETE",
+          "premise_i": 0,
+          "premise_lemma": "the"
+        },
+        {
+          "hypothesis_i": 0,
+          "hypothesis_lemma": "dog",
+          "op": "KEEP",
+          "premise_i": 1,
+          "premise_lemma": "dog"
+        },
+        {
+          "hypothesis_i": 1,
+          "hypothesis_lemma": "barks",
+          "op": "KEEP",
+          "premise_i": 2,
+          "premise_lemma": "barks"
+        }
+      ],
+      "premise": [
+        "the",
+        "dog",
+        "barks"
+      ]
+    },
+    {
+      "cost": 1,
+      "hypothesis": [
+        "a"
+      ],
+      "operations": [
+        {
+          "hypothesis_i": null,
+          "hypothesis_lemma": null,
+          "op": "DELETE",
+          "premise_i": 0,
+          "premise_lemma": "a"
+        },
+        {
+          "hypothesis_i": 0,
+          "hypothesis_lemma": "a",
+          "op": "KEEP",
+          "premise_i": 1,
+          "premise_lemma": "a"
+        }
+      ],
+      "premise": [
+        "a",
+        "a"
+      ]
+    }
+  ],
+  "alignment_fixtures": 4,
+  "limitations": [
+    "dependency structures are hand-authored and are not outputs of the pinned spaCy model",
+    "only subject determiners, one simple clause, negation and if-antecedent scope are implemented",
+    "unknown determiners, unless, without/except, restrictive verbs, non-subject quantifier scopes and other constructions fail closed",
+    "token-level Levenshtein alignment omits NatLog's parse-constituent span costs and has no semantic alignment oracle",
+    "no FraCaS/WHiC rows, parser weights or model outputs accessed"
+  ],
+  "scope": [
+    {
+      "actual": "down",
+      "expected": "down",
+      "fixture": "every_restrictor_down",
+      "operators": [
+        "quantifier:every:subject"
+      ],
+      "reason": "composed_supported_operators"
+    },
+    {
+      "actual": "up",
+      "expected": "up",
+      "fixture": "every_scope_up",
+      "operators": [
+        "quantifier:every:subject"
+      ],
+      "reason": "composed_supported_operators"
+    },
+    {
+      "actual": "up",
+      "expected": "up",
+      "fixture": "some_restrictor_up",
+      "operators": [
+        "quantifier:some:subject"
+      ],
+      "reason": "composed_supported_operators"
+    },
+    {
+      "actual": "unsupported",
+      "expected": "unsupported",
+      "fixture": "object_quantifier_rejected",
+      "operators": [
+        "some"
+      ],
+      "reason": "quantifier_dependency_shape_not_implemented"
+    },
+    {
+      "actual": "down",
+      "expected": "down",
+      "fixture": "no_scope_down",
+      "operators": [
+        "quantifier:no:subject"
+      ],
+      "reason": "composed_supported_operators"
+    },
+    {
+      "actual": "nonmonotone",
+      "expected": "nonmonotone",
+      "fixture": "most_restrictor_nonmonotone",
+      "operators": [
+        "quantifier:most:subject"
+      ],
+      "reason": "composed_supported_operators"
+    },
+    {
+      "actual": "up",
+      "expected": "up",
+      "fixture": "most_scope_up",
+      "operators": [
+        "quantifier:most:subject"
+      ],
+      "reason": "composed_supported_operators"
+    },
+    {
+      "actual": "down",
+      "expected": "down",
+      "fixture": "negated_predicate_down",
+      "operators": [
+        "negation"
+      ],
+      "reason": "composed_supported_operators"
+    },
+    {
+      "actual": "up",
+      "expected": "up",
+      "fixture": "negation_does_not_scope_subject",
+      "operators": [],
+      "reason": "default_positive_scope_in_supported_single_clause"
+    },
+    {
+      "actual": "down",
+      "expected": "down",
+      "fixture": "if_antecedent_down",
+      "operators": [
+        "if.antecedent"
+      ],
+      "reason": "composed_supported_operators"
+    },
+    {
+      "actual": "up",
+      "expected": "up",
+      "fixture": "if_consequent_up",
+      "operators": [],
+      "reason": "default_positive_scope_in_supported_single_clause"
+    },
+    {
+      "actual": "unsupported",
+      "expected": "unsupported",
+      "fixture": "unknown_subject_determiner_rejected",
+      "operators": [
+        "the"
+      ],
+      "reason": "unknown_subject_quantifier"
+    },
+    {
+      "actual": "nonmonotone",
+      "expected": "nonmonotone",
+      "fixture": "superlative_rejected_as_nonmonotone",
+      "operators": [
+        "superlative:pretty"
+      ],
+      "reason": "composed_supported_operators"
+    },
+    {
+      "actual": "unsupported",
+      "expected": "unsupported",
+      "fixture": "unimplemented_without_rejected",
+      "operators": [
+        "without"
+      ],
+      "reason": "operator_scope_not_implemented"
+    }
+  ],
+  "scope_fixtures": 14,
+  "status": "PASS_HAND_AUTHORED_DEPENDENCY_SCOPE_AND_TOKEN_ALIGNMENT_MECHANICS"
+}

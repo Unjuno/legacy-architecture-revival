@@ -1,0 +1,25 @@
+# NatLog dependency-scope and token-alignment mechanics — attempt001
+
+**Status: `PASS_HAND_AUTHORED_DEPENDENCY_SCOPE_AND_TOKEN_ALIGNMENT_MECHANICS`; parser accuracy, H1/H2/H3, and full-route cost `NOT_RUN`.** The pass covers only explicit finite fixtures supplied as hand-authored dependency trees and token lists. They are not parser outputs or benchmark examples.
+
+## H / T / D / C / U
+
+- **H:** The deliberately narrow project adapter assigns the source-grounded monotonicity signs for supported subject-determiner, simple-negation, `if`-antecedent and superlative fixtures, and returns `UNSUPPORTED` for structures outside its declared coverage. Token Levenshtein alignment returns a deterministic minimum-cost path on the specified fixtures.
+- **T:** Run `python -m experiments.natlog_h1.audit_dependency_alignment`. It checks 14 manually specified scope fixtures and four edit-path fixtures, including tie determinism.
+- **D:** PASS requires all expected signs/rejections and paths to match. This condition passed for this fixture set only; it is not a linguistic accuracy threshold.
+- **C:** The fixture author may encode a wrong syntactic tree or expected label; a real dependency parser can attach determiners, negation or clauses differently. The simplified token alignment is not NatLog's constituent-span alignment and may choose different edits.
+- **U:** No independent linguistic annotator, real parser, model, WordNet resource, FraCaS/WHiC row, or gold parse was used. No historical failure cause can be inferred.
+
+## Result and scope
+
+The audit reports 14/14 expected scope mechanics and 4/4 edit mechanics checks passed. Supported scope mechanics cover one simple clause with a subject determiner among `every`, `each`, `all`, `some`, `a`, `an`, `no`, `few`, and `most`; direct predicate negation; an `if`-marked `advcl` antecedent; and a limited JJS superlative signal. Unknown subject determiners and unsupported markers fail closed. A direct-object quantifier fixture is explicitly rejected: its scope and interaction rules are not implemented. Multiple quantifier interactions are not claimed as supported.
+
+The project uses one-cost token substitutions/insertions/deletions and zero-cost case-insensitive identity. It has no constituency spans, learned edit costs, scope-aware alignment or semantic oracle. The finite checks validate code behavior against authored expectations, not the correctness or completeness of a NatLog reimplementation.
+
+## Environment and access boundary
+
+Python 3.12.14; Linux x86_64; 5 CPUs visible and in affinity. `environment.json` records one subprocess wall time; isolated RSS was not measured. No packages were installed. No parser/model weights, lexical database, benchmark payload, or external model were accessed. See `audit.json` for the complete fixture output and limitations.
+
+## Next gate
+
+Keep the H1 protocol `DRAFT_ONLY`. Independently review and freeze the supported dependency-scope rules, then validate actual output from an exact pinned parser on newly authored synthetic sentences with independent expected analyses. Include parse failures and out-of-coverage rates, preserve the constituency-parser deviation, and profile the complete tokenize→parse→scope→align→compose→answer path before any benchmark/model payload access. No result here supports quality, transfer, or efficiency claims.

@@ -1,0 +1,145 @@
+"""Run data-free dependency-scope and token-alignment mechanics fixtures."""
+
+from dataclasses import asdict
+import json
+
+from .dependency_scope import DepToken, Polarity, target_polarity
+from .token_alignment import align
+
+
+def dep(i, text, lemma, pos, rel, head):
+    return DepToken(i, text, lemma, pos, rel, head)
+
+
+FIXTURES = {
+    "every_restrictor_down": ([
+        dep(0, "every", "every", "DET", "det", 1),
+        dep(1, "dog", "dog", "NOUN", "nsubj", 2),
+        dep(2, "barks", "bark", "VERB", "ROOT", None),
+    ], 1, Polarity.DOWN),
+    "every_scope_up": ([
+        dep(0, "every", "every", "DET", "det", 1),
+        dep(1, "dog", "dog", "NOUN", "nsubj", 2),
+        dep(2, "barks", "bark", "VERB", "ROOT", None),
+        dep(3, "loudly", "loudly", "ADV", "advmod", 2),
+    ], 3, Polarity.UP),
+    "some_restrictor_up": ([
+        dep(0, "some", "some", "DET", "det", 1),
+        dep(1, "dog", "dog", "NOUN", "nsubj", 2),
+        dep(2, "barks", "bark", "VERB", "ROOT", None),
+    ], 1, Polarity.UP),
+    "object_quantifier_rejected": ([
+        dep(0, "dogs", "dog", "NOUN", "nsubj", 4),
+        dep(1, "chase", "chase", "VERB", "ROOT", None),
+        dep(2, "some", "some", "DET", "det", 3),
+        dep(3, "cats", "cat", "NOUN", "obj", 1),
+        dep(4, "often", "often", "ADV", "advmod", 1),
+    ], 3, Polarity.UNSUPPORTED),
+    "no_scope_down": ([
+        dep(0, "no", "no", "DET", "det", 1),
+        dep(1, "dog", "dog", "NOUN", "nsubj", 2),
+        dep(2, "barks", "bark", "VERB", "ROOT", None),
+        dep(3, "loudly", "loudly", "ADV", "advmod", 2),
+    ], 3, Polarity.DOWN),
+    "most_restrictor_nonmonotone": ([
+        dep(0, "most", "most", "DET", "det", 1),
+        dep(1, "dog", "dog", "NOUN", "nsubj", 2),
+        dep(2, "barks", "bark", "VERB", "ROOT", None),
+    ], 1, Polarity.NONMONOTONE),
+    "most_scope_up": ([
+        dep(0, "most", "most", "DET", "det", 1),
+        dep(1, "dog", "dog", "NOUN", "nsubj", 2),
+        dep(2, "barks", "bark", "VERB", "ROOT", None),
+        dep(3, "loudly", "loudly", "ADV", "advmod", 2),
+    ], 3, Polarity.UP),
+    "negated_predicate_down": ([
+        dep(0, "dogs", "dog", "NOUN", "nsubj", 3),
+        dep(1, "did", "do", "AUX", "aux", 3),
+        dep(2, "not", "not", "PART", "neg", 3),
+        dep(3, "bark", "bark", "VERB", "ROOT", None),
+        dep(4, "loudly", "loudly", "ADV", "advmod", 3),
+    ], 4, Polarity.DOWN),
+    "negation_does_not_scope_subject": ([
+        dep(0, "dogs", "dog", "NOUN", "nsubj", 3),
+        dep(1, "did", "do", "AUX", "aux", 3),
+        dep(2, "not", "not", "PART", "neg", 3),
+        dep(3, "bark", "bark", "VERB", "ROOT", None),
+    ], 0, Polarity.UP),
+    "if_antecedent_down": ([
+        dep(0, "if", "if", "SCONJ", "mark", 3),
+        dep(1, "stocks", "stock", "NOUN", "nsubj", 3),
+        dep(2, "prices", "price", "NOUN", "dobj", 3),
+        dep(3, "rise", "rise", "VERB", "advcl", 6),
+        dep(4, "we", "we", "PRON", "nsubj", 6),
+        dep(5, "often", "often", "ADV", "advmod", 6),
+        dep(6, "win", "win", "VERB", "ROOT", None),
+    ], 1, Polarity.DOWN),
+    "if_consequent_up": ([
+        dep(0, "if", "if", "SCONJ", "mark", 3),
+        dep(1, "stocks", "stock", "NOUN", "nsubj", 3),
+        dep(2, "prices", "price", "NOUN", "dobj", 3),
+        dep(3, "rise", "rise", "VERB", "advcl", 6),
+        dep(4, "we", "we", "PRON", "nsubj", 6),
+        dep(5, "often", "often", "ADV", "advmod", 6),
+        dep(6, "win", "win", "VERB", "ROOT", None),
+    ], 5, Polarity.UP),
+    "unknown_subject_determiner_rejected": ([
+        dep(0, "the", "the", "DET", "det", 1),
+        dep(1, "dog", "dog", "NOUN", "nsubj", 2),
+        dep(2, "barks", "bark", "VERB", "ROOT", None),
+    ], 1, Polarity.UNSUPPORTED),
+    "superlative_rejected_as_nonmonotone": ([
+        dep(0, "prettiest", "pretty", "JJS", "amod", 1),
+        dep(1, "butterfly", "butterfly", "NOUN", "nsubj", 2),
+        dep(2, "flies", "fly", "VERB", "ROOT", None),
+    ], 1, Polarity.NONMONOTONE),
+    "unimplemented_without_rejected": ([
+        dep(0, "birds", "bird", "NOUN", "nsubj", 2),
+        dep(1, "without", "without", "ADP", "prep", 2),
+        dep(2, "wings", "wing", "VERB", "ROOT", None),
+    ], 0, Polarity.UNSUPPORTED),
+}
+
+
+def audit():
+    scope_rows = []
+    for name, (tokens, target_i, expected) in FIXTURES.items():
+        actual = target_polarity(tokens, target_i)
+        assert actual.polarity == expected, (name, actual, expected)
+        scope_rows.append({"fixture": name, "expected": expected.value, "actual": actual.polarity.value,
+                           "operators": list(actual.operators), "reason": actual.reason})
+
+    alignment_cases = [
+        ("every dog barks".split(), "every animal barks".split(), ["KEEP", "SUB", "KEEP"]),
+        ("dog barks".split(), "dog often barks".split(), ["KEEP", "INSERT", "KEEP"]),
+        ("the dog barks".split(), "dog barks".split(), ["DELETE", "KEEP", "KEEP"]),
+        (["a", "a"], ["a"], None),
+    ]
+    align_rows = []
+    for premise, hypothesis, expected_ops in alignment_cases:
+        distance, path = align(premise, hypothesis)
+        ops = [e.op for e in path]
+        if expected_ops is not None:
+            assert ops == expected_ops, (premise, hypothesis, ops, expected_ops)
+        distance2, path2 = align(premise, hypothesis)
+        assert (distance, path) == (distance2, path2)
+        align_rows.append({"premise": premise, "hypothesis": hypothesis, "cost": distance,
+                           "operations": [asdict(e) for e in path]})
+    return {
+        "status": "PASS_HAND_AUTHORED_DEPENDENCY_SCOPE_AND_TOKEN_ALIGNMENT_MECHANICS",
+        "scope_fixtures": len(scope_rows),
+        "alignment_fixtures": len(align_rows),
+        "scope": scope_rows,
+        "alignment": align_rows,
+        "limitations": [
+            "dependency structures are hand-authored and are not outputs of the pinned spaCy model",
+            "only subject determiners, one simple clause, negation and if-antecedent scope are implemented",
+            "unknown determiners, unless, without/except, restrictive verbs, non-subject quantifier scopes and other constructions fail closed",
+            "token-level Levenshtein alignment omits NatLog's parse-constituent span costs and has no semantic alignment oracle",
+            "no FraCaS/WHiC rows, parser weights or model outputs accessed",
+        ],
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(audit(), indent=2, sort_keys=True))
