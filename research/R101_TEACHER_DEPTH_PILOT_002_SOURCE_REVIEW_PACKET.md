@@ -2,6 +2,8 @@
 
 Status: **REVIEW REQUEST MATERIAL; NO ATTESTATION RECEIVED; NO TASK DATA GENERATED.** This packet defines the exact source scope and review questions for an independent reviewer. It does not approve the code, attest to review, or authorize any data generation.
 
+Author-side source audit update (2026-12-10): [Addendum001](R101_TEACHER_DEPTH_PILOT_002_SOURCE_AUDIT_ADDENDUM_001_20261210.md) records and corrects an undefined `closure_map` in the independent label auditor and an output-to-input binding gap in the score replay. Review the corrected current source commit; the addendum is not an independent attestation.
+
 ## Review target and binding
 
 Review the clean repository commit containing this packet and all source files listed below. Record its full Git commit SHA before review and bind the response to that exact SHA. The source freeze produced by `scripts/freeze_r101_teacher_pilot002.py` must report the same commit and file hashes. If any frozen file or commit changes after review, the attestation is stale and the changed source requires a new review.

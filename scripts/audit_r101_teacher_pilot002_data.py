@@ -213,6 +213,10 @@ def audit_labels(root: Path, preaudit_path: Path):
                     raise ValueError(f'label targets/order differ from frozen PCG64 stream for {gid}')
                 if strata[gid]!=expected_strata:
                     raise ValueError(f'query audit/order differs from frozen PCG64 stream for {gid}')
+                # Recompute closure with the independent auditor implementation
+                # before adjudicating each saved query target. Keep this local to
+                # the graph so no labeler-side closure state can leak across rows.
+                closure_map=closure(original['edges'],program)
                 observed={cell:[] for cell in STRATA}; negs={h:set() for h in range(4,8)}
                 for qid,q in qmap.items():
                     head=int(q["relation"]); src=int(q["source"]); dst=int(q["target"])

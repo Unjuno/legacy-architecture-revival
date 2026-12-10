@@ -36,15 +36,48 @@ def replay(data_root:Path,models:Path,score_dir:Path, out:Path):
   pred_path=score_dir/rec['development_logits_path']
   if sha(pred_path)!=rec['development_logits_sha256']:errors.append(f'{ps}/{seed} prediction hash mismatch')
   preds=list(rows(pred_path));bycell={c:[] for c in STRATA}
+  pdir=data_root/f'program_{ps}'
+  expected_requests={r['graph_id']:r for r in rows(pdir/'development_requests.jsonl')}
+  expected_targets={r['graph_id']:{q['query_id']:bool(q['answer']) for q in r['targets']}
+                    for r in rows(pdir/'development_targets.jsonl')}
+  expected_strata={r['graph_id']:{q['query_id']:list(q['stratum']) for q in r['strata']}
+                   for r in rows(pdir/'development_query_audit.jsonl')}
+  if set(expected_requests)!=set(expected_targets) or set(expected_requests)!=set(expected_strata):
+   errors.append(f'{ps} development input/target/audit inventory mismatch')
+  pred_by_id={}
   for graph in preds:
-   vals=graph['predictions'];cell_map={}
+   gid=graph.get('graph_id')
+   if gid in pred_by_id:errors.append(f'{ps}/{seed} duplicate prediction graph {gid}')
+   pred_by_id[gid]=graph
+  if set(pred_by_id)!=set(expected_requests):errors.append(f'{ps}/{seed} prediction graph inventory mismatch')
+  for gid,graph in pred_by_id.items():
+   if gid not in expected_requests:continue
+   vals=graph.get('predictions',[]);cell_map={};got={}
    for q in vals:
-    cell=tuple(map(int,q['stratum']))
-    if cell not in bycell:errors.append('unexpected stratum');continue
-    if bool(float(q['logit'])>=0)!=bool(q['prediction']):errors.append('threshold mismatch')
-    cell_map.setdefault(cell,[]).append(bool(q['prediction'])==bool(q['answer']))
+    qid=q.get('query_id')
+    if qid in got:errors.append(f'{ps}/{seed}/{gid} duplicate query {qid}')
+    got[qid]=q
+   if set(got)!=set(expected_targets[gid]) or set(got)!=set(expected_strata[gid]):
+    errors.append(f'{ps}/{seed}/{gid} query inventory mismatch')
+   expected_queries={q['query_id']:q for q in expected_requests[gid]['queries']}
+   for qid,q in got.items():
+    if qid not in expected_queries or qid not in expected_targets[gid] or qid not in expected_strata[gid]:
+     continue
+    base=expected_queries[qid]
+    if (q.get('source')!=base['source'] or q.get('relation')!=base['relation']
+            or q.get('target')!=base['target']):errors.append(f'{ps}/{seed}/{gid}/{qid} input identity mismatch')
+    if type(q.get('answer')) is not bool or q['answer']!=expected_targets[gid][qid]:
+     errors.append(f'{ps}/{seed}/{gid}/{qid} answer differs from audited target')
+    if q.get('stratum')!=expected_strata[gid][qid]:errors.append(f'{ps}/{seed}/{gid}/{qid} stratum mismatch')
+    logit=float(q['logit'])
+    if not np.isfinite(logit):errors.append(f'{ps}/{seed}/{gid}/{qid} non-finite logit')
+    if type(q.get('prediction')) is not bool or bool(logit>=0)!=q['prediction']:
+     errors.append(f'{ps}/{seed}/{gid}/{qid} threshold/prediction mismatch')
+    cell=tuple(map(int,expected_strata[gid][qid]))
+    if cell in bycell:cell_map.setdefault(cell,[]).append(q['prediction']==expected_targets[gid][qid])
+    else:errors.append('unexpected stratum')
    for cell in STRATA:
-    if len(cell_map.get(cell,[]))!=2:errors.append(f'{ps}/{seed}/{cell} query count mismatch')
+    if len(cell_map.get(cell,[]))!=2:errors.append(f'{ps}/{seed}/{gid}/{cell} query count mismatch')
     bycell[cell].append(sum(cell_map.get(cell,[]))/2.0)
   if len(preds)!=800:errors.append(f'{ps}/{seed} graph count mismatch')
   if len(rec['development_cells'])!=10:errors.append('cell metric count mismatch')
@@ -64,7 +97,9 @@ def replay(data_root:Path,models:Path,score_dir:Path, out:Path):
   correct=0
   for i,row in enumerate(table):
    a,b=divmod(i,8)
-   logits=list(map(float,row['logits']));bits=[int(x>=0) for x in logits]
+   logits=list(map(float,row['logits']))
+   if len(logits)!=4 or not np.isfinite(logits).all():errors.append('probe logits length/non-finite')
+   bits=[int(x>=0) for x in logits]
    want=[int(h==bodymap.get((a,b))) for h in range(4,8)]
    if row['pair']!=[a,b] or len(logits)!=4 or row['bits']!=bits:errors.append('probe order/threshold mismatch')
    if row['expected']!=want:errors.append('probe target differs from frozen program table')

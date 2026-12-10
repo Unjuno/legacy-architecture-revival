@@ -62,7 +62,9 @@ def main_score(data:Path,models:Path,audit_path:Path,out:Path):
                     for q in g['queries']:
                         logit=float(logits[pos]);pos+=1;answer=targets[g['graph_id']][q['query_id']]
                         cell=strata[g['graph_id']][q['query_id']]
-                        saved.append({'query_id':q['query_id'],'logit':logit,'prediction':bool(logit>=0),
+                        saved.append({'query_id':q['query_id'],'source':int(q['source']),
+                                      'relation':int(q['relation']),'target':int(q['target']),
+                                      'logit':logit,'prediction':bool(logit>=0),
                                       'answer':answer,'stratum':list(cell)})
                     for cell in STRATA:
                         # Each stratum has exactly one positive and one negative query.
