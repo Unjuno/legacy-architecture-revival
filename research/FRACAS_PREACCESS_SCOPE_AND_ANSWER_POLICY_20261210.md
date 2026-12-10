@@ -6,7 +6,7 @@ Status: **PRE-ACCESS PROTOCOL; `NOT_READY_FOR_PAYLOAD`; no FraCaS item/XML/PDF e
 
 - **H (feasibility hypothesis):** A bounded, source-defined subset of FraCaS can be evaluated without changing the target by this project's current single-premise Natural Logic route, once a non-synthetic lexical provider and source-faithful answer adapter are available.
 - **T (minimum pre-access task):** Reconcile primary-source descriptions of the suite and existing route code; freeze artifact identity, item-handling policy, abstention/coverage accounting, and preconditions for any later blind inventory pass. Do not request or inspect suite payload.
-- **D (decision):** Advance to item inventory only if (1) written rights/provenance review accepts the exact MultiFraCaS extracted-suite artifact, (2) a non-synthetic lexical provider is integrated into the same full route and independently replayable, and (3) source definitions for inference status and each answer form are adjudicated. Current decision: **`NOT_READY_FOR_PAYLOAD`**. Current code's narrow mechanics pass does not satisfy (2) or (3); source statements about CC BY 4.0 do not alone settle (1).
+- **D (decision):** Advance to item inventory only if (1) written rights/provenance review accepts the exact MultiFraCaS extracted-suite artifact, (2) a non-synthetic lexical provider is integrated into the same full route and independently replayable, and (3) source definitions for inference status and each answer form are adjudicated. Current decision: **`NOT_READY_FOR_PAYLOAD`**. At initial registration, code did not satisfy (2). Amendment001 later satisfies (2) narrowly via the local parsed WordNet noun provider; (1) and (3) remain unresolved. Source statements about CC BY 4.0 do not alone settle (1).
 - **C (competing explanations):** A low score or low coverage could reflect parser errors, alignment mismatch, missing lexical evidence, unsupported scope, or answer conversion rather than the natural-logic calculus. A high score on a hand-selected fragment could be selection bias or benchmark memorization.
 - **U (uncertainty):** No numbered item, suite label, example, XML row, split, or payload hash was inspected. The precise count of valid inference items, answer frequencies, in-scope phenomenon counts, and artifact rights chain remain unknown. This document contains no accuracy or coverage estimate.
 
@@ -48,7 +48,7 @@ Candidate artifact is the author-associated MultiFraCaS extracted-suite PDF, `D1
 | Superlative monotonicity handoff | Fine tag now reaches scope; one JJS case returns NONMONOTONE and no answer | Finite branch check only |
 | Ordinary `the` and other determiners | Unknown determiner rejects rather than guessing | Unsupported; policy is conservative |
 | Multi-premise inference | API accepts one premise string; no combining/search contract | Unsupported |
-| Real lexical evidence | WHiC binary directional diagnostic is lexical-only; the sentence runner still uses supplied finite extensions | **No real end-to-end provider** |
+| Real lexical evidence | Amendment001 connects local WordNet nouns through `ParsedNounOnlyStaticProvider` and independently replays five authored cases | Mechanical integration only; lexical coverage/semantic adequacy unknown |
 | FraCaS answer scoring | Internal relation→YES/NO/UNKNOWN table is project convention; conditional/explanatory source strings unresolved | **Not ready to score** |
 | Rights / exact payload | CC BY 4.0 notice observed for extracted PDF; original attribution/provenance concerns remain | **Not cleared** |
 | Item denominator / label distribution | No payload read | Unknown; no coverage estimate |
@@ -57,7 +57,7 @@ Therefore the present experiment cannot advance to the 346-item inventory, even 
 
 ## Primary-source basis
 
-- FraCaS Consortium (1996), *Using the Framework: A Framework for Computational Semantics*, Deliverable D1.6, Chapter 3. Project audit records the report's 346 numbered entries, nine phenomenon sections, premise/query/answer organization, scope limitations, and individual-author copyright notice. See [source audit](FRACAS_NATURAL_LOGIC_CANDIDATE_AUDIT_20261210.md).
+- FraCaS Consortium (1996), *Using the Framework: A Framework for Computational Semantics*, Deliverable D1.6, Chapter 3. Project audit records the report's 346 numbered entries, nine phenomenon sections, premise/query/answer organization, scope limitations, and individual-author copyright notice. See [source audit](FRACAS_NATURAL_LOGIC_CANDIDATE_AUDIT_20261210.md) and [Amendment001](FRACAS_PREACCESS_SCOPE_AND_ANSWER_POLICY_AMENDMENT_001_20261210.md).
 - MacCartney & Manning (2007), “Natural Logic for Textual Inference,” ACL Anthology W07-1431, DOI `10.3115/1654536.1654575`, §§1–3 and Table 1. Describes monotonicity marking, token alignment, atomic relation classification and composition, plus acknowledged scope limitations. This is the mechanism source, not evidence of current implementation equivalence.
 - MultiFraCaS extracted-suite PDF notice and Stanford converter provenance are summarized in the source audit; no payload is fetched or used in this plan.
 
