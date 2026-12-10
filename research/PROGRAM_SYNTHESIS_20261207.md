@@ -2,6 +2,10 @@
 
 Date: 2026-12-08 update. Status: **program active; target architecture not yet established**.
 
+### R87 source-target mapping identity follow-up (2026-12-10)
+
+Re-reading Norvig (1989) §9.3 showed that candidate view applications are discussed as stored source-target mappings applied in a particular role/constraint context. The source does not fully define canonical mapping identity or dominance, so amendment003 explicitly treats source-target-slot identity as a project hypothesis, not a quoted historical rule. Its seven preregistered data-free cases (six unique canonical graphs) pass against a finite independent path/type-lattice oracle. The prior 11-case verifier was rerun and stops at its first `one_repair` assertion because it expects target-only IDs; the new runtime emits source-target-slot IDs. Thus the prior 11-case pass is valid only under amendment002, and full current-contract regression remains unverified. Attempt001's 16/384 mismatch and amendment002's target-level pass remain preserved. This cycle makes no language, H1/H2/H3, accuracy or efficiency claim. Next: port the 11 old fixtures to the current schema and verify all cases under a separately implemented oracle before advancing semantic evaluation. See [source recheck](R87_VIEW_IDENTITY_SOURCE_RECHECK_20261210.md), [attempt003](../results/r87_view_mapping_identity_20261210_attempt003/README.md), and [compatibility record](../results/r87_view_mapping_identity_20261210_attempt003/compatibility_check.json). Overall objective ACTIVE / NOT COMPLETE.
+
 ## Continuation update (2026-12-10, BoardgameQA source screen)
 
 ### R87 View Application mechanics follow-up (2026-12-10)
