@@ -60,8 +60,31 @@ def exact_unique_token(text: str, target: str) -> tuple[int, int]:
     return matches[0]
 
 
+def locate_target_token(doc, target: str):
+    """Find one exact surface token, else one exact stored-lemma token; reject ambiguity."""
+    surface = [token for token in doc if token.text == target]
+    if len(surface) == 1:
+        return surface[0], "SURFACE_UNIQUE"
+    if len(surface) > 1:
+        raise ValueError("target has multiple exact surface-token matches")
+    lemmas = [token for token in doc if token.lemma_.casefold() == target.casefold()]
+    if len(lemmas) == 1:
+        return lemmas[0], "LEMMA_UNIQUE"
+    if len(lemmas) > 1:
+        raise ValueError("target has multiple exact lemma-token matches")
+    raise ValueError("target has no exact surface or lemma token match")
+
+
+def target_character_span(text: str, target: str, nlp=None) -> tuple[int, int]:
+    """Resolve a target span by the frozen exact-surface/unique-lemma hierarchy."""
+    if nlp is None:
+        return exact_unique_token(text, target)
+    token, _status = locate_target_token(nlp(text), target)
+    return token.idx, token.idx + len(token.text)
+
+
 def miniLM_pair_features(tokenizer, model, rows: Sequence[WHiCRow], *, batch_size=32,
-                         max_length=128) -> np.ndarray:
+                         max_length=128, nlp=None) -> np.ndarray:
     """Encode ordered target-in-context pairs as concatenated 384+384 vectors."""
     import torch
 
@@ -76,7 +99,7 @@ def miniLM_pair_features(tokenizer, model, rows: Sequence[WHiCRow], *, batch_siz
         for lo in range(0, len(contexts), batch_size):
             texts = contexts[lo:lo + batch_size]
             block_targets = targets[lo:lo + batch_size]
-            offsets_chars = [exact_unique_token(t, w) for t, w in zip(texts, block_targets)]
+            offsets_chars = [target_character_span(t, w, nlp=nlp) for t, w in zip(texts, block_targets)]
             enc = tokenizer(texts, return_offsets_mapping=True, padding=True, truncation=True,
                             max_length=max_length, return_tensors="pt")
             offsets = enc.pop("offset_mapping").cpu().numpy()
@@ -220,14 +243,14 @@ class ParsedNounOnlyStaticProvider:
 
     @staticmethod
     def _target_pos(doc, target):
-        found = [token for token in doc if token.text == target]
-        if len(found) != 1:
-            return None
-        return found[0]
+        try:
+            return locate_target_token(doc, target)
+        except ValueError:
+            return None, "UNRESOLVED"
 
     def __call__(self, query: Query) -> Evidence:
-        left_token = self._target_pos(self.nlp(query.left_context), query.left_word)
-        right_token = self._target_pos(self.nlp(query.right_context), query.right_word)
+        left_token, left_match = self._target_pos(self.nlp(query.left_context), query.left_word)
+        right_token, right_match = self._target_pos(self.nlp(query.right_context), query.right_word)
         left_pos = left_token.pos_ if left_token is not None else None
         right_pos = right_token.pos_ if right_token is not None else None
         if left_pos != "NOUN" or right_pos != "NOUN":
@@ -236,6 +259,7 @@ class ParsedNounOnlyStaticProvider:
             return Evidence.NO_RELATION
         self.last_status = {"status": "WORDNET_NOUN_QUERY", "left_pos": left_pos,
                             "right_pos": right_pos,
+                            "left_match": left_match, "right_match": right_match,
                             "left_lemma": left_token.lemma_.lower(),
                             "right_lemma": right_token.lemma_.lower()}
         return self.wordnet_provider.classify(left_token.lemma_.lower(), right_token.lemma_.lower())
