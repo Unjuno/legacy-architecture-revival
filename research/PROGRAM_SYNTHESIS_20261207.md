@@ -2,6 +2,14 @@
 
 Date: 2026-12-08 update. Status: **program active; target architecture not yet established**.
 
+## Continuation update (2026-12-10, BoardgameQA source screen)
+
+A bounded source search was completed for the synthetic BoardgameQA defeasible-reasoning candidate. The official paper's linked GitHub sources and public repository search surfaced no BoardgameQA-specific solver implementation. The linked dataset ZIP was deliberately not accessed. This leaves the generator's exact solver and label adapter unresolved.
+
+The selected hand-authored mechanics now have two agreeing routes: a finite-ground direct implementation and a specialization of Maher's c1–c8 Datalog¬ metaprogram executed in clingo. The latest preregistered F9/F10 boundary fixtures also pass. These are consistency checks on authored ground theories, not corpus-label validation, independent human semantic review, H1 performance, or efficiency evidence. The Silkie F8 mismatch and temporary one-line diagnosis remain in the record; they do not establish BoardgameQA solver correspondence.
+
+This source screen does not change the program-level H1/H2/H3 assessment. The path from raw language through a rights-cleared, independently adjudicated structure to answers remains unvalidated end to end, and the full-path quality/efficiency target remains unmet. BoardgameQA stays gated before payload access pending authoritative solver/label semantics and independent review. See the [source screen](BOARDGAMEQA_PUBLIC_IMPLEMENTATION_SCREEN_20261209.md), [mechanics extension](../results/boardgameqa_datalog_clingo_20261209_attempt003/README.md), and current [status](STATUS.md). Overall objective ACTIVE / NOT COMPLETE.
+
 ## Continuation update (2026-12-08, R104 / R80–R82 / candidate gates)
 
 This dated update supersedes older “next action” text below where it conflicts. It adds no pooled analysis and changes no experimental gates.
