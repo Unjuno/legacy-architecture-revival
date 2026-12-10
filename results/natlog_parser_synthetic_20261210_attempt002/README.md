@@ -20,7 +20,7 @@ The data-free hand-tree audit now passes 34 scope fixtures, four alignment fixtu
 
 The attempt002 parser process took 1.567 seconds wall and 142,272 KiB peak RSS for all 11 cases. It is a model-load-inclusive micro-run; it excludes lexical lookup, token edit alignment, relation composition, answer decoding and any comparison route. It does not support a speedup claim.
 
-The MIT model wheel was verified against SHA-256 `1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85`; the isolated spaCy environment passed `pip check`. Exact lock, trees, timing and environment are archived. No FraCaS, WHiC, WordNet database, external inference API or paid resource was accessed.
+The MIT model wheel was verified against SHA-256 `1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85`; the isolated spaCy environment passed `pip check`. Exact lock, trees, timing and environment are archived. The copied `audit_dependency_alignment_at_attempt002.py` preserves the data-free verifier as it existed in the runner commit, so later label-map test additions do not invalidate this attempt’s checksum. No FraCaS, WHiC, WordNet database, external inference API or paid resource was accessed.
 
 ## Next step
 
