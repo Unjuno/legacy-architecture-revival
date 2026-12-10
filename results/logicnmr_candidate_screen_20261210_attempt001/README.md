@@ -1,8 +1,10 @@
 # LogicNMR candidate screen attempt 001
 
-**Outcome:** `CONDITIONAL_METHOD_LEAD; NO DATA RIGHTS CLEARANCE; NO PAYLOAD; NO EXPERIMENT`.
+**Outcome:** `CONDITIONAL_METHOD_LEAD; NO DATA RIGHTS CLEARANCE; NO PAYLOAD; BOUNDED SEMANTIC FIXTURES ONLY`.
 
 The primary EMNLP 2022 paper describes iterative nonmonotonic reasoning over facts/default rules, sequential updates, queries and proof traces, rendered as synthetic English. The upstream dataset repository at pinned metadata commit `7601960ec1372232d831ba6bb87be299f7acdf70` declares no license (`license: null`) and its tree has no generator/code or license file. No data payload was accessed. The candidate is considered only as motivation for an independently generated project-owned benchmark, not as authorized access to or reproduction of the released JSONs.
+
+Subsequent data-free semantic fixtures found: (1) a bounded two-rule update case passes with a unique extension and T→F retraction; (2) a self-conflicting single-default edge case has no Reiter fixed point if “no other rule” excludes the current rule, but is excluded under an inclusive reading. This leaves the paper restriction's scope uncertain. See [fixture attempt001](../../results/logicnmr_semantics_20261210_attempt001/README.md) and [amendment001](../../research/LOGICNMR_SEMANTIC_FIXTURE_AMENDMENT_001_20261210.md).
 
 ## Frozen source identifiers
 

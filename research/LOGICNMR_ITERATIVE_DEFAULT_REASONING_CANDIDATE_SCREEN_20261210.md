@@ -2,7 +2,7 @@
 
 ## Status
 
-`CONDITIONAL_METHOD_LEAD; NO DATA RIGHTS CLEARANCE; NO PAYLOAD; NO EXPERIMENT`.
+`CONDITIONAL_METHOD_LEAD; PAPER RESTRICTION SCOPE AMBIGUITY; NO UPSTREAM DATA; BOUNDED SEMANTIC FIXTURES ONLY`.
 
 LogicNMR is a more source-grounded fit for an independently generated FAUSTUS-adjacent test than finite-world ABD: it combines explicit default rules, facts, sequential updates, queries, and retractable conclusions, then renders the structures into templated English. The paper says labels/proofs come from a formal default-logic-to-ASP procedure. This is a **synthetic, narrowly controlled semantic-reasoning task**, not naturally occurring language and not a project result. Do not use the published data until its rights and provenance are established.
 
@@ -24,4 +24,11 @@ LogicNMR is a more source-grounded fit for an independently generated FAUSTUS-ad
 
 Do not access or redistribute the upstream data under the current screen. The public repository has no declared dataset terms, and the paper describes predicates sourced from Tian et al. (2021), adding upstream lexical provenance to resolve. A future independent generator could avoid using the unlicensed records, but must be marked as a new project-defined synthetic benchmark and independently validate its formal oracle. The iterative update/retraction sequence is distinct from the current R75 fixed property-inheritance template/query cycle, although it remains templated English and must not be called broad natural-language inference or a full FAUSTUS reproduction.
 
-The next data-free step, if prioritized, is to transcribe the paper's restrictions and update/query generation into a new formal specification, independently prove or exhaustively test the restricted unique-extension semantics on hand-written tiny theories, then resource-profile the independent generator. Do not use the upstream JSONs or claim exact benchmark reproduction unless rights/provenance and generator availability are resolved.
+## Data-free semantic fixture findings
+
+Two authored finite propositional fixtures were exhaustively checked with Python standard-library code; neither uses upstream JSON, source code, or ASP tooling.
+
+- The preregistered two-rule case has a unique Reiter fixed point before and after a new `injured(a)` fact. Query `fly(a)` changes from T to F because default `bird(a):¬injured(a)/fly(a)` is defeated and `injured(a):/¬fly(a)` then fires; unrelated `swim(a)` is M at both stages. Forward closure and exhaustive enumeration of all 256 candidate literal sets agree, and the expected one-rule proof trace is produced at each stage. This is a bounded mechanics PASS only, not a proof of the paper's general uniqueness claim.
+- A second preregistered edge case uses `{p(a)}` with `p(a):q(a)/¬q(a)`. It satisfies the visible arity/literal bounds and passes a literal reading of “no other default rule” because there is no distinct second rule. Exhaustive enumeration of all 16 candidate extensions finds **zero** Reiter fixed points. Under a stronger restriction that also excludes a rule's own conclusion from negating its justification, the example is disallowed. Therefore the wording's self-rule scope matters: classify the general unique-extension claim as `UNCERTAIN_SCOPE_AMBIGUITY`, not as a definitive paper error. Whether the authors intend the stronger reading or the actual generator excludes this case is unknown.
+
+Protocols, scripts, and raw outputs are linked from [attempt001](../results/logicnmr_semantics_20261210_attempt001/README.md); the edge probe has its own [amendment](LOGICNMR_SEMANTIC_FIXTURE_AMENDMENT_001_20261210.md). Do not begin a broader independent generator until the restriction interpretation and proof obligations are made explicit. Upstream JSON rights remain uncleared; no payload was accessed. Do not claim exact benchmark reproduction or efficiency evidence.
