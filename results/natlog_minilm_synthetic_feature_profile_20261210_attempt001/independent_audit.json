@@ -1,0 +1,11 @@
+{
+  "contexts_encoded": 24000,
+  "head_iteration_cap_reached_seeds": 5,
+  "model_sha256_matches": true,
+  "pair_features": [
+    12000,
+    768
+  ],
+  "seed_fits": 5,
+  "status": "PASS_INDEPENDENT_MINILM_PROFILE_OUTPUT_AUDIT"
+}

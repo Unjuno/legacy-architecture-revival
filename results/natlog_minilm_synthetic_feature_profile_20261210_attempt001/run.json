@@ -1,0 +1,15 @@
+{
+  "status": "PASS_SYNTHETIC_MINILM_FEATURE_PROFILE_ONLY",
+  "attempt": 1,
+  "data_payload_accessed": false,
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "weight_sha256_verified": true,
+  "synthetic_pair_rows": 12000,
+  "target_contexts_encoded": 24000,
+  "feature_dimension_per_target": 384,
+  "pair_feature_dimension": 768,
+  "seed_count": 5,
+  "head_convergence": "FAIL_MAX_ITER_200_ALL_SEEDS",
+  "accuracy_evaluated": false,
+  "energy_measured": false
+}
