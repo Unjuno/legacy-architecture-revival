@@ -113,7 +113,11 @@ def replay(data_root:Path,models:Path,score_dir:Path, out:Path):
    draws=(0.5*counts[:,1]+counts[:,2])/len(v)
    lower=float(np.quantile(draws,0.05/90,method='linear'))
    if stored['head']!=cell[0] or stored['depth']!=cell[1] or stored['clusters']!=len(v):errors.append('cell identity mismatch')
-   if abs(float(stored['exact_query_accuracy'])-rate)>1e-12 or abs(float(stored['simultaneous_lower_95'])-lower)>1e-12:
+   stored_rate=float(stored['exact_query_accuracy']);stored_lower=float(stored['simultaneous_lower_95'])
+   if (not np.isfinite([stored_rate,stored_lower]).all()
+       or not 0.0<=stored_rate<=1.0 or not 0.0<=stored_lower<=1.0):
+    errors.append(f'{ps}/{seed}/{cell} non-finite or out-of-range stored cell metric')
+   elif abs(stored_rate-rate)>1e-12 or abs(stored_lower-lower)>1e-12:
     errors.append(f'{ps}/{seed}/{cell} bootstrap replay mismatch')
   table=rec['probe_rows']
   if len(table)!=64:errors.append(f'{ps}/{seed} probe pair count mismatch')

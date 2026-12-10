@@ -1,0 +1,19 @@
+{
+  "attempt": "author_source_audit_003",
+  "changed_files": [
+    "scripts/replay_r101_teacher_pilot002.py",
+    "research/R101_TEACHER_DEPTH_PILOT_002_SOURCE_REVIEW_PACKET.md",
+    "research/R101_TEACHER_DEPTH_PILOT_002_SOURCE_AUDIT_ADDENDUM_003_20261210.md"
+  ],
+  "correction": "Require stored accuracy and lower confidence bounds to be finite and in [0,1] before tolerance comparisons.",
+  "data_generation_authorized": false,
+  "data_or_labels_generated_or_accessed": false,
+  "date": "2026-12-10",
+  "execution_performed": false,
+  "finding": "Absolute-difference replay checks can fail to detect stored NaN metrics because comparisons with NaN are false.",
+  "independent_attestation_received": false,
+  "pre_correction_commit": "67bf3d5",
+  "status": "AUTHOR_SIDE_STATIC_DEFECT_CORRECTED_INDEPENDENT_REVIEW_PENDING",
+  "study_id": "R101_TEACHER_DEPTH_PILOT_002",
+  "uncertainty": "Static inspection does not establish runtime behavior or exhaustively validate malformed-report handling."
+}

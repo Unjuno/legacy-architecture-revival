@@ -2,7 +2,7 @@
 
 Status: **REVIEW REQUEST MATERIAL; NO ATTESTATION RECEIVED; NO TASK DATA GENERATED.** This packet defines the exact source scope and review questions for an independent reviewer. It does not approve the code, attest to review, or authorize any data generation.
 
-Author-side source audit updates (2026-12-10): [Addendum001](R101_TEACHER_DEPTH_PILOT_002_SOURCE_AUDIT_ADDENDUM_001_20261210.md) records and corrects an undefined `closure_map` in the independent label auditor and an output-to-input binding gap in the score replay. [Addendum002](R101_TEACHER_DEPTH_PILOT_002_SOURCE_AUDIT_ADDENDUM_002_20261210.md) records and corrects missing per-artifact manifest hash verification and source inventory checks in replay. Review the corrected current source commit; these addenda are not independent attestations.
+Author-side source audit updates (2026-12-10): [Addendum001](R101_TEACHER_DEPTH_PILOT_002_SOURCE_AUDIT_ADDENDUM_001_20261210.md) records and corrects an undefined `closure_map` in the independent label auditor and an output-to-input binding gap in the score replay. [Addendum002](R101_TEACHER_DEPTH_PILOT_002_SOURCE_AUDIT_ADDENDUM_002_20261210.md) records and corrects missing per-artifact manifest hash verification and source inventory checks in replay. [Addendum003](R101_TEACHER_DEPTH_PILOT_002_SOURCE_AUDIT_ADDENDUM_003_20261210.md) records and corrects a NaN stored-metric comparison bypass. Review the corrected current source commit; these addenda are not independent attestations.
 
 ## Review target and binding
 
