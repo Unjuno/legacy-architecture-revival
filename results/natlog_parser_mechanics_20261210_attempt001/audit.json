@@ -139,7 +139,8 @@
     "only subject determiners, one simple clause, negation and if-antecedent scope are implemented",
     "unknown determiners, unless, without/except, restrictive verbs, non-subject quantifier scopes and other constructions fail closed",
     "token-level Levenshtein alignment omits NatLog's parse-constituent span costs and has no semantic alignment oracle",
-    "no FraCaS/WHiC rows, parser weights or model outputs accessed"
+    "no FraCaS/WHiC rows, parser weights or model outputs accessed",
+    "an independent audit found that the earlier version could default an orphan target to UP; root connectivity is now validated and orphan/multiple-root fixtures reject"
   ],
   "scope": [
     {
@@ -177,6 +178,20 @@
         "some"
       ],
       "reason": "quantifier_dependency_shape_not_implemented"
+    },
+    {
+      "actual": "unsupported",
+      "expected": "unsupported",
+      "fixture": "orphan_target_rejected",
+      "operators": [],
+      "reason": "expected_one_root"
+    },
+    {
+      "actual": "unsupported",
+      "expected": "unsupported",
+      "fixture": "multiple_roots_rejected",
+      "operators": [],
+      "reason": "expected_one_root"
     },
     {
       "actual": "down",
@@ -265,6 +280,6 @@
       "reason": "operator_scope_not_implemented"
     }
   ],
-  "scope_fixtures": 14,
-  "status": "PASS_HAND_AUTHORED_DEPENDENCY_SCOPE_AND_TOKEN_ALIGNMENT_MECHANICS"
+  "scope_fixtures": 16,
+  "status": "PASS_FIXTURE_MECHANICS_AFTER_INDEPENDENT_AUDIT_FIX"
 }

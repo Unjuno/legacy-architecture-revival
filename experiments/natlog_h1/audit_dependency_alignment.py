@@ -35,6 +35,17 @@ FIXTURES = {
         dep(3, "cats", "cat", "NOUN", "obj", 1),
         dep(4, "often", "often", "ADV", "advmod", 1),
     ], 3, Polarity.UNSUPPORTED),
+    "orphan_target_rejected": ([
+        dep(0, "dogs", "dog", "NOUN", "nsubj", 1),
+        dep(1, "bark", "bark", "VERB", "ROOT", None),
+        dep(2, "cats", "cat", "NOUN", "obj", 3),
+        dep(3, "orphan", "orphan", "NOUN", "dep", 2),
+    ], 3, Polarity.UNSUPPORTED),
+    "multiple_roots_rejected": ([
+        dep(0, "dogs", "dog", "NOUN", "nsubj", 1),
+        dep(1, "bark", "bark", "VERB", "ROOT", None),
+        dep(2, "cats", "cat", "NOUN", "ROOT", None),
+    ], 2, Polarity.UNSUPPORTED),
     "no_scope_down": ([
         dep(0, "no", "no", "DET", "det", 1),
         dep(1, "dog", "dog", "NOUN", "nsubj", 2),
@@ -126,7 +137,7 @@ def audit():
         align_rows.append({"premise": premise, "hypothesis": hypothesis, "cost": distance,
                            "operations": [asdict(e) for e in path]})
     return {
-        "status": "PASS_HAND_AUTHORED_DEPENDENCY_SCOPE_AND_TOKEN_ALIGNMENT_MECHANICS",
+        "status": "PASS_FIXTURE_MECHANICS_AFTER_INDEPENDENT_AUDIT_FIX",
         "scope_fixtures": len(scope_rows),
         "alignment_fixtures": len(align_rows),
         "scope": scope_rows,
@@ -137,6 +148,7 @@ def audit():
             "unknown determiners, unless, without/except, restrictive verbs, non-subject quantifier scopes and other constructions fail closed",
             "token-level Levenshtein alignment omits NatLog's parse-constituent span costs and has no semantic alignment oracle",
             "no FraCaS/WHiC rows, parser weights or model outputs accessed",
+            "an independent audit found that the earlier version could default an orphan target to UP; root connectivity is now validated and orphan/multiple-root fixtures reject",
         ],
     }
 

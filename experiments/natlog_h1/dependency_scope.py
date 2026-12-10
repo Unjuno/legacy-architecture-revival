@@ -52,6 +52,19 @@ def _descendants(root, children):
     return seen
 
 
+def _well_formed_single_root(tokens, by_id, children):
+    roots = [t for t in tokens if t.dep == "ROOT"]
+    if len(roots) != 1 or roots[0].head is not None:
+        return None
+    root = roots[0]
+    reached = _descendants(root.i, children)
+    if len(reached) != len(tokens):
+        return None
+    if any(t.i != root.i and t.head is None for t in tokens):
+        return None
+    return root
+
+
 def compose_polarities(signs):
     """Compose ↑/↓ operators; nonmonotonicity and unknowns fail closed."""
     signs = tuple(Polarity(x) for x in signs)
@@ -101,10 +114,11 @@ def target_polarity(tokens, target_i):
     if len(conds) > 1:
         return ScopeResult(Polarity.UNSUPPORTED, ("if",), "multiple_conditionals")
 
-    clause_roots = [t for t in tokens if t.dep == "ROOT"]
-    if len(clause_roots) != 1:
+    root = _well_formed_single_root(tokens, by_id, children)
+    if root is None:
         return ScopeResult(Polarity.UNSUPPORTED, (), "expected_one_root")
-    root = clause_roots[0]
+    if target_i not in _descendants(root.i, children):
+        return ScopeResult(Polarity.UNSUPPORTED, (), "target_outside_rooted_parse")
 
     signs, operators = [], []
 
