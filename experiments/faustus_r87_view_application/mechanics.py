@@ -73,7 +73,9 @@ def propagate_preserving_view_edges(graph, origins):
 
 
 def run_marker_engine(case):
-    facts = case["facts"]
+    # Semantic-network facts are set-valued: a repeated extracted triple does
+    # not create a second edge or a second agenda candidate.
+    facts = list(dict.fromkeys(tuple(fact) for fact in case["facts"]))
     parents = defaultdict(list)
     for src, label, dst in facts:
         if label == "D":
@@ -104,12 +106,13 @@ def run_marker_engine(case):
                               for actual in actual_types for expected in expected_types)}
     violating = bool(violating_slots)
     eligible = []
-    for i, pair in enumerate(pairs):
+    seen_candidates = set()
+    for pair in pairs:
         slot = pair["concept"]
         if slot not in relevant_slots:
             continue
         expected_set = expected_by_slot[slot]
-        v_edges = [(src, dst) for src, label, dst in case["facts"]
+        v_edges = [(src, dst) for src, label, dst in facts
                    if label == "V" and (src, dst) in
                    set(zip(pair["path_b"], pair["path_b"][1:]))]
         if len(v_edges) != 1:
@@ -117,7 +120,11 @@ def run_marker_engine(case):
         target = v_edges[0][1]
         repairs = slot in violating_slots and all(is_subtype(target, required, parents)
                                     for required in expected_set)
-        eligible.append({"id": f"view:{v_edges[0][0]}->{target}:{i}",
+        candidate_key = (slot, target)
+        if candidate_key in seen_candidates:
+            continue
+        seen_candidates.add(candidate_key)
+        eligible.append({"id": f"view:{slot}:{target}",
                           "class": "View Application", "decision_key": slot,
                           "candidate": target, "valid": True,
                           "rectifies_violation": repairs})
