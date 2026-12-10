@@ -1,0 +1,6 @@
+{
+  "exit_code": 0,
+  "measurement_scope": "one process model-load startup plus two full synthetic route requests",
+  "peak_rss_kib": 141340,
+  "wall_seconds_single_subprocess_rounded": 1.2864
+}
