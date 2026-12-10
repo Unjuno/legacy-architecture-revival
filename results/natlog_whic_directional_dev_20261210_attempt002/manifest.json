@@ -1,0 +1,8 @@
+{
+  "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python experiments/natlog_h1/run_whic_directional_dev_diagnostic.py",
+  "exit_code": 0,
+  "python": "3.12.14",
+  "runner_sha256": "acaf3561a5125e40d8d1361099c37c995b698968fae0d91164d1884c10564240",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "7c6c8d5342c46310851351e9e8782bf3559dabdd768d66016a80a57bff035e34"
+}
