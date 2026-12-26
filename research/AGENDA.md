@@ -1214,6 +1214,8 @@ R111's fresh random split leaves topology families represented in every partitio
 
 ## R117 data-diversity transfer replication (2026-12-26)
 
+R117 attempt001 is preserved as a runner setup failure before model fitting or scoring: the wrapper referenced a helper at the wrong module level. Amendment 001 fixes only target-matrix construction, binds its hash, and requires a separate attempt002; the original task file and failure log remain intact. No performance outcome was observed before the fix. See [amendment](R117_DFA_DATA_DIVERSITY_TRANSFER_AMENDMENT_001_20261226.md).
+
 R117 preregisters a fresh-split replication of R116's 2,048-vs-8,192 matched-budget contrast and adds a downstream endpoint: exact-language recovery after a fixed grammar filter/ranker. Candidate sets and the A/C-low/C-high routes are scored on the same dev tasks; H1 table accuracy and H06 downstream transfer have separate gates. No task rows have been generated. See [protocol](R117_DFA_DATA_DIVERSITY_TRANSFER_PREREGISTRATION_20261226.md).
 
 ## R116 table-data diversity at matched update budget (2026-12-26)

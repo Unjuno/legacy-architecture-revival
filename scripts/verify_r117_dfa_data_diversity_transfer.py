@@ -16,7 +16,7 @@ def ci(x):
 def main():
  ap=argparse.ArgumentParser(); ap.add_argument('--data',required=True); ap.add_argument('--results',required=True); ap.add_argument('--predictions',required=True); ap.add_argument('--out',required=True); z=ap.parse_args()
  d=json.loads(Path(z.data).read_text()); r=json.loads(Path(z.results).read_text()); assert d['status']=='R117_TRAIN_DEV_ONLY' and r['status']=='R117_DEV_SCREEN_COMPLETE' and 'test' not in d
- assert r['data_sha256']==sha(z.data) and r['runner_sha256']==d['runner_sha256'] and r['protocol_sha256']==d['protocol_sha256']
+ assert r['data_sha256']==sha(z.data) and r['runner_sha256']==d['runner_sha256'] and r['protocol_sha256']==d['protocol_sha256'] and r['amendment_sha256']==d['amendment_sha256']
  g=a.enumerate_grammar(); assert len(g)==56014 and d['catalog_size']==len(g)
  found=None
  for off in range(10000):
@@ -86,6 +86,6 @@ def main():
  assert H1==r['H1_disposition'] and H06==r['H06_disposition']
  out={'status':'PASS_R117_DATA_AND_OUTPUT_AUDIT','grammar_size':len(g),'sample_offset':found[2],'train_n':HIGH,'dev_n':DEV,'test_rows_generated':False,
   'updates_per_fit':5120,'presentations_per_fit':655360,'per_seed':checked,'H1_disposition':H1,'H06_disposition':H06,
-  'data_sha256':sha(z.data),'results_sha256':sha(z.results),'predictions_sha256':sha(z.predictions),'runner_sha256':r['runner_sha256'],'protocol_sha256':r['protocol_sha256']}
+  'data_sha256':sha(z.data),'results_sha256':sha(z.results),'predictions_sha256':sha(z.predictions),'runner_sha256':r['runner_sha256'],'protocol_sha256':r['protocol_sha256'],'amendment_sha256':r['amendment_sha256']}
  Path(z.out).write_text(json.dumps(out,indent=2)+'\n'); print(json.dumps(out,indent=2))
 if __name__=='__main__': main()

@@ -10,6 +10,7 @@ HERE=Path(__file__).resolve(); ROOT=HERE.parents[3]
 R116=HERE.with_name('r116_table_data_diversity.py'); R116_SHA='c6d1f07957f76c32c731457a3d3b6c2fda5a3081b1e800843f26f0a34fd30681'
 R110=HERE.with_name('r110_family_generalization.py'); R110_SHA='418299c52883db0b05bace3dd3dc71e74ff0fa50ad0c9f78881f61932b60df3c'
 PROTOCOL=ROOT/'research/R117_DFA_DATA_DIVERSITY_TRANSFER_PREREGISTRATION_20261226.md'
+AMENDMENT=ROOT/'research/R117_DFA_DATA_DIVERSITY_TRANSFER_AMENDMENT_001_20261226.md'
 sp=importlib.util.spec_from_file_location('r116_helpers_r117',R116); h=importlib.util.module_from_spec(sp); sp.loader.exec_module(h); r110=h.r110
 SEED=1172026; SEEDS=(17,23,41); LOW=2048; HIGH=8192; DEV=512; CAPS={LOW:320,HIGH:80}; DRAWS=10000; BOOT=117202612
 r110.DATASET_SEED=SEED
@@ -26,7 +27,7 @@ def build(out):
  c=r110.build_catalog(); train,dev,off=choose(c)
  data={'status':'R117_TRAIN_DEV_ONLY','seed':SEED,'catalog_size':len(c),'sample_offset':off,'words':list(r110.WORDS),
   'train':[r110.make_row(i,'train',c) for i in train],'dev':[r110.make_row(i,'dev',c) for i in dev],
-  'r110_sha256':sha(R110),'r116_helper_sha256':sha(R116),'runner_sha256':sha(HERE),'protocol_sha256':sha(PROTOCOL)}
+  'r110_sha256':sha(R110),'r116_helper_sha256':sha(R116),'runner_sha256':sha(HERE),'protocol_sha256':sha(PROTOCOL),'amendment_sha256':sha(AMENDMENT)}
  out.parent.mkdir(parents=True,exist_ok=True); out.write_text(json.dumps(data,separators=(',',':'))+'\n')
  return {'catalog_size':len(c),'sample_offset':off,'train':len(train),'dev':len(dev),'test':'not generated'}
 def ci(delta):
@@ -65,12 +66,12 @@ def time_route(rows,catalog,packed,model):
 def run(data_path,out_dir):
  data=json.loads(Path(data_path).read_text()); out=Path(out_dir)
  if out.exists(): raise SystemExit(f'refusing existing output directory {out}')
- if sha(PROTOCOL)!=data.get('protocol_sha256') or sha(HERE)!=data.get('runner_sha256') or sha(R116)!=R116_SHA or sha(R110)!=R110_SHA: raise SystemExit('source/protocol binding mismatch')
+ if sha(PROTOCOL)!=data.get('protocol_sha256') or sha(AMENDMENT)!=data.get('amendment_sha256') or sha(HERE)!=data.get('runner_sha256') or sha(R116)!=R116_SHA or sha(R110)!=R110_SHA: raise SystemExit('source/protocol binding mismatch')
  if data.get('status')!='R117_TRAIN_DEV_ONLY': raise SystemExit('wrong R117 stage')
  t0=time.perf_counter(); c0=resource.getrusage(resource.RUSAGE_SELF); cat=r110.build_catalog(); packed=r110.outcome_table(cat); tr,dev=data['train'],data['dev']
- X=np.stack([r110.encode_row(x) for x in tr]); Xd=np.stack([r110.encode_row(x) for x in dev]); Y=h.table_targets(tr,packed[2]); Yd=h.table_targets(dev,packed[2]); out.mkdir(parents=True); md=out/'models'; md.mkdir()
+ X=np.stack([r110.encode_row(x) for x in tr]); Xd=np.stack([r110.encode_row(x) for x in dev]); Y=packed[2][np.asarray([row['catalog_index'] for row in tr],dtype=np.int32)].astype(np.float32,copy=False); Yd=packed[2][np.asarray([row['catalog_index'] for row in dev],dtype=np.int32)].astype(np.float32,copy=False); out.mkdir(parents=True); md=out/'models'; md.mkdir()
  arrays={}; result={'status':'R117_DEV_SCREEN_COMPLETE','registered_commit':os.getenv('R117_REGISTERED_COMMIT','UNSET'),'data_sha256':sha(data_path),
-  'runner_sha256':sha(HERE),'protocol_sha256':sha(PROTOCOL),'r110_sha256':sha(R110),'r116_helper_sha256':sha(R116),'train_max':len(tr),'dev_n':len(dev),
+  'runner_sha256':sha(HERE),'protocol_sha256':sha(PROTOCOL),'amendment_sha256':sha(AMENDMENT),'r110_sha256':sha(R110),'r116_helper_sha256':sha(R116),'train_max':len(tr),'dev_n':len(dev),
   'updates_per_fit':5120,'presentations_per_fit':655360,'per_seed':{},'environment':{'python':__import__('sys').version,'numpy':np.__version__,
   'scikit_learn':sklearn.__version__,'platform':__import__('platform').platform(),'cpu_model':r110.cpu_model_name(),'visible_cpu_count':os.cpu_count()},
   'outcome_table_bytes':int(packed[2].nbytes)}
