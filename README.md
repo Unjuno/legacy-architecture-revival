@@ -778,3 +778,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 
 
 **R118 DFA candidate-ranking control:** on a new synthetic split, the MLP outpredicted kNN on unseen membership tables by about 2.9 pp, but exact-language recovery was statistically unresolved. Full MLP routing was faster than kNN scan and slower than classical candidate selection. Independent audit passed; no test data. See [R118 report](results/r118_dfa_classical_knn_transfer_20261226_attempt001/README.md). Overall research goal remains active.
+
+R118 post-hoc ambiguity grouping found 162/512 tasks uniquely identifiable from the 24 observed memberships; the remaining development rows are descriptive only and are not reused for confirmation. See [diagnostic](research/R118_CANDIDATE_AMBIGUITY_POSTHOC_DIAGNOSTIC_20261226.md).
