@@ -1,0 +1,268 @@
+{
+  "status": "PASS_R112_OUTPUT_AUDIT",
+  "independent_model_loading": false,
+  "test_data_accessed": false,
+  "seeds": {
+    "17": {
+      "0": {
+        "train": {
+          "n": 4096,
+          "valid": 4090,
+          "observed_fit": 4072,
+          "equivalent": 4069
+        },
+        "dev": {
+          "n": 512,
+          "valid": 302,
+          "observed_fit": 2,
+          "equivalent": 1
+        },
+        "unique_candidate_n": 179,
+        "unique_candidate_observed_fit": 0,
+        "unique_candidate_equivalent": 0
+      },
+      "20": {
+        "train": {
+          "n": 4096,
+          "valid": 4008,
+          "observed_fit": 3756,
+          "equivalent": 3715
+        },
+        "dev": {
+          "n": 512,
+          "valid": 296,
+          "observed_fit": 1,
+          "equivalent": 0
+        },
+        "unique_candidate_n": 179,
+        "unique_candidate_observed_fit": 0,
+        "unique_candidate_equivalent": 0
+      },
+      "40": {
+        "train": {
+          "n": 4096,
+          "valid": 4071,
+          "observed_fit": 3990,
+          "equivalent": 3972
+        },
+        "dev": {
+          "n": 512,
+          "valid": 311,
+          "observed_fit": 5,
+          "equivalent": 0
+        },
+        "unique_candidate_n": 179,
+        "unique_candidate_observed_fit": 0,
+        "unique_candidate_equivalent": 0
+      },
+      "60": {
+        "train": {
+          "n": 4096,
+          "valid": 4063,
+          "observed_fit": 3944,
+          "equivalent": 3930
+        },
+        "dev": {
+          "n": 512,
+          "valid": 277,
+          "observed_fit": 4,
+          "equivalent": 0
+        },
+        "unique_candidate_n": 179,
+        "unique_candidate_observed_fit": 0,
+        "unique_candidate_equivalent": 0
+      },
+      "80": {
+        "train": {
+          "n": 4096,
+          "valid": 4059,
+          "observed_fit": 3926,
+          "equivalent": 3900
+        },
+        "dev": {
+          "n": 512,
+          "valid": 295,
+          "observed_fit": 4,
+          "equivalent": 0
+        },
+        "unique_candidate_n": 179,
+        "unique_candidate_observed_fit": 0,
+        "unique_candidate_equivalent": 0
+      }
+    },
+    "23": {
+      "0": {
+        "train": {
+          "n": 4096,
+          "valid": 4093,
+          "observed_fit": 4082,
+          "equivalent": 4082
+        },
+        "dev": {
+          "n": 512,
+          "valid": 276,
+          "observed_fit": 2,
+          "equivalent": 0
+        },
+        "unique_candidate_n": 179,
+        "unique_candidate_observed_fit": 0,
+        "unique_candidate_equivalent": 0
+      },
+      "20": {
+        "train": {
+          "n": 4096,
+          "valid": 4064,
+          "observed_fit": 3970,
+          "equivalent": 3958
+        },
+        "dev": {
+          "n": 512,
+          "valid": 299,
+          "observed_fit": 1,
+          "equivalent": 0
+        },
+        "unique_candidate_n": 179,
+        "unique_candidate_observed_fit": 0,
+        "unique_candidate_equivalent": 0
+      },
+      "40": {
+        "train": {
+          "n": 4096,
+          "valid": 4073,
+          "observed_fit": 4020,
+          "equivalent": 4011
+        },
+        "dev": {
+          "n": 512,
+          "valid": 287,
+          "observed_fit": 2,
+          "equivalent": 0
+        },
+        "unique_candidate_n": 179,
+        "unique_candidate_observed_fit": 0,
+        "unique_candidate_equivalent": 0
+      },
+      "60": {
+        "train": {
+          "n": 4096,
+          "valid": 4091,
+          "observed_fit": 4077,
+          "equivalent": 4075
+        },
+        "dev": {
+          "n": 512,
+          "valid": 261,
+          "observed_fit": 0,
+          "equivalent": 0
+        },
+        "unique_candidate_n": 179,
+        "unique_candidate_observed_fit": 0,
+        "unique_candidate_equivalent": 0
+      },
+      "80": {
+        "train": {
+          "n": 4096,
+          "valid": 4071,
+          "observed_fit": 4023,
+          "equivalent": 4016
+        },
+        "dev": {
+          "n": 512,
+          "valid": 284,
+          "observed_fit": 1,
+          "equivalent": 0
+        },
+        "unique_candidate_n": 179,
+        "unique_candidate_observed_fit": 0,
+        "unique_candidate_equivalent": 0
+      }
+    },
+    "41": {
+      "0": {
+        "train": {
+          "n": 4096,
+          "valid": 4093,
+          "observed_fit": 4083,
+          "equivalent": 4082
+        },
+        "dev": {
+          "n": 512,
+          "valid": 290,
+          "observed_fit": 2,
+          "equivalent": 0
+        },
+        "unique_candidate_n": 179,
+        "unique_candidate_observed_fit": 0,
+        "unique_candidate_equivalent": 0
+      },
+      "20": {
+        "train": {
+          "n": 4096,
+          "valid": 4070,
+          "observed_fit": 3971,
+          "equivalent": 3960
+        },
+        "dev": {
+          "n": 512,
+          "valid": 288,
+          "observed_fit": 1,
+          "equivalent": 0
+        },
+        "unique_candidate_n": 179,
+        "unique_candidate_observed_fit": 0,
+        "unique_candidate_equivalent": 0
+      },
+      "40": {
+        "train": {
+          "n": 4096,
+          "valid": 3954,
+          "observed_fit": 3716,
+          "equivalent": 3679
+        },
+        "dev": {
+          "n": 512,
+          "valid": 319,
+          "observed_fit": 3,
+          "equivalent": 0
+        },
+        "unique_candidate_n": 179,
+        "unique_candidate_observed_fit": 0,
+        "unique_candidate_equivalent": 0
+      },
+      "60": {
+        "train": {
+          "n": 4096,
+          "valid": 4079,
+          "observed_fit": 4018,
+          "equivalent": 4014
+        },
+        "dev": {
+          "n": 512,
+          "valid": 286,
+          "observed_fit": 0,
+          "equivalent": 0
+        },
+        "unique_candidate_n": 179,
+        "unique_candidate_observed_fit": 0,
+        "unique_candidate_equivalent": 0
+      },
+      "80": {
+        "train": {
+          "n": 4096,
+          "valid": 4034,
+          "observed_fit": 3888,
+          "equivalent": 3873
+        },
+        "dev": {
+          "n": 512,
+          "valid": 280,
+          "observed_fit": 2,
+          "equivalent": 0
+        },
+        "unique_candidate_n": 179,
+        "unique_candidate_observed_fit": 0,
+        "unique_candidate_equivalent": 0
+      }
+    }
+  }
+}

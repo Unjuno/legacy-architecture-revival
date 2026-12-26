@@ -1,0 +1,45 @@
+{
+  "registered_commit": "352ecea",
+  "runner_sha256": "2862636cc46bc9eac02f7c4e4f2d398d1841a9dfd577e94a018d3d14ff5302c4",
+  "verifier_sha256": "e3d09b1a056ff6fb74307435b962a5d6976e1190abb58bcf231728a5ad878c7a",
+  "protocol_sha256": "dc9967fc61b0e7ee7e315822b7fb7da2a289bcc42c8a4db564ef7eb1708a82ed",
+  "r111_attempt_manifest_verified": true,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scikit_learn": "1.8.0",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "visible_cpu_count": 5,
+  "threadpool_info": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libgomp",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+      "version": null
+    }
+  ],
+  "clock_condition": "not captured; no fixed frequency claim",
+  "energy": "not measured",
+  "test_data_accessed": false
+}
