@@ -1,0 +1,43 @@
+{
+  "hardware": {
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpus": 5,
+    "serving_threads": 1,
+    "training_threads": 2
+  },
+  "package_versions": {
+    "numpy": "2.3.5",
+    "problog": "2.3.0",
+    "safetensors": "0.4.5",
+    "sentencepiece": "0.2.0",
+    "tokenizers": "0.20.3",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.46.3"
+  },
+  "pinned_weights_sha256": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749",
+  "profile": {
+    "fit_steps_per_route": 3105,
+    "mean_greedy_full_path_query_cpu_seconds": 0.5144296341249994,
+    "mean_greedy_full_path_query_wall_seconds": 0.5152939276249526,
+    "model_parameter_bytes": 307844608,
+    "process_peak_rss_kib": 2417816,
+    "profile_query_count": 8,
+    "profile_source_tokens": 192,
+    "profile_target_tokens": 36,
+    "train_cpu_seconds": 19.502072183,
+    "train_wall_seconds": 9.853384252999604,
+    "training_steps": 8
+  },
+  "projection": {
+    "development_qes_per_route": 1024,
+    "margined_process_cpu_seconds": 56690.52220845902,
+    "paired_route_seed_runs": 6,
+    "predeclared_margin_multiplier": 1.15,
+    "registered_cap_seconds": 32000,
+    "unmargined_process_cpu_seconds": 49296.10626822524
+  },
+  "source_commit": "87493649d5fb3498a65463b1d1599fee4b51cd04",
+  "status": "NOT_RUN_RESOURCE_LIMIT",
+  "task_data_created_or_accessed": false,
+  "worktree_dirty": false
+}
