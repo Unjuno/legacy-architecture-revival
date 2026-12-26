@@ -782,3 +782,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 R118 post-hoc ambiguity grouping found 162/512 tasks uniquely identifiable from the 24 observed memberships; the remaining development rows are descriptive only and are not reused for confirmation. See [diagnostic](research/R118_CANDIDATE_AMBIGUITY_POSTHOC_DIAGNOSTIC_20261226.md).
 
 R119 is preregistered to compare active balanced-split membership queries with random queries on fresh DFA tasks; its data have not yet been generated. See [R119 protocol](research/R119_ADAPTIVE_DFA_MEMBERSHIP_ACQUISITION_PREREGISTRATION_20261226.md).
+
+R119 attempt001 generated the fresh task set but failed during post-run aggregation before writing results; the failure and amendment are preserved. Attempt002 is being run on a separately bound task file.

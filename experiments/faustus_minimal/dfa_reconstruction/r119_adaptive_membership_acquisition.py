@@ -72,7 +72,7 @@ def run(data_path,outdir):
   for q in QS:
    qrec={}
    for arm in ('random','active'):
-    z=[x['policies'][arm][str(q)] for x in rows]; qrec[arm]={'exact_n':sum(y['exact_language'] for y in z),'exact_rate':np.mean([y['exact_language'] for y in z]).item(),'unique_n':sum(y['unique_candidate'] for y in z),'unique_rate':np.mean([y['unique_candidate'] for y in z]).item(),'candidate_median':float(np.median([y['candidate_count'] for y in z])),'candidate_max':max(y['candidate_count'] for y in z),'route_median_us':float(np.median([y['elapsed_us_by_budget'][str(q)] for y in rows])),'route_p95_us':float(np.quantile([y['elapsed_us_by_budget'][str(q)] for y in rows],.95))}
+    z=[x['policies'][arm][str(q)] for x in rows]; qrec[arm]={'exact_n':sum(y['exact_language'] for y in z),'exact_rate':np.mean([y['exact_language'] for y in z]).item(),'unique_n':sum(y['unique_candidate'] for y in z),'unique_rate':np.mean([y['unique_candidate'] for y in z]).item(),'candidate_median':float(np.median([y['candidate_count'] for y in z])),'candidate_max':max(y['candidate_count'] for y in z),'route_median_us':float(np.median([y['policies'][arm]['elapsed_us_by_budget'][str(q)] for y in rows])),'route_p95_us':float(np.quantile([y['policies'][arm]['elapsed_us_by_budget'][str(q)] for y in rows],.95))}
    delta=np.asarray([int(x['policies']['active'][str(q)]['exact_language'])-int(x['policies']['random'][str(q)]['exact_language']) for x in rows]); qrec['active_minus_random']={'mean':float(delta.mean()),'ci95':ci(delta)}
    rec[str(q)]=qrec
   summary['per_block'][str(b)]=rec
