@@ -114,11 +114,11 @@ def train_predict(data,seed,epochs=30):
 def evaluate(data,epochs=30):
     cats=catalog(); out={'catalog_size':len(cats),'epochs':epochs,'seeds':{},'test_n':len(data['splits']['test'])}
     test=data['splits']['test']
-    base=[]; enum_start=time.perf_counter()
+    base=[]; enum_s=0.0
     for r in test:
-        d,n=candidate(r,cats); gold=(tuple(r['target']['transitions']),r['target']['accept_mask'])
+        enum_start=time.perf_counter(); d,n=candidate(r,cats); enum_s += time.perf_counter()-enum_start
+        gold=(tuple(r['target']['transitions']),r['target']['accept_mask'])
         base.append({'id':r['structure_id'],'candidate_count':n,'valid':d is not None,'equiv':d is not None and equivalent(d,gold),'exact':d==gold,'predicted':None if d is None else {'transitions':d[0],'accept_mask':d[1]}})
-    enum_s=time.perf_counter()-enum_start
     out['enumeration']={'equivalent':sum(x['equiv'] for x in base),'exact':sum(x['exact'] for x in base),'valid':sum(x['valid'] for x in base),'candidate_count_median':sorted(x['candidate_count'] for x in base)[len(base)//2],'scan_wall_s':enum_s,'rows':base}
     for seed in (11,22,33):
         pred,fit_s,infer_s=train_predict(data,seed,epochs)
