@@ -53,3 +53,9 @@ The first line is the original protocol command, but its registered output direc
 - H08/H10: **bounded development screen only**; direct structural reconstruction remains poor and table-to-structure transfer is not established beyond these tasks.
 
 Next: keep R113 test closed. For a fresh registered cycle, improve the output inductive bias or use a smaller task-appropriate target representation, with an independent non-neural control using the same complete tables and exact-information accounting. Do not tune R113 on this viewed development set.
+
+## Post-hoc train-only diagnostic
+
+After the dev gate was false, the saved B/T models were evaluated on their own 4,096 training tasks. This is explicitly post-hoc resubstitution, not held-out evidence and not a rescue of the failed gate. B recovered 4,077–4,082 exact canonical structures and had 99.90–99.93% finite membership accuracy on train, but only 53.29–55.67% membership accuracy and 0 exact functions on dev. T achieved 88.73–88.82% train bit accuracy, with only 4–6 exact 511-bit tables; dev accuracy was 70.69–70.89%. The per-string majority table baseline was 49.81% on dev.
+
+This shows two different failure shapes on this split: direct structure B has a large train-to-dev drop; table predictor T does not fit even its training tables to the 90% authorization threshold. Therefore R113's gate miss cannot be attributed to generalization alone. Under-optimization, multi-output capacity/optimization, and the sampled task distribution remain alternatives; this diagnostic does not distinguish them causally. No hyperparameters, model weights, thresholds, or test rows were changed. Exact output and model hashes are in `fit001/run001/posthoc_train_diagnostic.json`; reproduce with `scripts/r113_posthoc_train_diagnostic.py`.
