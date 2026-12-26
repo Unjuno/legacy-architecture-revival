@@ -1,0 +1,148 @@
+{
+  "data_manifest_sha256": "ed3179ca1a6f0cf0fb8d5d026e96ec9584e9bf9b8b352da22120b35996646145",
+  "environment": {
+    "backend": "PyTorch CPU",
+    "cpu": "Intel Xeon Platinum 8573C",
+    "cpu_governor": "unavailable",
+    "energy": "NOT_MEASURED",
+    "logical_cpus": 5,
+    "numpy": "2.3.5",
+    "precision": "FP32",
+    "problog": "2.3.0",
+    "python": "3.12.14",
+    "safetensors": "0.4.5",
+    "sentencepiece": "0.2.0",
+    "serving_threads": 1,
+    "tokenizers": "0.20.3",
+    "torch": "2.6.0+cpu",
+    "training_threads": 2,
+    "transformers": "4.46.3"
+  },
+  "epoch_metrics": {
+    "A_direct_101": [
+      {
+        "checkpoint_sha256": "c8095114d7edd6c32a2f253fa0f79fc2fc24a8fe1647da2aeefa83fc1a92497d",
+        "epoch": 1,
+        "mean_batch_loss": 0.3758300040236998,
+        "seconds": 872.0320916559995,
+        "steps": 466
+      },
+      {
+        "checkpoint_sha256": "253c64461b940b08a3f5e2515c85d61c03ed31f10f461c4a8eb5dd1cd5b6f8d0",
+        "epoch": 2,
+        "mean_batch_loss": 0.05905642910248924,
+        "seconds": 880.834179241001,
+        "steps": 466
+      }
+    ],
+    "B_typed_ir_101": [
+      {
+        "checkpoint_sha256": "63e5a2e9d3433cbd8a26e8d2b196ce76db3abbe1fd086d26d86d0d2e971f65e8",
+        "epoch": 1,
+        "mean_batch_loss": 0.6250155371783177,
+        "seconds": 851.9005634710011,
+        "steps": 466
+      },
+      {
+        "checkpoint_sha256": "a1bb58d912b223e6c83465047d9481c38543df57f7353eb006616b304a23c15a",
+        "epoch": 2,
+        "mean_batch_loss": 0.025507318669362514,
+        "seconds": 821.8472790970009,
+        "steps": 466
+      }
+    ]
+  },
+  "independent_data_audit": {
+    "child_system_cpu_seconds": 4.57507,
+    "child_user_cpu_seconds": 11.950249,
+    "max_rss_kib": 316580,
+    "wall_seconds": 16.197553154
+  },
+  "limitations": [
+    "One model seed only; other seeds stopped by frozen B solver-validity gate.",
+    "No confidence interval or full six-cell bootstrap.",
+    "Synthetic-only; no natural-language/generalization, H2, H3, energy, or historical-cause claim.",
+    "Model checkpoints are not included; their sizes and SHA-256 values are retained in run manifests."
+  ],
+  "offline_data_build": {
+    "child_system_cpu_seconds": 3.826143,
+    "child_user_cpu_seconds": 8.760177,
+    "max_rss_kib": 33484,
+    "wall_seconds": 12.816152877
+  },
+  "offline_process_cpu_seconds_per_model_run": "NOT_CAPTURED_BY_RUNNER; run_manifest.fit_seconds_this_process is summed epoch wall time",
+  "per_record_parse_and_target_counts": {
+    "A_direct_101": {
+      "cpt": {
+        "exact_target": 0,
+        "parser_valid": 0,
+        "rows": 118
+      },
+      "qe": {
+        "exact_target": 251,
+        "parser_valid": 0,
+        "rows": 1024
+      }
+    },
+    "B_typed_ir_101": {
+      "cpt": {
+        "exact_target": 26,
+        "parser_valid": 70,
+        "rows": 118
+      },
+      "networks_with_every_CPT_parser_valid": {
+        "passed": 1,
+        "total": 16,
+        "valid_CPT_per_network": {
+          "bn9300": 5,
+          "bn9301": 6,
+          "bn9302": 5,
+          "bn9303": 5,
+          "bn9304": 5,
+          "bn9305": 6,
+          "bn9306": 2,
+          "bn9307": 5,
+          "bn9308": 6,
+          "bn9309": 4,
+          "bn9310": 3,
+          "bn9311": 3,
+          "bn9312": 5,
+          "bn9313": 3,
+          "bn9314": 4,
+          "bn9315": 3
+        }
+      },
+      "qe": {
+        "exact_target": 939,
+        "parser_valid": 955,
+        "rows": 1024
+      }
+    }
+  },
+  "pre_data_projected_process_cpu_seconds_with_margin": 20915.009834460598,
+  "profiled_budget_cap_process_cpu_seconds": 32000,
+  "registered_commit": "1b8154210e2eb971ffcb72d1be567768d0f8d55b",
+  "routes": {
+    "A_direct_101": {
+      "checkpoint_bytes_not_archived": 923797337,
+      "checkpoint_sha256": "253c64461b940b08a3f5e2515c85d61c03ed31f10f461c4a8eb5dd1cd5b6f8d0",
+      "end_to_end_serving_seconds": 738.7701113928979,
+      "model_load_seconds": 1.4863214179986244,
+      "model_parameter_bytes": 307844608,
+      "peak_rss_bytes": 3200249856,
+      "training_epoch_wall_seconds_sum": 1752.8662708970005
+    },
+    "B_typed_ir_101": {
+      "checkpoint_bytes_not_archived": 923797337,
+      "checkpoint_sha256": "a1bb58d912b223e6c83465047d9481c38543df57f7353eb006616b304a23c15a",
+      "end_to_end_serving_seconds": 715.3622918070214,
+      "model_load_seconds": 1.2743406149966177,
+      "model_parameter_bytes": 307844608,
+      "peak_rss_bytes": 3088125952,
+      "training_epoch_wall_seconds_sum": 1673.747842568002
+    }
+  },
+  "stage": "DEVELOPMENT_ONLY",
+  "status": "FAIL_ADEQUACY",
+  "study": "R82 budgeted order-invariant typed-record H1 screen"
+}

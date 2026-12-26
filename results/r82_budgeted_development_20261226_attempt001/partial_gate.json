@@ -1,0 +1,375 @@
+{
+  "H1_confirmation": "NOT_RUN",
+  "H2": "NOT_TESTED",
+  "H3": "NOT_TESTED",
+  "confirmation_created": false,
+  "confirmation_scored": false,
+  "data_manifest_sha256": "ed3179ca1a6f0cf0fb8d5d026e96ec9584e9bf9b8b352da22120b35996646145",
+  "gate_scope": "PARTIAL_DEVELOPMENT_SCREEN; full six-cell aggregate not run",
+  "interpretation_limit": "synthetic-only partial development gate; no confirmation or architecture-wide claim",
+  "missing_cells": [
+    [
+      "A_direct",
+      113
+    ],
+    [
+      "A_direct",
+      127
+    ],
+    [
+      "B_typed_ir",
+      113
+    ],
+    [
+      "B_typed_ir",
+      127
+    ]
+  ],
+  "observed_B_seed_solver_validity": {
+    "101": 0.048828125
+  },
+  "partial_cells": {
+    "A_direct_101": {
+      "H1_confirmation": "NOT_RUN",
+      "H2": "NOT_TESTED",
+      "H3": "NOT_TESTED",
+      "assembly_seconds": 0.003815211995970458,
+      "by_network": {
+        "bn9300": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 0
+        },
+        "bn9301": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 38
+        },
+        "bn9302": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 0
+        },
+        "bn9303": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 0
+        },
+        "bn9304": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 23
+        },
+        "bn9305": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 0
+        },
+        "bn9306": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 10
+        },
+        "bn9307": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 0
+        },
+        "bn9308": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 9
+        },
+        "bn9309": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 41
+        },
+        "bn9310": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 0
+        },
+        "bn9311": {
+          "accuracy": 0.03125,
+          "correct": 2,
+          "n": 64,
+          "solver_valid": 21
+        },
+        "bn9312": {
+          "accuracy": 0.0625,
+          "correct": 4,
+          "n": 64,
+          "solver_valid": 22
+        },
+        "bn9313": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 0
+        },
+        "bn9314": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 21
+        },
+        "bn9315": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 10
+        }
+      },
+      "by_novelty_cell": {
+        "heldout_development|heldout_development": {
+          "accuracy": 0.01171875,
+          "correct": 3,
+          "n": 256,
+          "valid": 55
+        },
+        "heldout_development|seen_fit": {
+          "accuracy": 0.01171875,
+          "correct": 3,
+          "n": 256,
+          "valid": 58
+        },
+        "seen_fit|heldout_development": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 256,
+          "valid": 46
+        },
+        "seen_fit|seen_fit": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 256,
+          "valid": 36
+        }
+      },
+      "compile_seconds": 0.000442346979980357,
+      "confirmation_created": false,
+      "confirmation_scored": false,
+      "cpt_program_exact_count": 0,
+      "cpt_program_exact_rate": 0.0,
+      "data_manifest_sha256": "ed3179ca1a6f0cf0fb8d5d026e96ec9584e9bf9b8b352da22120b35996646145",
+      "end_to_end_serving_seconds": 738.7701113928979,
+      "end_to_end_throughput_qps": 1.3860874772929317,
+      "generation_seconds": 732.4836038589856,
+      "limitations": [
+        "synthetic only",
+        "one route/seed replay",
+        "no efficiency or historical-cause claim"
+      ],
+      "method": "A_direct",
+      "numeric_accuracy": 0.005859375,
+      "numeric_correct": 6,
+      "oracle_exact": true,
+      "oracle_numeric": 1024,
+      "prediction_sha256": "6ff1be45cd68570955b591b747f7778b4089434ff040d16a95b8c8889c9c591b",
+      "probabilistic_inference_seconds": 5.39212663397484,
+      "qe_program_exact_count": 251,
+      "qe_program_exact_rate": 0.2451171875,
+      "query_total": 1024,
+      "rmse_valid_only": 0.42106076348485677,
+      "seed": 101,
+      "solver_status_counts": {
+        "numeric": 195,
+        "solver_error:InconsistentEvidenceError": 174,
+        "solver_error:InvalidValue": 207,
+        "solver_error:ParseError": 448
+      },
+      "solver_valid": 195,
+      "solver_validity": 0.1904296875,
+      "stage": "DEVELOPMENT_ONLY",
+      "status": "INDEPENDENT_ROUTE_REPLAY_COMPLETE",
+      "study": "R82 budgeted order-invariant typed-record H1 screen",
+      "tokenization_seconds": 0.8901233409615088
+    },
+    "B_typed_ir_101": {
+      "H1_confirmation": "NOT_RUN",
+      "H2": "NOT_TESTED",
+      "H3": "NOT_TESTED",
+      "assembly_seconds": 0.0009899339893308934,
+      "by_network": {
+        "bn9300": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 0
+        },
+        "bn9301": {
+          "accuracy": 0.078125,
+          "correct": 5,
+          "n": 64,
+          "solver_valid": 50
+        },
+        "bn9302": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 0
+        },
+        "bn9303": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 0
+        },
+        "bn9304": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 0
+        },
+        "bn9305": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 0
+        },
+        "bn9306": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 0
+        },
+        "bn9307": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 0
+        },
+        "bn9308": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 0
+        },
+        "bn9309": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 0
+        },
+        "bn9310": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 0
+        },
+        "bn9311": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 0
+        },
+        "bn9312": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 0
+        },
+        "bn9313": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 0
+        },
+        "bn9314": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 0
+        },
+        "bn9315": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 64,
+          "solver_valid": 0
+        }
+      },
+      "by_novelty_cell": {
+        "heldout_development|heldout_development": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 256,
+          "valid": 13
+        },
+        "heldout_development|seen_fit": {
+          "accuracy": 0.01171875,
+          "correct": 3,
+          "n": 256,
+          "valid": 13
+        },
+        "seen_fit|heldout_development": {
+          "accuracy": 0.00390625,
+          "correct": 1,
+          "n": 256,
+          "valid": 11
+        },
+        "seen_fit|seen_fit": {
+          "accuracy": 0.00390625,
+          "correct": 1,
+          "n": 256,
+          "valid": 13
+        }
+      },
+      "compile_seconds": 0.010543343025346985,
+      "confirmation_created": false,
+      "confirmation_scored": false,
+      "cpt_program_exact_count": 26,
+      "cpt_program_exact_rate": 0.22033898305084745,
+      "data_manifest_sha256": "ed3179ca1a6f0cf0fb8d5d026e96ec9584e9bf9b8b352da22120b35996646145",
+      "end_to_end_serving_seconds": 715.3622918070214,
+      "end_to_end_throughput_qps": 1.4314425176274705,
+      "generation_seconds": 713.2764972959849,
+      "limitations": [
+        "synthetic only",
+        "one route/seed replay",
+        "no efficiency or historical-cause claim"
+      ],
+      "method": "B_typed_ir",
+      "numeric_accuracy": 0.0048828125,
+      "numeric_correct": 5,
+      "oracle_exact": true,
+      "oracle_numeric": 1024,
+      "prediction_sha256": "f3beb2054c0ac545f6739db617afd85d54c874ff21e1c1e47df1ed7066281334",
+      "probabilistic_inference_seconds": 0.9700452659999428,
+      "qe_program_exact_count": 939,
+      "qe_program_exact_rate": 0.9169921875,
+      "query_total": 1024,
+      "rmse_valid_only": 0.18750519442784852,
+      "seed": 101,
+      "solver_status_counts": {
+        "numeric": 50,
+        "record_compile_error": 974
+      },
+      "solver_valid": 50,
+      "solver_validity": 0.048828125,
+      "stage": "DEVELOPMENT_ONLY",
+      "status": "INDEPENDENT_ROUTE_REPLAY_COMPLETE",
+      "study": "R82 budgeted order-invariant typed-record H1 screen",
+      "tokenization_seconds": 1.1042159680218901
+    }
+  },
+  "reason": "A frozen conjunctive per-B-seed validity criterion has failed; no additional seed can reverse the observed failed seed.",
+  "stage": "DEVELOPMENT_ONLY",
+  "status": "FAIL_ADEQUACY",
+  "study": "R82 budgeted order-invariant typed-record H1 screen",
+  "verification_sha256": {
+    "A_direct_101": "8bd973df3fe22c6f6c43c052c97990b0e49d440d3977e6ee1fb7053a73983aaa",
+    "B_typed_ir_101": "b438bf1e320c8011bd2ac824bd0d1d7da638a5f9ee95b51b0670721e3ce112fc"
+  }
+}
