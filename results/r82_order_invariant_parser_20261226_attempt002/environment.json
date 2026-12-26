@@ -1,0 +1,8 @@
+{
+  "source_commit": "da2ff908f713a133105dbc78488b2e070b5431cc",
+  "worktree_clean_during_run": true,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "logical_cpus": 5,
+  "dependencies": "Python standard library plus repository parser/compiler; no model or external data"
+}

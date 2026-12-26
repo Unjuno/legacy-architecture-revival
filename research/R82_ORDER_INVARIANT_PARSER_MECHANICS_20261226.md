@@ -24,4 +24,4 @@ From repository root:
 python experiments/r82_typed_ir/verify_order_invariant_mechanics.py
 ```
 
-The output, environment, source hashes, and command are archived in [attempt001](../results/r82_order_invariant_parser_20261226_attempt001/README.md). Overall research objective remains **ACTIVE / NOT COMPLETE**.
+The initial exploratory run is archived in [attempt001](../results/r82_order_invariant_parser_20261226_attempt001/README.md); a clean-tree replay at commit `da2ff90` is archived in [attempt002](../results/r82_order_invariant_parser_20261226_attempt002/README.md). Overall research objective remains **ACTIVE / NOT COMPLETE**.
