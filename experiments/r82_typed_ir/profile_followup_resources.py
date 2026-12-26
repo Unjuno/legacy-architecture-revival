@@ -22,7 +22,6 @@ from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 WEIGHT_SHA256 = "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749"
 FIT_ROWS = 2481
 BATCH_SIZE = 4
-EPOCHS = 5
 METHOD_SEEDS = 6
 DEV_QE = 1024
 CPU_CAP_SECONDS = 32000
@@ -35,6 +34,7 @@ def sha(path: Path) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model-dir", type=Path, required=True)
+    ap.add_argument("--epochs", type=int, choices=(2, 5), default=5)
     args = ap.parse_args()
     weights = args.model_dir / "model.safetensors"
     if sha(weights) != WEIGHT_SHA256:
@@ -82,7 +82,7 @@ def main() -> None:
             inference_cpu.append(time.process_time() - start_cpu)
             inference_wall.append(time.perf_counter() - start_wall)
 
-    fit_steps = (FIT_ROWS + BATCH_SIZE - 1) // BATCH_SIZE * EPOCHS
+    fit_steps = (FIT_ROWS + BATCH_SIZE - 1) // BATCH_SIZE * args.epochs
     step_cpu = train_cpu / train_steps
     query_cpu = sum(inference_cpu) / len(inference_cpu)
     model_bytes = sum(p.numel() * p.element_size() for p in model.parameters())
@@ -106,7 +106,8 @@ def main() -> None:
                     "profile_source_tokens": int(encoded["input_ids"].shape[1]),
                     "profile_target_tokens": int(labels.shape[1]),
                     "profile_query_count": len(prompts), "model_parameter_bytes": model_bytes,
-                    "process_peak_rss_kib": load_cpu_rss_kib, "fit_steps_per_route": fit_steps},
+                    "process_peak_rss_kib": load_cpu_rss_kib, "fit_steps_per_route": fit_steps,
+                    "epochs": args.epochs},
         "projection": {"paired_route_seed_runs": METHOD_SEEDS, "development_qes_per_route": DEV_QE,
                        "unmargined_process_cpu_seconds": raw_projection,
                        "predeclared_margin_multiplier": 1.15,
