@@ -114,18 +114,19 @@ def train_predict(data,seed,epochs=30):
 def evaluate(data,epochs=30):
     cats=catalog(); out={'catalog_size':len(cats),'epochs':epochs,'seeds':{},'test_n':len(data['splits']['test'])}
     test=data['splits']['test']
-    base=[]
+    base=[]; enum_start=time.perf_counter()
     for r in test:
         d,n=candidate(r,cats); gold=(tuple(r['target']['transitions']),r['target']['accept_mask'])
-        base.append({'candidate_count':n,'valid':d is not None,'equiv':d is not None and equivalent(d,gold),'exact':d==gold})
-    out['enumeration']={'equivalent':sum(x['equiv'] for x in base),'exact':sum(x['exact'] for x in base),'valid':sum(x['valid'] for x in base),'candidate_count_median':sorted(x['candidate_count'] for x in base)[len(base)//2]}
+        base.append({'id':r['structure_id'],'candidate_count':n,'valid':d is not None,'equiv':d is not None and equivalent(d,gold),'exact':d==gold,'predicted':None if d is None else {'transitions':d[0],'accept_mask':d[1]}})
+    enum_s=time.perf_counter()-enum_start
+    out['enumeration']={'equivalent':sum(x['equiv'] for x in base),'exact':sum(x['exact'] for x in base),'valid':sum(x['valid'] for x in base),'candidate_count_median':sorted(x['candidate_count'] for x in base)[len(base)//2],'scan_wall_s':enum_s,'rows':base}
     for seed in (11,22,33):
         pred,fit_s,infer_s=train_predict(data,seed,epochs)
         v=e=eq=obsfit=0; rows=[]
         for r,p in zip(test,pred):
             gold=(tuple(r['target']['transitions']),r['target']['accept_mask']); ok=is_minimal(p[0],p[1]) and canonical(p[0])==p[0]
             v+=ok;e+=p==gold;eq+=equivalent(p,gold);obsfit+=all(run_dfa(*p,WORDS[i])==y for i,y in r['observations'])
-            rows.append({'id':r['structure_id'],'valid':ok,'exact':p==gold,'equivalent':equivalent(p,gold),'obs_fit':all(run_dfa(*p,WORDS[i])==y for i,y in r['observations'])})
+            rows.append({'id':r['structure_id'],'valid':ok,'exact':p==gold,'equivalent':equivalent(p,gold),'obs_fit':all(run_dfa(*p,WORDS[i])==y for i,y in r['observations']),'predicted':{'transitions':p[0],'accept_mask':p[1]}})
         out['seeds'][str(seed)]={'valid':v,'exact':e,'equivalent':eq,'observed_fit':obsfit,'fit_wall_s':fit_s,'infer_wall_s':infer_s,'rows':rows}
     return out
 
