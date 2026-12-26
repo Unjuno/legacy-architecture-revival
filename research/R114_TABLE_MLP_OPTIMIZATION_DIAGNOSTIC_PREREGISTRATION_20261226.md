@@ -33,4 +33,3 @@ python experiments/faustus_minimal/dfa_reconstruction/r114_table_mlp_optimizatio
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 R114_REGISTERED_COMMIT=<commit> python experiments/faustus_minimal/dfa_reconstruction/r114_table_mlp_optimization_diagnostic.py run-dev --data results/r114_table_mlp_optimization_20261226_attempt001/train_dev.json --out-dir results/r114_table_mlp_optimization_20261226_attempt001/run001
 python scripts/verify_r114_table_mlp_optimization.py --data results/r114_table_mlp_optimization_20261226_attempt001/train_dev.json --results results/r114_table_mlp_optimization_20261226_attempt001/run001/dev_results.json --predictions results/r114_table_mlp_optimization_20261226_attempt001/run001/predictions.npz --out results/r114_table_mlp_optimization_20261226_attempt001/run001/independent_audit.json
 ```
-

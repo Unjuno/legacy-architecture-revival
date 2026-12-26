@@ -66,6 +66,10 @@ def main():
         observed={'B80':{'train':bmtr,'dev':bmdv},'T80':{'train':m80tr,'dev':m80dv},'T320':{'train':m32tr,'dev':m32dv},
           'T320_minus_T80':{'train_mean':float(dtr.mean()),'train_ci95':ci(dtr),'dev_mean':float(ddv.mean()),'dev_ci95':ci(ddv)}}
         expected_seed=res['per_seed'][key]
+        for arm,meta in expected_seed['models'].items():
+            model_path=Path(meta['path'])
+            if not model_path.is_absolute(): model_path=ROOT/model_path
+            assert model_path.is_file() and sha(model_path)==meta['sha256'] and model_path.stat().st_size==meta['bytes']
         for arm in ('B80','T80','T320'):
             for split in ('train','dev'):
                 for met,val in observed[arm][split].items():
