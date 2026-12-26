@@ -1,0 +1,135 @@
+{
+  "all_gold_oracle_exact": true,
+  "confirmation_scored": false,
+  "per_seed": [
+    {
+      "all_program_exact_match_rate": 0.0,
+      "answerable_qe": 60,
+      "gold_undefined_exact": true,
+      "method": "A_random_t5",
+      "numeric_accuracy": 0.0,
+      "oracle_numeric_accuracy": 1.0,
+      "premise_program_exact_match_rate": 0.0,
+      "qe_program_exact_match_rate": 0.0,
+      "rmse_numeric_valid": null,
+      "seed": 17,
+      "solver_status_counts": {
+        "solver_error:UnmatchedCharacter": 62
+      },
+      "solver_valid_count": 0,
+      "solver_valid_rate": 0.0,
+      "undefined_correct": 0,
+      "undefined_qe": 2
+    },
+    {
+      "all_program_exact_match_rate": 0.0,
+      "answerable_qe": 60,
+      "gold_undefined_exact": true,
+      "method": "A_random_t5",
+      "numeric_accuracy": 0.0,
+      "oracle_numeric_accuracy": 1.0,
+      "premise_program_exact_match_rate": 0.0,
+      "qe_program_exact_match_rate": 0.0,
+      "rmse_numeric_valid": null,
+      "seed": 23,
+      "solver_status_counts": {
+        "solver_error:ParseError": 44,
+        "solver_error:UnmatchedCharacter": 18
+      },
+      "solver_valid_count": 0,
+      "solver_valid_rate": 0.0,
+      "undefined_correct": 0,
+      "undefined_qe": 2
+    },
+    {
+      "all_program_exact_match_rate": 0.0,
+      "answerable_qe": 60,
+      "gold_undefined_exact": true,
+      "method": "A_random_t5",
+      "numeric_accuracy": 0.0,
+      "oracle_numeric_accuracy": 1.0,
+      "premise_program_exact_match_rate": 0.0,
+      "qe_program_exact_match_rate": 0.0,
+      "rmse_numeric_valid": null,
+      "seed": 41,
+      "solver_status_counts": {
+        "solver_error:ParseError": 38,
+        "solver_error:UnmatchedCharacter": 24
+      },
+      "solver_valid_count": 0,
+      "solver_valid_rate": 0.0,
+      "undefined_correct": 0,
+      "undefined_qe": 2
+    },
+    {
+      "all_program_exact_match_rate": 0.0,
+      "answerable_qe": 60,
+      "gold_undefined_exact": true,
+      "method": "B_pretrained_flan_t5",
+      "numeric_accuracy": 0.0,
+      "oracle_numeric_accuracy": 1.0,
+      "premise_program_exact_match_rate": 0.0,
+      "qe_program_exact_match_rate": 0.0,
+      "rmse_numeric_valid": null,
+      "seed": 17,
+      "solver_status_counts": {
+        "solver_error:ParseError": 44,
+        "solver_error:UnmatchedCharacter": 18
+      },
+      "solver_valid_count": 0,
+      "solver_valid_rate": 0.0,
+      "undefined_correct": 0,
+      "undefined_qe": 2
+    },
+    {
+      "all_program_exact_match_rate": 0.0,
+      "answerable_qe": 60,
+      "gold_undefined_exact": true,
+      "method": "B_pretrained_flan_t5",
+      "numeric_accuracy": 0.0,
+      "oracle_numeric_accuracy": 1.0,
+      "premise_program_exact_match_rate": 0.0,
+      "qe_program_exact_match_rate": 0.0,
+      "rmse_numeric_valid": null,
+      "seed": 23,
+      "solver_status_counts": {
+        "solver_error:ParseError": 44,
+        "solver_error:UnmatchedCharacter": 18
+      },
+      "solver_valid_count": 0,
+      "solver_valid_rate": 0.0,
+      "undefined_correct": 0,
+      "undefined_qe": 2
+    },
+    {
+      "all_program_exact_match_rate": 0.0,
+      "answerable_qe": 60,
+      "gold_undefined_exact": true,
+      "method": "B_pretrained_flan_t5",
+      "numeric_accuracy": 0.0,
+      "oracle_numeric_accuracy": 1.0,
+      "premise_program_exact_match_rate": 0.0,
+      "qe_program_exact_match_rate": 0.0,
+      "rmse_numeric_valid": null,
+      "seed": 41,
+      "solver_status_counts": {
+        "solver_error:ParseError": 20,
+        "solver_error:UnmatchedCharacter": 42
+      },
+      "solver_valid_count": 0,
+      "solver_valid_rate": 0.0,
+      "undefined_correct": 0,
+      "undefined_qe": 2
+    }
+  ],
+  "prediction_rows": 1122,
+  "prediction_sha256": "38f2d0dbf6fb33ad8b5a6e2caafb64daf2c886909bf6a18fb7216e31d159c89d",
+  "problog_solver_calls": 744,
+  "python": "3.12.14",
+  "qes_per_seed": 62,
+  "saved_verification_sha256": "5c67af493f0a9a88f0c1bf4709ecdc3ab312f10ac7e5976b52457d91f06aef7f",
+  "scope": "replay of archived development targets/predictions; not training, not original source-data regeneration, not confirmation",
+  "seed_method_pairs": 6,
+  "status": "PASS_SAVED_TARGET_PROBLOG_REPLAY_MATCH",
+  "target_records": 187
+}
