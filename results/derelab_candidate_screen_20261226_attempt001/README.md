@@ -2,9 +2,11 @@
 
 **Disposition:** `PASS_DISCRIMINATING_FIXTURE; CONDITIONAL_METHOD_LEAD; SEMANTIC VALIDITY UNRESOLVED`.
 
+**Execution date:** 2026-12-26.
+
 ## Question and protocol
 
-The source-only candidate screen and fixed four-node check are specified in [research screen](../../research/DERELAB_CANDIDATE_SCREEN_20261210.md) and [preregistration](../../research/DERELAB_PMPM_SPEC_CODE_PROBE_PREREGISTRATION_20261210.md). The fixture tests one branch difference between DeReLab Algorithm 1 and its pinned resolver. It does not test the formal correctness of PMPM or establish H1/H2/H3.
+The source-only candidate screen and fixed four-node check are specified in [research screen](../../research/DERELAB_CANDIDATE_SCREEN_20261226.md) and [preregistration](../../research/DERELAB_PMPM_SPEC_CODE_PROBE_PREREGISTRATION_20261226.md). The fixture tests one branch difference between DeReLab Algorithm 1 and its pinned resolver. It does not test the formal correctness of PMPM or establish H1/H2/H3.
 
 ## Result
 
@@ -18,7 +20,7 @@ The raw machine-readable output is [pmpm_fixture.json](pmpm_fixture.json). This 
 - Code: `Jayanta47/DeReLab`, commit `21d8e471005354859a4ff0947123a3a1d412b69e`.
 - File: `path_relation_module/pmpm_algo.py`; GitHub blob SHA-1 `2484480355666a185e5057f9569606fa45922fb5`; downloaded source SHA-256 `43aa759695cea36d477b1e1199796c2da4c82f98ba00a2001a14ef74b2a7755c`.
 - Environment: Python 3.12.14. No package was installed. A minimal in-memory graph and `topological_sort` adapter provided only the methods needed by the pinned function for this fixture; this is not a full NetworkX integration test.
-- Command: `python experiments/derelab_semantics/compare_paper_and_pinned_resolver.py --source /tmp/derelab_pmpm_algo.py --output results/derelab_candidate_screen_20261210_attempt001/pmpm_fixture.json`.
+- Command: `python experiments/derelab_semantics/compare_paper_and_pinned_resolver.py --source /tmp/derelab_pmpm_algo.py --output results/derelab_candidate_screen_20261226_attempt001/pmpm_fixture.json`.
 - The source can be fetched from `https://raw.githubusercontent.com/Jayanta47/DeReLab/21d8e471005354859a4ff0947123a3a1d412b69e/path_relation_module/pmpm_algo.py`; the runner rejects a different SHA-256.
 
 ## Candidate findings
