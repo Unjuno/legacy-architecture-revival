@@ -1,0 +1,4 @@
+Independent verifier command:
+python scripts/verify_r113_function_table_prior.py --data results/r113_function_table_prior_20261226_attempt001/fit001/run001/train_dev.json --dev-results results/r113_function_table_prior_20261226_attempt001/fit001/run001/dev_results.json --out results/r113_function_table_prior_20261226_attempt001/fit001/run001/independent_audit.json
+
+Outcome: verifier exited nonzero before writing independent_audit.json. It indexed the 4,096-row train-table slice with global catalog IDs instead of local training-row offsets while independently recomputing KNN probabilities (IndexError at catalog index 11,727 for axis length 4,096). This was an independent-verifier bug; it did not alter task data, trained models, candidate predictions, or metrics. The verifier was corrected to use the local neighbor row indices and will be rerun. No test gate was created.

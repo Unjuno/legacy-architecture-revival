@@ -1,0 +1,4 @@
+Command:
+python experiments/faustus_minimal/dfa_reconstruction/r113_function_table_prior.py run-dev --data results/r113_function_table_prior_20261226_attempt001/fit001/train_dev.json --out-dir results/r113_function_table_prior_20261226_attempt001/fit001
+
+Outcome: second runner refusal because the operator-created fit001 directory also existed. The runner correctly refused to reuse it. No fit or result file was written. The final invocation uses a new child path run001; after scoring, the unchanged task-data copy is placed next to dev_results so the registered test scorer can find it.

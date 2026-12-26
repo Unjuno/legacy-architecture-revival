@@ -4,6 +4,7 @@
 
 - [HDC/R80 archive audit, attempt002](hdc_r80_seed_ledger_reaudit_20261226_attempt002/README.md): byte-identical cross-audit and 17 manifest entries pass; no model re-fit or direct R0/FewRel replay.
 
+- [R113 finite function-table transfer screen, attempt001](r113_function_table_prior_20261226_attempt001/README.md): three-seed development screen and independent audit pass; T beats direct structure B on finite bit accuracy, but mean T=70.77% misses the frozen 90% gate, C-T vs equal-data KNN is uncertain, and test rows were not generated. **Development only; no H1 confirmation, no H3, no generative model.**
 - [R109 direct DFA structure pilot, attempt001](r109_dfa_direct_structure_20261226_attempt001/README.md): independent audit passed; direct structure MLP fails pilot validity/equivalence gates against candidate elimination. Bounded synthetic result only.
 
 - [R82 budgeted typed-record development, attempt001](r82_budgeted_development_20261226_attempt001/README.md): exact synthetic data audit passed; B typed-record route failed the 95% full-network validity gate (4.88%) and numeric accuracy (0.49%) on paired seed101. Later seeds stopped; H1 confirmation not run.
