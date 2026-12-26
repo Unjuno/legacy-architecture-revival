@@ -1,0 +1,47 @@
+{
+  "decision": "PASS_DISCRIMINATING_FIXTURE",
+  "fixture": {
+    "edges": [
+      [
+        "x",
+        "b",
+        "+"
+      ],
+      [
+        "b",
+        "p",
+        "+"
+      ],
+      [
+        "x",
+        "p",
+        "-"
+      ],
+      [
+        "p",
+        "y",
+        "+"
+      ]
+    ],
+    "nodes": [
+      "x",
+      "b",
+      "p",
+      "y"
+    ],
+    "query": [
+      "x",
+      "y"
+    ]
+  },
+  "paper_algorithm_1_result": "Skeptical/Unknown",
+  "paper_states_by_node": {
+    "b": true,
+    "p": false,
+    "x": true,
+    "y": "Skeptical/Unknown"
+  },
+  "pinned_source_sha256": "43aa759695cea36d477b1e1199796c2da4c82f98ba00a2001a14ef74b2a7755c",
+  "scope": "single data-free source/specification fixture; not a formal-semantic or performance result",
+  "upstream_result": "False"
+}
