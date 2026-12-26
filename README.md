@@ -787,3 +787,5 @@ R119 attempt001 generated the fresh task set but failed during post-run aggregat
 
 
 **R119 active query acquisition:** at equal query budgets, a classical balanced-split policy reached 99.2% exact DFA recovery at 24 memberships vs 46.0% for random queries on synthetic tasks. Independent route audit passed; active query selection costs more CPU, blocks came from one sample, and no confirmation split was generated. See [R119 result](results/r119_adaptive_membership_acquisition_20261226_attempt002/README.md). Overall goal remains active.
+
+R120 is preregistered as an independent-block replication of R119's active membership acquisition result; no R120 data have been generated yet. See [R120 protocol](research/R120_ADAPTIVE_DFA_MEMBERSHIP_REPLICATION_PREREGISTRATION_20261226.md).
