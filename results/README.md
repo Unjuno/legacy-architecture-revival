@@ -1,3 +1,5 @@
+- [R75 v8 r10 current pre-data gate, attempt001](r75_v8r10_review_gate_20261226_attempt001/README.md): order-metadata inconsistency removed; independent semantic/trigger/overlap review still missing; no data generated.
+
 - [R80 saved-target replay, attempt003](r80_saved_target_replay_20261226_attempt003/README.md): 744 ProbLog 2.3.0 calls reproduce the saved six-seed development ledger; source-data regeneration and confirmation remain NOT_RUN.
 
 - [HDC/R80 archive audit, attempt002](hdc_r80_seed_ledger_reaudit_20261226_attempt002/README.md): byte-identical cross-audit and 17 manifest entries pass; no model re-fit or direct R0/FewRel replay.
