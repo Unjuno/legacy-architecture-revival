@@ -4,6 +4,7 @@
 
 - [HDC/R80 archive audit, attempt002](hdc_r80_seed_ledger_reaudit_20261226_attempt002/README.md): byte-identical cross-audit and 17 manifest entries pass; no model re-fit or direct R0/FewRel replay.
 
+- [R115 table-MLP regularization diagnostic, attempt001](r115_table_mlp_regularization_20261226_attempt001/README.md): stronger alpha improves dev +2.04–2.39 pp but costs 2.51–2.58 pp training fit, beyond the preregistered 1 pp allowance. **UNCERTAIN; independent audit passes; no test rows.**
 - [R114 table-MLP optimization diagnostic, attempt001](r114_table_mlp_optimization_20261226_attempt001/README.md): fresh-split paired three-seed screen; T320 improves train +2.28–2.38 pp but reduces dev −3.48–3.81 pp versus T80. **UNCERTAIN under preregistered criteria; independent audit passes; no test rows.**
 - [R113 finite function-table transfer screen, attempt001](r113_function_table_prior_20261226_attempt001/README.md): three-seed development screen and independent audit pass; T beats direct structure B on finite bit accuracy, but mean T=70.77% misses the frozen 90% gate, C-T vs equal-data KNN is uncertain, and test rows were not generated. **Development only; no H1 confirmation, no H3, no generative model.**
 - [R109 direct DFA structure pilot, attempt001](r109_dfa_direct_structure_20261226_attempt001/README.md): independent audit passed; direct structure MLP fails pilot validity/equivalence gates against candidate elimination. Bounded synthetic result only.

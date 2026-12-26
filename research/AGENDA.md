@@ -1214,7 +1214,7 @@ R111's fresh random split leaves topology families represented in every partitio
 
 ## R115 table-MLP regularization diagnostic (2026-12-26)
 
-R115 preregisters one fresh-split intervention following R114's train-up/dev-down pattern: change only the MLP L2 alpha from 1e-4 to 1e-2 for the 511-output table predictor, with three paired seeds, per-seed bootstrap intervals and an independent verifier. The R114 development data are excluded. This is a bounded optimization diagnostic, not an architecture or historical-cause test. No task rows have been generated. See [protocol](R115_TABLE_MLP_REGULARIZATION_PREREGISTRATION_20261226.md).
+R115 completes the fresh-split, one-factor alpha comparison. High alpha improves dev bit accuracy by +2.04 to +2.39 pp in all seeds, but reduces train accuracy by 2.51 to 2.58 pp, outside the preregistered 1 pp tolerance. Disposition is `UNCERTAIN`; independent audit passes and test rows were not generated. This does not validate a general regularization benefit. See [result](../results/r115_table_mlp_regularization_20261226_attempt001/README.md), [protocol](R115_TABLE_MLP_REGULARIZATION_PREREGISTRATION_20261226.md), and [verifier](../scripts/verify_r115_table_mlp_regularization.py).
 
 ## R114 table-MLP optimization diagnostic (2026-12-26)
 
