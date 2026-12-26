@@ -1,0 +1,1 @@
+{"scope": "hand-authored finite logic only; no benchmark data or model", "set_valued_accuracy": 1.0, "single_target_row_accuracy": 0.5, "single_target_uniform_chance": 0.25, "status": "PASS_FINITE_PROTOCOL_COUNTEREXAMPLES", "test_only_target_pairs": [["x", "z1"], ["x", "z2"]], "train_relation_pair_support": 1, "two_answer_set_uniform_chance": 0.5}
