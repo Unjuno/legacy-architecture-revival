@@ -425,3 +425,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 - [R118 fresh DFA MLP-versus-kNN transfer comparison, attempt001](r118_dfa_classical_knn_transfer_20261226_attempt001/README.md): high-diversity MLP exceeds kNN table accuracy by ~2.9 pp but shows no reliable exact-language gain; registered primary result **UNCERTAIN**. Independent audit (including model replay) passes; no test data. MLP route is faster than kNN but slower than classical A.
 
 - [R118 post-hoc candidate ambiguity diagnostic](../research/R118_CANDIDATE_AMBIGUITY_POSTHOC_DIAGNOSTIC_20261226.md): 162/512 dev tasks have a unique consistent DFA; exact recovery on remaining cases is near the conditional uniform-candidate reference. Descriptive only; no test data and no tuning.
+
+- [R118 post-hoc candidate ambiguity diagnostic](../research/R118_CANDIDATE_AMBIGUITY_POSTHOC_DIAGNOSTIC_20261226.md): 162/512 dev tasks have a unique consistent DFA; exact recovery on remaining cases is near the conditional uniform-candidate reference. Descriptive only; no test data and no tuning.
