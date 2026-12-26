@@ -6,9 +6,9 @@ The design fixes nine fit networks (`8200–8208`, 200 QEs each), sixteen develo
 
 ## Source freeze and execution order
 
-The preregistered design is in `research/R82_ORDER_INVARIANT_H1_BUDGETED_PREREGISTRATION_20261226.md`. Keep this order:
+The preregistered design is in `research/R82_ORDER_INVARIANT_H1_BUDGETED_PREREGISTRATION_20261226.md`, with [amendment 001](../../research/R82_ORDER_INVARIANT_H1_BUDGETED_AMENDMENT_001_20261226.md) fixing fresh aliases and templates. Keep this order:
 
-1. Run `verify_mechanics.py` in the pinned environment. It checks 32 pair-order permutations and rejects eight malformed records without task data.
+1. Run `tokenizer_preflight.py` with the pinned local tokenizer and `verify_mechanics.py` in the pinned environment. It checks 32 pair-order permutations and rejects eight malformed records without task data.
 2. Run the exact data-free resource profile against the committed source and pinned local model. Do not generate data unless the 15%-margin projection is at most 32,000 process CPU-seconds.
 3. Run the builder against that exact clean registered commit. It supports only the fit and development splits.
 4. Run `audit_data.py` with the pinned tokenizer. The auditor independently validates split sizes, syntax, token round trips and every development ProbLog oracle before any model fit.

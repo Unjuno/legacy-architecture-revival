@@ -11,42 +11,41 @@ from transformers import AutoTokenizer
 FIT_SEEDS = set(range(8200, 8209))
 DEV_SEEDS = set(range(9300, 9316))
 ALIAS_BANK = (
-    ("granite", "marble", "quartz", "shale", "basalt", "gypsum", "mica", "slate"),
-    ("falcon", "raven", "sparrow", "robin", "heron", "badger", "otter", "rabbit"),
-    ("valve", "lever", "pulley", "piston", "gasket", "hinge", "socket", "spring"),
-    ("orchid", "tulip", "daisy", "violet", "poppy", "clover", "iris", "peony"),
+    ("cobalt", "amber", "ivory", "scarlet", "indigo", "silver", "bronze", "crimson"),
+    ("puffin", "gecko", "lemur", "walrus", "lynx", "marmot", "stoat", "ibis"),
+    ("spatula", "colander", "teapot", "skillet", "napkin", "saucer", "ladle", "whisk"),
+    ("breeze", "drizzle", "hailstone", "monsoon", "frost", "sunshine", "rainbow", "tempest"),
 )
 KNOWN_ALIASES = {a for row in ALIAS_BANK for a in row[:4]}
 DEV_ALIASES = {a for row in ALIAS_BANK for a in row[4:]}
 FIT_CPT_TEMPLATES = (
-    "The true probability for {child} is {p} when {conditions}.",
-    "When {conditions}, {child} is true with probability {p}.",
-    "For {child} under {conditions}, the probability of true is {p}.",
-    "Assign {child} probability {p} of being true if {conditions}.",
-    "If {conditions}, the chance of {child} being true equals {p}.",
-    "With {conditions}, true({child}) has probability {p}.",
-    "Observed state {conditions} gives {child} a true likelihood of {p}.",
-    "Set the likelihood for {child}=true to {p} given {conditions}.",
+    "Assign the chance {child} = true as {p} if {conditions}.",
+    "For the parent setting {conditions}, {child} is true with likelihood {p}.",
+    "The CPT entry for true {child} under {conditions} is {p}.",
+    "Given {conditions}, set the probability of {child} being true to {p}.",
+    "With parents {conditions}, P({child}=true) equals {p}.",
+    "The true outcome of {child} has weight {p} under {conditions}.",
+    "Use {p} for the true state of {child} when {conditions}.",
+    "Parent values {conditions} imply a true probability {p} for {child}.",
 )
 DEV_CPT_TEMPLATES = (
-    "For {conditions}, assess the probability that {child} is true: {p}.",
-    "The chance assigned to true {child}, given {conditions}, equals {p}.",
+    "For parent values {conditions}, the true probability of {child} is {p}.",
+    "Under {conditions}, assign {child} a likelihood of {p} for its true state.",
 )
 FIT_Q_TEMPLATES = (
-    "{evidence} Give P({query}=true).",
-    "{evidence} Is {query} true, and with what probability?",
-    "Compute the chance that {query} is true after {evidence}.",
-    "Find the posterior probability of true {query} from {evidence}.",
-    "{evidence} What posterior probability should be assigned to {query}=true?",
-    "Using {evidence}, estimate P({query}=true).",
-    "Report how likely {query} is true given {evidence}.",
-    "Calculate the probability of true {query} conditional on {evidence}.",
+    "From {evidence}, estimate the posterior that {query} is true.",
+    "After observing {evidence}, return the probability of true {query}.",
+    "Compute Pr({query}=true | {evidence}).",
+    "Observations {evidence}; how likely is {query} true?",
+    "What is P({query}=true) conditioned on {evidence}?",
+    "Determine the posterior for true {query} using {evidence}.",
+    "Estimate the chance that {query} is true given observations {evidence}.",
+    "Find the conditional probability of {query} being true given {evidence}.",
 )
 DEV_Q_TEMPLATES = (
-    "Condition on {evidence}; return P({query}=true).",
-    "What is the true-state posterior of {query} with observations {evidence}?",
+    "Using observations {evidence}, provide P({query}=true).",
+    "Given evidence values {evidence}, report whether and how likely {query} is true.",
 )
-
 def read_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text().splitlines() if line]
 

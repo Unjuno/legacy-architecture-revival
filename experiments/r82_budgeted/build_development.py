@@ -20,48 +20,39 @@ FIT_QES_PER_NETWORK = 200
 DEV_QES_PER_NETWORK = 64
 PROBABILITIES = (0.10, 0.20, 0.30, 0.40, 0.60, 0.70, 0.80, 0.90)
 ALIAS_BANK = (
-    ("granite", "marble", "quartz", "shale", "basalt", "gypsum", "mica", "slate"),
-    ("falcon", "raven", "sparrow", "robin", "heron", "badger", "otter", "rabbit"),
-    ("valve", "lever", "pulley", "piston", "gasket", "hinge", "socket", "spring"),
-    ("orchid", "tulip", "daisy", "violet", "poppy", "clover", "iris", "peony"),
+    ("cobalt", "amber", "ivory", "scarlet", "indigo", "silver", "bronze", "crimson"),
+    ("puffin", "gecko", "lemur", "walrus", "lynx", "marmot", "stoat", "ibis"),
+    ("spatula", "colander", "teapot", "skillet", "napkin", "saucer", "ladle", "whisk"),
+    ("breeze", "drizzle", "hailstone", "monsoon", "frost", "sunshine", "rainbow", "tempest"),
 )
 FIT_CPT_TEMPLATES = (
-    "The true probability for {child} is {p} when {conditions}.",
-    "When {conditions}, {child} is true with probability {p}.",
-    "For {child} under {conditions}, the probability of true is {p}.",
-    "Assign {child} probability {p} of being true if {conditions}.",
-    "If {conditions}, the chance of {child} being true equals {p}.",
-    "With {conditions}, true({child}) has probability {p}.",
-    "Observed state {conditions} gives {child} a true likelihood of {p}.",
-    "Set the likelihood for {child}=true to {p} given {conditions}.",
-)
-FIT_Q_TEMPLATES = (
-    "{evidence} Give P({query}=true).",
-    "{evidence} Is {query} true, and with what probability?",
-    "Compute the chance that {query} is true after {evidence}.",
-    "Find the posterior probability of true {query} from {evidence}.",
-    "{evidence} What posterior probability should be assigned to {query}=true?",
-    "Using {evidence}, estimate P({query}=true).",
-    "Report how likely {query} is true given {evidence}.",
-    "Calculate the probability of true {query} conditional on {evidence}.",
+    "Assign the chance {child} = true as {p} if {conditions}.",
+    "For the parent setting {conditions}, {child} is true with likelihood {p}.",
+    "The CPT entry for true {child} under {conditions} is {p}.",
+    "Given {conditions}, set the probability of {child} being true to {p}.",
+    "With parents {conditions}, P({child}=true) equals {p}.",
+    "The true outcome of {child} has weight {p} under {conditions}.",
+    "Use {p} for the true state of {child} when {conditions}.",
+    "Parent values {conditions} imply a true probability {p} for {child}.",
 )
 DEV_CPT_TEMPLATES = (
-    "For {conditions}, assess the probability that {child} is true: {p}.",
-    "The chance assigned to true {child}, given {conditions}, equals {p}.",
+    "For parent values {conditions}, the true probability of {child} is {p}.",
+    "Under {conditions}, assign {child} a likelihood of {p} for its true state.",
+)
+FIT_Q_TEMPLATES = (
+    "From {evidence}, estimate the posterior that {query} is true.",
+    "After observing {evidence}, return the probability of true {query}.",
+    "Compute Pr({query}=true | {evidence}).",
+    "Observations {evidence}; how likely is {query} true?",
+    "What is P({query}=true) conditioned on {evidence}?",
+    "Determine the posterior for true {query} using {evidence}.",
+    "Estimate the chance that {query} is true given observations {evidence}.",
+    "Find the conditional probability of {query} being true given {evidence}.",
 )
 DEV_Q_TEMPLATES = (
-    "Condition on {evidence}; return P({query}=true).",
-    "What is the true-state posterior of {query} with observations {evidence}?",
+    "Using observations {evidence}, provide P({query}=true).",
+    "Given evidence values {evidence}, report whether and how likely {query} is true.",
 )
-CONF_CPT_TEMPLATES = (
-    "Under assignment {conditions}, true {child} receives probability {p}.",
-    "Determine the true likelihood of {child} for state {conditions}; value {p}.",
-)
-CONF_Q_TEMPLATES = (
-    "Evaluate the posterior that {query} is true after {evidence}.",
-    "Given observations {evidence}, quantify the probability of true {query}.",
-)
-
 def sha(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
 
@@ -286,11 +277,13 @@ def main() -> None:
         "r81_common_sha256": file_sha(Path(__file__).resolve().parents[1] / "r81_typed_ir" / "common.py"),
         "record_parser_sha256": file_sha(Path(__file__).with_name("record_order_invariant.py")),
         "target_serializer_sha256": file_sha(Path(__file__).with_name("serialize_record.py")),
+        "tokenizer_preflight_sha256": file_sha(Path(__file__).with_name("tokenizer_preflight.py")),
         "runner_sha256": file_sha(Path(__file__).with_name("run_route.py")),
         "independent_verifier_sha256": file_sha(Path(__file__).with_name("verify_route.py")),
         "data_auditor_sha256": file_sha(Path(__file__).with_name("audit_data.py")),
         "development_finalizer_sha256": file_sha(Path(__file__).with_name("finalize_development.py")),
         "protocol_sha256": file_sha(ROOT / "research" / "R82_ORDER_INVARIANT_H1_BUDGETED_PREREGISTRATION_20261226.md"),
+        "protocol_amendment_001_sha256": file_sha(ROOT / "research" / "R82_ORDER_INVARIANT_H1_BUDGETED_AMENDMENT_001_20261226.md"),
         "requirements_sha256": file_sha(Path(__file__).with_name("requirements-lock.txt")),
         "fit_network_seeds": list(FIT_NETWORK_SEEDS),
         "development_network_seeds": list(DEV_NETWORK_SEEDS),
