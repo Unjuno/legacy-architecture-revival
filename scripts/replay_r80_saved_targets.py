@@ -44,7 +44,7 @@ def main():
         method,seed=r['method'],r['seed']; assert method in METHODS and seed in SEEDS
         run_keys.add((method,seed)); k=(r['group'],r['subnetwork'],r['kind'],r['record_index'])
         target={'group':r['group'],'subnetwork':r['subnetwork'],'kind':r['kind'],'record_index':r['record_index'],'gold_target':r['gold_target']}
-        if r['kind']=='qe': target.update(answer_status=r['answer_status'],gold_answer=r['gold_answer'])
+        if r['kind']=='qe': target.update(answer_status=r['answer_status'],gold_answer=r.get('gold_answer'))
         if k in target_records: assert target_records[k]==target,('gold target mismatch',k)
         else: target_records[k]=target
         pk=(method,seed,k); assert pk not in predictions; predictions[pk]=r
