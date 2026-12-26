@@ -1,4 +1,6 @@
-# DeReLab PMPM paper/code probe preregistration — 2026-12-26
+# DeReLab PMPM paper/code probe protocol — 2026-12-26
+
+**Version-control note:** This protocol text was written in the worktree before the 2026-12-26 fixture calculation, but its first Git commit followed the result. It is therefore not a publicly preregistered experiment; report the observation as exploratory. The H/T/D/C/U criteria below preserve the conditions used before calculation.
 
 ## Scope
 
@@ -22,8 +24,8 @@ One data-free, hand-authored fixture tests the exact semantic branch difference 
 
 ## Execution and preservation
 
-The runner loads the exact pinned upstream source file and verifies its SHA-256 against the downloaded bytes. It provides the tiny graph/topological-sort interface needed by this fixture, avoiding a package installation. The separate paper-spec interpreter implements only the stated Algorithm 1 behavior for this graph. Raw output, source URL/ref/hash, interpreter/version, and command are saved in the attempt archive. No dataset payload or external model is accessed.
+The runner will load the exact pinned upstream source file and verify its SHA-256 against the downloaded bytes. It will provide the tiny graph/topological-sort interface needed by this fixture, avoiding a package installation. The separate paper-spec interpreter will implement only the stated Algorithm 1 behavior for this graph. Raw output, source URL/ref/hash, interpreter/version, and command will be saved in the attempt archive. No dataset payload or external model will be accessed.
 
 ## Decision rule
 
-The preregistered divergence was reproduced. The pinned source returned `False`; the paper pseudocode interpreter returned `Skeptical/Unknown`. This passes only the discriminating fixture. Park DeReLab as a conditional method lead until the paper-to-code and formal-oracle questions are resolved. Do not repair upstream code, claim a paper error, or proceed to benchmark generation on this finding alone. No rule or threshold changes were made.
+If the predicted divergence is reproduced, park DeReLab as a conditional method lead until the paper-to-code and formal-oracle questions are resolved. Do not repair upstream code, claim a paper error, or proceed to benchmark generation on this finding alone. If results do not match, inspect only this fixed fixture and preserve the mismatch; no rule or threshold changes are allowed in this attempt.

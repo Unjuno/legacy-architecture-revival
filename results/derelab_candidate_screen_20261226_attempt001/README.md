@@ -1,16 +1,16 @@
 # DeReLab candidate screen and PMPM paper/code fixture — attempt001
 
-**Disposition:** `PASS_DISCRIMINATING_FIXTURE; CONDITIONAL_METHOD_LEAD; SEMANTIC VALIDITY UNRESOLVED`.
+**Disposition:** `EXPLORATORY_PAPER_CODE_DIVERGENCE; CONDITIONAL_METHOD_LEAD; SEMANTIC VALIDITY UNRESOLVED`.
 
 **Execution date:** 2026-12-26.
 
 ## Question and protocol
 
-The source-only candidate screen and fixed four-node check are specified in [research screen](../../research/DERELAB_CANDIDATE_SCREEN_20261226.md) and [preregistration](../../research/DERELAB_PMPM_SPEC_CODE_PROBE_PREREGISTRATION_20261226.md). The fixture tests one branch difference between DeReLab Algorithm 1 and its pinned resolver. It does not test the formal correctness of PMPM or establish H1/H2/H3.
+The source-only candidate screen and fixed four-node check are specified in [research screen](../../research/DERELAB_CANDIDATE_SCREEN_20261226.md) and [protocol](../../research/DERELAB_PMPM_SPEC_CODE_PROBE_PROTOCOL_20261226.md). The protocol was written in the worktree before calculation but first committed afterward, so this result is exploratory rather than publicly preregistered. It tests one branch difference between DeReLab Algorithm 1 and its pinned resolver; it does not test the formal correctness of PMPM or establish H1/H2/H3.
 
 ## Result
 
-The exact pinned `pmpm_algo.py` source returned `False`. The separate literal reading of Algorithm 1 returned `Skeptical/Unknown` because the target has no predecessor whose state is True. The signed edges were `x→b +`, `b→p +`, `x→p −`, and `p→y +`. The direct negative edge makes `p` False; the pinned implementation propagates that state to `y` over the positive link. The preregistered result is `PASS_DISCRIMINATING_FIXTURE`.
+The exact pinned `pmpm_algo.py` source returned `False`. The separate literal reading of Algorithm 1 returned `Skeptical/Unknown` because the target has no predecessor whose state is True. The signed edges were `x→b +`, `b→p +`, `x→p −`, and `p→y +`. The direct negative edge makes `p` False; the pinned implementation propagates that state to `y` over the positive link. The observed result is `EXPLORATORY_PAPER_CODE_DIVERGENCE`.
 
 The raw machine-readable output is [pmpm_fixture.json](pmpm_fixture.json). This difference may be intentional: the paper's surrounding discussion describes blocked inheritance and default-chain propagation. The fixture shows that the prose and literal Algorithm 1 branch need reconciliation; it does not establish an implementation bug or paper error.
 
@@ -31,10 +31,10 @@ The official code repo has an explicit CC BY 4.0 license. This screen read the p
 
 ## H/T/D/C/U and next action
 
-- **H:** The pinned code and literal Algorithm 1 interpretation return different labels on the frozen graph. **Result: supported for this fixture only.**
+- **H:** The pinned code and literal Algorithm 1 interpretation return different labels on the fixed graph. **Observed: yes, for this fixture only; exploratory.**
 - **T:** One four-node signed DAG, one query, no data or models. **Completed.**
-- **D:** Pinned code `False` plus paper interpreter `Unknown` means `PASS_DISCRIMINATING_FIXTURE`. **Met.**
+- **D:** The planned discriminator was pinned code `False` plus paper interpreter `Unknown`. **Observed; not a public preregistered PASS.**
 - **C:** The pseudocode may omit intended defeated-chain propagation; the code may also contain a behavior not fully documented in the paper.
 - **U:** Formal equivalence to Horty et al. (1990), generator constraints, and natural-language route coverage remain unverified.
 
-Next: preregister and conduct a separate primary-source semantics audit for this graph and a small case family. Keep the candidate conditional until that is done. This fixture supplies no basis for dataset generation, model evaluation, or efficiency claims; the overall research program remains ACTIVE / NOT COMPLETE.
+Next: the primary-source semantics audit remains `NOT_RUN` because no full Horty et al. paper was obtained from the checked routes. If an authorized copy becomes accessible, commit its new protocol before running a source-grounded case family. This fixture supplies no basis for dataset generation, model evaluation, or efficiency claims; the overall research program remains ACTIVE / NOT COMPLETE.
