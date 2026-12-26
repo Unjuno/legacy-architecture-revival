@@ -20,7 +20,6 @@ import torch
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
 WEIGHT_SHA256 = "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749"
-FIT_ROWS = 2481
 BATCH_SIZE = 4
 METHOD_SEEDS = 6
 DEV_QE = 1024
@@ -35,6 +34,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model-dir", type=Path, required=True)
     ap.add_argument("--epochs", type=int, choices=(2, 5), default=5)
+    ap.add_argument("--fit-rows", type=int, choices=(1899, 2481), default=2481)
     args = ap.parse_args()
     weights = args.model_dir / "model.safetensors"
     if sha(weights) != WEIGHT_SHA256:
@@ -82,7 +82,7 @@ def main() -> None:
             inference_cpu.append(time.process_time() - start_cpu)
             inference_wall.append(time.perf_counter() - start_wall)
 
-    fit_steps = (FIT_ROWS + BATCH_SIZE - 1) // BATCH_SIZE * args.epochs
+    fit_steps = (args.fit_rows + BATCH_SIZE - 1) // BATCH_SIZE * args.epochs
     step_cpu = train_cpu / train_steps
     query_cpu = sum(inference_cpu) / len(inference_cpu)
     model_bytes = sum(p.numel() * p.element_size() for p in model.parameters())
@@ -109,6 +109,7 @@ def main() -> None:
                     "process_peak_rss_kib": load_cpu_rss_kib, "fit_steps_per_route": fit_steps,
                     "epochs": args.epochs},
         "projection": {"paired_route_seed_runs": METHOD_SEEDS, "development_qes_per_route": DEV_QE,
+                       "fit_row_upper_bound": args.fit_rows,
                        "unmargined_process_cpu_seconds": raw_projection,
                        "predeclared_margin_multiplier": 1.15,
                        "margined_process_cpu_seconds": projected_with_margin,
