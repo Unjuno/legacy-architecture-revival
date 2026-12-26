@@ -1214,7 +1214,7 @@ R111's fresh random split leaves topology families represented in every partitio
 
 ## R116 table-data diversity at matched update budget (2026-12-26)
 
-R116 is preregistered to compare nested training prefixes of 2,048, 4,096 and 8,192 DFA tasks while holding nominal task presentations and minibatch updates fixed at 655,360 examples and 5,120 updates per seed. The 80/160/320 epoch caps trade repeats per task against unique tasks. A fresh development split, paired intervals, compute ratio, and independent audit are required. H03 is tested only in this artificial finite grammar; historical causes and H1/H2/H3 remain separate. No task data have been generated. See [protocol](R116_DFA_TABLE_DATA_DIVERSITY_PREREGISTRATION_20261226.md).
+R116 completes the preregistered nested-prefix screen with matched nominal update/presentation budget. The 8,192-task condition beats 2,048 by +5.73 to +6.93 pp dev bit accuracy across three seeds; 4,096 is intermediate and also higher. CPU fit ratios are within 2% of parity, training fit falls as repeats per task decrease, and independent audit passes. This supports a local synthetic data-diversity effect under this fixed optimizer schedule only. It does not identify any historical cause, and no test rows were generated. See [result](../results/r116_table_data_diversity_20261226_attempt001/README.md), [protocol](R116_DFA_TABLE_DATA_DIVERSITY_PREREGISTRATION_20261226.md), and [verifier](../scripts/verify_r116_table_data_diversity.py).
 
 ## R115 table-MLP regularization diagnostic (2026-12-26)
 
