@@ -4,6 +4,7 @@
 
 - [HDC/R80 archive audit, attempt002](hdc_r80_seed_ledger_reaudit_20261226_attempt002/README.md): byte-identical cross-audit and 17 manifest entries pass; no model re-fit or direct R0/FewRel replay.
 
+- [Local generator runtime availability, attempt001](local_generator_runtime_availability_20261226_attempt001/README.md): HF cache empty and text-generation dependencies absent; existing checkpoints are task-specific. No external model/API was used.
 - [R116 matched-budget data-diversity study, attempt001](r116_table_data_diversity_20261226_attempt001/README.md): with 5,120 minibatch updates and 655,360 task presentations per fit, 8,192 tasks beat 2,048 by +5.73–6.93 pp dev accuracy; audit passes, CPU cost near parity. **Supports a synthetic diversity effect only; no test rows.**
 - [R115 table-MLP regularization diagnostic, attempt001](r115_table_mlp_regularization_20261226_attempt001/README.md): stronger alpha improves dev +2.04–2.39 pp but costs 2.51–2.58 pp training fit, beyond the preregistered 1 pp allowance. **UNCERTAIN; independent audit passes; no test rows.**
 - [R114 table-MLP optimization diagnostic, attempt001](r114_table_mlp_optimization_20261226_attempt001/README.md): fresh-split paired three-seed screen; T320 improves train +2.28–2.38 pp but reduces dev −3.48–3.81 pp versus T80. **UNCERTAIN under preregistered criteria; independent audit passes; no test rows.**

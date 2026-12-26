@@ -1,0 +1,280 @@
+{
+  "status": "LOCAL_GENERATOR_RUNTIME_INVENTORY",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "roots": [
+    {
+      "path": "/workspace/legacy-architecture-revival",
+      "exists": true,
+      "candidate_files": 47,
+      "files": [
+        {
+          "path": "results/hrr_assoc_validation_tuning_20261204/mlp_hidden512_seed11.joblib",
+          "bytes": 6800576,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/hrr_assoc_validation_tuning_20261204/mlp_hidden1024_seed11.joblib",
+          "bytes": 13589696,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r115_table_mlp_regularization_20261226_attempt001/run001/models/low_23.joblib",
+          "bytes": 2768083,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r115_table_mlp_regularization_20261226_attempt001/run001/models/low_17.joblib",
+          "bytes": 2768083,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r115_table_mlp_regularization_20261226_attempt001/run001/models/high_23.joblib",
+          "bytes": 2767299,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r115_table_mlp_regularization_20261226_attempt001/run001/models/high_17.joblib",
+          "bytes": 2767315,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r115_table_mlp_regularization_20261226_attempt001/run001/models/low_41.joblib",
+          "bytes": 2768083,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r115_table_mlp_regularization_20261226_attempt001/run001/models/high_41.joblib",
+          "bytes": 2767299,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r110_family_generalization_20261226_attempt001/dev/models/seed_23.joblib",
+          "bytes": 2274023,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r110_family_generalization_20261226_attempt001/dev/models/seed_41.joblib",
+          "bytes": 2274023,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r110_family_generalization_20261226_attempt001/dev/models/seed_17.joblib",
+          "bytes": 2274023,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r114_table_mlp_optimization_20261226_attempt001/run001/models/t320_17.joblib",
+          "bytes": 2772659,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r114_table_mlp_optimization_20261226_attempt001/run001/models/t80_17.joblib",
+          "bytes": 2768083,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r114_table_mlp_optimization_20261226_attempt001/run001/models/t320_23.joblib",
+          "bytes": 2772659,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r114_table_mlp_optimization_20261226_attempt001/run001/models/t80_41.joblib",
+          "bytes": 2768083,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r114_table_mlp_optimization_20261226_attempt001/run001/models/t320_41.joblib",
+          "bytes": 2772659,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r114_table_mlp_optimization_20261226_attempt001/run001/models/t80_23.joblib",
+          "bytes": 2768083,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r114_table_mlp_optimization_20261226_attempt001/run001/models/b80_17.joblib",
+          "bytes": 2274023,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r114_table_mlp_optimization_20261226_attempt001/run001/models/b80_41.joblib",
+          "bytes": 2274023,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r114_table_mlp_optimization_20261226_attempt001/run001/models/b80_23.joblib",
+          "bytes": 2274023,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r61_faustus_transfer_20261205_r1/h3_dev_attempt_001/rgcn_seed_41.pt",
+          "bytes": 329482,
+          "suffix": ".pt"
+        },
+        {
+          "path": "results/r61_faustus_transfer_20261205_r1/h3_dev_attempt_001/rgcn_seed_23.pt",
+          "bytes": 329482,
+          "suffix": ".pt"
+        },
+        {
+          "path": "results/r61_faustus_transfer_20261205_r1/h3_dev_attempt_001/rgcn_seed_17.pt",
+          "bytes": 329482,
+          "suffix": ".pt"
+        },
+        {
+          "path": "results/r61_faustus_transfer_20261205_r1/h2_dev_attempt_002/seed_41/teacher.joblib",
+          "bytes": 12547,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r61_faustus_transfer_20261205_r1/h2_dev_attempt_002/seed_41/direct_sparse.joblib",
+          "bytes": 5653299,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r61_faustus_transfer_20261205_r1/h2_dev_attempt_002/seed_23/teacher.joblib",
+          "bytes": 12547,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r61_faustus_transfer_20261205_r1/h2_dev_attempt_002/seed_23/direct_sparse.joblib",
+          "bytes": 5653298,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r61_faustus_transfer_20261205_r1/h2_dev_attempt_002/seed_17/teacher.joblib",
+          "bytes": 12547,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r61_faustus_transfer_20261205_r1/h2_dev_attempt_002/seed_17/direct_sparse.joblib",
+          "bytes": 5653299,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r113_function_table_prior_20261226_attempt001/fit001/run001/models/b_seed_23.joblib",
+          "bytes": 2274023,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r113_function_table_prior_20261226_attempt001/fit001/run001/models/b_seed_41.joblib",
+          "bytes": 2274023,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r113_function_table_prior_20261226_attempt001/fit001/run001/models/t_seed_41.joblib",
+          "bytes": 2768083,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r113_function_table_prior_20261226_attempt001/fit001/run001/models/t_seed_17.joblib",
+          "bytes": 2768083,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r113_function_table_prior_20261226_attempt001/fit001/run001/models/t_seed_23.joblib",
+          "bytes": 2768083,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r113_function_table_prior_20261226_attempt001/fit001/run001/models/b_seed_17.joblib",
+          "bytes": 2274023,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r111_random_in_family_20261226_attempt001/models/seed_23.joblib",
+          "bytes": 2274023,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r111_random_in_family_20261226_attempt001/models/seed_41.joblib",
+          "bytes": 2274023,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r111_random_in_family_20261226_attempt001/models/seed_17.joblib",
+          "bytes": 2274023,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r116_table_data_diversity_20261226_attempt001/run001/models/n8192_17.joblib",
+          "bytes": 2768083,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r116_table_data_diversity_20261226_attempt001/run001/models/n8192_41.joblib",
+          "bytes": 2768083,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r116_table_data_diversity_20261226_attempt001/run001/models/n4096_17.joblib",
+          "bytes": 2769603,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r116_table_data_diversity_20261226_attempt001/run001/models/n4096_23.joblib",
+          "bytes": 2769603,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r116_table_data_diversity_20261226_attempt001/run001/models/n4096_41.joblib",
+          "bytes": 2769603,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r116_table_data_diversity_20261226_attempt001/run001/models/n2048_17.joblib",
+          "bytes": 2772643,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r116_table_data_diversity_20261226_attempt001/run001/models/n2048_41.joblib",
+          "bytes": 2772643,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r116_table_data_diversity_20261226_attempt001/run001/models/n2048_23.joblib",
+          "bytes": 2772643,
+          "suffix": ".joblib"
+        },
+        {
+          "path": "results/r116_table_data_diversity_20261226_attempt001/run001/models/n8192_23.joblib",
+          "bytes": 2768083,
+          "suffix": ".joblib"
+        }
+      ]
+    },
+    {
+      "path": "/workspace/library-files",
+      "exists": true,
+      "candidate_files": 0,
+      "files": []
+    },
+    {
+      "path": "/workspace/shared",
+      "exists": true,
+      "candidate_files": 0,
+      "files": []
+    },
+    {
+      "path": "/home/agent/.cache/huggingface/hub",
+      "exists": true,
+      "candidate_files": 0,
+      "files": []
+    }
+  ],
+  "packages": {
+    "torch": false,
+    "transformers": false,
+    "tokenizers": false,
+    "sentencepiece": false,
+    "safetensors": false,
+    "onnxruntime": false,
+    "accelerate": false,
+    "llama_cpp": false
+  },
+  "local_hf_snapshots_present": false,
+  "pretrained_text_generator_ready": false,
+  "scope_note": "Read-only local paths and import availability only; no network, model download, API, or data accessed."
+}
