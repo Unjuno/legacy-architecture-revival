@@ -1,0 +1,2 @@
+PASS: nine-state Figure 8 topology; 15 path-half fixtures (D* repetitions 0/1/2); exhaustive Table 2/DFA agreement for all words of length 0..7 over 8 directed link labels; 5 Table 3 pair fixtures in both marker orders; dead-end and reconvergent-marker fixtures
+LIMIT: validates path-shape recognition/proposal only; no KODIAK semantics or agenda acceptance

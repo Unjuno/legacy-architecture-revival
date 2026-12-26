@@ -1,0 +1,52 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "python",
+        "scripts/verify_faustus_implementation_matrix.py"
+      ],
+      "returncode": 0,
+      "stderr_file": "command_01.stderr.txt",
+      "stdout_file": "command_01.stdout.txt"
+    },
+    {
+      "argv": [
+        "python",
+        "scripts/verify_faustus_minimal.py"
+      ],
+      "returncode": 0,
+      "stderr_file": "command_02.stderr.txt",
+      "stdout_file": "command_02.stdout.txt"
+    },
+    {
+      "argv": [
+        "python",
+        "scripts/verify_faustus_agenda.py"
+      ],
+      "returncode": 0,
+      "stderr_file": "command_03.stderr.txt",
+      "stdout_file": "command_03.stdout.txt"
+    },
+    {
+      "argv": [
+        "python",
+        "scripts/verify_faustus_pipeline.py"
+      ],
+      "returncode": 0,
+      "stderr_file": "command_04.stderr.txt",
+      "stdout_file": "command_04.stdout.txt"
+    }
+  ],
+  "commit": "5eb70eec03f0b8bd75771ccc2b3c334591b75408",
+  "cwd": "/workspace/legacy-architecture-revival",
+  "machine": "x86_64",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "processor": "",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "source_sha256": {
+    "scripts/verify_faustus_agenda.py": "04f69c8445f4604a9df2d8360cb9df13a9d34298c50ec58130cbff39dd74e7ba",
+    "scripts/verify_faustus_implementation_matrix.py": "fc54dccc0c9052afeb4aef8b991e084ed165d393dfd1301328fb079f5fbf31be",
+    "scripts/verify_faustus_minimal.py": "66fb4fca8dbef3b20a6f7c85a13532053c36e543f9b78d41d3e587887c5f45e9",
+    "scripts/verify_faustus_pipeline.py": "9b425dddf82fcbe80988cabc8fd794730986f39da21414e1068c396d870eab05"
+  }
+}
