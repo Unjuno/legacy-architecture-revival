@@ -20,6 +20,6 @@ python scripts/audit_faustus_r75_registry_completeness.py experiments/faustus_r7
 python scripts/verify_faustus_r75_review_intake.py --semantic research/R75_CANDIDATE_V8_R10_REVIEW_WORKBOOK.csv --metadata research/R75_CANDIDATE_V8_R10_TRIGGER_TAG_WORKSHEET.csv --registry experiments/faustus_r75/template_registry_candidate_v8_r10.json
 ```
 
-The first and third commands intentionally exit nonzero while the independent review packet is blank. The exact candidate hash and blank worksheets are bound in [the r10 packet](../../research/R75_CANDIDATE_V8_R10_REVIEW_PACKET.md). The r9 gate failure is preserved in [attempt001](../r75_v8r9_review_gate_20261226_attempt001/README.md).
+The first and third commands intentionally exit nonzero while the independent review packet is blank. The generated candidate itself was rebuilt in a temporary worktree at builder commit `dfc3a4c` and matched byte-for-byte, SHA-256 `153f6aa87ce5a2bae91d1cd044cf170aa8d6bd5a729ceeb398905814dd3458be`; see `candidate_rebuild.json`. The exact candidate hash and blank worksheets are bound in [the r10 packet](../../research/R75_CANDIDATE_V8_R10_REVIEW_PACKET.md). The r9 gate failure is preserved in [attempt001](../r75_v8r9_review_gate_20261226_attempt001/README.md).
 
 Overall goal remains ACTIVE / NOT COMPLETE.

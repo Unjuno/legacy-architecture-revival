@@ -17,5 +17,8 @@
     "registry_gate": 1,
     "completeness": 0,
     "intake": 2
-  }
+  },
+  "builder_freeze_commit": "dfc3a4cf91b27bc0c9ec6846f8a5d2be863b3a1e",
+  "candidate_rebuild_sha256": "153f6aa87ce5a2bae91d1cd044cf170aa8d6bd5a729ceeb398905814dd3458be",
+  "candidate_rebuild_exact_byte_match": true
 }
