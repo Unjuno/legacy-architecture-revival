@@ -27,7 +27,7 @@ def validate_any(row,words,grammar_set):
 def independent_knn(row,train,table):
     sig=frozenset((int(q),int(y)) for q,y in row['observations'])
     order=sorted(range(len(train)),key=lambda i:(len(sig ^ frozenset((int(q),int(y)) for q,y in train[i]['observations'])),int(train[i]['catalog_index'])))[:K]
-    p=np.clip(table[np.asarray([int(train[i]['catalog_index']) for i in order])].mean(axis=0,dtype=np.float32),1e-6,1-1e-6)
+    p=np.clip(table[np.asarray(order,dtype=np.int32)].mean(axis=0,dtype=np.float32),1e-6,1-1e-6)
     return p
 
 def candidates(row,positive,full):
