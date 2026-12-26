@@ -1,0 +1,9 @@
+{
+  "registry_record_diff_only_l020_order": true,
+  "r9_registry_errors": 208,
+  "r10_registry_errors": 207,
+  "exact_order_error_removed": true,
+  "removed_error": "L020/D: declared surface order ['b', 'a'] != rendered ['a', 'b']",
+  "r10_status": "FAIL_DO_NOT_GENERATE",
+  "r10_candidate_sha256": "153f6aa87ce5a2bae91d1cd044cf170aa8d6bd5a729ceeb398905814dd3458be"
+}

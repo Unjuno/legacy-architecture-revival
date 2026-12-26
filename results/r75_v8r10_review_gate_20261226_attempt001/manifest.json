@@ -1,0 +1,21 @@
+{
+  "clean_commit": "c6f91cc2470a28da48f5411606fe07d65677ec83",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "candidate_sha256": "153f6aa87ce5a2bae91d1cd044cf170aa8d6bd5a729ceeb398905814dd3458be",
+  "protocol_sha256": "d84d5336e30c5b505aa81063ce115bc246a7b8ed350619b5936b9a0ba8bcbf4a",
+  "amendment_sha256": "d083f8d176c2d5eb941c132bae5abd156ffccdc7d4bb9d67bae58896f0b3c305",
+  "source_files": {
+    "scripts/prepare_faustus_r75_v8_r10_review_candidate.py": "0501f7848d4e335aad1cd35d41cb352e2df3d0a92ef9a2ce1860d97d7ed97c85",
+    "scripts/verify_faustus_r75_template_registry.py": "c13c50e88ca4da5a0370bd35ea15b82b7627618541108c4d4c1859fe493ac962",
+    "scripts/verify_faustus_r75_review_intake.py": "0b477a0a699aecfcc460e27db237f427133d18a31a105b0bdd55a9b75daa828a",
+    "research/R75_CANDIDATE_V8_R10_REVIEW_WORKBOOK.csv": "8f9c6bbd4bf4d90426da2e3c6ad11dd0daa837caf8d846443118219c8384559c",
+    "research/R75_CANDIDATE_V8_R10_TRIGGER_TAG_WORKSHEET.csv": "58a441f647f37298617205cb637f690da3d2871d5fac8f07df61533f8279f6ff",
+    "research/R75_CANDIDATE_V8_R10_TRIGGER_OVERLAP_WORKSHEET.csv": "9f79b40b071c773c5bfcec6d7b74f24067bf3378fca254f6e004fc5c0c983fea"
+  },
+  "command_exit_codes": {
+    "registry_gate": 1,
+    "completeness": 0,
+    "intake": 2
+  }
+}
