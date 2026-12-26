@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "python",
+    "scripts/audit_hdc_r80_seed_archives.py"
+  ],
+  "audit_stdout_sha256": "d61e47629044002918db12ef1a1ea829330a9b6b4ef1a1b909a64c8b1a2bae80",
+  "commit": "260b9a7178ca0a7e4ed0b4077e26255e7d89cb9f",
+  "machine": "x86_64",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "returncode": 0,
+  "scope": "saved-ledger and archive-manifest cross-audit only; no model or ProbLog execution",
+  "script_sha256": "5e43b70aa7fc784adb79e988bb35c01549b3acdec3eb3c79c63a6e56266d5b31"
+}
