@@ -1,0 +1,110 @@
+{
+  "status": "PASS_R119_DATA_AND_ROUTE_AUDIT",
+  "grammar_size": 56014,
+  "task_n": 1536,
+  "blocks": 3,
+  "rows_per_block": 512,
+  "budgets": [
+    12,
+    16,
+    24,
+    32
+  ],
+  "route_arms_rechecked": 3072,
+  "test_rows_generated": false,
+  "data_sha256": "1742ec11408a9ff3544a6f9104a0740a3ae8cc2d9a26c99b88de550adb66fa74",
+  "summary_sha256": "62f0794b19943564ad5aeb821ad2a27f5d2c5d9938fd215536dd599cb13998ae",
+  "routes_sha256": "090631f5241a92e89e9fbc3571450ac956007ab02669d0984af3300c735c5c9c",
+  "per_block_contrasts": {
+    "1": {
+      "12": {
+        "active_minus_random_mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "16": {
+        "active_minus_random_mean": 0.220703125,
+        "ci95": [
+          0.177734375,
+          0.263671875
+        ]
+      },
+      "24": {
+        "active_minus_random_mean": 0.521484375,
+        "ci95": [
+          0.478515625,
+          0.564453125
+        ]
+      },
+      "32": {
+        "active_minus_random_mean": 0.3828125,
+        "ci95": [
+          0.341796875,
+          0.42578125
+        ]
+      }
+    },
+    "2": {
+      "12": {
+        "active_minus_random_mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "16": {
+        "active_minus_random_mean": 0.166015625,
+        "ci95": [
+          0.126953125,
+          0.205078125
+        ]
+      },
+      "24": {
+        "active_minus_random_mean": 0.55078125,
+        "ci95": [
+          0.505859375,
+          0.59375
+        ]
+      },
+      "32": {
+        "active_minus_random_mean": 0.419921875,
+        "ci95": [
+          0.376953125,
+          0.462890625
+        ]
+      }
+    },
+    "3": {
+      "12": {
+        "active_minus_random_mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "16": {
+        "active_minus_random_mean": 0.193359375,
+        "ci95": [
+          0.154296875,
+          0.234375
+        ]
+      },
+      "24": {
+        "active_minus_random_mean": 0.521484375,
+        "ci95": [
+          0.478515625,
+          0.564453125
+        ]
+      },
+      "32": {
+        "active_minus_random_mean": 0.380859375,
+        "ci95": [
+          0.337890625,
+          0.421875
+        ]
+      }
+    }
+  }
+}

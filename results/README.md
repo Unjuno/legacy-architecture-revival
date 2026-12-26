@@ -427,3 +427,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 - [R118 post-hoc candidate ambiguity diagnostic](../research/R118_CANDIDATE_AMBIGUITY_POSTHOC_DIAGNOSTIC_20261226.md): 162/512 dev tasks have a unique consistent DFA; exact recovery on remaining cases is near the conditional uniform-candidate reference. Descriptive only; no test data and no tuning.
 
 - [R118 post-hoc candidate ambiguity diagnostic](../research/R118_CANDIDATE_AMBIGUITY_POSTHOC_DIAGNOSTIC_20261226.md): 162/512 dev tasks have a unique consistent DFA; exact recovery on remaining cases is near the conditional uniform-candidate reference. Descriptive only; no test data and no tuning.
+
+- [R119 active membership acquisition versus random, attempt002](r119_adaptive_membership_acquisition_20261226_attempt002/README.md): Q=24 exact recovery 99.2% vs 46.0% with the same query count; per-block paired intervals clear the registered threshold. Active search costs more CPU, and the blocks are not independent draws. Audit passes; no test data.
