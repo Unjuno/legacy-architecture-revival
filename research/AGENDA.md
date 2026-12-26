@@ -1242,3 +1242,8 @@ R112 continued the saved R111 weights for 80 additional `partial_fit` epochs on 
 ## Next after R117
 
 R117 replicates a finite-table learning benefit but shows no stable transfer to exact DFA recovery, while learned route scoring costs roughly 6.5× the classical first-candidate route. Do not spend the next cycle scaling the same table MLP. First inspect the frozen DFA family and R109/R110/R111 diagnostics for identifiable cases, then preregister one bounded ablation that separates ambiguity from representation/optimization and tests a more classical candidate-order heuristic under the same fixed candidate set and serving budget. Keep test data closed until its development adequacy gate passes. In parallel, continue source-grounded prioritization of FAUSTUS/NatLog semantic reasoning only if a public, auditable structure-acquisition path is available; no pretrained generator is currently present locally.
+
+
+## R118 follow-up
+
+R118 independently reproduces the table-score/structure-recovery break: the MLP gains about 2.9 pp over kNN on table accuracy, yet its exact-language candidate ranking is not reliably better. The MLP has a large latency advantage over exhaustive kNN scan but remains slower than the lexicographic classical route. Do not treat the table predictor as an improved executor. Next, inspect task-level R118 errors and candidate-set ambiguity without tuning the held-out development outcomes, then choose whether the next confirmatory test should evaluate an explicit posterior/ambiguity-aware classical selector or a grammar-constrained direct structure decoder. Keep a fresh test split unopened until a new frozen development gate and independent audit pass.

@@ -775,3 +775,6 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 
 
 **R117 DFA diversity replication (2026-12-26):** a matched-update, three-seed synthetic study replicated a +5.17–7.49 pp table-accuracy gain from more diverse training tasks, but this did not yield reliable downstream exact-language recovery; model-assisted routing was slower. Independent audit passed; no test rows. See [R117 result](results/r117_dfa_data_diversity_transfer_20261226_attempt002/README.md). The overall research goal remains active.
+
+
+**R118 DFA candidate-ranking control:** on a new synthetic split, the MLP outpredicted kNN on unseen membership tables by about 2.9 pp, but exact-language recovery was statistically unresolved. Full MLP routing was faster than kNN scan and slower than classical candidate selection. Independent audit passed; no test data. See [R118 report](results/r118_dfa_classical_knn_transfer_20261226_attempt001/README.md). Overall research goal remains active.

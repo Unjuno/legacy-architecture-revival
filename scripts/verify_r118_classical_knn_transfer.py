@@ -3,6 +3,7 @@
 import argparse,hashlib,importlib.util,json,random
 from pathlib import Path
 import numpy as np
+import joblib
 ROOT=Path(__file__).resolve().parents[1]; R110=ROOT/'experiments/faustus_minimal/dfa_reconstruction/r110_family_generalization.py'; R113=ROOT/'experiments/faustus_minimal/dfa_reconstruction/r113_function_table_prior.py'; PRO=ROOT/'research/R118_DFA_CLASSICAL_KNN_TRANSFER_PREREGISTRATION_20261226.md'
 R110_SHA='418299c52883db0b05bace3dd3dc71e74ff0fa50ad0c9f78881f61932b60df3c'; R113_SHA='5f48f7c1107a6a6ab5f7c09f5c6ec26fe2983b2c021036e2271ea7d91bdfb1cf'; BOOT=118202612; DRAWS=10000
 sp=importlib.util.spec_from_file_location('r110_independent_r118',R110); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
@@ -20,7 +21,7 @@ def main():
  data=json.loads(Path(a.data).read_text()); res=json.loads(Path(a.results).read_text()); pred=np.load(a.predictions)
  assert data['status']=='R118_TRAIN_DEV_ONLY' and data['r110_sha256']==R110_SHA and data['r113_sha256']==R113_SHA
  assert data['runner_sha256']==res['runner_sha256'] and data['protocol_sha256']==sha(PRO)==res['protocol_sha256']
- assert sha(a.data)==res['data_sha256'] and sha(a.predictions)
+ assert sha(a.data)==res['data_sha256']
  cat=m.build_catalog(); assert len(cat)==56014 and len(data['train'])==8192 and len(data['dev'])==512
  train_ids=[r['catalog_index'] for r in data['train']]; dev_ids=[r['catalog_index'] for r in data['dev']]
  assert len(set(train_ids+dev_ids))==8704
@@ -31,6 +32,11 @@ def main():
   rec=res['per_seed'][seed]; routes=rec['routes']; tab=table[np.asarray(dev_ids,dtype=np.int32)]
   for n in (2048,8192):
    x=pred[f'dev_mlp_n{n}_seed{seed}']; assert x.shape==(512,511)
+   model_path=Path(a.results).parent/'models'/f'mlp_n{n}_seed{seed}.joblib'
+   assert model_path.is_file() and model_path.stat().st_size==rec['models'][str(n)]['bytes']
+   assert sha(model_path)==rec['models'][str(n)]['sha256']
+   model=joblib.load(model_path); x_replay=model.predict(np.stack([m.encode_row(r) for r in data['dev']]))
+   assert np.allclose(x_replay,x,rtol=0,atol=1e-6)
    acc=float(np.mean(np.mean((x>=.5)==tab.astype(bool),axis=1)))
    assert abs(acc-rec['table'][str(n)]['dev_mean_bit_accuracy'])<1e-12
    kp=pred[f'dev_knn_n{n}']; assert kp.shape==(512,511)

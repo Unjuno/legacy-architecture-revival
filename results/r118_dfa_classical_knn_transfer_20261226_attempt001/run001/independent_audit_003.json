@@ -1,0 +1,13 @@
+{
+  "status": "PASS_R118_DATA_AND_OUTPUT_AUDIT",
+  "grammar_size": 56014,
+  "train_n": 8192,
+  "dev_n": 512,
+  "route_rows_rechecked": 3072,
+  "test_rows_generated": false,
+  "data_sha256": "4c0bf6c6117f9c86f3f0e9240843777de1d6eac62a733b9903667d6780930be1",
+  "results_sha256": "18e578ed7beed78f6715315319970a83c3340a34c58c6e1a6958be75391a11cd",
+  "predictions_sha256": "71605b3b679b075928db1f631aca7c53e66249bb345d4e888452ae44d19f633f",
+  "runner_sha256": "2f7a76558e4bc5d5c3d8a0ab84d35675bc6b39edd90430ba3d4b80f8c8523c25",
+  "protocol_sha256": "44eb7117090cc8027602670deecf904e2e5df223cee53242f5a44a4da33c8892"
+}
