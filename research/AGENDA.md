@@ -1214,7 +1214,7 @@ R111's fresh random split leaves topology families represented in every partitio
 
 ## R114 table-MLP optimization diagnostic (2026-12-26)
 
-R114 is preregistered to isolate the 511-output table model's training-fit shortfall observed in R113. On fresh train/development DFA tasks, B80 and T80 reproduce the compact direct-structure and table-output settings, while T320 changes only the table MLP maximum iteration cap. Paired task bootstrap intervals are computed per seed; no test rows are part of this diagnostic. H1/H2/H3 are not adjudicated. Source and independent verifier are committed before task generation. See [protocol](R114_TABLE_MLP_OPTIMIZATION_DIAGNOSTIC_PREREGISTRATION_20261226.md).
+R114 completes the preregistered optimization diagnostic on a fresh 4,096/512 split. T320 vs T80 raises training bit accuracy +2.28–2.38 pp but lowers development accuracy −3.48 to −3.81 pp for every seed. The result is `UNCERTAIN`: below the +5 pp support criterion, while not meeting the no-material-gain criterion either. Independent audit passes; no test rows were generated. The increased cap therefore does not rescue dev transfer in this sample. This is not H1/H2/H3 or a general architecture conclusion. See [result](../results/r114_table_mlp_optimization_20261226_attempt001/README.md), [protocol](R114_TABLE_MLP_OPTIMIZATION_DIAGNOSTIC_PREREGISTRATION_20261226.md), and [verifier](../scripts/verify_r114_table_mlp_optimization.py).
 
 ## R113 finite function-table transfer screen (2026-12-26)
 
