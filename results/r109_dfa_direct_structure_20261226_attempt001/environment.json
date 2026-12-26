@@ -1,0 +1,21 @@
+{
+  "source_freeze_commit_for_data": "6b97fbf4ac737ed386ca763abd403688f4d34e61",
+  "source_commit_for_audited_rerun": "972ad8bab6089cb7109917469d0af89acc1e749d",
+  "python": "3.12.14",
+  "torch": "2.6.0+cpu",
+  "hardware_reported": "Intel Xeon Platinum 8573C, 2300 MHz reported",
+  "architecture": "x86_64 Linux",
+  "available_cpus": 5,
+  "model_training_threads": 1,
+  "batch_size": 64,
+  "inference_batch": 154 test structures,
+  "precision": "FP32",
+  "backend": "PyTorch CPU",
+  "gpu": false,
+  "energy_meter": false,
+  "external_model_or_api": false,
+  "model": "MLP 126-256-256-21; 103701 parameters; no attention",
+  "seeds": [11, 22, 33],
+  "epochs": 30,
+  "wall_timing_note": "descriptive single-run wall times; no device clock pinning or repeated timing distribution"
+}
