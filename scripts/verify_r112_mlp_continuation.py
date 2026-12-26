@@ -14,8 +14,7 @@ def verify_rows(rows, source_rows, words):
     totals={'n':len(rows),'valid':0,'observed_fit':0,'equivalent':0}
     for pred,source in zip(rows,source_rows):
         dfa=(tuple(pred['transitions']),pred['accept_mask'])
-        assert audit.bfs_canonical(dfa[0])==dfa[0] and audit.is_minimal(*dfa)
-        valid=True
+        valid=(audit.bfs_canonical(dfa[0])==dfa[0] and audit.is_minimal(*dfa))
         fit=all(audit.accepts(*dfa,words[q])==y for q,y in source['observations'])
         gold=(tuple(source['target']['transitions']),source['target']['accept_mask'])
         equiv=audit.equivalent(dfa,gold)
