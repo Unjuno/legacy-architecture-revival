@@ -1,0 +1,21 @@
+{
+  "grammar_size": 56014,
+  "by_self_loop_count": {
+    "0": 8486,
+    "1": 20240,
+    "2": 18056,
+    "3": 7640,
+    "4": 1496,
+    "5": 96,
+    "6": 0,
+    "7": 0,
+    "8": 0
+  },
+  "train_dev": {
+    "status": "PASS_R110_DATA_AUDIT",
+    "train": 4096,
+    "dev": 512,
+    "disjoint_targets": true
+  },
+  "test": null
+}

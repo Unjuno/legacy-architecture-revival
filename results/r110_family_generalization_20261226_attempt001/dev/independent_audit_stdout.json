@@ -1,0 +1,88 @@
+{
+  "grammar_size": 56014,
+  "by_self_loop_count": {
+    "0": 8486,
+    "1": 20240,
+    "2": 18056,
+    "3": 7640,
+    "4": 1496,
+    "5": 96,
+    "6": 0,
+    "7": 0,
+    "8": 0
+  },
+  "train_dev": {
+    "status": "PASS_R110_DATA_AUDIT",
+    "train": 4096,
+    "dev": 512,
+    "disjoint_targets": true,
+    "model_output_audit": {
+      "status": "PASS_R110_OUTPUT_AUDIT",
+      "arms": {},
+      "n": 512,
+      "seeds": {
+        "17": {
+          "A": {
+            "valid": 512,
+            "equivalent": 216,
+            "observed_fit": 512,
+            "n": 512
+          },
+          "B": {
+            "valid": 287,
+            "equivalent": 0,
+            "observed_fit": 1,
+            "n": 512
+          },
+          "C": {
+            "valid": 512,
+            "equivalent": 223,
+            "observed_fit": 512,
+            "n": 512
+          }
+        },
+        "23": {
+          "A": {
+            "valid": 512,
+            "equivalent": 216,
+            "observed_fit": 512,
+            "n": 512
+          },
+          "B": {
+            "valid": 281,
+            "equivalent": 0,
+            "observed_fit": 1,
+            "n": 512
+          },
+          "C": {
+            "valid": 512,
+            "equivalent": 209,
+            "observed_fit": 512,
+            "n": 512
+          }
+        },
+        "41": {
+          "A": {
+            "valid": 512,
+            "equivalent": 216,
+            "observed_fit": 512,
+            "n": 512
+          },
+          "B": {
+            "valid": 302,
+            "equivalent": 0,
+            "observed_fit": 3,
+            "n": 512
+          },
+          "C": {
+            "valid": 512,
+            "equivalent": 213,
+            "observed_fit": 512,
+            "n": 512
+          }
+        }
+      }
+    }
+  },
+  "test": null
+}
