@@ -1,3 +1,5 @@
+**[R315](results/r315/README.md) · Fresh panel ablation** — All three indexes returned identical results on 1152 tasks (98.13% word accuracy, 967 exact). Omitting panel columns saved 15.89% of partial index space. The 5% warm time limit remains uncertain.
+
 **[R314](results/r314/README.md) · Exact partial index** — Index storage fell 71.3% and mean setup fell 79.0%. All 384 adaptive reconstructions matched the full index. Sixteen tasks including setup took 235 ms versus 667 ms.
 
 **[R313](results/r313/README.md) · Fresh graph comparison** — At 128 tasks per setup, 64-round learned-start search reached 91.30% in 126.75 ms versus 93.65% in 13.16 ms with matched indexed selection. Adaptive indexing reached 97.85%.
