@@ -1,3 +1,5 @@
+**[R317](results/r317/README.md) · Selective expansion** — High disagreement recovered 972 of 1152 fresh languages versus 971.22 expected under random routing. It took 15.8% longer than the sampled random control. Both local gates failed.
+
 **[R316](results/r316/README.md) · Bank and question crossover** — Widening the bank alone recovered one more language. Recomputing questions as well gained 19 and lost six, with mean policy time rising from 2.17 to 5.53 ms.
 
 **[R315](results/r315/README.md) · Fresh panel ablation** — All three indexes returned identical results on 1152 tasks (98.13% word accuracy, 967 exact). Omitting panel columns saved 15.89% of partial index space. The 5% warm time limit remains uncertain.
