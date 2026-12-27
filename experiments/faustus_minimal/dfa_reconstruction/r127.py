@@ -29,9 +29,11 @@ import r124 as ref
 m = ref.m
 
 
-def packed(key, answer, k, prior):
+def packed(key, answer, k, prior, *, short=False):
     buckets = [full]
     initial = random.Random(key).sample(range(511),12)
+    if short:
+        initial = list(range(7)) + [q for q in initial if q >= 7][:5]
     trace = []
     for j in range(24):
         if j < 12:
