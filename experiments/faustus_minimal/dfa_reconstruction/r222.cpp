@@ -33,7 +33,7 @@ extern "C" size_t baseline_bytes() {
     return n+groups.capacity()*sizeof(Group)+masks.capacity()*sizeof(Panel)+sizeof(panel);
 }
 
-template<bool parallel, bool conserve, bool instrument=false, int observations=40>
+template<bool parallel, bool conserve, bool instrument=false, int observations=40, class Layout=void>
 static int scan222(const int *trace,Byte *out,int *stats) {
     if(items.empty()) return -1;
     int offset[observations],total=0;
@@ -50,10 +50,17 @@ static int scan222(const int *trace,Byte *out,int *stats) {
                                     16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31);
     if constexpr(instrument) stats[1]=stats[2]=0;
     for(size_t j=0;j<items.size();j+=32) {
-        const Byte* base=endpoints.data()+(j/width)*511*width+j%width;
+        constexpr int columns=[](){
+            if constexpr(is_void_v<Layout>) return 511;
+            else return Layout::columns;
+        }();
+        const Byte* base=endpoints.data()+(j/width)*columns*width+j%width;
         __m256i d[5]={};
         for(int i=0;i<observations;i++) {
-            auto v=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(base+offset[i]));
+            __m256i v;
+            if constexpr(is_void_v<Layout>)
+                v=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(base+offset[i]));
+            else v=Layout::load(base,trace[2*i]);
             for(int s=0;s<(conserve?4:5);s++) {
                 auto equal=_mm256_cmpeq_epi8(v,_mm256_set1_epi8(s));
                 d[s]=_mm256_sub_epi8(d[s],_mm256_and_si256(equal,signs[i]));
