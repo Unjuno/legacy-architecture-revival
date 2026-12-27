@@ -865,3 +865,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R181](../results/r181/README.md) Learned slot proposals retained and recovered only 5/384 languages versus 368 recovered by exhaustive ranking (FAIL).
 
 [R182](../results/r182/README.md) Sequential search recovered 282/384 without a model and 293 with learned priorities. The incremental benefit is UNCERTAIN.
+
+[R183](../results/r183/README.md) Edge-seven widening saved 40 true prefixes but only 12 reached exact recovery. The five-point gain remains UNCERTAIN.

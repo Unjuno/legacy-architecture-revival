@@ -25,7 +25,7 @@ static bool minimal(const Table &t,int mask) {
     return true;
 }
 
-extern "C" int beam(const int *trace,const int *cost,uint8_t *out,int *counts) {
+extern "C" int scheduled(int flags,const int *trace,const int *cost,uint8_t *out,int *counts) {
     vector<Node> active(1), next;
     vector<Item> items;
     int symbols[40][8],len[40]={};
@@ -72,7 +72,8 @@ extern "C" int beam(const int *trace,const int *cost,uint8_t *out,int *counts) {
         sort(next.begin(),next.end(),[](const Node& a,const Node& b){
             return a.score!=b.score?a.score<b.score:a.t<b.t;
         });
-        if(next.size()>256) next.resize(256);
+        size_t width=(flags & (1<<(j+1))) ? 768 : 256;
+        if(next.size()>width) next.resize(width);
         active.swap(next);
     }
     sort(items.begin(),items.end(),[](const Item& a,const Item& b){
@@ -87,4 +88,8 @@ extern "C" int beam(const int *trace,const int *cost,uint8_t *out,int *counts) {
         if(++k==1024) break;
     }
     return k;
+}
+
+extern "C" int beam(const int *trace,const int *cost,uint8_t *out,int *counts) {
+    return scheduled(0,trace,cost,out,counts);
 }
