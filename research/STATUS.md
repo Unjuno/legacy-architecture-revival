@@ -875,3 +875,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R186](../results/r186/README.md) Lazy voting cut native active selection time by 50.8% and warm construction by 7.4% on replay (PASS for selection). Deployment was unchanged.
 
 [R187](../results/r187/README.md) Five-state search reached 99.58% at 3.54× the throughput of the 88.33% fitted recurrence (H3 PASS). The weak teacher failed the H2 gate.
+
+[R188](../results/r188/README.md) Likelihood voting reduces exactly to one table on 377/384 tasks. Compiling it gave 1.25× speed versus the optimized teacher (H2 UNCERTAIN).

@@ -1,0 +1,90 @@
+"""Reconstruct all R188 shortlists and native predictions independently."""
+import json, sys, random
+from pathlib import Path
+import multiprocessing as mp
+import numpy as np
+from prefix_replay import full_pool,check_pool,end,m,target_index,valid
+
+root = Path(sys.argv[1])
+rows = list(map(json.loads,(root/'tasks.jsonl').open()))
+logs = list(map(json.loads,(root/'acquired.jsonl').open()))
+assert len(rows)==len(logs)==384
+seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
+        for r in map(json.loads,p.open()) if r['target'] is None}
+for cycle in (178,179,180,183,187):
+    seen.update(tuple(r['gold'][0]) for r in map(json.loads,open(f'results/r{cycle}/tasks.jsonl')))
+with np.load('results/r181/train.npz') as train:
+    seen.update(map(tuple,train['y'][:,:50].reshape(-1,10,5).argmax(2)))
+panel = json.load(open('results/r152/panels.json'))['panel']
+for r in rows:
+    t,a = r['gold']
+    assert tuple(t) not in seen and valid[target_index[tuple(t)],a-1]
+    seen.add(tuple(t))
+
+
+def run(block):
+    seed = 18801+block
+    tests = list(map(json.loads,(root/f'{seed}.jsonl').open()))
+    assert len(tests)==128
+    out = []
+    for i,test in enumerate(tests):
+        key = seed*1000+i
+        r,log = rows[128*block+i],logs[128*block+i]
+        assert key==r['key']==log['key']==test['key']
+        rng = random.Random(key)
+        assert r['noise']==[int(rng.random()<.05) for _ in range(56)]
+        qs = panel+random.Random(key+1000000).sample([q for q in range(511) if q not in panel],32)[:16]
+        assert r['trace']==[[q,m.accepts(*r['gold'],m.WORDS[q])^z] for q,z in zip(qs,r['noise'])]
+        pool = full_pool(r)
+        direct = check_pool(r,log,pool,0)
+        ids = [target_index[tuple(row[1:11])] for row in pool]
+        q,y = np.array(r['trace']+log['trace']).T
+        loss = (((pool[:,11]>>end[np.ix_(q,ids)])&1)!=y[:,None]).sum(0)
+        order = [k for k in sorted(range(len(pool)),key=loss.__getitem__)[:16] if loss[k]<=loss.min()+12]
+        assert order==log['ranks'] and loss[order].tolist()==log['errors']
+        bank = bytes.fromhex(log['bank'])
+        weights = [19**int(loss[order[-1]]-loss[j]) for j in order]
+        assert len(bank)==306 and bank[0]==len(order)
+        assert bank[1]==(2*weights[0]>sum(weights))
+        assert not any(bank[2+19*len(order):])
+        for j,k in enumerate(order):
+            start = 2+19*j
+            assert list(bank[start:start+11])==pool[k,1:].tolist()
+            assert int.from_bytes(bank[start+11:start+19],'little')==weights[j]
+        train = ''.join(random.Random(key+400000000).choices('ab',k=256*70))
+        rng = random.Random(key+500000000)
+        testwords = ''.join(rng.choices('ab',k=64*70))
+        words = [x[j:j+70] for x in (train,testwords) for j in range(0,len(x),70)]
+        assert len(set(words))==320
+        votes = np.array([[m.accepts(row[1:11],int(row[11]),w) for w in words]
+                          for row in pool[order]],dtype=int)
+        yes = np.array(weights)@votes
+        labels = np.where(2*yes==sum(weights),votes[0],2*yes>sum(weights))
+        diff = (votes[:,:256]!=labels[:256]).sum(1)
+        assert diff.tolist()==log['mismatch']
+        choice = diff.argmin()
+        assert log['compiled']==pool[order[choice],1:].tolist()
+        if bank[1]:
+            assert choice==0 and not diff[0]
+        order = rng.sample('DTUC',4)
+        assert [k for k,t in test['samples']]==sum((order[j:]+order[:j] for j in range(4)),[])
+        truth = np.array([m.accepts(*r['gold'],w) for w in words[256:]])
+        v = log['compiled']
+        rec = dict(key=key,dominant=bank[1],changed=int(choice!=0),n=len(weights),
+                   D_exact=direct['exact'],C_exact=int(m.equivalent((v[:10],v[10]),r['gold'])),
+                   disagreements=int(sum(labels[256:]!=votes[0,256:])))
+        for k,pred in dict(D=votes[0],T=labels,U=labels,C=votes[choice]).items():
+            assert pred[256:].astype(int).tolist()==test['outputs'][k]
+            times = [t/16 for arm,t in test['samples'] if arm==k]
+            assert len(times)==4 and min(times)>0
+            rec[k] = [np.mean(pred[256:]==truth),np.mean(times)]
+        out.append(rec)
+    return out
+
+
+with mp.get_context('fork').Pool(3) as workers:
+    blocks = workers.map(run,range(3))
+with (root/'scores.jsonl').open('x') as fh:
+    for records in blocks:
+        for rec in records:
+            print(json.dumps(rec),file=fh)

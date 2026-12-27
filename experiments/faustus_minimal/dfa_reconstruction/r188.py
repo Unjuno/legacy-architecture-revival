@@ -109,10 +109,11 @@ with (out/'acquired.jsonl').open('x') as fh:
         for bit in bits.T:
             states = tables[np.arange(len(idx))[:,None],2*states+bit]
         votes = (tables[:,10,None]>>states)&1
-        margin = weights@(2*votes-1)
+        margin = weights@(2*votes.astype(np.int64)-1)
         labels = np.where(margin==0,votes[0],margin>0)
         mismatch = (votes!=labels).sum(1)
         compiled = tables[mismatch.argmin()].tobytes()
+        assert not dominant or (mismatch[0]==0 and compiled==model)
         log.update(compile_ns=clock()-start,mismatch=mismatch.tolist(),compiled=list(compiled))
         print(json.dumps(log),file=fh)
         assert time.process_time()<360

@@ -92,7 +92,7 @@ def check_pool(r,log,pool,dropped):
     return dict(drop=dropped,included=inc,exact=int(exact),accuracy=agreement(winner,r['gold']))
 
 
-def full(r,log):
+def full_pool(r):
     q,y = np.array(r['trace']).T
     states = end[q]
     # Increment the all-reject loss by the cost of accepting each state.
@@ -107,4 +107,8 @@ def full(r,log):
     ix = ix[loss.ravel()[ix].argsort(kind='stable')[:1024]]
     a,b = np.unravel_index(ix,loss.shape)
     pool = np.column_stack((loss[a,b],t[a],b+1)).astype(np.uint8)
-    return check_pool(r,log,pool,0)
+    return pool
+
+
+def full(r,log):
+    return check_pool(r,log,full_pool(r),0)
