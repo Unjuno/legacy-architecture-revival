@@ -1,4 +1,4 @@
-"""Replay R190 through R193 shortlists and native predictions independently."""
+"""Replay R190 through R194 shortlists and native predictions independently."""
 import json, sys, random
 from pathlib import Path
 import multiprocessing as mp
@@ -12,7 +12,7 @@ assert len(rows)==len(logs)==384
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
         for r in map(json.loads,p.open()) if r['target'] is None}
 seed0 = rows[0]["key"]//1000
-assert seed0 in (19001,19101,19201,19301)
+assert seed0 in (19001,19101,19201,19301,19401)
 for cycle in (178,179,180,183,187,188,189) + tuple(range(190,seed0//100)):
     seen.update(tuple(r['gold'][0]) for r in map(json.loads,open(f'results/r{cycle}/tasks.jsonl')))
 with np.load('results/r181/train.npz') as train:
@@ -49,8 +49,12 @@ def run(block):
             for j,(word,y) in enumerate(x['trace'],n-8):
                 top = loss.argsort(kind='stable')[:16]
                 v = votes[top]
-                count = v.sum(0,dtype=np.int64)
-                assert word==np.argmax(np.where(v[0]!=v[1],count*(16-count),-1))
+                weights = np.ones(16, np.int64)
+                if seed0 == 19401 and root.name == 'weighted':
+                    gaps = loss[top]-loss[top[0]]
+                    weights = np.array([19**(12-int(g)) if g<=12 else 0 for g in gaps])
+                balance = np.minimum(weights@v, weights@(1-v))
+                assert word == np.argmax(np.where(v[0]!=v[1], balance, -1))
                 assert y==m.accepts(*r['gold'],m.WORDS[word])^r['noise'][j]
                 loss += votes[:,word]!=y
             k = int(loss.argmin())

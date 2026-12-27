@@ -1,3 +1,4 @@
+#include <type_traits>
 #include <algorithm>
 #include <array>
 #include <cstdint>
@@ -18,7 +19,7 @@ static void expand(const U *t, Row& votes) {
     for(int i=0;i<511;i++) votes[i]=(t[10]>>state[i])&1;
 }
 
-template<bool lazy,int steps=16,int initial=40>
+template<bool lazy,int steps=16,int initial=40,bool weighted=false>
 static int run(const U *pool,Answer answer,int *trace,int *stats,U *updated=nullptr) {
     constexpr int capacity=lazy ? 256 : 1024;
     Row rows[capacity];
@@ -50,16 +51,25 @@ static int run(const U *pool,Answer answer,int *trace,int *stats,U *updated=null
             int pos=start[loss[i]]++;
             if(pos<16) top[pos]=i;
         }
-        U sum[511]={};
+        using Count = std::conditional_t<weighted, int64_t, int>;
+        Count sum[511]={}, total=0;
         for(int i:top) {
             cache(i);
             const Row& row=rows[slot[i]];
-            for(int q=0;q<511;q++) sum[q]+=row[q];
+            Count weight=1;
+            if constexpr(weighted) {
+                int excess=loss[i]-loss[top[0]];
+                if(excess>12) weight=0;
+                for(int j=excess;j<12;j++) weight*=19;
+            }
+            total+=weight;
+            for(int q=0;q<511;q++) sum[q]+=weight*row[q];
         }
-        int best=9,word=-1;
+        Count best=total+1;
+        int word=-1;
         for(int q=0;q<511;q++) {
             if(rows[slot[top[0]]][q]==rows[slot[top[1]]][q]) continue;
-            int gap=std::abs(sum[q]-8);
+            Count gap=std::abs(2*sum[q]-total);
             if(gap<best) {best=gap; word=q;}
         }
         if(word<0) return -2;
@@ -95,4 +105,8 @@ extern "C" int select186(int lazy,const U *pool,Answer answer,int *trace,int *st
 
 extern "C" int extend189(const U *pool,Answer answer,int *trace,int *stats,U *updated) {
     return run<true,8,56>(pool,answer,trace,stats,updated);
+}
+
+extern "C" int extend194(const U *pool,Answer answer,int *trace,int *stats,U *updated) {
+    return run<true,8,56,true>(pool,answer,trace,stats,updated);
 }

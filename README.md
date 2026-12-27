@@ -918,3 +918,5 @@ R118 post-hoc ambiguity grouping found 162/512 tasks uniquely identifiable from 
 [R192](results/r192/README.md) Ridge allocation shared 94/96 choices with likelihood ranking, recovered one fewer language and cost more (UNCERTAIN).
 
 [R193](results/r193/README.md) Refresh restored five targets but none won. Tie ordering explained four reversals (FAIL).
+
+[R194](results/r194/README.md) Weighted probes changed 376 traces but tied uniform recovery at 323/384 (UNCERTAIN).

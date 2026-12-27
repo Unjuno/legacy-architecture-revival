@@ -6,7 +6,7 @@ from five_targets import five_targets
 import r110_family_generalization as m
 
 
-def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None):
+def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weighted=False):
     out.mkdir()
     seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
             for r in map(json.loads,p.open()) if r['target'] is None}
@@ -63,7 +63,8 @@ def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None):
     assert allocated>0
     meta.update(panel_ns=clock()-start,panel_bytes=allocated,panel_peak_KiB=rss())
     callback = ct.CFUNCTYPE(ct.c_int,ct.c_int,ct.c_int)
-    lib.extend189.argtypes = [ct.c_void_p,callback]+[ct.c_void_p]*3
+    extend = lib.extend194 if weighted else lib.extend189
+    extend.argtypes = [ct.c_void_p,callback]+[ct.c_void_p]*3
 
 
     with (out/'runs.jsonl').open('x') as fh:
@@ -87,7 +88,7 @@ def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None):
                 extra = np.empty((8,2),np.int32)
                 work = np.empty(3,np.int32)
                 updated = np.empty(1024,np.uint8)
-                k = lib.extend189(pool.ctypes.data,callback(answer),extra.ctypes.data,
+                k = extend(pool.ctypes.data,callback(answer),extra.ctypes.data,
                                   work.ctypes.data,updated.ctypes.data)
                 if not 0<=k<1024: raise ValueError("native acquisition failed",k)
                 cutoff = int(pool[-1,0]) if diagnose else None
