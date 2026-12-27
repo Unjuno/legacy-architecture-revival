@@ -1,3 +1,5 @@
+**[R224 · Validated index reuse](results/r224/README.md)** — Compact file 2.25 MB, cold job 1.20–1.51× faster. H02 FAIL at the 2× threshold.
+
 **[R223 · Streaming construction](results/r223/README.md)** — Peak RSS down 40.6% versus R185. Cold speed 1.95–2.12×, H02 UNCERTAIN.
 
 **[R222 · Exact candidate search](results/r222/README.md)** — H02 PASS on 384 fresh tasks. Warm search 2.21–2.31× faster with identical ordering, peak RSS up 17.5%.
