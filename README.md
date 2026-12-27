@@ -1,3 +1,5 @@
+**[R340](results/r340/README.md) · Parallel questions** — On 768 fresh tasks one diverse batch recovered 611 languages versus 433 with learned uncertainty. Three batches recovered 670 versus 674 sequentially. The modeled latency benefit needs quality confirmation.
+
 **[R339](results/r339/README.md) · Learned question priorities** — On 768 fresh tasks learned tie breaking changed 765 traces but recovered only one more language than adaptive voting. Charged time rose from 5.12 to 15.61 ms.
 
 **[R338](results/r338/README.md) · Third replies** — In 147 eligible conflicts on 1536 new tasks, asking a third time recovered 99 languages versus 101 with an unused question. All registered margins remain uncertain.
