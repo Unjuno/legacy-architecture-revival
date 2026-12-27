@@ -1369,3 +1369,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R182](../results/r182/README.md) Sequential search recovered 282/384 without a model and 293 with learned priorities. The incremental benefit is UNCERTAIN.
 
 [R183](../results/r183/README.md) Edge-seven widening saved 40 true prefixes but only 12 reached exact recovery. The five-point gain remains UNCERTAIN.
+
+[R184](../results/r184/README.md) Exact pruning matched all 384 exhaustive shortlists and reduced warm construction time by 30.8% (PASS). Deployment was unchanged.
