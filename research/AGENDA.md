@@ -1337,3 +1337,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R166](../results/r166/README.md) With refresh, earlier adaptation recovered 680/768 versus 558 (PASS). Freezing sixteen after twelve answers caps expected recovery at 51.64% even with eligibility known.
 
 [R167](../results/r167/README.md) Stable top sixteen preserved all 768 decisions. Construction plus one batch 2.53–2.66× faster than NumPy (PASS), 1.67–1.87× vs native full sort. Shared inference unchanged.
+
+[R168](../results/r168/README.md) Bit packing preserved 768 decisions and reduced isolated peak RSS about 26%. Latency overhead gate UNCERTAIN.
