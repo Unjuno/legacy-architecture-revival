@@ -763,3 +763,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R123](../results/r123/README.md) found UNCERTAIN transfer from learned question frequencies under 5% answer flips. The online teacher recovered 175–181 of 256 per seed versus 140–161 learned. Next isolate candidate context with a small sampled committee under the same 24 calls.
 
 [R124](../results/r124/README.md) found mixed effects of learned tie breaking (+1, +11, −4 recoveries per 256) after balancing eight candidates. Both registered contrasts remain UNCERTAIN. Next isolate the shared cost of selecting low-loss candidates while preserving exact question traces.
+
+[R125](../results/R125.md) preserved 768 noisy acquisition traces with 4.49–4.85x median paired speedups. Next apply the same packed backend to the 128-candidate teacher before judging the value of smaller committees.
