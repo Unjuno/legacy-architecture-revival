@@ -1447,3 +1447,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R221](../results/r221/README.md) Early termination preserved optimal capacity. Prioritize the millisecond candidate scan.
 
 [R222](../results/r222/README.md) Warm search passed. Build the transposed index directly to reduce conversion peak.
+
+[R223](../results/r223/README.md) Streaming removed the conversion peak. Compare validated index reuse at startup.

@@ -945,3 +945,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R221](../results/r221/README.md) Early termination preserved optimal capacity. Prioritize the millisecond candidate scan.
 
 [R222](../results/r222/README.md) Warm search passed. Build the transposed index directly to reduce conversion peak.
+
+[R223](../results/r223/README.md) Streaming removed the conversion peak. Compare validated index reuse at startup.

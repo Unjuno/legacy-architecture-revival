@@ -1,3 +1,5 @@
+**[R223 · Streaming construction](results/r223/README.md)** — Peak RSS down 40.6% versus R185. Cold speed 1.95–2.12×, H02 UNCERTAIN.
+
 **[R222 · Exact candidate search](results/r222/README.md)** — H02 PASS on 384 fresh tasks. Warm search 2.21–2.31× faster with identical ordering, peak RSS up 17.5%.
 
 **[R221 · Early termination](results/r221/README.md)** — H09 PASS for four-table planning only, 6.1–7.1× faster. Initial candidate search still dominates.

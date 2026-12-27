@@ -15,7 +15,8 @@ struct Graph {
 vector<Graph> graphs;
 long long languages;
 
-void generate(Graph& g, int pos, int seen) {
+template<class Emit>
+void enumerate_graphs(Graph& g, int pos, int seen, Emit& emit) {
     if (pos == 10) {
         if (seen != 5) return;
         for (int q=1; q<511; ++q)
@@ -37,13 +38,20 @@ void generate(Graph& g, int pos, int seen) {
             }
             if (ok) g.masks.push_back(m);
         }
-        languages += g.masks.size();
-        graphs.push_back(g);
+        emit(g);
         return;
     }
     if (pos/2 >= seen) return;
     for (int v=0; v<=min(seen,4); ++v) {
         g.t[pos]=v;
-        generate(g,pos+1,max(seen,v+1));
+        enumerate_graphs(g,pos+1,max(seen,v+1),emit);
     }
+}
+
+void generate(Graph& g, int pos, int seen) {
+    auto store=[](const Graph& row) {
+        languages += row.masks.size();
+        graphs.push_back(row);
+    };
+    enumerate_graphs(g,pos,seen,store);
 }
