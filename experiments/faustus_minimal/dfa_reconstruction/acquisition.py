@@ -37,7 +37,7 @@ def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weigh
             if seed0 in (20501,20601):
                 from r203 import reversed_sample
                 targets = reversed_sample(targets, seed, out, include_panel=True)
-            for i in range(512 if seed0==21601 else 256 if seed0==21701 else 320 if seed0 in (20501,20601) else 128):
+            for i in range(512 if seed0==21601 else 256 if seed0 in (21701,21801) else 320 if seed0 in (20501,20601) else 128):
                 gold = next(targets)
                 key = seed*1000+i
                 rng = random.Random(key)
@@ -91,7 +91,7 @@ def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weigh
             assert count==1024
             rec = dict(key=r['key'],scan_ns=clock()-start,digest=hashlib.sha256(pool.tobytes()).hexdigest())
             if pair_policy:
-                pair_policy(rec, pool, lambda q: m.accepts(*r["gold"],m.WORDS[q])^r["noise"][40])
+                pair_policy(rec, pool, lambda q,j=0: m.accepts(*r["gold"],m.WORDS[q])^r["noise"][40+j])
             if initial_policy:
                 initial_policy(rec, pool, trace)
             initial_cutoff = int(pool[-1,0]) if diagnose else None

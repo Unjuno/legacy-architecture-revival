@@ -1,0 +1,176 @@
+{
+  "decision": "FAIL",
+  "base": 336,
+  "calls": 118,
+  "base_ns": {
+    "total": 7550430297,
+    "median": 9752462.0,
+    "span": [
+      2285334,
+      46692127
+    ]
+  },
+  "pairs": {
+    "eligible": 82,
+    "gains": 41,
+    "losses": 0,
+    "extra_ns": 24761842
+  },
+  "broad": {
+    "eligible": 86,
+    "gains": 25,
+    "losses": 0,
+    "extra_ns": 36527969
+  },
+  "fixed": {
+    "eligible": 43,
+    "gains": 28,
+    "losses": 1,
+    "extra_ns": 35700717
+  },
+  "adaptive": {
+    "eligible": 43,
+    "gains": 28,
+    "losses": 1,
+    "extra_ns": 34856358
+  },
+  "diagnostic": {
+    "triples": 55,
+    "different_questions": 3,
+    "different_outputs": 0
+  },
+  "blocks": [
+    {
+      "seed": 21801,
+      "calls": 42,
+      "base": 105,
+      "pairs": {
+        "eligible": 28,
+        "gains": 16,
+        "losses": 0,
+        "extra_ns": 6000450
+      },
+      "broad": {
+        "eligible": 34,
+        "gains": 11,
+        "losses": 0,
+        "extra_ns": 15048829
+      },
+      "fixed": {
+        "eligible": 17,
+        "gains": 11,
+        "losses": 1,
+        "extra_ns": 12179358
+      },
+      "adaptive": {
+        "eligible": 17,
+        "gains": 11,
+        "losses": 1,
+        "extra_ns": 11602632
+      },
+      "diagnostic": {
+        "triples": 21,
+        "different_questions": 0,
+        "different_outputs": 0
+      },
+      "ci": [
+        [
+          -0.05859375,
+          0.015625
+        ],
+        [
+          0.0,
+          0.0078125
+        ]
+      ]
+    },
+    {
+      "seed": 21802,
+      "calls": 42,
+      "base": 118,
+      "pairs": {
+        "eligible": 32,
+        "gains": 13,
+        "losses": 0,
+        "extra_ns": 12939243
+      },
+      "broad": {
+        "eligible": 24,
+        "gains": 9,
+        "losses": 0,
+        "extra_ns": 7594384
+      },
+      "fixed": {
+        "eligible": 11,
+        "gains": 8,
+        "losses": 0,
+        "extra_ns": 7088898
+      },
+      "adaptive": {
+        "eligible": 11,
+        "gains": 8,
+        "losses": 0,
+        "extra_ns": 6954743
+      },
+      "diagnostic": {
+        "triples": 17,
+        "different_questions": 3,
+        "different_outputs": 0
+      },
+      "ci": [
+        [
+          -0.05078125,
+          0.015625
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "seed": 21803,
+      "calls": 34,
+      "base": 113,
+      "pairs": {
+        "eligible": 22,
+        "gains": 12,
+        "losses": 0,
+        "extra_ns": 5822149
+      },
+      "broad": {
+        "eligible": 28,
+        "gains": 5,
+        "losses": 0,
+        "extra_ns": 13884756
+      },
+      "fixed": {
+        "eligible": 15,
+        "gains": 9,
+        "losses": 0,
+        "extra_ns": 16432461
+      },
+      "adaptive": {
+        "eligible": 15,
+        "gains": 9,
+        "losses": 0,
+        "extra_ns": 16298983
+      },
+      "diagnostic": {
+        "triples": 17,
+        "different_questions": 0,
+        "different_outputs": 0
+      },
+      "ci": [
+        [
+          -0.04296875,
+          0.01953125
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  ]
+}

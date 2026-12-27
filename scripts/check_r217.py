@@ -36,3 +36,21 @@ def verify(task,log,pool,votes,rec):
         rec[name] = int(m.equivalent((table[:10],table[10]),task['gold']))
         assert rec[name]==int(table==target)
     assert rec['target']==int(rec['reachable'] and not task['noise'][40])
+    if task['key']//100000==218 and n>=3:
+        # Maximizing minority counts minimizes absolute imbalances.
+        margins = [abs((2*v[v[:,q]==bit]-1).sum(0)) for bit in (0,1)]
+        fixed = int((margins[0]+margins[1]).argmin())
+        y = labels[q]
+        adaptive = int(margins[y].argmin()) if (v[:,q]==y).sum()>1 else fixed
+        if n==3:
+            assert fixed==adaptive
+        rec['changed_query'] = fixed!=adaptive
+        for name,word in [('fixed',fixed),('adaptive',adaptive)]:
+            z = m.accepts(*task['gold'],m.WORDS[word])^task['noise'][41]
+            assert (word,z)==(log[name]['q'],log[name]['y'])
+            winner = max(range(n),key=lambda i:int(v[i,q]==y)+int(v[i,word]==z))
+            table = tables[winner]
+            assert table==log[name]['model']
+            rec[name] = int(m.equivalent((table[:10],table[10]),task['gold']))
+            assert rec[name]==int(table==target)
+        rec['changed_output'] = log['fixed']['model']!=log['adaptive']['model']

@@ -1437,3 +1437,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R216](../results/r216/README.md) One distinguishing label replicated at +5.09 pp. Test larger ties at matched budget.
 
 [R217](../results/r217/README.md) One binary answer left 36 eligible truths unreachable on larger ties. Test two adaptive answers at equal budget.
+
+[R218](../results/r218/README.md) Triple symmetry erased adaptation. Test four-way ties against jointly optimized fixed queries.

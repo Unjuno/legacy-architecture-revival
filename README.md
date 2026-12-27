@@ -1,3 +1,5 @@
+**[R218 · Adaptive versus fixed probes](results/r218/README.md)** — H06 FAIL under smallest-tie allocation. Both two-question policies recovered 363/768 versus 377 for pairs.
+
 **[R217 · Allocating one answer](results/r217/README.md)** — At 129 calls, pairs gained 45 recoveries and larger ties gained 21. Larger-tie H06 UNCERTAIN.
 
 **[R216 · One-label replication](results/r216/README.md)** — H06 PASS on fresh synthetic two-way ties. 767/1536 exact versus 688.82 expected random at 262 extra answers.
