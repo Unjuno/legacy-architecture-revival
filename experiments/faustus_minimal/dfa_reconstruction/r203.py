@@ -5,7 +5,7 @@ from time import perf_counter_ns as clock
 from r202 import cell
 
 
-def reversed_sample(targets,seed,out):
+def reversed_sample(targets,seed,out,include_panel=False):
     rng = random.Random(seed+700000000)
     start = clock()
     accepted = []
@@ -20,7 +20,7 @@ def reversed_sample(targets,seed,out):
                     panel = dict(gold=accepted.copy(),generation_ns=clock()-start)
                     (out/f'{seed}.panel').write_text(json.dumps(panel))
                 if len(accepted)==320:
-                    return iter(accepted[64:])
+                    return iter(accepted if include_panel else accepted[64:])
     raise RuntimeError("insufficient proposals")
 
 

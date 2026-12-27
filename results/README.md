@@ -582,3 +582,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R202](../results/r202/README.md) Matched and reversed structural weights gave opposite signs for learned tie selection. H06 UNCERTAIN.
 
 [R203](../results/r203/README.md) Recalibration after synthetic reversal gained 2.61 pp over frozen selection. H06 UNCERTAIN.
+
+[R204](../results/r204/README.md) Bank calibration matched labeled accuracy on three fixed panels. H06 UNCERTAIN under panel variation.

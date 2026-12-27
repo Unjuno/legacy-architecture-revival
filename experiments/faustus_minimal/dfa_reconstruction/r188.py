@@ -6,11 +6,12 @@ from five_targets import five_targets
 import r110_family_generalization as m
 
 out = Path(sys.argv[1])
-if sys.argv[3:] not in ([], ["--r196"], ["--r197"], ["--r198"], ["--r200"], ["--r201"], ["--r202"], ["--r203"]):
-    raise SystemExit("optional argument: --r196, --r197, --r198, --r200, --r201, --r202 or --r203")
+options = {f'--r{i}':i*100+1 for i in (196,197,198,200,201,202,203,204)}
+if sys.argv[3:] and (len(sys.argv)!=4 or sys.argv[3] not in options):
+    raise SystemExit("optional argument: "+", ".join(options))
 short = bool(sys.argv[3:])
-fast = sys.argv[3:] in (["--r197"], ["--r198"], ["--r200"], ["--r201"], ["--r202"], ["--r203"])
-first = int(sys.argv[3][3:])*100+1 if short else 18801
+first = options[sys.argv[3]] if short else 18801
+fast = first >= 19701
 steps = 8 if short else 16
 out.mkdir()
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
@@ -28,6 +29,9 @@ if short:
         if cycle == 199:  # Reused R198 structures.
             continue
         folder = Path(f'results/r{cycle}')
+        if cycle == 203:
+            for seed in range(20301,20304):
+                seen.update(tuple(t) for t,_,_ in map(json.loads,(folder/f'{seed}.proposals').open()))
         if cycle in (194,195):
             folder /= 'uniform'
         seen.update(tuple(r['gold'][0]) for r in map(json.loads,(folder/'tasks.jsonl').open()))
@@ -36,10 +40,10 @@ start = time.perf_counter_ns()
 with (out/'tasks.jsonl').open('x') as fh:
     for seed in range(first,first+3):
         targets = five_targets(seed, seen)
-        if first == 20301:
+        if first in (20301,20401):
             from r203 import reversed_sample
-            targets = reversed_sample(targets,seed,out)
-        for i in range(256 if fast else 128):
+            targets = reversed_sample(targets,seed,out,include_panel=first==20401)
+        for i in range(320 if first==20401 else 256 if fast else 128):
             gold = next(targets)
             key = seed*1000+i
             rng = random.Random(key)

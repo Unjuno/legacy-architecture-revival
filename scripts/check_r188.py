@@ -11,19 +11,22 @@ logs = list(map(json.loads,(root/'acquired.jsonl').open()))
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
         for r in map(json.loads,p.open()) if r['target'] is None}
 first = rows[0]['key']//1000
-steps = {18801:16,19601:8,19701:8,19801:8,20001:8,20101:8,20201:8,20301:8}[first]
-size = 256 if first>=19701 else 128
+steps = {18801:16,19601:8,19701:8,19801:8,20001:8,20101:8,20201:8,20301:8,20401:8}[first]
+size = 320 if first==20401 else 256 if first>=19701 else 128
 assert len(rows)==len(logs)==3*size
 for cycle in (178,179,180,183,187)+tuple(range(188,first//100)):
     if cycle == 199:
         continue
     folder = Path(f'results/r{cycle}')
+    if cycle == 203:
+        for path in folder.glob("*.proposals"):
+            seen.update(tuple(t) for t,_,_ in map(json.loads,path.open()))
     if cycle in (194,195):
         folder /= 'uniform'
     seen.update(tuple(r['gold'][0]) for r in map(json.loads,(folder/'tasks.jsonl').open()))
 with np.load('results/r181/train.npz') as train:
     seen.update(map(tuple,train['y'][:,:50].reshape(-1,10,5).argmax(2)))
-if first == 20301:
+if first in (20301,20401):
     from five_targets import five_targets
     proposed = seen.copy()
     for block in range(3):
@@ -41,7 +44,7 @@ if first == 20301:
                 accepted.append([t,a])
         assert len(accepted)==320
         assert accepted[:64]==json.loads((root/f'{seed}.panel').read_text())['gold']
-        assert accepted[64:]==[r['gold'] for r in rows[block*size:(block+1)*size]]
+        assert accepted[320-size:]==[r['gold'] for r in rows[block*size:(block+1)*size]]
 panel = json.load(open('results/r152/panels.json'))['panel']
 for r in rows:
     t,a = r['gold']
@@ -51,13 +54,16 @@ for r in rows:
 
 def run(block):
     seed = first+block
-    tests = list(map(json.loads,(root/f'{seed}.jsonl').open()))
+    tests = ([None]*size if first==20401 else
+             list(map(json.loads,(root/f'{seed}.jsonl').open())))
     assert len(tests)==size
     out = []
     for i,test in enumerate(tests):
         key = seed*1000+i
         r,log = rows[size*block+i],logs[size*block+i]
-        assert key==r['key']==log['key']==test['key']
+        assert key==r['key']==log['key']
+        if first!=20401:
+            assert key==test['key']
         rng = random.Random(key)
         assert r['noise']==[int(rng.random()<.05) for _ in range(40+steps)]
         qs = panel+random.Random(key+1000000).sample([q for q in range(511) if q not in panel],32)[:16]
@@ -78,6 +84,9 @@ def run(block):
             start = 2+19*j
             assert list(bank[start:start+11])==pool[k,1:].tolist()
             assert int.from_bytes(bank[start+11:start+19],'little')==weights[j]
+        if first==20401:
+            out.append(dict(key=key,D_exact=direct['exact']))
+            continue
         train = ''.join(random.Random(key+400000000).choices('ab',k=256*70))
         rng = random.Random(key+500000000)
         testwords = ''.join(rng.choices('ab',k=64*70))

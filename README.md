@@ -1,3 +1,5 @@
+**[R204 · Calibration without new structure labels](results/r204/README.md)** — First-candidate counts matched likelihood weighting on all 768 tasks. Both gained 1.12 pp over direct selection using 9216 extra noisy answers. H06 UNCERTAIN.
+
 **[R203 · Recalibration after reversal](results/r203/README.md)** — 64 labels per block gained 2.61 pp over a frozen ranking and 1.44 pp over uniform ties on fresh synthetic tasks. H06 UNCERTAIN.
 
 **[R202 · Structural bias](results/r202/README.md)** — Learned tie selection gained 1.25 pp under matched weighting and lost 0.82 pp under reversal. H06 UNCERTAIN on synthetic data.
