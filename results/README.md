@@ -544,3 +544,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R183](../results/r183/README.md) Edge-seven widening saved 40 true prefixes but only 12 reached exact recovery. The five-point gain remains UNCERTAIN.
 
 [R184](../results/r184/README.md) Exact pruning matched all 384 exhaustive shortlists and reduced warm construction time by 30.8% (PASS). Deployment was unchanged.
+
+[R185](../results/r185/README.md) Reusing a fixed query panel with safe pruning cut warm construction by 18.1% versus R184 P in paired replay (PASS). Extra mask storage was 3.21 MB.

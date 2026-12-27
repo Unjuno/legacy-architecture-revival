@@ -36,8 +36,9 @@ static int lower(const Bits *states,Bits labels) {
     return total;
 }
 
-template<bool prune>
-static int run(const int *trace,Byte *out,int *stats) {
+using Panel = array<uint32_t,5>;
+template<bool prune, bool cached=false, bool early=false>
+static int run(const int *trace,Byte *out,int *stats,const Panel *index=nullptr) {
     Bits labels=0;
     int q[40];
     for(int i=0;i<40;i++) {
@@ -53,8 +54,15 @@ static int run(const int *trace,Byte *out,int *stats) {
         for(size_t j=first;j<stop;j++) {
             const auto& g=graphs[j];
             Bits states[5]={}, pred[32]={};
-            for(int i=0;i<40;i++) states[g.endpoint[q[i]]]|=Bits(1)<<i;
             stats[2]++;
+            if constexpr(cached) {
+                for(int s=0;s<5;s++) states[s]=index[j][s];
+                if(early && skip(lower(states,labels))) {
+                    stats[5]++;
+                    continue;
+                }
+            }
+            for(int i=cached?24:0;i<40;i++) states[g.endpoint[q[i]]]|=Bits(1)<<i;
             if(prune && skip(lower(states,labels))) continue;
             stats[3]++;
             stats[4]+=g.masks.size();
