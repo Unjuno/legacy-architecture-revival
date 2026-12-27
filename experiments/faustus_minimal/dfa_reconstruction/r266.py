@@ -24,7 +24,7 @@ def acquire(key,pool,answer,policy):
     return [[q,answer(q,j)] for j,q in enumerate(qs)]
 
 
-def task(r):
+def task(r,policies=('active','uniform','disagree'),planner=acquire):
     key = r['key']
     x = r['short']
     target = bytes((*r['gold'][0],r['gold'][1]))
@@ -35,11 +35,10 @@ def task(r):
         return m.accepts(*r['gold'],m.WORDS[q])^noise[j]
 
     rec = dict(key=key,base_ns=x['total_ns'])
-    policies = ['active','uniform','disagree']
-    for policy in random.Random(key).sample(policies,3):
+    for policy in random.Random(key).sample(policies,len(policies)):
         start = clock()
         pool = np.frombuffer(bytes.fromhex(x['final']),np.uint8).reshape(16,12)
-        trace = acquire(key,pool,answer,policy)
+        trace = planner(key,pool,answer,policy)
         asked = clock()
         loss = update(pool,trace)
         scored = clock()

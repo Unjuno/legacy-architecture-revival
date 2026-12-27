@@ -13,7 +13,7 @@ def records(path):
         yield from map(json.loads,f)
 
 
-def check(r,x):
+def check(r,x,policies=('uniform','disagree','active'),plans=None):
     key = r['key']
     assert x['key']==key
     target = bytes((*r['gold'][0],r['gold'][1]))
@@ -22,10 +22,12 @@ def check(r,x):
     assert len(set(tables))==16
     words = [bin(i+1)[3:] for i in range(511)]
     votes = [[run(t,w) for t in tables] for w in words]
-    for policy in ('uniform','disagree','active'):
+    for policy in policies:
         arm = x[policy]
         options = [i for i,v in enumerate(votes) if policy!='disagree' or min(v)!=max(v)]
         qs = random.Random(key+800000000).choices(options,k=4)
+        if plans and policy in plans:
+            qs = plans[policy]
         rng = random.Random(key+600000000)
         losses = list(raw[::12])
         assert len(arm['trace'])==4
