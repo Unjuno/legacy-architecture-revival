@@ -61,7 +61,7 @@ def minimal(t):
     return (np.diff(np.sort(h,axis=1),axis=1)>0).all(1)
 
 
-def propose(p,trace,key,answer):
+def propose(p,trace,key,answer, passive=False):
     t0 = clock()
     body = draw(p,np.random.default_rng(key).random((4096,15)))
     ok = body[minimal(body)]
@@ -80,6 +80,8 @@ def propose(p,trace,key,answer):
     order = errors.argsort(kind='stable')
     ranked = pool[order]
     t2 = clock()
+    if passive:
+        return ranked, dict(selected=0,valid=len(ok),unique=len(idx),proposal_ns=t1-t0,rank_ns=t2-t1)
     log = policy(np.column_stack((errors[order],ranked)).astype(int),'active',None,answer,16)
     log.update(valid=len(ok),unique=len(idx),proposal_ns=t1-t0,rank_ns=t2-t1)
     return ranked,log

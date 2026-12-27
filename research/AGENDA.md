@@ -1453,3 +1453,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R224](../results/r224/README.md) Compact reuse amortized after an estimated 3–5 jobs. Scan time dominates.
 
 [R225](../results/r225/README.md) preserved all rankings. Test combined filtering and count conservation in the complete pipeline next.
+
+[R226](../results/r226/README.md) H02 FAIL, H10 UNCERTAIN. Interleave full paths to check scheduling effects.
