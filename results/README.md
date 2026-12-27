@@ -488,3 +488,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R154](../results/r154/README.md) 18 fixed calls missed the speed gate. A selected 12-call prefix recovered 573/768 vs 526 random starts. [R155](../results/r155/README.md) bounds expected recovery after 21 fixed calls at 68.75% for this panel and population. Next independently replicate the 12-call prefix.
 
 [R156](../results/r156/README.md) replicated the frozen 12-question prefix gain (1122/1536 vs 1017 per-task random, PASS for recovery). Timing was similar. Next isolate word selection from length composition using multiple matched panels.
+
+[R157](../results/r157/README.md) selected questions recovered 74.48% vs 71.03% for length-matched panels. All three crossed intervals included zero (UNCERTAIN). Next test robustness under noise shift.
