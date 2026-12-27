@@ -1,3 +1,5 @@
+**[R263](results/r263/README.md) · Certified question stopping** — 1,321 probes saved, identical tables on 768 fresh tasks and 14.4% lower shared-setup construction time.
+
 **[R262](results/r262/README.md) · Certified selective search** — Identical compiled tables on 768 fresh tasks, 45.1% lower construction time with shared setup.
 
 **[R261](results/r261/README.md) · Omit final catalogue search** — 42.8% less construction time with shared setup, four regressions in 768 tasks. Quality UNCERTAIN.

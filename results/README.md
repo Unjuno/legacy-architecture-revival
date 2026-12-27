@@ -698,3 +698,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R261](../results/r261/README.md) saves construction time but misses the rare-loss guard. Next test selective final search.
 
 [R262](../results/r262/README.md) passed output and cost gates. Next isolate final query acquisition.
+
+[R263](../results/r263/README.md) passed stopping and cost checks. Next test serving against a paired lightweight teacher.
