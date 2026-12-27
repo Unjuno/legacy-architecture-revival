@@ -1,3 +1,5 @@
+**[R254 · Question pool width](results/r254/README.md)** — Wider questions gained 0.509 pp with broad reranking and lost 0.317 pp with narrow reranking. H06 UNCERTAIN.
+
 **[R253 · Reranking after questions](results/r253/README.md)** — Eight new targets reached the shortlist, none selected. H06 UNCERTAIN.
 
 **[R252 · Four distinguishing answers](results/r252/README.md)** — 36/36 available targets recovered, 24 absent. H06 UNCERTAIN across blocks.
