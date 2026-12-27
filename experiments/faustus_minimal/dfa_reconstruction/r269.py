@@ -11,7 +11,7 @@ from r266 import ask, clock, construct, count, m, update
 from r268 import after
 
 
-def finish(r,direct):
+def finish(r,direct,extra=None):
     key = r['key']
     start = clock()
     pool = np.frombuffer(bytes.fromhex(r['short']['final']),np.uint8).reshape(16,12)
@@ -23,6 +23,8 @@ def finish(r,direct):
     trace = ask(pool,answer)
     asked = clock()
     loss = update(pool,trace)
+    if extra is not None:
+        extra(key,pool,loss,trace,answer)
     scored = clock()
     if direct:
         table = pool[loss.argmin(),1:].tobytes()
