@@ -27,6 +27,8 @@ if conditional:
     seeds = range(26501,26504)
 if probes:
     seeds = range(26701,26704)
+if sys.argv[2:]==["--r299"]:
+    seeds, width, stopped = range(39901,39904), 128, True
 paired = sys.argv[2:]==['--r250']
 if paired:
     arms += 'w'
