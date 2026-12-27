@@ -1589,3 +1589,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R294](../results/r294/README.md) extended bounds improved point estimates. Test tie resolution on fixed candidate pools.
 
 [R295](../results/r295/README.md) tie selection uncertain. Compare matched distinguishing and random queries.
+
+[R296](../results/r296/README.md) fixed tie sets cannot reach 95% on archived words. Reopen near-minima at matched query counts.

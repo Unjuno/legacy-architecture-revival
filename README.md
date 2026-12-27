@@ -1,3 +1,5 @@
+**[R296](results/r296/README.md) · Distinguishing questions** — Four targeted answers recovered 199/384 versus 159 random on learned pools. Even test-informed selection within these ties tops out at 93.02% word accuracy.
+
 **[R295](results/r295/README.md) · Frozen ties** — Behavioral consensus raised observed word accuracy on all four pools, with no gain in exact recovery over first minimum. Registered effects uncertain.
 
 **[R294](results/r294/README.md) · Unresolved transitions** — Shared suffix conflicts raised empirical recovery from 92 to 138/384. Learned extension reached 146, catalogue 156. All three registered comparisons uncertain.
