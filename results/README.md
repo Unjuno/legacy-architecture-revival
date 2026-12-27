@@ -742,3 +742,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R284](../results/r284/README.md) identified 43 answers for independent replication. No confirmed H2 pass.
 
 [R285](../results/r285/README.md) did not replicate 2× at 43 answers. Test query choice at fixed budget.
+
+[R286](../results/r286/README.md) weighted selection inconclusive. Interleave both policies against a common teacher control.

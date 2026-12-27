@@ -24,3 +24,6 @@ for arm in B X; do
     python scripts/r249_analysis.py "$out/$arm" --r286
     python scripts/r285_cost.py "$out/$arm" > "$out/$arm/cost.json"
 done
+python scripts/test_r286.py "$out" "$p/lib.so"
+python scripts/r286_analysis.py "$out" > "$out/changes.json"
+python scripts/r286_mix.py "$out" > "$out/mix.json"
