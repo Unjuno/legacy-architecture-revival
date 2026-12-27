@@ -1269,3 +1269,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R125](../results/R125.md) preserved 768 noisy acquisition traces with 4.49–4.85x median paired speedups. Next apply the same packed backend to the 128-candidate teacher before judging the value of smaller committees.
 
 [R126–127](../results/R126-R127.md) found 3.48–3.94× median paired acquisition speed for eight versus 128 after changing enumeration. Accuracy within one point remains UNCERTAIN. Next compare intermediate committee sizes on fresh targets with identical extraction and isolated memory accounting.
+
+[R128](../results/r128/README.md) failed the twofold construction speed criterion for 32 versus 128 voters. No intermediate size cleared both quality and speed across blocks. Next isolate enumeration cost with interleaved timing and a fixed extraction algorithm.
