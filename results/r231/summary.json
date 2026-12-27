@@ -1,0 +1,545 @@
+{
+  "all": {
+    "shared": [
+      95.0,
+      428.5,
+      835.0
+    ],
+    "OO": {
+      "exact": 366,
+      "correct": 38223
+    },
+    "ON": {
+      "exact": 368,
+      "correct": 38215
+    },
+    "NO": {
+      "exact": 367,
+      "correct": 38219
+    },
+    "NN": {
+      "exact": 367,
+      "correct": 38189
+    },
+    "OO_NO": {
+      "transitions": [
+        1,
+        0,
+        383
+      ],
+      "questions": 218,
+      "delta": 0.0026041666666666665,
+      "winners": 4
+    },
+    "OO_ON": {
+      "transitions": [
+        3,
+        1,
+        380
+      ],
+      "questions": 383,
+      "delta": 0.005208333333333333,
+      "winners": 15
+    },
+    "ON_NN": {
+      "transitions": [
+        1,
+        2,
+        381
+      ],
+      "questions": 224,
+      "delta": -0.0026041666666666665,
+      "winners": 9
+    },
+    "NO_NN": {
+      "transitions": [
+        1,
+        1,
+        382
+      ],
+      "questions": 384,
+      "delta": 0.0,
+      "winners": 14
+    },
+    "OO_NN": {
+      "transitions": [
+        2,
+        1,
+        381
+      ],
+      "questions": 384,
+      "delta": 0.0026041666666666665,
+      "winners": 15
+    }
+  },
+  "excluded": {
+    "shared": [
+      95.0,
+      377.0,
+      701.0
+    ],
+    "OO": {
+      "exact": 0,
+      "correct": 810
+    },
+    "ON": {
+      "exact": 0,
+      "correct": 775
+    },
+    "NO": {
+      "exact": 1,
+      "correct": 806
+    },
+    "NN": {
+      "exact": 1,
+      "correct": 803
+    },
+    "OO_NO": {
+      "transitions": [
+        1,
+        0,
+        8
+      ],
+      "questions": 7,
+      "delta": 0.1111111111111111,
+      "winners": 4
+    },
+    "OO_ON": {
+      "transitions": [
+        0,
+        0,
+        9
+      ],
+      "questions": 9,
+      "delta": 0.0,
+      "winners": 8
+    },
+    "ON_NN": {
+      "transitions": [
+        1,
+        0,
+        8
+      ],
+      "questions": 8,
+      "delta": 0.1111111111111111,
+      "winners": 6
+    },
+    "NO_NN": {
+      "transitions": [
+        0,
+        0,
+        9
+      ],
+      "questions": 9,
+      "delta": 0.0,
+      "winners": 7
+    },
+    "OO_NN": {
+      "transitions": [
+        1,
+        0,
+        8
+      ],
+      "questions": 9,
+      "delta": 0.1111111111111111,
+      "winners": 8
+    }
+  },
+  "H06": "FAIL",
+  "22801": {
+    "shared": [
+      209.0,
+      422.0,
+      768.0
+    ],
+    "OO": {
+      "exact": 123,
+      "correct": 12739
+    },
+    "ON": {
+      "exact": 123,
+      "correct": 12747
+    },
+    "NO": {
+      "exact": 123,
+      "correct": 12732
+    },
+    "NN": {
+      "exact": 122,
+      "correct": 12711
+    },
+    "OO_NO": {
+      "transitions": [
+        0,
+        0,
+        128
+      ],
+      "questions": 78,
+      "delta": 0.0,
+      "winners": 1,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "questions_ci": [
+        0.5234375,
+        0.6953125
+      ]
+    },
+    "OO_ON": {
+      "transitions": [
+        1,
+        1,
+        126
+      ],
+      "questions": 128,
+      "delta": 0.0,
+      "winners": 4,
+      "delta_ci": [
+        -0.0234375,
+        0.0234375
+      ],
+      "questions_ci": [
+        1.0,
+        1.0
+      ]
+    },
+    "ON_NN": {
+      "transitions": [
+        0,
+        1,
+        127
+      ],
+      "questions": 79,
+      "delta": -0.0078125,
+      "winners": 3,
+      "delta_ci": [
+        -0.0234375,
+        0.0
+      ],
+      "questions_ci": [
+        0.53125,
+        0.703125
+      ]
+    },
+    "NO_NN": {
+      "transitions": [
+        0,
+        1,
+        127
+      ],
+      "questions": 128,
+      "delta": -0.0078125,
+      "winners": 4,
+      "delta_ci": [
+        -0.0234375,
+        0.0
+      ],
+      "questions_ci": [
+        1.0,
+        1.0
+      ]
+    },
+    "OO_NN": {
+      "transitions": [
+        0,
+        1,
+        127
+      ],
+      "questions": 128,
+      "delta": -0.0078125,
+      "winners": 4,
+      "delta_ci": [
+        -0.0234375,
+        0.0
+      ],
+      "questions_ci": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "22802": {
+    "shared": [
+      122.0,
+      439.0,
+      730.0
+    ],
+    "OO": {
+      "exact": 120,
+      "correct": 12721
+    },
+    "ON": {
+      "exact": 121,
+      "correct": 12713
+    },
+    "NO": {
+      "exact": 120,
+      "correct": 12716
+    },
+    "NN": {
+      "exact": 120,
+      "correct": 12708
+    },
+    "OO_NO": {
+      "transitions": [
+        0,
+        0,
+        128
+      ],
+      "questions": 74,
+      "delta": 0.0,
+      "winners": 1,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "questions_ci": [
+        0.4921875,
+        0.6640625
+      ]
+    },
+    "OO_ON": {
+      "transitions": [
+        1,
+        0,
+        127
+      ],
+      "questions": 128,
+      "delta": 0.0078125,
+      "winners": 6,
+      "delta_ci": [
+        0.0,
+        0.0234375
+      ],
+      "questions_ci": [
+        1.0,
+        1.0
+      ]
+    },
+    "ON_NN": {
+      "transitions": [
+        0,
+        1,
+        127
+      ],
+      "questions": 71,
+      "delta": -0.0078125,
+      "winners": 3,
+      "delta_ci": [
+        -0.0234375,
+        0.0
+      ],
+      "questions_ci": [
+        0.46875,
+        0.640625
+      ]
+    },
+    "NO_NN": {
+      "transitions": [
+        0,
+        0,
+        128
+      ],
+      "questions": 128,
+      "delta": 0.0,
+      "winners": 6,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "questions_ci": [
+        1.0,
+        1.0
+      ]
+    },
+    "OO_NN": {
+      "transitions": [
+        0,
+        0,
+        128
+      ],
+      "questions": 128,
+      "delta": 0.0,
+      "winners": 6,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "questions_ci": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "22803": {
+    "shared": [
+      95.0,
+      420.0,
+      835.0
+    ],
+    "OO": {
+      "exact": 123,
+      "correct": 12763
+    },
+    "ON": {
+      "exact": 124,
+      "correct": 12755
+    },
+    "NO": {
+      "exact": 124,
+      "correct": 12771
+    },
+    "NN": {
+      "exact": 125,
+      "correct": 12770
+    },
+    "OO_NO": {
+      "transitions": [
+        1,
+        0,
+        127
+      ],
+      "questions": 66,
+      "delta": 0.0078125,
+      "winners": 2,
+      "delta_ci": [
+        0.0,
+        0.0234375
+      ],
+      "questions_ci": [
+        0.4296875,
+        0.6015625
+      ]
+    },
+    "OO_ON": {
+      "transitions": [
+        1,
+        0,
+        127
+      ],
+      "questions": 127,
+      "delta": 0.0078125,
+      "winners": 5,
+      "delta_ci": [
+        0.0,
+        0.0234375
+      ],
+      "questions_ci": [
+        0.9765625,
+        1.0
+      ]
+    },
+    "ON_NN": {
+      "transitions": [
+        1,
+        0,
+        127
+      ],
+      "questions": 74,
+      "delta": 0.0078125,
+      "winners": 3,
+      "delta_ci": [
+        0.0,
+        0.0234375
+      ],
+      "questions_ci": [
+        0.4921875,
+        0.6640625
+      ]
+    },
+    "NO_NN": {
+      "transitions": [
+        1,
+        0,
+        127
+      ],
+      "questions": 128,
+      "delta": 0.0078125,
+      "winners": 4,
+      "delta_ci": [
+        0.0,
+        0.0234375
+      ],
+      "questions_ci": [
+        1.0,
+        1.0
+      ]
+    },
+    "OO_NN": {
+      "transitions": [
+        2,
+        0,
+        126
+      ],
+      "questions": 128,
+      "delta": 0.015625,
+      "winners": 5,
+      "delta_ci": [
+        0.0,
+        0.0390625
+      ],
+      "questions_ci": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "ns_min_median_max": {
+    "initial_ns": [
+      1629000.0,
+      2981699.0,
+      10040244.0
+    ],
+    "update_ns": [
+      45070.0,
+      90351.5,
+      3840262.0
+    ],
+    "refresh_ns": [
+      1696377.0,
+      3305250.5,
+      8563007.0
+    ],
+    "OO_order_ns": [
+      253627.0,
+      788316.0,
+      6503331.0
+    ],
+    "OO_suffix_ns": [
+      349031.0,
+      456418.5,
+      5555218.0
+    ],
+    "ON_order_ns": [
+      79706.0,
+      110935.5,
+      5836236.0
+    ],
+    "ON_suffix_ns": [
+      349836.0,
+      458537.0,
+      5593627.0
+    ],
+    "NO_order_ns": [
+      224320.0,
+      832928.5,
+      5376803.0
+    ],
+    "NO_suffix_ns": [
+      352049.0,
+      460827.0,
+      5940455.0
+    ],
+    "NN_order_ns": [
+      72219.0,
+      100347.0,
+      4926531.0
+    ],
+    "NN_suffix_ns": [
+      348968.0,
+      435733.0,
+      5463154.0
+    ]
+  }
+}

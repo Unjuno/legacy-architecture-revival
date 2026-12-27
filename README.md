@@ -1,3 +1,5 @@
+**[R231 · Tie priority versus membership](results/r231/README.md)** — Priority changed 383 question sequences, membership 218. Only one excluded target recovered. H06 FAIL.
+
 **[R230 · Refresh before asking](results/r230/README.md)** — Two gains and one loss at 56 calls. Median-based mean suffix cost rose from 0.641 to 3.443 ms. H06 FAIL.
 
 **[R229 · Restoring coverage](results/r229/README.md)** — All nine missing targets returned, only one recovered. Safe strict-winner rule skipped 374/384 rescans.

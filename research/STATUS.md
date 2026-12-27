@@ -961,3 +961,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R229](../results/r229/README.md) H06 FAIL, H02 PASS for marginal refresh. Test earlier refresh before selecting additional questions.
 
 [R230](../results/r230/README.md) H06 FAIL. Separate tie ordering from candidate admission before adopting early refresh.
+
+[R231](../results/r231/README.md) H06 FAIL. Retain fixed candidates and revisit R188 teacher transfer at lower observation budgets.
