@@ -55,7 +55,8 @@ static int acquire_lazy(int n, const unsigned char* rows, int* order,
             if constexpr(calibrated) {
                 int q = order[j], length = 31-__builtin_clz(unsigned(q+1));
                 long long score = 1LL*yes[q]*(total-yes[q])*factors[length];
-                if (score>maximum) { maximum=score; chosen=j; }
+                if (score>maximum || (repeats && score==maximum &&
+                    used[q]<used[order[chosen]])) { maximum=score; chosen=j; }
                 continue;
             }
             int diff = std::abs(2*yes[order[j]]-total);
