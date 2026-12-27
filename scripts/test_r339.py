@@ -10,7 +10,8 @@ from scipy.special import expit
 from test_r310 import run,equivalent
 
 words = [''.join(w) for n in range(9) for w in product('ab',repeat=n)]
-delay = '--delay' in sys.argv
+schedule = '--schedule' in sys.argv
+delay = '--delay' in sys.argv or schedule
 batch = '--batch' in sys.argv or delay
 start = 34001 if batch else 33901
 arms = 'LSBHQD' if batch else 'RLDH'
@@ -18,6 +19,10 @@ size = 2048 if delay else 256
 if delay:
     start, arms = 34101, 'DQ'
 seen = set()
+if schedule:
+    start, arms, size = 34201, 'DQTWU', 512
+    with gzip.open('results/r341/tasks.jsonl.gz','rt') as f:
+        seen.update(tuple(r['gold'][0]) for r in map(json.loads,f))
 if delay:
     with open('results/r340/tasks.jsonl') as f:
         seen.update(tuple(r['gold'][0]) for r in map(json.loads,f))
@@ -61,11 +66,13 @@ with (gzip.open(root/'tasks.jsonl.gz','rt') if delay else (root/'tasks.jsonl').o
             x[q] = 1 if y else -1
         if not delay:
             margin = abs(expit(np.maximum(x@w+bias,0)@v+c)-.5)
+        if schedule:
+            assert row['Q']['trace'][:47]==row['T']['trace'][:47]==row['W']['trace'][:47]
         for a in arms:
             rec = row[a]
-            if delay and i%size < 64:
+            if delay and (i%size < 32 and a in 'DT' if schedule else i%size < 64):
                 timed = row[a+'5']
-                assert len(timed['waits'])==(4 if a=='Q' else 13)
+                assert len(timed['waits'])=={'Q':4,'T':5,'D':13}[a]
                 assert min(timed['waits'])>=5000000
                 assert all(timed[k]==rec[k] for k in ('trace','model','labels','exact','correct'))
             trace = rec['trace']
@@ -80,11 +87,13 @@ with (gzip.open(root/'tasks.jsonl.gz','rt') if delay else (root/'tasks.jsonl').o
                 assert y==run(gold,words[q])^int(rng.random()<.05)
                 if j==36:
                     assert np.array_equal(initial,loss)
-                if batch and j>=36 and a in 'SBHQ':
-                    width = 4 if a=='Q' else 12
-                    if (j-36)%width==0:
+                if batch and j>=36 and a in 'SBHQTWU':
+                    width = {'U':3,'Q':4}.get(a,12)
+                    if (j in (36,40,44,47) if a in 'TW' else (j-36)%width==0):
                         gap = loss-loss.min()
                         weights = 19*(gap==0)+(gap==1)
+                        if a=='T' and j==47 and sum(gap==0)>1:
+                            weights = (gap==0).astype(int)
                         groups = [np.flatnonzero(weights)]
                         yes = votes@weights
                         single = yes*(weights.sum()-yes)
