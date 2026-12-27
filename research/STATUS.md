@@ -773,3 +773,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R129](../results/r129/README.md) preserved R128 decisions and sped up 128-voter acquisition 2.71–2.76×. Reducing to 32 adds only 1.26–1.41×. Next compare learned and classical query selection against the improved reference on fresh tasks, including downstream execution.
 
 [R130](../results/r130/README.md) found UNCERTAIN transfer from frequency tie breaking to length-64 agreement. Next compare shortest counterexamples and error rates under targeted inputs before considering exact monitoring.
+
+[R131](../results/r131/README.md) found witnesses of length at most two in 204/258 teacher failures. Fixed oracle correction recovered 139, with the half-recovery criterion UNCERTAIN. Next compare short versus random initialization at fixed query budget on fresh structures.
