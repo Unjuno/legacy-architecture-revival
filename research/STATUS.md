@@ -837,3 +837,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R167](../results/r167/README.md) Stable top sixteen preserved all 768 decisions. Construction plus one batch 2.53–2.66× faster than NumPy (PASS), 1.67–1.87× vs native full sort. Shared inference unchanged.
 
 [R168](../results/r168/README.md) Bit packing preserved 768 decisions and reduced isolated peak RSS about 26%. Latency overhead gate UNCERTAIN.
+
+[R169](../results/r169/README.md) Fused unpacking preserved 768 decisions and reduced peak RSS about 26% vs bytes. Latency gate UNCERTAIN.
