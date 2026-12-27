@@ -1,0 +1,95 @@
+{
+  "arms": {
+    "C": {
+      "accuracy": 0.990631103515625,
+      "covered": 736,
+      "covered_by_seed": [
+        244,
+        243,
+        249
+      ],
+      "exact": 707,
+      "exact_by_seed": [
+        231,
+        236,
+        240
+      ],
+      "stage_ns": {
+        "retrieve": 4208300413,
+        "acquire": 431038388,
+        "select": 144966434,
+        "execute": 715529689
+      },
+      "total_ns": 6419495597,
+      "local_ns_min_median_max": [
+        2533461.0,
+        7098955.0,
+        100392381.0
+      ]
+    },
+    "Q": {
+      "accuracy": 0.99127197265625,
+      "covered": 745,
+      "covered_by_seed": [
+        247,
+        248,
+        250
+      ],
+      "exact": 710,
+      "exact_by_seed": [
+        232,
+        238,
+        240
+      ],
+      "stage_ns": {
+        "retrieve": 5625958927,
+        "acquire": 514345258,
+        "select": 144133966,
+        "execute": 645546999
+      },
+      "total_ns": 7849645823,
+      "local_ns_min_median_max": [
+        3513812.0,
+        8757771.0,
+        40068311.0
+      ]
+    }
+  },
+  "contrasts": {
+    "covered": {
+      "delta": 0.01171875,
+      "lo": 0.00390625,
+      "hi": 0.020833333333333332,
+      "decision": "UNCERTAIN",
+      "gains": 9,
+      "losses": 0,
+      "unchanged": 759
+    },
+    "exact": {
+      "delta": 0.00390625,
+      "lo": 0.0,
+      "hi": 0.010416666666666666,
+      "decision": "UNCERTAIN",
+      "gains": 3,
+      "losses": 0,
+      "unchanged": 765
+    }
+  },
+  "transfer": {
+    "-1": {
+      "n": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "0": {
+      "n": 759,
+      "gains": 0,
+      "losses": 0
+    },
+    "1": {
+      "n": 9,
+      "gains": 3,
+      "losses": 0
+    }
+  }
+}

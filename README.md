@@ -1,3 +1,5 @@
+**[R359](results/r359/README.md) · Weighted retrieval** — Nine more correct languages entered the 1,024-slot banks. Three became new exact recoveries on 768 tasks. Total measured cost rose 22%. Both one-point tests remain uncertain.
+
 **[R358](results/r358/README.md) · Rechecking noisy answers** — Independent repeats lost four exact recoveries versus 1,413/1,536 with unused questions. Persistent repeats lost 30. Initial retrieval omitted the correct language on 52 tasks.
 
 **[R357](results/r357/README.md) · Frozen search reranking** — Weighted scoring rescued 2 of 45 prior misses. On 768 fresh tasks it gained one and lost one. Bank selection alone recovered 718 languages at the lowest cost.

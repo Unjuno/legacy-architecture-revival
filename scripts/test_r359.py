@@ -18,7 +18,7 @@ def verify(args):
     gold = t+[b]
     length = np.array([(q+1).bit_length()-1 for q in range(511)])
     factors = np.array([round(1e6*math.tanh(w/2000)**2) for w in weights],np.int64)[length]
-    rng = random.Random(key+959000000)
+    rng = random.Random(key+958000000)
     test = [''.join(rng.choices('ab',k=70)) for _ in range(128)]
     truth = bytes(run(gold,x) for x in test)
     order = list(range(511))
