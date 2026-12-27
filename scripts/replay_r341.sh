@@ -11,3 +11,4 @@ python "$d/r341.py" "$out" "$p/search.so"
 python scripts/test_r339.py "$out" --delay
 python scripts/r341_analysis.py "$out" > "$out/summary.json"
 python scripts/r341_errors.py "$out" > "$out/errors.json"
+python scripts/r341_ties.py "$out" > "$out/ties.json"
