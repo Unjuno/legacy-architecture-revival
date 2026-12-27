@@ -817,3 +817,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R157](../results/r157/README.md) selected questions recovered 74.48% vs 71.03% for length-matched panels. All three crossed intervals included zero (UNCERTAIN). Next test robustness under noise shift.
 
 [R158](../results/r158/README.md) Noise shift — UNCERTAIN. At 10% independent flips even fully adaptive 24-bit acquisition has a 60.32% expected recovery ceiling under the eligible uniform prior.
+
+[R159](../results/r159/README.md) At 10% noise, 32 calls recovered 550/768 (70% gate UNCERTAIN), 40 recovered 691/768 at higher cost.
