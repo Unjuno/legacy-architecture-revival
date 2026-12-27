@@ -1,3 +1,5 @@
+**[R230 · Refresh before asking](results/r230/README.md)** — Two gains and one loss at 56 calls. Median-based mean suffix cost rose from 0.641 to 3.443 ms. H06 FAIL.
+
 **[R229 · Restoring coverage](results/r229/README.md)** — All nine missing targets returned, only one recovered. Safe strict-winner rule skipped 374/384 rescans.
 
 **[R228 · Native acquisition on fresh tasks](results/r228/README.md)** — 324/384 exact versus 211 with equal random calls. H06 PASS, time overhead UNCERTAIN.

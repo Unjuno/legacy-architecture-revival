@@ -959,3 +959,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R228](../results/r228/README.md) confirms active recovery. Nine of 18 remaining errors at 56 calls require changing candidate membership.
 
 [R229](../results/r229/README.md) H06 FAIL, H02 PASS for marginal refresh. Test earlier refresh before selecting additional questions.
+
+[R230](../results/r230/README.md) H06 FAIL. Separate tie ordering from candidate admission before adopting early refresh.
