@@ -5,30 +5,33 @@ from pathlib import Path
 import numpy as np
 
 root = Path(sys.argv[1])
+matched = sys.argv[4:]==['--r234']
+source = Path('results/r232') if matched else root
+first,size,length = (23201,256,70) if matched else (18701,128,69)
 lib = ct.CDLL(sys.argv[2])
 for f in (lib.classify5,lib.soft5):
     f.argtypes = [ct.c_void_p,ct.c_char_p,ct.c_uint,ct.c_void_p]
     f.restype = ct.c_int
-acquired = list(map(json.loads,(root/'acquired.jsonl').open()))
+acquired = list(map(json.loads,(source/'acquired.jsonl').open()))
 clock = time.perf_counter_ns
-for block,seed in enumerate(range(18701,18704)):
+for block,seed in enumerate(range(first,first+3)):
     fit = np.load(root/f'{seed}.npz')
     weights,best = fit['weights'],fit['best']
     payload = {k:bytearray() for k in 'ASHD'}
     expected = {k:bytearray() for k in payload}
     inputs = bytearray()
     with (root/f'{seed}.jsonl').open('x') as fh:
-        for i in range(128):
+        for i in range(size):
             key = seed*1000+i
             rng = random.Random(key+500000000)
-            raw = bytes(rng.choices(b'ab',k=69*64))
+            raw = bytes(rng.choices(b'ab',k=length*64))
             inputs.extend(raw)
             w = weights[best[i],i]
             start = clock()
             t = w[:50].reshape(2,5,5).argmax(2).T.ravel()
             hard = np.array([*t,sum(1<<j for j in range(5) if w[50+j]>=.5)],np.uint8)
             hard_ns = clock()-start
-            models = dict(A=weights[0,i],S=w,H=hard,D=np.array(acquired[128*block+i]['model'],np.uint8))
+            models = dict(A=weights[0,i],S=w,H=hard,D=np.array(acquired[size*block+i]['model'],np.uint8))
             for k,v in models.items():
                 payload[k].extend(v.tobytes())
             buf = (ct.c_uint8*64)()
@@ -40,7 +43,7 @@ for block,seed in enumerate(range(18701,18704)):
                     ptr = models[k].ctypes.data
                     start = clock()
                     for _ in range(16):
-                        if f(ptr,raw,69,buf): raise ValueError(k)
+                        if f(ptr,raw,length,buf): raise ValueError(k)
                     samples.append([k,clock()-start])
                     assert outputs.setdefault(k,list(buf))==list(buf)
             for k,v in outputs.items():

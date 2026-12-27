@@ -1,3 +1,5 @@
+**[R234 · Matched lightweight recurrence](results/r234/README.md)** — Direct table 96.22% versus 84.05%, 3.66× faster. H3 UNCERTAIN on the absolute floor, H2 FAIL.
+
 **[R233 · Matched teacher sweep](results/r233/README.md)** — No joint 95% teacher accuracy and 2× speed point across ten budgets. Four unresolved, H2 UNCERTAIN.
 
 **[R232 · Teacher transfer after 44 answers](results/r232/README.md)** — 11 bytes, 0.031 pp loss, 1.34× resident speed. H2 FAIL at 2×.

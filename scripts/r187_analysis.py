@@ -4,21 +4,24 @@ from pathlib import Path
 import numpy as np
 
 root = Path(sys.argv[1])
+matched = sys.argv[2:]==['--r234']
+source = Path('results/r232') if matched else root
+first,size,length = (23201,256,70) if matched else (18701,128,69)
 rows = list(map(json.loads,(root/'scores.jsonl').open()))
-assert len(rows)==384
-acq = list(map(json.loads,(root/'acquired.jsonl').open()))
+assert len(rows)==3*size
+acq = list(map(json.loads,(source/'acquired.jsonl').open()))
 report = dict(acquire_ms=np.mean([x['total_ns'] for x in acq])/1e6)
 limits = [1/120,119/120]
 gates = dict(H=[],D=[])
-for block,seed in enumerate(range(18701,18704)):
-    batch = rows[128*block:128*(block+1)]
-    assert [r['key'] for r in batch]==list(range(seed*1000,seed*1000+128))
+for block,seed in enumerate(range(first,first+3)):
+    batch = rows[size*block:size*(block+1)]
+    assert [r['key'] for r in batch]==list(range(seed*1000,seed*1000+size))
     peaks = json.load(open(root/f'{seed}.peak'))
     fit = np.load(root/f'{seed}.npz')
     logs = list(map(json.loads,(root/f'{seed}.jsonl').open()))
     b = report[seed] = dict(fit_s=(fit['durations'].sum()+fit['select_ns'].item())/1e9,
                             hard_us=np.mean([r['hard_ns'] for r in logs])/1000)
-    idx = np.random.default_rng(seed).integers(128,size=(10000,128))
+    idx = np.random.default_rng(seed).integers(size,size=(10000,size))
     acc,times = {},{}
     for k in 'ASHD':
         acc[k],times[k] = np.array([r[k] for r in batch]).T

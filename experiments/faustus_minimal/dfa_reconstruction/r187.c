@@ -28,17 +28,22 @@ int soft5(const float *model,const char *input,unsigned length,uint8_t *output) 
 }
 
 #ifdef MEASURE
+#ifdef R234
+enum { models=256, length=70 };
+#else
+enum { models=128, length=69 };
+#endif
 int main(int argc,char **argv) {
     if(argc!=2) return 1;
     int soft=argv[1][0]=='S'||argv[1][0]=='A';
     size_t width=soft?220:11;
-    uint8_t *data=malloc(width*128),output[64];
-    char input[69*64],line[256];
-    if(!data || fread(data,width,128,stdin)!=128) return 2;
-    for(int i=0;i<128;i++) {
+    uint8_t *data=malloc(width*models),output[64];
+    char input[length*64],line[256];
+    if(!data || fread(data,width,models,stdin)!=models) return 2;
+    for(int i=0;i<models;i++) {
         if(fread(input,1,sizeof input,stdin)!=sizeof input) return 3;
         uint8_t *model=data+width*i;
-        if(soft?soft5((const float *)model,input,69,output):classify5(model,input,69,output)) return 4;
+        if(soft?soft5((const float *)model,input,length,output):classify5(model,input,length,output)) return 4;
         if(fwrite(output,1,64,stdout)!=64) return 5;
     }
     FILE *f=fopen("/proc/self/status","r");

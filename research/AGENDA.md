@@ -1469,3 +1469,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R232](../results/r232/README.md) H2 FAIL. Test matched prefixes for the quality and speed tradeoff.
 
 [R233](../results/r233/README.md) H2 UNCERTAIN at 41–44 answers. Compare recurrent controls on matched observations for H3.
+
+[R234](../results/r234/README.md) H3 UNCERTAIN at 44 answers. Compare equivalent dense and sparse transition execution.
