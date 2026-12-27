@@ -1,3 +1,5 @@
+**[R351](results/r351/README.md) · Reliability shift** — Current calibration added 45 exact recoveries on 768 new H tasks and 17 with reversed reliability. Stale question factors lost 33 versus disagreement alone after reversal. Uniform noise remains uncertain.
+
 **[R350](results/r350/README.md) · Calibrated questions** — With length-dependent noise, counts recovered 1424 languages versus 1325 with late-only scoring and 1356 with shortest ties. MLP calibration added an uncertain three recoveries.
 
 **[R349](results/r349/README.md) · Reliability before retrieval** — Both calibrations raised target inclusion from 1486 to 1507 of 1536. Neither added an exact recovery. With a fixed answer supplier, early count weighting cost 3.78× as much as late scoring.
