@@ -1299,3 +1299,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R142](../results/r142/README.md) early calibration recovered 540/768 vs 516 equal and 548 known (UNCERTAIN), at higher cost than equal votes. Next isolate rounding effects with exact scores.
 
 [R143](../results/r143/README.md) exact known-rate votes recovered 559 vs 554 floored (UNCERTAIN). Exact ties accounted for 147 of 149 first divergences. Next compare learned direct structure output and candidate decoding on matched noisy traces.
+
+[R144](../results/r144/README.md) direct MLP recovery failed (0/768 despite >99% training reconstruction). Classical and assisted both recovered 209, with 40 gains and 40 losses. Next test fresh observations of known structures.
