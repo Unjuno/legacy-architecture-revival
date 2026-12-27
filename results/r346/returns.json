@@ -1,0 +1,362 @@
+[
+  {
+    "key": 346010027,
+    "F": {
+      "target_loss": 5,
+      "best": 4,
+      "tied": 3,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 5,
+      "best": 4,
+      "tied": 3,
+      "winner": false
+    }
+  },
+  {
+    "key": 346010039,
+    "F": {
+      "target_loss": 4,
+      "best": 3,
+      "tied": 4,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 4,
+      "best": 3,
+      "tied": 4,
+      "winner": false
+    }
+  },
+  {
+    "key": 346010136,
+    "F": {
+      "target_loss": 5,
+      "best": 4,
+      "tied": 9,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 5,
+      "best": 4,
+      "tied": 15,
+      "winner": false
+    }
+  },
+  {
+    "key": 346010156,
+    "F": {
+      "target_loss": 3,
+      "best": 3,
+      "tied": 23,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 3,
+      "best": 3,
+      "tied": 15,
+      "winner": false
+    }
+  },
+  {
+    "key": 346010252,
+    "F": {
+      "target_loss": 2,
+      "best": 2,
+      "tied": 47,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 2,
+      "best": 2,
+      "tied": 13,
+      "winner": false
+    }
+  },
+  {
+    "key": 346010269,
+    "F": {
+      "target_loss": 3,
+      "best": 3,
+      "tied": 4,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 3,
+      "best": 3,
+      "tied": 2,
+      "winner": false
+    }
+  },
+  {
+    "key": 346010392,
+    "F": {
+      "target_loss": 2,
+      "best": 2,
+      "tied": 4,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 2,
+      "best": 2,
+      "tied": 2,
+      "winner": false
+    }
+  },
+  {
+    "key": 346010436,
+    "F": {
+      "target_loss": 6,
+      "best": 4,
+      "tied": 5,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 6,
+      "best": 4,
+      "tied": 3,
+      "winner": false
+    }
+  },
+  {
+    "key": 346010445,
+    "F": {
+      "target_loss": 3,
+      "best": 3,
+      "tied": 5,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 3,
+      "best": 3,
+      "tied": 1,
+      "winner": true
+    }
+  },
+  {
+    "key": 346020025,
+    "F": {
+      "target_loss": 5,
+      "best": 3,
+      "tied": 1,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 5,
+      "best": 3,
+      "tied": 1,
+      "winner": false
+    }
+  },
+  {
+    "key": 346020086,
+    "F": {
+      "target_loss": 2,
+      "best": 1,
+      "tied": 1,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 2,
+      "best": 2,
+      "tied": 2,
+      "winner": false
+    }
+  },
+  {
+    "key": 346020192,
+    "F": {
+      "target_loss": 1,
+      "best": 0,
+      "tied": 1,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 1,
+      "best": 1,
+      "tied": 1,
+      "winner": true
+    }
+  },
+  {
+    "key": 346020193,
+    "F": {
+      "target_loss": 4,
+      "best": 1,
+      "tied": 1,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 4,
+      "best": 2,
+      "tied": 2,
+      "winner": false
+    }
+  },
+  {
+    "key": 346020201,
+    "F": {
+      "target_loss": 6,
+      "best": 4,
+      "tied": 1,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 6,
+      "best": 5,
+      "tied": 9,
+      "winner": false
+    }
+  },
+  {
+    "key": 346020441,
+    "F": {
+      "target_loss": 2,
+      "best": 2,
+      "tied": 11,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 2,
+      "best": 2,
+      "tied": 4,
+      "winner": false
+    }
+  },
+  {
+    "key": 346020460,
+    "F": {
+      "target_loss": 5,
+      "best": 5,
+      "tied": 7,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 5,
+      "best": 5,
+      "tied": 8,
+      "winner": false
+    }
+  },
+  {
+    "key": 346030026,
+    "F": {
+      "target_loss": 6,
+      "best": 5,
+      "tied": 1,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 6,
+      "best": 5,
+      "tied": 9,
+      "winner": false
+    }
+  },
+  {
+    "key": 346030077,
+    "F": {
+      "target_loss": 7,
+      "best": 5,
+      "tied": 1,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 7,
+      "best": 5,
+      "tied": 1,
+      "winner": false
+    }
+  },
+  {
+    "key": 346030126,
+    "F": {
+      "target_loss": 1,
+      "best": 1,
+      "tied": 408,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 1,
+      "best": 1,
+      "tied": 3,
+      "winner": false
+    }
+  },
+  {
+    "key": 346030148,
+    "F": {
+      "target_loss": 5,
+      "best": 3,
+      "tied": 2,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 5,
+      "best": 3,
+      "tied": 1,
+      "winner": false
+    }
+  },
+  {
+    "key": 346030209,
+    "F": {
+      "target_loss": 3,
+      "best": 2,
+      "tied": 10,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 3,
+      "best": 2,
+      "tied": 5,
+      "winner": false
+    }
+  },
+  {
+    "key": 346030318,
+    "F": {
+      "target_loss": 2,
+      "best": 0,
+      "tied": 1,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 2,
+      "best": 0,
+      "tied": 1,
+      "winner": false
+    }
+  },
+  {
+    "key": 346030403,
+    "F": {
+      "target_loss": 5,
+      "best": 4,
+      "tied": 3,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 5,
+      "best": 4,
+      "tied": 3,
+      "winner": false
+    }
+  },
+  {
+    "key": 346030455,
+    "F": {
+      "target_loss": 5,
+      "best": 4,
+      "tied": 9,
+      "winner": false
+    },
+    "R": {
+      "target_loss": 5,
+      "best": 4,
+      "tied": 5,
+      "winner": false
+    }
+  }
+]

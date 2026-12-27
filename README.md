@@ -1,3 +1,5 @@
+**[R346](results/r346/README.md) · Refresh before asking** — On 1536 new tasks a midstream refresh restored 24 missing targets but recovered just two of them. Net recovery rose by four at 69% higher cost. Keep the frozen bank.
+
 **[R345](results/r345/README.md) · Candidate recovery versus selection** — Reopening retrieved 73 of 82 missing targets but selected none. Learned starts beat random by 9.51 exact points, yet recovered only 328/768 versus 680 for the classical bank.
 
 **[R344](results/r344/README.md) · H2 FAIL on noisy observations** — Optimized voting already reduced to one table on 710/768 tasks. Compilation lost 0.055 word points and achieved 1.154× resident speed. No reliable teacher gain over direct selection.
