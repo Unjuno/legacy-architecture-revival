@@ -21,7 +21,9 @@ for path in Path('results/r130').glob('*.jsonl'):
     excluded.update(json.loads(line)['target'] for line in open(path))
 for path in Path('results/r132b').glob('*.jsonl'):
     excluded.update(json.loads(line)['target'] for line in open(path))
-for cycle in (*range(133,140),142,143,144,147,150):
+r163 = sys.argv[1:]==['--r163']
+extra = (152,154,156,157,158,159,160,161,162) if r163 else ()
+for cycle in (*range(133,140),142,143,144,147,150,*extra):
     for path in Path(f'results/r{cycle}').glob('*.jsonl'):
         excluded.update(json.loads(line)['target'] for line in open(path))
 excluded.update(json.loads(Path('results/r144/meta.json').read_text())['train'])
@@ -67,6 +69,8 @@ for n in range(1,11):
     verify(test,n,distances(test,n))
 meta = json.loads(Path('results/r152/panels.json').read_text())
 panels = {'selected':meta['panel'],**{k:v['words'] for k,v in meta['uniform'].items()}}
+if r163:
+    panels = {'selected':meta['panel']}
 report = {}
 for key,panel in panels.items():
     assert len(set(panel))==len(panel)==24
@@ -78,7 +82,7 @@ for key,panel in panels.items():
     p = Fraction(sum(c*19**(24-i) for i,c in enumerate(hist)),len(pool)*20**24)
     report[key] = dict(targets=len(pool),hist=hist,noiseless=hist[0]/len(pool),
                        noisy=float(p),fraction=str(p))
-    if key=='selected':
+    if key=='selected' and not r163:
         report['decision'] = 'PASS' if p>=Fraction(3,5) else 'FAIL'
     assert time.process_time()<180
 print(json.dumps(report,indent=2))
