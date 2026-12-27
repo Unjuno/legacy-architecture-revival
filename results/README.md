@@ -706,3 +706,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R265](../results/r265/README.md) conditional H2 UNCERTAIN. Test fixed-bank discriminating queries against matched random probes.
 
 [R266](../results/r266/README.md) H06 passed on inspected voting tasks. Separate weighting from feedback on fresh banks.
+
+[R267](../results/r267/README.md) feedback and prior effects UNCERTAIN. Next measure deployment after matched extra observations.

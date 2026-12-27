@@ -1,3 +1,5 @@
+**[R267](results/r267/README.md) · Feedback versus fixed planning** — 97.34% versus 96.86% on 384 fresh voting tasks. The 0.5 pp gate remains unresolved.
+
 **[R266](results/r266/README.md) · Fixed-bank identification** — Four adaptive questions reached 97.41% on the R265 voting cohort, +1.91 pp over random disagreements.
 
 **[R265](results/r265/README.md) · Voting-only replication** — 2.65× average speedup on 768 of 10,005 fresh builds. Teacher accuracy 94.06%, H2 UNCERTAIN.
