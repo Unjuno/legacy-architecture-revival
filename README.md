@@ -1,3 +1,5 @@
+**[R313](results/r313/README.md) · Fresh graph comparison** — At 128 tasks per setup, 64-round learned-start search reached 91.30% in 126.75 ms versus 93.65% in 13.16 ms with matched indexed selection. Adaptive indexing reached 97.85%.
+
 **[R312](results/r312/README.md) · Continue or restart** — Equal additional candidate counts gave 92.02% for continuation, 91.43% for learned restarts and 89.04% for uniform restarts on reused synthetic tasks.
 
 **[R311](results/r311/README.md) · Coverage audit** — 224 of 226 shared-search coverage misses lacked the target graph. Only two involved incorrect accepting bits on a visited target graph. Local H03 UNCERTAIN.
