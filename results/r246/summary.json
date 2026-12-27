@@ -1,0 +1,76 @@
+{
+  "16": {
+    "probe": 699,
+    "test": 187,
+    "correct": 47715,
+    "exact": 588,
+    "included": 723,
+    "switched": 0,
+    "better": 0,
+    "worse": 0
+  },
+  "64": {
+    "probe": 614,
+    "test": 159,
+    "correct": 47739,
+    "exact": 587,
+    "included": 744,
+    "switched": 16,
+    "better": 9,
+    "worse": 3
+  },
+  "256": {
+    "probe": 593,
+    "test": 158,
+    "correct": 47746,
+    "exact": 587,
+    "included": 755,
+    "switched": 21,
+    "better": 13,
+    "worse": 4
+  },
+  "1024": {
+    "probe": 585,
+    "test": 161,
+    "correct": 47751,
+    "exact": 587,
+    "included": 757,
+    "switched": 23,
+    "better": 14,
+    "worse": 5
+  },
+  "added": {
+    "n": 34,
+    "majority": 9,
+    "selected": 0,
+    "tied": 5,
+    "worse": 29
+  },
+  "blocks": [
+    {
+      "seed": 24201,
+      "delta": 0.00054931640625,
+      "ci": [
+        -0.0006103515625,
+        0.001953125
+      ]
+    },
+    {
+      "seed": 24202,
+      "delta": 0.0009765625,
+      "ci": [
+        0.0,
+        0.00244140625
+      ]
+    },
+    {
+      "seed": 24203,
+      "delta": 0.00067138671875,
+      "ci": [
+        -6.103515625e-05,
+        0.0015869140625
+      ]
+    }
+  ],
+  "H06": "UNCERTAIN"
+}

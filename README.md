@@ -1,3 +1,5 @@
+**[R246 · Compiler width](results/r246/README.md)** — 36 more words correct, zero of 34 newly reachable targets selected. H06 UNCERTAIN.
+
 **[R245 · Wider teacher votes](results/r245/README.md)** — 28 more teacher words correct, eight more after compilation. H11 UNCERTAIN.
 
 **[R244 · Transfer after acquisition](results/r244/README.md)** — H2 FAIL. Tied-leader acquisition retained accuracy within 0.087 pp but reached only 1.252× speed.

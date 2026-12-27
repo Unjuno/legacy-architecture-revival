@@ -666,3 +666,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R244](../results/r244/README.md) H2 FAIL after acquisition. Majority execution limits voting-only savings.
 
 [R245](../results/r245/README.md) wider teacher votes transferred weakly. Test compiler choice sets next.
+
+[R246](../results/r246/README.md) wider compiler missed all newly reachable targets. Test confidence-aware selection next.
