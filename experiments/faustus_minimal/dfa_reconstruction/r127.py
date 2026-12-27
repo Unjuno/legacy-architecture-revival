@@ -37,11 +37,11 @@ def packed(key, answer, k, prior, *, short=False, revisit=None, calls=24, stop_g
         initial = list(range(7)) + [q for q in initial if q >= 7][:5]
     trace = []
     for j in range(calls):
-        if fixed is not None:
+        if fixed is not None and j < len(fixed):
             q = fixed[j]
         elif pending is not None:
             q = pending[0]
-        elif j < 12:
+        elif fixed is None and j < 12:
             q = initial[j]
         elif j >= revisit_from and revisit is not None:
             q = revisit(trace, shortlist(buckets, k))
