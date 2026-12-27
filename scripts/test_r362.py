@@ -11,7 +11,7 @@ import numpy as np
 from test_r350 import votes,run,equivalent
 
 
-def verify(args,offset=962000000):
+def verify(args,offset=962000000,arms='ALD'):
     r,weights = args
     key = r['key']
     t,b = r['gold']
@@ -24,12 +24,12 @@ def verify(args,offset=962000000):
     order = list(range(511))
     random.Random(key+610000000).shuffle(order)
     order = np.array(order)
-    for a in 'ALD':
+    for a in arms:
         bank = np.frombuffer(bytes.fromhex(r['Cbank']['pool']),np.uint8).reshape(1024,12)
         assert list(map(bytes,bank))==sorted(set(map(bytes,bank)))
         v = votes(bank[:,1:])
         rec = r[a]
-        assert len(rec['trace'])==48 and rec['trace'][:36]==r['A']['trace'][:36]
+        assert len(rec['trace'])==48 and rec['trace'][:36]==r[arms[0]]['trace'][:36]
         rng = random.Random(key)
         used = np.zeros(511,int)
         loss = np.zeros(1024,int)
@@ -65,7 +65,7 @@ def verify(args,offset=962000000):
         labels = bytes(run(raw,x) for x in test)
         assert labels.hex()==rec['labels'] and rec['correct']==sum(x==y for x,y in zip(labels,truth))
     assert len(materialized)==r['materialized']
-    assert all(r['A'][k]==r['L'][k]==r['D'][k] for k in ('trace','model','labels','exact','correct'))
+    assert all(r[a][k]==r['L'][k] for a in arms for k in ('trace','model','labels','exact','correct'))
     return tuple(t)
 
 
