@@ -11,14 +11,14 @@ import numpy as np
 from test_r350 import votes,run,equivalent
 
 
-def verify(args):
+def verify(args,offset=962000000):
     r,weights = args
     key = r['key']
     t,b = r['gold']
     gold = t+[b]
     length = np.array([(q+1).bit_length()-1 for q in range(511)])
     factors = np.array([round(1e6*math.tanh(w/2000)**2) for w in weights],np.int64)[length]
-    rng = random.Random(key+962000000)
+    rng = random.Random(key+offset)
     test = [''.join(rng.choices('ab',k=70)) for _ in range(128)]
     truth = bytes(run(gold,x) for x in test)
     order = list(range(511))
