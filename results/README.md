@@ -614,3 +614,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R218](../results/r218/README.md) Triple symmetry erased adaptation. Test four-way ties against jointly optimized fixed queries.
 
 [R219](../results/r219/README.md) Verified the four-way capacity criterion. Test a compiled seven-bit policy lookup.
+
+[R220](../results/r220/README.md) Lookup speedup disappeared with encoding. Test early optimality certificates.

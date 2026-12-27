@@ -1,3 +1,5 @@
+**[R220 · Compiled question planning](results/r220/README.md)** — 256-byte lookup optimal on all 96 masks. No 2× gain including encoding. Held-out linear proposer optimal on 72/96.
+
 **[R219 · Four-way identification](results/r219/README.md)** — Adaptation increases noiseless capacity exactly with one distinct balanced cut. Recovery 37/58 versus 36 joint fixed. H06 UNCERTAIN.
 
 **[R218 · Adaptive versus fixed probes](results/r218/README.md)** — H06 FAIL under smallest-tie allocation. Both two-question policies recovered 363/768 versus 377 for pairs.
