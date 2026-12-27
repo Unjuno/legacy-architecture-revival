@@ -1,3 +1,5 @@
+**[R349](results/r349/README.md) · Reliability before retrieval** — Both calibrations raised target inclusion from 1486 to 1507 of 1536. Neither added an exact recovery. With a fixed answer supplier, early count weighting cost 3.78× as much as late scoring.
+
 **[R348](results/r348/README.md) · Reliability calibration** — With length-dependent noise, counts recovered 1287 languages, a small MLP 1286 and equal weights 1279 of 1536. The MLP missed the registered margin over counts. Native pruning reproduced all weighted winners.
 
 **[R347](results/r347/README.md) · Longer questions** — Adding length-16 candidates raised exact recovery from 999 to 1003 of 1152 at 49% greater cost. Retain short questions.
