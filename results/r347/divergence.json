@@ -1,0 +1,17 @@
+{
+  "same": {
+    "tasks": 17,
+    "gains": 0,
+    "losses": 0
+  },
+  "tie": {
+    "tasks": 696,
+    "gains": 9,
+    "losses": 5
+  },
+  "strict": {
+    "tasks": 439,
+    "gains": 13,
+    "losses": 13
+  }
+}
