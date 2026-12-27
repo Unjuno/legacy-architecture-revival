@@ -1093,3 +1093,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R297](../results/r297/README.md) adjacent-tier voting reached 94.34% on archived L. Compare against full catalogue at exactly 48 answers on new tasks.
 
 [R298](../results/r298/README.md) catalogue preferred at 48 answers. Audit covered misses and teacher voting before further transfer work.
+
+[R299](../results/r299/README.md) H2 failed on speed. Quantify the acquisition versus deployment tradeoff against the 48-answer control.
