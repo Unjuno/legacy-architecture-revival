@@ -1357,3 +1357,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R176](../results/r176/README.md) Reopening four-state search recovered 367/384 withheld languages. No four-state table recovered a minimal five-state target.
 
 [R177](../results/r177/README.md) Adding five-state candidates raised accuracy from 79.73% to 95.11% on R176 replay. Ties accounted for 104 of 135 failed recoveries.
+
+[R178](../results/r178/README.md) Eight targeted questions raised exact recovery from 239 to 335 of 384 fresh five-state languages versus eight random questions (PASS).
