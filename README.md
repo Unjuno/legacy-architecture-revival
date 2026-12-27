@@ -792,3 +792,5 @@ R118 post-hoc ambiguity grouping found 162/512 tasks uniquely identifiable from 
 [R122](results/r122/README.md) found that separating just two DFA candidates recovered all sampled languages in 19.25–19.88 mean calls and 297–351 µs mean construction time. Balanced versus random at 100 µs extra per answer remains UNCERTAIN. Next test pair selection against a learned query proposal under noisy answers.
 
 [R123](results/r123/README.md) found UNCERTAIN transfer from learned question frequencies under 5% answer flips. The online teacher recovered 175–181 of 256 per seed versus 140–161 learned. Next isolate candidate context with a small sampled committee under the same 24 calls.
+
+[R124](results/r124/README.md) found mixed effects of learned tie breaking (+1, +11, −4 recoveries per 256) after balancing eight candidates. Both registered contrasts remain UNCERTAIN. Next isolate the shared cost of selecting low-loss candidates while preserving exact question traces.
