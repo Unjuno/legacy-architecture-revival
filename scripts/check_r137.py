@@ -17,7 +17,46 @@ def backward(a,b):
     return v[0]
 
 
+r139 = sys.argv[2:] == ["--r139"]
 r138 = sys.argv[2:] == ['--r138']
+
+def probe_suffix(row, prefix, loss, stats):
+    trace = row['trace']
+    n = len(prefix)
+    assert trace[:n]==prefix and n<=len(trace)<=48
+    loss = loss.copy()
+    leader = loss.argmin()
+    stats['plain_exact'] += int(leader==row['target'])
+    stats['extra_calls'] += len(trace)-n
+    noise = random.Random(row['key']+900000000)
+    for _ in range(n):
+        noise.random()
+    if n<48:
+        stats['probes'] += 1
+        assert len(trace)>n
+    for step,(q,y) in enumerate(trace[n:]):
+        ids = loss.argsort(kind='stable')[:128]
+        opts = np.where(cols[:,ids[0]]!=cols[:,ids[1]])[0]
+        if step==0:
+            assert q==min(opts,key=lambda v:(len(m.WORDS[v]),v))
+            confirmed = y==cols[q,leader]
+            stats['rejected'] += int(not confirmed)
+            assert len(trace)==(n+1 if confirmed else 48)
+        else:
+            votes = cols[np.ix_(opts,ids)].sum(axis=1)
+            assert q==opts[(votes*(128-votes)).argmax()]
+        assert y==(int(cols[q,row['target']]) ^ int(noise.random()<.05))
+        loss += cols[q]^y
+    assert row['chosen']==loss.argmin()
+    if leader!=row['chosen']:
+        stats['changes'].append([row['key'],int(leader),row['chosen'],row['target']])
+    return loss
+
+
+def counters():
+    return dict(plain_exact=0,extra_calls=0,probes=0,rejected=0,changes=[])
+
+
 cat = m.build_catalog()
 cols = m.outcome_table(cat)[2].T.copy()
 excluded = set()
@@ -31,17 +70,19 @@ for path in Path('results/r130').glob('*.jsonl'):
     excluded.update(json.loads(line)['target'] for line in open(path))
 for path in Path('results/r132b').glob('*.jsonl'):
     excluded.update(json.loads(line)['target'] for line in open(path))
-for cycle in range(133,138 if r138 else 137):
+for cycle in range(133,139 if r139 else 138 if r138 else 137):
     for path in Path(f'results/r{cycle}').glob('*.jsonl'):
         excluded.update(json.loads(line)['target'] for line in open(path))
 pool = sorted(set(range(len(cat)))-excluded)
 report = {}
 bounds = []
-first_seed = 13801 if r138 else 13701
+first_seed = 13901 if r139 else 13801 if r138 else 13701
 for seed in range(first_seed,first_seed+3):
     rows = list(map(json.loads,open(Path(sys.argv[1])/f'{seed}.jsonl')))
     assert [r['target'] for r in rows]==random.Random(seed).choices(pool,k=512)
     block = report[seed] = {}
+    if r139:
+        block["probe"] = counters()
     for i,r in enumerate(rows):
         key = seed*1000+i
         assert key==r['key']
@@ -64,15 +105,18 @@ for seed in range(first_seed,first_seed+3):
             check = []
             if j+1 >= 24 and not stopped:
                 first,second = np.partition(loss,1)[:2]
-                if second-first >= (4 if r138 else 3) or j==47:
+                if second-first >= (4 if r138 or r139 else 3) or j==47:
                     stopped = True
                     check.append('gap')
             if j==47:
                 check.append('48')
             for arm in check:
                 z = r[arm]
-                assert z['trace']==trace[:j+1]
-                assert z['chosen']==loss.argmin()
+                if r139 and arm=='gap':
+                    probe_suffix(dict(z,key=key,target=r['target']),trace[:j+1],loss,block['probe'])
+                else:
+                    assert z['trace']==trace[:j+1]
+                    assert z['chosen']==loss.argmin()
                 a,b = cat[r['target']],cat[z['chosen']]
                 assert z['exact']==(a==b) and z['agree']==backward(a,b)
                 rng = random.Random(key+500000000)
@@ -113,4 +157,12 @@ for seed in range(first_seed,first_seed+3):
     bounds.append((risk,ratio))
 report['decision'] = 'PASS' if all(r[1]<=.01 and t[1]<=.80 for r,t in bounds) else (
     'FAIL' if all(r[0]>.01 for r,t in bounds) or all(t[0]>.80 for r,t in bounds) else 'UNCERTAIN')
+if r139:
+    known = json.loads((Path(sys.argv[1])/'known.json').read_text())
+    old = json.loads(Path('results/r138/13803.jsonl').read_text().splitlines()[501])
+    assert known['key']==old['key'] and known['target']==old['target']
+    prefix = old['gap']['trace']
+    loss = sum(cols[q]^y for q,y in prefix)
+    report['known'] = counters()
+    probe_suffix(known,prefix,loss,report['known'])
 print(json.dumps(report,indent=2))

@@ -820,3 +820,5 @@ R118 post-hoc ambiguity grouping found 162/512 tasks uniquely identifiable from 
 [R137](results/r137/README.md) adaptive stopping cut mean construction time by 46–48% but each block lost one correct structure (risk upper limit 1.0834%). UNCERTAIN. Next test a four-mismatch gap.
 
 [R138](results/r138/README.md) gap four reduced mean build time by 32–36% but missed the risk gate (UNCERTAIN). The sole regression agrees on every length-64 string. Next test a short distinguishing query before stopping.
+
+[R139](results/r139/README.md) passed the development cost and risk gates versus fixed 48. The extra probe changed zero outputs versus plain stopping and missed the archived failure. Next compare verification across tied candidates with matched random probes.
