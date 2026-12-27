@@ -1,3 +1,5 @@
+**[R310](results/r310/README.md) · Four-start search** — Shared search reached 86.53% versus 86.42% for independent walks. In 226 of 241 exact failures no equivalent fitted candidate was scored.
+
 **[R309](results/r309/README.md) · Local repair** — Generated starts reached 77.52% versus 76.84% for random legal starts after equal search. In 334 of 384 generated tasks, descent made fewer edits than exact recovery required.
 
 **[R308](results/r308/README.md) · Matched observations** — Adaptive queries improved bank selection by 4.35 points and greedy direct output by zero on average. Refitting accepting states recovered no exact languages on generated transitions.
