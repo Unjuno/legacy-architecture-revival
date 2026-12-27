@@ -17,6 +17,7 @@ def backward(a,b):
     return v[0]
 
 
+r138 = sys.argv[2:] == ['--r138']
 cat = m.build_catalog()
 cols = m.outcome_table(cat)[2].T.copy()
 excluded = set()
@@ -30,13 +31,14 @@ for path in Path('results/r130').glob('*.jsonl'):
     excluded.update(json.loads(line)['target'] for line in open(path))
 for path in Path('results/r132b').glob('*.jsonl'):
     excluded.update(json.loads(line)['target'] for line in open(path))
-for cycle in (133,134,135,136):
+for cycle in range(133,138 if r138 else 137):
     for path in Path(f'results/r{cycle}').glob('*.jsonl'):
         excluded.update(json.loads(line)['target'] for line in open(path))
 pool = sorted(set(range(len(cat)))-excluded)
 report = {}
 bounds = []
-for seed in range(13701,13704):
+first_seed = 13801 if r138 else 13701
+for seed in range(first_seed,first_seed+3):
     rows = list(map(json.loads,open(Path(sys.argv[1])/f'{seed}.jsonl')))
     assert [r['target'] for r in rows]==random.Random(seed).choices(pool,k=512)
     block = report[seed] = {}
@@ -62,7 +64,7 @@ for seed in range(13701,13704):
             check = []
             if j+1 >= 24 and not stopped:
                 first,second = np.partition(loss,1)[:2]
-                if second-first >= 3 or j==47:
+                if second-first >= (4 if r138 else 3) or j==47:
                     stopped = True
                     check.append('gap')
             if j==47:

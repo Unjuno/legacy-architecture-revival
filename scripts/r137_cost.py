@@ -5,10 +5,12 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import binomtest
 
+r138 = sys.argv[2:] == ['--r138']
 root = Path(sys.argv[1])
 audit = json.loads((root/'audit.json').read_text())
 summary = {}
-for seed in range(13701,13704):
+first_seed = 13801 if r138 else 13701
+for seed in range(first_seed,first_seed+3):
     block = audit[str(seed)]
     data = list(map(json.loads,(root/f'{seed}.jsonl').read_text().splitlines()))
     assert len(data)==512

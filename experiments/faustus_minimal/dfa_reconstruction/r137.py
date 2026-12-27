@@ -1,5 +1,6 @@
 import numpy as np
 from r130 import b, bounded, clock, agreement, m, Path, random, sys, json
+r138 = sys.argv[3:] == ['--r138']
 out = Path(sys.argv[2])
 out.mkdir()
 start = clock()
@@ -21,13 +22,14 @@ for path in Path('results/r132b').glob('*.jsonl'):
     pool.difference_update(json.loads(line)['target'] for line in path.read_text().splitlines())
 
 
-for cycle in (133,134,135,136):
+for cycle in range(133,138 if r138 else 137):
     for path in Path(f'results/r{cycle}').glob('*.jsonl'):
         pool.difference_update(json.loads(line)['target'] for line in path.read_text().splitlines())
 
 
 arms = ['gap','48']
-for seed in range(13701,13704):
+first_seed = 13801 if r138 else 13701
+for seed in range(first_seed,first_seed+3):
     with (out/f'{seed}.jsonl').open('x') as f:
         for i,idx in enumerate(random.Random(seed).choices(sorted(pool),k=512)):
             key = seed*1000+i
@@ -39,7 +41,7 @@ for seed in range(13701,13704):
                 noise = random.Random(key+900000000)
                 def answer(q):
                     return m.accepts(*cat[idx][:2],m.WORDS[q]) ^ int(noise.random()<.05)
-                chosen,trace = b.packed(key,answer,128,None,calls=48,stop_gap=3 if arm=='gap' else None)
+                chosen,trace = b.packed(key,answer,128,None,calls=48,stop_gap=(4 if r138 else 3) if arm=='gap' else None)
                 model = cat[chosen][:2]
                 built = clock()
                 outputs = [m.accepts(*model,w) for w in words]
