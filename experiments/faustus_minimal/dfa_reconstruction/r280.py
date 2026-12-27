@@ -70,11 +70,7 @@ def design(isolated):
     return 28001,512,(0,2,4),(40,44,48),()
 
 
-def main(root,path,extra,isolated=False):
-    first,n,gaps,stages,prior = design(isolated)
-    root.mkdir()
-    cpu = min(os.sched_getaffinity(0))
-    os.sched_setaffinity(0,{cpu})
+def exclusions(isolated,prior):
     seen = excluded()
     if isolated=='r282':
         for p in Path('results/r176').glob('1760?.jsonl'):
@@ -88,6 +84,15 @@ def main(root,path,extra,isolated=False):
     for name in ('r265','r267','r269','r270'):
         with open('results/'+name+'/screen.jsonl') as src:
             seen.update(tuple(r['gold'][0]) for r in map(json.loads,src))
+    return seen
+
+
+def main(root,path,extra,isolated=False):
+    first,n,gaps,stages,prior = design(isolated)
+    root.mkdir()
+    cpu = min(os.sched_getaffinity(0))
+    os.sched_setaffinity(0,{cpu})
+    seen = exclusions(isolated,prior)
     start = clock()
     lib = library(path)
     lib.extend240.argtypes = [ct.c_int,ct.c_void_p,callback]+[ct.c_void_p]*3

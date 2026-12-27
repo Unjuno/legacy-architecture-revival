@@ -9,11 +9,14 @@ from r249_deploy import arms, order
 
 root = Path(sys.argv[1])
 probes = sys.argv[2:]==['--r268']
-width = 128 if probes else 256
+replication = sys.argv[2:]==["--r285"]
+width = 768 if replication else 128 if probes else 256
 conditional = sys.argv[2:]==['--r265']
 matched = sys.argv[2:]==["--r283"]
-stopped = sys.argv[2:]==["--r284"] or matched or probes or conditional or sys.argv[2:]==['--r264']
+stopped = replication or sys.argv[2:]==["--r284"] or matched or probes or conditional or sys.argv[2:]==['--r264']
 seeds = range(26301,26304) if stopped else range(24901,24904)
+if replication:
+    seeds = range(38601,38604)
 if matched:
     seeds = range(38401,38404)
 if sys.argv[2:]==["--r284"]:
@@ -52,7 +55,7 @@ elif conditional:
     assert [r['key']//10000 for r in rows]==[s for s in seeds for _ in range(256)]
     assert all(len(bytes.fromhex(r['model']['j']))>13 for r in rows)
 else:
-    assert [r['key'] for r in rows]==[s*1000+i for s in seeds for i in range(256)]
+    assert [r['key'] for r in rows]==[s*1000+i for s in seeds for i in range(width)]
 timings = []
 for run in range(2):
     data = []
