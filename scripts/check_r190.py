@@ -8,19 +8,41 @@ from prefix_replay import full_pool,check_pool,end,m,target_index,valid
 root = Path(sys.argv[1])
 rows = list(map(json.loads,(root/'tasks.jsonl').open()))
 logs = list(map(json.loads,(root/'runs.jsonl').open()))
-assert len(rows)==len(logs)==384
+
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
         for r in map(json.loads,p.open()) if r['target'] is None}
 seed0 = rows[0]["key"]//1000
-assert seed0 in (19001,19101,19201,19301,19401,19501)
+assert seed0 in (19001,19101,19201,19301,19401,19501,20501)
+size = 320 if seed0==20501 else 128
+assert len(rows)==len(logs)==3*size
 for cycle in (178,179,180,183,187,188,189) + tuple(range(190,seed0//100)):
     path = Path(f'results/r{cycle}')
-    if cycle >= 194:
+    if cycle == 199:
+        continue
+    if cycle in (203,204):
+        for file in path.glob('*.proposals'):
+            seen.update(tuple(t) for t,_,_ in map(json.loads,file.open()))
+    if cycle in (194,195):
         path /= 'uniform'
     seen.update(tuple(r['gold'][0]) for r in map(json.loads,(path/'tasks.jsonl').open()))
 with np.load('results/r181/train.npz') as train:
     seen.update(map(tuple,train['y'][:,:50].reshape(-1,10,5).argmax(2)))
 panel = json.load(open('results/r152/panels.json'))['panel']
+if seed0==20501:
+    from five_targets import five_targets
+    proposed = seen.copy()
+    for b in range(3):
+        stream = five_targets(seed0+b,proposed)
+        rng = random.Random(seed0+b+700000000)
+        accepted = []
+        for t,a,keep in map(json.loads,(root/f'{seed0+b}.proposals').open()):
+            assert next(stream)==(tuple(t),a)
+            loops = sum(t[2*j:2*j+2].count(j) for j in range(5))
+            assert keep == (rng.random()<3**(-(loops%2+a.bit_count()%2)))
+            if keep:
+                accepted.append([t,a])
+        assert accepted==[r['gold'] for r in rows[size*b:size*(b+1)]]
+        assert accepted[:64]==json.loads((root/f'{seed0+b}.panel').read_text())['gold']
 for r in rows:
     t,a = r['gold']
     assert tuple(t) not in seen and valid[target_index[tuple(t)],a-1]
@@ -29,8 +51,8 @@ for r in rows:
 
 def run(block):
     records = []
-    for i in range(128):
-        pos = 128*block+i
+    for i in range(size):
+        pos = size*block+i
         key = (seed0+block)*1000+i
         r,log = rows[pos],logs[pos]
         assert key==r['key']==log['key']
@@ -73,6 +95,11 @@ def run(block):
             exact = m.equivalent((u[:10],u[10]),r['gold'])
             assert exact==(u==target)
             rec[str(n)] = int(exact)
+            if seed0==20501:
+                tied = np.flatnonzero(loss==loss.min())[:16]
+                assert pool[tied,1:].tolist()==x['tied']
+                rec[f'exact{n}'] = [int(m.equivalent((v[:10],v[10]),r['gold'])) for v in x['tied']]
+                assert sum(rec[f'exact{n}'])<=1
             if n==48:
                 if seed0 == 19301:
                     fresh = full_pool(dict(trace=r["trace"]+x["trace"]))

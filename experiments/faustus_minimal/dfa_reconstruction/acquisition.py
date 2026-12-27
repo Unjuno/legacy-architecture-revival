@@ -21,6 +21,9 @@ def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weigh
     seen.update(tuple(r['gold'][0]) for r in map(json.loads,open('results/r188/tasks.jsonl')))
     for prior in extra_exclusions:
         path = Path(f'results/r{prior}')
+        if prior in (203,204):
+            for seed in range(prior*100+1,prior*100+4):
+                seen.update(tuple(t) for t,_,_ in map(json.loads,(path/f'{seed}.proposals').open()))
         if prior in (194,195):
             path /= 'uniform'
         seen.update(tuple(r['gold'][0]) for r in map(json.loads,(path/'tasks.jsonl').open()))
@@ -29,7 +32,10 @@ def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weigh
     with (out/'tasks.jsonl').open('x') as fh:
         for seed in range(seed0,seed0+3):
             targets = five_targets(seed, seen)
-            for i in range(128):
+            if seed0 == 20501:
+                from r203 import reversed_sample
+                targets = reversed_sample(targets, seed, out, include_panel=True)
+            for i in range(320 if seed0==20501 else 128):
                 gold = next(targets)
                 key = seed*1000+i
                 rng = random.Random(key)

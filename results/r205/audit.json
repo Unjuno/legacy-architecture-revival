@@ -1,0 +1,174 @@
+{
+  "20501": {
+    "common_ns": 2617608707,
+    "D": {
+      "exact": 211.0,
+      "wins": 0.0,
+      "losses": 0.0,
+      "panel_ns": 0,
+      "extension_ns": 0,
+      "policy_ns": 106408,
+      "responses": 0
+    },
+    "H": {
+      "exact": 215.8503968253968,
+      "wins": 6.850396825396825,
+      "losses": 2.0,
+      "panel_ns": 273425083,
+      "extension_ns": 0,
+      "policy_ns": 580174,
+      "responses": 768
+    },
+    "Q": {
+      "exact": 237.0,
+      "wins": 26.0,
+      "losses": 0.0,
+      "panel_ns": 0,
+      "extension_ns": 18859729,
+      "policy_ns": 64068957,
+      "responses": 768
+    },
+    "M": {
+      "exact": 232.83333333333334,
+      "wins": 21.833333333333332,
+      "losses": 0.0,
+      "panel_ns": 136292508,
+      "extension_ns": 9227344,
+      "policy_ns": 28638312,
+      "responses": 768
+    },
+    "V": {
+      "exact": 237.33333333333334,
+      "wins": 27.333333333333332,
+      "losses": 1.0,
+      "panel_ns": 273425083,
+      "extension_ns": 18859729,
+      "policy_ns": 27419739,
+      "responses": 1536
+    },
+    "ci": [
+      0.052673766121031716,
+      0.1134796626984127
+    ],
+    "joint": [
+      0.05314646887400793,
+      0.11901367187499996
+    ],
+    "gain": 0.0826156374007937
+  },
+  "20502": {
+    "common_ns": 2504396868,
+    "D": {
+      "exact": 215.0,
+      "wins": 0.0,
+      "losses": 0.0,
+      "panel_ns": 0,
+      "extension_ns": 0,
+      "policy_ns": 2164743,
+      "responses": 0
+    },
+    "H": {
+      "exact": 215.19444444444446,
+      "wins": 2.6944444444444446,
+      "losses": 2.5,
+      "panel_ns": 179206405,
+      "extension_ns": 0,
+      "policy_ns": 4329531,
+      "responses": 768
+    },
+    "Q": {
+      "exact": 240.0,
+      "wins": 25.0,
+      "losses": 0.0,
+      "panel_ns": 0,
+      "extension_ns": 26529056,
+      "policy_ns": 20293630,
+      "responses": 768
+    },
+    "M": {
+      "exact": 237.25,
+      "wins": 22.25,
+      "losses": 0.0,
+      "panel_ns": 102226797,
+      "extension_ns": 15356152,
+      "policy_ns": 22156157,
+      "responses": 768
+    },
+    "V": {
+      "exact": 241.25,
+      "wins": 26.25,
+      "losses": 0.0,
+      "panel_ns": 179206405,
+      "extension_ns": 26529056,
+      "policy_ns": 23785337,
+      "responses": 1536
+    },
+    "ci": [
+      0.064453125,
+      0.13173014322916665
+    ],
+    "joint": [
+      0.064453125,
+      0.13227267795138886
+    ],
+    "gain": 0.09689670138888884
+  },
+  "20503": {
+    "common_ns": 2867851475,
+    "D": {
+      "exact": 219.0,
+      "wins": 0.0,
+      "losses": 0.0,
+      "panel_ns": 0,
+      "extension_ns": 0,
+      "policy_ns": 34214,
+      "responses": 0
+    },
+    "H": {
+      "exact": 220.36666666666667,
+      "wins": 5.366666666666666,
+      "losses": 4.0,
+      "panel_ns": 138453841,
+      "extension_ns": 0,
+      "policy_ns": 394608,
+      "responses": 768
+    },
+    "Q": {
+      "exact": 249.0,
+      "wins": 30.0,
+      "losses": 0.0,
+      "panel_ns": 0,
+      "extension_ns": 29648303,
+      "policy_ns": 21978700,
+      "responses": 768
+    },
+    "M": {
+      "exact": 246.0,
+      "wins": 27.0,
+      "losses": 0.0,
+      "panel_ns": 61232349,
+      "extension_ns": 12730403,
+      "policy_ns": 28560155,
+      "responses": 768
+    },
+    "V": {
+      "exact": 248.25,
+      "wins": 29.25,
+      "losses": 0.0,
+      "panel_ns": 138453841,
+      "extension_ns": 29648303,
+      "policy_ns": 21449276,
+      "responses": 1536
+    },
+    "ci": [
+      0.07701822916666667,
+      0.1489583333333333
+    ],
+    "joint": [
+      0.076171875,
+      0.1489583333333333
+    ],
+    "gain": 0.1118489583333333
+  },
+  "decision": "PASS"
+}
