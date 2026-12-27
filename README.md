@@ -1,3 +1,5 @@
+**[R339](results/r339/README.md) · Learned question priorities** — On 768 fresh tasks learned tie breaking changed 765 traces but recovered only one more language than adaptive voting. Charged time rose from 5.12 to 15.61 ms.
+
 **[R338](results/r338/README.md) · Third replies** — In 147 eligible conflicts on 1536 new tasks, asking a third time recovered 99 languages versus 101 with an unused question. All registered margins remain uncertain.
 
 **[R337](results/r337/README.md) · Repeat queries** — On 1152 new tasks, independent repeats gained four exact recoveries over unused questions. Persistent replies lost 20. The registered margins remain uncertain.
