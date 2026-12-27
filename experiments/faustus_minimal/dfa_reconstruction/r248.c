@@ -78,12 +78,15 @@ int vote188(int arm,const uint8_t *p,const char *input,uint8_t *out) {
     return -1;
 }
 #ifdef MEASURE
+#ifndef PEAK_MODELS
+#define PEAK_MODELS 256
+#endif
 int main(int argc,char **argv) {
     if(argc!=2) return 1;
     int arm=argv[1][0];
-    uint8_t *models[256],out[64];
+    uint8_t *models[PEAK_MODELS],out[64];
     char input[4480],line[256];
-    for(int i=0;i<256;i++) {
+    for(int i=0;i<PEAK_MODELS;i++) {
         uint8_t header[2];
         if(fread(header,1,2,stdin)!=2) return 2;
         size_t width=11;
@@ -97,7 +100,7 @@ int main(int argc,char **argv) {
         memcpy(models[i],header,2);
         if(fread(models[i]+2,1,width-2,stdin)!=width-2) return 5;
     }
-    for(int i=0;i<256;i++) {
+    for(int i=0;i<PEAK_MODELS;i++) {
         if(fread(input,1,sizeof input,stdin)!=sizeof input) return 6;
         if(vote188(arm,models[i],input,out)) return 7;
         if(fwrite(out,1,64,stdout)!=64) return 8;

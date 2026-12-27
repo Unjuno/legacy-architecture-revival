@@ -21,17 +21,17 @@ def order(key,run,arms=arms):
     return raw,rng.sample(arms,len(arms))
 
 
-def deploy(root,lib,peak,run,arms=arms):
+def deploy(root,lib,peak,run,arms=arms,block=256):
     fn = ct.CDLL(lib).vote188
     fn.argtypes = [ct.c_int,ct.c_char_p,ct.c_char_p,ct.c_void_p]
     rows = list(map(json.loads,(root/'inputs.jsonl').open()))
-    assert len(rows)==768
+    assert len(rows)==3*block
     with (root/f'run{run}.jsonl').open('x') as f:
-        for start in range(0,768,256):
+        for start in range(0,len(rows),block):
             payload = {k:bytearray() for k in arms}
             expected = {k:bytearray() for k in arms}
             inputs = bytearray()
-            for r in rows[start:start+256]:
+            for r in rows[start:start+block]:
                 raw,seq = order(r['key'],run,arms)
                 inputs.extend(raw)
                 models = {k:bytes.fromhex(r['model'][source[k]]) for k in arms}
