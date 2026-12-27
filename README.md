@@ -1,3 +1,5 @@
+**[R311](results/r311/README.md) · Coverage audit** — 224 of 226 shared-search coverage misses lacked the target graph. Only two involved incorrect accepting bits on a visited target graph. Local H03 UNCERTAIN.
+
 **[R310](results/r310/README.md) · Four-start search** — Shared search reached 86.53% versus 86.42% for independent walks. In 226 of 241 exact failures no equivalent fitted candidate was scored.
 
 **[R309](results/r309/README.md) · Local repair** — Generated starts reached 77.52% versus 76.84% for random legal starts after equal search. In 334 of 384 generated tasks, descent made fewer edits than exact recovery required.
