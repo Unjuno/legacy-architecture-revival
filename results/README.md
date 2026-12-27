@@ -624,3 +624,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R223](../results/r223/README.md) Streaming removed the conversion peak. Compare validated index reuse at startup.
 
 [R224](../results/r224/README.md) Compact reuse amortized after an estimated 3–5 jobs. Scan time dominates.
+
+[R225](../results/r225/README.md) preserved all rankings. Test combined filtering and count conservation in the complete pipeline next.

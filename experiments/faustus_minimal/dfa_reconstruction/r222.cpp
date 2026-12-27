@@ -1,3 +1,4 @@
+#include <type_traits>
 #include "r185.cpp"
 #include <immintrin.h>
 
@@ -32,7 +33,8 @@ extern "C" size_t baseline_bytes() {
     return n+groups.capacity()*sizeof(Group)+masks.capacity()*sizeof(Panel)+sizeof(panel);
 }
 
-extern "C" int decode222(const int *trace,Byte *out,int *stats) {
+template<bool parallel, bool conserve, bool instrument=false>
+static int scan222(const int *trace,Byte *out,int *stats) {
     if(items.empty()) return -1;
     int offset[40],total=0;
     __m256i signs[40];
@@ -44,15 +46,22 @@ extern "C" int decode222(const int *trace,Byte *out,int *stats) {
     }
     array<vector<uint32_t>,41> bins;
     int cutoff=40,kept=0,visits=0;
+    const auto ids=_mm256_setr_epi8(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,
+                                    16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31);
+    if constexpr(instrument) stats[1]=stats[2]=0;
     for(size_t j=0;j<items.size();j+=32) {
         const Byte* base=endpoints.data()+(j/width)*511*width+j%width;
         __m256i d[5]={};
         for(int i=0;i<40;i++) {
             auto v=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(base+offset[i]));
-            for(int s=0;s<5;s++) {
+            for(int s=0;s<(conserve?4:5);s++) {
                 auto equal=_mm256_cmpeq_epi8(v,_mm256_set1_epi8(s));
                 d[s]=_mm256_sub_epi8(d[s],_mm256_and_si256(equal,signs[i]));
             }
+        }
+        if constexpr(conserve) {
+            auto sum=_mm256_add_epi8(_mm256_add_epi8(d[0],d[1]),_mm256_add_epi8(d[2],d[3]));
+            d[4]=_mm256_sub_epi8(_mm256_set1_epi8(40-2*total),sum);
         }
         // d = zeros minus ones. Predicting all zeros costs total.
         __m256i bound=_mm256_set1_epi8(total);
@@ -68,9 +77,27 @@ extern "C" int decode222(const int *trace,Byte *out,int *stats) {
             lanes&=lanes-1;
             if(j+lane>=items.size()) break;
             ++visits;
-            int loss[31]={total};
-            for(int m=1;m<31;m++) loss[m]=loss[m&(m-1)]+delta[__builtin_ctz(m)][lane];
-            for(unsigned bits=items[j+lane].valid;bits;bits&=bits-1) {
+            unsigned bits=items[j+lane].valid;
+            if constexpr(instrument) stats[1]+=__builtin_popcount(bits);
+            using Loss=std::conditional_t<parallel,int8_t,int>;
+            alignas(32) Loss loss[32];
+            if constexpr(parallel) {
+                auto values=_mm256_set1_epi8(total);
+                for(int s=0;s<5;s++) {
+                    auto flag=_mm256_set1_epi8(1<<s);
+                    auto on=_mm256_cmpeq_epi8(_mm256_and_si256(ids,flag),flag);
+                    auto shift=_mm256_set1_epi8(delta[s][lane]);
+                    values=_mm256_add_epi8(values,_mm256_and_si256(shift,on));
+                }
+                _mm256_store_si256(reinterpret_cast<__m256i*>(loss),values);
+                auto limit=_mm256_set1_epi8(cutoff+(kept<1024));
+                bits&=_mm256_movemask_epi8(_mm256_cmpgt_epi8(limit,values));
+            } else {
+                loss[0]=total;
+                for(int m=1;m<31;m++) loss[m]=loss[m&(m-1)]+delta[__builtin_ctz(m)][lane];
+            }
+            if constexpr(instrument) stats[2]+=__builtin_popcount(bits);
+            for(;bits;bits&=bits-1) {
                 int m=__builtin_ctz(bits),k=loss[m];
                 if(k>cutoff || bins[k].size()==1024) continue;
                 bins[k].push_back(uint32_t((j+lane)*32+m));
@@ -91,5 +118,9 @@ extern "C" int decode222(const int *trace,Byte *out,int *stats) {
         if(++n==1024) return n;
     }
     return n;
+}
+
+extern "C" int decode222(const int *trace,Byte *out,int *stats) {
+    return scan222<false,false>(trace,out,stats);
 }
 }

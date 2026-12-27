@@ -1,3 +1,5 @@
+**[R225 · Exact shortlist replay](results/r225/README.md)** — Parallel filtering alone UNCERTAIN at 10% savings. Combined warm stage 31–33% shorter, exploratory.
+
 **[R224 · Validated index reuse](results/r224/README.md)** — Compact file 2.25 MB, cold job 1.20–1.51× faster. H02 FAIL at the 2× threshold.
 
 **[R223 · Streaming construction](results/r223/README.md)** — Peak RSS down 40.6% versus R185. Cold speed 1.95–2.12×, H02 UNCERTAIN.
