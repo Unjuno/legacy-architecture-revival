@@ -851,3 +851,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R174](../results/r174/README.md) Four restarts improved recurrence from 82.12% to 88.86% (PASS), versus 82.91% for equal updates in one run and 97.78% for catalogue search.
 
 [R175](../results/r175/README.md) Transfer UNCERTAIN despite 2.67–3.13× speedup. Catalogue search recovered 767/768 languages vs 573 after recurrent hardening.
+
+[R176](../results/r176/README.md) Reopening four-state search recovered 367/384 withheld languages. No four-state table recovered a minimal five-state target.
