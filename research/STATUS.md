@@ -995,3 +995,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R246](../results/r246/README.md) wider compiler missed all newly reachable targets. Test confidence-aware selection next.
 
 [R247](../results/r247/README.md) confidence weighting had mixed effects. Benchmark a strong early-stopping wide teacher next.
+
+[R248](../results/r248/README.md) wide teacher transfer averaged 2.582×. H2 UNCERTAIN. Compare narrow teachers on fresh data.

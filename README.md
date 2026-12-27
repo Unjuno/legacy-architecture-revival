@@ -1,3 +1,5 @@
+**[R248 · Exact early stopping](results/r248/README.md)** — 2.582× average speed versus the wide teacher, 0.006 pp accuracy loss. H2 UNCERTAIN across blocks.
+
 **[R247 · Confidence-weighted compilation](results/r247/README.md)** — 24 more correct words and four more exact recoveries. H06 UNCERTAIN.
 
 **[R246 · Compiler width](results/r246/README.md)** — 36 more words correct, zero of 34 newly reachable targets selected. H06 UNCERTAIN.
