@@ -1,3 +1,5 @@
+**[R306](results/r306/README.md) · Prefix reuse** — Caching through depth four cut six-search time by 17.7% at 9.47 MiB mean peak. All 288 ordered lists matched. Construction only.
+
 **[R305](results/r305/README.md) · Partial caching** — Six five-state searches averaged 380 ms versus 458 ms streaming and 539 ms fully indexed. All 288 shortlists matched. Construction only.
 
 **[R304](results/r304/README.md) · Warm reuse** — Streaming won all 24 sequences through six searches. Indexing first won at seven to nine. The exact seven-search boundary remains uncertain.
