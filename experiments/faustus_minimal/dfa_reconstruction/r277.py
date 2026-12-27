@@ -27,7 +27,7 @@ def encode(t):
 
 def fit():
     x,y = [],[]
-    for name in ('r273','r276'):
+    for name in ('r273','r276',*prior):
         with open('results/'+name+'/runs.jsonl') as src:
             for r in map(json.loads,src):
                 x.append(features(r['evidence']))
@@ -67,7 +67,7 @@ def readout(e,w,arm):
     return candidates[0]
 
 
-def main(root,path,extra):
+def main(root,path,extra,*,seed0=27701,prior=(),additional=(),decoder=readout):
     root.mkdir()
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0,{cpu})
@@ -77,7 +77,7 @@ def main(root,path,extra):
     if w is not None:
         np.save(root/'weights.npy',w)
     seen = excluded()
-    for name in ('r240','r242','r249/tasks','r260','r261','r262','r263','r273','r276'):
+    for name in ('r240','r242','r249/tasks','r260','r261','r262','r263','r273','r276',*prior):
         with open('results/'+name+'/runs.jsonl') as src:
             seen.update(tuple(r['gold'][0]) for r in map(json.loads,src))
     for name in ('r265','r267','r269','r270'):
@@ -93,7 +93,7 @@ def main(root,path,extra):
     native,fallbacks = adapter(extra)
     load = clock()-start
     with (root/'runs.jsonl').open('x') as out:
-        for seed in range(27701,27704):
+        for seed in range(seed0,seed0+3):
             stream = five_targets(seed,seen)
             for i in range(512):
                 key = seed*10000+i
@@ -102,11 +102,11 @@ def main(root,path,extra):
                     e,x = build(lib,None,key,gold,'reference')
                 rec = dict(key=key,gold=gold,evidence=e,bank=x['bank'],table=x['table'],
                            ns=x['ns'],arms={})
-                arms = ['first','assist','generate'] if w is not None else ['first']
+                arms = ['first','assist','generate',*additional] if w is not None else ['first']
                 j = i%len(arms)
                 for arm in arms[j:]+arms[:j]:
                     start = clock()
-                    t = readout(e,w,arm)
+                    t = decoder(e,w,arm)
                     reachable = validate(t)
                     rec['arms'][arm] = dict(table=t.hex(),reachable=reachable,ns=clock()-start)
                 assert validate(bytes.fromhex(x['table']))

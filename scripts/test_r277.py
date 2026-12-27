@@ -9,7 +9,7 @@ sys.path.insert(0,'experiments/faustus_minimal/dfa_reconstruction')
 from r263 import excluded, five_targets
 
 
-def check(r):
+def check(r,extension=None,weights_file=None,w=None):
     key = r['key']
     e = r['evidence']
     target = bytes((*r['gold'][0],r['gold'][1]))
@@ -69,23 +69,32 @@ def check(r):
         assert max(tied,key=score).hex()==r['arms']['assist']['table']
 
 
-import numpy as np
-weights_file = Path(sys.argv[1])/'weights.npy'
-if weights_file.exists():
-    w = np.load(weights_file,allow_pickle=False)
-    assert w.shape==(512,55) and np.isfinite(w).all()
-seen = excluded()
-for name in ('r240','r242','r249/tasks','r260','r261','r262','r263','r273','r276'):
-    seen.update(tuple(r['gold'][0]) for r in records('results/'+name+'/runs.jsonl'))
-for name in ('r265','r267','r269','r270'):
-    seen.update(tuple(r['gold'][0]) for r in records('results/'+name+'/screen.jsonl'))
-rows = records(Path(sys.argv[1])/'runs.jsonl')
-for seed in range(27701,27704):
-    stream = five_targets(seed,seen)
-    for i in range(512):
-        t,mask = next(stream)
-        r = next(rows)
-        assert r['key']==seed*10000+i and r['gold']==[list(t),mask]
-        check(r)
-assert next(rows,None) is None
-print('Verified all 1536 builds')
+        if extension:
+            extension(r,tables,costs,score)
+
+
+def audit(seed0=27701,prior=(),extension=None):
+    import numpy as np
+    weights_file = Path(sys.argv[1])/'weights.npy'
+    if weights_file.exists():
+        w = np.load(weights_file,allow_pickle=False)
+        assert w.shape==(512,55) and np.isfinite(w).all()
+    seen = excluded()
+    for name in ('r240','r242','r249/tasks','r260','r261','r262','r263','r273','r276',*prior):
+        seen.update(tuple(r['gold'][0]) for r in records('results/'+name+'/runs.jsonl'))
+    for name in ('r265','r267','r269','r270'):
+        seen.update(tuple(r['gold'][0]) for r in records('results/'+name+'/screen.jsonl'))
+    rows = records(Path(sys.argv[1])/'runs.jsonl')
+    for seed in range(seed0,seed0+3):
+        stream = five_targets(seed,seen)
+        for i in range(512):
+            t,mask = next(stream)
+            r = next(rows)
+            assert r['key']==seed*10000+i and r['gold']==[list(t),mask]
+            check(r,extension,weights_file,w)
+    assert next(rows,None) is None
+    print('Verified all 1536 builds')
+
+
+if __name__=='__main__':
+    audit()
