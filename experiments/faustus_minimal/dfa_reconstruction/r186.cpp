@@ -18,8 +18,8 @@ static void expand(const U *t, Row& votes) {
     for(int i=0;i<511;i++) votes[i]=(t[10]>>state[i])&1;
 }
 
-template<bool lazy>
-static int run(const U *pool,Answer answer,int *trace,int *stats) {
+template<bool lazy,int steps=16,int initial=40>
+static int run(const U *pool,Answer answer,int *trace,int *stats,U *updated=nullptr) {
     constexpr int capacity=lazy ? 256 : 1024;
     Row rows[capacity];
     int filled=0, single=0, slot[1024], loss[1024];
@@ -32,14 +32,14 @@ static int run(const U *pool,Answer answer,int *trace,int *stats) {
     };
     for(int i=0;i<1024;i++) {
         const U *p=pool+12*i;
-        if(p[0]>40 || p[11]>=32) return -1;
+        if(p[0]>initial || p[11]>=32) return -1;
         for(int j=1;j<=10;j++) if(p[j]>=5) return -1;
         loss[i]=p[0];
         if(!lazy) cache(i);
     }
-    for(int step=0;step<16;step++) {
+    for(int step=0;step<steps;step++) {
         // Counting sort only the first 16 positions, retaining initial rank on ties.
-        int start[57]={},top[16],offset=0;
+        int start[initial+steps+1]={},top[16],offset=0;
         for(int x:loss) start[x]++;
         for(int& count:start) {
             int n=count;
@@ -82,6 +82,7 @@ static int run(const U *pool,Answer answer,int *trace,int *stats) {
             loss[i]+=prediction!=y;
         }
     }
+    if(updated) std::copy(loss,loss+1024,updated);
     stats[0]=filled;
     stats[1]=single;
     stats[2]=sizeof(rows);
@@ -90,4 +91,8 @@ static int run(const U *pool,Answer answer,int *trace,int *stats) {
 
 extern "C" int select186(int lazy,const U *pool,Answer answer,int *trace,int *stats) {
     return lazy ? run<true>(pool,answer,trace,stats) : run<false>(pool,answer,trace,stats);
+}
+
+extern "C" int extend189(const U *pool,Answer answer,int *trace,int *stats,U *updated) {
+    return run<true,8,56>(pool,answer,trace,stats,updated);
 }
