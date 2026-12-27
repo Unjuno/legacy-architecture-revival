@@ -1,0 +1,14 @@
+{
+  "uniform": {
+    "direct": 0.9240509297442665,
+    "compiled": 0.9345833194146843,
+    "oracle": 0.9892504074873749
+  },
+  "totals": {
+    "target_present": 584,
+    "lost": 627,
+    "gained": 383
+  },
+  "better": 123,
+  "worse": 214
+}

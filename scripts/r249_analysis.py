@@ -8,8 +8,11 @@ sys.path.insert(0,'experiments/faustus_minimal/dfa_reconstruction')
 from r249_deploy import arms, order
 
 root = Path(sys.argv[1])
-stopped = sys.argv[2:]==['--r264']
+conditional = sys.argv[2:]==['--r265']
+stopped = conditional or sys.argv[2:]==['--r264']
 seeds = range(26301,26304) if stopped else range(24901,24904)
+if conditional:
+    seeds = range(26501,26504)
 paired = sys.argv[2:]==['--r250']
 if paired:
     arms += 'w'
@@ -30,7 +33,13 @@ def read(name):
 
 
 rows = read('inputs.jsonl')
-assert [r['key'] for r in rows]==[s*1000+i for s in seeds for i in range(256)]
+if conditional:
+    screen = read('screen.jsonl')
+    assert [r['key'] for r in rows]==[x['key'] for x in screen if x['n']]
+    assert [r['key']//10000 for r in rows]==[s for s in seeds for _ in range(256)]
+    assert all(len(bytes.fromhex(r['model']['j']))>13 for r in rows)
+else:
+    assert [r['key'] for r in rows]==[s*1000+i for s in seeds for i in range(256)]
 timings = []
 for run in range(2):
     data = []
@@ -60,7 +69,8 @@ for name,first,label in comparisons:
     assert min(sizes)>=13 and all(len(r['model'][student])==22 for r in rows)
     for i,seed in enumerate(seeds):
         s = slice(256*i,256*i+256)
-        peaks = sum([json.loads((root/f'{seed}.{run}.peak').read_text()) for run in range(2)],[])
+        peak_id = rows[s.start]['key']//1000
+        peaks = sum([json.loads((root/f'{peak_id}.{run}.peak').read_text()) for run in range(2)],[])
         mem = {}
         for a in arms:
             readings = [v for k,v in peaks if k==a]
@@ -99,6 +109,8 @@ for name,first,label in comparisons:
                         majority=sizes.count(13))
     if stopped:
         for group,mask in [('collapsed',np.array(sizes)==13),('voting',np.array(sizes)>13)]:
+            if not mask.any():
+                continue
             means = times[mask].mean(0)
             report[group] = dict(tasks=int(mask.sum()),mean_us=dict(zip(arms,means/1000)),
                                  accuracy={k:v[mask].mean() for k,v in accuracy.items()},

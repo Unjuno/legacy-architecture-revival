@@ -1,3 +1,5 @@
+**[R265](results/r265/README.md) · Voting-only replication** — 2.65× average speedup on 768 of 10,005 fresh builds. Teacher accuracy 94.06%, H2 UNCERTAIN.
+
 **[R264](results/r264/README.md) · Serving after stopping** — H2 FAIL at 1.18× against a capped teacher. 711 of 768 banks already use one table.
 
 **[R263](results/r263/README.md) · Certified question stopping** — 1,321 probes saved, identical tables on 768 fresh tasks and 14.4% lower shared-setup construction time.

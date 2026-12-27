@@ -702,3 +702,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R263](../results/r263/README.md) passed stopping and cost checks. Next test serving against a paired lightweight teacher.
 
 [R264](../results/r264/README.md) failed overall serving speed. Test the voting-only stratum independently with screening costs.
+
+[R265](../results/r265/README.md) conditional H2 UNCERTAIN. Test fixed-bank discriminating queries against matched random probes.
