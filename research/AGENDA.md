@@ -1531,3 +1531,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R264](../results/r264/README.md) failed overall serving speed. Test the voting-only stratum independently with screening costs.
 
 [R265](../results/r265/README.md) conditional H2 UNCERTAIN. Test fixed-bank discriminating queries against matched random probes.
+
+[R266](../results/r266/README.md) H06 passed on inspected voting tasks. Separate weighting from feedback on fresh banks.
