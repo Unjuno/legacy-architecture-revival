@@ -1,0 +1,120 @@
+{
+  "included": 377,
+  "48": {
+    "uniform": {
+      "total_ns": 118841580,
+      "scan_ns": 3917869505,
+      "min_median_max_ns": [
+        117834.0,
+        167104.0,
+        5459858.0
+      ],
+      "repeat_calls": 288,
+      "all_repeats": 468,
+      "symbols": 18416
+    },
+    "novelty": {
+      "total_ns": 119544673,
+      "scan_ns": 3553105048,
+      "min_median_max_ns": [
+        138123.0,
+        183750.5,
+        3151249.0
+      ],
+      "repeat_calls": 118,
+      "all_repeats": 206,
+      "symbols": 18804
+    },
+    "different_trace": 183,
+    "different_model": 8,
+    "19501": {
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "uniform": 106,
+      "novelty": 106,
+      "wins": 0,
+      "losses": 0
+    },
+    "19502": {
+      "ci": [
+        0.0,
+        0.0234375
+      ],
+      "uniform": 105,
+      "novelty": 106,
+      "wins": 1,
+      "losses": 0
+    },
+    "19503": {
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "uniform": 113,
+      "novelty": 113,
+      "wins": 0,
+      "losses": 0
+    }
+  },
+  "decision": "UNCERTAIN",
+  "56": {
+    "uniform": {
+      "total_ns": 200668715,
+      "scan_ns": 3917869505,
+      "min_median_max_ns": [
+        211950.0,
+        306850.0,
+        5582587.0
+      ],
+      "repeat_calls": 945,
+      "all_repeats": 1283,
+      "symbols": 37301
+    },
+    "novelty": {
+      "total_ns": 188062062,
+      "scan_ns": 3553105048,
+      "min_median_max_ns": [
+        236079.0,
+        329663.5,
+        3587828.0
+      ],
+      "repeat_calls": 434,
+      "all_repeats": 587,
+      "symbols": 38479
+    },
+    "different_trace": 312,
+    "different_model": 6,
+    "19501": {
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "uniform": 119,
+      "novelty": 119,
+      "wins": 0,
+      "losses": 0
+    },
+    "19502": {
+      "ci": [
+        -0.0234375,
+        0.0234375
+      ],
+      "uniform": 124,
+      "novelty": 124,
+      "wins": 1,
+      "losses": 1
+    },
+    "19503": {
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "uniform": 124,
+      "novelty": 124,
+      "wins": 0,
+      "losses": 0
+    }
+  }
+}

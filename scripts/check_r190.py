@@ -1,4 +1,4 @@
-"""Replay R190 through R194 shortlists and native predictions independently."""
+"""Replay R190 through R195 shortlists and native predictions independently."""
 import json, sys, random
 from pathlib import Path
 import multiprocessing as mp
@@ -12,9 +12,12 @@ assert len(rows)==len(logs)==384
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
         for r in map(json.loads,p.open()) if r['target'] is None}
 seed0 = rows[0]["key"]//1000
-assert seed0 in (19001,19101,19201,19301,19401)
+assert seed0 in (19001,19101,19201,19301,19401,19501)
 for cycle in (178,179,180,183,187,188,189) + tuple(range(190,seed0//100)):
-    seen.update(tuple(r['gold'][0]) for r in map(json.loads,open(f'results/r{cycle}/tasks.jsonl')))
+    path = Path(f'results/r{cycle}')
+    if cycle >= 194:
+        path /= 'uniform'
+    seen.update(tuple(r['gold'][0]) for r in map(json.loads,(path/'tasks.jsonl').open()))
 with np.load('results/r181/train.npz') as train:
     seen.update(map(tuple,train['y'][:,:50].reshape(-1,10,5).argmax(2)))
 panel = json.load(open('results/r152/panels.json'))['panel']
@@ -43,6 +46,7 @@ def run(block):
         loss = pool[:,0].astype(int)
         target = r['gold'][0]+[r['gold'][1]]
         rec = dict(key=key,included=bool((pool[:,1:]==target).all(1).any()))
+        asked = set(qs)
         for n in (48,56):
             x = log[str(n)]
             assert len(x['trace'])==8
@@ -54,7 +58,13 @@ def run(block):
                     gaps = loss[top]-loss[top[0]]
                     weights = np.array([19**(12-int(g)) if g<=12 else 0 for g in gaps])
                 balance = np.minimum(weights@v, weights@(1-v))
-                assert word == np.argmax(np.where(v[0]!=v[1], balance, -1))
+                score = np.where(v[0]!=v[1], balance, -1)
+                if seed0 == 19501 and root.name == "novelty":
+                    options = np.flatnonzero(score == score.max())
+                    assert word == min(options, key=lambda q: (q in asked, q))
+                else:
+                    assert word == np.argmax(score)
+                asked.add(word)
                 assert y==m.accepts(*r['gold'],m.WORDS[word])^r['noise'][j]
                 loss += votes[:,word]!=y
             k = int(loss.argmin())

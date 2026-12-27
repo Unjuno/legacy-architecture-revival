@@ -6,7 +6,7 @@ from five_targets import five_targets
 import r110_family_generalization as m
 
 
-def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weighted=False):
+def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weighted=False, novelty=False):
     out.mkdir()
     seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
             for r in map(json.loads,p.open()) if r['target'] is None}
@@ -20,7 +20,10 @@ def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weigh
     seen.update(tuple(r['gold'][0]) for r in map(json.loads,open('results/r187/tasks.jsonl')))
     seen.update(tuple(r['gold'][0]) for r in map(json.loads,open('results/r188/tasks.jsonl')))
     for prior in extra_exclusions:
-        seen.update(tuple(r['gold'][0]) for r in map(json.loads,open(f'results/r{prior}/tasks.jsonl')))
+        path = Path(f'results/r{prior}')
+        if prior in (194,195):
+            path /= 'uniform'
+        seen.update(tuple(r['gold'][0]) for r in map(json.loads,(path/'tasks.jsonl').open()))
     rows = []
     start = time.perf_counter_ns()
     with (out/'tasks.jsonl').open('x') as fh:
@@ -63,8 +66,10 @@ def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weigh
     assert allocated>0
     meta.update(panel_ns=clock()-start,panel_bytes=allocated,panel_peak_KiB=rss())
     callback = ct.CFUNCTYPE(ct.c_int,ct.c_int,ct.c_int)
-    extend = lib.extend194 if weighted else lib.extend189
-    extend.argtypes = [ct.c_void_p,callback]+[ct.c_void_p]*3
+    if weighted and novelty:
+        raise ValueError("choose one voting policy")
+    extend = lib.extend195 if novelty else (lib.extend194 if weighted else lib.extend189)
+    extend.argtypes = [ct.c_void_p,callback]+[ct.c_void_p]*(3+int(novelty))
 
 
     with (out/'runs.jsonl').open('x') as fh:
@@ -85,11 +90,15 @@ def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weigh
                     except Exception:
                         return -1
                 start = clock()
+                if novelty and n == 48:
+                    used = np.zeros(511, np.uint8)
+                    used[trace[:, 0]] = 1
                 extra = np.empty((8,2),np.int32)
                 work = np.empty(3,np.int32)
                 updated = np.empty(1024,np.uint8)
                 k = extend(pool.ctypes.data,callback(answer),extra.ctypes.data,
-                                  work.ctypes.data,updated.ctypes.data)
+                                  work.ctypes.data,updated.ctypes.data,
+                           *((used.ctypes.data,) if novelty else ()))
                 if not 0<=k<1024: raise ValueError("native acquisition failed",k)
                 cutoff = int(pool[-1,0]) if diagnose else None
                 pool[:,0] = updated

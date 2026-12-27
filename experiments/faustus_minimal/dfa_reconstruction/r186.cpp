@@ -20,7 +20,7 @@ static void expand(const U *t, Row& votes) {
 }
 
 template<bool lazy,int steps=16,int initial=40,bool weighted=false>
-static int run(const U *pool,Answer answer,int *trace,int *stats,U *updated=nullptr) {
+static int run(const U *pool,Answer answer,int *trace,int *stats,U *updated=nullptr,U *used=nullptr) {
     constexpr int capacity=lazy ? 256 : 1024;
     Row rows[capacity];
     int filled=0, single=0, slot[1024], loss[1024];
@@ -70,9 +70,10 @@ static int run(const U *pool,Answer answer,int *trace,int *stats,U *updated=null
         for(int q=0;q<511;q++) {
             if(rows[slot[top[0]]][q]==rows[slot[top[1]]][q]) continue;
             Count gap=std::abs(2*sum[q]-total);
-            if(gap<best) {best=gap; word=q;}
+            if(gap<best || (used && gap==best && used[word] && !used[q])) {best=gap; word=q;}
         }
         if(word<0) return -2;
+        if(used) used[word]=1;
         int y=answer(word,step);
         if(unsigned(y)>1) return -3;
         trace[2*step]=word;
@@ -109,4 +110,8 @@ extern "C" int extend189(const U *pool,Answer answer,int *trace,int *stats,U *up
 
 extern "C" int extend194(const U *pool,Answer answer,int *trace,int *stats,U *updated) {
     return run<true,8,56,true>(pool,answer,trace,stats,updated);
+}
+
+extern "C" int extend195(const U *pool,Answer answer,int *trace,int *stats,U *updated,U *used) {
+    return run<true,8,56>(pool,answer,trace,stats,updated,used);
 }
