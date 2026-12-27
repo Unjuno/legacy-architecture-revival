@@ -18,3 +18,6 @@ for i in 0 1; do
     python "$d/r285.py" "$out" "$p/bench.so" "$p/peak" "$i"
 done
 python scripts/r249_analysis.py "$out" --r285
+python scripts/test_r285.py "$out" "$p/lib.so"
+python scripts/r285_cost.py "$out" > "$out/cost.json"
+python scripts/r285_mix.py "$out" > "$out/mix.json"

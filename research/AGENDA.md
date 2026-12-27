@@ -1567,3 +1567,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R283](../results/r283/README.md) H2 FAIL. Check vote-time share and teacher quality jointly before optimizing further.
 
 [R284](../results/r284/README.md) identified 43 answers for independent replication. No confirmed H2 pass.
+
+[R285](../results/r285/README.md) did not replicate 2× at 43 answers. Test query choice at fixed budget.
