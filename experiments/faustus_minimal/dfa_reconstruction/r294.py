@@ -1,0 +1,158 @@
+"""Matched resolved-only and shared-suffix conflict bounds."""
+import ctypes as ct
+import json
+import os
+from pathlib import Path
+import random
+import subprocess
+import sys
+
+import numpy as np
+from scipy.special import expit
+from r181 import draw, encode
+
+from r228 import exclusions, five_targets, m, other, panel, scan
+
+from r291 import select, clock
+
+
+def beam(trace,p,fn,extended):
+    obs = np.array([(int('1'+m.WORDS[q].replace('a','0').replace('b','1'),2),y)
+                    for q,y in trace],np.int32)
+    assert obs.shape==(40,2)
+    table = np.full((1,10),5,np.uint8)
+    score = np.zeros(1)
+    counts = []
+    for j in range(10):
+        seen = np.maximum(0,table[:,:j].max(1,initial=0))+1
+        v = np.arange(5)
+        need = max((j+1)//2+1 if j<9 else 5,5-(9-j))
+        parent,child = np.where((v<=seen[:,None]) &
+                                ((seen[:,None]>=need)|(v==seen[:,None])))
+        table = table[parent]
+        table[:,j] = child
+        counts.append(len(table))
+        if j==9:
+            break
+        score = score[parent]+np.log(np.maximum(p[5*j+child].astype(float),1e-7))
+        if len(table)<=204:
+            continue
+        lower = np.empty(len(table),np.int32)
+        assert table.flags.c_contiguous
+        if fn(len(table),j+1,extended,table.ctypes.data,obs.ctypes.data,lower.ctypes.data):
+            raise ValueError("invalid prefix or trace")
+        keep = np.lexsort((-score,lower))[:204]
+        table,score = table[keep],score[keep]
+    assert 0<len(table)<=1024
+    pool = np.zeros((1024,11),np.uint8)
+    pool[:,:10] = table[0]
+    pool[:len(table),:10] = table
+    return pool,counts
+
+
+def propose(trace,weights,prior,fn,extended):
+    start = clock()
+    if weights is None:
+        p = prior
+    else:
+        w,v,b,c = weights
+        p = expit(np.maximum(encode(trace)@w+b,0)@v+c)
+    pool,counts = beam(trace,p,fn,extended)
+    sampled = clock()
+    idx = np.arange(len(pool))
+    delta = np.zeros((1024,5),np.int16)
+    base = 0
+    for q,y in trace:
+        h = np.zeros(len(pool),np.uint8)
+        for ch in m.WORDS[q]:
+            h = pool[idx,2*h+(ch=='b')]
+        delta[idx,h] += 1-2*y
+        base += y
+    scored = clock()
+    masks = (np.arange(32,dtype=np.int16)[:,None]>>np.arange(5,dtype=np.int16))&1
+    costs = base+delta@masks[1:31].T
+    i,k = np.unravel_index(costs.argmin(),costs.shape)
+    t = bytes(pool[i,:10])+bytes([k+1])
+    assert max(t[:10])<5 and t[10]<32
+    rec = dict(table=t.hex(),index=int(i),loss=int(costs[i,k]))
+    arms = dict(J=dict(records={1024:rec},select_ns=clock()-scored))
+    return pool,dict(expanded=counts,draw_ns=sampled-start,score_ns=scored-sampled,arms=arms)
+
+
+def task(lib,key,gold,weights,prior):
+    start = clock()
+    rng = random.Random(key)
+    qs = panel+random.Random(key+1000000).sample(other,16)
+    trace = [[q,m.accepts(*gold,m.WORDS[q])^int(rng.random()<.05)] for q in qs]
+    acquired = clock()
+    data = {}
+    for name in random.Random(key).sample('CELBA',5):
+        if name=='C':
+            tick = clock()
+            ref = select('C',trace,scan(lib,trace),None)
+            data[name] = dict(table=ref['table'],build_ns=clock()-tick)
+        else:
+            pool,r = propose(trace,weights if name in 'LA' else None,prior,lib.bound294,name in 'EL')
+            r['pool'] = pool.tobytes().hex()
+            data[name] = r
+    rng = random.Random(key+900000000)
+    words = [''.join(rng.choices('ab',k=70)) for _ in range(128)]
+    target = bytes(m.accepts(*gold,x) for x in words)
+
+    def evaluate(r):
+        t = bytes.fromhex(r['table'])
+        model = t[:10],t[10]
+        r['exact'] = bool(m.equivalent(model,gold))
+        r['correct'] = sum(m.accepts(*model,x)==y for x,y in zip(words,target))
+        r['errors'] = sum(m.accepts(*model,m.WORDS[q])!=y for q,y in trace)
+        assert r.get('loss',r['errors'])==r['errors']
+
+    evaluate(data['C'])
+    for name in 'ELBA':
+        r = data[name]
+        pool = np.frombuffer(bytes.fromhex(r['pool']),np.uint8).reshape(-1,11)
+        for mode,arm in r['arms'].items():
+            for n,item in arm['records'].items():
+                evaluate(item)
+                match = (pool[:n,:10]==gold[0]).all(1)
+                item['covered'] = bool(match.any())
+                item['unique'] = len(set(map(bytes,pool[:n,:10])))
+                assert not item['exact'] or item['covered']
+    return dict(key=key,gold=gold,trace=trace,acquire_ns=acquired-start,data=data)
+
+
+def main(root,search):
+    root.mkdir()
+    cpu = min(os.sched_getaffinity(0))
+    os.sched_setaffinity(0,{cpu})
+    seen = exclusions()
+    for path in ('r286/B/inputs','r291/tasks','r292/tasks','r293/tasks'):
+        with open('results/'+path+'.jsonl') as f:
+            seen.update(tuple(r['gold'][0]) for r in map(json.loads,f))
+    start = clock()
+    with np.load('results/r181/train.npz') as f:
+        prior = f['y'].mean(0)
+    meta = dict(prior_ns=clock()-start,cpu=m.cpu_model_name(),affinity=cpu,python=sys.version,
+                numpy=np.__version__,revision=subprocess.getoutput('git rev-parse HEAD'),fits={})
+    start = clock()
+    lib = ct.CDLL(search)
+    lib.bound294.argtypes = [ct.c_int]*3+[ct.c_void_p]*3
+    lib.build223.restype = ct.c_size_t
+    lib.decode225.argtypes = [ct.c_int]*2+[ct.c_void_p]*3
+    assert lib.build223(1)==84723248
+    meta['catalogue_ns'] = clock()-start
+    with (root/'tasks.jsonl').open('x') as dst:
+        for seed in range(29401,29404):
+            start = clock()
+            with np.load(f'results/r181/{seed-11300}.npz') as f:
+                weights = tuple(f[f'arr_{j}'] for j in range(4))
+            meta['fits'][seed] = clock()-start
+            stream = five_targets(seed,seen)
+            for i in range(128):
+                print(json.dumps(task(lib,seed*1000+i,next(stream),weights,prior)),file=dst)
+                assert time.process_time()<360
+    (root/'meta.json').write_text(json.dumps(meta,indent=2))
+
+
+if __name__=='__main__':
+    main(Path(sys.argv[1]),sys.argv[2])
