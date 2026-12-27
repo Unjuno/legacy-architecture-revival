@@ -482,3 +482,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R148](../results/r148/README.md) only one of 768 eight-panel transition graphs permits exact recovery by mask repair (five-point contrast UNCERTAIN). [R149](../results/r149/README.md) majority recovered 649 with correct transitions supplied (diagnostic PASS), 223 with classical transitions. Next target transition acquisition.
 
 [R150](../results/r150/README.md) targeting graph disagreement cost more with uncertain gains. [R151](../results/r151b/README.md) graph likelihood improved equal-vote graph recovery by 15/768 and language recovery by 6/768 (UNCERTAIN). Next compare reusable offline panels with active and uniform acquisition.
+
+[R152](../results/r152/README.md) reusable questions were faster but recovered 302/768 vs 502 active. [R153](../results/r153/README.md) proves a 50.78% expected ceiling for this selected panel at 5% independent noise under the uniform eligible prior. Next test a reusable prefix with adaptive completion.
