@@ -1,3 +1,5 @@
+**[R281](results/r281/README.md) · 44-answer exit** — Saved 2.13 questions. Quality tolerance and 10% build savings remain uncertain. Retain the certified path.
+
 **[R280](results/r280/README.md) · Earlier observation exits** — Saved 3.00 questions and 15.4% of build time. Accuracy gate uncertain.
 
 **[R279](results/r279/README.md) · Functional supervision** — Gained 0.322 pp over coordinate training with identical features. Missed the +0.1 pp target versus compiled voting.

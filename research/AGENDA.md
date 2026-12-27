@@ -1559,3 +1559,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R279](../results/r279/README.md) improved learned selection but missed the classical gate. Test earlier observation allocation.
 
 [R280](../results/r280/README.md) passed resource gates with uncertain accuracy. Isolate the 44-answer exit next.
+
+[R281](../results/r281/README.md) isolated the 44-answer exit. Retain certified acquisition and revisit R234 matched recurrence.
