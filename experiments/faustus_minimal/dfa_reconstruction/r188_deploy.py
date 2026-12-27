@@ -14,11 +14,16 @@ source = Path('results/r198') if paired else root
 if interleaved:
     root.mkdir()
     source = Path('results/r232')
+repeat = sys.argv[4:] == ['--r237-repeat']
+if repeat:
+    source = root
+    root = source/'repeat'
+    root.mkdir()
 logs = list(map(json.loads,(source/'acquired.jsonl').open()))
 clock = time.perf_counter_ns
 first = logs[0]['key']//1000
-size = {18801:128,19601:128,19701:256,19801:256,20001:256,20101:256,20201:256,20301:256,23201:256}[first]
-arms = {19801:'DTBC',20001:'DTtAC',20101:'DTtAC',20201:'DTtAC',20301:'DTtAC',23201:'DTtAC'}.get(first,'DTUC')
+size = {18801:128,19601:128,19701:256,19801:256,20001:256,20101:256,20201:256,20301:256,23201:256,23701:256}[first]
+arms = {19801:'DTBC',20001:'DTtAC',20101:'DTtAC',20201:'DTtAC',20301:'DTtAC',23201:'DTtAC',23701:'DIPAGC'}.get(first,'DTUC')
 if paired:
     assert first==19801
     arms = 'DTCdtc'
@@ -31,6 +36,8 @@ for block,seed in enumerate(range(first,first+3)):
     inputs = bytearray()
     with (root/f'{seed}.jsonl').open('x') as fh:
         for i,r in enumerate(logs[size*block:size*(block+1)]):
+            if first==23701:
+                assert time.process_time()<360
             key = seed*1000+i
             assert key==r['key']
             rng = random.Random(key+(600000000 if paired else 500000000))
@@ -46,6 +53,9 @@ for block,seed in enumerate(range(first,first+3)):
                 v = models[k]
                 payload[k].extend(v)
             buf = (ct.c_uint8*64)()
+            if repeat:
+                assert first==23701
+                rng = random.Random(key+700000000)
             order = rng.sample(arms,len(arms))
             samples,outputs = [],{}
             for j in range(len(arms)):

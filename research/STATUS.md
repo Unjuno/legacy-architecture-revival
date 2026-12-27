@@ -973,3 +973,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R235](../results/r235/README.md) Twofold gate failed against specialized sparse execution. Match interleaving in teacher and student before transfer claims.
 
 [R236](../results/r236/README.md) H2 UNCERTAIN despite 2.16× mean. Require independent tasks and a stronger unresolved vote control.
+
+[R237](../results/r237/README.md) H2 UNCERTAIN. Match triple lookup across single tables and majority dispatch.

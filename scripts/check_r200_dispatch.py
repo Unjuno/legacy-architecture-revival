@@ -18,7 +18,7 @@ for n in range(1,7):
                 bank += bytes([0,1]*5+[1 if bit else 2])+w.to_bytes(8,'little')
             margin = sum(w*(2*b-1) for w,b in zip(weights,bits))
             first = int(margin>0) if margin else bits[0]
-            for arm in ('TtAIP' if sys.argv[2:]==['--r236'] else 'TtA'):
+            for arm in ('TtAIPG' if sys.argv[2:]==['--r237'] else 'TtAIP' if sys.argv[2:]==['--r236'] else 'TtA'):
                 assert vote(ord(arm),bank.ljust(306,b'\0'),raw,out)==0
                 assert list(out)==[first,1-first]*32
             cases[majority]+=1

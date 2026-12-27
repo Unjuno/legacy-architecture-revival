@@ -1,3 +1,5 @@
+**[R237 · Independent transfer replication](results/r237/README.md)** — Fastest teacher reduced speedup to 1.54×. Transfer loss 0.20 pp, H2 UNCERTAIN.
+
 **[R236 · Interleaved teacher and student](results/r236/README.md)** — 2.16× mean resident speed, 0.031 pp loss. H2 UNCERTAIN in all blocks.
 
 **[R235 · Identical transition functions](results/r235/README.md)** — Direct lookup 3.89× faster than dense execution but only 1.12× versus occupied-coordinate sparse execution.

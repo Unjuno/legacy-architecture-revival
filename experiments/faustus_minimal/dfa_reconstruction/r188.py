@@ -6,13 +6,13 @@ from five_targets import five_targets
 import r110_family_generalization as m
 
 out = Path(sys.argv[1])
-options = {f'--r{i}':i*100+1 for i in (196,197,198,200,201,202,203,204,232)}
+options = {f'--r{i}':i*100+1 for i in (196,197,198,200,201,202,203,204,232,237)}
 if sys.argv[3:] and (len(sys.argv)!=4 or sys.argv[3] not in options):
     raise SystemExit("optional argument: "+", ".join(options))
 short = bool(sys.argv[3:])
 first = options[sys.argv[3]] if short else 18801
 fast = first >= 19701
-steps = 4 if first==23201 else 8 if short else 16
+steps = 4 if first in (23201,23701) else 8 if short else 16
 out.mkdir()
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
         for r in map(json.loads,p.open()) if r['target'] is None}
@@ -35,7 +35,9 @@ if short:
         if cycle in (194,195):
             folder /= 'uniform'
         seen.update(tuple(r['gold'][0]) for r in map(json.loads,(folder/'tasks.jsonl').open()))
-if first==23201:
+if first in (23201,23701):
+    if first==23701:
+        seen.update(tuple(r['gold'][0]) for r in map(json.loads,open('results/r232/tasks.jsonl')))
     for prior in ('r222/tasks','r228/runs'):
         seen.update(tuple(r['gold'][0]) for r in map(json.loads,open(f'results/{prior}.jsonl')))
     for seed in range(22601,22604):
@@ -87,7 +89,7 @@ allocated = lib.build_panel(panel.ctypes.data)
 assert allocated>0
 meta.update(panel_ns=clock()-start,panel_bytes=allocated,panel_peak_KiB=rss())
 callback = ct.CFUNCTYPE(ct.c_int,ct.c_int,ct.c_int)
-select = lib.select232 if first==23201 else lib.select196 if short else lib.select186
+select = lib.select232 if first in (23201,23701) else lib.select196 if short else lib.select186
 select.argtypes = [ct.c_int,ct.c_void_p,callback,ct.c_void_p,ct.c_void_p]
 
 def native(pool,arm,answer):

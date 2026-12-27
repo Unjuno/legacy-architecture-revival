@@ -1,3 +1,4 @@
+#include "r237.h"
 // Included only in R236 builds of the R199 dispatcher.
 int execute235(int,const void *,const char *,unsigned,uint8_t *);
 
@@ -7,6 +8,7 @@ static int interleaved236(int arm,const uint8_t *p,const char *input,uint8_t *ou
     if(n<1 || n>16 || p[1]>1) return -1;
     if(p[1]) return execute235('B',p+2,input,70,out);
     if(arm=='P') return pairs('t',p,input,out);
+    if(arm=='G') return triples237(p,input,out);
     int64_t w[16],total=0;
     for(int i=0;i<n;i++) {
         const uint8_t *t=p+2+19*i;
