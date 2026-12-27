@@ -36,8 +36,10 @@ template<int N> struct Search {
         return bits;
     }
     void emit() {
+        score(minimal());
+    }
+    void score(U bits) {
         graphs++;
-        U bits=minimal();
         languages+=__builtin_popcountll(bits);
         if(!bits) return;
         Byte end[511];
