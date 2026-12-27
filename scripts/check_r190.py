@@ -12,7 +12,7 @@ logs = list(map(json.loads,(root/'runs.jsonl').open()))
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
         for r in map(json.loads,p.open()) if r['target'] is None}
 seed0 = rows[0]["key"]//1000
-assert seed0 in (19001,19101,19201,19301,19401,19501,20501,20601,20701)
+assert seed0 in (19001,19101,19201,19301,19401,19501,20501,20601,20701,20801)
 size = 320 if seed0 in (20501,20601) else 128
 assert len(rows)==len(logs)==3*size
 for cycle in (178,179,180,183,187,188,189) + tuple(range(190,seed0//100)):
@@ -108,6 +108,13 @@ def run(block):
                 assert pool[tied,1:].tolist()==x['tied']
                 rec[f'exact{n}'] = [int(m.equivalent((v[:10],v[10]),r['gold'])) for v in x['tied']]
                 assert sum(rec[f'exact{n}'])<=1
+            if seed0==20801 and n==56:
+                other, other_votes, other_loss = alternate
+                for word,y in x['trace']:
+                    other_loss += other_votes[:,word]!=y
+                v = other[other_loss.argmin(),1:].tolist()
+                rec['cross'] = int(m.equivalent((v[:10],v[10]),r['gold']))
+                assert rec['cross']==int(v==target)
             if seed0==20701 and n==56:
                 fresh = full_pool(dict(trace=r["trace"]+log["48"]["trace"]+x["trace"]))
                 assert hashlib.sha256(fresh.tobytes()).hexdigest()==x["fresh_digest"]
@@ -138,6 +145,20 @@ def run(block):
                 ranked = sorted(map(int,loss))
                 rec['gap'] = ranked[1]-ranked[0]
                 rec['mass'] = sum(19**(12+ranked[0]-v) for v in ranked[1:] if v-ranked[0]<=12)
+                if seed0==20801:
+                    assert root.name in ('fresh','frozen')
+                    fresh = full_pool(dict(trace=r['trace']+x['trace']))
+                    ids = [target_index[tuple(v[1:11])] for v in fresh]
+                    new_votes = (fresh[:,11,None]>>end[:,ids].T)&1
+                    updated = fresh, new_votes, fresh[:,0].astype(int)
+                    rec['admitted'] = bool((fresh[:,1:]==target).all(1).any())
+                    if root.name=='fresh':
+                        assert hashlib.sha256(fresh.tobytes()).hexdigest()==x['fresh_digest']
+                        assert fresh[0,1:].tolist()==x['fresh']
+                        alternate = pool, votes, loss
+                        pool, votes, loss = updated
+                    else:
+                        alternate = updated
         records.append(rec)
     return records
 

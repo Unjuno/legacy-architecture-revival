@@ -27,6 +27,7 @@ def refresh(lib, trace, extra, pool, cutoff, log):
     log.update(canonical=canonical, cutoff=cutoff, tie_ns=tie_ns,
                fresh=winner, fresh_digest=hashlib.sha256(out.tobytes()).hexdigest(),
                refresh_ns=elapsed, stats=stats.tolist())
+    return out
 
 
 if __name__ == "__main__":

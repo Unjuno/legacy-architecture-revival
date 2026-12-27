@@ -1,3 +1,5 @@
+**[R208 · Questions versus decoder](results/r208/README.md)** — Earlier refresh changed questions on 383/384 tasks. Three gains, one reversal, H06 UNCERTAIN.
+
 **[R207 · Late refresh](results/r207/README.md)** — All 13 missing targets returned, two won. Strict updates certified 372/384 skips. H06 UNCERTAIN.
 
 **[R206 · Probe allocation](results/r206/README.md)** — Targeted 730/768, equal coverage 691, random expectation 675 at 2304 extra answers. H06 UNCERTAIN.

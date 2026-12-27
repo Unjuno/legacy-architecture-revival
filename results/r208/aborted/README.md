@@ -1,0 +1,1 @@
+Initial same-process second arm exited 134 at r184.cpp setup assertion graphs.empty() before scoring. Retained the input for comparison. Restarted only the fresh arm in a separate process because the native catalogue has process lifetime.

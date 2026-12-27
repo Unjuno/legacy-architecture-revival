@@ -590,3 +590,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R206](../results/r206/README.md) Targeting matched full extension on this sample. H06 UNCERTAIN against equal coverage. Investigate candidate exclusion.
 
 [R207](../results/r207/README.md) Full coverage left 15 strict mismatch losses and eight ties. Test earlier challenger probes.
+
+[R208](../results/r208/README.md) Earlier refresh gained two net recoveries. Test shortlist reordering alone.
