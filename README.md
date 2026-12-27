@@ -1,3 +1,5 @@
+**[R227 · Eight more observations](results/r227/README.md)** — Active 327/384 exact versus random 208. Warm savings returned under interleaving. Controlled replay.
+
 **[R226 · Matched 40 observations through deployment](results/r226/README.md)** — Classical 163/384 exact, assisted 2, direct 0. Combined speedup failed to replicate.
 
 **[R225 · Exact shortlist replay](results/r225/README.md)** — Parallel filtering alone UNCERTAIN at 10% savings. Combined warm stage 31–33% shorter, exploratory.

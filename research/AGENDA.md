@@ -1455,3 +1455,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R225](../results/r225/README.md) preserved all rankings. Test combined filtering and count conservation in the complete pipeline next.
 
 [R226](../results/r226/README.md) H02 FAIL, H10 UNCERTAIN. Interleave full paths to check scheduling effects.
+
+[R227](../results/r227/README.md) H06 and H02 PASS on replay. Test native active selection on fresh tasks with total costs.
