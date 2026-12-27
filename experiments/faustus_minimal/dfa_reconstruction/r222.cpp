@@ -1,0 +1,95 @@
+#include "r185.cpp"
+#include <immintrin.h>
+
+namespace transposed {
+constexpr size_t width=256;
+struct Item {
+    array<Byte,10> t;
+    uint32_t valid;
+};
+static vector<Byte> endpoints;
+static vector<Item> items;
+
+extern "C" size_t transpose222(int release) {
+    if(graphs.empty() || !items.empty()) return 0;
+    items.resize(graphs.size());
+    endpoints.resize(((graphs.size()+width-1)/width)*511*width);
+    for(size_t j=0;j<graphs.size();++j) {
+        const Graph& g=graphs[j];
+        items[j].t=g.t;
+        items[j].valid=0;
+        for(int m:g.masks) items[j].valid|=1u<<m;
+        auto dest=endpoints.data()+(j/width)*511*width+j%width;
+        for(int q=0;q<511;++q) dest[q*width]=g.endpoint[q];
+    }
+    if(release) vector<Graph>().swap(graphs);
+    return endpoints.capacity()+sizeof(Item)*items.capacity();
+}
+
+extern "C" size_t baseline_bytes() {
+    size_t n=graphs.capacity()*sizeof(Graph);
+    for(const auto& g:graphs) n+=g.masks.capacity()*sizeof(int);
+    return n+groups.capacity()*sizeof(Group)+masks.capacity()*sizeof(Panel)+sizeof(panel);
+}
+
+extern "C" int decode222(const int *trace,Byte *out,int *stats) {
+    if(items.empty()) return -1;
+    int offset[40],total=0;
+    __m256i signs[40];
+    for(int i=0;i<40;i++) {
+        if(unsigned(trace[2*i])>=511 || unsigned(trace[2*i+1])>1) return -2;
+        offset[i]=trace[2*i]*width;
+        total+=trace[2*i+1];
+        signs[i]=_mm256_set1_epi8(2*trace[2*i+1]-1);
+    }
+    array<vector<uint32_t>,41> bins;
+    int cutoff=40,kept=0,visits=0;
+    for(size_t j=0;j<items.size();j+=32) {
+        const Byte* base=endpoints.data()+(j/width)*511*width+j%width;
+        __m256i d[5]={};
+        for(int i=0;i<40;i++) {
+            auto v=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(base+offset[i]));
+            for(int s=0;s<5;s++) {
+                auto equal=_mm256_cmpeq_epi8(v,_mm256_set1_epi8(s));
+                d[s]=_mm256_sub_epi8(d[s],_mm256_and_si256(equal,signs[i]));
+            }
+        }
+        // d = zeros minus ones. Predicting all zeros costs total.
+        __m256i bound=_mm256_set1_epi8(total);
+        alignas(32) int8_t delta[5][32];
+        for(int s=0;s<5;s++) {
+            bound=_mm256_add_epi8(bound,_mm256_min_epi8(d[s],_mm256_setzero_si256()));
+            _mm256_store_si256(reinterpret_cast<__m256i*>(delta[s]),d[s]);
+        }
+        unsigned lanes=_mm256_movemask_epi8(_mm256_cmpgt_epi8(
+            _mm256_set1_epi8(cutoff+(kept<1024)),bound));
+        while(lanes) {
+            int lane=__builtin_ctz(lanes);
+            lanes&=lanes-1;
+            if(j+lane>=items.size()) break;
+            ++visits;
+            int loss[31]={total};
+            for(int m=1;m<31;m++) loss[m]=loss[m&(m-1)]+delta[__builtin_ctz(m)][lane];
+            for(unsigned bits=items[j+lane].valid;bits;bits&=bits-1) {
+                int m=__builtin_ctz(bits),k=loss[m];
+                if(k>cutoff || bins[k].size()==1024) continue;
+                bins[k].push_back(uint32_t((j+lane)*32+m));
+                ++kept;
+                while(cutoff && kept-int(bins[cutoff].size())>=1024) {
+                    kept-=bins[cutoff].size();
+                    --cutoff;
+                }
+            }
+        }
+    }
+    stats[0]=visits;
+    int n=0;
+    for(int k=0;k<=cutoff;k++) for(auto code:bins[k]) {
+        *out++=k;
+        for(Byte x:items[code>>5].t) *out++=x;
+        *out++=code&31;
+        if(++n==1024) return n;
+    }
+    return n;
+}
+}

@@ -618,3 +618,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R220](../results/r220/README.md) Lookup speedup disappeared with encoding. Test early optimality certificates.
 
 [R221](../results/r221/README.md) Early termination preserved optimal capacity. Prioritize the millisecond candidate scan.
+
+[R222](../results/r222/README.md) Warm search passed. Build the transposed index directly to reduce conversion peak.
