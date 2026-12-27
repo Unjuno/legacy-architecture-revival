@@ -1,3 +1,5 @@
+**[R249 · Fresh transfer comparison](results/r249/README.md)** — 2.354× versus wide voting (UNCERTAIN), 1.242× versus narrow voting (FAIL).
+
 **[R248 · Exact early stopping](results/r248/README.md)** — 2.582× average speed versus the wide teacher, 0.006 pp accuracy loss. H2 UNCERTAIN across blocks.
 
 **[R247 · Confidence-weighted compilation](results/r247/README.md)** — 24 more correct words and four more exact recoveries. H06 UNCERTAIN.

@@ -10,7 +10,8 @@ from r239 import base, library, m, scan
 
 lib = library(sys.argv[2])
 rows = list(map(json.loads,(Path(sys.argv[1])/'runs.jsonl').open()))
-fresh = sys.argv[3:]==['--r242']
+replicate = sys.argv[3:]==["--r249"]
+fresh = replicate or sys.argv[3:]==['--r242']
 native = fresh or sys.argv[3:]==['--r240']
 allocation = sys.argv[3:]==['--r241']
 if allocation:
@@ -26,9 +27,12 @@ if native:
     from r240 import excluded, panel, other
     seen = excluded()
     if fresh:
+        if replicate:
+            with open("results/r242/runs.jsonl") as old:
+                seen.update(tuple(t["gold"][0]) for t in map(json.loads,old))
         with open('results/r240/runs.jsonl') as old:
             seen.update(tuple(t['gold'][0]) for t in map(json.loads,old))
-        assert [r['key'] for r in rows]==[s*1000+i for s in range(24201,24204) for i in range(256)]
+        assert [r['key'] for r in rows]==[s*1000+i for s in (range(24901,24904) if replicate else range(24201,24204)) for i in range(256)]
     tasks,logs = rows, [dict(r['B'],key=r['key']) for r in rows]
 else:
     assert sum(r['gate'] for r in rows)==208

@@ -58,13 +58,14 @@ def build(lib,r,t,s):
     return log,score,ref
 
 
-dest = Path(sys.argv[1])
-lib = library(sys.argv[2])
-with (dest/'acquired.jsonl').open('x') as logs, (dest/'scores.jsonl').open('x') as scores:
-    for i,args in enumerate(zip(read(242),read(245),read(247),strict=True)):
-        log,score,ref = build(lib,*args)
-        print(json.dumps(log),file=logs)
-        print(json.dumps(score),file=scores)
-        with (dest/f"{log['key']//1000}.jsonl").open('a' if i%256 else 'x') as f:
-            print(json.dumps(ref),file=f)
-        assert time.process_time()<360
+if __name__=="__main__":
+    dest = Path(sys.argv[1])
+    lib = library(sys.argv[2])
+    with (dest/'acquired.jsonl').open('x') as logs, (dest/'scores.jsonl').open('x') as scores:
+        for i,args in enumerate(zip(read(242),read(245),read(247),strict=True)):
+            log,score,ref = build(lib,*args)
+            print(json.dumps(log),file=logs)
+            print(json.dumps(score),file=scores)
+            with (dest/f"{log['key']//1000}.jsonl").open('a' if i%256 else 'x') as f:
+                print(json.dumps(ref),file=f)
+            assert time.process_time()<360

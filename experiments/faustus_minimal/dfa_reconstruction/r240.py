@@ -61,9 +61,13 @@ def evaluate(key,pool,loss,log,vote,raw,truth,gold):
     return log
 
 
-def study(root,path,*,fresh=False):
+def study(root,path,*,fresh=False,replicate=False):
     root.mkdir()
     seen = excluded()
+    if replicate:
+        fresh = True
+        with open("results/r242/runs.jsonl") as old:
+            seen.update(tuple(r["gold"][0]) for r in map(json.loads,old))
     if fresh:
         with open('results/r240/runs.jsonl') as old:
             seen.update(tuple(r['gold'][0]) for r in map(json.loads,old))
@@ -74,7 +78,7 @@ def study(root,path,*,fresh=False):
     vote.argtypes = [ct.c_int,ct.c_char_p,ct.c_char_p,ct.c_void_p]
     setup = clock()-start
     with (root/'runs.jsonl').open('x') as fh:
-        for seed in (range(24201,24204) if fresh else range(24001,24004)):
+        for seed in (range(24901,24904) if replicate else range(24201,24204) if fresh else range(24001,24004)):
             stream = five_targets(seed,seen)
             for i in range(256):
                 key = seed*1000+i
@@ -112,4 +116,4 @@ def study(root,path,*,fresh=False):
 
 
 if __name__=='__main__':
-    study(Path(sys.argv[1]),Path(sys.argv[2]).resolve(),fresh=sys.argv[3:]==['--r242'])
+    study(Path(sys.argv[1]),Path(sys.argv[2]).resolve(),fresh=sys.argv[3:]==["--r242"],replicate=sys.argv[3:]==["--r249"])
