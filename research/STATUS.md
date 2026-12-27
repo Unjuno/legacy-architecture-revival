@@ -779,3 +779,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R132](../results/r132b/README.md) found no consistent five-point gain from short initialization (UNCERTAIN). Next test repeat queries chosen by disagreement under equal call counts against random repeats.
 
 [R133](../results/r133/README.md) found 527/768 exact recoveries with unrestricted acquisition versus 400 with disagreement repeats and 385 with uniform repeats. Keep unrestricted selection. Next compare an offline learned proposal with unrestricted selection using the same permitted words and call budget.
+
+[R134](../results/r134/README.md) learned rank weighting failed the five-point criterion (475/768 vs 511 unrestricted). Next test mismatch likelihood weighting under known noise.
