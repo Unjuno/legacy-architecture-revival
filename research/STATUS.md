@@ -1005,3 +1005,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R251](../results/r251/README.md) disputed cases missed the quality threshold. Test further observations under matched budgets.
 
 [R252](../results/r252/README.md) residual errors concentrated outside the frozen candidate set. Test reranking with fixed answers.
+
+[R253](../results/r253/README.md) wider reranking lost one recovery. Test broader question selection next.

@@ -1507,3 +1507,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R251](../results/r251/README.md) disputed cases missed the quality threshold. Test further observations under matched budgets.
 
 [R252](../results/r252/README.md) residual errors concentrated outside the frozen candidate set. Test reranking with fixed answers.
+
+[R253](../results/r253/README.md) wider reranking lost one recovery. Test broader question selection next.

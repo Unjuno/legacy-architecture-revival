@@ -1,3 +1,5 @@
+**[R253 · Reranking after questions](results/r253/README.md)** — Eight new targets reached the shortlist, none selected. H06 UNCERTAIN.
+
 **[R252 · Four distinguishing answers](results/r252/README.md)** — 36/36 available targets recovered, 24 absent. H06 UNCERTAIN across blocks.
 
 **[R251 · Disputed votes](results/r251/README.md)** — 2.967× conditional speed but only 94.183% teacher accuracy. H06 UNCERTAIN.

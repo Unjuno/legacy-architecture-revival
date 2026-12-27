@@ -1,0 +1,174 @@
+{
+  "pool_targets": 49,
+  "reconstruction_ms": 6.097319733333333,
+  "active": {
+    "16": {
+      "accuracy": 0.9710762775541583,
+      "included": 36,
+      "exact": 36,
+      "majority": 45,
+      "entered": 0,
+      "recovered": 0,
+      "lost": 0,
+      "better": 0,
+      "worse": 0,
+      "mean_ms": 1.62010195,
+      "min_median_max_ms": [
+        0.053147,
+        0.165968,
+        10.420363
+      ]
+    },
+    "64": {
+      "accuracy": 0.9691596620299974,
+      "included": 42,
+      "exact": 35,
+      "majority": 42,
+      "entered": 6,
+      "recovered": 0,
+      "lost": 1,
+      "better": 4,
+      "worse": 3,
+      "mean_ms": 2.1079763833333334,
+      "min_median_max_ms": [
+        0.077632,
+        0.21325650000000002,
+        9.99143
+      ]
+    },
+    "256": {
+      "accuracy": 0.9691596620299974,
+      "included": 44,
+      "exact": 35,
+      "majority": 42,
+      "entered": 8,
+      "recovered": 0,
+      "lost": 1,
+      "better": 4,
+      "worse": 3,
+      "mean_ms": 2.20277765,
+      "min_median_max_ms": [
+        0.092995,
+        0.22510449999999999,
+        11.567418
+      ]
+    },
+    "1024": {
+      "accuracy": 0.9691596620299974,
+      "included": 44,
+      "exact": 35,
+      "majority": 42,
+      "entered": 8,
+      "recovered": 0,
+      "lost": 1,
+      "better": 4,
+      "worse": 3,
+      "mean_ms": 2.2705869,
+      "min_median_max_ms": [
+        0.126467,
+        0.500869,
+        11.915797
+      ]
+    }
+  },
+  "uniform": {
+    "16": {
+      "accuracy": 0.9375881622821238,
+      "included": 36,
+      "exact": 12,
+      "majority": 6,
+      "entered": 0,
+      "recovered": 0,
+      "lost": 0,
+      "better": 0,
+      "worse": 0,
+      "mean_ms": 5.66574685,
+      "min_median_max_ms": [
+        0.11068,
+        5.801572,
+        9.805188
+      ]
+    },
+    "64": {
+      "accuracy": 0.9378266969703184,
+      "included": 37,
+      "exact": 12,
+      "majority": 6,
+      "entered": 1,
+      "recovered": 1,
+      "lost": 1,
+      "better": 2,
+      "worse": 3,
+      "mean_ms": 5.97960645,
+      "min_median_max_ms": [
+        0.119547,
+        6.020061500000001,
+        12.293563
+      ]
+    },
+    "256": {
+      "accuracy": 0.9378266969703184,
+      "included": 38,
+      "exact": 12,
+      "majority": 6,
+      "entered": 2,
+      "recovered": 1,
+      "lost": 1,
+      "better": 2,
+      "worse": 3,
+      "mean_ms": 5.60096565,
+      "min_median_max_ms": [
+        0.15064,
+        5.66533,
+        10.867284
+      ]
+    },
+    "1024": {
+      "accuracy": 0.9378266969703184,
+      "included": 38,
+      "exact": 12,
+      "majority": 6,
+      "entered": 2,
+      "recovered": 1,
+      "lost": 1,
+      "better": 2,
+      "worse": 3,
+      "mean_ms": 5.830437783333333,
+      "min_median_max_ms": [
+        0.280675,
+        5.988054,
+        21.239264
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "seed": 24901,
+      "n": 22,
+      "delta": -0.00297789510291884,
+      "ci": [
+        -0.008933685308756519,
+        0.0
+      ]
+    },
+    {
+      "seed": 24902,
+      "n": 21,
+      "delta": 0.006609820871723913,
+      "ci": [
+        0.0,
+        0.015311091356633904
+      ]
+    },
+    {
+      "seed": 24903,
+      "n": 17,
+      "delta": -0.011075851617155437,
+      "ci": [
+        -0.03323971241820708,
+        0.001260990433241661
+      ]
+    }
+  ],
+  "H06": "UNCERTAIN"
+}
