@@ -1,3 +1,5 @@
+**[R358](results/r358/README.md) · Rechecking noisy answers** — Independent repeats lost four exact recoveries versus 1,413/1,536 with unused questions. Persistent repeats lost 30. Initial retrieval omitted the correct language on 52 tasks.
+
 **[R357](results/r357/README.md) · Frozen search reranking** — Weighted scoring rescued 2 of 45 prior misses. On 768 fresh tasks it gained one and lost one. Bank selection alone recovered 718 languages at the lowest cost.
 
 **[R356](results/r356/README.md) · Search initialization** — One learned start added 39 exact recoveries over random starts but lost 379 versus one bank start. Weighted selection alone recovered 702/768 at the lowest measured total cost.
