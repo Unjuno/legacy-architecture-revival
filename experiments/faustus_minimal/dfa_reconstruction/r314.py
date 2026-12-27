@@ -14,7 +14,7 @@ import numpy as np
 from r298 import clock, m, other, panel, query, words
 
 
-def task(r,decode):
+def task(r,decode,*,fresh=False):
     key,gold = r['key'],r['gold']
     test = words(key,900000000)
     tick = clock()
@@ -39,6 +39,11 @@ def task(r,decode):
     built = clock()
     labels = bytes(m.accepts(*model,w) for w in test)
     end = clock()
+    if fresh:
+        detail = dict(trace=trace,steps=[[s['q'],s['y'],s['index']] for s in steps],
+                      model=t.hex(),labels=labels.hex())
+        return dict(key=key,observe=obs-tick,scan=ready-obs,active=built-ready,
+                    execute=end-built,digest=hashlib.sha256(pool).hexdigest()),pool.tobytes(),detail
     ref = r['arms']['A']
     assert trace==r['trace'][:40] and t.hex()==ref['model'] and labels.hex()==ref['labels']
     def transcript(seq):
@@ -48,7 +53,7 @@ def task(r,decode):
                 execute=end-built,digest=hashlib.sha256(pool).hexdigest()),pool.tobytes()
 
 
-def worker(arm,so,group):
+def worker(arm,so,group,fresh=False):
     start = clock()
     lib = ct.CDLL(so)
     if arm=='P':
@@ -65,10 +70,11 @@ def worker(arm,so,group):
     decode.argtypes = [ct.c_int]*2+[ct.c_void_p]*3
     setup = clock()-start
     assert capacity>0
-    rows,raw = zip(*(task(r,decode) for r in group))
+    rows,raw,*details = zip(*(task(r,decode,fresh=fresh) for r in group))
     peak = int(next(x.split()[1] for x in Path('/proc/self/status').read_text().splitlines()
                     if x.startswith('VmHWM:')))
-    return dict(setup=setup,capacity=capacity,peak=peak,rows=rows),raw
+    result = dict(setup=setup,capacity=capacity,peak=peak,rows=rows)
+    return (result,raw,details[0]) if fresh else (result,raw)
 
 
 def main(root,so):

@@ -2,7 +2,12 @@
 
 namespace transposed {
 struct Partial {
-    static constexpr int columns=31+80+24;
+    #ifdef R315_NO_PANEL
+    static constexpr int cached=0;
+#else
+    static constexpr int cached=24;
+#endif
+    static constexpr int columns=31+80+cached;
     static inline int direct_col[511];
     static inline __m256i load(const Byte* base,int q) {
         auto read=[&](int col) {
@@ -39,7 +44,7 @@ static void collect314(array<Byte,10>& t,int pos,int seen,const int* fixed) {
         for(int q=1;q<31;q++) tree[q]=t[2*tree[(q-1)/2]+(q-1)%2];
         for(int k=0;k<16;k++) row[31+5*k+s]=tree[15+k];
     }
-    for(int k=0;k<24;k++) {
+    for(int k=0;k<Partial::cached;k++) {
         int v=fixed[k]+1;
         row[111+k]=v<=31 ? row[v-1] : row[31+5*(v&15)+row[(v>>4)-1]];
     }
@@ -50,7 +55,7 @@ static void collect314(array<Byte,10>& t,int pos,int seen,const int* fixed) {
 extern "C" size_t build314(const int* fixed) {
     if(!items.empty() || !graphs.empty()) return 0;
     for(int q=0;q<511;q++) Partial::direct_col[q]=q<31?q:-1;
-    for(int k=0;k<24;k++) {
+    for(int k=0;k<Partial::cached;k++) {
         if(unsigned(fixed[k])>=511) return 0;
         Partial::direct_col[fixed[k]]=111+k;
     }
