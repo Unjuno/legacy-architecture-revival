@@ -1,3 +1,5 @@
+**[R302](results/r302/README.md) · Exact scoring cutoff** — 73.0% fewer weighted row visits with identical questions and final tables. Mean build time fell 6.2%, but the 5% time gate remains uncertain.
+
 **[R301](results/r301/README.md) · Exact stopping** — Stable tie order saved 641 answers across 384 tasks with identical final tables. Local construction speed remains uncertain.
 
 **[R300](results/r300/README.md) · Adaptive acquisition** — 44.81 versus 48 answers. Gap stopping saved 1.36% modeled local total time at 100 batches. Quality uncertain and the 5% savings gate failed.

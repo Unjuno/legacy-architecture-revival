@@ -1099,3 +1099,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R300](../results/r300/README.md) answer savings passed, local cost failed. Test standalone certified stopping.
 
 [R301](../results/r301/README.md) exact stopping saved answers but local timing is uncertain. Test exact query scoring shortcuts.
+
+[R302](../results/r302/README.md) scoring visits PASS, construction timing UNCERTAIN. Prioritize catalogue memory scaling.
