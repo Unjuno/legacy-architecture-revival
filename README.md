@@ -1,3 +1,5 @@
+**[R336](results/r336/README.md) · Exact lazy voting** — On 768 new tasks, admitting candidates as needed reproduced every eager question and output. Mean total time fell 9.55%, with the five-percent margin still uncertain.
+
 **[R335](results/r335/README.md) · Certified late widening** — Rescoring only 93 of 1536 shortlists matched every always-wide model and cut mean total time by 27.1%. Narrow selection remained cheaper and recovered 14 fewer languages.
 
 **[R334](results/r334/README.md) · Fresh indexed confirmation** — Choosing the last question raised exact recoveries from 787 to 907 on 1536 tasks. Choosing the last twelve recovered 1302. Whole-tier rescoring changed nine targeted outputs and no exact outcomes.
