@@ -38,12 +38,14 @@ def train(j,root):
                         bytes=sum(w.nbytes for w in weights))
 
 
-def task(lib,key,gold,weights,batch=False):
+def task(lib,key,gold,weights,batch=False,*,policies=None,pause=None):
     test = words(key,900000000)
     truth = bytes(m.accepts(*gold,w) for w in test)
     start = clock()
     qs = panel+random.Random(key+1000000).sample(other,16)[:12]
     rng = random.Random(key)
+    if pause:
+        pause()
     prefix = [[q,m.accepts(*gold,m.WORDS[q])^int(rng.random()<.05)] for q in qs]
     state = rng.getstate()
     pool = scan(lib,prefix)
@@ -53,12 +55,15 @@ def task(lib,key,gold,weights,batch=False):
         order.remove(q)
     row = dict(key=key,gold=gold,common=clock()-start,pool=pool.tobytes().hex())
     arms = 'LSBHQD' if batch else 'RLDH'
+    arms = policies or arms
     for a in random.Random(key).sample(arms,len(arms)):
         tick = clock()
         rng.setstate(state)
         trace = prefix.copy()
         @Answer
         def reply(q):
+            if pause and (len(trace)-36) % (4 if a=="Q" else 1)==0:
+                pause()
             y = m.accepts(*gold,m.WORDS[q])^int(rng.random()<.05)
             trace.append([q,y])
             return y
@@ -94,6 +99,25 @@ def main(root,so,batch=False):
     root.mkdir()
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0,{cpu})
+    meta,lib = setup(so,cpu,batch)
+    seen = excluded(batch)
+    meta['excluded'] = len(seen)
+    meta.update(sklearn=sklearn.__version__,fits=[])
+    with (root/'tasks.jsonl').open('x') as dst:
+        for j in range(3):
+            weights,info = train(j,root)
+            meta['fits'].append(info)
+            seed = (34001 if batch else 33901)+j
+            stream = five_targets(seed,seen)
+            for i in range(256):
+                row = task(lib,seed*10000+i,next(stream),weights,batch)
+                print(json.dumps(row),file=dst)
+                assert time.process_time()<240
+    meta['cpu_s'] = time.process_time()
+    (root/'meta.json').write_text(json.dumps(meta,indent=2))
+
+
+def excluded(batch):
     seen = exclusions()
     for path in (*EXTRA,'r313/tasks','r315/tasks','r320/tasks','r321/tasks','r322/tasks','r324/tasks','r332/tasks','r334/tasks','r336/tasks','r337/tasks','r338/tasks'):
         with open('results/'+path+'.jsonl') as f:
@@ -110,8 +134,12 @@ def main(root,so,batch=False):
     if batch:
         with open('results/r339/tasks.jsonl') as f:
             seen.update(tuple(r['gold'][0]) for r in map(json.loads,f))
+    return seen
+
+
+def setup(so,cpu,batch):
     meta = dict(cpu=m.cpu_model_name(),affinity=cpu,python=sys.version,numpy=np.__version__,
-                compiler=subprocess.getoutput('g++ -dumpfullversion'),excluded=len(seen),
+                compiler=subprocess.getoutput('g++ -dumpfullversion'),
                 revision=subprocess.getoutput('git rev-parse HEAD'))
     tick = clock()
     lib = ct.CDLL(so)
@@ -126,19 +154,7 @@ def main(root,so,batch=False):
     fixed = np.array(panel,np.int32)
     assert lib.build314(fixed.ctypes.data)==24276524
     meta['setup'] = clock()-tick
-    meta.update(sklearn=sklearn.__version__,fits=[])
-    with (root/'tasks.jsonl').open('x') as dst:
-        for j in range(3):
-            weights,info = train(j,root)
-            meta['fits'].append(info)
-            seed = (34001 if batch else 33901)+j
-            stream = five_targets(seed,seen)
-            for i in range(256):
-                row = task(lib,seed*10000+i,next(stream),weights,batch)
-                print(json.dumps(row),file=dst)
-                assert time.process_time()<240
-    meta['cpu_s'] = time.process_time()
-    (root/'meta.json').write_text(json.dumps(meta,indent=2))
+    return meta,lib
 
 
 if __name__=='__main__':
