@@ -63,6 +63,8 @@ def route(lib,key,gold,gap,stages=(40,44,48)):
 
 
 def design(isolated):
+    if isolated=="r282":
+        return 28201,256,(0,),(),("r280","r281")
     if isolated:
         return 28101,1024,(0,2),(44,),('r280',)
     return 28001,512,(0,2,4),(40,44,48),()
