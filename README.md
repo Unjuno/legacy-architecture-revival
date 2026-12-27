@@ -1,3 +1,5 @@
+**[R309](results/r309/README.md) · Local repair** — Generated starts reached 77.52% versus 76.84% for random legal starts after equal search. In 334 of 384 generated tasks, descent made fewer edits than exact recovery required.
+
 **[R308](results/r308/README.md) · Matched observations** — Adaptive queries improved bank selection by 4.35 points and greedy direct output by zero on average. Refitting accepting states recovered no exact languages on generated transitions.
 
 **[R307](results/r307/README.md) · Acquisition through execution** — At 128 tasks per setup the full index averaged 13.10 ms and 97.73% word accuracy. Learned beam averaged 14.04 ms and 94.28% before training charges. H09 UNCERTAIN.
