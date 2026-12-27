@@ -8,5 +8,6 @@ p=$(mktemp -d)
 trap 'rm -f "$p/search.so" && rmdir "$p"' EXIT
 g++ -std=c++17 -O3 -mavx2 -mpopcnt -shared -fPIC "$d/r336.cpp" -o "$p/search.so"
 python "$d/r338.py" "$out" "$p/search.so"
-python scripts/test_r338.py "$out"
+python scripts/test_r337.py "$out" --conflict
 python scripts/r338_analysis.py "$out" > "$out/summary.json"
+python scripts/r338_conflicts.py "$out" > "$out/conflicts.json"

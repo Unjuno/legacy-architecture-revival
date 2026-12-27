@@ -1,0 +1,13 @@
+{
+  "correct": 137,
+  "correct_same": 118,
+  "R_U_different_trace": 11,
+  "different_model": 49,
+  "target_missing": 10,
+  "correct_lost": 11,
+  "wrong": 10,
+  "wrong_same": 7,
+  "wrong_gained": 2,
+  "correct_gained": 8,
+  "wrong_lost": 1
+}

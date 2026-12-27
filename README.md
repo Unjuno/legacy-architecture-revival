@@ -1,3 +1,5 @@
+**[R338](results/r338/README.md) · Third replies** — In 147 eligible conflicts on 1536 new tasks, asking a third time recovered 99 languages versus 101 with an unused question. All registered margins remain uncertain.
+
 **[R337](results/r337/README.md) · Repeat queries** — On 1152 new tasks, independent repeats gained four exact recoveries over unused questions. Persistent replies lost 20. The registered margins remain uncertain.
 
 **[R336](results/r336/README.md) · Exact lazy voting** — On 768 new tasks, admitting candidates as needed reproduced every eager question and output. Mean total time fell 9.55%, with the five-percent margin still uncertain.

@@ -8,13 +8,18 @@ import numpy as np
 from test_r310 import run,equivalent
 
 words = [''.join(w) for n in range(9) for w in product('ab',repeat=n)]
+conflict = '--conflict' in sys.argv
+start,count,arms = (33801,512,'DRTU') if conflict else (33701,384,'DRP')
 seen = set()
+if conflict:
+    with open('results/r337/tasks.jsonl') as f:
+        seen.update(tuple(r['gold'][0]) for r in map(json.loads,f))
 with open('results/r336/tasks.jsonl') as f:
     seen.update(tuple(r['gold'][0]) for r in map(json.loads,f))
 with (Path(sys.argv[1])/'tasks.jsonl').open() as f:
     for i,row in enumerate(map(json.loads,f)):
         key = row['key']
-        assert key==(33701+i//384)*10000+i%384
+        assert key==(start+i//count)*10000+i%count
         t,b = row['gold']
         assert tuple(t) not in seen
         seen.add(tuple(t))
@@ -35,7 +40,7 @@ with (Path(sys.argv[1])/'tasks.jsonl').open() as f:
         assert (np.diff(initial)>=0).all()
         n = row['n']
         assert n==(initial<=initial.min()+1).sum()
-        for a in 'DRP':
+        for a in arms:
             rec = row[a]
             trace = rec['trace']
             assert trace[:36]==row['D']['trace'][:36] and len(trace)==48
@@ -45,10 +50,14 @@ with (Path(sys.argv[1])/'tasks.jsonl').open() as f:
             loss = np.zeros(1024,int)
             used = np.zeros(511,int)
             first = {}
+            intervention = None
             for j,(q,y) in enumerate(trace):
                 value = run(gold,words[q])^int(rng.random()<.05)
                 first.setdefault(q,value)
                 assert y==(first[q] if a=='P' else value)
+                if a in 'TU' and intervention is None and first[q]!=y:
+                    intervention = j+1
+                    assert trace[:j+1]==row['R']['trace'][:j+1]
                 if j<36:
                     assert used[q]==0
                 else:
@@ -60,7 +69,10 @@ with (Path(sys.argv[1])/'tasks.jsonl').open() as f:
                     for gap,weight in [(0,19),(1,1)]:
                         cols = np.flatnonzero(loss==best+gap)
                         margin += weight*(2*votes[:,cols].sum(1,dtype=int)-len(cols))
-                    eligible = [v for v in order if used[v]<(1 if a=='D' else 2)]
+                    cap = 1 if a=='D' or j==intervention else 2
+                    eligible = [v for v in order if used[v]<cap]
+                    if j==intervention and a=='T':
+                        eligible = [trace[j-1][0]]
                     assert q==min(eligible,key=lambda v:(abs(margin[v]),used[v]))
                 used[q] += 1
                 loss += votes[q]!=y
@@ -69,5 +81,5 @@ with (Path(sys.argv[1])/'tasks.jsonl').open() as f:
             labels = bytes(run(raw,w) for w in test)
             assert labels.hex()==rec['labels']
             assert rec['correct']==sum(x==y for x,y in zip(labels,truth))
-assert i==1151
-print('Verified 41472 adaptive choices, 3456 products and 442368 predictions')
+assert i==3*count-1
+print('Verified', (i+1)*len(arms), 'traces and products with 128 predictions each')
