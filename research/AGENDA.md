@@ -1307,3 +1307,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R147](../results/r147/README.md) eight training panels improved length-64 agreement but direct recovery remained 0/768 (FAIL). Assisted recovery 228 vs 224 classical. Next isolate transition and acceptance errors.
 
 [R148](../results/r148/README.md) only one of 768 eight-panel transition graphs permits exact recovery by mask repair (five-point contrast UNCERTAIN). [R149](../results/r149/README.md) majority recovered 649 with correct transitions supplied (diagnostic PASS), 223 with classical transitions. Next target transition acquisition.
+
+[R150](../results/r150/README.md) targeting graph disagreement cost more with uncertain gains. [R151](../results/r151b/README.md) graph likelihood improved equal-vote graph recovery by 15/768 and language recovery by 6/768 (UNCERTAIN). Next compare reusable offline panels with active and uniform acquisition.
