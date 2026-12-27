@@ -11,7 +11,7 @@ import numpy as np
 from r309 import draw, m, neighbors, words
 
 
-def search(starts,mode,trace,rounds=8,restart=None):
+def search(starts,mode,trace,rounds=8,restart=None,checkpoint=None):
     q,y = np.array(trace).T
     bits = np.array([[int(m.WORDS[i][j]=='b') if j<len(m.WORDS[i]) else -1
                       for i in q] for j in range(8)])
@@ -56,6 +56,8 @@ def search(starts,mode,trace,rounds=8,restart=None):
                      for i in range(4)]
         parents = [pool[j] for j in moves]
         path.append(moves)
+        if checkpoint is not None:
+            checkpoint(step+1,model,best,len(models))
     return dict(path=path,model=model.hex(),loss=best,distinct=len(models)),models
 
 
