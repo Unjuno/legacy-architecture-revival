@@ -800,3 +800,5 @@ R118 post-hoc ambiguity grouping found 162/512 tasks uniquely identifiable from 
 [R126–127](results/R126-R127.md) found 3.48–3.94× median paired acquisition speed for eight versus 128 after changing enumeration. Accuracy within one point remains UNCERTAIN. Next compare intermediate committee sizes on fresh targets with identical extraction and isolated memory accounting.
 
 [R128](results/r128/README.md) failed the twofold construction speed criterion for 32 versus 128 voters. No intermediate size cleared both quality and speed across blocks. Next isolate enumeration cost with interleaved timing and a fixed extraction algorithm.
+
+[R129](results/r129/README.md) preserved R128 decisions and sped up 128-voter acquisition 2.71–2.76×. Reducing to 32 adds only 1.26–1.41×. Next compare learned and classical query selection against the improved reference on fresh tasks, including downstream execution.
