@@ -1097,3 +1097,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R299](../results/r299/README.md) H2 failed on speed. Quantify the acquisition versus deployment tradeoff against the 48-answer control.
 
 [R300](../results/r300/README.md) answer savings passed, local cost failed. Test standalone certified stopping.
+
+[R301](../results/r301/README.md) exact stopping saved answers but local timing is uncertain. Test exact query scoring shortcuts.
