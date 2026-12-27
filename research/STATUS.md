@@ -1049,3 +1049,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R274](../results/r274/README.md) located the adaptive query cost. [R275](../results/r275/README.md) preserved outputs with 21.1% mean savings. Repeat both orders within each fresh task.
 
 [R276](../results/r276/README.md) passed the repeated-build gate. Compare learned selection and generation with matched observations next.
+
+[R277](../results/r277/README.md) failed both pilot gates. Test wider shortlist selection against a classical vote.

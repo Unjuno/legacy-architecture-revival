@@ -1,3 +1,5 @@
+**[R277](results/r277/README.md) · Matched observation pilot** — First minimum scored 99.62% versus 57.89% for direct ridge generation. Even ideal tie selection could gain only 0.058 pp on this sample.
+
 **[R276](results/r276/README.md) · Independent replication** — Native scoring cut repeated build time by 24.14% with identical outputs on 1,536 fresh tasks. Serving speed untested.
 
 **[R275](results/r275/README.md) · Native question scoring** — 21.1% mean full-build savings with identical outputs. The 20% gate remains uncertain. [R274 profile](results/r274/README.md).
