@@ -14,7 +14,7 @@ from r323 import scan,other
 from r321 import weighted
 
 
-def trial(lib,key,gold,test,a):
+def trial(lib,key,gold,test,a,selector=None):
     start = clock()
     n = 40 if a=='B' else 36
     # Reserve the same random tail for B and R only.
@@ -27,19 +27,22 @@ def trial(lib,key,gold,test,a):
     pool = scan(lib,trace)
     bank = pool[pool[:,0]<=int(pool[0,0])+1]
     ready = clock()
-    loss = bank[:,0].astype(int)
-    votes = predictions(bank[:,1:])
-    available = list(range(511))
-    random.Random(key+610000000).shuffle(available)
-    for q,y in trace:
-        available.remove(q)
-    for i in range(n,48):
-        q = qs[i] if a=='R' and i<40 else weighted(loss,votes,available)
-        available.remove(q)
-        y = ask(q)
-        trace.append([q,y])
-        loss += votes[:,q]!=y
-    raw = bytes(bank[loss.argmin(),1:])
+    if selector is not None:
+        raw = selector(lib,key,bank,trace,ask)
+    else:
+        loss = bank[:,0].astype(int)
+        votes = predictions(bank[:,1:])
+        available = list(range(511))
+        random.Random(key+610000000).shuffle(available)
+        for q,y in trace:
+            available.remove(q)
+        for i in range(n,48):
+            q = qs[i] if a=='R' and i<40 else weighted(loss,votes,available)
+            available.remove(q)
+            y = ask(q)
+            trace.append([q,y])
+            loss += votes[:,q]!=y
+        raw = bytes(bank[loss.argmin(),1:])
     assert len(raw)==11 and max(raw[:10])<5 and 0<raw[10]<31
     model = raw[:10],raw[10]
     built = clock()
