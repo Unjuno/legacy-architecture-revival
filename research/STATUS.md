@@ -783,3 +783,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R134](../results/r134/README.md) learned rank weighting failed the five-point criterion (475/768 vs 511 unrestricted). Next test mismatch likelihood weighting under known noise.
 
 [R135](../results/r135/README.md) likelihood weighting was inconclusive (535 vs 523 exact). Under uniform sampling and independent 5% flips, 24 binary calls cap expected exact recovery at 88.78%. Next vary the call budget.
+
+[R136](../results/r136/README.md) H03 development PASS. Exact recovery rose from 515 to 728 to 763 of 768 at 24, 34 and 48 noisy answers. Construction cost increased. Next test adaptive stopping against 48.
