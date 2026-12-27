@@ -2,7 +2,7 @@
 set -eu
 out=${1:?provide completed R282 fits}
 test -s "$out/training.json"
-test ! -e "$out/28201.jsonl"
+test ! -e "$out/28301.jsonl"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 d=experiments/faustus_minimal/dfa_reconstruction
 p=$(mktemp -d)

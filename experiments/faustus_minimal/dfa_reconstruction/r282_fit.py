@@ -49,7 +49,7 @@ if __name__=='__main__':
     with (root/'runs.jsonl').open() as src,(root/'acquired.jsonl').open('x') as dst:
         for i,r in enumerate(map(json.loads,src)):
             a = r['arms']['0']
-            seed = 28201+i//256
+            seed = 28301+i//256
             assert r['key']==seed*10000+i%256
             rows.append(dict(F=dict(trace=a['trace'])))
             print(json.dumps(dict(key=seed*1000+i%256,model=list(bytes.fromhex(a['table'])),
@@ -57,5 +57,5 @@ if __name__=='__main__':
     assert len(rows)==768
     start = clock()
     with mp.get_context('fork').Pool(3) as pool:
-        pool.map(train,[(root,28201+i,rows[256*i:256*i+256]) for i in range(3)])
+        pool.map(train,[(root,28301+i,rows[256*i:256*i+256]) for i in range(3)])
     (root/'training.json').write_text(json.dumps(dict(wall_ns=clock()-start,workers=3)))

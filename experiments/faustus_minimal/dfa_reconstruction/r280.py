@@ -64,7 +64,7 @@ def route(lib,key,gold,gap,stages=(40,44,48)):
 
 def design(isolated):
     if isolated=="r282":
-        return 28201,256,(0,),(),("r280","r281")
+        return 28301,256,(0,),(),('r280','r281','r282')
     if isolated:
         return 28101,1024,(0,2),(44,),('r280',)
     return 28001,512,(0,2,4),(40,44,48),()
@@ -76,6 +76,12 @@ def main(root,path,extra,isolated=False):
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0,{cpu})
     seen = excluded()
+    if isolated=='r282':
+        for p in Path('results/r176').glob('1760?.jsonl'):
+            seen.update(tuple(r['gold'][0]) for r in map(json.loads,p.open()) if r['target'] is None)
+        for cycle in (178,179,180,183):
+            with open(f'results/r{cycle}/tasks.jsonl') as src:
+                seen.update(tuple(r['gold'][0]) for r in map(json.loads,src))
     for name in ('r240','r242','r249/tasks','r260','r261','r262','r263','r273','r276','r277','r278','r279',*prior):
         with open('results/'+name+'/runs.jsonl') as src:
             seen.update(tuple(r['gold'][0]) for r in map(json.loads,src))

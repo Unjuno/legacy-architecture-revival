@@ -39,7 +39,7 @@ def check(lib,r,gold):
 
 assert sys.argv[3:] in ([],['--r281'],['--r282'])
 if sys.argv[3:]==['--r282']:
-    start,size,gaps,stages,prior = 28201,256,(),(),('r280','r281')
+    start,size,gaps,stages,prior = 28301,256,(),(),('r280','r281','r282')
 elif sys.argv[3:]:
     start,size,gaps,stages,prior = 28101,1024,(2,),(44,),('r280',)
 else:
@@ -49,6 +49,11 @@ lib.extend240.argtypes = [ct.c_int,ct.c_void_p,callback]+[ct.c_void_p]*3
 lib.refresh256.argtypes = lib.early259.argtypes = [ct.c_void_p]*2
 lib.audit257.argtypes = [ct.c_void_p,ct.c_char_p]+[ct.c_void_p]*3
 seen = excluded()
+if start==28301:
+    for p in Path('results/r176').glob('1760?.jsonl'):
+        seen.update(tuple(r['gold'][0]) for r in records(p) if r['target'] is None)
+    for cycle in (178,179,180,183):
+        seen.update(tuple(r['gold'][0]) for r in records(f'results/r{cycle}/tasks.jsonl'))
 for name in ('r240','r242','r249/tasks','r260','r261','r262','r263','r273','r276','r277','r278','r279',*prior):
     seen.update(tuple(r['gold'][0]) for r in records('results/'+name+'/runs.jsonl'))
 for name in ('r265','r267','r269','r270'):
