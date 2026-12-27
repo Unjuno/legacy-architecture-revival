@@ -771,3 +771,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R128](../results/r128/README.md) failed the twofold construction speed criterion for 32 versus 128 voters. No intermediate size cleared both quality and speed across blocks. Next isolate enumeration cost with interleaved timing and a fixed extraction algorithm.
 
 [R129](../results/r129/README.md) preserved R128 decisions and sped up 128-voter acquisition 2.71–2.76×. Reducing to 32 adds only 1.26–1.41×. Next compare learned and classical query selection against the improved reference on fresh tasks, including downstream execution.
+
+[R130](../results/r130/README.md) found UNCERTAIN transfer from frequency tie breaking to length-64 agreement. Next compare shortest counterexamples and error rates under targeted inputs before considering exact monitoring.
