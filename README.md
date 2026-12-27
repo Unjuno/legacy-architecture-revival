@@ -1,3 +1,5 @@
+**[R303](results/r303/README.md) · Streaming catalogue** — Identical five-state shortlists with 97.38% lower native peak RSS and 6.26× faster cold construction. Reusing an index favors repeated scans.
+
 **[R302](results/r302/README.md) · Exact scoring cutoff** — 73.0% fewer weighted row visits with identical questions and final tables. Mean build time fell 6.2%, but the 5% time gate remains uncertain.
 
 **[R301](results/r301/README.md) · Exact stopping** — Stable tie order saved 641 answers across 384 tasks with identical final tables. Local construction speed remains uncertain.

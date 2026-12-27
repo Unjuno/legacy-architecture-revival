@@ -1603,3 +1603,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R301](../results/r301/README.md) exact stopping saved answers but local timing is uncertain. Test exact query scoring shortcuts.
 
 [R302](../results/r302/README.md) scoring visits PASS, construction timing UNCERTAIN. Prioritize catalogue memory scaling.
+
+[R303](../results/r303/README.md) cold streaming passed memory and time gates. Verify projected crossover with warm sequences.
