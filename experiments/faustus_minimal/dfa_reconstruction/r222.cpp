@@ -33,7 +33,7 @@ extern "C" size_t baseline_bytes() {
     return n+groups.capacity()*sizeof(Group)+masks.capacity()*sizeof(Panel)+sizeof(panel);
 }
 
-template<bool parallel, bool conserve, bool instrument=false, int observations=40, class Layout=void, bool weighted=false, bool panel_check=false>
+template<bool parallel, bool conserve, bool instrument=false, int observations=40, class Layout=void, bool weighted=false, bool panel_check=false, bool sparse=false, bool profile=false>
 static int scan222(const int *trace,Byte *out,int *stats,const int *weights=nullptr) {
     if(items.empty()) return -1;
     static_assert(!panel_check || (conserve && !weighted && observations==36));
@@ -75,6 +75,8 @@ static int scan222(const int *trace,Byte *out,int *stats,const int *weights=null
                 d[s]=_mm256_sub_epi8(d[s],_mm256_and_si256(equal,signs[i]));
             }
         };
+        unsigned active=~0u;
+        bool narrow=false;
         if constexpr(panel_check) {
             ++stats[3];
             for(int i=0;i<24;i++) update(i);
@@ -85,18 +87,25 @@ static int scan222(const int *trace,Byte *out,int *stats,const int *weights=null
                 partial=_mm256_add_epi8(partial,_mm256_min_epi8(d[s],_mm256_setzero_si256()));
             }
             partial=_mm256_add_epi8(partial,_mm256_min_epi8(unseen,_mm256_setzero_si256()));
-            if(kept>=1024 && !_mm256_movemask_epi8(_mm256_cmpgt_epi8(
-                    _mm256_set1_epi8(cutoff),partial))) {
+            if(kept>=1024) active=_mm256_movemask_epi8(_mm256_cmpgt_epi8(
+                    _mm256_set1_epi8(cutoff),partial));
+            if constexpr(sparse || profile) {
+                if(items.size()-j<32) active&=(1u<<(items.size()-j))-1;
+                if constexpr(profile) ++stats[5+__builtin_popcount(active)];
+                narrow=sparse && __builtin_popcount(active)<=2;
+            }
+            if(!active) {
                 ++stats[4];
                 continue;
             }
-            for(int i=24;i<observations;i++) update(i);
+            if(!narrow) for(int i=24;i<observations;i++) update(i);
         } else {
             for(int i=0;i<observations;i++) update(i);
         }
         if constexpr(conserve) {
             auto sum=_mm256_add_epi8(_mm256_add_epi8(d[0],d[1]),_mm256_add_epi8(d[2],d[3]));
-            d[4]=_mm256_sub_epi8(_mm256_set1_epi8(mass-2*total),sum);
+            int balance=narrow ? 24-2*panel_ones : mass-2*total;
+            d[4]=_mm256_sub_epi8(_mm256_set1_epi8(balance),sum);
         }
         // d = zeros minus ones. Predicting all zeros costs total.
         __m256i bound=_mm256_set1_epi8(total);
@@ -107,6 +116,23 @@ static int scan222(const int *trace,Byte *out,int *stats,const int *weights=null
         }
         unsigned lanes=_mm256_movemask_epi8(_mm256_cmpgt_epi8(
             _mm256_set1_epi8(cutoff+(kept<1024)),bound));
+        if constexpr(sparse) {
+            if(narrow) {
+                lanes=active;
+                for(unsigned left=active;left;left&=left-1) {
+                    int lane=__builtin_ctz(left);
+                    const Byte* col=base+lane;
+                    for(int i=24;i<36;i++) {
+                        int q=trace[2*i],k=Layout::direct_col[q];
+                        if(k<0) k=31+5*((q+1)&15)+col[(((q+1)>>4)-1)*width];
+                        delta[col[k*width]][lane]+=1-2*trace[2*i+1];
+                    }
+                    int lower=total;
+                    for(int st=0;st<5;st++) lower+=min(0,int(delta[st][lane]));
+                    if(lower>=cutoff) lanes&=~(1u<<lane);
+                }
+            }
+        }
         while(lanes) {
             int lane=__builtin_ctz(lanes);
             lanes&=lanes-1;
