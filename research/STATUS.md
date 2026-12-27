@@ -989,3 +989,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R243](../results/r243/README.md) validated native scoring. Revisit teacher utility after acquisition next.
 
 [R244](../results/r244/README.md) H2 FAIL after acquisition. Majority execution limits voting-only savings.
+
+[R245](../results/r245/README.md) wider teacher votes transferred weakly. Test compiler choice sets next.

@@ -1,3 +1,5 @@
+**[R245 · Wider teacher votes](results/r245/README.md)** — 28 more teacher words correct, eight more after compilation. H11 UNCERTAIN.
+
 **[R244 · Transfer after acquisition](results/r244/README.md)** — H2 FAIL. Tied-leader acquisition retained accuracy within 0.087 pp but reached only 1.252× speed.
 
 **[R243 · Native disagreement scoring](results/r243/README.md)** — 3.65–3.96× faster offline scoring at unchanged allocation. Deployment speed untested here.
