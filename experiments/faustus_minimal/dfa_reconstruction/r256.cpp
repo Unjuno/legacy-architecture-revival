@@ -12,10 +12,10 @@ using Key256 = uint64_t;
 static Key256 key256(int a,int b,int c,unsigned id) {
     return (((Key256(a)*64+b)*64+c)<<23)|id;
 }
-extern "C" int audit256(const int *trace,const Byte *target,Byte *out,int *stats) {
+static int auditRanks(const int *trace,const Byte *target,Byte *out,int *stats,Byte *early) {
     using namespace transposed;
     using Heap = std::priority_queue<Key256>;
-    Heap best[2];
+    Heap best[2],prefix;
     int count=0,rank=1,before=1;
     unsigned id=0;
     while(id<items.size() && !std::equal(items[id].t.begin(),items[id].t.end(),target)) ++id;
@@ -48,6 +48,13 @@ extern "C" int audit256(const int *trace,const Byte *target,Byte *out,int *stats
             unsigned index=i*32+mask;
             int mid=loss[0]+loss[1],last=mid+loss[2];
             Key256 keys[]={key256(last,mid,loss[0],index),key256(last,0,0,index)};
+            if(early) {
+                auto key=key256(mid,loss[0],0,index);
+                if(prefix.size()<256 || key<prefix.top()) {
+                    prefix.push(key);
+                    if(prefix.size()>256) prefix.pop();
+                }
+            }
             rank+=keys[0]<wanted;
             before+=loss[0]<gold[0] || (loss[0]==gold[0] && index<code);
             ++count;
@@ -57,6 +64,16 @@ extern "C" int audit256(const int *trace,const Byte *target,Byte *out,int *stats
                 if(best[j].size()>16) best[j].pop();
             }
         }
+    }
+    if(early) for(int k=255;k>=0;--k) {
+        auto key=prefix.top();
+        prefix.pop();
+        unsigned index=key&((1u<<23)-1);
+        auto row=early+12*k;
+        row[0]=key>>35;
+        const auto &t=items[index>>5].t;
+        std::copy(t.begin(),t.end(),row+1);
+        row[11]=index&31;
     }
     stats[0]=rank;
     stats[1]=before;
@@ -71,4 +88,8 @@ extern "C" int audit256(const int *trace,const Byte *target,Byte *out,int *stats
         row[11]=index&31;
     }
     return count;
+}
+
+extern "C" int audit256(const int *trace,const Byte *target,Byte *out,int *stats) {
+    return auditRanks(trace,target,out,stats,nullptr);
 }

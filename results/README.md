@@ -688,3 +688,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R255](../results/r255/README.md) keep balancing. Test full catalogue refresh with existing answers.
 
 [R256](../results/r256/README.md) late refresh failed the improvement threshold. Test refresh before acquisition.
+
+[R257](../results/r257/README.md) early refresh changed 40 traces. Test exact pruning of the 48-answer scan next.
