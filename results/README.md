@@ -520,3 +520,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R171](../results/r171/README.md) Matched execution formats gave identical predictions. Twofold speed vs dense recurrence UNCERTAIN. No clear win vs sparse lookup.
 
 [R172](../results/r172/README.md) DFA more accurate but slower than compiled suffix MLP (FAIL). Even an oracle eight-symbol suffix predictor averages about 90% accuracy.
+
+[R173](../results/r173/README.md) Full-context H3 pilot PASS vs independently learned four-state recurrence (97.75% vs 81.94%, 2.52–3.06×). No consistent speed win over its hard compilation.
