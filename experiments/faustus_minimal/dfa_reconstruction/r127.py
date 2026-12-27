@@ -29,15 +29,17 @@ import r124 as ref
 m = ref.m
 
 
-def packed(key, answer, k, prior, *, short=False, revisit=None, calls=24, stop_gap=None, probe=False, revisit_from=20):
+def packed(key, answer, k, prior, *, short=False, revisit=None, calls=24, stop_gap=None, probe=False, revisit_from=20, fixed=None):
     pending = None
     buckets = [full]
-    initial = random.Random(key).sample(range(511),12)
+    initial = random.Random(key).sample(range(511),12) if fixed is None else fixed
     if short:
         initial = list(range(7)) + [q for q in initial if q >= 7][:5]
     trace = []
     for j in range(calls):
-        if pending is not None:
+        if fixed is not None:
+            q = fixed[j]
+        elif pending is not None:
             q = pending[0]
         elif j < 12:
             q = initial[j]
