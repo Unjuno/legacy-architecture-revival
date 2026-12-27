@@ -1457,3 +1457,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R226](../results/r226/README.md) H02 FAIL, H10 UNCERTAIN. Interleave full paths to check scheduling effects.
 
 [R227](../results/r227/README.md) H06 and H02 PASS on replay. Test native active selection on fresh tasks with total costs.
+
+[R228](../results/r228/README.md) confirms active recovery. Nine of 18 remaining errors at 56 calls require changing candidate membership.

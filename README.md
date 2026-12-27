@@ -1,3 +1,5 @@
+**[R228 · Native acquisition on fresh tasks](results/r228/README.md)** — 324/384 exact versus 211 with equal random calls. H06 PASS, time overhead UNCERTAIN.
+
 **[R227 · Eight more observations](results/r227/README.md)** — Active 327/384 exact versus random 208. Warm savings returned under interleaving. Controlled replay.
 
 **[R226 · Matched 40 observations through deployment](results/r226/README.md)** — Classical 163/384 exact, assisted 2, direct 0. Combined speedup failed to replicate.
