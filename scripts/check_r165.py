@@ -30,7 +30,7 @@ for path in Path('results/r130').glob('*.jsonl'):
     excluded.update(json.loads(line)['target'] for line in open(path))
 for path in Path('results/r132b').glob('*.jsonl'):
     excluded.update(json.loads(line)['target'] for line in open(path))
-for cycle in (*range(133,140),142,143,144,147,150,152,154,156,157,158,159,160,161,162,163,164):
+for cycle in (*range(133,140),142,143,144,147,150,152,154,156,157,158,159,160,161,162,163,164,165):
     for path in Path(f'results/r{cycle}').glob('*.jsonl'):
         excluded.update(json.loads(line)['target'] for line in open(path))
 pool = sorted(set(range(len(cat)))-excluded)
@@ -39,11 +39,11 @@ meta = json.loads((root/'meta.json').read_text())
 train = json.loads(Path('results/r144/meta.json').read_text())['train']
 questions = json.loads(Path('results/r152/panels.json').read_text())['panel']
 assert len(set(questions))==len(questions)==24
-assert len(set(pool)-set(train))==19477
-ids = random.Random(16500).sample(sorted(set(pool)-set(train)),768)
+assert len(set(pool)-set(train))==18709
+ids = random.Random(16510).sample(sorted(set(pool)-set(train)),768)
 report = {}
 bounds = []
-for block,seed in enumerate(range(16501,16504)):
+for block,seed in enumerate(range(16511,16514)):
     rows = list(map(json.loads,(root/f'{seed}.jsonl').read_text().splitlines()))
     assert [r['target'] for r in rows]==ids[256*block:256*(block+1)]
     stats = report[seed] = {}

@@ -23,7 +23,7 @@ for path in Path('results/r132b').glob('*.jsonl'):
     pool.difference_update(json.loads(line)['target'] for line in path.read_text().splitlines())
 
 
-for cycle in (*range(133,140),142,143,144,147,150,152,154,156,157,158,159,160,161,162,163,164):
+for cycle in (*range(133,140),142,143,144,147,150,152,154,156,157,158,159,160,161,162,163,164,165):
     for path in Path(f'results/r{cycle}').glob('*.jsonl'):
         pool.difference_update(json.loads(line)['target'] for line in path.read_text().splitlines())
 
@@ -33,7 +33,7 @@ assert len(set(questions))==len(questions)==24
 
 
 train = json.loads(Path('results/r144/meta.json').read_text())['train']
-ids = random.Random(16500).sample(sorted(pool-set(train)),768)
+ids = random.Random(16510).sample(sorted(pool-set(train)),768)
 t = clock()
 codes = table[:,questions].astype(np.uint32) @ (1 << np.arange(24,dtype=np.uint32))
 meta = dict(code_ns=clock()-t,code_bytes=codes.nbytes,table_bytes=table.nbytes)
@@ -64,9 +64,9 @@ def construct(arm,answer):
         q = int(opts[gap[opts].argmin()])
         y = answer(q)
         trace.append([q,y])
-        if arm=='S':
+        if arm in 'SF':
             errors += votes[:,q]^y
-        else:
+        if arm!='S':
             loss += columns[q]^y
     if arm=='S':
         chosen = short[errors.argmin()]
@@ -79,7 +79,7 @@ def construct(arm,answer):
 
 
 arms = 'SFTU'
-for block,seed in enumerate(range(16501,16504)):
+for block,seed in enumerate(range(16511,16514)):
     with (out/f'{seed}.jsonl').open('x') as file:
         for i,idx in enumerate(ids[256*block:256*(block+1)]):
             key = seed*1000+i
