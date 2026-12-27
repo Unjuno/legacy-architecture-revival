@@ -1,3 +1,5 @@
+**[R242 · Long-input disagreement](results/r242/README.md)** — 222 more correct words but four fewer exact recoveries. H06 UNCERTAIN.
+
 **[R241 · Fixed question budget](results/r241/README.md)** — Learned allocation lost 31 correct words versus tied leaders. H06 UNCERTAIN.
 
 **[R240 · Native likelihood questions](results/r240/README.md)** — Weighted versus active +0.387 pp on 194 unresolved tasks. H06 UNCERTAIN.

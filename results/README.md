@@ -658,3 +658,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R240](../results/r240/README.md) H06 UNCERTAIN. Prefer active questioning and test allocation to confident errors.
 
 [R241](../results/r241/README.md) retained tied leaders after matched allocation replay. Test long-probe disagreement next.
+
+[R242](../results/r242/README.md) found a word accuracy versus construction cost tradeoff. Test native scoring next.

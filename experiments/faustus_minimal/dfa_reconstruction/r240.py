@@ -61,9 +61,12 @@ def evaluate(key,pool,loss,log,vote,raw,truth,gold):
     return log
 
 
-def study(root,path):
+def study(root,path,*,fresh=False):
     root.mkdir()
     seen = excluded()
+    if fresh:
+        with open('results/r240/runs.jsonl') as old:
+            seen.update(tuple(r['gold'][0]) for r in map(json.loads,old))
     start = clock()
     lib = library(str(path/'lib.so'))
     lib.extend240.argtypes = [ct.c_int,ct.c_void_p,callback]+[ct.c_void_p]*3
@@ -71,7 +74,7 @@ def study(root,path):
     vote.argtypes = [ct.c_int,ct.c_char_p,ct.c_char_p,ct.c_void_p]
     setup = clock()-start
     with (root/'runs.jsonl').open('x') as fh:
-        for seed in range(24001,24004):
+        for seed in (range(24201,24204) if fresh else range(24001,24004)):
             stream = five_targets(seed,seen)
             for i in range(256):
                 key = seed*1000+i
@@ -97,8 +100,8 @@ def study(root,path):
                 rec = dict(key=key,gold=gold,trace=trace,common_ns=common,gate=gate,gate_ns=gate_ns)
                 rec['B'] = evaluate(key,pool,loss,log,vote,raw,truth,gold)
                 assert gate==(bytes.fromhex(log['bank'])[1]==0)
-                if gate:
-                    for a in random.Random(key).sample('RAWX',4):
+                if gate or fresh:
+                    for a in ('A' if fresh else random.Random(key).sample('RAWX',4)):
                         updated,extra = query(lib,a,key,pool,lambda q,j:answer(q,j+4))
                         rec[a] = evaluate(key,pool,updated,extra,vote,raw,truth,gold)
                 print(json.dumps(rec),file=fh)
@@ -109,4 +112,4 @@ def study(root,path):
 
 
 if __name__=='__main__':
-    study(Path(sys.argv[1]),Path(sys.argv[2]).resolve())
+    study(Path(sys.argv[1]),Path(sys.argv[2]).resolve(),fresh=sys.argv[3:]==['--r242'])

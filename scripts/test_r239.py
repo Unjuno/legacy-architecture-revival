@@ -10,7 +10,8 @@ from r239 import base, library, m, scan
 
 lib = library(sys.argv[2])
 rows = list(map(json.loads,(Path(sys.argv[1])/'runs.jsonl').open()))
-native = sys.argv[3:]==['--r240']
+fresh = sys.argv[3:]==['--r242']
+native = fresh or sys.argv[3:]==['--r240']
 allocation = sys.argv[3:]==['--r241']
 if allocation:
     native = True
@@ -24,6 +25,10 @@ assert len(rows)==768
 if native:
     from r240 import excluded, panel, other
     seen = excluded()
+    if fresh:
+        with open('results/r240/runs.jsonl') as old:
+            seen.update(tuple(t['gold'][0]) for t in map(json.loads,old))
+        assert [r['key'] for r in rows]==[s*1000+i for s in range(24201,24204) for i in range(256)]
     tasks,logs = rows, [dict(r['B'],key=r['key']) for r in rows]
 else:
     assert sum(r['gate'] for r in rows)==208
@@ -67,7 +72,7 @@ for r,t,ref in zip(rows,tasks,logs,strict=True):
 
     truth = outputs(target)[256:]
     short = {}
-    for a in 'BA' if allocation else (('BRAWX' if r['gate'] else 'B') if native else 'BRAW'):
+    for a in 'BA' if allocation or fresh else (('BRAWX' if r['gate'] else 'B') if native else 'BRAW'):
         log = r[a]
         initial = native and a=='B'
         current = pool[:,0].astype(int) if initial else loss.copy()
