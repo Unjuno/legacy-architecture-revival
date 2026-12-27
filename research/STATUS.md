@@ -843,3 +843,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R170](../results/r170/README.md) Repeated timing PASS within 15% overhead. Fused packed cost 1.3–4.8% more than bytes, with identical decisions.
 
 [R171](../results/r171/README.md) Matched execution formats gave identical predictions. Twofold speed vs dense recurrence UNCERTAIN. No clear win vs sparse lookup.
+
+[R172](../results/r172/README.md) DFA more accurate but slower than compiled suffix MLP (FAIL). Even an oracle eight-symbol suffix predictor averages about 90% accuracy.
