@@ -1,3 +1,5 @@
+**[R233 · Matched teacher sweep](results/r233/README.md)** — No joint 95% teacher accuracy and 2× speed point across ten budgets. Four unresolved, H2 UNCERTAIN.
+
 **[R232 · Teacher transfer after 44 answers](results/r232/README.md)** — 11 bytes, 0.031 pp loss, 1.34× resident speed. H2 FAIL at 2×.
 
 **[R231 · Tie priority versus membership](results/r231/README.md)** — Priority changed 383 question sequences, membership 218. Only one excluded target recovered. H06 FAIL.

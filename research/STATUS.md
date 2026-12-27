@@ -965,3 +965,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R231](../results/r231/README.md) H06 FAIL. Retain fixed candidates and revisit R188 teacher transfer at lower observation budgets.
 
 [R232](../results/r232/README.md) H2 FAIL. Test matched prefixes for the quality and speed tradeoff.
+
+[R233](../results/r233/README.md) H2 UNCERTAIN at 41–44 answers. Compare recurrent controls on matched observations for H3.
