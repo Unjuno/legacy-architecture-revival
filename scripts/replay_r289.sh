@@ -8,6 +8,7 @@ p=$(mktemp -d)
 trap 'unlink "$p/bench.so" && rmdir "$p"' EXIT
 cc -O3 -Wall -Wextra -ffp-contract=off -shared -fPIC "$d"/{r289,r248,r235,r187,dfa5}.c -o "$p/bench.so"
 python scripts/test_r248.py "$p/bench.so"
+python scripts/check_r289.py "$p/bench.so"
 for run in 0 1; do
     python "$d/r289.py" "$out" "$p/bench.so" "$run"
 done

@@ -748,3 +748,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R287](../results/r287/README.md) common-teacher speed uncertain. Isolate dispatch overhead with matched native repetitions.
 
 [R288](../results/r288/README.md) dispatch sensitivity observed. Test distinct requests with packing charged next.
+
+[R289](../results/r289/README.md) packing reduced observed speedup. Duplicate control missed tolerance. Test direct word-buffer reading and thread CPU time.
