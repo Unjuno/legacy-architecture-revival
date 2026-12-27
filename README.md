@@ -1,3 +1,5 @@
+**[R327](results/r327_retry/README.md) · Prefix-conditioned generation** — On 1344 replayed targets, learned prefixes reduced edge accuracy from 38.51% to 34.16%. True prefixes reached 45.13% but still recovered no complete graph. All fits hit the epoch cap.
+
 **[R326](results/r326/README.md) · Matched generation comparison** — On 192 replayed tasks with identical adaptive answers, catalogue recovery reached 163 exact languages, assisted search 80, random-start search 63 and direct generation zero. No direct transition tuple matched.
 
 **[R325](results/r325/README.md) · Native selection** — With identical outputs, 12 adaptive probes now cost 4.285 ms versus 4.583 ms for eight, including construction and 128 predictions. The R324 timing penalty reversed on replay.
