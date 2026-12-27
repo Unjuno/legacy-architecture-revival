@@ -1341,3 +1341,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R168](../results/r168/README.md) Bit packing preserved 768 decisions and reduced isolated peak RSS about 26%. Latency overhead gate UNCERTAIN.
 
 [R169](../results/r169/README.md) Fused unpacking preserved 768 decisions and reduced peak RSS about 26% vs bytes. Latency gate UNCERTAIN.
+
+[R170](../results/r170/README.md) Repeated timing PASS within 15% overhead. Fused packed cost 1.3–4.8% more than bytes, with identical decisions.
