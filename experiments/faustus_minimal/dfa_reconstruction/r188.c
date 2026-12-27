@@ -17,6 +17,7 @@ int classify5(const uint8_t *,const char *,unsigned,uint8_t *);
 // Packed banks are produced and validated offline. Weight sums fit int64.
 int vote188(int arm,const uint8_t *p,const char *input,uint8_t *out) {
 #ifdef R199
+    if(arm=='A') arm=p[1]?'T':'t';
     if(arm=='d'||arm=='c'||arm=='t') return pairs(arm,p,input,out);
 #endif
 #ifdef R198

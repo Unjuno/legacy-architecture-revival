@@ -11,10 +11,12 @@ logs = list(map(json.loads,(root/'acquired.jsonl').open()))
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
         for r in map(json.loads,p.open()) if r['target'] is None}
 first = rows[0]['key']//1000
-steps = {18801:16,19601:8,19701:8,19801:8}[first]
+steps = {18801:16,19601:8,19701:8,19801:8,20001:8}[first]
 size = 256 if first>=19701 else 128
 assert len(rows)==len(logs)==3*size
 for cycle in (178,179,180,183,187)+tuple(range(188,first//100)):
+    if cycle == 199:
+        continue
     folder = Path(f'results/r{cycle}')
     if cycle in (194,195):
         folder /= 'uniform'
@@ -75,9 +77,9 @@ def run(block):
         assert log['compiled']==pool[order[choice],1:].tolist()
         if bank[1]:
             assert choice==0 and not diff[0]
-        arms = 'DTBC' if first==19801 else 'DTUC'
-        order = rng.sample(arms,4)
-        assert [k for k,t in test['samples']]==sum((order[j:]+order[:j] for j in range(4)),[])
+        arms = {19801:'DTBC',20001:'DTtAC'}.get(first,'DTUC')
+        order = rng.sample(arms,len(arms))
+        assert [k for k,t in test['samples']]==sum((order[j:]+order[:j] for j in range(len(arms))),[])
         truth = np.array([m.accepts(*r['gold'],w) for w in words[256:]])
         v = log['compiled']
         rec = dict(key=key,dominant=bank[1],changed=int(choice!=0),n=len(weights),
@@ -105,10 +107,10 @@ def run(block):
             if first==19801:
                 assert depths.min()>=1 and depths.max()==j+1
                 rec['depths'] = depths.tolist()
-        for k,pred in zip(arms,(votes[0],labels,labels,votes[choice])):
+        for k,pred in zip(arms,[votes[0]]+[labels]*(len(arms)-2)+[votes[choice]]):
             assert pred[256:].astype(int).tolist()==test['outputs'][k]
             times = [t/16 for arm,t in test['samples'] if arm==k]
-            assert len(times)==4 and min(times)>0
+            assert len(times)==len(arms) and min(times)>0
             rec[k] = [np.mean(pred[256:]==truth),np.mean(times)]
         out.append(rec)
     return out

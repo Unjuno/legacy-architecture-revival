@@ -574,3 +574,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R198](../results/r198/README.md) H2 FAIL. Word-level stopping cut teacher work by 33.2%. Compilation yielded 1.44× throughput, below 2× in every block.
 
 [R199](../results/r199/README.md) Two-symbol execution reduced teacher latency by 14.2% but increased compiled latency by 4.2%. H2 FAIL at 1.25×.
+
+[R200](../results/r200/README.md) Dispatch UNCERTAIN, H2 FAIL at 1.19×. Cross-cycle analysis separates word accuracy from complete language recovery.

@@ -6,10 +6,10 @@ from five_targets import five_targets
 import r110_family_generalization as m
 
 out = Path(sys.argv[1])
-if sys.argv[3:] not in ([], ["--r196"], ["--r197"], ["--r198"]):
-    raise SystemExit("optional argument: --r196, --r197 or --r198")
+if sys.argv[3:] not in ([], ["--r196"], ["--r197"], ["--r198"], ["--r200"]):
+    raise SystemExit("optional argument: --r196, --r197, --r198 or --r200")
 short = bool(sys.argv[3:])
-fast = sys.argv[3:] in (["--r197"], ["--r198"])
+fast = sys.argv[3:] in (["--r197"], ["--r198"], ["--r200"])
 first = int(sys.argv[3][3:])*100+1 if short else 18801
 steps = 8 if short else 16
 out.mkdir()
@@ -25,6 +25,8 @@ seen.update(tuple(r['gold'][0]) for r in map(json.loads,open('results/r183/tasks
 seen.update(tuple(r['gold'][0]) for r in map(json.loads,open('results/r187/tasks.jsonl')))
 if short:
     for cycle in range(188,first//100):
+        if cycle == 199:  # Reused R198 structures.
+            continue
         folder = Path(f'results/r{cycle}')
         if cycle in (194,195):
             folder /= 'uniform'
