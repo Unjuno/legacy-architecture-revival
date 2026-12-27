@@ -931,3 +931,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R214](../results/r214/README.md) Symmetric agreement cannot break two-way ties. Compare one distinguishing label with one random label.
 
 [R215](../results/r215/README.md) Targeted pair queries gained 4.41 pp versus expected random. Replicate with larger blocks.
+
+[R216](../results/r216/README.md) One distinguishing label replicated at +5.09 pp. Test larger ties at matched budget.

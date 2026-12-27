@@ -1,0 +1,122 @@
+{
+  "decision": "PASS",
+  "overall": {
+    "n": 1536,
+    "flips": 19,
+    "base": 682,
+    "target": 767,
+    "random": 684,
+    "expected": 688.816046966732,
+    "target_gains": 89,
+    "target_losses": 4,
+    "random_gains": 2,
+    "random_losses": 0
+  },
+  "pairs": {
+    "n": 262,
+    "flips": 19,
+    "base": 94,
+    "target": 179,
+    "random": 96,
+    "expected": 100.8160469667319,
+    "target_gains": 89,
+    "target_losses": 4,
+    "random_gains": 2,
+    "random_losses": 0
+  },
+  "eligible": {
+    "n": 187,
+    "flips": 8,
+    "base": 94,
+    "target": 179,
+    "random": 96,
+    "expected": 100.8160469667319,
+    "target_gains": 89,
+    "target_losses": 4,
+    "random_gains": 2,
+    "random_losses": 0
+  },
+  "blocks": [
+    {
+      "seed": 21601,
+      "ci": [
+        0.03792712665117417,
+        0.07637454516267123
+      ],
+      "pairs": 84,
+      "n": 512,
+      "flips": 3,
+      "base": 225,
+      "target": 256,
+      "random": 225,
+      "expected": 227.11545988258317,
+      "target_gains": 31,
+      "target_losses": 0,
+      "random_gains": 0,
+      "random_losses": 0
+    },
+    {
+      "seed": 21602,
+      "ci": [
+        0.036061911386986306,
+        0.07550318768346378
+      ],
+      "pairs": 95,
+      "n": 512,
+      "flips": 11,
+      "base": 226,
+      "target": 257,
+      "random": 227,
+      "expected": 228.84931506849315,
+      "target_gains": 34,
+      "target_losses": 3,
+      "random_gains": 1,
+      "random_losses": 0
+    },
+    {
+      "seed": 21603,
+      "ci": [
+        0.024851604543786696,
+        0.0595586549045988
+      ],
+      "pairs": 83,
+      "n": 512,
+      "flips": 5,
+      "base": 231,
+      "target": 254,
+      "random": 232,
+      "expected": 232.85127201565558,
+      "target_gains": 24,
+      "target_losses": 1,
+      "random_gains": 1,
+      "random_losses": 0
+    }
+  ],
+  "times_ns": {
+    "base": {
+      "total": 16089892889,
+      "median": 10234339.0,
+      "span": [
+        1951686,
+        34077095
+      ]
+    },
+    "random": {
+      "total": 16101366903,
+      "median": 10243116.0,
+      "span": [
+        1951686,
+        34077095
+      ]
+    },
+    "target": {
+      "total": 16108519000,
+      "median": 10251807.0,
+      "span": [
+        1951686,
+        34077095
+      ]
+    }
+  },
+  "random_split_probability": 0.09598004212664885
+}

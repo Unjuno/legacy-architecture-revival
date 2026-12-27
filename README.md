@@ -1,3 +1,5 @@
+**[R216 · One-label replication](results/r216/README.md)** — H06 PASS on fresh synthetic two-way ties. 767/1536 exact versus 688.82 expected random at 262 extra answers.
+
 **[R215 · One distinguishing label](results/r215/README.md)** — 193/384 exact versus 176.05 expected random at 64 extra answers. H06 UNCERTAIN.
 
 **[R214 · Functional consensus](results/r214/README.md)** — Long-word accuracy +0.38 pp, exact recovery −1.04 pp. Symmetric agreement cannot separate two candidates. H06 UNCERTAIN.

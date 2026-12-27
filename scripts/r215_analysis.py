@@ -7,7 +7,9 @@ import numpy as np
 root = Path(sys.argv[1])
 scores,runs = [list(map(json.loads,(root/(name+'.jsonl')).read_text().splitlines()))
                for name in ('scores','runs')]
-assert len(scores)==len(runs)==384
+start = scores[0]['key']//1000
+size = {21501:128,21601:512}[start]
+assert len(scores)==len(runs)==3*size
 assert [s['key'] for s in scores]==[r['key'] for r in runs]
 
 
@@ -21,11 +23,11 @@ def report(rows):
 
 blocks = []
 for i in range(3):
-    seed = 21501+i
-    rows = scores[128*i:128*(i+1)]
-    assert [s['key'] for s in rows]==list(range(seed*1000,seed*1000+128))
+    seed = start+i
+    rows = scores[size*i:size*(i+1)]
+    assert [s['key'] for s in rows]==list(range(seed*1000,seed*1000+size))
     delta = [s['target']-s['expected'] for s in rows]
-    boot = np.random.default_rng(seed).choice(delta,(10000,128)).mean(1)
+    boot = np.random.default_rng(seed).choice(delta,(10000,size)).mean(1)
     blocks.append(dict(seed=seed,ci=np.quantile(boot,[.025,.975]).tolist(),
                        pairs=sum(s['pair'] for s in rows),**report(rows)))
 decision = ('PASS' if all(.01<=b['ci'][0]<b['ci'][1] for b in blocks) else
