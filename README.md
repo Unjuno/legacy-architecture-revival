@@ -1,3 +1,5 @@
+**[R323](results/r323/README.md) · Shorter traces** — Cutting four initial replies saved 6.35% at a modeled 1 ms per answer but increased local time and lost 100 exact recoveries on 3072 replayed tasks. Both local hypotheses remain uncertain.
+
 **[R322](results/r322/README.md) · Shared reply budget** — Certified stops funded all 366 ties. Targeted replies recovered 67 more languages on 3072 fresh tasks while using 3434 fewer answers. The 5% time target failed.
 
 **[R321](results/r321/README.md) · Fixed reply budget** — Reserving reply 48 for ties recovered 955 languages versus 956 standard. Adding a reply on 132 ties recovered 976. Both local margins remain uncertain.

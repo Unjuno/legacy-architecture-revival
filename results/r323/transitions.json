@@ -1,0 +1,36 @@
+{
+  "36": {
+    "exact to outside_tier": 50,
+    "exact to exact": 2455,
+    "selection to outside_tier": 16,
+    "exact to selection": 91,
+    "outside_tier to outside_tier": 150,
+    "exact to outside_1024": 4,
+    "selection to selection": 152,
+    "outside_1024 to outside_1024": 70,
+    "outside_tier to selection": 6,
+    "selection to exact": 25,
+    "outside_1024 to outside_tier": 5,
+    "outside_1024 to selection": 1,
+    "outside_tier to outside_1024": 21,
+    "outside_tier to exact": 20,
+    "selection to outside_1024": 6
+  },
+  "32": {
+    "exact to outside_tier": 110,
+    "exact to exact": 2322,
+    "exact to selection": 148,
+    "selection to outside_tier": 26,
+    "outside_tier to exact": 23,
+    "outside_tier to outside_tier": 109,
+    "outside_tier to outside_1024": 47,
+    "exact to outside_1024": 20,
+    "selection to outside_1024": 21,
+    "outside_1024 to outside_tier": 3,
+    "selection to selection": 132,
+    "outside_tier to selection": 18,
+    "outside_1024 to outside_1024": 71,
+    "outside_1024 to exact": 2,
+    "selection to exact": 20
+  }
+}
