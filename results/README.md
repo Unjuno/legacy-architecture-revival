@@ -770,3 +770,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R298](../results/r298/README.md) catalogue preferred at 48 answers. Audit covered misses and teacher voting before further transfer work.
 
 [R299](../results/r299/README.md) H2 failed on speed. Quantify the acquisition versus deployment tradeoff against the 48-answer control.
+
+[R300](../results/r300/README.md) answer savings passed, local cost failed. Test standalone certified stopping.

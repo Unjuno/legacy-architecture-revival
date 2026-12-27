@@ -1,3 +1,5 @@
+**[R300](results/r300/README.md) · Adaptive acquisition** — 44.81 versus 48 answers. Gap stopping saved 1.36% modeled local total time at 100 batches. Quality uncertain and the 5% savings gate failed.
+
 **[R299](results/r299/README.md) · H2 FAIL** — Compiled 98.16% versus 98.27% teacher, speed 0.950× and 0.994× on repeat. The teacher already runs a single table on 342/384 tasks.
 
 **[R298](results/r298/README.md) · Fresh 48-answer comparison** — Catalogue 97.90% word accuracy, learned beam 94.14%, empirical beam 93.58%. The learned beam failed the one-point retention margin.
