@@ -860,3 +860,5 @@ R118 post-hoc ambiguity grouping found 162/512 tasks uniquely identifiable from 
 [R163](results/r163/README.md) Whole-table projection recovered 43/768 versus 3 direct (UNCERTAIN at +2 pp) and 321 classical. Only 54 targets entered the projected top 16.
 
 [R164](results/r164/README.md) Four adaptive questions recovered 552/768 versus 389 with four random (PASS). Reopening the catalogue changed no observed decisions but counterexamples exist.
+
+[R165b](results/r165b/README.md) Refresh recovered 559/768 vs 553 fixed (FAIL at +5 pp). Initial R165 invalid and archived separately.
