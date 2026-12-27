@@ -1,0 +1,153 @@
+{
+  "decision": "UNCERTAIN",
+  "overall": {
+    "n": 58,
+    "gains": 1,
+    "losses": 0,
+    "base": 10,
+    "eligible": 42,
+    "joint": 36,
+    "fixed": 35,
+    "adaptive": 37,
+    "joint_expected": 37.335,
+    "fixed_expected": 36.2425,
+    "adaptive_expected": 37.9525
+  },
+  "blocks": [
+    {
+      "seed": 21901,
+      "ci": [
+        0.0,
+        0.15789473684210525
+      ],
+      "n": 19,
+      "gains": 1,
+      "losses": 0,
+      "base": 4,
+      "eligible": 12,
+      "joint": 9,
+      "fixed": 9,
+      "adaptive": 10,
+      "joint_expected": 10.022499999999999,
+      "fixed_expected": 9.975,
+      "adaptive_expected": 10.8775
+    },
+    {
+      "seed": 21902,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "n": 20,
+      "gains": 0,
+      "losses": 0,
+      "base": 3,
+      "eligible": 13,
+      "joint": 11,
+      "fixed": 10,
+      "adaptive": 11,
+      "joint_expected": 11.827499999999999,
+      "fixed_expected": 10.8775,
+      "adaptive_expected": 11.7325
+    },
+    {
+      "seed": 21903,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "n": 19,
+      "gains": 0,
+      "losses": 0,
+      "base": 3,
+      "eligible": 17,
+      "joint": 16,
+      "fixed": 16,
+      "adaptive": 16,
+      "joint_expected": 15.485,
+      "fixed_expected": 15.389999999999999,
+      "adaptive_expected": 15.3425
+    }
+  ],
+  "times_ns": {
+    "joint": {
+      "total": 882695742,
+      "median": 13089325.0,
+      "span": [
+        5594182,
+        42672187
+      ]
+    },
+    "fixed": {
+      "total": 741358373,
+      "median": 10552352.0,
+      "span": [
+        4162301,
+        38068129
+      ]
+    },
+    "adaptive": {
+      "total": 740598437,
+      "median": 10542994.0,
+      "span": [
+        4151841,
+        38058694
+      ]
+    }
+  },
+  "scan_all_ns": 9613430904,
+  "strata": [
+    {
+      "n": 2,
+      "gains": 0,
+      "losses": 0,
+      "base": 0,
+      "eligible": 2,
+      "joint": 2,
+      "fixed": 2,
+      "adaptive": 2,
+      "joint_expected": 1.8525,
+      "fixed_expected": 1.8525,
+      "adaptive_expected": 1.8525
+    },
+    {
+      "n": 11,
+      "gains": 1,
+      "losses": 0,
+      "base": 1,
+      "eligible": 9,
+      "joint": 8,
+      "fixed": 7,
+      "adaptive": 9,
+      "joint_expected": 7.505,
+      "fixed_expected": 6.4125,
+      "adaptive_expected": 8.1225
+    },
+    {
+      "n": 30,
+      "gains": 0,
+      "losses": 0,
+      "base": 7,
+      "eligible": 22,
+      "joint": 17,
+      "fixed": 17,
+      "adaptive": 17,
+      "joint_expected": 19.855,
+      "fixed_expected": 19.855,
+      "adaptive_expected": 19.855
+    },
+    {
+      "n": 15,
+      "gains": 0,
+      "losses": 0,
+      "base": 2,
+      "eligible": 9,
+      "joint": 9,
+      "fixed": 9,
+      "adaptive": 9,
+      "joint_expected": 8.1225,
+      "fixed_expected": 8.1225,
+      "adaptive_expected": 8.1225
+    }
+  ]
+}

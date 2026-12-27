@@ -36,7 +36,7 @@ def verify(task,log,pool,votes,rec):
         rec[name] = int(m.equivalent((table[:10],table[10]),task['gold']))
         assert rec[name]==int(table==target)
     assert rec['target']==int(rec['reachable'] and not task['noise'][40])
-    if task['key']//100000==218 and n>=3:
+    if task['key']//100000 in (218,219) and n>=3:
         # Maximizing minority counts minimizes absolute imbalances.
         margins = [abs((2*v[v[:,q]==bit]-1).sum(0)) for bit in (0,1)]
         fixed = int((margins[0]+margins[1]).argmin())
@@ -54,3 +54,6 @@ def verify(task,log,pool,votes,rec):
             rec[name] = int(m.equivalent((table[:10],table[10]),task['gold']))
             assert rec[name]==int(table==target)
         rec['changed_output'] = log['fixed']['model']!=log['adaptive']['model']
+        if task['key']//100000==219:
+            from check_r219 import audit
+            audit(task,log,rec,tables,v,q,fixed)

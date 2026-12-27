@@ -937,3 +937,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R217](../results/r217/README.md) One binary answer left 36 eligible truths unreachable on larger ties. Test two adaptive answers at equal budget.
 
 [R218](../results/r218/README.md) Triple symmetry erased adaptation. Test four-way ties against jointly optimized fixed queries.
+
+[R219](../results/r219/README.md) Verified the four-way capacity criterion. Test a compiled seven-bit policy lookup.

@@ -37,7 +37,7 @@ def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weigh
             if seed0 in (20501,20601):
                 from r203 import reversed_sample
                 targets = reversed_sample(targets, seed, out, include_panel=True)
-            for i in range(512 if seed0==21601 else 256 if seed0 in (21701,21801) else 320 if seed0 in (20501,20601) else 128):
+            for i in range(512 if seed0==21601 else 256 if seed0 in (21701,21801,21901) else 320 if seed0 in (20501,20601) else 128):
                 gold = next(targets)
                 key = seed*1000+i
                 rng = random.Random(key)
