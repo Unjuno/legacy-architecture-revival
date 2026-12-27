@@ -754,3 +754,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R290](../results/r290/README.md) direct access saving PASS, twofold speed UNCERTAIN. Freeze reader for construction and deployment comparisons.
 
 [R291](../results/r291/README.md) H06 uncertain, H08 recovery and H09 failed. Test joint decoding against empirical proposals.
+
+[R292](../results/r292/README.md) H10 failed, H06 uncertain. Prioritize prefix-compatible transition proposals.
