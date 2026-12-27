@@ -14,7 +14,7 @@ from r263 import (callback, certificate, clock, excluded, five_targets, library,
 from r264 import prepare
 
 
-def screen(root,path,*,fresh=False):
+def screen(root,path,*,fresh=False,defer=False):
     start = clock()
     seen = excluded()
     for name in ('r240','r242','r249/tasks','r260','r261','r262','r263'):
@@ -23,6 +23,11 @@ def screen(root,path,*,fresh=False):
     if fresh:
         with open('results/r265/screen.jsonl') as src:
             seen.update(tuple(r['gold'][0]) for r in map(json.loads,src))
+    if defer:
+        assert fresh
+        with open('results/r267/screen.jsonl') as src:
+            seen.update(tuple(r['gold'][0]) for r in map(json.loads,src))
+    seeds = range(26701,26704) if fresh else range(26501,26504)
     quota = 128 if fresh else 256
     tick = clock()
     lib = library(path)
@@ -31,14 +36,14 @@ def screen(root,path,*,fresh=False):
     lib.audit257.argtypes = [ct.c_void_p,ct.c_char_p]+[ct.c_void_p]*3
     setup = clock()-tick
     with (root/'screen.jsonl').open('x') as log,(root/'selected.jsonl').open('x') as out:
-        for seed in (range(26701,26704) if fresh else range(26501,26504)):
+        for seed in (range(26901,26904) if defer else seeds):
             stream = five_targets(seed,seen)
             kept = 0
             for i in range(8000):
                 key = seed*10000+i
                 gold = next(stream)
-                x = selective(lib,key,gold,certificate)
-                n = int.from_bytes(bytes.fromhex(x['bank'])[:2],'little')
+                x = selective(lib,key,gold,certificate,defer=defer)
+                n = x["n"] if defer else int.from_bytes(bytes.fromhex(x['bank'])[:2],'little')
                 assert n==0 or 2<=n<=16
                 print(json.dumps(dict(key=key,gold=gold,n=n,questions=len(x['trace']),
                                       ns=x['ns'],reason=x['reason'])),file=log,flush=True)
@@ -62,7 +67,9 @@ def screen(root,path,*,fresh=False):
 if __name__=='__main__':
     root = Path(sys.argv[1])
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
-    if len(sys.argv)==3 or sys.argv[3:]==['--r267']:
+    if sys.argv[3:]==['--r269']:
+        screen(root,sys.argv[2],fresh=True,defer=True)
+    elif len(sys.argv)==3 or sys.argv[3:]==['--r267']:
         screen(root,sys.argv[2],fresh=len(sys.argv)==4)
     else:
         with (root/'selected.jsonl').open() as src,(root/'inputs.jsonl').open('x') as out:

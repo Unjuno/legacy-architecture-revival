@@ -25,7 +25,7 @@ def decide(cutoff,loss):
     return 'rescan'
 
 
-def selective(lib,key,gold,stop=None):
+def selective(lib,key,gold,stop=None,*,defer=False):
     gate = {}
 
     def select(original,pool,last):
@@ -40,7 +40,7 @@ def selective(lib,key,gold,stop=None):
                     gate_ns=clock()-start)
         return None if reason=='rescan' else final
 
-    return dict(build(lib,key,gold,False,selector=select,stop=stop),**gate)
+    return dict(build(lib,key,gold,False,selector=select,stop=stop,defer=defer),**gate)
 
 
 def challenge(lib,root):

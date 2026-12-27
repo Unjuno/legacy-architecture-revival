@@ -23,7 +23,7 @@ def audit(lib, obs, reference):
     return expected[0],check
 
 
-def build(lib, key, gold, early, *, shortlist=False, selector=None, stop=None):
+def build(lib, key, gold, early, *, shortlist=False, selector=None, stop=None, defer=False):
     start = clock()
     rng = random.Random(key)
     noise = [int(rng.random()<.05) for _ in range(52)]
@@ -78,6 +78,15 @@ def build(lib, key, gold, early, *, shortlist=False, selector=None, stop=None):
             full[:,0] = update(full,initial)
             final = order(full,middle,last)[:16]
     ranked = clock()
+    if defer:
+        assert final.shape==(16,12) and np.all(final[:-1,0]<=final[1:,0])
+        assert all(answer(q,j)==y for j,(q,y) in enumerate(prefix+last))
+        levels = final[:,0]
+        n = int(sum(levels<=int(levels[0])+12)) if levels[0]==levels[1] else 0
+        end = clock()
+        return dict(trace=obs.tolist(),final=final.tobytes().hex(),n=n,
+                    ns=[acquired-start,refreshed-acquired,asked-refreshed,
+                        ranked-asked,0,end-ranked],total_ns=end-start)
     _,_,bank,table,_,_,_ = construct(key,final,final[:,0].astype(int),16)
     built = clock()
     assert len(table)==11 and max(table[:10])<5 and 0<table[-1]<31
