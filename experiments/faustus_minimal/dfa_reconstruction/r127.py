@@ -29,7 +29,7 @@ import r124 as ref
 m = ref.m
 
 
-def packed(key, answer, k, prior, *, short=False, revisit=None, calls=24):
+def packed(key, answer, k, prior, *, short=False, revisit=None, calls=24, stop_gap=None):
     buckets = [full]
     initial = random.Random(key).sample(range(511),12)
     if short:
@@ -56,6 +56,10 @@ def packed(key, answer, k, prior, *, short=False, revisit=None, calls=24):
             buckets[i] = same | carry
             carry = bits ^ same
         buckets.append(carry)
+        if stop_gap is not None and 24 <= j+1 < calls:
+            best = next(i for i,v in enumerate(buckets) if v)
+            if buckets[best].bit_count()==1 and not any(buckets[best+1:best+stop_gap]):
+                break
     return next(m.candidate_indices(next(filter(bool,buckets)))),trace
 
 
