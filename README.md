@@ -1,3 +1,5 @@
+**[R321](results/r321/README.md) · Fixed reply budget** — Reserving reply 48 for ties recovered 955 languages versus 956 standard. Adding a reply on 132 ties recovered 976. Both local margins remain uncertain.
+
 **[R320](results/r320/README.md) · One targeted reply** — Asking only on 132 ties raised exact recovery from 942 to 971 of 1152 fresh tasks versus 945 with a random question. Both registered margins remain uncertain.
 
 **[R319](results/r319/README.md) · Shared candidate budgets** — Redistributing the same rows recovered six previously excluded short-tier targets. Net exact recovery rose by four of 1152. Both local tests remain uncertain.
