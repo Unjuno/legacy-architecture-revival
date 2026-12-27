@@ -1,0 +1,93 @@
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <cstdlib>
+
+using U = uint8_t;
+using Answer = int (*)(int,int);
+using Row = std::array<U,511>;
+
+// Input rows: observed loss, 10 state-major destinations, five-bit mask.
+static void expand(const U *t, Row& votes) {
+    U state[511];
+    state[0]=0;
+    for(int i=0;i<255;i++) {
+        state[2*i+1]=t[2*state[i]];
+        state[2*i+2]=t[2*state[i]+1];
+    }
+    for(int i=0;i<511;i++) votes[i]=(t[10]>>state[i])&1;
+}
+
+template<bool lazy>
+static int run(const U *pool,Answer answer,int *trace,int *stats) {
+    constexpr int capacity=lazy ? 256 : 1024;
+    Row rows[capacity];
+    int filled=0, single=0, slot[1024], loss[1024];
+    std::fill(slot,slot+1024,-1);
+    auto cache=[&](int i) {
+        if(slot[i]<0) {
+            slot[i]=filled++;
+            expand(pool+12*i+1,rows[slot[i]]);
+        }
+    };
+    for(int i=0;i<1024;i++) {
+        const U *p=pool+12*i;
+        if(p[0]>40 || p[11]>=32) return -1;
+        for(int j=1;j<=10;j++) if(p[j]>=5) return -1;
+        loss[i]=p[0];
+        if(!lazy) cache(i);
+    }
+    for(int step=0;step<16;step++) {
+        // Counting sort only the first 16 positions, retaining initial rank on ties.
+        int start[57]={},top[16],offset=0;
+        for(int x:loss) start[x]++;
+        for(int& count:start) {
+            int n=count;
+            count=offset;
+            offset+=n;
+        }
+        for(int i=0;i<1024;i++) {
+            int pos=start[loss[i]]++;
+            if(pos<16) top[pos]=i;
+        }
+        U sum[511]={};
+        for(int i:top) {
+            cache(i);
+            const Row& row=rows[slot[i]];
+            for(int q=0;q<511;q++) sum[q]+=row[q];
+        }
+        int best=9,word=-1;
+        for(int q=0;q<511;q++) {
+            if(rows[slot[top[0]]][q]==rows[slot[top[1]]][q]) continue;
+            int gap=std::abs(sum[q]-8);
+            if(gap<best) {best=gap; word=q;}
+        }
+        if(word<0) return -2;
+        int y=answer(word,step);
+        if(unsigned(y)>1) return -3;
+        trace[2*step]=word;
+        trace[2*step+1]=y;
+        // A word's heap index plus one is a leading 1 followed by its symbols.
+        int leading=1;
+        while(2*leading<=word+1) leading*=2;
+        for(int i=0;i<1024;i++) {
+            int prediction;
+            if(lazy && slot[i]<0) {
+                const U *t=pool+12*i+1;
+                int h=0;
+                for(int bit=leading/2;bit;bit/=2) h=t[2*h+bool((word+1)&bit)];
+                prediction=(t[10]>>h)&1;
+                single++;
+            } else prediction=rows[slot[i]][word];
+            loss[i]+=prediction!=y;
+        }
+    }
+    stats[0]=filled;
+    stats[1]=single;
+    stats[2]=sizeof(rows);
+    return int(std::min_element(loss,loss+1024)-loss);
+}
+
+extern "C" int select186(int lazy,const U *pool,Answer answer,int *trace,int *stats) {
+    return lazy ? run<true>(pool,answer,trace,stats) : run<false>(pool,answer,trace,stats);
+}

@@ -871,3 +871,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R184](../results/r184/README.md) Exact pruning matched all 384 exhaustive shortlists and reduced warm construction time by 30.8% (PASS). Deployment was unchanged.
 
 [R185](../results/r185/README.md) Reusing a fixed query panel with safe pruning cut warm construction by 18.1% versus R184 P in paired replay (PASS). Extra mask storage was 3.21 MB.
+
+[R186](../results/r186/README.md) Lazy voting cut native active selection time by 50.8% and warm construction by 7.4% on replay (PASS for selection). Deployment was unchanged.
