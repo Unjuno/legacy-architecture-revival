@@ -54,10 +54,7 @@ def solve(exe,rows,mode,meta):
         r[mode].update(build=dt,visited=n,leaves=l,cost=cost,model=bytes(table).hex())
 
 
-def main(root,so,exe):
-    root.mkdir()
-    cpu = min(os.sched_getaffinity(0))
-    os.sched_setaffinity(0,{cpu})
+def prepare368(so,cpu):
     seen = excluded(True)
     with open('results/r340/tasks.jsonl') as f:
         seen.update(tuple(r['gold'][0]) for r in map(json.loads, f))
@@ -106,6 +103,14 @@ def main(root,so,exe):
     meta.update(load=[],runs=[])
     calls = SimpleNamespace(decode323=lib.decode364,acquire361=lib.acquire361,select348=lib.select348)
     meta['excluded'] = len(seen)
+    return seen,meta,calls
+
+
+def main(root,so,exe):
+    root.mkdir()
+    cpu = min(os.sched_getaffinity(0))
+    os.sched_setaffinity(0,{cpu})
+    seen,meta,calls = prepare368(so,cpu)
     with gzip.open(root/'tasks.jsonl.gz','xt') as dst:
         for seed in range(36801,36804):
             tick = clock()
