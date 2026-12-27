@@ -840,3 +840,5 @@ R118 post-hoc ambiguity grouping found 162/512 tasks uniquely identifiable from 
 [R150](results/r150/README.md) targeting graph disagreement cost more with uncertain gains. [R151](results/r151b/README.md) graph likelihood improved equal-vote graph recovery by 15/768 and language recovery by 6/768 (UNCERTAIN). Next compare reusable offline panels with active and uniform acquisition.
 
 [R152](results/r152/README.md) reusable questions were faster but recovered 302/768 vs 502 active. [R153](results/r153/README.md) proves a 50.78% expected ceiling for this selected panel at 5% independent noise under the uniform eligible prior. Next test a reusable prefix with adaptive completion.
+
+[R154](results/r154/README.md) 18 fixed calls missed the speed gate. A selected 12-call prefix recovered 573/768 vs 526 random starts. [R155](results/r155/README.md) bounds expected recovery after 21 fixed calls at 68.75% for this panel and population. Next independently replicate the 12-call prefix.
