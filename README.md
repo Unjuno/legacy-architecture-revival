@@ -1,3 +1,5 @@
+**[R329](results/r329/README.md) · Beam search** — On 384 replayed tasks, checking partial paths added 8.23 word points over learned ranking. Learned ties added an uncertain 0.44 points over classical consistency and increased cost.
+
 **[R328](results/r328/README.md) · Prefix diagnostics** — Correcting classifier history gained 10.06 edge points and correcting grammar history gained 6.22 on frozen trajectories. All 836 grammar repairs removed competitors. Neither oracle is deployable.
 
 **[R327](results/r327_retry/README.md) · Prefix-conditioned generation** — On 1344 replayed targets, learned prefixes reduced edge accuracy from 38.51% to 34.16%. True prefixes reached 45.13% but still recovered no complete graph. All fits hit the epoch cap.
