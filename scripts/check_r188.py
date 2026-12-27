@@ -11,10 +11,10 @@ logs = list(map(json.loads,(root/'acquired.jsonl').open()))
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
         for r in map(json.loads,p.open()) if r['target'] is None}
 first = rows[0]['key']//1000
-steps = {18801:16,19601:8,19701:8,19801:8,20001:8,20101:8,20201:8,20301:8,20401:8}[first]
+steps = {18801:16,19601:8,19701:8,19801:8,20001:8,20101:8,20201:8,20301:8,20401:8,23201:4}[first]
 size = 320 if first==20401 else 256 if first>=19701 else 128
 assert len(rows)==len(logs)==3*size
-for cycle in (178,179,180,183,187)+tuple(range(188,first//100)):
+for cycle in (178,179,180,183,187)+tuple(range(188,min(first//100,205))):
     if cycle == 199:
         continue
     folder = Path(f'results/r{cycle}')
@@ -26,6 +26,13 @@ for cycle in (178,179,180,183,187)+tuple(range(188,first//100)):
     seen.update(tuple(r['gold'][0]) for r in map(json.loads,(folder/'tasks.jsonl').open()))
 with np.load('results/r181/train.npz') as train:
     seen.update(map(tuple,train['y'][:,:50].reshape(-1,10,5).argmax(2)))
+if first==23201:
+    for prior in ('r222/tasks','r228/runs'):
+        seen.update(tuple(r['gold'][0]) for r in map(json.loads,open(f'results/{prior}.jsonl')))
+    for seed in range(22601,22604):
+        seen.update(tuple(t) for t,_ in json.load(open(f'results/r226/{seed}.json'))['tasks'])
+    for path in Path('results/r204').glob('*.proposals'):
+        seen.update(tuple(t) for t,_,_ in map(json.loads,path.open()))
 if first in (20301,20401):
     from five_targets import five_targets
     proposed = seen.copy()
@@ -105,7 +112,7 @@ def run(block):
         assert log['compiled']==pool[order[choice],1:].tolist()
         if bank[1]:
             assert choice==0 and not diff[0]
-        arms = {19801:'DTBC',20001:'DTtAC',20101:'DTtAC',20201:'DTtAC',20301:'DTtAC'}.get(first,'DTUC')
+        arms = {19801:'DTBC',20001:'DTtAC',20101:'DTtAC',20201:'DTtAC',20301:'DTtAC',23201:'DTtAC'}.get(first,'DTUC')
         order = rng.sample(arms,len(arms))
         assert [k for k,t in test['samples']]==sum((order[j:]+order[:j] for j in range(len(arms))),[])
         truth = np.array([m.accepts(*r['gold'],w) for w in words[256:]])

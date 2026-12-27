@@ -13,7 +13,7 @@ for k in ('dominant','changed','disagreements','D_exact','C_exact'):
 gates = []
 dispatch = []
 first = logs[0]['key']//1000
-size = {18801:128,19601:128,19701:256,19801:256,20001:256}[first]
+size = {18801:128,19601:128,19701:256,19801:256,20001:256,23201:256}[first]
 assert len(rows)==len(logs)==3*size
 for block,seed in enumerate(range(first,first+3)):
     batch = rows[size*block:size*(block+1)]
@@ -21,7 +21,7 @@ for block,seed in enumerate(range(first,first+3)):
     ix = np.random.default_rng(seed).integers(size,size=(10000,size))
     b = report[seed] = {}
     acc,times = {},{}
-    for arm in {19801:'DTBC',20001:'DTtAC'}.get(first,'DTUC'):
+    for arm in {19801:'DTBC',20001:'DTtAC',23201:'DTtAC'}.get(first,'DTUC'):
         acc[arm],times[arm] = np.array([x[arm] for x in batch]).T
         mem = [v for a,v in peaks if a==arm]
         assert len(mem)==3 and min(mem)>0
@@ -33,8 +33,8 @@ for block,seed in enumerate(range(first,first+3)):
         relative = times['T'][ix].sum(1)/times['B'][ix].sum(1)
         b['word_over_batch'] = [times['T'].mean()/times['B'].mean(),
                                 *np.quantile(relative,[.025,.975])]
-    reference = 'A' if first==20001 else 'T'
-    if first==20001:
+    reference = 'A' if first in (20001,23201) else 'T'
+    if first in (20001,23201):
         dispatch.append([])
         for fixed in 'Tt':
             assert np.array_equal(acc['A'],acc[fixed])

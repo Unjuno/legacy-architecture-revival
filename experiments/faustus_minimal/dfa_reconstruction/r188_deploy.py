@@ -13,8 +13,8 @@ source = Path('results/r198') if paired else root
 logs = list(map(json.loads,(source/'acquired.jsonl').open()))
 clock = time.perf_counter_ns
 first = logs[0]['key']//1000
-size = {18801:128,19601:128,19701:256,19801:256,20001:256,20101:256,20201:256,20301:256}[first]
-arms = {19801:'DTBC',20001:'DTtAC',20101:'DTtAC',20201:'DTtAC',20301:'DTtAC'}.get(first,'DTUC')
+size = {18801:128,19601:128,19701:256,19801:256,20001:256,20101:256,20201:256,20301:256,23201:256}[first]
+arms = {19801:'DTBC',20001:'DTtAC',20101:'DTtAC',20201:'DTtAC',20301:'DTtAC',23201:'DTtAC'}.get(first,'DTUC')
 if paired:
     assert first==19801
     arms = 'DTCdtc'

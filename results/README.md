@@ -638,3 +638,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R230](../results/r230/README.md) H06 FAIL. Separate tie ordering from candidate admission before adopting early refresh.
 
 [R231](../results/r231/README.md) H06 FAIL. Retain fixed candidates and revisit R188 teacher transfer at lower observation budgets.
+
+[R232](../results/r232/README.md) H2 FAIL. Test matched prefixes for the quality and speed tradeoff.
