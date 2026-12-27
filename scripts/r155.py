@@ -21,7 +21,9 @@ for path in Path('results/r130').glob('*.jsonl'):
     excluded.update(json.loads(line)['target'] for line in open(path))
 for path in Path('results/r132b').glob('*.jsonl'):
     excluded.update(json.loads(line)['target'] for line in open(path))
-for cycle in (*range(133,140),142,143,144,147,150,152):
+shift = sys.argv[1:] == ['--r158']
+extra = (154,156,157) if shift else ()
+for cycle in (*range(133,140),142,143,144,147,150,152,*extra):
     for path in Path(f'results/r{cycle}').glob('*.jsonl'):
         excluded.update(json.loads(line)['target'] for line in open(path))
 excluded.update(json.loads(Path('results/r144/meta.json').read_text())['train'])
@@ -80,12 +82,25 @@ for p in range(1,8):
 words = json.loads(Path('results/r152/panels.json').read_text())['panel']
 report = dict(targets=len(pool))
 last = Fraction(1)
-for p in (12,18,21):
+for p in ((12,) if shift else (12,18,21)):
     codes = cols[np.ix_(words[:p],pool)].T @ (1<<np.arange(p,dtype=np.int64))
     value,taken = bound(codes,p,24-p)
     assert value<=last
     last = value
     report[p] = dict(upper=float(value),fraction=str(value),taken=taken)
     assert time.process_time()<180
-report['decision'] = 'PASS' if last<Fraction(7,10) else 'UNCERTAIN'
+if shift:
+    high = Fraction(sum(x*9**(24-i) for i,x in enumerate(taken)),len(pool)*10**24)
+    assert high <= last
+    # Relax the fixed prefix entirely. Check the unconstrained transcript budget.
+    report['adaptive10'] = {}
+    for n in range(24,27):
+        _,counts = bound(np.zeros(len(pool),dtype=int),0,n)
+        v = Fraction(sum(x*9**(n-i) for i,x in enumerate(counts)),len(pool)*10**n)
+        assert v >= high
+        report['adaptive10'][n] = dict(upper=float(v),taken=counts)
+    report['upper10'] = float(high)
+    report['fraction10'] = str(high)
+else:
+    report['decision'] = 'PASS' if last<Fraction(7,10) else 'UNCERTAIN'
 print(json.dumps(report,indent=2))

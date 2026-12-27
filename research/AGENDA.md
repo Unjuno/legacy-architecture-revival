@@ -1317,3 +1317,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R156](../results/r156/README.md) replicated the frozen 12-question prefix gain (1122/1536 vs 1017 per-task random, PASS for recovery). Timing was similar. Next isolate word selection from length composition using multiple matched panels.
 
 [R157](../results/r157/README.md) selected questions recovered 74.48% vs 71.03% for length-matched panels. All three crossed intervals included zero (UNCERTAIN). Next test robustness under noise shift.
+
+[R158](../results/r158/README.md) Noise shift — UNCERTAIN. At 10% independent flips even fully adaptive 24-bit acquisition has a 60.32% expected recovery ceiling under the eligible uniform prior.
