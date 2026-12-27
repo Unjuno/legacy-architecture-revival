@@ -1,3 +1,5 @@
+**[R287](results/r287/README.md) · Interleaved timing** — 1.740× for weighted selection against the fastest common teacher. The twofold point estimate did not recur.
+
 **[R286](results/r286/README.md) · Weighted questions** — Compiled accuracy changed by −0.0034 pp. Mean speedup 2.054× against a slower teacher. H06 and H2 uncertain.
 
 **[R285](results/r285/README.md) · 43-answer replication** — 1.744× speedup and 0.206 pp loss across 2,304 new tasks. The 2× point estimate did not replicate. H2 uncertain.
