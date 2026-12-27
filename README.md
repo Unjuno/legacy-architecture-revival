@@ -888,3 +888,5 @@ R118 post-hoc ambiguity grouping found 162/512 tasks uniquely identifiable from 
 [R177](results/r177/README.md) Adding five-state candidates raised accuracy from 79.73% to 95.11% on R176 replay. Ties accounted for 104 of 135 failed recoveries.
 
 [R178](results/r178/README.md) Eight targeted questions raised exact recovery from 239 to 335 of 384 fresh five-state languages versus eight random questions (PASS).
+
+[R179](results/r179/README.md) Earlier active queries with 256 candidates recovered 364/384 versus 346/384 for late queries with 64. The three-point improvement remains UNCERTAIN.
