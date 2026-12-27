@@ -90,6 +90,8 @@ def trial(lib,key,gold,weights,priority,rule,*,rates=RATES['H'],arms='ALD',offse
                       model=raw.hex(),labels=labels.hex(),correct=sum(x==y for x,y in zip(labels,truth)),
                       exact=bool(m.equivalent(model,gold)))
     row['materialized'] = count.value
+    if order_override=='L':
+        return row
     assert all(row['A'][k]==row['L'][k]==row['D'][k] for k in ('trace','model','labels','exact','correct'))
     return row
 

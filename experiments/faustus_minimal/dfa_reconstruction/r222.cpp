@@ -33,9 +33,15 @@ extern "C" size_t baseline_bytes() {
     return n+groups.capacity()*sizeof(Group)+masks.capacity()*sizeof(Panel)+sizeof(panel);
 }
 
-template<bool parallel, bool conserve, bool instrument=false, int observations=40, class Layout=void, bool weighted=false>
+template<bool parallel, bool conserve, bool instrument=false, int observations=40, class Layout=void, bool weighted=false, bool panel_check=false>
 static int scan222(const int *trace,Byte *out,int *stats,const int *weights=nullptr) {
     if(items.empty()) return -1;
+    static_assert(!panel_check || (conserve && !weighted && observations==36));
+    int panel_ones=0;
+    if constexpr(panel_check) {
+        stats[3]=stats[4]=0;
+        for(int i=0;i<24;i++) panel_ones+=trace[2*i+1];
+    }
     int offset[observations],total=0,mass=0;
     __m256i signs[observations];
     for(int i=0;i<observations;i++) {
@@ -59,7 +65,7 @@ static int scan222(const int *trace,Byte *out,int *stats,const int *weights=null
         }();
         const Byte* base=endpoints.data()+(j/width)*columns*width+j%width;
         __m256i d[5]={};
-        for(int i=0;i<observations;i++) {
+        auto update=[&](int i) {
             __m256i v;
             if constexpr(is_void_v<Layout>)
                 v=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(base+offset[i]));
@@ -68,6 +74,25 @@ static int scan222(const int *trace,Byte *out,int *stats,const int *weights=null
                 auto equal=_mm256_cmpeq_epi8(v,_mm256_set1_epi8(s));
                 d[s]=_mm256_sub_epi8(d[s],_mm256_and_si256(equal,signs[i]));
             }
+        };
+        if constexpr(panel_check) {
+            ++stats[3];
+            for(int i=0;i<24;i++) update(i);
+            auto unseen=_mm256_set1_epi8(24-2*panel_ones);
+            auto partial=_mm256_set1_epi8(panel_ones);
+            for(int s=0;s<4;s++) {
+                unseen=_mm256_sub_epi8(unseen,d[s]);
+                partial=_mm256_add_epi8(partial,_mm256_min_epi8(d[s],_mm256_setzero_si256()));
+            }
+            partial=_mm256_add_epi8(partial,_mm256_min_epi8(unseen,_mm256_setzero_si256()));
+            if(kept>=1024 && !_mm256_movemask_epi8(_mm256_cmpgt_epi8(
+                    _mm256_set1_epi8(cutoff),partial))) {
+                ++stats[4];
+                continue;
+            }
+            for(int i=24;i<observations;i++) update(i);
+        } else {
+            for(int i=0;i<observations;i++) update(i);
         }
         if constexpr(conserve) {
             auto sum=_mm256_add_epi8(_mm256_add_epi8(d[0],d[1]),_mm256_add_epi8(d[2],d[3]));
