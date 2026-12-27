@@ -1,0 +1,110 @@
+"""Earlier observation exits on the native acquisition path."""
+from r275 import adapter
+from r273 import excluded, five_targets
+import ctypes as ct
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+from unittest.mock import patch
+import numpy as np
+import r260
+from r273 import build, callback, clock, library, m
+
+class Finished(Exception):
+    pass
+
+
+def route(lib,key,gold,gap):
+    query = r260.query
+    scan = r260.scan
+    trace,checks = [],[]
+
+    def check(pool,loss):
+        best = int(loss.argmin())
+        first,second = map(int,np.partition(loss,1)[:2])
+        checks.append([len(trace),first,second,boundary])
+        if min(second,boundary)-first>=gap:
+            raise Finished(pool[best,1:].tobytes())
+
+    def initial(lib,obs):
+        nonlocal boundary
+        trace.extend(obs)
+        pool = scan(lib,obs)
+        boundary = int(pool[-1,0])
+        check(pool,pool[:,0])
+        return pool
+
+    def extend(lib,a,key,pool,answer):
+        loss,info = query(lib,a,key,pool,answer)
+        trace.extend(info['trace'])
+        check(pool,loss)
+        return loss,info
+
+    boundary = None
+    with patch.object(r260,'scan',initial if gap else scan), patch.object(
+            r260,'query',extend if gap else query):
+        start = clock()
+        try:
+            e,x = build(lib,None,key,gold,'direct')
+            table = bytes.fromhex(x['table'])
+            trace = e['trace']+e['extra']
+            exit_at = None
+        except Finished as done:
+            table = done.args[0]
+            exit_at = len(trace)
+        assert len(table)==11 and max(table[:10])<5 and 0<table[10]<31
+        elapsed = clock()-start
+    return dict(table=table.hex(),trace=trace,checks=checks,exit_at=exit_at,ns=elapsed)
+
+
+def main(root,path,extra):
+    root.mkdir()
+    cpu = min(os.sched_getaffinity(0))
+    os.sched_setaffinity(0,{cpu})
+    seen = excluded()
+    for name in ('r240','r242','r249/tasks','r260','r261','r262','r263','r273','r276','r277','r278','r279'):
+        with open('results/'+name+'/runs.jsonl') as src:
+            seen.update(tuple(r['gold'][0]) for r in map(json.loads,src))
+    for name in ('r265','r267','r269','r270'):
+        with open('results/'+name+'/screen.jsonl') as src:
+            seen.update(tuple(r['gold'][0]) for r in map(json.loads,src))
+    start = clock()
+    lib = library(path)
+    lib.extend240.argtypes = [ct.c_int,ct.c_void_p,callback]+[ct.c_void_p]*3
+    lib.refresh256.argtypes = lib.early259.argtypes = [ct.c_void_p]*2
+    lib.audit257.argtypes = [ct.c_void_p,ct.c_char_p]+[ct.c_void_p]*3
+    setup = clock()-start
+    start = clock()
+    native,fallbacks = adapter(extra)
+    load = clock()-start
+    with (root/'runs.jsonl').open('x') as out:
+        for seed in range(28001,28004):
+            stream = five_targets(seed,seen)
+            for i in range(512):
+                key = seed*10000+i
+                gold = next(stream)
+                gaps = [0,2,4]
+                j = (seed+i)%3
+                rec = dict(key=key,gold=gold,arms={})
+                with patch.object(r260,'ask',native):
+                    for gap in gaps[j:]+gaps[:j]:
+                        rec['arms'][gap] = route(lib,key,gold,gap)
+                ref = rec['arms'][0]
+                for x in rec['arms'].values():
+                    assert x['trace']==ref['trace'][:len(x['trace'])]
+                    if not x['exit_at']:
+                        assert x['table']==ref['table'] and x['trace']==ref['trace']
+                print(json.dumps(rec),file=out,flush=True)
+                assert time.process_time()<480
+    meta = dict(cpu=m.cpu_model_name(),affinity=cpu,python=sys.version,numpy=np.__version__,
+                setup_ns=setup,load_ns=load,cpu_s=time.process_time(),fallbacks=len(fallbacks),
+                compiler=subprocess.getoutput('g++ -dumpfullversion'),
+                revision=subprocess.getoutput('git rev-parse HEAD'))
+    (root/'meta.json').write_text(json.dumps(meta,indent=2))
+
+
+if __name__=='__main__':
+    main(Path(sys.argv[1]),sys.argv[2],sys.argv[3])
