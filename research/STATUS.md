@@ -879,3 +879,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R188](../results/r188/README.md) Likelihood voting reduces exactly to one table on 377/384 tasks. Compiling it gave 1.25× speed versus the optimized teacher (H2 UNCERTAIN).
 
 [R189](../results/r189/README.md) At 48 observations, targeting ties recovered 350/384 versus 329.64 expected under random allocation. The three-point threshold remains UNCERTAIN.
+
+[R190](../results/r190/README.md) Narrow-lead priority gained 1.62 pp over tie priority at equal query count (UNCERTAIN). Competing likelihood mass recovered 46 of 50 correctable cases in a secondary comparison.
