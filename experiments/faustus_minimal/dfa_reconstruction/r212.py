@@ -23,7 +23,7 @@ def assist(body,z):
 
 def policy(models):
     def choose(rec,pool,trace):
-        seed = rec['key']//1000-3100
+        seed = 18101+(rec['key']//1000-21201)%100
         w,v,b,c = models[seed]
         start = clock()
         first = pool[0,1:].tobytes()

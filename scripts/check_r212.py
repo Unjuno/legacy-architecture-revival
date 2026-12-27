@@ -4,8 +4,10 @@ from prefix_replay import m, valid, target_index
 from dfa_five import agreement
 
 
-def verify(task,log,pool,rec):
-    seed = task['key']//1000-3100
+def verify(task,log,pool,rec,root):
+    import json
+    import math
+    seed = 18100+(task['key']//1000)%100
     assert log['fit']==seed
     with np.load(f'results/r181/{seed}.npz') as data:
         w,v,b,c = [data[f'arr_{i}'].astype(float) for i in range(4)]
@@ -31,6 +33,14 @@ def verify(task,log,pool,rec):
         scores = [sum(values[5*i+k] for i,k in enumerate(row[:10]))+sum(
             values[50+i] for i in range(5) if row[10+i]) for row in slots]
         expected[name] = tied[np.argmax(scores)].tolist()
+    if task['key']//100000==213:
+        raw = json.loads((root/'fit.json').read_text())['counts']
+        for name in ('empirical','categorical'):
+            values = [math.log(n+1)-(0 if i<50 and name=='categorical' else math.log(16385-n))
+                      for i,n in enumerate(raw)]
+            scores = [sum(values[5*i+k] for i,k in enumerate(row[:10]))+sum(
+                values[50+i] for i in range(5) if row[10+i]) for row in slots]
+            expected[name] = tied[np.argmax(scores)].tolist()
     for name,table in expected.items():
         assert table==log[name]['model']
         t,a = table[:10],table[10]

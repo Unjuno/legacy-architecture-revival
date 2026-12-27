@@ -12,7 +12,7 @@ logs = list(map(json.loads,(root/'runs.jsonl').open()))
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
         for r in map(json.loads,p.open()) if r['target'] is None}
 seed0 = rows[0]["key"]//1000
-assert seed0 in (19001,19101,19201,19301,19401,19501,20501,20601,20701,20801,20901,21001,21101,21201)
+assert seed0 in (19001,19101,19201,19301,19401,19501,20501,20601,20701,20801,20901,21001,21101,21201,21301)
 size = 320 if seed0 in (20501,20601) else 128
 assert len(rows)==len(logs)==3*size
 for cycle in (178,179,180,183,187,188,189) + tuple(range(190,seed0//100)):
@@ -59,7 +59,7 @@ def run(block):
         r,log = rows[pos],logs[pos]
         assert key==r['key']==log['key']
         rng = random.Random(key)
-        assert r['noise']==[int(rng.random()<.05) for _ in range(40 if seed0==21201 else 56)]
+        assert r['noise']==[int(rng.random()<.05) for _ in range(40 if seed0 in (21201,21301) else 56)]
         qs = panel+random.Random(key+1000000).sample([q for q in range(511) if q not in panel],32)[:16]
         assert r['trace']==[[q,m.accepts(*r['gold'],m.WORDS[q])^z] for q,z in zip(qs,r['noise'])]
         pool = full_pool(r)
@@ -70,9 +70,9 @@ def run(block):
         loss = pool[:,0].astype(int)
         target = r['gold'][0]+[r['gold'][1]]
         rec = dict(key=key,included=bool((pool[:,1:]==target).all(1).any()))
-        if seed0==21201:
+        if seed0 in (21201,21301):
             from check_r212 import verify
-            verify(r,log,pool,rec)
+            verify(r,log,pool,rec,root)
             records.append(rec)
             continue
         asked = set(qs)

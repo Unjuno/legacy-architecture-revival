@@ -925,3 +925,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R211](../results/r211/README.md) Conditional ranks gained one versus uniform. Prioritize direct structure generation under fewer observations.
 
 [R212](../results/r212/README.md) Direct synthesis failed quality. Compare empirical slot priors with assisted tie scores.
+
+[R213](../results/r213/README.md) Neural tie gains reversed. Evaluate language-level agreement under ambiguity.
