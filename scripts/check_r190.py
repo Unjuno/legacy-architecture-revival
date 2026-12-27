@@ -12,7 +12,7 @@ logs = list(map(json.loads,(root/'runs.jsonl').open()))
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
         for r in map(json.loads,p.open()) if r['target'] is None}
 seed0 = rows[0]["key"]//1000
-assert seed0 in (19001,19101,19201,19301,19401,19501,20501,20601,20701,20801)
+assert seed0 in (19001,19101,19201,19301,19401,19501,20501,20601,20701,20801,20901)
 size = 320 if seed0 in (20501,20601) else 128
 assert len(rows)==len(logs)==3*size
 for cycle in (178,179,180,183,187,188,189) + tuple(range(190,seed0//100)):
@@ -22,6 +22,8 @@ for cycle in (178,179,180,183,187,188,189) + tuple(range(190,seed0//100)):
     if cycle in (203,204,205,206):
         for file in path.glob('*.proposals'):
             seen.update(tuple(t) for t,_,_ in map(json.loads,file.open()))
+    if cycle==208:
+        path /= "frozen"
     if cycle in (194,195):
         path /= 'uniform'
     seen.update(tuple(r['gold'][0]) for r in map(json.loads,(path/'tasks.jsonl').open()))
@@ -145,6 +147,34 @@ def run(block):
                 ranked = sorted(map(int,loss))
                 rec['gap'] = ranked[1]-ranked[0]
                 rec['mass'] = sum(19**(12+ranked[0]-v) for v in ranked[1:] if v-ranked[0]<=12)
+                if seed0==20901:
+                    fresh = full_pool(dict(trace=r['trace']+x['trace']))
+                    assert hashlib.sha256(fresh.tobytes()).hexdigest()==log['fresh']['fresh_digest']
+                    order = sorted(range(len(pool)),key=lambda i:(loss[i],*pool[i,1:]))
+                    for mode in ('order','fresh'):
+                        arm = log[mode]
+                        if mode=='order':
+                            candidate_loss = loss[order]
+                            predictions = votes[order]
+                        else:
+                            ids = [target_index[tuple(v[1:11])] for v in fresh]
+                            predictions = (fresh[:,11,None]>>end[:,ids].T)&1
+                            candidate_loss = fresh[:,0].astype(int)
+                        final = loss.copy()
+                        assert len(arm['trace'])==8
+                        for j,(word,y) in enumerate(arm['trace'],48):
+                            v = predictions[candidate_loss.argsort(kind='stable')[:16]]
+                            counts = v.sum(0).astype(int)
+                            assert word==np.where(v[0]!=v[1],np.minimum(counts,16-counts),-1).argmax()
+                            assert y==m.accepts(*r['gold'],m.WORDS[word])^r['noise'][j]
+                            candidate_loss += predictions[:,word]!=y
+                            final += votes[:,word]!=y
+                        assert arm['source_winner']==candidate_loss.argmin()
+                        assert arm['selected']==final.argmin()
+                        table = pool[final.argmin(),1:].tolist()
+                        assert table==arm['model']
+                        rec[mode] = int(m.equivalent((table[:10],table[10]),r['gold']))
+                        assert rec[mode]==int(table==target)
                 if seed0==20801:
                     assert root.name in ('fresh','frozen')
                     fresh = full_pool(dict(trace=r['trace']+x['trace']))

@@ -24,6 +24,8 @@ def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weigh
         if prior in (203,204,205,206):
             for seed in range(prior*100+1,prior*100+4):
                 seen.update(tuple(t) for t,_,_ in map(json.loads,(path/f'{seed}.proposals').open()))
+        if prior == 208:
+            path /= "frozen"
         if prior in (194,195):
             path /= 'uniform'
         seen.update(tuple(r['gold'][0]) for r in map(json.loads,(path/'tasks.jsonl').open()))
@@ -96,6 +98,9 @@ def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weigh
                         return m.accepts(*r["gold"],m.WORDS[q])^r["noise"][n-8+j]
                     except Exception:
                         return -1
+                if seed0==20901 and n==56:
+                    from r209 import branches
+                    branches(lib, trace, rec, pool, extend, callback(answer))
                 if seed0==20601 and n==56:
                     lib.extend206.argtypes = extend.argtypes
                     start = clock()

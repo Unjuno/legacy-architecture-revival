@@ -1,3 +1,5 @@
+**[R209 · Reordering](results/r209/README.md)** — Reordering captured all three refresh gains. Original 365/384, reordered 367, rebuilt 366. H06 UNCERTAIN.
+
 **[R208 · Questions versus decoder](results/r208/README.md)** — Earlier refresh changed questions on 383/384 tasks. Three gains, one reversal, H06 UNCERTAIN.
 
 **[R207 · Late refresh](results/r207/README.md)** — All 13 missing targets returned, two won. Strict updates certified 372/384 skips. H06 UNCERTAIN.

@@ -1419,3 +1419,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R207](../results/r207/README.md) Full coverage left 15 strict mismatch losses and eight ties. Test earlier challenger probes.
 
 [R208](../results/r208/README.md) Earlier refresh gained two net recoveries. Test shortlist reordering alone.
+
+[R209](../results/r209/README.md) Reordering matched all refresh gains. Retain both orderings as controls for learned question selection.

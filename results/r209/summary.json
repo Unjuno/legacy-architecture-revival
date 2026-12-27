@@ -1,0 +1,138 @@
+{
+  "decision": "UNCERTAIN",
+  "overall": {
+    "56": 365,
+    "order": 367,
+    "fresh": 366,
+    "56_order": {
+      "gains": 3,
+      "losses": 1,
+      "same_trace": 3,
+      "same_model": 369
+    },
+    "56_fresh": {
+      "gains": 3,
+      "losses": 2,
+      "same_trace": 1,
+      "same_model": 368
+    },
+    "order_fresh": {
+      "gains": 0,
+      "losses": 1,
+      "same_trace": 156,
+      "same_model": 375
+    }
+  },
+  "blocks": [
+    {
+      "seed": 20901,
+      "ci": [
+        -0.0234375,
+        0.0234375
+      ],
+      "56": 125,
+      "order": 125,
+      "fresh": 125,
+      "56_order": {
+        "gains": 1,
+        "losses": 1,
+        "same_trace": 1,
+        "same_model": 125
+      },
+      "56_fresh": {
+        "gains": 1,
+        "losses": 1,
+        "same_trace": 0,
+        "same_model": 124
+      },
+      "order_fresh": {
+        "gains": 0,
+        "losses": 0,
+        "same_trace": 49,
+        "same_model": 126
+      }
+    },
+    {
+      "seed": 20902,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "56": 124,
+      "order": 124,
+      "fresh": 123,
+      "56_order": {
+        "gains": 0,
+        "losses": 0,
+        "same_trace": 0,
+        "same_model": 125
+      },
+      "56_fresh": {
+        "gains": 0,
+        "losses": 1,
+        "same_trace": 0,
+        "same_model": 124
+      },
+      "order_fresh": {
+        "gains": 0,
+        "losses": 1,
+        "same_trace": 54,
+        "same_model": 125
+      }
+    },
+    {
+      "seed": 20903,
+      "ci": [
+        0.0,
+        0.0390625
+      ],
+      "56": 116,
+      "order": 118,
+      "fresh": 118,
+      "56_order": {
+        "gains": 2,
+        "losses": 0,
+        "same_trace": 2,
+        "same_model": 119
+      },
+      "56_fresh": {
+        "gains": 2,
+        "losses": 0,
+        "same_trace": 1,
+        "same_model": 120
+      },
+      "order_fresh": {
+        "gains": 0,
+        "losses": 0,
+        "same_trace": 53,
+        "same_model": 124
+      }
+    }
+  ],
+  "times_ns": {
+    "56": {
+      "total": 4211037514,
+      "median": 10789190.0,
+      "span": [
+        3415540,
+        30244314
+      ]
+    },
+    "order": {
+      "total": 4242601243,
+      "median": 10873470.0,
+      "span": [
+        3463164,
+        30331671
+      ]
+    },
+    "fresh": {
+      "total": 10842833132,
+      "median": 27621429.0,
+      "span": [
+        11422333,
+        62118755
+      ]
+    }
+  }
+}
