@@ -8,3 +8,4 @@ p=$(mktemp -d)
 trap 'rm -rf "$p"' EXIT
 g++ -std=c++17 -O3 -mavx2 -mpopcnt -shared -fPIC "$d/r259.cpp" "$d/r240.cpp" -o "$p/lib.so"
 python "$d/r261.py" "$out" "$p/lib.so"
+python scripts/r261_analysis.py "$out" > "$out/summary.json"
