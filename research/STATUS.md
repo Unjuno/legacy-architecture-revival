@@ -1063,3 +1063,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R282](../results/r282_retry/README.md) H3 PASS against a five-state recurrence, H2 FAIL. Test compact voting on matched evidence next.
 
 [R283](../results/r283/README.md) H2 FAIL. Check vote-time share and teacher quality jointly before optimizing further.
+
+[R284](../results/r284/README.md) identified 43 answers for independent replication. No confirmed H2 pass.

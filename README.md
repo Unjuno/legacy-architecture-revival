@@ -1,3 +1,5 @@
+**[R284](results/r284/README.md) · 43-answer candidate** — Teacher 95.40%, compiled 95.12%, mean 2.03× speedup. H2 uncertain across runs and blocks.
+
 **[R283](results/r283/README.md) · H2 FAIL against compact voting** — 753/768 teachers already use the student table. Accuracy loss 0.026 pp, speedup 0.985×.
 
 **[R282](results/r282_retry/README.md) · H3 PASS on synthetic five-state tasks** — Classical selection scored 99.62% versus 87.73% for a fitted recurrence, with 3.67× resident speed. H2 failed the teacher floor. [Invalid first cohort](results/r282/README.md).

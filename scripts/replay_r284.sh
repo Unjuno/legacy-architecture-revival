@@ -23,3 +23,5 @@ done
 for n in {40..48}; do
     python scripts/r249_analysis.py "$out/$n" --r284
 done
+python scripts/test_r284.py "$out" "$p/lib.so"
+python scripts/r284_joint.py "$out" > "$out/joint.json"
