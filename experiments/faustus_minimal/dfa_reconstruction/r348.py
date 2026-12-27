@@ -56,9 +56,7 @@ def errors(bank,trace):
     return dist
 
 
-def trial(lib,key,gold,channel,weights):
-    test = words(key,900000000)
-    truth = bytes(m.accepts(*gold,w) for w in test)
+def supply(lib,key,gold,channel):
     start = clock()
     rng = random.Random(key)
     trace = []
@@ -83,9 +81,17 @@ def trial(lib,key,gold,channel,weights):
     j = lib.acquire336(1024,bank.ctypes.data,order.ctypes.data,len(order),12,reply,sizes.ctypes.data)
     assert 0<=j<1024 and len(trace)==48
     acquired = clock()
+    return bank,j,trace,acquired-start
+
+
+def trial(lib,key,gold,channel,weights):
+    test = words(key,900000000)
+    truth = bytes(m.accepts(*gold,w) for w in test)
+    bank,j,trace,supply_ns = supply(lib,key,gold,channel)
+    acquired = clock()
     dist = errors(bank,trace)
     prep = clock()-acquired
-    row = dict(trace=trace,pool=bank.tobytes().hex(),supply=acquired-start,prep=prep)
+    row = dict(trace=trace,pool=bank.tobytes().hex(),supply=supply_ns,prep=prep)
     for a in random.Random(key+348).sample('DBCMO',5):
         tick = clock()
         k = j if a=='D' else int((dist@weights[a]).argmin())
