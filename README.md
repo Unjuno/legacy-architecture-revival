@@ -1,3 +1,5 @@
+**[R271](results/r271/README.md) · Internal probe budgets** — 64 probes cut compiler time by 64.9%. Accuracy UNCERTAIN. Keep 256 as reference.
+
 **[R270](results/r270/README.md) · Conditional fifth question** — Accuracy margin met, mean build savings 3.91%. Cost and targeting advantage UNCERTAIN.
 
 **[R269](results/r269/README.md) · Direct selection after probing** — 5.95% mean build savings, cost UNCERTAIN and a simulation-sensitive quality result. Keep compilation as reference.
