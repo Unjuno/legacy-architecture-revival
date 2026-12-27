@@ -524,3 +524,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R173](../results/r173/README.md) Full-context H3 pilot PASS vs independently learned four-state recurrence (97.75% vs 81.94%, 2.52–3.06×). No consistent speed win over its hard compilation.
 
 [R174](../results/r174/README.md) Four restarts improved recurrence from 82.12% to 88.86% (PASS), versus 82.91% for equal updates in one run and 97.78% for catalogue search.
+
+[R175](../results/r175/README.md) Transfer UNCERTAIN despite 2.67–3.13× speedup. Catalogue search recovered 767/768 languages vs 573 after recurrent hardening.
