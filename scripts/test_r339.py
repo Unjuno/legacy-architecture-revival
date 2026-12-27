@@ -1,5 +1,6 @@
 """Audit the full vote universe independently of lazy materialization."""
 from itertools import product
+import gzip
 import json
 from pathlib import Path
 import random
@@ -9,10 +10,17 @@ from scipy.special import expit
 from test_r310 import run,equivalent
 
 words = [''.join(w) for n in range(9) for w in product('ab',repeat=n)]
-batch = '--batch' in sys.argv
+delay = '--delay' in sys.argv
+batch = '--batch' in sys.argv or delay
 start = 34001 if batch else 33901
 arms = 'LSBHQD' if batch else 'RLDH'
+size = 2048 if delay else 256
+if delay:
+    start, arms = 34101, 'DQ'
 seen = set()
+if delay:
+    with open('results/r340/tasks.jsonl') as f:
+        seen.update(tuple(r['gold'][0]) for r in map(json.loads,f))
 for seed in range(32701,32704):
     with np.load(f"results/r327_retry/{seed}.npz") as archive:
         seen.update(map(tuple,archive["edges"]))
@@ -21,10 +29,11 @@ if batch:
         seen.update(tuple(r['gold'][0]) for r in map(json.loads,f))
 with open('results/r338/tasks.jsonl') as f:
     seen.update(tuple(r['gold'][0]) for r in map(json.loads,f))
-with (Path(sys.argv[1])/'tasks.jsonl').open() as f:
+root = Path(sys.argv[1])
+with (gzip.open(root/'tasks.jsonl.gz','rt') if delay else (root/'tasks.jsonl').open()) as f:
     for i,row in enumerate(map(json.loads,f)):
         key = row['key']
-        assert key==(start+i//256)*10000+i%256
+        assert key==(start+i//size)*10000+i%size
         t,b = row['gold']
         assert tuple(t) not in seen
         seen.add(tuple(t))
@@ -43,16 +52,22 @@ with (Path(sys.argv[1])/'tasks.jsonl').open() as f:
         votes = (pool[:,11]>>h)&1
         initial = pool[:,0].astype(int)
         assert (np.diff(initial)>=0).all()
-        if i%256==0:
-            with np.load(Path(sys.argv[1])/f'{33901+i//256}.npz') as model:
+        if not delay and i%size==0:
+            with np.load(Path(sys.argv[1])/f'{33901+i//size}.npz') as model:
                 w,v,bias,c = [model[f'arr_{k}'] for k in range(4)]
         prefix = row['D']['trace'][:36]
         x = np.zeros(511,np.float32)
         for q,y in prefix:
             x[q] = 1 if y else -1
-        margin = abs(expit(np.maximum(x@w+bias,0)@v+c)-.5)
+        if not delay:
+            margin = abs(expit(np.maximum(x@w+bias,0)@v+c)-.5)
         for a in arms:
             rec = row[a]
+            if delay and i%size < 64:
+                timed = row[a+'5']
+                assert len(timed['waits'])==(4 if a=='Q' else 13)
+                assert min(timed['waits'])>=5000000
+                assert all(timed[k]==rec[k] for k in ('trace','model','labels','exact','correct'))
             trace = rec['trace']
             assert trace[:36]==prefix and len(trace)==48
             order = list(range(511))
@@ -98,5 +113,5 @@ with (Path(sys.argv[1])/'tasks.jsonl').open() as f:
             labels = bytes(run(raw,w) for w in test)
             assert labels.hex()==rec['labels']
             assert rec['correct']==sum(x==y for x,y in zip(labels,truth))
-assert i==767
-print('Verified',768*len(arms),'policies and products and',768*len(arms)*128,'predictions')
+assert i+1==3*size
+print('Verified',3*size*len(arms),'policies and products and',3*size*len(arms)*128,'predictions')
