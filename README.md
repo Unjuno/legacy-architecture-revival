@@ -1,3 +1,5 @@
+**[R201 · Exact language selection](results/r201/README.md)** — Supervised tie resolution recovered 646/768 versus 640 direct and 645.92 expected under uniform ties. H06 UNCERTAIN.
+
 **[R200 · Adaptive teacher](results/r200/README.md)** — H2 FAIL on 768 fresh synthetic tasks. Compiled inference reached 1.19× teacher throughput. Across 2688 disjoint tasks compilation gained 486 correct test words while losing one exact language overall.
 
 **R75 v8 r10 pre-data gate (2026-12-26): `FAIL_DO_NOT_GENERATE; PREPARED FOR INDEPENDENT REVIEW`.** The r9→r10 template-record change corrects the placeholder-order metadata on the unchanged L020-D sentence; the old r9 gate and r10 packet are preserved. Registry errors fall from 208 to 207, but 140 semantic reviews, 140 trigger/tag reviews and 66 exact overlap adjudications remain blank. No data/model outputs were generated. R10 is a draft, not a freeze. See [attempt001](results/r75_v8r10_review_gate_20261226_attempt001/README.md), [r10 packet](research/R75_CANDIDATE_V8_R10_REVIEW_PACKET.md), and [metadata amendment](research/R75_V8_R10_METADATA_AMENDMENT_001_20261226.md).

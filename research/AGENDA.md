@@ -1403,3 +1403,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R199](../results/r199/README.md) Two-symbol execution reduced teacher latency by 14.2% but increased compiled latency by 4.2%. H2 FAIL at 1.25×.
 
 [R200](../results/r200/README.md) Dispatch UNCERTAIN, H2 FAIL at 1.19×. Cross-cycle analysis separates word accuracy from complete language recovery.
+
+[R201](../results/r201/README.md) Exact-target training repaired 16 languages and broke ten. The uniform tie expectation nearly matched learned recovery.

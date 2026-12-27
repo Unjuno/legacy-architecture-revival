@@ -6,10 +6,10 @@ from five_targets import five_targets
 import r110_family_generalization as m
 
 out = Path(sys.argv[1])
-if sys.argv[3:] not in ([], ["--r196"], ["--r197"], ["--r198"], ["--r200"]):
-    raise SystemExit("optional argument: --r196, --r197, --r198 or --r200")
+if sys.argv[3:] not in ([], ["--r196"], ["--r197"], ["--r198"], ["--r200"], ["--r201"]):
+    raise SystemExit("optional argument: --r196, --r197, --r198, --r200 or --r201")
 short = bool(sys.argv[3:])
-fast = sys.argv[3:] in (["--r197"], ["--r198"], ["--r200"])
+fast = sys.argv[3:] in (["--r197"], ["--r198"], ["--r200"], ["--r201"])
 first = int(sys.argv[3][3:])*100+1 if short else 18801
 steps = 8 if short else 16
 out.mkdir()
