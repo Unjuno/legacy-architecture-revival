@@ -1,5 +1,6 @@
 // Separate native processes for bank construction, MLP replay and deployment.
 #include "r364.cpp"
+#include <memory>
 #include <chrono>
 #include <fstream>
 #include <sstream>
