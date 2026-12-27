@@ -668,3 +668,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R245](../results/r245/README.md) wider teacher votes transferred weakly. Test compiler choice sets next.
 
 [R246](../results/r246/README.md) wider compiler missed all newly reachable targets. Test confidence-aware selection next.
+
+[R247](../results/r247/README.md) confidence weighting had mixed effects. Benchmark a strong early-stopping wide teacher next.

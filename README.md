@@ -1,3 +1,5 @@
+**[R247 · Confidence-weighted compilation](results/r247/README.md)** — 24 more correct words and four more exact recoveries. H06 UNCERTAIN.
+
 **[R246 · Compiler width](results/r246/README.md)** — 36 more words correct, zero of 34 newly reachable targets selected. H06 UNCERTAIN.
 
 **[R245 · Wider teacher votes](results/r245/README.md)** — 28 more teacher words correct, eight more after compilation. H11 UNCERTAIN.
