@@ -11,7 +11,7 @@ import numpy as np
 from r309 import draw, m, neighbors, words
 
 
-def search(starts,mode,trace):
+def search(starts,mode,trace,rounds=8,restart=None):
     q,y = np.array(trace).T
     bits = np.array([[int(m.WORDS[i][j]=='b') if j<len(m.WORDS[i]) else -1
                       for i in q] for j in range(8)])
@@ -21,7 +21,10 @@ def search(starts,mode,trace):
     models = set()
     best = 49
     path = []
-    for _ in range(8):
+    for step in range(rounds):
+        if step==8 and restart is not None:
+            parents = restart
+            expanded = [set() for _ in range(4)]
         for lane,t in enumerate(parents):
             expanded[lane].add(t)
         tables = np.vstack([neighbors(t) for t in parents])
