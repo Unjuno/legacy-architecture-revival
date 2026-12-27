@@ -1,3 +1,5 @@
+**[R337](results/r337/README.md) · Repeat queries** — On 1152 new tasks, independent repeats gained four exact recoveries over unused questions. Persistent replies lost 20. The registered margins remain uncertain.
+
 **[R336](results/r336/README.md) · Exact lazy voting** — On 768 new tasks, admitting candidates as needed reproduced every eager question and output. Mean total time fell 9.55%, with the five-percent margin still uncertain.
 
 **[R335](results/r335/README.md) · Certified late widening** — Rescoring only 93 of 1536 shortlists matched every always-wide model and cut mean total time by 27.1%. Narrow selection remained cheaper and recovered 14 fewer languages.
