@@ -1591,3 +1591,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R295](../results/r295/README.md) tie selection uncertain. Compare matched distinguishing and random queries.
 
 [R296](../results/r296/README.md) fixed tie sets cannot reach 95% on archived words. Reopen near-minima at matched query counts.
+
+[R297](../results/r297/README.md) adjacent-tier voting reached 94.34% on archived L. Compare against full catalogue at exactly 48 answers on new tasks.

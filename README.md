@@ -1,3 +1,5 @@
+**[R297](results/r297/README.md) · Adjacent loss tier** — Weighted questions recovered 239/384 learned-pool targets with 94.34% word accuracy. Learned benefit reversed in one block. All three decisions uncertain.
+
 **[R296](results/r296/README.md) · Distinguishing questions** — Four targeted answers recovered 199/384 versus 159 random on learned pools. Even test-informed selection within these ties tops out at 93.02% word accuracy.
 
 **[R295](results/r295/README.md) · Frozen ties** — Behavioral consensus raised observed word accuracy on all four pools, with no gain in exact recovery over first minimum. Registered effects uncertain.
