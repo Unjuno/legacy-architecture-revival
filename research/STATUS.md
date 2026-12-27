@@ -827,3 +827,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R162](../results/r162/README.md) Fixed 24 questions, 5% flips. Classical 353/768, eight-corruption direct 8, assisted 337. H10 UNCERTAIN. Two transition edits plus arbitrary masks can rescue at most 201 total.
 
 [R163](../results/r163/README.md) Whole-table projection recovered 43/768 versus 3 direct (UNCERTAIN at +2 pp) and 321 classical. Only 54 targets entered the projected top 16.
+
+[R164](../results/r164/README.md) Four adaptive questions recovered 552/768 versus 389 with four random (PASS). Reopening the catalogue changed no observed decisions but counterexamples exist.
