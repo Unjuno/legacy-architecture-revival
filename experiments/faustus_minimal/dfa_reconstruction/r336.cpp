@@ -1,8 +1,9 @@
 #include "r325.cpp"
 
 // Rows are sorted by initial loss. Only admitted rows allocate votes.
-extern "C" int acquire336(int n, const unsigned char* rows, int* order,
-                          int remaining, int rounds, int (*ask)(int), int* sizes) {
+template<bool repeats>
+static int acquire_lazy(int n, const unsigned char* rows, int* order,
+                          int remaining, int rounds, int (*ask)(int), int* sizes, int* used) {
     if (n<1 || n>1024 || rounds<1 || rounds>remaining || remaining>511)
         return -1;
     std::vector<unsigned char> votes;
@@ -37,18 +38,32 @@ extern "C" int acquire336(int n, const unsigned char* rows, int* order,
         int chosen = -1, gap = total+1;
         for (int j=0; j<remaining; ++j) {
             if (order[j]<0) continue;
+            if (repeats && used[order[j]]>=2) continue;
             int diff = std::abs(2*yes[order[j]]-total);
-            if (diff<gap) {
+            if (diff<gap || (repeats && diff==gap &&
+                             used[order[j]]<used[order[chosen]])) {
                 chosen = j;
                 gap = diff;
             }
         }
         int q = order[chosen];
-        order[chosen] = -1;
+        if (repeats) ++used[q];
+        else order[chosen] = -1;
         questions[step] = q;
         answers[step] = ask(q);
         for (int i=0; i<sizes[step]; ++i)
             loss[i] += votes[i*512+q]!=answers[step];
     }
     return std::min_element(loss.begin(),loss.end())-loss.begin();
+}
+
+extern "C" int acquire336(int n, const unsigned char* rows, int* order,
+                          int remaining, int rounds, int (*ask)(int), int* sizes) {
+    return acquire_lazy<false>(n,rows,order,remaining,rounds,ask,sizes,nullptr);
+}
+
+extern "C" int acquire337(int n, const unsigned char* rows, int* order,
+                          int remaining, int rounds, int (*ask)(int), int* sizes,
+                          int* used) {
+    return acquire_lazy<true>(n,rows,order,remaining,rounds,ask,sizes,used);
 }
