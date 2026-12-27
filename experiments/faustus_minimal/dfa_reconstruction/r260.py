@@ -23,7 +23,7 @@ def audit(lib, obs, reference):
     return expected[0],check
 
 
-def build(lib, key, gold, early):
+def build(lib, key, gold, early, *, shortlist=False):
     start = clock()
     rng = random.Random(key)
     noise = [int(rng.random()<.05) for _ in range(52)]
@@ -34,6 +34,8 @@ def build(lib, key, gold, early):
     qs = panel+random.Random(key+1000000).sample(other,16)
     initial = [[q,answer(q,j)] for j,q in enumerate(qs)]
     pool = scan(lib,initial)
+    if shortlist:
+        original = pool.copy()
     loss,b = query(lib,'B',key,pool,lambda q,j:answer(q,40+j))
     pool[:,0] = loss
     loss,a = query(lib,'A',key,pool,lambda q,j:answer(q,44+j))
@@ -51,16 +53,20 @@ def build(lib, key, gold, early):
     last = ask(candidates,lambda q,j:answer(q,48+j))
     obs = np.array(prefix+last,np.int32)
     asked = clock()
-    full = np.empty_like(pool)
-    assert lib.refresh256(obs.ctypes.data,full.ctypes.data)==1024
-    fallback = bool(full[-1,0]<=full[15,0])
-    if fallback:
-        # Rank probe can be any valid table. Never pass the target here.
-        final,_ = audit(lib,obs,full[0,1:].tobytes())
+    if shortlist:
+        fallback = False
+        final = order(original,middle,last)[:16]
     else:
-        full[:,0] = 0
-        full[:,0] = update(full,initial)
-        final = order(full,middle,last)[:16]
+        full = np.empty_like(pool)
+        assert lib.refresh256(obs.ctypes.data,full.ctypes.data)==1024
+        fallback = bool(full[-1,0]<=full[15,0])
+        if fallback:
+            # Rank probe can be any valid table. Never pass the target here.
+            final,_ = audit(lib,obs,full[0,1:].tobytes())
+        else:
+            full[:,0] = 0
+            full[:,0] = update(full,initial)
+            final = order(full,middle,last)[:16]
     ranked = clock()
     _,_,bank,table,_,_,_ = construct(key,final,final[:,0].astype(int),16)
     built = clock()
