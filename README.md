@@ -1,3 +1,5 @@
+**[R211 · Conditional rank voting](results/r211/README.md)** — 369/384 versus 368 uniform. The one gain also occurred without training. H06 UNCERTAIN.
+
 **[R210 · Learned question selection](results/r210/README.md)** — Learned rank weights recovered 353/384 versus 362 uniform. One gain, ten reversals. H06 UNCERTAIN.
 
 **[R209 · Reordering](results/r209/README.md)** — Reordering captured all three refresh gains. Original 365/384, reordered 367, rebuilt 366. H06 UNCERTAIN.

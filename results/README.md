@@ -596,3 +596,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R209](../results/r209/README.md) Reordering matched all refresh gains. Retain both orderings as controls for learned question selection.
 
 [R210](../results/r210/README.md) Global learned rank weights lost nine net recoveries. Test conditioning on ties.
+
+[R211](../results/r211/README.md) Conditional ranks gained one versus uniform. Prioritize direct structure generation under fewer observations.

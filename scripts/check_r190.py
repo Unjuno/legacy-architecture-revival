@@ -12,7 +12,7 @@ logs = list(map(json.loads,(root/'runs.jsonl').open()))
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
         for r in map(json.loads,p.open()) if r['target'] is None}
 seed0 = rows[0]["key"]//1000
-assert seed0 in (19001,19101,19201,19301,19401,19501,20501,20601,20701,20801,20901,21001)
+assert seed0 in (19001,19101,19201,19301,19401,19501,20501,20601,20701,20801,20901,21001,21101)
 size = 320 if seed0 in (20501,20601) else 128
 assert len(rows)==len(logs)==3*size
 for cycle in (178,179,180,183,187,188,189) + tuple(range(190,seed0//100)):
@@ -147,9 +147,12 @@ def run(block):
                 ranked = sorted(map(int,loss))
                 rec['gap'] = ranked[1]-ranked[0]
                 rec['mass'] = sum(19**(12+ranked[0]-v) for v in ranked[1:] if v-ranked[0]<=12)
-                if seed0==21001:
-                    prior = json.loads((root/'fit.json').read_text())['weights']
-                    for mode in ('order','learned','analytic'):
+                if seed0 in (21001,21101):
+                    fit = json.loads((root/'fit.json').read_text())
+                    prior = fit['weights']
+                    modes = ('order','learned','analytic') if seed0==21001 else (
+                        'learned','conditional','fallback','rule')
+                    for mode in modes:
                         arm = log[mode]
                         rank = list(range(len(pool)))
                         if mode=='order':
@@ -160,9 +163,12 @@ def run(block):
                             top = sorted(rank,key=final.__getitem__)[:16]
                             v = votes[top]
                             w = np.ones(16,np.int64)
-                            if mode=='learned':
+                            tied = final[top[0]]==final[top[1]]
+                            if mode=='conditional':
+                                w = np.array(fit['conditional'][int(tied)],np.int64)
+                            if mode=='learned' or (mode=='fallback' and not tied):
                                 w = np.array(prior,np.int64)
-                            if mode=='analytic':
+                            if mode=='analytic' or (mode=='rule' and not tied):
                                 gaps = final[top]-final.min()
                                 w = np.array([19**(12-int(g)) if g<=12 else 0 for g in gaps],np.int64)
                             score = np.minimum(w@v,w@(1-v))

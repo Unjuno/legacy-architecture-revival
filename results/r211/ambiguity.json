@@ -1,0 +1,66 @@
+{
+  "unique": {
+    "n": 340,
+    "56": 331,
+    "learned": 331,
+    "fallback": 331,
+    "rule": 331,
+    "conditional": 332,
+    "vs_56": {
+      "gains": 1,
+      "losses": 0,
+      "same_trace": 6,
+      "same_model": 334
+    },
+    "vs_learned": {
+      "gains": 2,
+      "losses": 1,
+      "same_trace": 150,
+      "same_model": 330
+    },
+    "vs_fallback": {
+      "gains": 1,
+      "losses": 0,
+      "same_trace": 157,
+      "same_model": 335
+    },
+    "vs_rule": {
+      "gains": 1,
+      "losses": 0,
+      "same_trace": 51,
+      "same_model": 335
+    }
+  },
+  "tied": {
+    "n": 44,
+    "56": 37,
+    "learned": 34,
+    "fallback": 37,
+    "rule": 37,
+    "conditional": 37,
+    "vs_56": {
+      "gains": 0,
+      "losses": 0,
+      "same_trace": 1,
+      "same_model": 40
+    },
+    "vs_learned": {
+      "gains": 3,
+      "losses": 0,
+      "same_trace": 2,
+      "same_model": 35
+    },
+    "vs_fallback": {
+      "gains": 0,
+      "losses": 0,
+      "same_trace": 11,
+      "same_model": 40
+    },
+    "vs_rule": {
+      "gains": 0,
+      "losses": 0,
+      "same_trace": 6,
+      "same_model": 40
+    }
+  }
+}

@@ -19,7 +19,7 @@ static void expand(const U *t, Row& votes) {
     for(int i=0;i<511;i++) votes[i]=(t[10]>>state[i])&1;
 }
 
-template<bool lazy,int steps=16,int initial=40,bool weighted=false,bool learned=false>
+template<bool lazy,int steps=16,int initial=40,bool weighted=false,bool learned=false,int gate=-1>
 static int run(const U *pool,Answer answer,int *trace,int *stats,U *updated=nullptr,U *used=nullptr,const int *prior=nullptr) {
     constexpr int capacity=lazy ? 256 : 1024;
     Row rows[capacity];
@@ -59,10 +59,19 @@ static int run(const U *pool,Answer answer,int *trace,int *stats,U *updated=null
             const Row& row=rows[slot[i]];
             Count weight=1;
             if constexpr(learned) weight=prior[rank++];
+            if constexpr(gate==1) {
+                weight=prior[(loss[top[0]]==loss[top[1]] ? 32 : 16)+rank++];
+            }
+            if constexpr(gate==2) {
+                if(loss[top[0]]!=loss[top[1]]) weight=prior[rank++];
+            }
             if constexpr(weighted) {
                 int excess=loss[i]-loss[top[0]];
                 if(excess>12) weight=0;
                 for(int j=excess;j<12;j++) weight*=19;
+            }
+            if constexpr(gate==3) {
+                if(loss[top[0]]==loss[top[1]]) weight=1;
             }
             total+=weight;
             for(int q=0;q<511;q++) sum[q]+=weight*row[q];
@@ -129,4 +138,13 @@ extern "C" int extend206(const U *pool,Answer answer,int *trace,int *stats,U *up
 extern "C" int extend210(const U *pool,Answer answer,int *trace,int *stats,U *updated,const int *prior) {
     for(int i=0;i<16;i++) if(prior[i]<1 || prior[i]>1153) return -4;
     return run<true,8,56,false,true>(pool,answer,trace,stats,updated,nullptr,prior);
+}
+
+extern "C" int extend211(const U *pool,Answer answer,int *trace,int *stats,U *updated,const int *prior,int mode) {
+    if(mode==3) return run<true,8,56,true,false,3>(pool,answer,trace,stats,updated);
+    for(int i=0;i<48;i++) if(prior[i]<1 || prior[i]>1153) return -4;
+    if(mode==0) return extend210(pool,answer,trace,stats,updated,prior);
+    if(mode==1) return run<true,8,56,false,false,1>(pool,answer,trace,stats,updated,nullptr,prior);
+    if(mode==2) return run<true,8,56,false,false,2>(pool,answer,trace,stats,updated,nullptr,prior);
+    return -5;
 }

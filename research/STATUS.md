@@ -921,3 +921,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R209](../results/r209/README.md) Reordering matched all refresh gains. Retain both orderings as controls for learned question selection.
 
 [R210](../results/r210/README.md) Global learned rank weights lost nine net recoveries. Test conditioning on ties.
+
+[R211](../results/r211/README.md) Conditional ranks gained one versus uniform. Prioritize direct structure generation under fewer observations.

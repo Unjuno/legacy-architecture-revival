@@ -1,0 +1,209 @@
+{
+  "decision": "UNCERTAIN",
+  "overall": {
+    "56": 368,
+    "learned": 365,
+    "fallback": 368,
+    "rule": 368,
+    "conditional": 369,
+    "vs_56": {
+      "gains": 1,
+      "losses": 0,
+      "same_trace": 7,
+      "same_model": 374
+    },
+    "vs_learned": {
+      "gains": 5,
+      "losses": 1,
+      "same_trace": 152,
+      "same_model": 365
+    },
+    "vs_fallback": {
+      "gains": 1,
+      "losses": 0,
+      "same_trace": 168,
+      "same_model": 375
+    },
+    "vs_rule": {
+      "gains": 1,
+      "losses": 0,
+      "same_trace": 57,
+      "same_model": 375
+    }
+  },
+  "blocks": [
+    {
+      "seed": 21101,
+      "ci": {
+        "56": [
+          0.0,
+          0.0
+        ],
+        "learned": [
+          -0.0234375,
+          0.0234375
+        ]
+      },
+      "56": 120,
+      "learned": 120,
+      "fallback": 120,
+      "rule": 120,
+      "conditional": 120,
+      "vs_56": {
+        "gains": 0,
+        "losses": 0,
+        "same_trace": 3,
+        "same_model": 124
+      },
+      "vs_learned": {
+        "gains": 1,
+        "losses": 1,
+        "same_trace": 50,
+        "same_model": 119
+      },
+      "vs_fallback": {
+        "gains": 0,
+        "losses": 0,
+        "same_trace": 55,
+        "same_model": 124
+      },
+      "vs_rule": {
+        "gains": 0,
+        "losses": 0,
+        "same_trace": 17,
+        "same_model": 124
+      }
+    },
+    {
+      "seed": 21102,
+      "ci": {
+        "56": [
+          0.0,
+          0.03125
+        ],
+        "learned": [
+          0.0,
+          0.0
+        ]
+      },
+      "56": 126,
+      "learned": 127,
+      "fallback": 127,
+      "rule": 127,
+      "conditional": 127,
+      "vs_56": {
+        "gains": 1,
+        "losses": 0,
+        "same_trace": 1,
+        "same_model": 126
+      },
+      "vs_learned": {
+        "gains": 0,
+        "losses": 0,
+        "same_trace": 58,
+        "same_model": 127
+      },
+      "vs_fallback": {
+        "gains": 0,
+        "losses": 0,
+        "same_trace": 64,
+        "same_model": 127
+      },
+      "vs_rule": {
+        "gains": 0,
+        "losses": 0,
+        "same_trace": 22,
+        "same_model": 127
+      }
+    },
+    {
+      "seed": 21103,
+      "ci": {
+        "56": [
+          0.0,
+          0.0
+        ],
+        "learned": [
+          0.0,
+          0.0703125
+        ]
+      },
+      "56": 122,
+      "learned": 118,
+      "fallback": 121,
+      "rule": 121,
+      "conditional": 122,
+      "vs_56": {
+        "gains": 0,
+        "losses": 0,
+        "same_trace": 3,
+        "same_model": 124
+      },
+      "vs_learned": {
+        "gains": 4,
+        "losses": 0,
+        "same_trace": 44,
+        "same_model": 119
+      },
+      "vs_fallback": {
+        "gains": 1,
+        "losses": 0,
+        "same_trace": 49,
+        "same_model": 124
+      },
+      "vs_rule": {
+        "gains": 1,
+        "losses": 0,
+        "same_trace": 18,
+        "same_model": 124
+      }
+    }
+  ],
+  "times_ns": {
+    "56": {
+      "total": 4254234335,
+      "median": 10538517.5,
+      "span": [
+        3607636,
+        48051642
+      ],
+      "last": 68391490
+    },
+    "learned": {
+      "total": 4297052456,
+      "median": 10645421.0,
+      "span": [
+        3585429,
+        46398239
+      ],
+      "last": 111209611
+    },
+    "fallback": {
+      "total": 4282401449,
+      "median": 10676438.0,
+      "span": [
+        3571034,
+        46392238
+      ],
+      "last": 96558604
+    },
+    "rule": {
+      "total": 4308208173,
+      "median": 10637868.0,
+      "span": [
+        3591452,
+        46410523
+      ],
+      "last": 122365328
+    },
+    "conditional": {
+      "total": 4283680665,
+      "median": 10585703.0,
+      "span": [
+        3578003,
+        46411383
+      ],
+      "last": 97837820
+    }
+  }
+}
