@@ -13,7 +13,7 @@ from r328 import refit, source, encode, forward, words, m
 clock = time.perf_counter_ns
 
 
-def score(t,qs,y):
+def endpoints(t,qs,y):
     # State 5 absorbs paths requiring an unspecified transition.
     table = np.full((len(t),12),5,np.uint8)
     table[:,:t.shape[1]] = t
@@ -21,12 +21,17 @@ def score(t,qs,y):
     h = np.zeros((len(t),len(y)),np.uint8)
     for bits in qs:
         h = np.where(bits<0,h,table[idx,2*h+bits])
+    return h
+
+
+def score(t,qs,y):
+    h = endpoints(t,qs,y)
     balance = (h[:,:,None]==np.arange(5)).transpose(0,2,1)@(2*y-1)
     loss = ((h<5)@y)-np.maximum(balance,0).sum(1)
     return loss,(balance>0)@(1<<np.arange(5))
 
 
-def beam(key,trace,heads,arm):
+def beam(key,trace,heads,arm,partial=score):
     learned = arm in 'LH'
     rng = np.random.default_rng(key+329000000)
     q,y = np.array(trace).T
@@ -52,7 +57,7 @@ def beam(key,trace,heads,arm):
         candidates = np.column_stack((t[parent],v)).astype(np.uint8)
         counts.append(len(v))
         if arm in 'CH' or j==9:
-            loss,mask = score(candidates,bits,y)
+            loss,mask = (score if j==9 else partial)(candidates,bits,y)
             order = np.lexsort((rank,loss))[:32]
         else:
             order = np.argsort(rank,kind='stable')[:32]
@@ -65,14 +70,15 @@ def beam(key,trace,heads,arm):
     return bytes(t[0])+bytes([mask[order[0]]]),history,counts
 
 
-def task(r,heads):
+def task(r,heads,policies):
     key = r['key']
     test = words(key,900000000)
     truth = bytes(m.accepts(*r['gold'],w) for w in test)
     row = dict(key=key)
-    for a in random.Random(key).sample('RLCH',4):
+    for a in random.Random(key).sample(list(policies),4):
+        arm,partial = policies[a]
         start = clock()
-        raw,hist,counts = beam(key,r['trace'],heads if a in 'LH' else None,a)
+        raw,hist,counts = beam(key,r['trace'],heads if arm in 'LH' else None,arm,partial)
         assert len(raw)==11 and max(raw[:10])<5 and raw[-1]<32
         model = raw[:10],raw[-1]
         built = clock()
@@ -85,7 +91,9 @@ def task(r,heads):
     return row
 
 
-def main(root):
+def main(root,offset=0,policies=None):
+    if policies is None:
+        policies = {a:(a,score) for a in 'RLCH'}
     root.mkdir()
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0,{cpu})
@@ -93,12 +101,12 @@ def main(root):
                 sklearn=sklearn.__version__,revision=subprocess.getoutput('git rev-parse HEAD'),fits=[])
     with (source/'tasks.jsonl').open() as f,(root/'tasks.jsonl').open('x') as dst:
         for i,r in enumerate(map(json.loads,f)):
-            if i%448>=128:
+            if not offset<=i%448<offset+128:
                 continue
-            if i%448==0:
+            if i%448==offset:
                 heads,records = refit(32701+i//448)
                 meta['fits'].append(records)
-            print(json.dumps(task(r,heads)),file=dst,flush=True)
+            print(json.dumps(task(r,heads,policies)),file=dst,flush=True)
             assert time.process_time()<300
     meta['cpu_s'] = time.process_time()
     (root/'meta.json').write_text(json.dumps(meta,indent=2))
