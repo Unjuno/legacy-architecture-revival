@@ -506,3 +506,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R164](../results/r164/README.md) Four adaptive questions recovered 552/768 versus 389 with four random (PASS). Reopening the catalogue changed no observed decisions but counterexamples exist.
 
 [R165b](../results/r165b/README.md) Refresh recovered 559/768 vs 553 fixed (FAIL at +5 pp). Initial R165 invalid and archived separately.
+
+[R166](../results/r166/README.md) With refresh, earlier adaptation recovered 680/768 versus 558 (PASS). Freezing sixteen after twelve answers caps expected recovery at 51.64% even with eligibility known.
