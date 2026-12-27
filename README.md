@@ -1,3 +1,5 @@
+**[R280](results/r280/README.md) · Earlier observation exits** — Saved 3.00 questions and 15.4% of build time. Accuracy gate uncertain.
+
 **[R279](results/r279/README.md) · Functional supervision** — Gained 0.322 pp over coordinate training with identical features. Missed the +0.1 pp target versus compiled voting.
 
 **[R278](results/r278/README.md) · All-candidate selection** — Both ridge selectors lost to compiled voting. Relaxing the tie constraint with a penalty improved 2 tasks and hurt 31.
