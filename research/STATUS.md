@@ -1081,3 +1081,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R291](../results/r291/README.md) H06 uncertain, H08 recovery and H09 failed. Test joint decoding against empirical proposals.
 
 [R292](../results/r292/README.md) H10 failed, H06 uncertain. Prioritize prefix-compatible transition proposals.
+
+[R293](../results/r293/README.md) H02 and coverage H06 passed, H10 uncertain. Test shared unresolved suffix conflicts.

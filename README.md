@@ -1,3 +1,5 @@
+**[R293](results/r293/README.md) · Partial consistency** — Empirical recovery increased from 2 to 107/384, learned beam 130, catalogue 180. Incremental learned benefit uncertain.
+
 **[R292](results/r292/README.md) · Proposal coverage** — Learned transitions contained 5/384 targets. Joint mask scoring recovered one versus 160 for catalogue consensus.
 
 **[R291](results/r291/README.md) · Matched passive synthesis** — 146/384 exact for consensus, 145 assisted, zero direct. Direct local construction was cheaper but failed quality and amortized cost gates.
