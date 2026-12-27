@@ -1,3 +1,5 @@
+**[R343](results/r343/README.md) · Independent replication** — On 3072 fresh tasks T lost 17 exact recoveries versus sequential D. The 2.30× simulated-delay speedup replicated, the one-point quality margin remains uncertain. Standalone C execution peaked at 620–624 KiB.
+
 **[R342](results/r342/README.md) · Final adaptive probe** — On 1536 fresh tasks T recovered 1355 languages versus 1348 sequentially. With 5 ms simulated waits T ran 2.26× faster on 96 pairs. The tie-only rule itself showed no clear benefit.
 
 **[R341](results/r341/README.md) · Measured delayed oracle** — On 6144 new tasks, four-question groups lost 1.335 exact points versus sequential decisions. With simulated 5 ms round waits on 192 pairs they ran 2.65× faster. The one-point quality margin remains uncertain.
