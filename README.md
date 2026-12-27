@@ -1,3 +1,5 @@
+**[R364](results/r364/README.md) · Panel pruning** — All 384 ordered banks matched. Skipping 21.85% of suffix blocks yielded 1.12× retrieval and 1.07× charged speed in one session. Both intervals include parity.
+
 **[R363](results/r363/README.md) · Balanced routing replication** — On 384 new tasks across all six execution orders, reusing the rule saved 15 ms in aggregate but the 99% interval included slowdown. Prioritize retrieval over dispatch tuning.
 
 **[R362](results/r362/README.md) · Prefix dispatch** — Routing preserved all 768 decisions but cost 6.542 s including fitting vs 6.415 s for fixed deferral. Savings with reuse remain uncertain.
