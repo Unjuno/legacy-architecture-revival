@@ -19,3 +19,4 @@ for run in 0 1; do
 done
 python scripts/r249_analysis.py "$out" --r344
 python scripts/r344_cost.py "$out" > "$out/cost.json"
+python scripts/r344_sensitivity.py "$out" > "$out/sensitivity.json"

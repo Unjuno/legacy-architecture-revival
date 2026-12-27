@@ -1,3 +1,5 @@
+**[R344](results/r344/README.md) · H2 FAIL on noisy observations** — Optimized voting already reduced to one table on 710/768 tasks. Compilation lost 0.055 word points and achieved 1.154× resident speed. No reliable teacher gain over direct selection.
+
 **[R343](results/r343/README.md) · Independent replication** — On 3072 fresh tasks T lost 17 exact recoveries versus sequential D. The 2.30× simulated-delay speedup replicated, the one-point quality margin remains uncertain. Standalone C execution peaked at 620–624 KiB.
 
 **[R342](results/r342/README.md) · Final adaptive probe** — On 1536 fresh tasks T recovered 1355 languages versus 1348 sequentially. With 5 ms simulated waits T ran 2.26× faster on 96 pairs. The tie-only rule itself showed no clear benefit.
