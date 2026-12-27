@@ -1483,3 +1483,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R239](../results/r239/README.md) H06 UNCERTAIN. Validate likelihood-weighted acquisition against active selection on new tasks.
 
 [R240](../results/r240/README.md) H06 UNCERTAIN. Prefer active questioning and test allocation to confident errors.
+
+[R241](../results/r241/README.md) retained tied leaders after matched allocation replay. Test long-probe disagreement next.

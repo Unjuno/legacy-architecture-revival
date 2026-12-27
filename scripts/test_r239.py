@@ -11,6 +11,15 @@ from r239 import base, library, m, scan
 lib = library(sys.argv[2])
 rows = list(map(json.loads,(Path(sys.argv[1])/'runs.jsonl').open()))
 native = sys.argv[3:]==['--r240']
+allocation = sys.argv[3:]==['--r241']
+if allocation:
+    native = True
+    original = map(json.loads,open('results/r240/runs.jsonl'))
+    merged = []
+    for source,new in zip(original,rows,strict=True):
+        assert source['key']==new['key']
+        merged.append(dict(source,A=new['A']))
+    rows = merged
 assert len(rows)==768
 if native:
     from r240 import excluded, panel, other
@@ -58,7 +67,7 @@ for r,t,ref in zip(rows,tasks,logs,strict=True):
 
     truth = outputs(target)[256:]
     short = {}
-    for a in (('BRAWX' if r['gate'] else 'B') if native else 'BRAW'):
+    for a in 'BA' if allocation else (('BRAWX' if r['gate'] else 'B') if native else 'BRAW'):
         log = r[a]
         initial = native and a=='B'
         current = pool[:,0].astype(int) if initial else loss.copy()

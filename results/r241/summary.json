@@ -1,0 +1,106 @@
+{
+  "blocks": [
+    {
+      "seed": 24001,
+      "n": 61,
+      "learned": {
+        "delta": 0.00128173828125,
+        "ci": [
+          -0.001708984375,
+          0.004150390625
+        ]
+      },
+      "simple": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "seed": 24002,
+      "n": 65,
+      "learned": {
+        "delta": -0.00238037109375,
+        "ci": [
+          -0.007020568847656249,
+          0.00238037109375
+        ]
+      },
+      "simple": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "seed": 24003,
+      "n": 68,
+      "learned": {
+        "delta": -0.00079345703125,
+        "ci": [
+          -0.00482177734375,
+          0.0032958984375
+        ]
+      },
+      "simple": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uniform_expected_gain": 265.4140625,
+  "decision": "UNCERTAIN",
+  "majority": {
+    "wrong": 70,
+    "better": 51,
+    "worse": 11,
+    "gain": 425
+  },
+  "tie": {
+    "accuracy": 0.968017578125,
+    "exact": 606,
+    "diverted": 0,
+    "added": 0,
+    "removed": 0,
+    "better": 0,
+    "worse": 0,
+    "extension_ns": 31187988
+  },
+  "learned": {
+    "accuracy": 0.9673868815104166,
+    "exact": 598,
+    "diverted": 57,
+    "added": 90,
+    "removed": 121,
+    "better": 23,
+    "worse": 27,
+    "extension_ns": 34309125
+  },
+  "simple": {
+    "accuracy": 0.968017578125,
+    "exact": 606,
+    "diverted": 0,
+    "added": 0,
+    "removed": 0,
+    "better": 0,
+    "worse": 0,
+    "extension_ns": 31187988
+  },
+  "oracle": {
+    "accuracy": 0.97998046875,
+    "exact": 622,
+    "diverted": 95,
+    "added": 500,
+    "removed": -88,
+    "better": 77,
+    "worse": 0,
+    "extension_ns": 34397009
+  }
+}

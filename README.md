@@ -1,3 +1,5 @@
+**[R241 · Fixed question budget](results/r241/README.md)** — Learned allocation lost 31 correct words versus tied leaders. H06 UNCERTAIN.
+
 **[R240 · Native likelihood questions](results/r240/README.md)** — Weighted versus active +0.387 pp on 194 unresolved tasks. H06 UNCERTAIN.
 
 **[R239 · Targeted acquisition](results/r239/README.md)** — Four active questions improved unresolved accuracy by 3.30 pp over random. H06 UNCERTAIN at the one-point threshold.
