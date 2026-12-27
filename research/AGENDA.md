@@ -1429,3 +1429,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R212](../results/r212/README.md) Direct synthesis failed quality. Compare empirical slot priors with assisted tie scores.
 
 [R213](../results/r213/README.md) Neural tie gains reversed. Evaluate language-level agreement under ambiguity.
+
+[R214](../results/r214/README.md) Symmetric agreement cannot break two-way ties. Compare one distinguishing label with one random label.

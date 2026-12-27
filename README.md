@@ -1,3 +1,5 @@
+**[R214 · Functional consensus](results/r214/README.md)** — Long-word accuracy +0.38 pp, exact recovery −1.04 pp. Symmetric agreement cannot separate two candidates. H06 UNCERTAIN.
+
 **[R213 · Marginal counts](results/r213/README.md)** — Consensus 157/384, empirical 154, assisted 143. R212 neural gains reversed. H06 UNCERTAIN.
 
 **[R212 · Direct versus assisted synthesis](results/r212/README.md)** — Forty answers. Direct 0/384 exact, catalogue 144, consensus 152, zero input 155, assisted 160. Replacement FAIL, assistance UNCERTAIN.

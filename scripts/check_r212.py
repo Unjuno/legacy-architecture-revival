@@ -41,6 +41,19 @@ def verify(task,log,pool,rec,root):
             scores = [sum(values[5*i+k] for i,k in enumerate(row[:10]))+sum(
                 values[50+i] for i in range(5) if row[10+i]) for row in slots]
             expected[name] = tied[np.argmax(scores)].tolist()
+    if task['key']//100000==214:
+        import random
+        rng = random.Random(task['key']+7000000)
+        for name,length in [('short',8),('long',68)]:
+            words = range(256) if length==8 else [rng.getrandbits(68) for _ in range(256)]
+            states = np.zeros((len(tied),256),np.int32)
+            for j in reversed(range(length)):
+                bits = np.array([(word>>j)&1 for word in words])
+                states = tied[np.arange(len(tied))[:,None],states*2+bits]
+            votes = ((tied[:,10,None]>>states)&1)*2-1
+            scores = (votes@votes.sum(0)+256*len(tied))//2
+            assert scores.tolist()==log[name]['scores']
+            expected[name] = tied[np.argmax(scores)].tolist()
     for name,table in expected.items():
         assert table==log[name]['model']
         t,a = table[:10],table[10]
