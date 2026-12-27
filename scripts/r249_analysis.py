@@ -8,11 +8,20 @@ sys.path.insert(0,'experiments/faustus_minimal/dfa_reconstruction')
 from r249_deploy import arms, order
 
 root = Path(sys.argv[1])
+stopped = sys.argv[2:]==['--r264']
+seeds = range(26301,26304) if stopped else range(24901,24904)
 paired = sys.argv[2:]==['--r250']
 if paired:
     arms += 'w'
 build_keys = ('shared_ns','J_ns','c_ns','j_ns','w_ns') if paired else (
     'shared_ns','wide_ns','compile_ns','narrow_pack_ns')
+
+
+comparisons = [('wide',0,'J'),('narrow',2,'j')]
+if stopped:
+    arms = 'gjdc'
+    build_keys = ('build_ns',)
+    comparisons = [('narrow',0,'j')]
 
 
 def read(name):
@@ -21,7 +30,7 @@ def read(name):
 
 
 rows = read('inputs.jsonl')
-assert [r['key'] for r in rows]==[s*1000+i for s in range(24901,24904) for i in range(256)]
+assert [r['key'] for r in rows]==[s*1000+i for s in seeds for i in range(256)]
 timings = []
 for run in range(2):
     data = []
@@ -35,7 +44,7 @@ for run in range(2):
 timings = np.array(timings)
 times = timings.mean(0)
 accuracy = {}
-for k in ('Jjdcw' if paired else 'Jjdc'):
+for k in ('Jjdcw' if paired else 'jdc' if stopped else 'Jjdc'):
     accuracy[k] = np.array([sum(x==y for x,y in zip(bytes.fromhex(r['truth']),
                          bytes.fromhex(r['labels'][k]),strict=True))/64 for r in rows])
 assert all(len(r['truth'])==128 for r in rows)
@@ -43,13 +52,13 @@ report = dict(accuracy={k:v.mean() for k,v in accuracy.items()},
               mean_us=dict(zip(arms,times.mean(0)/1000)),
               exact={k:sum(r[k] for r in rows) for k in ('direct_exact','compiled_exact')},
               build_ms={k:np.mean([r[k] for r in rows])/1e6 for k in build_keys})
-for name,first,label in [('wide',0,'J'),('narrow',2,'j')]:
+for name,first,label in comparisons:
     student = 'w' if paired and name=='narrow' else 'c'
     pos = arms.index(student)
     blocks = []
     sizes = [len(bytes.fromhex(r['model'][label])) for r in rows]
     assert min(sizes)>=13 and all(len(r['model'][student])==22 for r in rows)
-    for i,seed in enumerate(range(24901,24904)):
+    for i,seed in enumerate(seeds):
         s = slice(256*i,256*i+256)
         peaks = sum([json.loads((root/f'{seed}.{run}.peak').read_text()) for run in range(2)],[])
         mem = {}
@@ -88,6 +97,14 @@ for name,first,label in [('wide',0,'J'),('narrow',2,'j')]:
     report[name] = dict(H2=decision,blocks=blocks,speed=speed(times),
                         runs=[speed(t) for t in timings],mean_bytes=np.mean(sizes),
                         majority=sizes.count(13))
+    if stopped:
+        for group,mask in [('collapsed',np.array(sizes)==13),('voting',np.array(sizes)>13)]:
+            means = times[mask].mean(0)
+            report[group] = dict(tasks=int(mask.sum()),mean_us=dict(zip(arms,means/1000)),
+                                 accuracy={k:v[mask].mean() for k,v in accuracy.items()},
+                                 speed=means[pair].min()/means[pos])
+        report['batches_per_second'] = {k:1e6/v for k,v in report['mean_us'].items()}
+        report['changed_students'] = sum(r['model']['c']!=r['model']['d'] for r in rows)
     print(name,decision,speed(times))
 with (root/'summary.json').open('x') as f:
     json.dump(report,f,indent=2)

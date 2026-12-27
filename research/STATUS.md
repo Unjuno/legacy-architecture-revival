@@ -1025,3 +1025,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R262](../results/r262/README.md) passed output and cost gates. Next isolate final query acquisition.
 
 [R263](../results/r263/README.md) passed stopping and cost checks. Next test serving against a paired lightweight teacher.
+
+[R264](../results/r264/README.md) failed overall serving speed. Test the voting-only stratum independently with screening costs.

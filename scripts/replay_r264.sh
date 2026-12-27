@@ -17,3 +17,4 @@ python scripts/test_r248.py "$p/bench.so"
 for run in 0 1; do
     python "$d/r264.py" "$out" "$p/bench.so" "$p/peak" "$run"
 done
+python scripts/r249_analysis.py "$out" --r264

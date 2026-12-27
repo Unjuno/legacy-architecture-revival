@@ -1,3 +1,5 @@
+**[R264](results/r264/README.md) · Serving after stopping** — H2 FAIL at 1.18× against a capped teacher. 711 of 768 banks already use one table.
+
 **[R263](results/r263/README.md) · Certified question stopping** — 1,321 probes saved, identical tables on 768 fresh tasks and 14.4% lower shared-setup construction time.
 
 **[R262](results/r262/README.md) · Certified selective search** — Identical compiled tables on 768 fresh tasks, 45.1% lower construction time with shared setup.
