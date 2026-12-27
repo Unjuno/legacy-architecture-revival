@@ -765,3 +765,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R124](../results/r124/README.md) found mixed effects of learned tie breaking (+1, +11, −4 recoveries per 256) after balancing eight candidates. Both registered contrasts remain UNCERTAIN. Next isolate the shared cost of selecting low-loss candidates while preserving exact question traces.
 
 [R125](../results/R125.md) preserved 768 noisy acquisition traces with 4.49–4.85x median paired speedups. Next apply the same packed backend to the 128-candidate teacher before judging the value of smaller committees.
+
+[R126–127](../results/R126-R127.md) found 3.48–3.94× median paired acquisition speed for eight versus 128 after changing enumeration. Accuracy within one point remains UNCERTAIN. Next compare intermediate committee sizes on fresh targets with identical extraction and isolated memory accounting.
