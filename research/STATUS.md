@@ -1009,3 +1009,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R253](../results/r253/README.md) wider reranking lost one recovery. Test broader question selection next.
 
 [R254](../results/r254/README.md) question width interacted with reranking. Test long-word utility next.
+
+[R255](../results/r255/README.md) keep balancing. Test full catalogue refresh with existing answers.

@@ -1,3 +1,5 @@
+**[R255 · Predictive questions](results/r255/README.md)** — Long probes lost 0.222 pp and increased acquisition cost. H06 UNCERTAIN.
+
 **[R254 · Question pool width](results/r254/README.md)** — Wider questions gained 0.509 pp with broad reranking and lost 0.317 pp with narrow reranking. H06 UNCERTAIN.
 
 **[R253 · Reranking after questions](results/r253/README.md)** — Eight new targets reached the shortlist, none selected. H06 UNCERTAIN.

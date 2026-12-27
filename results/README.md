@@ -684,3 +684,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R253](../results/r253/README.md) wider reranking lost one recovery. Test broader question selection next.
 
 [R254](../results/r254/README.md) question width interacted with reranking. Test long-word utility next.
+
+[R255](../results/r255/README.md) keep balancing. Test full catalogue refresh with existing answers.
