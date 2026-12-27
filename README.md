@@ -1,3 +1,5 @@
+**[R322](results/r322/README.md) · Shared reply budget** — Certified stops funded all 366 ties. Targeted replies recovered 67 more languages on 3072 fresh tasks while using 3434 fewer answers. The 5% time target failed.
+
 **[R321](results/r321/README.md) · Fixed reply budget** — Reserving reply 48 for ties recovered 955 languages versus 956 standard. Adding a reply on 132 ties recovered 976. Both local margins remain uncertain.
 
 **[R320](results/r320/README.md) · One targeted reply** — Asking only on 132 ties raised exact recovery from 942 to 971 of 1152 fresh tasks versus 945 with a random question. Both registered margins remain uncertain.
