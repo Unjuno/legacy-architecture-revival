@@ -12,14 +12,14 @@ logs = list(map(json.loads,(root/'runs.jsonl').open()))
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
         for r in map(json.loads,p.open()) if r['target'] is None}
 seed0 = rows[0]["key"]//1000
-assert seed0 in (19001,19101,19201,19301,19401,19501,20501)
-size = 320 if seed0==20501 else 128
+assert seed0 in (19001,19101,19201,19301,19401,19501,20501,20601)
+size = 320 if seed0 in (20501,20601) else 128
 assert len(rows)==len(logs)==3*size
 for cycle in (178,179,180,183,187,188,189) + tuple(range(190,seed0//100)):
     path = Path(f'results/r{cycle}')
     if cycle == 199:
         continue
-    if cycle in (203,204):
+    if cycle in (203,204,205):
         for file in path.glob('*.proposals'):
             seen.update(tuple(t) for t,_,_ in map(json.loads,file.open()))
     if cycle in (194,195):
@@ -28,7 +28,7 @@ for cycle in (178,179,180,183,187,188,189) + tuple(range(190,seed0//100)):
 with np.load('results/r181/train.npz') as train:
     seen.update(map(tuple,train['y'][:,:50].reshape(-1,10,5).argmax(2)))
 panel = json.load(open('results/r152/panels.json'))['panel']
-if seed0==20501:
+if seed0 in (20501,20601):
     from five_targets import five_targets
     proposed = seen.copy()
     for b in range(3):
@@ -89,13 +89,21 @@ def run(block):
                 asked.add(word)
                 assert y==m.accepts(*r['gold'],m.WORDS[word])^r['noise'][j]
                 loss += votes[:,word]!=y
+                if seed0==20601 and j==50:
+                    short = log['51']
+                    assert short['trace']==x['trace'][:3]
+                    winner = int(loss.argmin())
+                    table = pool[winner,1:].tolist()
+                    assert winner==short['selected'] and table==short['model']
+                    rec['51'] = int(m.equivalent((table[:10],table[10]),r['gold']))
+                    assert rec['51']==int(table==target)
             k = int(loss.argmin())
             assert k==x['selected'] and pool[k,1:].tolist()==x['model']
             u = pool[k,1:].tolist()
             exact = m.equivalent((u[:10],u[10]),r['gold'])
             assert exact==(u==target)
             rec[str(n)] = int(exact)
-            if seed0==20501:
+            if seed0 in (20501,20601):
                 tied = np.flatnonzero(loss==loss.min())[:16]
                 assert pool[tied,1:].tolist()==x['tied']
                 rec[f'exact{n}'] = [int(m.equivalent((v[:10],v[10]),r['gold'])) for v in x['tied']]

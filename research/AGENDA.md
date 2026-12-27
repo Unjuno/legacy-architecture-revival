@@ -1413,3 +1413,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R204](../results/r204/README.md) Bank calibration matched labeled accuracy on three fixed panels. H06 UNCERTAIN under panel variation.
 
 [R205](../results/r205/README.md) At equal response count targeted probes gained 9.71 pp over calibration. H06 PASS for the registered contrast.
+
+[R206](../results/r206/README.md) Targeting matched full extension on this sample. H06 UNCERTAIN against equal coverage. Investigate candidate exclusion.

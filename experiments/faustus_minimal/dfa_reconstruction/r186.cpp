@@ -119,3 +119,7 @@ extern "C" int extend195(const U *pool,Answer answer,int *trace,int *stats,U *up
 extern "C" int select196(int lazy,const U *pool,Answer answer,int *trace,int *stats) {
     return lazy ? run<true,8>(pool,answer,trace,stats) : run<false,8>(pool,answer,trace,stats);
 }
+
+extern "C" int extend206(const U *pool,Answer answer,int *trace,int *stats,U *updated) {
+    return run<true,3,48>(pool,answer,trace,stats,updated);
+}

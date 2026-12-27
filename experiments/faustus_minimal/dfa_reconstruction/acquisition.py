@@ -21,7 +21,7 @@ def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weigh
     seen.update(tuple(r['gold'][0]) for r in map(json.loads,open('results/r188/tasks.jsonl')))
     for prior in extra_exclusions:
         path = Path(f'results/r{prior}')
-        if prior in (203,204):
+        if prior in (203,204,205):
             for seed in range(prior*100+1,prior*100+4):
                 seen.update(tuple(t) for t,_,_ in map(json.loads,(path/f'{seed}.proposals').open()))
         if prior in (194,195):
@@ -32,10 +32,10 @@ def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weigh
     with (out/'tasks.jsonl').open('x') as fh:
         for seed in range(seed0,seed0+3):
             targets = five_targets(seed, seen)
-            if seed0 == 20501:
+            if seed0 in (20501,20601):
                 from r203 import reversed_sample
                 targets = reversed_sample(targets, seed, out, include_panel=True)
-            for i in range(320 if seed0==20501 else 128):
+            for i in range(320 if seed0 in (20501,20601) else 128):
                 gold = next(targets)
                 key = seed*1000+i
                 rng = random.Random(key)
@@ -95,6 +95,19 @@ def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weigh
                         return m.accepts(*r["gold"],m.WORDS[q])^r["noise"][n-8+j]
                     except Exception:
                         return -1
+                if seed0==20601 and n==56:
+                    lib.extend206.argtypes = extend.argtypes
+                    start = clock()
+                    prefix = np.empty((3,2),np.int32)
+                    work = np.empty(3,np.int32)
+                    partial = np.empty(1024,np.uint8)
+                    k = lib.extend206(pool.ctypes.data,callback(answer),prefix.ctypes.data,
+                                      work.ctypes.data,partial.ctypes.data)
+                    if not 0<=k<1024:
+                        raise ValueError("short extension failed",k)
+                    model = pool[k,1:].tobytes()
+                    elapsed = clock()-start
+                    rec[51] = dict(selected=k,trace=prefix.tolist(),model=list(model),extend_ns=elapsed)
                 start = clock()
                 if novelty and n == 48:
                     used = np.zeros(511, np.uint8)

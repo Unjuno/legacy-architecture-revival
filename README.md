@@ -1,3 +1,5 @@
+**[R206 · Probe allocation](results/r206/README.md)** — Targeted 730/768, equal coverage 691, random expectation 675 at 2304 extra answers. H06 UNCERTAIN.
+
 **[R205 · Equal response budgets](results/r205/README.md)** — Targeted probes recovered 94.53% versus 84.82% with shared calibration on 768 synthetic tasks. H06 PASS for this contrast only.
 
 **[R204 · Calibration without new structure labels](results/r204/README.md)** — First-candidate counts matched likelihood weighting on all 768 tasks. Both gained 1.12 pp over direct selection using 9216 extra noisy answers. H06 UNCERTAIN.
