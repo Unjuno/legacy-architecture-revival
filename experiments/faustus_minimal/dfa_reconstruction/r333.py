@@ -71,8 +71,8 @@ def task(r):
         labels = bytes(m.accepts(*model,w) for w in test)
         elapsed = clock()-built
         assert trace==r['trace'][:47]
-        if a=='IR':
-            assert raw.hex()==r['I']['model']
+        if a[1]=='R':
+            assert [q,y]==r['trace'][47]
         row[a] = dict(acquire=built-start,execute=elapsed,ties=len(tied),reply=[q,y],
                       model=raw.hex(),labels=labels.hex(),exact=bool(m.equivalent(model,gold)),
                       correct=sum(x==y for x,y in zip(labels,truth)))
