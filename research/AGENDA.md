@@ -1535,3 +1535,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R266](../results/r266/README.md) H06 passed on inspected voting tasks. Separate weighting from feedback on fresh banks.
 
 [R267](../results/r267/README.md) feedback and prior effects UNCERTAIN. Next measure deployment after matched extra observations.
+
+[R268](../results/r268/README.md) H2 UNCERTAIN after matched extra probes. Test first-table selection against compilation on fresh banks.

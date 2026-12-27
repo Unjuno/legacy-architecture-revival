@@ -20,3 +20,7 @@ done
 for phase in after before; do
     python "$d/r268.py" "$out/$phase" "$p/bench.so" "$p/peak" 1
 done
+for phase in before after; do
+    python scripts/r249_analysis.py "$out/$phase" --r268
+done
+python scripts/r268_changes.py "$out" > "$out/changes.json"

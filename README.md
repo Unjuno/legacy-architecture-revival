@@ -1,3 +1,5 @@
+**[R268](results/r268/README.md) · Matched serving after identification** — Compiled accuracy rose 3.22 pp while speedup fell from 2.98× to 1.52×. H2 UNCERTAIN.
+
 **[R267](results/r267/README.md) · Feedback versus fixed planning** — 97.34% versus 96.86% on 384 fresh voting tasks. The 0.5 pp gate remains unresolved.
 
 **[R266](results/r266/README.md) · Fixed-bank identification** — Four adaptive questions reached 97.41% on the R265 voting cohort, +1.91 pp over random disagreements.

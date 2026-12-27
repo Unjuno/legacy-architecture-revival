@@ -8,11 +8,15 @@ sys.path.insert(0,'experiments/faustus_minimal/dfa_reconstruction')
 from r249_deploy import arms, order
 
 root = Path(sys.argv[1])
+probes = sys.argv[2:]==['--r268']
+width = 128 if probes else 256
 conditional = sys.argv[2:]==['--r265']
-stopped = conditional or sys.argv[2:]==['--r264']
+stopped = probes or conditional or sys.argv[2:]==['--r264']
 seeds = range(26301,26304) if stopped else range(24901,24904)
 if conditional:
     seeds = range(26501,26504)
+if probes:
+    seeds = range(26701,26704)
 paired = sys.argv[2:]==['--r250']
 if paired:
     arms += 'w'
@@ -33,7 +37,11 @@ def read(name):
 
 
 rows = read('inputs.jsonl')
-if conditional:
+if probes:
+    with open('results/r267/selected.jsonl') as f:
+        assert [r['key'] for r in rows]==[json.loads(line)['key'] for line in f]
+    assert [r['key']//10000 for r in rows]==[s for s in seeds for _ in range(width)]
+elif conditional:
     screen = read('screen.jsonl')
     assert [r['key'] for r in rows]==[x['key'] for x in screen if x['n']]
     assert [r['key']//10000 for r in rows]==[s for s in seeds for _ in range(256)]
@@ -68,7 +76,7 @@ for name,first,label in comparisons:
     sizes = [len(bytes.fromhex(r['model'][label])) for r in rows]
     assert min(sizes)>=13 and all(len(r['model'][student])==22 for r in rows)
     for i,seed in enumerate(seeds):
-        s = slice(256*i,256*i+256)
+        s = slice(width*i,width*(i+1))
         peak_id = rows[s.start]['key']//1000
         peaks = sum([json.loads((root/f'{peak_id}.{run}.peak').read_text()) for run in range(2)],[])
         mem = {}
@@ -76,7 +84,7 @@ for name,first,label in comparisons:
             readings = [v for k,v in peaks if k==a]
             assert len(readings)==6 and min(readings)>0
             mem[a] = np.median(readings)
-        ix = np.random.default_rng(seed).integers(256,size=(10000,256))
+        ix = np.random.default_rng(seed).integers(width,size=(10000,width))
         block = dict(seed=seed,peak_KiB=mem)
         flags = []
         t = accuracy[label][s]
@@ -101,7 +109,7 @@ for name,first,label in comparisons:
     decision = 'PASS' if np.all(gates==1) else 'FAIL' if np.any(np.all(gates==-1,axis=0)) else 'UNCERTAIN'
 
     def speed(t):
-        means = t.reshape(3,256,len(arms)).mean(1)
+        means = t.reshape(3,width,len(arms)).mean(1)
         return means[:,pair].min(1).sum()/means[:,pos].sum()
 
     report[name] = dict(H2=decision,blocks=blocks,speed=speed(times),
