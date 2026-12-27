@@ -1,3 +1,5 @@
+**[R350](results/r350/README.md) · Calibrated questions** — With length-dependent noise, counts recovered 1424 languages versus 1325 with late-only scoring and 1356 with shortest ties. MLP calibration added an uncertain three recoveries.
+
 **[R349](results/r349/README.md) · Reliability before retrieval** — Both calibrations raised target inclusion from 1486 to 1507 of 1536. Neither added an exact recovery. With a fixed answer supplier, early count weighting cost 3.78× as much as late scoring.
 
 **[R348](results/r348/README.md) · Reliability calibration** — With length-dependent noise, counts recovered 1287 languages, a small MLP 1286 and equal weights 1279 of 1536. The MLP missed the registered margin over counts. Native pruning reproduced all weighted winners.
