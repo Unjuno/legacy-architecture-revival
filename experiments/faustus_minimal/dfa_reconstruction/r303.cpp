@@ -103,6 +103,7 @@ template<int N> void run(int *x,bool resident) {
     cout.write(reinterpret_cast<char*>(out),sizeof(out));
 }
 }
+#ifndef R303_LIBRARY
 int main(int argc,char **argv) {
     int x[80];
     if(argc!=2) return 1;
@@ -116,3 +117,4 @@ int main(int argc,char **argv) {
         default:return 3;
     }
 }
+#endif
