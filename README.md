@@ -1,3 +1,5 @@
+**[R348](results/r348/README.md) · Reliability calibration** — With length-dependent noise, counts recovered 1287 languages, a small MLP 1286 and equal weights 1279 of 1536. The MLP missed the registered margin over counts. Native pruning reproduced all weighted winners.
+
 **[R347](results/r347/README.md) · Longer questions** — Adding length-16 candidates raised exact recovery from 999 to 1003 of 1152 at 49% greater cost. Retain short questions.
 
 **[R346](results/r346/README.md) · Refresh before asking** — On 1536 new tasks a midstream refresh restored 24 missing targets but recovered just two of them. Net recovery rose by four at 69% higher cost. Keep the frozen bank.
