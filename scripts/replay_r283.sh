@@ -19,3 +19,5 @@ for run in 0 1; do
     python "$d/r264.py" "$out" "$p/bench.so" "$p/peak" "$run"
 done
 python scripts/r249_analysis.py "$out" --r283
+python scripts/r283_cost.py "$out" > "$out/cost.json"
+python scripts/r283_share.py "$out" > "$out/share.json"

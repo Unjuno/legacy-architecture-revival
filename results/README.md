@@ -736,3 +736,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R281](../results/r281/README.md) isolated the 44-answer exit. Retain certified acquisition and revisit R234 matched recurrence.
 
 [R282](../results/r282_retry/README.md) H3 PASS against a five-state recurrence, H2 FAIL. Test compact voting on matched evidence next.
+
+[R283](../results/r283/README.md) H2 FAIL. Check vote-time share and teacher quality jointly before optimizing further.
