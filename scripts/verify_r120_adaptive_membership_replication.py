@@ -3,7 +3,7 @@
 import argparse,hashlib,importlib.util,json,random
 from pathlib import Path
 import numpy as np
-ROOT=Path(__file__).resolve().parents[1];R=ROOT/'experiments/faustus_minimal/dfa_reconstruction/r110_family_generalization.py';PRO=ROOT/'research/R120_ADAPTIVE_DFA_MEMBERSHIP_ACQUISITION_PREREGISTRATION_20261226.md';RH='418299c52883db0b05bace3dd3dc71e74ff0fa50ad0c9f78881f61932b60df3c';BOOT=120202612;DRAWS=10000;QS=(12,16,24,32);SEED=1202026
+ROOT=Path(__file__).resolve().parents[1];R=ROOT/'experiments/faustus_minimal/dfa_reconstruction/r110_family_generalization.py';PRO=ROOT/'research/R120_ADAPTIVE_DFA_MEMBERSHIP_REPLICATION_PREREGISTRATION_20261226.md';RH='418299c52883db0b05bace3dd3dc71e74ff0fa50ad0c9f78881f61932b60df3c';BOOT=120202612;DRAWS=10000;QS=(12,16,24,32);SEED=1202026
 sp=importlib.util.spec_from_file_location('r110_verify_r120',R);m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m)
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def active(bits,unused,pos):
@@ -44,6 +44,7 @@ def main():
    assert got['extra']==extras and got['answers']==[int(table[idx,q]) for q in extras]
    for budget in QS:
     z=saved['policies'][arm][str(budget)];ids=list(m.candidate_indices(checks[budget]));truth=cat[idx]
+    assert ids[0]==z["chosen_catalog_index"] and idx in ids
     assert len(ids)==z['candidate_count'] and (idx in ids)==z['target_in_candidates']
     assert bool(m.equivalent(cat[ids[0]][:2],truth[:2]))==z['exact_language'] and (len(ids)==1)==z['unique_candidate']
   bits=full;asked=set(task['initial_word_ids'])

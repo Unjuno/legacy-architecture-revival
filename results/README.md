@@ -430,4 +430,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 
 - [R119 active membership acquisition versus random, attempt002](r119_adaptive_membership_acquisition_20261226_attempt002/README.md): Q=24 exact recovery 99.2% vs 46.0% with the same query count; per-block paired intervals clear the registered threshold. Active search costs more CPU, and the blocks are not independent draws. Audit passes; no test data.
 
-- R120 independent-block replication of R119 active membership acquisition: **PREREGISTERED; task data not generated**. Three independently sampled blocks, identical active/random policies and thresholds; see [protocol](../research/R120_ADAPTIVE_DFA_MEMBERSHIP_REPLICATION_PREREGISTRATION_20261226.md).
+
+[R120 and R121](../results/r120_adaptive_membership_replication_20261226_attempt001/README.md) reproduced the benefit of active DFA acquisition at 24 noiseless calls (1,522 vs 692 exact recoveries in 1,536 development rows). Summing surviving candidates preserved all query traces. Next compare against random at matched wall time with variable answer costs. H2 and H3 remain open.
