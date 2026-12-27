@@ -1395,3 +1395,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R195](../results/r195/README.md) Unused probes cut repeats from 468 to 206 but gained only one exact language in 384 (UNCERTAIN).
 
 [R196](../results/r196/README.md) Compiled tables averaged 2.97× teacher throughput at −0.049 pp. H2 remains UNCERTAIN on teacher gain and blockwise timing.
+
+[R197](../results/r197/README.md) Exact early stopping on 768 tasks yielded 2.01× pooled compiled throughput at −0.047 pp. H2 UNCERTAIN across blocks.

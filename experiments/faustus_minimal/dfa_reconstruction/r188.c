@@ -10,6 +10,15 @@ int vote188(int arm,const uint8_t *p,const char *input,uint8_t *out) {
     if(arm=='D'||arm=='C') return classify5(p,input,70,out);
     if((arm!='T'&&arm!='U')||!p[0]||p[0]>16||p[1]>1) return -1;
     if(arm=='T'&&p[1]) return classify5(p+2,input,70,out);
+#ifdef R197
+    int64_t remaining=0;
+    if(arm=='T') for(int i=0;i<p[0];i++) {
+        int64_t w;
+        memcpy(&w,p+2+19*i+11,8);
+        if(w<1||w>2213314919066161LL) return -1;
+        remaining+=w;
+    }
+#endif
     int64_t margin[64]={};
     uint8_t votes[64];
     for(int i=0;i<p[0];i++) {
@@ -20,19 +29,38 @@ int vote188(int arm,const uint8_t *p,const char *input,uint8_t *out) {
         if(classify5(t,input,70,votes)) return -1;
         if(!i) memcpy(out,votes,64);
         for(int k=0;k<64;k++) margin[k]+=votes[k]?w:-w;
+#ifdef R197
+        if(arm=='T' && i+1<p[0]) {
+            remaining-=w;
+            int k=0;
+            for(;k<64;k++) {
+                // Equality is safe only when a final tie preserves this sign.
+                if(margin[k]>remaining || margin[k]<-remaining) continue;
+                if(margin[k]==remaining && out[k]) continue;
+                if(margin[k]==-remaining && !out[k]) continue;
+                break;
+            }
+            if(k==64) break;
+        }
+#endif
     }
     for(int k=0;k<64;k++) if(margin[k]) out[k]=margin[k]>0;
     return 0;
 }
 #ifdef MEASURE
+#ifdef R197
+#define MODELS 256
+#else
+#define MODELS 128
+#endif
 int main(int argc,char **argv) {
     if(argc!=2) return 1;
     int arm=argv[1][0];
     size_t width=arm=='C'||arm=='D'?11:306;
-    uint8_t *data=malloc(width*128),output[64];
+    uint8_t *data=malloc(width*MODELS),output[64];
     char input[70*64],line[256];
-    if(!data || fread(data,width,128,stdin)!=128) return 2;
-    for(int i=0;i<128;i++) {
+    if(!data || fread(data,width,MODELS,stdin)!=MODELS) return 2;
+    for(int i=0;i<MODELS;i++) {
         if(fread(input,1,sizeof input,stdin)!=sizeof input) return 3;
         if(vote188(arm,data+width*i,input,output)) return 4;
         if(fwrite(output,1,64,stdout)!=64) return 5;

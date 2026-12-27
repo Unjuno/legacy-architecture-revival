@@ -6,10 +6,11 @@ from five_targets import five_targets
 import r110_family_generalization as m
 
 out = Path(sys.argv[1])
-if sys.argv[3:] not in ([], ["--r196"]):
-    raise SystemExit("optional argument: --r196")
+if sys.argv[3:] not in ([], ["--r196"], ["--r197"]):
+    raise SystemExit("optional argument: --r196 or --r197")
 short = bool(sys.argv[3:])
-first = 19601 if short else 18801
+fast = sys.argv[3:] == ["--r197"]
+first = 19701 if fast else (19601 if short else 18801)
 steps = 8 if short else 16
 out.mkdir()
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
@@ -23,9 +24,9 @@ with np.load('results/r181/train.npz') as train:
 seen.update(tuple(r['gold'][0]) for r in map(json.loads,open('results/r183/tasks.jsonl')))
 seen.update(tuple(r['gold'][0]) for r in map(json.loads,open('results/r187/tasks.jsonl')))
 if short:
-    for cycle in range(188,196):
+    for cycle in range(188,first//100):
         folder = Path(f'results/r{cycle}')
-        if cycle >= 194:
+        if cycle in (194,195):
             folder /= 'uniform'
         seen.update(tuple(r['gold'][0]) for r in map(json.loads,(folder/'tasks.jsonl').open()))
 rows = []
@@ -33,7 +34,7 @@ start = time.perf_counter_ns()
 with (out/'tasks.jsonl').open('x') as fh:
     for seed in range(first,first+3):
         targets = five_targets(seed, seen)
-        for i in range(128):
+        for i in range(256 if fast else 128):
             gold = next(targets)
             key = seed*1000+i
             rng = random.Random(key)
@@ -115,18 +116,22 @@ with (out/'acquired.jsonl').open('x') as fh:
         log.update(teacher_ns=clock()-start,bank=bank.ljust(306,b'\0').hex(),
                    ranks=idx.tolist(),errors=loss[idx].tolist())
         start = clock()
-        rng = random.Random(r['key']+400000000)
-        bits = np.array(rng.choices([0,1],k=256*70)).reshape(256,70)
-        states = np.zeros((len(idx),256),int)
-        for bit in bits.T:
-            states = tables[np.arange(len(idx))[:,None],2*states+bit]
-        votes = (tables[:,10,None]>>states)&1
-        margin = weights@(2*votes.astype(np.int64)-1)
-        labels = np.where(margin==0,votes[0],margin>0)
-        mismatch = (votes!=labels).sum(1)
-        compiled = tables[mismatch.argmin()].tobytes()
-        assert not dominant or (mismatch[0]==0 and compiled==model)
-        log.update(compile_ns=clock()-start,mismatch=mismatch.tolist(),compiled=list(compiled))
+        if fast and dominant:
+            compiled = list(model)
+            log.update(compile_ns=clock()-start,mismatch=None,compiled=compiled)
+        else:
+            rng = random.Random(r['key']+400000000)
+            bits = np.array(rng.choices([0,1],k=256*70)).reshape(256,70)
+            states = np.zeros((len(idx),256),int)
+            for bit in bits.T:
+                states = tables[np.arange(len(idx))[:,None],2*states+bit]
+            votes = (tables[:,10,None]>>states)&1
+            margin = weights@(2*votes.astype(np.int64)-1)
+            labels = np.where(margin==0,votes[0],margin>0)
+            mismatch = (votes!=labels).sum(1)
+            compiled = tables[mismatch.argmin()].tobytes()
+            assert not dominant or (mismatch[0]==0 and compiled==model)
+            log.update(compile_ns=clock()-start,mismatch=mismatch.tolist(),compiled=list(compiled))
         print(json.dumps(log),file=fh)
         assert time.process_time()<360
 meta['peak_KiB'] = rss()

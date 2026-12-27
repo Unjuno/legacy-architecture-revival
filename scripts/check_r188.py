@@ -1,4 +1,4 @@
-"""Reconstruct all R188 or R196 shortlists and native predictions independently."""
+"""Reconstruct all R188, R196 or R197 shortlists and native predictions independently."""
 import json, sys, random
 from pathlib import Path
 import multiprocessing as mp
@@ -8,11 +8,12 @@ from prefix_replay import full_pool,check_pool,end,m,target_index,valid
 root = Path(sys.argv[1])
 rows = list(map(json.loads,(root/'tasks.jsonl').open()))
 logs = list(map(json.loads,(root/'acquired.jsonl').open()))
-assert len(rows)==len(logs)==384
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
         for r in map(json.loads,p.open()) if r['target'] is None}
 first = rows[0]['key']//1000
-steps = {18801:16,19601:8}[first]
+steps = {18801:16,19601:8,19701:8}[first]
+size = 256 if first==19701 else 128
+assert len(rows)==len(logs)==3*size
 for cycle in (178,179,180,183,187)+tuple(range(188,first//100)):
     folder = Path(f'results/r{cycle}')
     if cycle in (194,195):
@@ -30,11 +31,11 @@ for r in rows:
 def run(block):
     seed = first+block
     tests = list(map(json.loads,(root/f'{seed}.jsonl').open()))
-    assert len(tests)==128
+    assert len(tests)==size
     out = []
     for i,test in enumerate(tests):
         key = seed*1000+i
-        r,log = rows[128*block+i],logs[128*block+i]
+        r,log = rows[size*block+i],logs[size*block+i]
         assert key==r['key']==log['key']==test['key']
         rng = random.Random(key)
         assert r['noise']==[int(rng.random()<.05) for _ in range(40+steps)]
@@ -66,7 +67,10 @@ def run(block):
         yes = np.array(weights)@votes
         labels = np.where(2*yes==sum(weights),votes[0],2*yes>sum(weights))
         diff = (votes[:,:256]!=labels[:256]).sum(1)
-        assert diff.tolist()==log['mismatch']
+        if first==19701 and bank[1]:
+            assert log['mismatch'] is None
+        else:
+            assert diff.tolist()==log['mismatch']
         choice = diff.argmin()
         assert log['compiled']==pool[order[choice],1:].tolist()
         if bank[1]:
@@ -78,6 +82,23 @@ def run(block):
         rec = dict(key=key,dominant=bank[1],changed=int(choice!=0),n=len(weights),
                    D_exact=direct['exact'],C_exact=int(m.equivalent((v[:10],v[10]),r['gold'])),
                    disagreements=int(sum(labels[256:]!=votes[0,256:])))
+        if first==19701:
+            # Earliest prefix where both extreme completions give the same labels.
+            partial = np.zeros(64, dtype=np.int64)
+            for j,w in enumerate(weights):
+                partial += w*votes[j,256:]
+                if bank[1]:
+                    assert j==0
+                    break
+                low = 2*partial-sum(weights)
+                high = low+2*sum(weights[j+1:])
+                fallback = votes[0,256:]
+                left = np.where(low==0,fallback,low>0)
+                right = np.where(high==0,fallback,high>0)
+                if np.array_equal(left,right):
+                    assert np.array_equal(left,labels[256:])
+                    break
+            rec['prefix'] = j+1
         for k,pred in dict(D=votes[0],T=labels,U=labels,C=votes[choice]).items():
             assert pred[256:].astype(int).tolist()==test['outputs'][k]
             times = [t/16 for arm,t in test['samples'] if arm==k]

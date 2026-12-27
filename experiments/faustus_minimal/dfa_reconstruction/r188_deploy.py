@@ -8,15 +8,15 @@ fn = ct.CDLL(sys.argv[2]).vote188
 fn.argtypes = [ct.c_int,ct.c_char_p,ct.c_char_p,ct.c_void_p]
 logs = list(map(json.loads,(root/'acquired.jsonl').open()))
 clock = time.perf_counter_ns
-assert len(logs)==384
 first = logs[0]['key']//1000
-assert first in (18801,19601)
+size = {18801:128,19601:128,19701:256}[first]
+assert len(logs)==3*size
 for block,seed in enumerate(range(first,first+3)):
     payload = {k:bytearray() for k in 'DTUC'}
     expected = {k:bytearray() for k in payload}
     inputs = bytearray()
     with (root/f'{seed}.jsonl').open('x') as fh:
-        for i,r in enumerate(logs[128*block:128*block+128]):
+        for i,r in enumerate(logs[size*block:size*(block+1)]):
             key = seed*1000+i
             assert key==r['key']
             rng = random.Random(key+500000000)

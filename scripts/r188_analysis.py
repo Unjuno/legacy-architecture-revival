@@ -6,18 +6,18 @@ import numpy as np
 root = Path(sys.argv[1])
 rows = list(map(json.loads,(root/'scores.jsonl').open()))
 logs = list(map(json.loads,(root/'acquired.jsonl').open()))
-assert len(rows)==len(logs)==384
 report = {k:np.mean([x[k] for x in logs])/1e6 for k in ('total_ns','teacher_ns','compile_ns')}
 report = {k.replace('_ns','_ms'):v for k,v in report.items()}
 for k in ('dominant','changed','disagreements','D_exact','C_exact'):
     report[k] = sum(r[k] for r in rows)
 gates = []
 first = logs[0]['key']//1000
-assert first in (18801,19601)
+size = {18801:128,19601:128,19701:256}[first]
+assert len(rows)==len(logs)==3*size
 for block,seed in enumerate(range(first,first+3)):
-    batch = rows[128*block:128*(block+1)]
+    batch = rows[size*block:size*(block+1)]
     peaks = json.load(open(root/f'{seed}.peak'))
-    ix = np.random.default_rng(seed).integers(128,size=(10000,128))
+    ix = np.random.default_rng(seed).integers(size,size=(10000,size))
     b = report[seed] = {}
     acc,times = {},{}
     for arm in 'DTUC':
