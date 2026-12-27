@@ -985,3 +985,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R241](../results/r241/README.md) retained tied leaders after matched allocation replay. Test long-probe disagreement next.
 
 [R242](../results/r242/README.md) found a word accuracy versus construction cost tradeoff. Test native scoring next.
+
+[R243](../results/r243/README.md) validated native scoring. Revisit teacher utility after acquisition next.

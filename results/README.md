@@ -660,3 +660,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R241](../results/r241/README.md) retained tied leaders after matched allocation replay. Test long-probe disagreement next.
 
 [R242](../results/r242/README.md) found a word accuracy versus construction cost tradeoff. Test native scoring next.
+
+[R243](../results/r243/README.md) validated native scoring. Revisit teacher utility after acquisition next.
