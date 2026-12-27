@@ -1,3 +1,5 @@
+**[R345](results/r345/README.md) · Candidate recovery versus selection** — Reopening retrieved 73 of 82 missing targets but selected none. Learned starts beat random by 9.51 exact points, yet recovered only 328/768 versus 680 for the classical bank.
+
 **[R344](results/r344/README.md) · H2 FAIL on noisy observations** — Optimized voting already reduced to one table on 710/768 tasks. Compilation lost 0.055 word points and achieved 1.154× resident speed. No reliable teacher gain over direct selection.
 
 **[R343](results/r343/README.md) · Independent replication** — On 3072 fresh tasks T lost 17 exact recoveries versus sequential D. The 2.30× simulated-delay speedup replicated, the one-point quality margin remains uncertain. Standalone C execution peaked at 620–624 KiB.
