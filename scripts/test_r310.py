@@ -27,7 +27,7 @@ def equivalent(t,u):
     return True
 
 
-root = Path(sys.argv[1])
+
 from itertools import permutations
 
 
@@ -51,12 +51,15 @@ def fit(t,examples):
     return sum(map(min,counts)),sum(1<<i for i,(a,b) in enumerate(counts) if b>a)
 
 
-def audit(rec,parents,mode,examples,cache,gold,test,truth):
+def audit(rec,parents,mode,examples,cache,gold,test,truth,rounds=8,graphs=None):
     visited = [set() for _ in range(4)]
     evaluated = set()
     best = 49
-    assert len(rec['path'])==8
-    for moves in rec['path']:
+    assert len(rec['path'])==rounds
+    for step,moves in enumerate(rec['path']):
+        if step==8 and rec.get('reset'):
+            parents = list(map(bytes.fromhex,rec['reset']))
+            visited = [set() for _ in range(4)]
         pool = []
         for lane,parent in enumerate(parents):
             visited[lane].add(parent)
@@ -84,31 +87,35 @@ def audit(rec,parents,mode,examples,cache,gold,test,truth):
     assert best==rec['loss'] and model.hex()==rec['model']
     assert len(evaluated)==rec['distinct']
     assert any(cache[t][2] for t in evaluated)==rec['covered']
+    if graphs is not None:
+        assert bool(graphs & evaluated)==rec['graph']
     assert equivalent(model,gold)==rec['exact']
     labels = bytes(run(model,w) for w in test)
     assert labels.hex()==rec['labels']
     assert sum(x==y for x,y in zip(labels,truth))==rec['correct']
 
 
-with open('results/r300/tasks.jsonl') as f, (root/'tasks.jsonl').open() as g, open('results/r309/tasks.jsonl') as h:
-    for i,(r,row,old) in enumerate(zip(map(json.loads,f),map(json.loads,g),map(json.loads,h),strict=True)):
-        block = 30001+i//128
-        if i%128==0:
-            source = list(map(json.loads,Path(f'results/r307/{block}P.jsonl').read_text().splitlines()))
-        key = row['key']
-        src = source[i%128]
-        assert key==r['key']==old['key']==src['key']==block*1000+i%128
-        trace = r['trace']+[[s['q'],s['y']] for s in src['steps']]
-        examples = [(list(map(int,bin(q+1)[3:])),y) for q,y in trace]
-        edges,mask = r['gold']
-        gold = edges+[mask]
-        rng = random.Random(key+900000000)
-        test = [''.join(rng.choices('ab',k=70)) for _ in range(128)]
-        truth = [run(gold,w) for w in test]
-        cache = {}
-        for a in 'GB':
-            parents = [bytes.fromhex(old[a]['initial'])[:10]]+list(map(bytes.fromhex,row['extra']))
-            for mode in 'IAW':
-                audit(row[a+mode],parents,mode,examples,cache,gold,test,truth)
-assert i==383
-print('Verified 18432 rounds, 3022848 candidate visits and 294912 labels')
+if __name__=='__main__':
+    root = Path(sys.argv[1])
+    with open('results/r300/tasks.jsonl') as f, (root/'tasks.jsonl').open() as g, open('results/r309/tasks.jsonl') as h:
+        for i,(r,row,old) in enumerate(zip(map(json.loads,f),map(json.loads,g),map(json.loads,h),strict=True)):
+            block = 30001+i//128
+            if i%128==0:
+                source = list(map(json.loads,Path(f'results/r307/{block}P.jsonl').read_text().splitlines()))
+            key = row['key']
+            src = source[i%128]
+            assert key==r['key']==old['key']==src['key']==block*1000+i%128
+            trace = r['trace']+[[s['q'],s['y']] for s in src['steps']]
+            examples = [(list(map(int,bin(q+1)[3:])),y) for q,y in trace]
+            edges,mask = r['gold']
+            gold = edges+[mask]
+            rng = random.Random(key+900000000)
+            test = [''.join(rng.choices('ab',k=70)) for _ in range(128)]
+            truth = [run(gold,w) for w in test]
+            cache = {}
+            for a in 'GB':
+                parents = [bytes.fromhex(old[a]['initial'])[:10]]+list(map(bytes.fromhex,row['extra']))
+                for mode in 'IAW':
+                    audit(row[a+mode],parents,mode,examples,cache,gold,test,truth)
+    assert i==383
+    print('Verified 18432 rounds, 3022848 candidate visits and 294912 labels')

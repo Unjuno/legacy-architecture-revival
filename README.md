@@ -1,3 +1,5 @@
+**[R312](results/r312/README.md) · Continue or restart** — Equal additional candidate counts gave 92.02% for continuation, 91.43% for learned restarts and 89.04% for uniform restarts on reused synthetic tasks.
+
 **[R311](results/r311/README.md) · Coverage audit** — 224 of 226 shared-search coverage misses lacked the target graph. Only two involved incorrect accepting bits on a visited target graph. Local H03 UNCERTAIN.
 
 **[R310](results/r310/README.md) · Four-start search** — Shared search reached 86.53% versus 86.42% for independent walks. In 226 of 241 exact failures no equivalent fitted candidate was scored.
