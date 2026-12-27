@@ -1,3 +1,5 @@
+**[R367](results/r367/README.md) · Catalogue-free construction** — Exact streaming matched exhaustive optimization on 768 traces. Replacing 12 adaptive questions with passive ones lost 157 of 384 recoveries under that same solver. The fully catalogue-free path was slower.
+
 **[R366](results/r366/README.md) · Construction versus execution** — The 11-byte table ran 5.25× faster than its equivalent dense recurrent encoding. Acquiring it used a 24.28 MB catalogue. A frozen MLP recovered 0/384 languages. This is a deployment microbenchmark, not teacher parity.
 
 **[R365](results/r365/README.md) · Sparse suffix execution** — Only 40.74% of graphs passed the first check. Individual evaluation saved 12.44% of suffix slots with identical decisions, but missed both speed targets.

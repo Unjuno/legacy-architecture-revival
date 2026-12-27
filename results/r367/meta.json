@@ -1,0 +1,53 @@
+{
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "affinity": 0,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "revision": "e84511392576233fe66dd8e523cbf73a4f7b251e",
+  "compiler": "14.2.0",
+  "runs": [
+    {
+      "block": 0,
+      "mode": "A",
+      "wall_ns": 2584040421,
+      "bytes": 676,
+      "peak_kib": 1736
+    },
+    {
+      "block": 0,
+      "mode": "P",
+      "wall_ns": 2787917043,
+      "bytes": 676,
+      "peak_kib": 1736
+    },
+    {
+      "block": 1,
+      "mode": "P",
+      "wall_ns": 2955151119,
+      "bytes": 676,
+      "peak_kib": 1736
+    },
+    {
+      "block": 1,
+      "mode": "A",
+      "wall_ns": 2851543558,
+      "bytes": 676,
+      "peak_kib": 1736
+    },
+    {
+      "block": 2,
+      "mode": "P",
+      "wall_ns": 2989333862,
+      "bytes": 676,
+      "peak_kib": 1740
+    },
+    {
+      "block": 2,
+      "mode": "A",
+      "wall_ns": 3521399774,
+      "bytes": 676,
+      "peak_kib": 1740
+    }
+  ]
+}
