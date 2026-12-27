@@ -1,3 +1,5 @@
+**[R355](results/r355/README.md) · Longer optimization** — Extending training from 20 to 200 epochs raised exact training reconstructions from 15 to 9,457 across three fits. Both missed all 768 fresh languages. Bank scoring recovered 705.
+
 **[R354](results/r354/README.md) · Matching training questions** — Matched direct synthesis gained 1.36 points over passive training but recovered 0/768 languages. Weighted bank selection recovered 711 at lower measured total cost. All nine fits reached the epoch cap.
 
 **[R353](results/r353/README.md) · Consumer transfer** — Calibrated questions improved bank recovery from 642 to 709 and assisted search from 296 to 356 of 768. Direct generation recovered zero under either policy. Even optimal acceptance labels on its calibrated-input graphs reach only 73.87% uniform length-70 accuracy.
