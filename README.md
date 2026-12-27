@@ -1,3 +1,5 @@
+**[R294](results/r294/README.md) · Unresolved transitions** — Shared suffix conflicts raised empirical recovery from 92 to 138/384. Learned extension reached 146, catalogue 156. All three registered comparisons uncertain.
+
 **[R293](results/r293/README.md) · Partial consistency** — Empirical recovery increased from 2 to 107/384, learned beam 130, catalogue 180. Incremental learned benefit uncertain.
 
 **[R292](results/r292/README.md) · Proposal coverage** — Learned transitions contained 5/384 targets. Joint mask scoring recovered one versus 160 for catalogue consensus.

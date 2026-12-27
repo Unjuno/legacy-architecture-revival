@@ -1585,3 +1585,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R292](../results/r292/README.md) H10 failed, H06 uncertain. Prioritize prefix-compatible transition proposals.
 
 [R293](../results/r293/README.md) H02 and coverage H06 passed, H10 uncertain. Test shared unresolved suffix conflicts.
+
+[R294](../results/r294/README.md) extended bounds improved point estimates. Test tie resolution on fixed candidate pools.
