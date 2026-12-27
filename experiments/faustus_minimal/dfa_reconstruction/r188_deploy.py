@@ -6,11 +6,18 @@ from pathlib import Path
 root = Path(sys.argv[1])
 fn = ct.CDLL(sys.argv[2]).vote188
 fn.argtypes = [ct.c_int,ct.c_char_p,ct.c_char_p,ct.c_void_p]
-logs = list(map(json.loads,(root/'acquired.jsonl').open()))
+paired = sys.argv[4:] == ['--r199']
+if paired:
+    root.mkdir()
+source = Path('results/r198') if paired else root
+logs = list(map(json.loads,(source/'acquired.jsonl').open()))
 clock = time.perf_counter_ns
 first = logs[0]['key']//1000
 size = {18801:128,19601:128,19701:256,19801:256}[first]
 arms = 'DTBC' if first==19801 else 'DTUC'
+if paired:
+    assert first==19801
+    arms = 'DTCdtc'
 assert len(logs)==3*size
 for block,seed in enumerate(range(first,first+3)):
     payload = {k:bytearray() for k in arms}
@@ -20,17 +27,21 @@ for block,seed in enumerate(range(first,first+3)):
         for i,r in enumerate(logs[size*block:size*(block+1)]):
             key = seed*1000+i
             assert key==r['key']
-            rng = random.Random(key+500000000)
+            rng = random.Random(key+(600000000 if paired else 500000000))
             raw = bytes(rng.choices(b'ab',k=70*64))
             inputs.extend(raw)
             bank = bytes.fromhex(r['bank'])
-            models = dict(D=bytes(r['model']),T=bank,C=bytes(r['compiled']),**{arms[2]:bank})
+            models = dict(D=bytes(r['model']),T=bank,C=bytes(r['compiled']))
+            if paired:
+                models.update({k.lower():v for k,v in models.items()})
+            else:
+                models[arms[2]]=bank
             for k,v in models.items():
                 payload[k].extend(v)
             buf = (ct.c_uint8*64)()
-            order = rng.sample(arms,4)
+            order = rng.sample(arms,len(arms))
             samples,outputs = [],{}
-            for j in range(4):
+            for j in range(len(arms)):
                 for k in order[j:]+order[:j]:
                     arm,model = ord(k),models[k]
                     start = clock()
@@ -38,7 +49,10 @@ for block,seed in enumerate(range(first,first+3)):
                         if fn(arm,model,raw,buf): raise ValueError(k)
                     samples.append([k,clock()-start])
                     assert outputs.setdefault(k,list(buf))==list(buf)
-            assert outputs['T']==outputs[arms[2]]
+            if paired:
+                assert all(outputs[k]==outputs[k.lower()] for k in 'DTC')
+            else:
+                assert outputs['T']==outputs[arms[2]]
             for k,v in outputs.items():
                 expected[k].extend(v)
             print(json.dumps(dict(key=key,samples=samples,outputs=outputs)),file=fh)

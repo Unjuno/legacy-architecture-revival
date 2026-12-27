@@ -572,3 +572,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R197](../results/r197/README.md) Exact early stopping on 768 tasks yielded 2.01× pooled compiled throughput at −0.047 pp. H2 UNCERTAIN across blocks.
 
 [R198](../results/r198/README.md) H2 FAIL. Word-level stopping cut teacher work by 33.2%. Compilation yielded 1.44× throughput, below 2× in every block.
+
+[R199](../results/r199/README.md) Two-symbol execution reduced teacher latency by 14.2% but increased compiled latency by 4.2%. H2 FAIL at 1.25×.

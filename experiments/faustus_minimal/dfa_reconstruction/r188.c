@@ -5,6 +5,10 @@
 
 int classify5(const uint8_t *,const char *,unsigned,uint8_t *);
 
+#ifdef R199
+#define R198
+#include "r199.h"
+#endif
 #ifdef R198
 #define R197
 #include "r198.h"
@@ -12,6 +16,9 @@ int classify5(const uint8_t *,const char *,unsigned,uint8_t *);
 
 // Packed banks are produced and validated offline. Weight sums fit int64.
 int vote188(int arm,const uint8_t *p,const char *input,uint8_t *out) {
+#ifdef R199
+    if(arm=='d'||arm=='c'||arm=='t') return pairs(arm,p,input,out);
+#endif
 #ifdef R198
     if(arm=='T') return word_vote(p,input,out,NULL);
     if(arm=='B') arm='T';
@@ -65,7 +72,7 @@ int vote188(int arm,const uint8_t *p,const char *input,uint8_t *out) {
 int main(int argc,char **argv) {
     if(argc!=2) return 1;
     int arm=argv[1][0];
-    size_t width=arm=='C'||arm=='D'?11:306;
+    size_t width=(arm=='C'||arm=='D'||arm=='c'||arm=='d')?11:306;
     uint8_t *data=malloc(width*MODELS),output[64];
     char input[70*64],line[256];
     if(!data || fread(data,width,MODELS,stdin)!=MODELS) return 2;
