@@ -1,3 +1,5 @@
+**[R275](results/r275/README.md) · Native question scoring** — 21.1% mean full-build savings with identical outputs. The 20% gate remains uncertain. [R274 profile](results/r274/README.md).
+
 **[R273](results/r273/README.md) · Unfiltered build comparison** — All 1,536 tables preserved. Compilation took only 2% of reference build time, so the 5% savings gate failed.
 
 **[R272](results/r272/README.md) · Exact compiler acceleration** — 3.16× faster compilation, identical banks and tables on 384 tasks. Full-build savings unmeasured.

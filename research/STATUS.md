@@ -1045,3 +1045,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R272](../results/r272/README.md) exact grouped compilation passed. Test fresh full builds against R250 and direct selection.
 
 [R273](../results/r273/README.md) output preserved but full-build speed gate failed. Profile acquisition next.
+
+[R274](../results/r274/README.md) located the adaptive query cost. [R275](../results/r275/README.md) preserved outputs with 21.1% mean savings. Repeat both orders within each fresh task.
