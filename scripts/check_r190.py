@@ -12,14 +12,14 @@ logs = list(map(json.loads,(root/'runs.jsonl').open()))
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
         for r in map(json.loads,p.open()) if r['target'] is None}
 seed0 = rows[0]["key"]//1000
-assert seed0 in (19001,19101,19201,19301,19401,19501,20501,20601)
+assert seed0 in (19001,19101,19201,19301,19401,19501,20501,20601,20701)
 size = 320 if seed0 in (20501,20601) else 128
 assert len(rows)==len(logs)==3*size
 for cycle in (178,179,180,183,187,188,189) + tuple(range(190,seed0//100)):
     path = Path(f'results/r{cycle}')
     if cycle == 199:
         continue
-    if cycle in (203,204,205):
+    if cycle in (203,204,205,206):
         for file in path.glob('*.proposals'):
             seen.update(tuple(t) for t,_,_ in map(json.loads,file.open()))
     if cycle in (194,195):
@@ -108,6 +108,20 @@ def run(block):
                 assert pool[tied,1:].tolist()==x['tied']
                 rec[f'exact{n}'] = [int(m.equivalent((v[:10],v[10]),r['gold'])) for v in x['tied']]
                 assert sum(rec[f'exact{n}'])<=1
+            if seed0==20701 and n==56:
+                fresh = full_pool(dict(trace=r["trace"]+log["48"]["trace"]+x["trace"]))
+                assert hashlib.sha256(fresh.tobytes()).hexdigest()==x["fresh_digest"]
+                assert fresh[0,1:].tolist()==x["fresh"] and int(fresh[0,0])==x["best"]
+                canonical = min(pool[loss==loss.min(),1:].tolist())
+                assert canonical==x["canonical"] and int(pool[-1,0])==x["cutoff"]
+                rec["canonical"] = int(m.equivalent((canonical[:10],canonical[10]),r["gold"]))
+                v = x["fresh"]
+                rec["refresh"] = int(m.equivalent((v[:10],v[10]),r["gold"]))
+                rec["admitted"] = bool((fresh[:,1:]==target).all(1).any())
+                rec["skip"] = bool(loss.min()<=x["cutoff"])
+                rec["improved"] = bool(x["best"]<loss.min())
+                assert x["best"]<=loss.min() and not (rec["skip"] and rec["improved"])
+                rec["strict"] = rec["refresh"] if rec["improved"] else rec["56"]
             if n==48:
                 if seed0 == 19301:
                     fresh = full_pool(dict(trace=r["trace"]+x["trace"]))

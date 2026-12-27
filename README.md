@@ -1,3 +1,5 @@
+**[R207 · Late refresh](results/r207/README.md)** — All 13 missing targets returned, two won. Strict updates certified 372/384 skips. H06 UNCERTAIN.
+
 **[R206 · Probe allocation](results/r206/README.md)** — Targeted 730/768, equal coverage 691, random expectation 675 at 2304 extra answers. H06 UNCERTAIN.
 
 **[R205 · Equal response budgets](results/r205/README.md)** — Targeted probes recovered 94.53% versus 84.82% with shared calibration on 768 synthetic tasks. H06 PASS for this contrast only.

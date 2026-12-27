@@ -1,0 +1,129 @@
+{
+  "decision": "UNCERTAIN",
+  "blocks": [
+    {
+      "included": 124,
+      "admitted": 128,
+      "56": 121,
+      "canonical": 120,
+      "refresh": 121,
+      "strict": 122,
+      "skip": 125,
+      "improved": 1,
+      "included_admitted": [
+        4,
+        0
+      ],
+      "56_canonical": [
+        0,
+        1
+      ],
+      "canonical_refresh": [
+        1,
+        0
+      ],
+      "ci": [
+        0.0,
+        0.0234375
+      ],
+      "56_strict": [
+        1,
+        0
+      ]
+    },
+    {
+      "included": 124,
+      "admitted": 128,
+      "56": 120,
+      "canonical": 119,
+      "refresh": 119,
+      "strict": 120,
+      "skip": 123,
+      "improved": 0,
+      "included_admitted": [
+        4,
+        0
+      ],
+      "56_canonical": [
+        0,
+        1
+      ],
+      "canonical_refresh": [
+        0,
+        0
+      ],
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "56_strict": [
+        0,
+        0
+      ]
+    },
+    {
+      "included": 123,
+      "admitted": 128,
+      "56": 120,
+      "canonical": 120,
+      "refresh": 121,
+      "strict": 121,
+      "skip": 124,
+      "improved": 1,
+      "included_admitted": [
+        5,
+        0
+      ],
+      "56_canonical": [
+        0,
+        0
+      ],
+      "canonical_refresh": [
+        1,
+        0
+      ],
+      "ci": [
+        0.0,
+        0.0234375
+      ],
+      "56_strict": [
+        1,
+        0
+      ]
+    }
+  ],
+  "times_ns": {
+    "base": {
+      "total": 3586023081,
+      "median": 9313025.5,
+      "span": [
+        2436158,
+        25287735
+      ]
+    },
+    "extra": {
+      "total": 6097637660,
+      "median": 15437516.5,
+      "span": [
+        4551746,
+        55767628
+      ]
+    },
+    "tie": {
+      "total": 22363671,
+      "median": 34548.5,
+      "span": [
+        29617,
+        2468070
+      ]
+    },
+    "gated_extra": {
+      "total": 182766225,
+      "median": 0.0,
+      "span": [
+        0,
+        19903050
+      ]
+    }
+  }
+}

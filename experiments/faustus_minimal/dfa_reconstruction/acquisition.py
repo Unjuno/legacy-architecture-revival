@@ -21,7 +21,7 @@ def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weigh
     seen.update(tuple(r['gold'][0]) for r in map(json.loads,open('results/r188/tasks.jsonl')))
     for prior in extra_exclusions:
         path = Path(f'results/r{prior}')
-        if prior in (203,204,205):
+        if prior in (203,204,205,206):
             for seed in range(prior*100+1,prior*100+4):
                 seen.update(tuple(t) for t,_,_ in map(json.loads,(path/f'{seed}.proposals').open()))
         if prior in (194,195):
@@ -88,6 +88,7 @@ def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weigh
             count = lib.decode185(2,trace.ctypes.data,pool.ctypes.data,stats.ctypes.data)
             assert count==1024
             rec = dict(key=r['key'],scan_ns=clock()-start,digest=hashlib.sha256(pool.tobytes()).hexdigest())
+            initial_cutoff = int(pool[-1,0]) if diagnose else None
             for n in range(48,steps+1,8):
                 if len(r["noise"])<n: raise ValueError("short noise vector")
                 def answer(q,j):
@@ -126,7 +127,11 @@ def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weigh
 
                 log = dict(trace=extra.tolist(),selected=k,model=list(model),extend_ns=elapsed)
                 record(log,n,pool,r['key'],updated,k)
-                if diagnose and n==48:
+                if diagnose and seed0==20701:
+                    if n==56:
+                        both = np.concatenate([np.array(rec[48]["trace"],np.int32),extra])
+                        diagnose(lib,trace,both,pool,initial_cutoff,log)
+                elif diagnose and n==48:
                     diagnose(lib,trace,extra,pool,cutoff,log)
                 rec[n] = log
             print(json.dumps(rec),file=fh)
