@@ -1517,3 +1517,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R256](../results/r256/README.md) late refresh failed the improvement threshold. Test refresh before acquisition.
 
 [R257](../results/r257/README.md) early refresh changed 40 traces. Test exact pruning of the 48-answer scan next.
+
+[R258](../results/r258/README.md) conditional accumulation failed. [R259](../results/r259/README.md) explicit AVX2 passed the local gate. Next measure full construction against late refresh on fresh tasks.

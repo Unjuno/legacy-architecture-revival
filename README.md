@@ -1,3 +1,5 @@
+**[R259](results/r259/README.md) · Exact DFA pool refresh** — 5.03× local speedup with unchanged tables. [R258](results/r258/README.md) slowed down. Full-path advantage remains open.
+
 **[R257 · Refresh before asking](results/r257/README.md)** — Two more exact recoveries, +0.599 pp on 60 disputed tasks at higher cost. H06 UNCERTAIN.
 
 **[R256 · Full catalogue refresh](results/r256/README.md)** — Eight more targets retained, no additional recoveries. H06 FAIL on fixed answers.
