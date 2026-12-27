@@ -1303,3 +1303,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R144](../results/r144/README.md) direct MLP recovery failed (0/768 despite >99% training reconstruction). Classical and assisted both recovered 209, with 40 gains and 40 losses. Next test fresh observations of known structures.
 
 [R145](../results/r145/README.md) familiar-language recovery collapsed on new question panels. [R146](../results/r146/README.md) reversed the local sensitivity hypothesis at matched bit distance. Next train with multiple panels at fixed update count.
+
+[R147](../results/r147/README.md) eight training panels improved length-64 agreement but direct recovery remained 0/768 (FAIL). Assisted recovery 228 vs 224 classical. Next isolate transition and acceptance errors.

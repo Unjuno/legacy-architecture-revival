@@ -1,0 +1,86 @@
+{
+  "14701-1": {
+    "original": {
+      "slot": 0.9992268880208334,
+      "identical": 4060
+    },
+    "fresh": {
+      "slot": 0.406494140625,
+      "identical": 0
+    },
+    "dev": {
+      "slot": 0.4059244791666667,
+      "identical": 0
+    }
+  },
+  "14701-8": {
+    "original": {
+      "slot": 0.61248779296875,
+      "identical": 3
+    },
+    "fresh": {
+      "slot": 0.4568277994791667,
+      "identical": 0
+    },
+    "dev": {
+      "slot": 0.4638671875,
+      "identical": 0
+    }
+  },
+  "14702-1": {
+    "original": {
+      "slot": 0.9995930989583334,
+      "identical": 4077
+    },
+    "fresh": {
+      "slot": 0.4028523763020833,
+      "identical": 0
+    },
+    "dev": {
+      "slot": 0.4140625,
+      "identical": 0
+    }
+  },
+  "14702-8": {
+    "original": {
+      "slot": 0.6135457356770834,
+      "identical": 4
+    },
+    "fresh": {
+      "slot": 0.4593505859375,
+      "identical": 0
+    },
+    "dev": {
+      "slot": 0.4641927083333333,
+      "identical": 0
+    }
+  },
+  "14703-1": {
+    "original": {
+      "slot": 0.9997355143229166,
+      "identical": 4083
+    },
+    "fresh": {
+      "slot": 0.4052327473958333,
+      "identical": 0
+    },
+    "dev": {
+      "slot": 0.400390625,
+      "identical": 0
+    }
+  },
+  "14703-8": {
+    "original": {
+      "slot": 0.6077880859375,
+      "identical": 5
+    },
+    "fresh": {
+      "slot": 0.45751953125,
+      "identical": 0
+    },
+    "dev": {
+      "slot": 0.4459635416666667,
+      "identical": 0
+    }
+  }
+}
