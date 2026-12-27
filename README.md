@@ -1,3 +1,5 @@
+**[R202 · Structural bias](results/r202/README.md)** — Learned tie selection gained 1.25 pp under matched weighting and lost 0.82 pp under reversal. H06 UNCERTAIN on synthetic data.
+
 **[R201 · Exact language selection](results/r201/README.md)** — Supervised tie resolution recovered 646/768 versus 640 direct and 645.92 expected under uniform ties. H06 UNCERTAIN.
 
 **[R200 · Adaptive teacher](results/r200/README.md)** — H2 FAIL on 768 fresh synthetic tasks. Compiled inference reached 1.19× teacher throughput. Across 2688 disjoint tasks compilation gained 486 correct test words while losing one exact language overall.

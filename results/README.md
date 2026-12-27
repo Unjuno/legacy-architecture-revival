@@ -578,3 +578,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R200](../results/r200/README.md) Dispatch UNCERTAIN, H2 FAIL at 1.19×. Cross-cycle analysis separates word accuracy from complete language recovery.
 
 [R201](../results/r201/README.md) Exact-target training repaired 16 languages and broke ten. The uniform tie expectation nearly matched learned recovery.
+
+[R202](../results/r202/README.md) Matched and reversed structural weights gave opposite signs for learned tie selection. H06 UNCERTAIN.
