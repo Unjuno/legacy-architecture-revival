@@ -462,3 +462,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R136](../results/r136/README.md) H03 development PASS. Exact recovery rose from 515 to 728 to 763 of 768 at 24, 34 and 48 noisy answers. Construction cost increased. Next test adaptive stopping against 48.
 
 [R137](../results/r137/README.md) adaptive stopping cut mean construction time by 46–48% but each block lost one correct structure (risk upper limit 1.0834%). UNCERTAIN. Next test a four-mismatch gap.
+
+[R138](../results/r138/README.md) gap four reduced mean build time by 32–36% but missed the risk gate (UNCERTAIN). The sole regression agrees on every length-64 string. Next test a short distinguishing query before stopping.
