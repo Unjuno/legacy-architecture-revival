@@ -941,3 +941,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R219](../results/r219/README.md) Verified the four-way capacity criterion. Test a compiled seven-bit policy lookup.
 
 [R220](../results/r220/README.md) Lookup speedup disappeared with encoding. Test early optimality certificates.
+
+[R221](../results/r221/README.md) Early termination preserved optimal capacity. Prioritize the millisecond candidate scan.

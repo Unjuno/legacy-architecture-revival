@@ -12,12 +12,12 @@ logs = list(map(json.loads,(root/'runs.jsonl').open()))
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
         for r in map(json.loads,p.open()) if r['target'] is None}
 seed0 = rows[0]["key"]//1000
-assert seed0 in (19001,19101,19201,19301,19401,19501,20501,20601,20701,20801,20901,21001,21101,21201,21301,21401,21501,21601,21701,21801,21901)
-size = 256 if seed0 in (21701,21801,21901) else 512 if seed0==21601 else 320 if seed0 in (20501,20601) else 128
+assert seed0 in (19001,19101,19201,19301,19401,19501,20501,20601,20701,20801,20901,21001,21101,21201,21301,21401,21501,21601,21701,21801,21901,22101)
+size = 256 if seed0 in (21701,21801,21901,22101) else 512 if seed0==21601 else 320 if seed0 in (20501,20601) else 128
 assert len(rows)==len(logs)==3*size
 for cycle in (178,179,180,183,187,188,189) + tuple(range(190,seed0//100)):
     path = Path(f'results/r{cycle}')
-    if cycle == 199:
+    if cycle in (199,220):
         continue
     if cycle in (203,204,205,206):
         for file in path.glob('*.proposals'):
@@ -59,7 +59,7 @@ def run(block):
         r,log = rows[pos],logs[pos]
         assert key==r['key']==log['key']
         rng = random.Random(key)
-        assert r['noise']==[int(rng.random()<.05) for _ in range(42 if seed0 in (21801,21901) else 41 if seed0 in (21501,21601,21701) else 40 if seed0 in (21201,21301,21401) else 56)]
+        assert r['noise']==[int(rng.random()<.05) for _ in range(42 if seed0 in (21801,21901) else 41 if seed0 in (21501,21601,21701) else 40 if seed0 in (21201,21301,21401,22101) else 56)]
         qs = panel+random.Random(key+1000000).sample([q for q in range(511) if q not in panel],32)[:16]
         assert r['trace']==[[q,m.accepts(*r['gold'],m.WORDS[q])^z] for q,z in zip(qs,r['noise'])]
         pool = full_pool(r)
@@ -70,6 +70,14 @@ def run(block):
         loss = pool[:,0].astype(int)
         target = r['gold'][0]+[r['gold'][1]]
         rec = dict(key=key,included=bool((pool[:,1:]==target).all(1).any()))
+        if seed0==22101:
+            n = int((loss==loss.min()).sum())
+            assert n==log["ties"]
+            if n==4:
+                assert pool[:4,1:].tolist()==log["tables"]
+            rec["ties"] = n
+            records.append(rec)
+            continue
         if seed0==21901 and (loss==loss.min()).sum()!=4:
             assert log["ties"]==int((loss==loss.min()).sum())
             rec["ties"] = log["ties"]

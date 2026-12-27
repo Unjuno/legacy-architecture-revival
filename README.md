@@ -1,3 +1,5 @@
+**[R221 · Early termination](results/r221/README.md)** — H09 PASS for four-table planning only, 6.1–7.1× faster. Initial candidate search still dominates.
+
 **[R220 · Compiled question planning](results/r220/README.md)** — 256-byte lookup optimal on all 96 masks. No 2× gain including encoding. Held-out linear proposer optimal on 72/96.
 
 **[R219 · Four-way identification](results/r219/README.md)** — Adaptation increases noiseless capacity exactly with one distinct balanced cut. Recovery 37/58 versus 36 joint fixed. H06 UNCERTAIN.
