@@ -1,9 +1,9 @@
 #include "r325.cpp"
 
 // Rows are sorted by initial loss. Only admitted rows allocate votes.
-template<bool repeats>
+template<bool repeats, bool intervene=false>
 static int acquire_lazy(int n, const unsigned char* rows, int* order,
-                          int remaining, int rounds, int (*ask)(int), int* sizes, int* used) {
+                          int remaining, int rounds, int (*ask)(int), int* sizes, int* used, int* instruction=nullptr) {
     if (n<1 || n>1024 || rounds<1 || rounds>remaining || remaining>511)
         return -1;
     std::vector<unsigned char> votes;
@@ -35,10 +35,13 @@ static int acquire_lazy(int n, const unsigned char* rows, int* order,
             total += weight;
             for (int q=0; q<512; ++q) yes[q] += weight*votes[i*512+q];
         }
+        // -1 normal, -2 unused only, otherwise force that word once.
+        int command = intervene ? *instruction : -1;
         int chosen = -1, gap = total+1;
         for (int j=0; j<remaining; ++j) {
             if (order[j]<0) continue;
             if (repeats && used[order[j]]>=2) continue;
+            if (command==-2 && used[order[j]]) continue;
             int diff = std::abs(2*yes[order[j]]-total);
             if (diff<gap || (repeats && diff==gap &&
                              used[order[j]]<used[order[chosen]])) {
@@ -46,7 +49,7 @@ static int acquire_lazy(int n, const unsigned char* rows, int* order,
                 gap = diff;
             }
         }
-        int q = order[chosen];
+        int q = command>=0 ? command : order[chosen];
         if (repeats) ++used[q];
         else order[chosen] = -1;
         questions[step] = q;
@@ -66,4 +69,10 @@ extern "C" int acquire337(int n, const unsigned char* rows, int* order,
                           int remaining, int rounds, int (*ask)(int), int* sizes,
                           int* used) {
     return acquire_lazy<true>(n,rows,order,remaining,rounds,ask,sizes,used);
+}
+
+extern "C" int acquire338(int n, const unsigned char* rows, int* order,
+                          int remaining, int rounds, int (*ask)(int), int* sizes,
+                          int* used, int* instruction) {
+    return acquire_lazy<true,true>(n,rows,order,remaining,rounds,ask,sizes,used,instruction);
 }

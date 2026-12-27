@@ -15,7 +15,7 @@ from r323 import scan,other
 from r335 import widen
 
 
-def task(lib,key,gold):
+def task(lib,key,gold,arms="DRP"):
     test = words(key,900000000)
     truth = bytes(m.accepts(*gold,w) for w in test)
     tick = clock()
@@ -26,7 +26,7 @@ def task(lib,key,gold):
     pool = scan(lib,prefix)
     n = int((pool[:,0]<=int(pool[0,0])+1).sum())
     row = dict(key=key,gold=gold,n=n,common=clock()-tick,pool=pool.tobytes().hex())
-    for a in random.Random(key).sample('DRP',3):
+    for a in random.Random(key).sample(arms,len(arms)):
         start = clock()
         rng.setstate(state)
         trace = prefix.copy()
@@ -45,13 +45,25 @@ def task(lib,key,gold):
             order = np.array(order,np.int32)
             used = np.zeros(511,np.int32)
             used[qs[:36]] = 1
+            instruction = ct.c_int(-1)
+            fired = False
             @Answer
             def reply(q):
+                nonlocal fired
                 y = ask(q)
+                if a in 'TU':
+                    instruction.value = -1
+                    if not fired and cache.setdefault(q,y)!=y:
+                        fired = True
+                        instruction.value = q if a=='T' else -2
                 trace.append([q,y])
                 return y
-            idx = lib.acquire337(len(pool),pool.ctypes.data,order.ctypes.data,
-                                 len(order),12,reply,sizes.ctypes.data,used.ctypes.data)
+            args = (len(pool),pool.ctypes.data,order.ctypes.data,len(order),12,
+                    reply,sizes.ctypes.data,used.ctypes.data)
+            if a in 'TU':
+                idx = lib.acquire338(*args,ct.byref(instruction))
+            else:
+                idx = lib.acquire337(*args)
             assert 0<=idx<len(pool) and len(trace)==48
             raw = bytes(pool[idx,1:])
         assert len(raw)==11 and max(raw[:10])<5 and 0<raw[10]<31
@@ -65,7 +77,7 @@ def task(lib,key,gold):
     return row
 
 
-def main(root,so):
+def main(root,so,conflict=False):
     root.mkdir()
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0,{cpu})
@@ -82,6 +94,9 @@ def main(root,so):
     for seed in range(32701,32704):
         with np.load(f'results/r327_retry/{seed}.npz') as data:
             seen.update(map(tuple,data['edges']))
+    if conflict:
+        with open('results/r337/tasks.jsonl') as f:
+            seen.update(tuple(r['gold'][0]) for r in map(json.loads,f))
     meta = dict(cpu=m.cpu_model_name(),affinity=cpu,python=sys.version,numpy=np.__version__,
                 compiler=subprocess.getoutput('g++ -dumpfullversion'),excluded=len(seen),
                 revision=subprocess.getoutput('git rev-parse HEAD'))
@@ -93,14 +108,17 @@ def main(root,so):
     lib.acquire325.argtypes = [ct.c_int,ct.c_void_p,ct.c_void_p,ct.c_int,ct.c_int,Answer]
     lib.acquire336.argtypes = lib.acquire325.argtypes+[ct.c_void_p]
     lib.acquire337.argtypes = lib.acquire336.argtypes+[ct.c_void_p]
+    if conflict:
+        lib.acquire338.argtypes = lib.acquire337.argtypes+[ct.c_void_p]
     fixed = np.array(panel,np.int32)
     assert lib.build314(fixed.ctypes.data)==24276524
     meta['setup'] = clock()-tick
     with (root/'tasks.jsonl').open('x') as dst:
-        for seed in range(33701,33704):
+        start,count,arms = (33801,512,'DRTU') if conflict else (33701,384,'DRP')
+        for seed in range(start,start+3):
             stream = five_targets(seed,seen)
-            for i in range(384):
-                row = task(lib,seed*10000+i,next(stream))
+            for i in range(count):
+                row = task(lib,seed*10000+i,next(stream),arms)
                 print(json.dumps(row),file=dst,flush=True)
                 assert time.process_time()<240
     meta['cpu_s'] = time.process_time()
