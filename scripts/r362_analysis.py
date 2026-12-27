@@ -41,6 +41,8 @@ def report(root):
         out['tests'][metric] = dict(ratio=x.sum()/y.sum(),lo=lo,hi=hi,decision=decision,
             by_seed=(x.reshape(3,16).sum(1)/y.reshape(3,16).sum(1)).tolist())
     out['reuse_ns'] = out['arms']['D']['total_ns']-fit
+    savings = (data["L"]["total"]-data["D"]["total"]+fit/768).reshape(48,16).sum(1)
+    out["reuse_savings_ns_99"] = np.quantile(savings[ix].sum((1,2)),[.005,.995]).tolist()
     with gzip.open('results/r361/tasks.jsonl.gz','rt') as f:
         previous = list(map(json.loads,f))
     prior = json.loads(Path('results/r361/meta.json').read_text())['setup']
