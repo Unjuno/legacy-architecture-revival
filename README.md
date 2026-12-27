@@ -1,3 +1,5 @@
+**[R316](results/r316/README.md) · Bank and question crossover** — Widening the bank alone recovered one more language. Recomputing questions as well gained 19 and lost six, with mean policy time rising from 2.17 to 5.53 ms.
+
 **[R315](results/r315/README.md) · Fresh panel ablation** — All three indexes returned identical results on 1152 tasks (98.13% word accuracy, 967 exact). Omitting panel columns saved 15.89% of partial index space. The 5% warm time limit remains uncertain.
 
 **[R314](results/r314/README.md) · Exact partial index** — Index storage fell 71.3% and mean setup fell 79.0%. All 384 adaptive reconstructions matched the full index. Sixteen tasks including setup took 235 ms versus 667 ms.
