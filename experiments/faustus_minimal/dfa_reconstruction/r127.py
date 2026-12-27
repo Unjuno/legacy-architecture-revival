@@ -29,13 +29,13 @@ import r124 as ref
 m = ref.m
 
 
-def packed(key, answer, k, prior, *, short=False, revisit=None):
+def packed(key, answer, k, prior, *, short=False, revisit=None, calls=24):
     buckets = [full]
     initial = random.Random(key).sample(range(511),12)
     if short:
         initial = list(range(7)) + [q for q in initial if q >= 7][:5]
     trace = []
-    for j in range(24):
+    for j in range(calls):
         if j < 12:
             q = initial[j]
         elif j >= 20 and revisit is not None:
