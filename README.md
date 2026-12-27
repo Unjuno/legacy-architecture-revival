@@ -1,3 +1,5 @@
+**[R251 · Disputed votes](results/r251/README.md)** — 2.967× conditional speed but only 94.183% teacher accuracy. H06 UNCERTAIN.
+
 **[R250 · Standalone narrow compilation](results/r250/README.md)** — 80.3% lower mean build cost, 1.155× inference versus narrow voting. H09 UNCERTAIN, H2 FAIL.
 
 **[R249 · Fresh transfer comparison](results/r249/README.md)** — 2.354× versus wide voting (UNCERTAIN), 1.242× versus narrow voting (FAIL).

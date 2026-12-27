@@ -1503,3 +1503,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R249](../results/r249/README.md) fresh H2 failed versus the narrow control. Compare standalone narrow compilation next.
 
 [R250](../results/r250/README.md) narrow compilation cut mean build time but missed 2× inference. Test disputed cases separately.
+
+[R251](../results/r251/README.md) disputed cases missed the quality threshold. Test further observations under matched budgets.
