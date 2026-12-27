@@ -33,19 +33,22 @@ extern "C" size_t baseline_bytes() {
     return n+groups.capacity()*sizeof(Group)+masks.capacity()*sizeof(Panel)+sizeof(panel);
 }
 
-template<bool parallel, bool conserve, bool instrument=false, int observations=40, class Layout=void>
-static int scan222(const int *trace,Byte *out,int *stats) {
+template<bool parallel, bool conserve, bool instrument=false, int observations=40, class Layout=void, bool weighted=false>
+static int scan222(const int *trace,Byte *out,int *stats,const int *weights=nullptr) {
     if(items.empty()) return -1;
-    int offset[observations],total=0;
+    int offset[observations],total=0,mass=0;
     __m256i signs[observations];
     for(int i=0;i<observations;i++) {
         if(unsigned(trace[2*i])>=511 || unsigned(trace[2*i+1])>1) return -2;
         offset[i]=trace[2*i]*width;
-        total+=trace[2*i+1];
-        signs[i]=_mm256_set1_epi8(2*trace[2*i+1]-1);
+        int w=weighted ? weights[31-__builtin_clz(unsigned(trace[2*i]+1))] : 1;
+        if(w<1 || w>3) return -2;
+        mass+=w;
+        total+=w*trace[2*i+1];
+        signs[i]=_mm256_set1_epi8(w*(2*trace[2*i+1]-1));
     }
-    array<vector<uint32_t>,observations+1> bins;
-    int cutoff=observations,kept=0,visits=0;
+    array<vector<uint32_t>,observations*(weighted?3:1)+1> bins;
+    int cutoff=mass,kept=0,visits=0;
     const auto ids=_mm256_setr_epi8(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,
                                     16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31);
     if constexpr(instrument) stats[1]=stats[2]=0;
@@ -68,7 +71,7 @@ static int scan222(const int *trace,Byte *out,int *stats) {
         }
         if constexpr(conserve) {
             auto sum=_mm256_add_epi8(_mm256_add_epi8(d[0],d[1]),_mm256_add_epi8(d[2],d[3]));
-            d[4]=_mm256_sub_epi8(_mm256_set1_epi8(observations-2*total),sum);
+            d[4]=_mm256_sub_epi8(_mm256_set1_epi8(mass-2*total),sum);
         }
         // d = zeros minus ones. Predicting all zeros costs total.
         __m256i bound=_mm256_set1_epi8(total);
