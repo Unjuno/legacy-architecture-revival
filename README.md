@@ -1,3 +1,5 @@
+**[R361](results/r361/README.md) · Deferred likelihood votes** — Identical decisions on 1,536 archived and fresh tasks. On fresh tasks acquisition sped up 1.35× and the full path 1.058× versus dense likelihood voting. Dense voting was faster when most candidates contributed.
+
 **[R360](results/r360/README.md) · Likelihood voting** — On ordinary banks, changing question selection raised exact recovery from 704 to 721 of 768 at 18% higher total time. The one-point improvement threshold remains uncertain.
 
 **[R359](results/r359/README.md) · Weighted retrieval** — Nine more correct languages entered the 1,024-slot banks. Three became new exact recoveries on 768 tasks. Total measured cost rose 22%. Both one-point tests remain uncertain.
