@@ -1421,3 +1421,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R208](../results/r208/README.md) Earlier refresh gained two net recoveries. Test shortlist reordering alone.
 
 [R209](../results/r209/README.md) Reordering matched all refresh gains. Retain both orderings as controls for learned question selection.
+
+[R210](../results/r210/README.md) Global learned rank weights lost nine net recoveries. Test conditioning on ties.

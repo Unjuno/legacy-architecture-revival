@@ -6,7 +6,7 @@ from five_targets import five_targets
 import r110_family_generalization as m
 
 
-def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weighted=False, novelty=False):
+def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weighted=False, novelty=False, probe_policy=None):
     out.mkdir()
     seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
             for r in map(json.loads,p.open()) if r['target'] is None}
@@ -98,6 +98,8 @@ def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weigh
                         return m.accepts(*r["gold"],m.WORDS[q])^r["noise"][n-8+j]
                     except Exception:
                         return -1
+                if probe_policy and n==56:
+                    probe_policy(lib, rec, pool, extend, callback(answer))
                 if seed0==20901 and n==56:
                     from r209 import branches
                     branches(lib, trace, rec, pool, extend, callback(answer))

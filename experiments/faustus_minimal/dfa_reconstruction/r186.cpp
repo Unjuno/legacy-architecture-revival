@@ -19,8 +19,8 @@ static void expand(const U *t, Row& votes) {
     for(int i=0;i<511;i++) votes[i]=(t[10]>>state[i])&1;
 }
 
-template<bool lazy,int steps=16,int initial=40,bool weighted=false>
-static int run(const U *pool,Answer answer,int *trace,int *stats,U *updated=nullptr,U *used=nullptr) {
+template<bool lazy,int steps=16,int initial=40,bool weighted=false,bool learned=false>
+static int run(const U *pool,Answer answer,int *trace,int *stats,U *updated=nullptr,U *used=nullptr,const int *prior=nullptr) {
     constexpr int capacity=lazy ? 256 : 1024;
     Row rows[capacity];
     int filled=0, single=0, slot[1024], loss[1024];
@@ -53,10 +53,12 @@ static int run(const U *pool,Answer answer,int *trace,int *stats,U *updated=null
         }
         using Count = std::conditional_t<weighted, int64_t, int>;
         Count sum[511]={}, total=0;
+        int rank=0;
         for(int i:top) {
             cache(i);
             const Row& row=rows[slot[i]];
             Count weight=1;
+            if constexpr(learned) weight=prior[rank++];
             if constexpr(weighted) {
                 int excess=loss[i]-loss[top[0]];
                 if(excess>12) weight=0;
@@ -122,4 +124,9 @@ extern "C" int select196(int lazy,const U *pool,Answer answer,int *trace,int *st
 
 extern "C" int extend206(const U *pool,Answer answer,int *trace,int *stats,U *updated) {
     return run<true,3,48>(pool,answer,trace,stats,updated);
+}
+
+extern "C" int extend210(const U *pool,Answer answer,int *trace,int *stats,U *updated,const int *prior) {
+    for(int i=0;i<16;i++) if(prior[i]<1 || prior[i]>1153) return -4;
+    return run<true,8,56,false,true>(pool,answer,trace,stats,updated,nullptr,prior);
 }

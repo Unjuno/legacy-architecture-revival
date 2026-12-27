@@ -12,7 +12,7 @@ logs = list(map(json.loads,(root/'runs.jsonl').open()))
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
         for r in map(json.loads,p.open()) if r['target'] is None}
 seed0 = rows[0]["key"]//1000
-assert seed0 in (19001,19101,19201,19301,19401,19501,20501,20601,20701,20801,20901)
+assert seed0 in (19001,19101,19201,19301,19401,19501,20501,20601,20701,20801,20901,21001)
 size = 320 if seed0 in (20501,20601) else 128
 assert len(rows)==len(logs)==3*size
 for cycle in (178,179,180,183,187,188,189) + tuple(range(190,seed0//100)):
@@ -147,6 +147,33 @@ def run(block):
                 ranked = sorted(map(int,loss))
                 rec['gap'] = ranked[1]-ranked[0]
                 rec['mass'] = sum(19**(12+ranked[0]-v) for v in ranked[1:] if v-ranked[0]<=12)
+                if seed0==21001:
+                    prior = json.loads((root/'fit.json').read_text())['weights']
+                    for mode in ('order','learned','analytic'):
+                        arm = log[mode]
+                        rank = list(range(len(pool)))
+                        if mode=='order':
+                            rank.sort(key=lambda i:(loss[i],*pool[i,1:]))
+                        final = loss.copy()
+                        assert len(arm['trace'])==8
+                        for j,(word,y) in enumerate(arm['trace'],48):
+                            top = sorted(rank,key=final.__getitem__)[:16]
+                            v = votes[top]
+                            w = np.ones(16,np.int64)
+                            if mode=='learned':
+                                w = np.array(prior,np.int64)
+                            if mode=='analytic':
+                                gaps = final[top]-final.min()
+                                w = np.array([19**(12-int(g)) if g<=12 else 0 for g in gaps],np.int64)
+                            score = np.minimum(w@v,w@(1-v))
+                            assert word==np.where(v[0]!=v[1],score,-1).argmax()
+                            assert y==m.accepts(*r['gold'],m.WORDS[word])^r['noise'][j]
+                            final += votes[:,word]!=y
+                        assert arm['selected']==final.argmin()
+                        table = pool[final.argmin(),1:].tolist()
+                        assert table==arm['model']
+                        rec[mode] = int(m.equivalent((table[:10],table[10]),r['gold']))
+                        assert rec[mode]==int(table==target)
                 if seed0==20901:
                     fresh = full_pool(dict(trace=r['trace']+x['trace']))
                     assert hashlib.sha256(fresh.tobytes()).hexdigest()==log['fresh']['fresh_digest']
