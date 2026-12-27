@@ -1,0 +1,26 @@
+{
+  "C": {
+    "exact": 704,
+    "absent": 27,
+    "tie": 14,
+    "strict_loss": 23
+  },
+  "Q": {
+    "exact": 709,
+    "absent": 18,
+    "tie": 14,
+    "strict_loss": 27
+  },
+  "A": {
+    "exact": 721,
+    "absent": 27,
+    "tie": 7,
+    "strict_loss": 13
+  },
+  "W": {
+    "exact": 724,
+    "absent": 18,
+    "tie": 11,
+    "strict_loss": 15
+  }
+}

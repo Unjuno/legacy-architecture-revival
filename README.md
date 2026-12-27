@@ -1,3 +1,5 @@
+**[R360](results/r360/README.md) · Likelihood voting** — On ordinary banks, changing question selection raised exact recovery from 704 to 721 of 768 at 18% higher total time. The one-point improvement threshold remains uncertain.
+
 **[R359](results/r359/README.md) · Weighted retrieval** — Nine more correct languages entered the 1,024-slot banks. Three became new exact recoveries on 768 tasks. Total measured cost rose 22%. Both one-point tests remain uncertain.
 
 **[R358](results/r358/README.md) · Rechecking noisy answers** — Independent repeats lost four exact recoveries versus 1,413/1,536 with unused questions. Persistent repeats lost 30. Initial retrieval omitted the correct language on 52 tasks.
