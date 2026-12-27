@@ -1,3 +1,4 @@
+import numpy as np
 from r130 import b, bounded, clock, agreement, m, Path, random, sys, json
 out = Path(sys.argv[2])
 out.mkdir()
