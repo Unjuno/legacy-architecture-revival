@@ -1085,3 +1085,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R293](../results/r293/README.md) H02 and coverage H06 passed, H10 uncertain. Test shared unresolved suffix conflicts.
 
 [R294](../results/r294/README.md) extended bounds improved point estimates. Test tie resolution on fixed candidate pools.
+
+[R295](../results/r295/README.md) tie selection uncertain. Compare matched distinguishing and random queries.

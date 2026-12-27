@@ -1,3 +1,5 @@
+**[R295](results/r295/README.md) · Frozen ties** — Behavioral consensus raised observed word accuracy on all four pools, with no gain in exact recovery over first minimum. Registered effects uncertain.
+
 **[R294](results/r294/README.md) · Unresolved transitions** — Shared suffix conflicts raised empirical recovery from 92 to 138/384. Learned extension reached 146, catalogue 156. All three registered comparisons uncertain.
 
 **[R293](results/r293/README.md) · Partial consistency** — Empirical recovery increased from 2 to 107/384, learned beam 130, catalogue 180. Incremental learned benefit uncertain.
