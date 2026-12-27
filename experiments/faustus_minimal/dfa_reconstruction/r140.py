@@ -48,10 +48,10 @@ def replay(row,i):
         loss += cols[q]^y
         if j>=24:
             a,b = np.partition(loss,1)[:2]
-            if b-a>=4:
+            if b-a>=gap:
                 break
     result = dict(key=key,target=target)
-    if b-a<4:
+    if b-a<gap:
         return result
     result.update(prefix=j,leader=int(loss.argmin()),rivals=int(np.count_nonzero(loss==b)))
     for greedy in (bool(i%2),not bool(i%2)):
@@ -64,6 +64,7 @@ def replay(row,i):
     return result
 
 
+gap = 2 if sys.argv[2:]==["--r141"] else 4
 out = Path(sys.argv[1])
 out.mkdir()
 cat = m.build_catalog()
