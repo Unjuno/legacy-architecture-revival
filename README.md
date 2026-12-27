@@ -1,3 +1,5 @@
+**[R363](results/r363/README.md) · Balanced routing replication** — On 384 new tasks across all six execution orders, reusing the rule saved 15 ms in aggregate but the 99% interval included slowdown. Prioritize retrieval over dispatch tuning.
+
 **[R362](results/r362/README.md) · Prefix dispatch** — Routing preserved all 768 decisions but cost 6.542 s including fitting vs 6.415 s for fixed deferral. Savings with reuse remain uncertain.
 
 **[R361](results/r361/README.md) · Deferred likelihood votes** — Identical decisions on 1,536 archived and fresh tasks. On fresh tasks acquisition sped up 1.35× and the full path 1.058× versus dense likelihood voting. Dense voting was faster when most candidates contributed.
