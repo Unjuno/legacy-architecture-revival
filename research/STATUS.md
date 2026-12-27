@@ -1091,3 +1091,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R296](../results/r296/README.md) fixed tie sets cannot reach 95% on archived words. Reopen near-minima at matched query counts.
 
 [R297](../results/r297/README.md) adjacent-tier voting reached 94.34% on archived L. Compare against full catalogue at exactly 48 answers on new tasks.
+
+[R298](../results/r298/README.md) catalogue preferred at 48 answers. Audit covered misses and teacher voting before further transfer work.

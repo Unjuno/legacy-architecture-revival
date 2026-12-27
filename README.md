@@ -1,3 +1,5 @@
+**[R298](results/r298/README.md) · Fresh 48-answer comparison** — Catalogue 97.90% word accuracy, learned beam 94.14%, empirical beam 93.58%. The learned beam failed the one-point retention margin.
+
 **[R297](results/r297/README.md) · Adjacent loss tier** — Weighted questions recovered 239/384 learned-pool targets with 94.34% word accuracy. Learned benefit reversed in one block. All three decisions uncertain.
 
 **[R296](results/r296/README.md) · Distinguishing questions** — Four targeted answers recovered 199/384 versus 159 random on learned pools. Even test-informed selection within these ties tops out at 93.02% word accuracy.
