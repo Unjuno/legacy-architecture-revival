@@ -31,7 +31,7 @@ def score(t,qs,y):
     return loss,(balance>0)@(1<<np.arange(5))
 
 
-def beam(key,trace,heads,arm,partial=score):
+def beam(key,trace,heads,arm,partial=score,width=32):
     learned = arm in 'LH'
     rng = np.random.default_rng(key+329000000)
     q,y = np.array(trace).T
@@ -58,9 +58,9 @@ def beam(key,trace,heads,arm,partial=score):
         counts.append(len(v))
         if arm in 'CH' or j==9:
             loss,mask = (score if j==9 else partial)(candidates,bits,y)
-            order = np.lexsort((rank,loss))[:32]
+            order = np.lexsort((rank,loss))[:width]
         else:
-            order = np.argsort(rank,kind='stable')[:32]
+            order = np.argsort(rank,kind='stable')[:width]
         t = candidates[order]
         history.append(t)
         if learned:
