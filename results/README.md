@@ -478,3 +478,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R145](../results/r145/README.md) familiar-language recovery collapsed on new question panels. [R146](../results/r146/README.md) reversed the local sensitivity hypothesis at matched bit distance. Next train with multiple panels at fixed update count.
 
 [R147](../results/r147/README.md) eight training panels improved length-64 agreement but direct recovery remained 0/768 (FAIL). Assisted recovery 228 vs 224 classical. Next isolate transition and acceptance errors.
+
+[R148](../results/r148/README.md) only one of 768 eight-panel transition graphs permits exact recovery by mask repair (five-point contrast UNCERTAIN). [R149](../results/r149/README.md) majority recovered 649 with correct transitions supplied (diagnostic PASS), 223 with classical transitions. Next target transition acquisition.
