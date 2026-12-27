@@ -926,3 +926,5 @@ R118 post-hoc ambiguity grouping found 162/512 tasks uniquely identifiable from 
 [R196](results/r196/README.md) Compiled tables averaged 2.97× teacher throughput at −0.049 pp. H2 remains UNCERTAIN on teacher gain and blockwise timing.
 
 [R197](results/r197/README.md) Exact early stopping on 768 tasks yielded 2.01× pooled compiled throughput at −0.047 pp. H2 UNCERTAIN across blocks.
+
+[R198](results/r198/README.md) H2 FAIL. Word-level stopping cut teacher work by 33.2%. Compilation yielded 1.44× throughput, below 2× in every block.

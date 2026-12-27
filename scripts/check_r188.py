@@ -11,8 +11,8 @@ logs = list(map(json.loads,(root/'acquired.jsonl').open()))
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
         for r in map(json.loads,p.open()) if r['target'] is None}
 first = rows[0]['key']//1000
-steps = {18801:16,19601:8,19701:8}[first]
-size = 256 if first==19701 else 128
+steps = {18801:16,19601:8,19701:8,19801:8}[first]
+size = 256 if first>=19701 else 128
 assert len(rows)==len(logs)==3*size
 for cycle in (178,179,180,183,187)+tuple(range(188,first//100)):
     folder = Path(f'results/r{cycle}')
@@ -67,7 +67,7 @@ def run(block):
         yes = np.array(weights)@votes
         labels = np.where(2*yes==sum(weights),votes[0],2*yes>sum(weights))
         diff = (votes[:,:256]!=labels[:256]).sum(1)
-        if first==19701 and bank[1]:
+        if first>=19701 and bank[1]:
             assert log['mismatch'] is None
         else:
             assert diff.tolist()==log['mismatch']
@@ -75,16 +75,18 @@ def run(block):
         assert log['compiled']==pool[order[choice],1:].tolist()
         if bank[1]:
             assert choice==0 and not diff[0]
-        order = rng.sample('DTUC',4)
+        arms = 'DTBC' if first==19801 else 'DTUC'
+        order = rng.sample(arms,4)
         assert [k for k,t in test['samples']]==sum((order[j:]+order[:j] for j in range(4)),[])
         truth = np.array([m.accepts(*r['gold'],w) for w in words[256:]])
         v = log['compiled']
         rec = dict(key=key,dominant=bank[1],changed=int(choice!=0),n=len(weights),
                    D_exact=direct['exact'],C_exact=int(m.equivalent((v[:10],v[10]),r['gold'])),
                    disagreements=int(sum(labels[256:]!=votes[0,256:])))
-        if first==19701:
+        if first>=19701:
             # Earliest prefix where both extreme completions give the same labels.
             partial = np.zeros(64, dtype=np.int64)
+            depths = np.ones(64,int) if bank[1] else np.zeros(64,int)
             for j,w in enumerate(weights):
                 partial += w*votes[j,256:]
                 if bank[1]:
@@ -95,11 +97,15 @@ def run(block):
                 fallback = votes[0,256:]
                 left = np.where(low==0,fallback,low>0)
                 right = np.where(high==0,fallback,high>0)
+                depths[(depths==0)&(left==right)] = j+1
                 if np.array_equal(left,right):
                     assert np.array_equal(left,labels[256:])
                     break
             rec['prefix'] = j+1
-        for k,pred in dict(D=votes[0],T=labels,U=labels,C=votes[choice]).items():
+            if first==19801:
+                assert depths.min()>=1 and depths.max()==j+1
+                rec['depths'] = depths.tolist()
+        for k,pred in zip(arms,(votes[0],labels,labels,votes[choice])):
             assert pred[256:].astype(int).tolist()==test['outputs'][k]
             times = [t/16 for arm,t in test['samples'] if arm==k]
             assert len(times)==4 and min(times)>0

@@ -6,11 +6,11 @@ from five_targets import five_targets
 import r110_family_generalization as m
 
 out = Path(sys.argv[1])
-if sys.argv[3:] not in ([], ["--r196"], ["--r197"]):
-    raise SystemExit("optional argument: --r196 or --r197")
+if sys.argv[3:] not in ([], ["--r196"], ["--r197"], ["--r198"]):
+    raise SystemExit("optional argument: --r196, --r197 or --r198")
 short = bool(sys.argv[3:])
-fast = sys.argv[3:] == ["--r197"]
-first = 19701 if fast else (19601 if short else 18801)
+fast = sys.argv[3:] in (["--r197"], ["--r198"])
+first = int(sys.argv[3][3:])*100+1 if short else 18801
 steps = 8 if short else 16
 out.mkdir()
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')

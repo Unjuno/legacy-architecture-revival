@@ -5,8 +5,17 @@
 
 int classify5(const uint8_t *,const char *,unsigned,uint8_t *);
 
+#ifdef R198
+#define R197
+#include "r198.h"
+#endif
+
 // Packed banks are produced and validated offline. Weight sums fit int64.
 int vote188(int arm,const uint8_t *p,const char *input,uint8_t *out) {
+#ifdef R198
+    if(arm=='T') return word_vote(p,input,out,NULL);
+    if(arm=='B') arm='T';
+#endif
     if(arm=='D'||arm=='C') return classify5(p,input,70,out);
     if((arm!='T'&&arm!='U')||!p[0]||p[0]>16||p[1]>1) return -1;
     if(arm=='T'&&p[1]) return classify5(p+2,input,70,out);

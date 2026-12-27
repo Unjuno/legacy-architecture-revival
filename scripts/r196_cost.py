@@ -7,10 +7,12 @@ import numpy as np
 root = Path(sys.argv[1])
 audit = json.loads((root/'audit.json').read_text())
 rows = list(map(json.loads, (root/'scores.jsonl').open()))
-assert len(rows) == {19601:384,19701:768}[rows[0]["key"]//1000]
+assert len(rows) == {19601:384,19701:768,19801:768}[rows[0]["key"]//1000]
 shared = audit['total_ms']/1000
 teacher = shared + audit['teacher_ms']/1000
 cost = dict(D=shared, T=teacher, C=teacher+audit['compile_ms']/1000)
+if 'B' in rows[0]:
+    cost['B'] = teacher
 report = {}
 for k, offline in cost.items():
     accuracy, ns = np.array([r[k] for r in rows]).T
