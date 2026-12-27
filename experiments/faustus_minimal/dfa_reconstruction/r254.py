@@ -9,7 +9,9 @@ import numpy as np
 from r253 import caps, clock, compile_prefix, count, library, m, scan, update
 
 
-def ask(pool,answer):
+def ask(pool,answer,stop=None):
+    if stop is not None and stop(pool[:,0],4):
+        return []
     state = np.zeros((len(pool),511),np.uint8)
     tables = pool[:,1:]
     idx = np.arange(len(pool))[:,None]
@@ -22,6 +24,8 @@ def ask(pool,answer):
     loss = pool[:,0].astype(int)
     trace = []
     for j in range(4):
+        if j and stop is not None and stop(loss,4-j):
+            break
         # Histogram by loss before applying arbitrary-precision likelihoods.
         margin = [0]*511
         for v in sorted(set(loss)):

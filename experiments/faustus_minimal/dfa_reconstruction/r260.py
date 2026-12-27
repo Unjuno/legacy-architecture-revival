@@ -23,7 +23,7 @@ def audit(lib, obs, reference):
     return expected[0],check
 
 
-def build(lib, key, gold, early, *, shortlist=False, selector=None):
+def build(lib, key, gold, early, *, shortlist=False, selector=None, stop=None):
     start = clock()
     rng = random.Random(key)
     noise = [int(rng.random()<.05) for _ in range(52)]
@@ -50,7 +50,12 @@ def build(lib, key, gold, early, *, shortlist=False, selector=None):
         pool[:,0] = loss
         candidates = pool[loss.argsort(kind='stable')[:256]]
     refreshed = clock()
-    last = ask(candidates,lambda q,j:answer(q,48+j))
+    if stop is not None:
+        if selector is None or early:
+            raise ValueError("stopping requires late selective ranking")
+        stop = stop(int(original[-1,0]),int(candidates[-1,0]))
+    last = ask(candidates,lambda q,j:answer(q,48+j),stop)
+
     obs = np.array(prefix+last,np.int32)
     asked = clock()
     if selector is not None:
@@ -61,6 +66,7 @@ def build(lib, key, gold, early, *, shortlist=False, selector=None):
         if selector is None:
             final = order(original,middle,last)[:16]
     else:
+        assert len(last)==4
         full = np.empty_like(pool)
         assert lib.refresh256(obs.ctypes.data,full.ctypes.data)==1024
         fallback = bool(full[-1,0]<=full[15,0])
