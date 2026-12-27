@@ -11,7 +11,7 @@ import time
 import numpy as np
 from r181 import encode, MLPClassifier
 from r326 import construct
-from r350 import Answer, clock, five_targets, m, RATES, setup, trial, words
+from r350 import excluded, Answer, clock, five_targets, m, RATES, setup, trial, words
 from r352 import calibrate
 
 
