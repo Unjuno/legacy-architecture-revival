@@ -1,3 +1,5 @@
+**[R353](results/r353/README.md) · Consumer transfer** — Calibrated questions improved bank recovery from 642 to 709 and assisted search from 296 to 356 of 768. Direct generation recovered zero under either policy. Even optimal acceptance labels on its calibrated-input graphs reach only 73.87% uniform length-70 accuracy.
+
 **[R352](results/r352/README.md) · Validating reliability** — A held-out flip check gained 46 exact recoveries versus disagreement alone on H64. Across three channels it missed the improvement target over both pooled and per-length counts.
 
 **[R351](results/r351/README.md) · Reliability shift** — Current calibration added 45 exact recoveries on 768 new H tasks and 17 with reversed reliability. Stale question factors lost 33 versus disagreement alone after reversal. Uniform noise remains uncertain.
