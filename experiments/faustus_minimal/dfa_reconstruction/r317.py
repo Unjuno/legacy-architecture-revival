@@ -54,10 +54,10 @@ def route(a,inputs,key):
     return dict(wide=wide,scores=scores,ns=clock()-tick)
 
 
-def batch(lib,stream,key):
+def batch(lib,stream,key,router=route,increment=None):
     group = [prepare(lib,key+j,next(stream)) for j in range(32)]
     inputs = [(bank,r['n'],r['trace']) for r,bank,_ in group]
-    routes = {a:route(a,inputs,key) for a in random.Random(key).sample('HRLNW',5)}
+    routes = {a:router(a,inputs,key) for a in random.Random(key).sample('HRLNW',5)}
     for j,(r,bank,flips) in enumerate(group):
         gold = r['gold']
         test = words(r['key'],900000000)
@@ -66,7 +66,10 @@ def batch(lib,stream,key):
             return m.accepts(*gold,m.WORDS[q])^flips[i]
         for a in random.Random(r['key']+1).sample('HRLNW',5):
             tick = clock()
-            size = r['w'] if j in routes[a]['wide'] else r['n']
+            size = r["n"]
+            if j in routes[a]["wide"]:
+                size = r["w"] if increment is None else size+increment
+            assert size<=r["w"]
             policy = acquire(bank[:size],r['trace'],r['key'],answer)
             raw = bytes(bank[policy['steps'][-1][-1],1:])
             assert len(raw)==11 and max(raw[:10])<5 and 0<raw[-1]<31
