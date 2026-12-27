@@ -1019,3 +1019,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R258](../results/r258/README.md) conditional accumulation failed. [R259](../results/r259/README.md) explicit AVX2 passed the local gate. Next measure full construction against late refresh on fresh tasks.
 
 [R260](../results/r260/README.md) failed both gates on fresh tasks. Next isolate final scan cost and quality under fixed observations.
+
+[R261](../results/r261/README.md) saves construction time but misses the rare-loss guard. Next test selective final search.

@@ -1,3 +1,5 @@
+**[R261](results/r261/README.md) · Omit final catalogue search** — 42.8% less construction time with shared setup, four regressions in 768 tasks. Quality UNCERTAIN.
+
 **[R260](results/r260/README.md) · Fresh 192-task comparison** — Early refresh cost 24.5% more with no supported accuracy gain. Keep late refresh.
 
 **[R259](results/r259/README.md) · Exact DFA pool refresh** — 5.03× local speedup with unchanged tables. [R258](results/r258/README.md) slowed down. Full-path advantage remains open.
