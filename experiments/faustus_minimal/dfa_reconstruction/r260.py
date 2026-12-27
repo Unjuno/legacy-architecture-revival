@@ -23,7 +23,7 @@ def audit(lib, obs, reference):
     return expected[0],check
 
 
-def build(lib, key, gold, early, *, shortlist=False):
+def build(lib, key, gold, early, *, shortlist=False, selector=None):
     start = clock()
     rng = random.Random(key)
     noise = [int(rng.random()<.05) for _ in range(52)]
@@ -34,7 +34,7 @@ def build(lib, key, gold, early, *, shortlist=False):
     qs = panel+random.Random(key+1000000).sample(other,16)
     initial = [[q,answer(q,j)] for j,q in enumerate(qs)]
     pool = scan(lib,initial)
-    if shortlist:
+    if shortlist or selector is not None:
         original = pool.copy()
     loss,b = query(lib,'B',key,pool,lambda q,j:answer(q,40+j))
     pool[:,0] = loss
@@ -53,9 +53,13 @@ def build(lib, key, gold, early, *, shortlist=False):
     last = ask(candidates,lambda q,j:answer(q,48+j))
     obs = np.array(prefix+last,np.int32)
     asked = clock()
+    if selector is not None:
+        final = selector(original,pool,last)
+        shortlist = final is not None
     if shortlist:
         fallback = False
-        final = order(original,middle,last)[:16]
+        if selector is None:
+            final = order(original,middle,last)[:16]
     else:
         full = np.empty_like(pool)
         assert lib.refresh256(obs.ctypes.data,full.ctypes.data)==1024
