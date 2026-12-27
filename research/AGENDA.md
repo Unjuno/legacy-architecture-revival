@@ -1573,3 +1573,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R286](../results/r286/README.md) weighted selection inconclusive. Interleave both policies against a common teacher control.
 
 [R287](../results/r287/README.md) common-teacher speed uncertain. Isolate dispatch overhead with matched native repetitions.
+
+[R288](../results/r288/README.md) dispatch sensitivity observed. Test distinct requests with packing charged next.

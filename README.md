@@ -1,3 +1,5 @@
+**[R288](results/r288/README.md) · Dispatch timing** — Moving repetitions into C changed pooled speedup from 1.759× to 2.051× on identical requests. Both registered timing gates remain uncertain.
+
 **[R287](results/r287/README.md) · Interleaved timing** — 1.740× for weighted selection against the fastest common teacher. The twofold point estimate did not recur.
 
 **[R286](results/r286/README.md) · Weighted questions** — Compiled accuracy changed by −0.0034 pp. Mean speedup 2.054× against a slower teacher. H06 and H2 uncertain.

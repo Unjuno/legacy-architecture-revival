@@ -11,3 +11,5 @@ python scripts/test_r248.py "$p/bench.so"
 for run in 0 1; do
     python "$d/r288.py" "$out" "$p/bench.so" "$run"
 done
+python scripts/r288_analysis.py "$out" > "$out/summary.json"
+python scripts/test_r288.py "$out"
