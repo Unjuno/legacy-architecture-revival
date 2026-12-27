@@ -1,3 +1,5 @@
+**[R276](results/r276/README.md) · Independent replication** — Native scoring cut repeated build time by 24.14% with identical outputs on 1,536 fresh tasks. Serving speed untested.
+
 **[R275](results/r275/README.md) · Native question scoring** — 21.1% mean full-build savings with identical outputs. The 20% gate remains uncertain. [R274 profile](results/r274/README.md).
 
 **[R273](results/r273/README.md) · Unfiltered build comparison** — All 1,536 tables preserved. Compilation took only 2% of reference build time, so the 5% savings gate failed.

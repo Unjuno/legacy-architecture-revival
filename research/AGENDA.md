@@ -1549,3 +1549,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R273](../results/r273/README.md) output preserved but full-build speed gate failed. Profile acquisition next.
 
 [R274](../results/r274/README.md) located the adaptive query cost. [R275](../results/r275/README.md) preserved outputs with 21.1% mean savings. Repeat both orders within each fresh task.
+
+[R276](../results/r276/README.md) passed the repeated-build gate. Compare learned selection and generation with matched observations next.
