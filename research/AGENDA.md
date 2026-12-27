@@ -1325,3 +1325,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R160](../results/r160/README.md) Gap four preserved all 1536 fixed decisions but saved only 4.1–5.9% mean build time (FAIL).
 
 [R161](../results/r161/README.md) Sparse voting missed the time gate (FAIL). Native dense voting preserved all decisions and reduced mean build time 18–20% versus NumPy.
+
+[R162](../results/r162/README.md) Fixed 24 questions, 5% flips. Classical 353/768, eight-corruption direct 8, assisted 337. H10 UNCERTAIN. Two transition edits plus arbitrary masks can rescue at most 201 total.
