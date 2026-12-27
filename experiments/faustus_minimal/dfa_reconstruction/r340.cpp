@@ -2,8 +2,9 @@
 
 // One group per answer signature on the current, still unanswered batch.
 extern "C" int batch340(const unsigned char* rows, int* order, int count,
-                         int width, int diverse, int (*ask)(int)) {
-    if ((width!=4 && width!=12) || count<12 || count>511) return -1;
+                         int schedule, int diverse, int (*ask)(int)) {
+    // Negative codes reserve a singleton. -2 restricts its vote to ties.
+    if ((schedule!=4 && schedule!=12 && schedule!=3 && schedule!=-1 && schedule!=-2) || count<12 || count>511) return -1;
     std::vector<unsigned char> votes(1024*512);
     int loss[1024];
     for (int i=0; i<1024; ++i) {
@@ -15,11 +16,14 @@ extern "C" int batch340(const unsigned char* rows, int* order, int count,
             votes[512*i+q] = (t[11]>>h[q])&1;
         }
     }
+    int width;
     for (int offset=0; offset<12; offset+=width) {
+        width = schedule>0 ? schedule : (offset<8 ? 4 : offset==8 ? 3 : 1);
         int best = *std::min_element(loss,loss+1024);
+        bool ties = schedule==-2 && offset==11 && std::count(loss,loss+1024,best)>1;
         std::vector<std::vector<int>> groups(1);
         for (int i=0; i<1024; ++i)
-            if (loss[i]<=best+1) groups[0].push_back(i);
+            if (loss[i]<=best+int(!ties)) groups[0].push_back(i);
         int questions[12], single[512] = {};
         for (int j=0; j<width; ++j) {
             int gain[512] = {};

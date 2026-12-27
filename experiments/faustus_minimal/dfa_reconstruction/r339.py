@@ -62,7 +62,8 @@ def task(lib,key,gold,weights,batch=False,*,policies=None,pause=None):
         trace = prefix.copy()
         @Answer
         def reply(q):
-            if pause and (len(trace)-36) % (4 if a=="Q" else 1)==0:
+            if pause and (len(trace)-36 in (0,4,8,11) if a in 'TW'
+                          else (len(trace)-36) % {'Q':4,'U':3}.get(a,1)==0):
                 pause()
             y = m.accepts(*gold,m.WORDS[q])^int(rng.random()<.05)
             trace.append([q,y])
@@ -72,9 +73,9 @@ def task(lib,key,gold,weights,batch=False,*,policies=None,pause=None):
             margin = abs(forward(encode(prefix),weights)-.5)
             priority = priority[np.argsort(margin[priority],kind='stable')]
         ranked = clock()
-        if batch and a in 'SBHQ':
+        if batch and a in 'SBHQTWU':
             idx = lib.batch340(pool.ctypes.data,priority.ctypes.data,len(priority),
-                               4 if a=='Q' else 12,int(a!='S'),reply)
+                               {'Q':4,'U':3,'W':-1,'T':-2}.get(a,12),int(a!='S'),reply)
         elif a in 'RL':
             idx = lib.fixed339(pool.ctypes.data,priority.ctypes.data,reply)
         else:
