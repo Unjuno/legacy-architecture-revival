@@ -11,8 +11,11 @@ root = Path(sys.argv[1])
 probes = sys.argv[2:]==['--r268']
 width = 128 if probes else 256
 conditional = sys.argv[2:]==['--r265']
-stopped = probes or conditional or sys.argv[2:]==['--r264']
+matched = sys.argv[2:]==["--r283"]
+stopped = matched or probes or conditional or sys.argv[2:]==['--r264']
 seeds = range(26301,26304) if stopped else range(24901,24904)
+if matched:
+    seeds = range(38401,38404)
 if conditional:
     seeds = range(26501,26504)
 if probes:
