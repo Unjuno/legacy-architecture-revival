@@ -27,7 +27,7 @@ def encode(t):
 
 def fit():
     x,y = [],[]
-    for name in ('r273','r276',*prior):
+    for name in ('r273','r276'):
         with open('results/'+name+'/runs.jsonl') as src:
             for r in map(json.loads,src):
                 x.append(features(r['evidence']))
