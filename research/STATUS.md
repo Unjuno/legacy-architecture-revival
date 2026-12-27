@@ -833,3 +833,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R165b](../results/r165b/README.md) Refresh recovered 559/768 vs 553 fixed (FAIL at +5 pp). Initial R165 invalid and archived separately.
 
 [R166](../results/r166/README.md) With refresh, earlier adaptation recovered 680/768 versus 558 (PASS). Freezing sixteen after twelve answers caps expected recovery at 51.64% even with eligibility known.
+
+[R167](../results/r167/README.md) Stable top sixteen preserved all 768 decisions. Construction plus one batch 2.53–2.66× faster than NumPy (PASS), 1.67–1.87× vs native full sort. Shared inference unchanged.
