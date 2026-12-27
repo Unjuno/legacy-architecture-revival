@@ -14,7 +14,7 @@ from r296 import predictions
 from r298 import clock,m,panel,words
 
 
-def acquire(bank,trace,key,answer):
+def acquire(bank,trace,key,answer,retain=False):
     tick = clock()
     loss = bank[:,0].astype(int)
     votes = predictions(bank[:,1:])
@@ -29,7 +29,8 @@ def acquire(bank,trace,key,answer):
         y = answer(q,j)
         loss += votes[:,q]!=y
         steps.append([q,y,int(loss.argmin())])
-    return dict(steps=steps,ns=clock()-tick)
+    result = dict(steps=steps,ns=clock()-tick)
+    return (result,loss,votes) if retain else result
 
 
 def task(lib,r):
