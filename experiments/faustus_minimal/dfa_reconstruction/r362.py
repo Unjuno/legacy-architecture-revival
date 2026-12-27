@@ -27,7 +27,7 @@ def fit_route(rows):
     return dict(objective=best[0],slack=best[1],rank=best[2],ns=clock()-tick)
 
 
-def trial(lib,key,gold,weights,priority,rule,*,rates=RATES['H'],arms='ALD',offset=962000000):
+def trial(lib,key,gold,weights,priority,rule,*,rates=RATES['H'],arms='ALD',offset=962000000,order_override=None):
     test = words(key,offset)
     truth = bytes(m.accepts(*gold,w) for w in test)
     tick = clock()
@@ -56,7 +56,7 @@ def trial(lib,key,gold,weights,priority,rule,*,rates=RATES['H'],arms='ALD',offse
     tick = clock()
     bank = scan(lib,prefix)
     row['Cbank'] = dict(retrieve=clock()-tick,pool=bank.tobytes().hex())
-    for a in random.Random(key+362).sample(arms,len(arms)):
+    for a in (order_override or random.Random(key+362).sample(arms,len(arms))):
         retrieved = clock()
         trace = prefix.copy()
         rng.setstate(state)
