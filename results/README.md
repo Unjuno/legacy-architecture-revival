@@ -466,3 +466,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R138](../results/r138/README.md) gap four reduced mean build time by 32–36% but missed the risk gate (UNCERTAIN). The sole regression agrees on every length-64 string. Next test a short distinguishing query before stopping.
 
 [R139](../results/r139/README.md) passed the development cost and risk gates versus fixed 48. The extra probe changed zero outputs versus plain stopping and missed the archived failure. Next compare verification across tied candidates with matched random probes.
+
+[R140](../results/r140/README.md) passed the separation target without changing recovery. [R141](../results/r141/README.md) failed the one-point recovery target at earlier intervention (1470 greedy vs 1465 random of 1512). Ordinary continuation recovered 1473 post hoc. Next compare learned and classical proposals before margins widen.
