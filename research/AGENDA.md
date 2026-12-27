@@ -1407,3 +1407,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R201](../results/r201/README.md) Exact-target training repaired 16 languages and broke ten. The uniform tie expectation nearly matched learned recovery.
 
 [R202](../results/r202/README.md) Matched and reversed structural weights gave opposite signs for learned tie selection. H06 UNCERTAIN.
+
+[R203](../results/r203/README.md) Recalibration after synthetic reversal gained 2.61 pp over frozen selection. H06 UNCERTAIN.

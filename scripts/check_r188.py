@@ -11,7 +11,7 @@ logs = list(map(json.loads,(root/'acquired.jsonl').open()))
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
         for r in map(json.loads,p.open()) if r['target'] is None}
 first = rows[0]['key']//1000
-steps = {18801:16,19601:8,19701:8,19801:8,20001:8,20101:8,20201:8}[first]
+steps = {18801:16,19601:8,19701:8,19801:8,20001:8,20101:8,20201:8,20301:8}[first]
 size = 256 if first>=19701 else 128
 assert len(rows)==len(logs)==3*size
 for cycle in (178,179,180,183,187)+tuple(range(188,first//100)):
@@ -23,6 +23,25 @@ for cycle in (178,179,180,183,187)+tuple(range(188,first//100)):
     seen.update(tuple(r['gold'][0]) for r in map(json.loads,(folder/'tasks.jsonl').open()))
 with np.load('results/r181/train.npz') as train:
     seen.update(map(tuple,train['y'][:,:50].reshape(-1,10,5).argmax(2)))
+if first == 20301:
+    from five_targets import five_targets
+    proposed = seen.copy()
+    for block in range(3):
+        seed = first+block
+        stream = five_targets(seed, proposed)
+        rng = random.Random(seed+700000000)
+        accepted = []
+        for t,a,keep in map(json.loads,(root/f'{seed}.proposals').open()):
+            assert next(stream)==(tuple(t),a)
+            assert valid[target_index[tuple(t)],a-1] and len(accepted)<320
+            loops = sum(t[2*s:2*s+2].count(s) for s in range(5))
+            odd = loops%2+bin(a).count('1')%2
+            assert keep == (rng.random()<3**(-odd))
+            if keep:
+                accepted.append([t,a])
+        assert len(accepted)==320
+        assert accepted[:64]==json.loads((root/f'{seed}.panel').read_text())['gold']
+        assert accepted[64:]==[r['gold'] for r in rows[block*size:(block+1)*size]]
 panel = json.load(open('results/r152/panels.json'))['panel']
 for r in rows:
     t,a = r['gold']
@@ -77,7 +96,7 @@ def run(block):
         assert log['compiled']==pool[order[choice],1:].tolist()
         if bank[1]:
             assert choice==0 and not diff[0]
-        arms = {19801:'DTBC',20001:'DTtAC',20101:'DTtAC',20201:'DTtAC'}.get(first,'DTUC')
+        arms = {19801:'DTBC',20001:'DTtAC',20101:'DTtAC',20201:'DTtAC',20301:'DTtAC'}.get(first,'DTUC')
         order = rng.sample(arms,len(arms))
         assert [k for k,t in test['samples']]==sum((order[j:]+order[:j] for j in range(len(arms))),[])
         truth = np.array([m.accepts(*r['gold'],w) for w in words[256:]])

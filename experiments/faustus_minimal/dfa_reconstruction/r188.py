@@ -6,10 +6,10 @@ from five_targets import five_targets
 import r110_family_generalization as m
 
 out = Path(sys.argv[1])
-if sys.argv[3:] not in ([], ["--r196"], ["--r197"], ["--r198"], ["--r200"], ["--r201"], ["--r202"]):
-    raise SystemExit("optional argument: --r196, --r197, --r198, --r200, --r201 or --r202")
+if sys.argv[3:] not in ([], ["--r196"], ["--r197"], ["--r198"], ["--r200"], ["--r201"], ["--r202"], ["--r203"]):
+    raise SystemExit("optional argument: --r196, --r197, --r198, --r200, --r201, --r202 or --r203")
 short = bool(sys.argv[3:])
-fast = sys.argv[3:] in (["--r197"], ["--r198"], ["--r200"], ["--r201"], ["--r202"])
+fast = sys.argv[3:] in (["--r197"], ["--r198"], ["--r200"], ["--r201"], ["--r202"], ["--r203"])
 first = int(sys.argv[3][3:])*100+1 if short else 18801
 steps = 8 if short else 16
 out.mkdir()
@@ -36,6 +36,9 @@ start = time.perf_counter_ns()
 with (out/'tasks.jsonl').open('x') as fh:
     for seed in range(first,first+3):
         targets = five_targets(seed, seen)
+        if first == 20301:
+            from r203 import reversed_sample
+            targets = reversed_sample(targets,seed,out)
         for i in range(256 if fast else 128):
             gold = next(targets)
             key = seed*1000+i
