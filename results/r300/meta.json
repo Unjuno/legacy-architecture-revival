@@ -1,0 +1,9 @@
+{
+  "setup_ns": 680536031,
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "affinity": 0,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "compiler": "14.2.0",
+  "numpy": "2.3.5",
+  "revision": "3bb0928414b9fe8098b7592249bd59ee2f57007d"
+}
