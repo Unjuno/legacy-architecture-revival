@@ -12,10 +12,12 @@ probes = sys.argv[2:]==['--r268']
 width = 128 if probes else 256
 conditional = sys.argv[2:]==['--r265']
 matched = sys.argv[2:]==["--r283"]
-stopped = matched or probes or conditional or sys.argv[2:]==['--r264']
+stopped = sys.argv[2:]==["--r284"] or matched or probes or conditional or sys.argv[2:]==['--r264']
 seeds = range(26301,26304) if stopped else range(24901,24904)
 if matched:
     seeds = range(38401,38404)
+if sys.argv[2:]==["--r284"]:
+    seeds = range(38501,38504)
 if conditional:
     seeds = range(26501,26504)
 if probes:
