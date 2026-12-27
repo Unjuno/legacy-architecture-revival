@@ -1,3 +1,5 @@
+**[R333](results/r333_retry/README.md) · One targeted reply** — On frozen 47-answer beams, choosing the last question raised exact recoveries from 191 to 233 of 384. The same intervention raised indexed recovery from 217 to 251 on replay.
+
 **[R332](results/r332/README.md) · Fresh width sweep** — A wider beam retained 334 versus 205 target graphs on 384 tasks. It recovered 195 languages versus 217 indexed and took 90.27 versus 9.92 ms with index setup shared across 128 tasks.
 
 **[R331](results/r331/README.md) · Fixed-bank limit** — On 576 replayed tasks even oracle selection of any acceptance mask on the retained graphs could recover only 303 languages. Indexed search recovered 322. Marginal reranking gained four over majority selection.
