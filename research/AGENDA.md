@@ -1295,3 +1295,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R139](../results/r139/README.md) passed the development cost and risk gates versus fixed 48. The extra probe changed zero outputs versus plain stopping and missed the archived failure. Next compare verification across tied candidates with matched random probes.
 
 [R140](../results/r140/README.md) passed the separation target without changing recovery. [R141](../results/r141/README.md) failed the one-point recovery target at earlier intervention (1470 greedy vs 1465 random of 1512). Ordinary continuation recovered 1473 post hoc. Next compare learned and classical proposals before margins widen.
+
+[R142](../results/r142/README.md) early calibration recovered 540/768 vs 516 equal and 548 known (UNCERTAIN), at higher cost than equal votes. Next isolate rounding effects with exact scores.
