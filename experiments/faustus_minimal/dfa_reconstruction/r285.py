@@ -22,7 +22,7 @@ def load(path):
     return lib
 
 
-def acquire(lib,key,gold):
+def acquire(lib,key,gold,*,weighted=False):
     start = clock()
     rng = random.Random(key)
     qs = panel+random.Random(key+1000000).sample(other,16)
@@ -36,11 +36,28 @@ def acquire(lib,key,gold):
     extra = np.empty((3,2),np.int32)
     stats = np.zeros(3,np.int32)
     loss = np.empty(1024,np.uint8)
-    winner = lib.three285(pool.ctypes.data,callback(answer),extra.ctypes.data,
+    fn = lib.weighted286 if weighted else lib.three285
+    winner = fn(pool.ctypes.data,callback(answer),extra.ctypes.data,
                           stats.ctypes.data,loss.ctypes.data)
     assert winner==loss.argmin()
     trace.extend(extra.tolist())
     return trace,pool,loss.astype(int),scanned-start,clock()-scanned
+
+
+def build_record(lib,source,key,gold,*,weighted=False):
+    trace,pool,loss,initial,extra = acquire(lib,source,gold,weighted=weighted)
+    start = clock()
+    pack,compile_ns,bank,table,*_ = construct(key,pool,loss,16)
+    assert len(table)==11 and max(table[:10])<5 and 0<table[10]<31
+    total = initial+extra+(clock()-start)
+    ids = loss.argsort(kind='stable')[:16]
+    top = pool[ids]
+    top[:,0] = loss[ids]
+    short = dict(bank=bank.hex(),table=table.hex(),final=top.tobytes().hex(),total_ns=total)
+    rec = prepare(dict(key=key,gold=gold,short=short))
+    rec.update(gold=gold,trace=trace,final=short['final'],source=source,
+               initial_ns=initial,extra_ns=extra,pack_ns=pack,compile_ns=compile_ns)
+    return rec
 
 
 def main(root,path):
@@ -56,18 +73,7 @@ def main(root,path):
                 gold = next(stream)
                 source = seed*10000+i
                 key = (seed+10100)*1000+i
-                trace,pool,loss,initial,extra = acquire(lib,source,gold)
-                start = clock()
-                pack,compile_ns,bank,table,*_ = construct(key,pool,loss,16)
-                assert len(table)==11 and max(table[:10])<5 and 0<table[10]<31
-                total = initial+extra+(clock()-start)
-                ids = loss.argsort(kind='stable')[:16]
-                top = pool[ids]
-                top[:,0] = loss[ids]
-                short = dict(bank=bank.hex(),table=table.hex(),final=top.tobytes().hex(),total_ns=total)
-                rec = prepare(dict(key=key,gold=gold,short=short))
-                rec.update(gold=gold,trace=trace,final=short['final'],source=source,
-                           initial_ns=initial,extra_ns=extra,pack_ns=pack,compile_ns=compile_ns)
+                rec = build_record(lib,source,key,gold)
                 print(json.dumps(rec),file=dst)
                 assert time.process_time()<600
     meta = dict(cpu=m.cpu_model_name(),affinity=min(os.sched_getaffinity(0)),python=sys.version,

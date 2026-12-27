@@ -9,7 +9,7 @@ from r249_deploy import arms, order
 
 root = Path(sys.argv[1])
 probes = sys.argv[2:]==['--r268']
-replication = sys.argv[2:]==["--r285"]
+replication = sys.argv[2:] in (["--r285"],["--r286"])
 width = 768 if replication else 128 if probes else 256
 conditional = sys.argv[2:]==['--r265']
 matched = sys.argv[2:]==["--r283"]
@@ -17,6 +17,8 @@ stopped = replication or sys.argv[2:]==["--r284"] or matched or probes or condit
 seeds = range(26301,26304) if stopped else range(24901,24904)
 if replication:
     seeds = range(38601,38604)
+if sys.argv[2:]==["--r286"]:
+    seeds = range(38701,38704)
 if matched:
     seeds = range(38401,38404)
 if sys.argv[2:]==["--r284"]:
