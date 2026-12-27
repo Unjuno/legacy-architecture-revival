@@ -778,3 +778,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R302](../results/r302/README.md) scoring visits PASS, construction timing UNCERTAIN. Prioritize catalogue memory scaling.
 
 [R303](../results/r303/README.md) cold streaming passed memory and time gates. Verify projected crossover with warm sequences.
+
+[R304](../results/r304/README.md) crossover ranged from seven to nine. Test a transition-only index with minimality masks.

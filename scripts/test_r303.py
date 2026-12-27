@@ -40,24 +40,25 @@ def check(raw,n,trace):
         assert errors==row[0]
 
 
-with open('results/r300/tasks.jsonl') as f:
-    traces = {r['key']:r['trace'] for r in map(json.loads,f)}
-checked = {}
-with (Path(sys.argv[1])/'runs.jsonl').open() as src:
-    for r in map(json.loads,src):
-        key,mode = r['key'],r['mode']
-        assert (key,mode) not in checked
-        raw = bytes.fromhex(r['rows'])
-        n = 5 if mode=='R' else int(mode)
-        if mode!='R':
-            assert r['graphs']*factorial(n-1)==accessible[n]
-        check(raw,n,traces[key])
-        checked[key,mode] = raw
-for seed in range(30001,30004):
-    for i in range(12):
-        k = seed*1000+i
-        assert checked[k,'R']==checked[k,'5']
-    for mode in '46':
-        assert (seed*1000,mode) in checked
-assert len(checked)==78
-print('79872 scored rows checked, 36 identical ordered shortlists')
+if __name__=='__main__':
+    with open('results/r300/tasks.jsonl') as f:
+        traces = {r['key']:r['trace'] for r in map(json.loads,f)}
+    checked = {}
+    with (Path(sys.argv[1])/'runs.jsonl').open() as src:
+        for r in map(json.loads,src):
+            key,mode = r['key'],r['mode']
+            assert (key,mode) not in checked
+            raw = bytes.fromhex(r['rows'])
+            n = 5 if mode=='R' else int(mode)
+            if mode!='R':
+                assert r['graphs']*factorial(n-1)==accessible[n]
+            check(raw,n,traces[key])
+            checked[key,mode] = raw
+    for seed in range(30001,30004):
+        for i in range(12):
+            k = seed*1000+i
+            assert checked[k,'R']==checked[k,'5']
+        for mode in '46':
+            assert (seed*1000,mode) in checked
+    assert len(checked)==78
+    print('79872 scored rows checked, 36 identical ordered shortlists')
