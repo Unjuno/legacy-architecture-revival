@@ -1,3 +1,5 @@
+**[R270](results/r270/README.md) · Conditional fifth question** — Accuracy margin met, mean build savings 3.91%. Cost and targeting advantage UNCERTAIN.
+
 **[R269](results/r269/README.md) · Direct selection after probing** — 5.95% mean build savings, cost UNCERTAIN and a simulation-sensitive quality result. Keep compilation as reference.
 
 **[R268](results/r268/README.md) · Matched serving after identification** — Compiled accuracy rose 3.22 pp while speedup fell from 2.98× to 1.52×. H2 UNCERTAIN.

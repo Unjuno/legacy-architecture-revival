@@ -712,3 +712,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R268](../results/r268/README.md) H2 UNCERTAIN after matched extra probes. Test first-table selection against compilation on fresh banks.
 
 [R269](../results/r269/README.md) direct selection borderline. Next compare one targeted tie-breaking probe with compilation.
+
+[R270](../results/r270/README.md) tie-breaking passed quality only. Next reduce compiler probe count on fixed evidence.
