@@ -1,9 +1,9 @@
 #include "r325.cpp"
 
 // Rows are sorted by initial loss. Only admitted rows allocate votes.
-template<bool repeats, bool intervene=false, int stride=512>
+template<bool repeats, bool intervene=false, int stride=512, bool calibrated=false>
 static int acquire_lazy(int n, const unsigned char* rows, int* order,
-                          int remaining, int rounds, int (*ask)(int), int* sizes, int* used, int* instruction=nullptr, const uint16_t* extra=nullptr) {
+                          int remaining, int rounds, int (*ask)(int), int* sizes, int* used, int* instruction=nullptr, const uint16_t* extra=nullptr, const int* factors=nullptr) {
     if (n<1 || n>1024 || rounds<1 || rounds>remaining || remaining>=stride)
         return -1;
     std::vector<unsigned char> votes;
@@ -47,10 +47,17 @@ static int acquire_lazy(int n, const unsigned char* rows, int* order,
         // -1 normal, -2 unused only, otherwise force that word once.
         int command = intervene ? *instruction : -1;
         int chosen = -1, gap = total+1;
+        long long maximum = -1;
         for (int j=0; j<remaining; ++j) {
             if (order[j]<0) continue;
             if (repeats && used[order[j]]>=2) continue;
             if (command==-2 && used[order[j]]) continue;
+            if constexpr(calibrated) {
+                int q = order[j], length = 31-__builtin_clz(unsigned(q+1));
+                long long score = 1LL*yes[q]*(total-yes[q])*factors[length];
+                if (score>maximum) { maximum=score; chosen=j; }
+                continue;
+            }
             int diff = std::abs(2*yes[order[j]]-total);
             if (diff<gap || (repeats && diff==gap &&
                              used[order[j]]<used[order[chosen]])) {
