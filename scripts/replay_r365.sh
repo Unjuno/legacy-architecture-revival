@@ -8,3 +8,6 @@ p=$(mktemp -d)
 trap 'for f in "$p/search.so" "$p/check.so"; do if test -f "$f"; then unlink "$f"; fi; done; rmdir "$p"' EXIT
 g++ -std=c++17 -O3 -mavx2 -mpopcnt -shared -fPIC "$d/r365.cpp" -o "$p/search.so"
 python "$d/r365.py" "$out" "$p/search.so"
+g++ -std=c++17 -O3 -shared -fPIC -I"$d" scripts/check_r365.cpp -o "$p/check.so"
+python scripts/test_r365.py "$out" "$p/check.so"
+python scripts/r365_analysis.py "$out" > "$out/summary.json"
