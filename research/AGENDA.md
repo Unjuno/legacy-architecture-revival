@@ -1489,3 +1489,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R242](../results/r242/README.md) found a word accuracy versus construction cost tradeoff. Test native scoring next.
 
 [R243](../results/r243/README.md) validated native scoring. Revisit teacher utility after acquisition next.
+
+[R244](../results/r244/README.md) H2 FAIL after acquisition. Majority execution limits voting-only savings.

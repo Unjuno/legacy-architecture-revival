@@ -1,0 +1,17 @@
+{
+  "stop": {
+    "majority_share": 0.4544278256238827,
+    "zero_unresolved_speed": 2.2005694713502697,
+    "compiled_gain_pp": 0.630696614583337
+  },
+  "tie": {
+    "majority_share": 0.6874378014857546,
+    "zero_unresolved_speed": 1.454677060002675,
+    "compiled_gain_pp": 0.2197265625
+  },
+  "probe": {
+    "majority_share": 0.5890730650117673,
+    "zero_unresolved_speed": 1.6975822854504883,
+    "compiled_gain_pp": 0.45979817708333703
+  }
+}

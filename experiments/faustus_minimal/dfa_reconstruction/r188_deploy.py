@@ -19,17 +19,18 @@ if repeat:
     source = root
     root = source/'repeat'
     root.mkdir()
-grouped = sys.argv[4:] in (['--r238'],['--r238-repeat'])
+replay = len(sys.argv)==6 and sys.argv[4] in ('--r244','--r244-repeat')
+grouped = replay or sys.argv[4:] in (['--r238'],['--r238-repeat'])
 if grouped:
-    source = Path('results/r237')
-    repeat = sys.argv[4]=='--r238-repeat'
+    source = Path(sys.argv[5]) if replay else Path('results/r237')
+    repeat = sys.argv[4].endswith('-repeat')
     if repeat:
         root = root/'repeat'
     root.mkdir()
 logs = list(map(json.loads,(source/'acquired.jsonl').open()))
 clock = time.perf_counter_ns
 first = logs[0]['key']//1000
-size = {18801:128,19601:128,19701:256,19801:256,20001:256,20101:256,20201:256,20301:256,23201:256,23701:256}[first]
+size = {18801:128,19601:128,19701:256,19801:256,20001:256,20101:256,20201:256,20301:256,23201:256,23701:256,24201:256}[first]
 arms = {19801:'DTBC',20001:'DTtAC',20101:'DTtAC',20201:'DTtAC',20301:'DTtAC',23201:'DTtAC',23701:'DIPAGC'}.get(first,'DTUC')
 if paired:
     assert first==19801
@@ -45,7 +46,7 @@ for block,seed in enumerate(range(first,first+3)):
     inputs = bytearray()
     with (root/f'{seed}.jsonl').open('x') as fh:
         for i,r in enumerate(logs[size*block:size*(block+1)]):
-            if first==23701:
+            if first==23701 or replay:
                 assert time.process_time()<360
             key = seed*1000+i
             assert key==r['key']
@@ -65,7 +66,7 @@ for block,seed in enumerate(range(first,first+3)):
                 payload[k].extend(v)
             buf = (ct.c_uint8*64)()
             if repeat:
-                assert first==23701
+                assert first==23701 or replay
                 rng = random.Random(key+700000000)
             order = rng.sample(arms,len(arms))
             samples,outputs = [],{}

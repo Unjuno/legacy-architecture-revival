@@ -7,8 +7,10 @@ import random
 import numpy as np
 
 root = Path(sys.argv[1])
-grouped = sys.argv[2:]==['--r238']
-base = Path('results/r237') if grouped else root
+replay = len(sys.argv)==4 and sys.argv[2]=='--r244'
+seeds = range(24201,24204) if replay else range(23701,23704)
+grouped = replay or sys.argv[2:]==['--r238']
+base = Path(sys.argv[3]) if replay else Path('results/r237') if grouped else root
 scores = list(map(json.loads,(base/'scores.jsonl').open()))
 assert len(scores)==768
 arms = 'DGJCdc' if grouped else 'DIPAGC'
@@ -20,7 +22,7 @@ report = {}
 all_times = []
 gates = []
 repeats = []
-for i,seed in enumerate(range(23701,23704)):
+for i,seed in enumerate(seeds):
     group = scores[i*256:i*256+256]
     peaks = json.load(open(root/f'{seed}.peak'))+json.load(open(root/'repeat'/f'{seed}.peak'))
     runs = list(map(json.loads,open(root/'repeat'/f'{seed}.jsonl')))
@@ -103,7 +105,7 @@ for name,subset in [('all',times),('majority',times[[bool(s['dominant']) for s i
                     ('unresolved',times[[not s['dominant'] for s in scores]])]:
     report[name] = dict(n=len(subset),mean_us=dict(zip(arms,subset.mean(0)/1000)))
     print(name,report[name])
-report['speed'] = sum(report[s][report[s]['fastest']]['mean_us'] for s in range(23701,23704))/3/report['all']['mean_us'][student]
+report['speed'] = sum(report[s][report[s]['fastest']]['mean_us'] for s in seeds)/3/report['all']['mean_us'][student]
 means = np.stack(repeats).mean(2)
 report['run_speed'] = (means[:,:,teacher_slice].min(2).sum(0)/means[:,:,5].sum(0)).tolist()
 report['accuracy'] = {a:np.mean([s[a][0] for s in scores]) for a in 'DAC'}

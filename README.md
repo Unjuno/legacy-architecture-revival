@@ -1,3 +1,5 @@
+**[R244 · Transfer after acquisition](results/r244/README.md)** — H2 FAIL. Tied-leader acquisition retained accuracy within 0.087 pp but reached only 1.252× speed.
+
 **[R243 · Native disagreement scoring](results/r243/README.md)** — 3.65–3.96× faster offline scoring at unchanged allocation. Deployment speed untested here.
 
 **[R242 · Long-input disagreement](results/r242/README.md)** — 222 more correct words but four fewer exact recoveries. H06 UNCERTAIN.
