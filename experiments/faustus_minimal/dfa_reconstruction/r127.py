@@ -29,7 +29,7 @@ import r124 as ref
 m = ref.m
 
 
-def packed(key, answer, k, prior, *, short=False):
+def packed(key, answer, k, prior, *, short=False, revisit=None):
     buckets = [full]
     initial = random.Random(key).sample(range(511),12)
     if short:
@@ -38,6 +38,8 @@ def packed(key, answer, k, prior, *, short=False):
     for j in range(24):
         if j < 12:
             q = initial[j]
+        elif j >= 20 and revisit is not None:
+            q = revisit(trace, shortlist(buckets, k))
         else:
             ids = shortlist(buckets, k)
             options = np.flatnonzero(ref.table[ids[0]] ^ ref.table[ids[1]])
