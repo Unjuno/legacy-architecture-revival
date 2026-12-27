@@ -759,3 +759,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R120 and R121](../results/r120_adaptive_membership_replication_20261226_attempt001/README.md) reproduced the benefit of active DFA acquisition at 24 noiseless calls (1,522 vs 692 exact recoveries in 1,536 development rows). Summing surviving candidates preserved all query traces. Next compare against random at matched wall time with variable answer costs. H2 and H3 remain open.
 
 [R122](../results/r122/README.md) found that separating just two DFA candidates recovered all sampled languages in 19.25–19.88 mean calls and 297–351 µs mean construction time. Balanced versus random at 100 µs extra per answer remains UNCERTAIN. Next test pair selection against a learned query proposal under noisy answers.
+
+[R123](../results/r123/README.md) found UNCERTAIN transfer from learned question frequencies under 5% answer flips. The online teacher recovered 175–181 of 256 per seed versus 140–161 learned. Next isolate candidate context with a small sampled committee under the same 24 calls.
