@@ -14,7 +14,7 @@ from r263 import (callback, certificate, clock, excluded, five_targets, library,
 from r264 import prepare
 
 
-def screen(root,path,*,fresh=False,defer=False):
+def screen(root,path,*,fresh=False,defer=False,tiebreak=False):
     start = clock()
     seen = excluded()
     for name in ('r240','r242','r249/tasks','r260','r261','r262','r263'):
@@ -28,6 +28,13 @@ def screen(root,path,*,fresh=False,defer=False):
         with open('results/r267/screen.jsonl') as src:
             seen.update(tuple(r['gold'][0]) for r in map(json.loads,src))
     seeds = range(26701,26704) if fresh else range(26501,26504)
+    if defer:
+        seeds = range(26901,26904)
+    if tiebreak:
+        assert defer
+        with open('results/r269/screen.jsonl') as src:
+            seen.update(tuple(r['gold'][0]) for r in map(json.loads,src))
+        seeds = range(27001,27004)
     quota = 128 if fresh else 256
     tick = clock()
     lib = library(path)
@@ -36,7 +43,7 @@ def screen(root,path,*,fresh=False,defer=False):
     lib.audit257.argtypes = [ct.c_void_p,ct.c_char_p]+[ct.c_void_p]*3
     setup = clock()-tick
     with (root/'screen.jsonl').open('x') as log,(root/'selected.jsonl').open('x') as out:
-        for seed in (range(26901,26904) if defer else seeds):
+        for seed in seeds:
             stream = five_targets(seed,seen)
             kept = 0
             for i in range(8000):
@@ -67,7 +74,9 @@ def screen(root,path,*,fresh=False,defer=False):
 if __name__=='__main__':
     root = Path(sys.argv[1])
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
-    if sys.argv[3:]==['--r269']:
+    if sys.argv[3:]==['--r270']:
+        screen(root,sys.argv[2],fresh=True,defer=True,tiebreak=True)
+    elif sys.argv[3:]==['--r269']:
         screen(root,sys.argv[2],fresh=True,defer=True)
     elif len(sys.argv)==3 or sys.argv[3:]==['--r267']:
         screen(root,sys.argv[2],fresh=len(sys.argv)==4)
