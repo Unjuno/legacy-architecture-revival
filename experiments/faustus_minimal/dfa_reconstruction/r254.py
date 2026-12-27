@@ -9,9 +9,7 @@ import numpy as np
 from r253 import caps, clock, compile_prefix, count, library, m, scan, update
 
 
-def ask(pool,answer,stop=None):
-    if stop is not None and stop(pool[:,0],4):
-        return []
+def word_votes(pool):
     state = np.zeros((len(pool),511),np.uint8)
     tables = pool[:,1:]
     idx = np.arange(len(pool))[:,None]
@@ -20,7 +18,13 @@ def ask(pool,answer,stop=None):
         hi = 2*lo+1
         for b in range(2):
             state[:,hi+b:2*hi+1:2] = tables[idx,2*state[:,lo:hi]+b]
-    vote = (tables[:,10,None]>>state)&1
+    return (tables[:,10,None]>>state)&1
+
+
+def ask(pool,answer,stop=None):
+    if stop is not None and stop(pool[:,0],4):
+        return []
+    vote = word_votes(pool)
     loss = pool[:,0].astype(int)
     trace = []
     for j in range(4):
