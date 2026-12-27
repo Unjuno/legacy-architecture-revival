@@ -1279,3 +1279,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R131](../results/r131/README.md) found witnesses of length at most two in 204/258 teacher failures. Fixed oracle correction recovered 139, with the half-recovery criterion UNCERTAIN. Next compare short versus random initialization at fixed query budget on fresh structures.
 
 [R132](../results/r132b/README.md) found no consistent five-point gain from short initialization (UNCERTAIN). Next test repeat queries chosen by disagreement under equal call counts against random repeats.
+
+[R133](../results/r133/README.md) found 527/768 exact recoveries with unrestricted acquisition versus 400 with disagreement repeats and 385 with uniform repeats. Keep unrestricted selection. Next compare an offline learned proposal with unrestricted selection using the same permitted words and call budget.
