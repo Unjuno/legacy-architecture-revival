@@ -13,7 +13,9 @@ from r247 import costs, select
 from r248 import pack
 
 
-def construct(key,pool,loss,cap):
+def construct(key,pool,loss,cap,*,probe_count=256):
+    if probe_count<=0:
+        raise ValueError("positive probe count required")
     start = clock()
     ids = loss.argsort(kind='stable')[:cap]
     ids = ids[loss[ids]<=loss[ids[0]]+12]
@@ -24,8 +26,8 @@ def construct(key,pool,loss,cap):
     mid = clock()
     k = 0
     if len(bank)>13:
-        probes = random.Random(key+400000000).choices([0,1],k=256*70)
-        votes = predictions(tables,np.array(probes,np.uint8).reshape(256,70))
+        probes = random.Random(key+400000000).choices([0,1],k=probe_count*70)
+        votes = predictions(tables,np.array(probes,np.uint8).reshape(probe_count,70))
         k = int(costs(votes,weights)[1].argmin())
     compiled = tables[k].tobytes()
     return mid-start,clock()-mid,bank,compiled,tables,levels,k
