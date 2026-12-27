@@ -10,7 +10,8 @@ from scipy.special import expit
 from test_r310 import run,equivalent
 
 words = [''.join(w) for n in range(9) for w in product('ab',repeat=n)]
-schedule = '--schedule' in sys.argv
+confirm = '--confirm' in sys.argv
+schedule = '--schedule' in sys.argv or confirm
 delay = '--delay' in sys.argv or schedule
 batch = '--batch' in sys.argv or delay
 start = 34001 if batch else 33901
@@ -22,6 +23,10 @@ seen = set()
 if schedule:
     start, arms, size = 34201, 'DQTWU', 512
     with gzip.open('results/r341/tasks.jsonl.gz','rt') as f:
+        seen.update(tuple(r['gold'][0]) for r in map(json.loads,f))
+if confirm:
+    start, arms, size = 34301, 'DTW', 1024
+    with gzip.open('results/r342/tasks.jsonl.gz','rt') as f:
         seen.update(tuple(r['gold'][0]) for r in map(json.loads,f))
 if delay:
     with open('results/r340/tasks.jsonl') as f:
@@ -66,13 +71,15 @@ with (gzip.open(root/'tasks.jsonl.gz','rt') if delay else (root/'tasks.jsonl').o
             x[q] = 1 if y else -1
         if not delay:
             margin = abs(expit(np.maximum(x@w+bias,0)@v+c)-.5)
-        if schedule:
+        if confirm:
+            assert row['T']['trace'][:47]==row['W']['trace'][:47]
+        elif schedule:
             assert row['Q']['trace'][:47]==row['T']['trace'][:47]==row['W']['trace'][:47]
         for a in arms:
             rec = row[a]
-            if delay and (i%size < 32 and a in 'DT' if schedule else i%size < 64):
+            if delay and (i%size < 32 and a in ('DTW' if confirm else 'DT') if schedule else i%size < 64):
                 timed = row[a+'5']
-                assert len(timed['waits'])=={'Q':4,'T':5,'D':13}[a]
+                assert len(timed['waits'])=={'Q':4,'T':5,'W':5,'D':13}[a]
                 assert min(timed['waits'])>=5000000
                 assert all(timed[k]==rec[k] for k in ('trace','model','labels','exact','correct'))
             trace = rec['trace']
