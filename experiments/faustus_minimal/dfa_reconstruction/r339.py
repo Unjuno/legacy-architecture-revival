@@ -38,7 +38,7 @@ def train(j,root):
                         bytes=sum(w.nbytes for w in weights))
 
 
-def task(lib,key,gold,weights):
+def task(lib,key,gold,weights,batch=False):
     test = words(key,900000000)
     truth = bytes(m.accepts(*gold,w) for w in test)
     start = clock()
@@ -52,7 +52,8 @@ def task(lib,key,gold,weights):
     for q in qs:
         order.remove(q)
     row = dict(key=key,gold=gold,common=clock()-start,pool=pool.tobytes().hex())
-    for a in random.Random(key).sample('RLDH',4):
+    arms = 'LSBHQD' if batch else 'RLDH'
+    for a in random.Random(key).sample(arms,len(arms)):
         tick = clock()
         rng.setstate(state)
         trace = prefix.copy()
@@ -66,7 +67,10 @@ def task(lib,key,gold,weights):
             margin = abs(forward(encode(prefix),weights)-.5)
             priority = priority[np.argsort(margin[priority],kind='stable')]
         ranked = clock()
-        if a in 'RL':
+        if batch and a in 'SBHQ':
+            idx = lib.batch340(pool.ctypes.data,priority.ctypes.data,len(priority),
+                               4 if a=='Q' else 12,int(a!='S'),reply)
+        elif a in 'RL':
             idx = lib.fixed339(pool.ctypes.data,priority.ctypes.data,reply)
         else:
             sizes = np.empty(12,np.int32)
@@ -86,7 +90,7 @@ def task(lib,key,gold,weights):
     return row
 
 
-def main(root,so):
+def main(root,so,batch=False):
     root.mkdir()
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0,{cpu})
@@ -103,6 +107,9 @@ def main(root,so):
     for seed in range(32701,32704):
         with np.load(f'results/r327_retry/{seed}.npz') as data:
             seen.update(map(tuple,data['edges']))
+    if batch:
+        with open('results/r339/tasks.jsonl') as f:
+            seen.update(tuple(r['gold'][0]) for r in map(json.loads,f))
     meta = dict(cpu=m.cpu_model_name(),affinity=cpu,python=sys.version,numpy=np.__version__,
                 compiler=subprocess.getoutput('g++ -dumpfullversion'),excluded=len(seen),
                 revision=subprocess.getoutput('git rev-parse HEAD'))
@@ -114,6 +121,8 @@ def main(root,so):
     lib.acquire325.argtypes = [ct.c_int,ct.c_void_p,ct.c_void_p,ct.c_int,ct.c_int,Answer]
     lib.acquire336.argtypes = lib.acquire325.argtypes+[ct.c_void_p]
     lib.fixed339.argtypes = [ct.c_void_p,ct.c_void_p,Answer]
+    if batch:
+        lib.batch340.argtypes = [ct.c_void_p,ct.c_void_p,ct.c_int,ct.c_int,ct.c_int,Answer]
     fixed = np.array(panel,np.int32)
     assert lib.build314(fixed.ctypes.data)==24276524
     meta['setup'] = clock()-tick
@@ -122,10 +131,10 @@ def main(root,so):
         for j in range(3):
             weights,info = train(j,root)
             meta['fits'].append(info)
-            seed = 33901+j
+            seed = (34001 if batch else 33901)+j
             stream = five_targets(seed,seen)
             for i in range(256):
-                row = task(lib,seed*10000+i,next(stream),weights)
+                row = task(lib,seed*10000+i,next(stream),weights,batch)
                 print(json.dumps(row),file=dst)
                 assert time.process_time()<240
     meta['cpu_s'] = time.process_time()
