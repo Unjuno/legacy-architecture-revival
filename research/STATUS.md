@@ -853,3 +853,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R175](../results/r175/README.md) Transfer UNCERTAIN despite 2.67–3.13× speedup. Catalogue search recovered 767/768 languages vs 573 after recurrent hardening.
 
 [R176](../results/r176/README.md) Reopening four-state search recovered 367/384 withheld languages. No four-state table recovered a minimal five-state target.
+
+[R177](../results/r177/README.md) Adding five-state candidates raised accuracy from 79.73% to 95.11% on R176 replay. Ties accounted for 104 of 135 failed recoveries.
