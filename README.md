@@ -1,3 +1,5 @@
+**[R320](results/r320/README.md) · One targeted reply** — Asking only on 132 ties raised exact recovery from 942 to 971 of 1152 fresh tasks versus 945 with a random question. Both registered margins remain uncertain.
+
 **[R319](results/r319/README.md) · Shared candidate budgets** — Redistributing the same rows recovered six previously excluded short-tier targets. Net exact recovery rose by four of 1152. Both local tests remain uncertain.
 
 **[R318](results/r318/README.md) · Equal row budgets** — Routing by initial loss counts matched the narrow baseline at 978 exact recoveries in 1152 fresh tasks. Adding 64 rows wherever possible admitted 11 previously missing targets and recovered one.

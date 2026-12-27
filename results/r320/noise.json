@@ -1,0 +1,18 @@
+{
+  "T": {
+    "repeats": 14,
+    "wrong": 6,
+    "clean_exact": 971,
+    "flipped_exact": 922,
+    "expected_exact": 968.55,
+    "at_risk": 20
+  },
+  "R": {
+    "repeats": 11,
+    "wrong": 6,
+    "clean_exact": 945,
+    "flipped_exact": 941,
+    "expected_exact": 944.8,
+    "at_risk": 1
+  }
+}
