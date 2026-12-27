@@ -1,3 +1,5 @@
+**[R354](results/r354/README.md) · Matching training questions** — Matched direct synthesis gained 1.36 points over passive training but recovered 0/768 languages. Weighted bank selection recovered 711 at lower measured total cost. All nine fits reached the epoch cap.
+
 **[R353](results/r353/README.md) · Consumer transfer** — Calibrated questions improved bank recovery from 642 to 709 and assisted search from 296 to 356 of 768. Direct generation recovered zero under either policy. Even optimal acceptance labels on its calibrated-input graphs reach only 73.87% uniform length-70 accuracy.
 
 **[R352](results/r352/README.md) · Validating reliability** — A held-out flip check gained 46 exact recoveries versus disagreement alone on H64. Across three channels it missed the improvement target over both pooled and per-length counts.
