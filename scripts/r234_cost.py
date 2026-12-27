@@ -10,10 +10,11 @@ audit = json.load(open(root/'audit.json'))
 rows = list(map(json.loads,(root/'scores.jsonl').open()))
 assert len(rows)==768
 cost = {}
-durations = np.stack([np.load(root/f'{seed}.npz')['durations'] for seed in range(23201,23204)])
+start = 28201 if sys.argv[2:]==['--r282'] else 23201
+durations = np.stack([np.load(root/f'{seed}.npz')['durations'] for seed in range(start,start+3)])
 first = durations[:,0].sum()/768e9
-selected = sum(audit[str(seed)]['fit_s'] for seed in range(23201,23204))/768
-harden = np.mean([audit[str(seed)]['hard_us'] for seed in range(23201,23204)])/1e6
+selected = sum(audit[str(seed)]['fit_s'] for seed in range(start,start+3))/768
+harden = np.mean([audit[str(seed)]['hard_us'] for seed in range(start,start+3)])/1e6
 shared = audit['acquire_ms']/1000
 for a,additional in dict(A=first,S=selected,H=selected+harden,D=0).items():
     accuracy,ns = np.array([r[a] for r in rows]).T

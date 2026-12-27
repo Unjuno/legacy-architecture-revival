@@ -9,3 +9,5 @@ trap 'unlink "$p/lib.so" && unlink "$p/ask.so" && rmdir "$p"' EXIT
 g++ -std=c++17 -O3 -mavx2 -mpopcnt -shared -fPIC "$d/r259.cpp" "$d/r240.cpp" -o "$p/lib.so"
 g++ -std=c++17 -O3 -mavx2 -mpopcnt -shared -fPIC "$d/r275.cpp" -o "$p/ask.so"
 python "$d/r282_fit.py" "$out" "$p/lib.so" "$p/ask.so"
+python scripts/test_r280.py "$out" "$p/lib.so" --r282
+bash scripts/deploy_r282.sh "$out"

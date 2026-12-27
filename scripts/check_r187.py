@@ -8,9 +8,10 @@ from r173 import objective
 
 root = Path(sys.argv[1])
 matched = sys.argv[2:]==['--r234']
+certified = sys.argv[-1]=='--r282'
 source = Path('results/r232') if matched else root
-first,size,length = (23201,256,70) if matched else (18701,128,69)
-rows = list(map(json.loads,(source/'tasks.jsonl').open()))
+first,size,length = (28201,256,70) if certified else (23201,256,70) if matched else (18701,128,69)
+rows = list(map(json.loads,(source/('runs.jsonl' if certified else 'tasks.jsonl')).open()))
 logs = list(map(json.loads,(source/'acquired.jsonl').open()))
 assert len(rows)==len(logs)==3*size
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
@@ -75,19 +76,35 @@ def run(block):
     for i,test in enumerate(tests):
         r,log = rows[size*block+i],logs[size*block+i]
         key = seed*1000+i
-        assert r['key']==log['key']==test['key']==key
-        rng = random.Random(key)
-        assert r['noise']==[int(rng.random()<.05) for _ in range(44 if matched else 56)]
-        qs = panel+random.Random(key+1000000).sample([q for q in range(511) if q not in panel],32)[:16]
-        assert r['trace']==[[q,m.accepts(*r['gold'],m.WORDS[q])^z] for q,z in zip(qs,r['noise'])]
-        d = check_pool(r,log,full_pool(r),0,4) if matched else full(r,log)
+        if certified:
+            assert r['key']==seed*10000+i and test['key']==log['key']==key
+            arm = r['arms']['0']
+            trace = arm['trace']
+            assert log['model']==list(bytes.fromhex(arm['table']))
+            # The last four use an independent stream only after a tie.
+            def consistent(split):
+                base = random.Random(r['key'])
+                suffix = random.Random(r['key']+600000000)
+                return all(m.accepts(*r['gold'],m.WORDS[q])^int(
+                    (base if j<split else suffix).random()<.05)==y
+                    for j,(q,y) in enumerate(trace))
+            assert any(consistent(n) for n in (len(trace),len(trace)-4) if 48<=n<=52)
+            d = dict(exact=int(m.equivalent((log['model'][:10],log['model'][10]),r['gold'])))
+        else:
+            assert r['key']==log['key']==test['key']==key
+            rng = random.Random(key)
+            assert r['noise']==[int(rng.random()<.05) for _ in range(44 if matched else 56)]
+            qs = panel+random.Random(key+1000000).sample([q for q in range(511) if q not in panel],32)[:16]
+            assert r['trace']==[[q,m.accepts(*r['gold'],m.WORDS[q])^z] for q,z in zip(qs,r['noise'])]
+            d = check_pool(r,log,full_pool(r),0,4) if matched else full(r,log)
+            trace = r['trace']+log['trace']
         rng = random.Random(key+500000000)
         raw = ''.join(rng.choices('ab',k=length*64))
         bits = np.array([int(ch=='b') for ch in raw]).reshape(64,length)
         order = rng.sample('ASHD',4)
         assert [k for k,t in test['samples']]==sum((order[j:]+order[:j] for j in range(4)),[])
         w,mse = fit['weights'][:,i],fit['mses'][:,i]
-        pred = check_models(w,r['trace']+log['trace'],mse,bits)
+        pred = check_models(w,trace,mse,bits)
         j = fit['best'][i]
         assert j==np.argmin(mse)
         outputs = test['outputs']

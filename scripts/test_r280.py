@@ -37,8 +37,10 @@ def check(lib,r,gold):
         assert checks==result['checks']
 
 
-assert sys.argv[3:] in ([],['--r281'])
-if sys.argv[3:]:
+assert sys.argv[3:] in ([],['--r281'],['--r282'])
+if sys.argv[3:]==['--r282']:
+    start,size,gaps,stages,prior = 28201,256,(),(),('r280','r281')
+elif sys.argv[3:]:
     start,size,gaps,stages,prior = 28101,1024,(2,),(44,),('r280',)
 else:
     start,size,gaps,stages,prior = 28001,512,(2,4),(40,44,48),()
@@ -58,7 +60,7 @@ for seed in range(start,start+3):
         gold = next(stream)
         r = next(rows)
         assert r['key']==seed*10000+i and r['gold']==[list(gold[0]),gold[1]]
-        if sys.argv[3:]:
+        if sys.argv[3:]==['--r281']:
             assert list(r['arms'])==(['2','0'] if (seed+i)%2 else ['0','2'])
         check(lib,r,gold)
 assert next(rows,None) is None
