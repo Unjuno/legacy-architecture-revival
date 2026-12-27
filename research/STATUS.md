@@ -1021,3 +1021,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R260](../results/r260/README.md) failed both gates on fresh tasks. Next isolate final scan cost and quality under fixed observations.
 
 [R261](../results/r261/README.md) saves construction time but misses the rare-loss guard. Next test selective final search.
+
+[R262](../results/r262/README.md) passed output and cost gates. Next isolate final query acquisition.

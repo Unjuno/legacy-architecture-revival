@@ -1,3 +1,5 @@
+**[R262](results/r262/README.md) · Certified selective search** — Identical compiled tables on 768 fresh tasks, 45.1% lower construction time with shared setup.
+
 **[R261](results/r261/README.md) · Omit final catalogue search** — 42.8% less construction time with shared setup, four regressions in 768 tasks. Quality UNCERTAIN.
 
 **[R260](results/r260/README.md) · Fresh 192-task comparison** — Early refresh cost 24.5% more with no supported accuracy gain. Keep late refresh.
