@@ -1477,3 +1477,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R236](../results/r236/README.md) H2 UNCERTAIN despite 2.16× mean. Require independent tasks and a stronger unresolved vote control.
 
 [R237](../results/r237/README.md) H2 UNCERTAIN. Match triple lookup across single tables and majority dispatch.
+
+[R238](../results/r238/README.md) Symmetric grouping remains below 2× in the mean. Target unresolved-case quality next.

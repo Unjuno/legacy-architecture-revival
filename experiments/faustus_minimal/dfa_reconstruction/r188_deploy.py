@@ -19,6 +19,13 @@ if repeat:
     source = root
     root = source/'repeat'
     root.mkdir()
+grouped = sys.argv[4:] in (['--r238'],['--r238-repeat'])
+if grouped:
+    source = Path('results/r237')
+    repeat = sys.argv[4]=='--r238-repeat'
+    if repeat:
+        root = root/'repeat'
+    root.mkdir()
 logs = list(map(json.loads,(source/'acquired.jsonl').open()))
 clock = time.perf_counter_ns
 first = logs[0]['key']//1000
@@ -29,6 +36,8 @@ if paired:
     arms = 'DTCdtc'
 if interleaved:
     arms = 'DIPAC'
+if grouped:
+    arms = 'DGJCdc'
 assert len(logs)==3*size
 for block,seed in enumerate(range(first,first+3)):
     payload = {k:bytearray() for k in arms}
@@ -45,7 +54,9 @@ for block,seed in enumerate(range(first,first+3)):
             inputs.extend(raw)
             bank = bytes.fromhex(r['bank'])
             models = dict(D=bytes(r['model']),T=bank,C=bytes(r['compiled']))
-            if paired:
+            if grouped:
+                models.update(d=models["D"],c=models["C"],G=bank,J=bank)
+            elif paired:
                 models.update({k.lower():v for k,v in models.items()})
             else:
                 models.update({k:bank for k in arms if k not in models})
@@ -66,7 +77,9 @@ for block,seed in enumerate(range(first,first+3)):
                         if fn(arm,model,raw,buf): raise ValueError(k)
                     samples.append([k,clock()-start])
                     assert outputs.setdefault(k,list(buf))==list(buf)
-            if paired:
+            if grouped:
+                assert all(outputs[x]==outputs[y] for x,y in ("GJ","Dd","Cc"))
+            elif paired:
                 assert all(outputs[k]==outputs[k.lower()] for k in 'DTC')
             else:
                 assert all(outputs[arms[1]]==outputs[k] for k in arms[2:-1])

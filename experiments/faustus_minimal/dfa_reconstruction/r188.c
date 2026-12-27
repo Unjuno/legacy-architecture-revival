@@ -16,10 +16,20 @@ int classify5(const uint8_t *,const char *,unsigned,uint8_t *);
 
 #ifdef R236
 #include "r236.h"
+#ifdef R238
+#include "r238.h"
+#endif
 #endif
 // Packed banks are produced and validated offline. Weight sums fit int64.
 int vote188(int arm,const uint8_t *p,const char *input,uint8_t *out) {
 #ifdef R236
+#ifdef R238
+    if(arm=='d'||arm=='c') return single238(p,input,out);
+    if(arm=='J') {
+        if(!p[0] || p[0]>16 || p[1]>1) return -1;
+        return p[1] ? single238(p+2,input,out) : triples237(p,input,out);
+    }
+#endif
     if(arm=='G'||arm=='I'||arm=='P'||arm=='D'||arm=='C') return interleaved236(arm,p,input,out);
 #endif
 #ifdef R199
