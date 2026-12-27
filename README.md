@@ -1,3 +1,5 @@
+**[R239 · Targeted acquisition](results/r239/README.md)** — Four active questions improved unresolved accuracy by 3.30 pp over random. H06 UNCERTAIN at the one-point threshold.
+
 **[R238 · Symmetric grouped execution](results/r238/README.md)** — 1.65× mean speed, 0.20 pp transfer loss. H02 and H2 UNCERTAIN.
 
 **[R237 · Independent transfer replication](results/r237/README.md)** — Fastest teacher reduced speedup to 1.54×. Transfer loss 0.20 pp, H2 UNCERTAIN.

@@ -652,3 +652,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R237](../results/r237/README.md) H2 UNCERTAIN. Match triple lookup across single tables and majority dispatch.
 
 [R238](../results/r238/README.md) Symmetric grouping remains below 2× in the mean. Target unresolved-case quality next.
+
+[R239](../results/r239/README.md) H06 UNCERTAIN. Validate likelihood-weighted acquisition against active selection on new tasks.
