@@ -3,7 +3,7 @@ import json, sys, random
 from pathlib import Path
 import numpy as np
 from scipy.special import expit
-from prefix_replay import t,valid,end,replay,check_pool,m
+from prefix_replay import full,replay,m
 
 root = Path(sys.argv[1])
 rows = list(map(json.loads,(root/'tasks.jsonl').open()))
@@ -20,24 +20,6 @@ with np.load('results/r181/train.npz') as train:
 panel = json.load(open('results/r152/panels.json'))['panel']
 other = [q for q in range(511) if q not in panel]
 widths = dict(B=(),S=(7,),E=(8,),J=(7,8),G=(7,))
-
-
-def full(r,log):
-    q,y = np.array(r['trace']).T
-    states = end[q]
-    # Increment the all-reject loss by the cost of accepting each state.
-    scores = np.full((32,len(t)),sum(y),np.int16)
-    for j in range(5):
-        delta = (states[y==0]==j).sum(0,dtype=np.int16)-(states[y==1]==j).sum(0,dtype=np.int16)
-        scores[2**j:2**(j+1)] = scores[:2**j]+delta
-    loss = scores[1:31].T.copy()
-    loss[~valid] = 41
-    threshold = np.searchsorted(np.bincount(loss.ravel()).cumsum(),1024)
-    ix = np.flatnonzero(loss.ravel()<=threshold)
-    ix = ix[loss.ravel()[ix].argsort(kind='stable')[:1024]]
-    a,b = np.unravel_index(ix,loss.shape)
-    pool = np.column_stack((loss[a,b],t[a],b+1)).astype(np.uint8)
-    return check_pool(r,log,pool,0)
 
 
 def audit_block(block):

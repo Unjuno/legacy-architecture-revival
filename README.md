@@ -904,3 +904,5 @@ R118 post-hoc ambiguity grouping found 162/512 tasks uniquely identifiable from 
 [R185](results/r185/README.md) Reusing a fixed query panel with safe pruning cut warm construction by 18.1% versus R184 P in paired replay (PASS). Extra mask storage was 3.21 MB.
 
 [R186](results/r186/README.md) Lazy voting cut native active selection time by 50.8% and warm construction by 7.4% on replay (PASS for selection). Deployment was unchanged.
+
+[R187](results/r187/README.md) Five-state search reached 99.58% at 3.54× the throughput of the 88.33% fitted recurrence (H3 PASS). The weak teacher failed the H2 gate.

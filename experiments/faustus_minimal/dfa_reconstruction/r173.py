@@ -9,15 +9,15 @@ import numpy as np
 import r110_family_generalization as m
 
 
-def probabilities(z):
-    x = z[:,:32].reshape(-1,2,4,4)
+def probabilities(z,n=4):
+    x = z[:,:2*n*n].reshape(-1,2,n,n)
     p = np.exp(x-x.max(-1,keepdims=True))
-    return p/p.sum(-1,keepdims=True), 1/(1+np.exp(-z[:,32:]))
+    return p/p.sum(-1,keepdims=True), 1/(1+np.exp(-z[:,2*n*n:]))
 
 
-def objective(z,x,y):
-    p,a = probabilities(z)
-    h = np.zeros((*y.shape,4))
+def objective(z,x,y,n=4):
+    p,a = probabilities(z,n)
+    h = np.zeros((*y.shape,n))
     h[:,:,0] = 1
     history = []
     for bit in x:
@@ -37,10 +37,10 @@ def objective(z,x,y):
             grad += part@p[:,s].transpose(0,2,1)
         dh = grad
     dz = p*(dp-(p*dp).sum(-1,keepdims=True))
-    return (err**2).mean(1),np.c_[dz.reshape(len(z),32),da]
+    return (err**2).mean(1),np.c_[dz.reshape(len(z),2*n*n),da]
 
 
-def fit(rows,seed,steps=240):
+def fit(rows,seed,steps=240,n=4):
     width = len(rows[0]['F']['trace'])
     assert all(len(r['F']['trace'])==width for r in rows)
     x = np.full((8,len(rows),width),-1,np.int8)
@@ -50,15 +50,15 @@ def fit(rows,seed,steps=240):
             w = m.WORDS[q]
             x[:len(w),i,j] = [ch=='b' for ch in w]
             y[i,j] = v
-    z = np.random.default_rng(seed).normal(0,.5,(len(rows),36))
+    z = np.random.default_rng(seed).normal(0,.5,(len(rows),2*n*n+n))
     u = v = 0
     for step in range(1,steps+1):
-        loss,g = objective(z,x,y)
+        loss,g = objective(z,x,y,n)
         u = .9*u+.1*g
         v = .999*v+.001*g*g
         z -= .08*(u/(1-.9**step))/(np.sqrt(v/(1-.999**step))+1e-8)
-    p,a = probabilities(z)
-    return np.c_[p.reshape(len(rows),32),a].astype(np.float32),objective(z,x,y)[0]
+    p,a = probabilities(z,n)
+    return np.c_[p.reshape(len(rows),2*n*n),a].astype(np.float32),objective(z,x,y,n)[0]
 
 
 def main():

@@ -90,3 +90,21 @@ def check_pool(r,log,pool,dropped):
     inc = bool(((idx==target_index[tuple(target)])&(masks[b]==mask)).any())
     assert not inc or not dropped
     return dict(drop=dropped,included=inc,exact=int(exact),accuracy=agreement(winner,r['gold']))
+
+
+def full(r,log):
+    q,y = np.array(r['trace']).T
+    states = end[q]
+    # Increment the all-reject loss by the cost of accepting each state.
+    scores = np.full((32,len(t)),sum(y),np.int16)
+    for j in range(5):
+        delta = (states[y==0]==j).sum(0,dtype=np.int16)-(states[y==1]==j).sum(0,dtype=np.int16)
+        scores[2**j:2**(j+1)] = scores[:2**j]+delta
+    loss = scores[1:31].T.copy()
+    loss[~valid] = 41
+    threshold = np.searchsorted(np.bincount(loss.ravel()).cumsum(),1024)
+    ix = np.flatnonzero(loss.ravel()<=threshold)
+    ix = ix[loss.ravel()[ix].argsort(kind='stable')[:1024]]
+    a,b = np.unravel_index(ix,loss.shape)
+    pool = np.column_stack((loss[a,b],t[a],b+1)).astype(np.uint8)
+    return check_pool(r,log,pool,0)
