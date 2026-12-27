@@ -14,7 +14,7 @@ Answer = ct.CFUNCTYPE(ct.c_int,ct.c_int)
 FIELDS = ('observe','scan','active','execute')
 
 
-def native(lib,key,bank,trace,ask):
+def native(lib,key,bank,trace,ask,acquire=None):
     available = list(range(511))
     random.Random(key+610000000).shuffle(available)
     for q,y in trace:
@@ -27,7 +27,7 @@ def native(lib,key,bank,trace,ask):
         trace.append([q,y])
         return y
 
-    idx = lib.acquire325(len(bank),bank.ctypes.data,order.ctypes.data,
+    idx = (acquire or lib.acquire325)(len(bank),bank.ctypes.data,order.ctypes.data,
                          len(order),48-len(trace),reply)
     assert 0<=idx<len(bank) and len(trace)==48
     return bytes(bank[idx,1:])
