@@ -785,3 +785,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R135](../results/r135/README.md) likelihood weighting was inconclusive (535 vs 523 exact). Under uniform sampling and independent 5% flips, 24 binary calls cap expected exact recovery at 88.78%. Next vary the call budget.
 
 [R136](../results/r136/README.md) H03 development PASS. Exact recovery rose from 515 to 728 to 763 of 768 at 24, 34 and 48 noisy answers. Construction cost increased. Next test adaptive stopping against 48.
+
+[R137](../results/r137/README.md) adaptive stopping cut mean construction time by 46–48% but each block lost one correct structure (risk upper limit 1.0834%). UNCERTAIN. Next test a four-mismatch gap.
