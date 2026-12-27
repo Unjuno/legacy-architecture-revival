@@ -1,3 +1,5 @@
+**[R357](results/r357/README.md) · Frozen search reranking** — Weighted scoring rescued 2 of 45 prior misses. On 768 fresh tasks it gained one and lost one. Bank selection alone recovered 718 languages at the lowest cost.
+
 **[R356](results/r356/README.md) · Search initialization** — One learned start added 39 exact recoveries over random starts but lost 379 versus one bank start. Weighted selection alone recovered 702/768 at the lowest measured total cost.
 
 **[R355](results/r355/README.md) · Longer optimization** — Extending training from 20 to 200 epochs raised exact training reconstructions from 15 to 9,457 across three fits. Both missed all 768 fresh languages. Bank scoring recovered 705.
