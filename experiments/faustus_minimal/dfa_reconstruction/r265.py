@@ -14,12 +14,16 @@ from r263 import (callback, certificate, clock, excluded, five_targets, library,
 from r264 import prepare
 
 
-def screen(root,path):
+def screen(root,path,*,fresh=False):
     start = clock()
     seen = excluded()
     for name in ('r240','r242','r249/tasks','r260','r261','r262','r263'):
         with open('results/'+name+'/runs.jsonl') as src:
             seen.update(tuple(r['gold'][0]) for r in map(json.loads,src))
+    if fresh:
+        with open('results/r265/screen.jsonl') as src:
+            seen.update(tuple(r['gold'][0]) for r in map(json.loads,src))
+    quota = 128 if fresh else 256
     tick = clock()
     lib = library(path)
     lib.extend240.argtypes = [ct.c_int,ct.c_void_p,callback]+[ct.c_void_p]*3
@@ -27,7 +31,7 @@ def screen(root,path):
     lib.audit257.argtypes = [ct.c_void_p,ct.c_char_p]+[ct.c_void_p]*3
     setup = clock()-tick
     with (root/'screen.jsonl').open('x') as log,(root/'selected.jsonl').open('x') as out:
-        for seed in range(26501,26504):
+        for seed in (range(26701,26704) if fresh else range(26501,26504)):
             stream = five_targets(seed,seen)
             kept = 0
             for i in range(8000):
@@ -42,9 +46,9 @@ def screen(root,path):
                     print(json.dumps(dict(key=key,gold=gold,short=x)),file=out,flush=True)
                     kept += 1
                 assert time.process_time()<480
-                if kept==256:
+                if kept==quota:
                     break
-            assert kept==256
+            assert kept==quota
     meta = dict(cpu=m.cpu_model_name(),affinity=min(os.sched_getaffinity(0)),
                 python=sys.version,numpy=np.__version__,setup_ns=setup,
                 elapsed_ns=clock()-start,cpu_s=time.process_time(),
@@ -58,8 +62,8 @@ def screen(root,path):
 if __name__=='__main__':
     root = Path(sys.argv[1])
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
-    if len(sys.argv)==3:
-        screen(root,sys.argv[2])
+    if len(sys.argv)==3 or sys.argv[3:]==['--r267']:
+        screen(root,sys.argv[2],fresh=len(sys.argv)==4)
     else:
         with (root/'selected.jsonl').open() as src,(root/'inputs.jsonl').open('x') as out:
             for row in map(json.loads,src):
