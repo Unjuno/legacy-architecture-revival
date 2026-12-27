@@ -1297,3 +1297,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R140](../results/r140/README.md) passed the separation target without changing recovery. [R141](../results/r141/README.md) failed the one-point recovery target at earlier intervention (1470 greedy vs 1465 random of 1512). Ordinary continuation recovered 1473 post hoc. Next compare learned and classical proposals before margins widen.
 
 [R142](../results/r142/README.md) early calibration recovered 540/768 vs 516 equal and 548 known (UNCERTAIN), at higher cost than equal votes. Next isolate rounding effects with exact scores.
+
+[R143](../results/r143/README.md) exact known-rate votes recovered 559 vs 554 floored (UNCERTAIN). Exact ties accounted for 147 of 149 first divergences. Next compare learned direct structure output and candidate decoding on matched noisy traces.

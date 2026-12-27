@@ -7,11 +7,14 @@ from statistics import median
 root = Path(sys.argv[1])
 fit = json.loads((root/'fit.json').read_text())
 blocks = {}
-for seed in range(14201,14204):
+r143 = sys.argv[2:] == ['--r143']
+start = 14301 if r143 else 14201
+arms = ('fit','known','continue') + (('fit_exact','known_exact') if r143 else ())
+for seed in range(start,start+3):
     rows = list(map(json.loads,(root/f'{seed}.jsonl').read_text().splitlines()))
     assert len(rows)==256
     block = blocks[seed] = {}
-    for arm in ('fit','known','continue'):
+    for arm in arms:
         build = [r[arm]['build_ns'] for r in rows]
         run = [r[arm]['run_ns'] for r in rows]
         def describe(ns):
