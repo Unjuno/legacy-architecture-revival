@@ -1,3 +1,5 @@
+**[R236 · Interleaved teacher and student](results/r236/README.md)** — 2.16× mean resident speed, 0.031 pp loss. H2 UNCERTAIN in all blocks.
+
 **[R235 · Identical transition functions](results/r235/README.md)** — Direct lookup 3.89× faster than dense execution but only 1.12× versus occupied-coordinate sparse execution.
 
 **[R234 · Matched lightweight recurrence](results/r234/README.md)** — Direct table 96.22% versus 84.05%, 3.66× faster. H3 UNCERTAIN on the absolute floor, H2 FAIL.

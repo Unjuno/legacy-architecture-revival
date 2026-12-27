@@ -7,9 +7,13 @@ root = Path(sys.argv[1])
 fn = ct.CDLL(sys.argv[2]).vote188
 fn.argtypes = [ct.c_int,ct.c_char_p,ct.c_char_p,ct.c_void_p]
 paired = sys.argv[4:] == ['--r199']
+interleaved = sys.argv[4:] == ['--r236']
 if paired:
     root.mkdir()
 source = Path('results/r198') if paired else root
+if interleaved:
+    root.mkdir()
+    source = Path('results/r232')
 logs = list(map(json.loads,(source/'acquired.jsonl').open()))
 clock = time.perf_counter_ns
 first = logs[0]['key']//1000
@@ -18,6 +22,8 @@ arms = {19801:'DTBC',20001:'DTtAC',20101:'DTtAC',20201:'DTtAC',20301:'DTtAC',232
 if paired:
     assert first==19801
     arms = 'DTCdtc'
+if interleaved:
+    arms = 'DIPAC'
 assert len(logs)==3*size
 for block,seed in enumerate(range(first,first+3)):
     payload = {k:bytearray() for k in arms}
@@ -36,7 +42,8 @@ for block,seed in enumerate(range(first,first+3)):
                 models.update({k.lower():v for k,v in models.items()})
             else:
                 models.update({k:bank for k in arms if k not in models})
-            for k,v in models.items():
+            for k in arms:
+                v = models[k]
                 payload[k].extend(v)
             buf = (ct.c_uint8*64)()
             order = rng.sample(arms,len(arms))
@@ -52,7 +59,7 @@ for block,seed in enumerate(range(first,first+3)):
             if paired:
                 assert all(outputs[k]==outputs[k.lower()] for k in 'DTC')
             else:
-                assert all(outputs['T']==outputs[k] for k in arms[2:-1])
+                assert all(outputs[arms[1]]==outputs[k] for k in arms[2:-1])
             for k,v in outputs.items():
                 expected[k].extend(v)
             print(json.dumps(dict(key=key,samples=samples,outputs=outputs)),file=fh)

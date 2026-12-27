@@ -1473,3 +1473,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R234](../results/r234/README.md) H3 UNCERTAIN at 44 answers. Compare equivalent dense and sparse transition execution.
 
 [R235](../results/r235/README.md) Twofold gate failed against specialized sparse execution. Match interleaving in teacher and student before transfer claims.
+
+[R236](../results/r236/README.md) H2 UNCERTAIN despite 2.16× mean. Require independent tasks and a stronger unresolved vote control.

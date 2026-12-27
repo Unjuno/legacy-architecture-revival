@@ -14,8 +14,14 @@ int classify5(const uint8_t *,const char *,unsigned,uint8_t *);
 #include "r198.h"
 #endif
 
+#ifdef R236
+#include "r236.h"
+#endif
 // Packed banks are produced and validated offline. Weight sums fit int64.
 int vote188(int arm,const uint8_t *p,const char *input,uint8_t *out) {
+#ifdef R236
+    if(arm=='I'||arm=='P'||arm=='D'||arm=='C') return interleaved236(arm,p,input,out);
+#endif
 #ifdef R199
     if(arm=='A') arm=p[1]?'T':'t';
     if(arm=='d'||arm=='c'||arm=='t') return pairs(arm,p,input,out);
