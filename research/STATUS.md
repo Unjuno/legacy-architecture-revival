@@ -861,3 +861,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R179](../results/r179/README.md) Earlier active queries with 256 candidates recovered 364/384 versus 346/384 for late queries with 64. The three-point improvement remains UNCERTAIN.
 
 [R180](../results/r180/README.md) Refresh retained 381 targets but recovered 367/384, versus 368 with one wider scan at lower construction cost (UNCERTAIN).
+
+[R181](../results/r181/README.md) Learned slot proposals retained and recovered only 5/384 languages versus 368 recovered by exhaustive ranking (FAIL).
