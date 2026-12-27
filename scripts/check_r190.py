@@ -1,4 +1,4 @@
-"""Reconstruct all R190 shortlists and native predictions independently."""
+"""Replay R190 and R191 shortlists and native predictions independently."""
 import json, sys, random
 from pathlib import Path
 import multiprocessing as mp
@@ -11,7 +11,9 @@ logs = list(map(json.loads,(root/'runs.jsonl').open()))
 assert len(rows)==len(logs)==384
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
         for r in map(json.loads,p.open()) if r['target'] is None}
-for cycle in (178,179,180,183,187,188,189):
+seed0 = rows[0]["key"]//1000
+assert seed0 in (19001,19101)
+for cycle in (178,179,180,183,187,188,189) + ((190,) if seed0==19101 else ()):
     seen.update(tuple(r['gold'][0]) for r in map(json.loads,open(f'results/r{cycle}/tasks.jsonl')))
 with np.load('results/r181/train.npz') as train:
     seen.update(map(tuple,train['y'][:,:50].reshape(-1,10,5).argmax(2)))
@@ -26,7 +28,7 @@ def run(block):
     records = []
     for i in range(128):
         pos = 128*block+i
-        key = (19001+block)*1000+i
+        key = (seed0+block)*1000+i
         r,log = rows[pos],logs[pos]
         assert key==r['key']==log['key']
         rng = random.Random(key)

@@ -556,3 +556,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R189](../results/r189/README.md) At 48 observations, targeting ties recovered 350/384 versus 329.64 expected under random allocation. The three-point threshold remains UNCERTAIN.
 
 [R190](../results/r190/README.md) Narrow-lead priority gained 1.62 pp over tie priority at equal query count (UNCERTAIN). Competing likelihood mass recovered 46 of 50 correctable cases in a secondary comparison.
+
+[R191](../results/r191/README.md) Independent likelihood allocation gained 1.05 pp over gap ranking (UNCERTAIN), with 45 corrections and two reversals.
