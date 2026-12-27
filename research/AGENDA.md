@@ -1555,3 +1555,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R277](../results/r277/README.md) failed both pilot gates. Test wider shortlist selection against a classical vote.
 
 [R278](../results/r278/README.md) rejected coordinate-based reranking. Test functional targets next.
+
+[R279](../results/r279/README.md) improved learned selection but missed the classical gate. Test earlier observation allocation.
