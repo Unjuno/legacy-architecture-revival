@@ -1,3 +1,5 @@
+**[R272](results/r272/README.md) · Exact compiler acceleration** — 3.16× faster compilation, identical banks and tables on 384 tasks. Full-build savings unmeasured.
+
 **[R271](results/r271/README.md) · Internal probe budgets** — 64 probes cut compiler time by 64.9%. Accuracy UNCERTAIN. Keep 256 as reference.
 
 **[R270](results/r270/README.md) · Conditional fifth question** — Accuracy margin met, mean build savings 3.91%. Cost and targeting advantage UNCERTAIN.

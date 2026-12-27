@@ -1543,3 +1543,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R270](../results/r270/README.md) tie-breaking passed quality only. Next reduce compiler probe count on fixed evidence.
 
 [R271](../results/r271/README.md) shorter sampling passed cost only. Next preserve all 256 words and test exact packed scoring.
+
+[R272](../results/r272/README.md) exact grouped compilation passed. Test fresh full builds against R250 and direct selection.
