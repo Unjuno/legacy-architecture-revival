@@ -1,3 +1,5 @@
+**[R330](results/r330/README.md) · Noise-aware search** — Without learned ties, marginal scoring raised exact recovery from 58 to 137 of 384 tasks. The registered two-point word margin remains uncertain. Learned ties increased cost.
+
 **[R329](results/r329/README.md) · Beam search** — On 384 replayed tasks, checking partial paths added 8.23 word points over learned ranking. Learned ties added an uncertain 0.44 points over classical consistency and increased cost.
 
 **[R328](results/r328/README.md) · Prefix diagnostics** — Correcting classifier history gained 10.06 edge points and correcting grammar history gained 6.22 on frozen trajectories. All 836 grammar repairs removed competitors. Neither oracle is deployable.
