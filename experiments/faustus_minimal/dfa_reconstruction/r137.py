@@ -1,5 +1,6 @@
 import numpy as np
 from r130 import b, bounded, clock, agreement, m, Path, random, sys, json
+r139 = sys.argv[-1] == "--r139"
 r138 = sys.argv[3:] == ['--r138']
 out = Path(sys.argv[2])
 out.mkdir()
@@ -22,13 +23,13 @@ for path in Path('results/r132b').glob('*.jsonl'):
     pool.difference_update(json.loads(line)['target'] for line in path.read_text().splitlines())
 
 
-for cycle in range(133,138 if r138 else 137):
+for cycle in range(133,139 if r139 else 138 if r138 else 137):
     for path in Path(f'results/r{cycle}').glob('*.jsonl'):
         pool.difference_update(json.loads(line)['target'] for line in path.read_text().splitlines())
 
 
 arms = ['gap','48']
-first_seed = 13801 if r138 else 13701
+first_seed = 13901 if r139 else 13801 if r138 else 13701
 for seed in range(first_seed,first_seed+3):
     with (out/f'{seed}.jsonl').open('x') as f:
         for i,idx in enumerate(random.Random(seed).choices(sorted(pool),k=512)):
@@ -41,7 +42,7 @@ for seed in range(first_seed,first_seed+3):
                 noise = random.Random(key+900000000)
                 def answer(q):
                     return m.accepts(*cat[idx][:2],m.WORDS[q]) ^ int(noise.random()<.05)
-                chosen,trace = b.packed(key,answer,128,None,calls=48,stop_gap=(4 if r138 else 3) if arm=='gap' else None)
+                chosen,trace = b.packed(key,answer,128,None,calls=48,probe=r139,stop_gap=(4 if r138 or r139 else 3) if arm=='gap' else None)
                 model = cat[chosen][:2]
                 built = clock()
                 outputs = [m.accepts(*model,w) for w in words]
@@ -51,3 +52,14 @@ for seed in range(first_seed,first_seed+3):
                                 exact=m.equivalent(cat[idx][:2],model))
             print(json.dumps(row),file=f)
             assert b.time.process_time()<300
+
+if r139:
+    assert list(m.WORDS)==sorted(m.WORDS,key=lambda w:(len(w),w))
+    old = json.loads(Path('results/r138/13803.jsonl').read_text().splitlines()[501])
+    idx = old['target']
+    key = old['key']
+    assert key==13803501
+    noise = random.Random(key+900000000)
+    chosen,trace = b.packed(key,answer,128,None,calls=48,stop_gap=4,probe=True)
+    assert trace[:37]==old['gap']['trace']
+    (out/'known.json').write_text(json.dumps(dict(key=key,target=idx,chosen=chosen,trace=trace)))

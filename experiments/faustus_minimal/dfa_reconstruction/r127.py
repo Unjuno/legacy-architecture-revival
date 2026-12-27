@@ -29,14 +29,17 @@ import r124 as ref
 m = ref.m
 
 
-def packed(key, answer, k, prior, *, short=False, revisit=None, calls=24, stop_gap=None):
+def packed(key, answer, k, prior, *, short=False, revisit=None, calls=24, stop_gap=None, probe=False):
+    pending = None
     buckets = [full]
     initial = random.Random(key).sample(range(511),12)
     if short:
         initial = list(range(7)) + [q for q in initial if q >= 7][:5]
     trace = []
     for j in range(calls):
-        if j < 12:
+        if pending is not None:
+            q = pending[0]
+        elif j < 12:
             q = initial[j]
         elif j >= 20 and revisit is not None:
             q = revisit(trace, shortlist(buckets, k))
@@ -56,10 +59,19 @@ def packed(key, answer, k, prior, *, short=False, revisit=None, calls=24, stop_g
             buckets[i] = same | carry
             carry = bits ^ same
         buckets.append(carry)
+        if pending is not None:
+            if y == pending[1]:
+                break
+            pending = None
+            stop_gap = None
         if stop_gap is not None and 24 <= j+1 < calls:
             best = next(i for i,v in enumerate(buckets) if v)
             if buckets[best].bit_count()==1 and not any(buckets[best+1:best+stop_gap]):
-                break
+                if not probe:
+                    break
+                a,b = shortlist(buckets,2)
+                separator = int(np.flatnonzero(ref.table[a]^ref.table[b])[0])
+                pending = (separator,int(ref.table[a,separator]))
     return next(m.candidate_indices(next(filter(bool,buckets)))),trace
 
 
