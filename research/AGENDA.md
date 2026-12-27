@@ -1431,3 +1431,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R213](../results/r213/README.md) Neural tie gains reversed. Evaluate language-level agreement under ambiguity.
 
 [R214](../results/r214/README.md) Symmetric agreement cannot break two-way ties. Compare one distinguishing label with one random label.
+
+[R215](../results/r215/README.md) Targeted pair queries gained 4.41 pp versus expected random. Replicate with larger blocks.

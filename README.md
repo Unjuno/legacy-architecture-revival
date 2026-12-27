@@ -1,3 +1,5 @@
+**[R215 · One distinguishing label](results/r215/README.md)** — 193/384 exact versus 176.05 expected random at 64 extra answers. H06 UNCERTAIN.
+
 **[R214 · Functional consensus](results/r214/README.md)** — Long-word accuracy +0.38 pp, exact recovery −1.04 pp. Symmetric agreement cannot separate two candidates. H06 UNCERTAIN.
 
 **[R213 · Marginal counts](results/r213/README.md)** — Consensus 157/384, empirical 154, assisted 143. R212 neural gains reversed. H06 UNCERTAIN.
