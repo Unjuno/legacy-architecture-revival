@@ -10,6 +10,7 @@ python "$d/r290.py" > "$p/direct.c"
 cc -I"$(python -c 'import sysconfig;print(sysconfig.get_path("include"))')" "$p/direct.c" -O3 -Wall -Wextra -ffp-contract=off -shared -fPIC "$d"/{r289,r248,r235,r187,dfa5}.c -o "$p/bench.so"
 python scripts/test_r248.py "$p/bench.so"
 python scripts/check_r289.py "$p/bench.so"
+python scripts/check_r290.py "$p/bench.so"
 for run in 0 1; do
     python "$d/measure290.py" "$out" "$p/bench.so" "$run"
 done

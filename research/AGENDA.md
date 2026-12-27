@@ -1577,3 +1577,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R288](../results/r288/README.md) dispatch sensitivity observed. Test distinct requests with packing charged next.
 
 [R289](../results/r289/README.md) packing reduced observed speedup. Duplicate control missed tolerance. Test direct word-buffer reading and thread CPU time.
+
+[R290](../results/r290/README.md) direct access saving PASS, twofold speed UNCERTAIN. Freeze reader for construction and deployment comparisons.
