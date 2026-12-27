@@ -1,3 +1,5 @@
+**[R291](results/r291/README.md) · Matched passive synthesis** — 146/384 exact for consensus, 145 assisted, zero direct. Direct local construction was cheaper but failed quality and amortized cost gates.
+
 **[R290](results/r290/README.md) · Direct word access** — 29% lower student wall time than joining. 2.047× pooled versus teachers, twofold gate uncertain.
 
 **[R289](results/r289/README.md) · Distinct streams** — 1.707× including packing versus 2.134× contiguous. Duplicate control exceeded tolerance. Both timing gates remain uncertain.

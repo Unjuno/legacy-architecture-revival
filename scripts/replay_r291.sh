@@ -11,3 +11,5 @@ cc -I"$(python -c 'import sysconfig;print(sysconfig.get_path("include"))')" "$p/
 g++ -std=c++17 -O3 -mavx2 -mpopcnt -shared -fPIC "$d/r225.cpp" -o "$p/search.so"
 python scripts/check_r290.py "$p/bench.so"
 python "$d/r291.py" "$out" "$p/search.so" "$p/bench.so"
+python scripts/test_r291.py "$out"
+python scripts/r291_analysis.py "$out" > "$out/summary.json"

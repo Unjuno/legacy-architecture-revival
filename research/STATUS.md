@@ -1077,3 +1077,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R289](../results/r289/README.md) packing reduced observed speedup. Duplicate control missed tolerance. Test direct word-buffer reading and thread CPU time.
 
 [R290](../results/r290/README.md) direct access saving PASS, twofold speed UNCERTAIN. Freeze reader for construction and deployment comparisons.
+
+[R291](../results/r291/README.md) H06 uncertain, H08 recovery and H09 failed. Test joint decoding against empirical proposals.
