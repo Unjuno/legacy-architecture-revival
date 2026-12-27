@@ -9,7 +9,7 @@ teacher. H1 and H3 NOT_RUN.
 |Policy|Unresolved /768|Direct d %|Teacher J %|Compiled c %|d / J / c µs per 64|Speed|H2|
 |---|---:|---:|---:|---:|---:|---:|---|
 |Stop at 44|204|95.176|95.943|95.807|4.511 / 7.670 / 4.986|1.538×|UNCERTAIN|
-|Tie, primary|65|96.840|97.148|97.060|3.782 / 4.866 / 3.886|1.252×|FAIL|
+|Tie, primary|83|96.840|97.148|97.060|3.782 / 4.866 / 3.886|1.252×|FAIL|
 |Disagreement|135|97.052|97.614|97.512|3.994 / 5.429 / 4.041|1.344×|FAIL|
 
 Both extensions used 816 extra answers. J won against G in every
@@ -24,7 +24,7 @@ Payloads are 11 and 306 bytes respectively.
 
 When the leading candidate holds a strict majority, J already uses the
 same single-table execution as c. For the primary policy, this covers
-703 tasks and 68.74% of measured J time. If that time stays fixed and
+685 tasks and 68.74% of measured J time. If that time stays fixed and
 all other costs are nonnegative, dividing total J time by majority J time
 bounds speedup at 1.455× even with free unresolved execution. The analogous
 point bounds are 1.698× for disagreement and 2.201× before extension.
@@ -52,3 +52,7 @@ fresh peak processes per route per run. All outputs matched independently
 checked R242 labels. 384 scalar comparisons, 2304 invalid inputs and 11
 malformed tables passed. All three audit files reproduced byte for byte
 from archived timings. See each policy directory for raw samples and peaks.
+
+Correction during R245. The initial prose used the R241 split of 703/65.
+The R244 tie/audit.json split is 685/83, independently replicated during
+R245. The limit script already used the audit counts. No metrics changed.
