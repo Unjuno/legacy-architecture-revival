@@ -1,3 +1,5 @@
+**[R366](results/r366/README.md) · Construction versus execution** — The 11-byte table ran 5.25× faster than its equivalent dense recurrent encoding. Acquiring it used a 24.28 MB catalogue. A frozen MLP recovered 0/384 languages. This is a deployment microbenchmark, not teacher parity.
+
 **[R365](results/r365/README.md) · Sparse suffix execution** — Only 40.74% of graphs passed the first check. Individual evaluation saved 12.44% of suffix slots with identical decisions, but missed both speed targets.
 
 **[R364](results/r364/README.md) · Panel pruning** — All 384 ordered banks matched. Skipping 21.85% of suffix blocks yielded 1.12× retrieval and 1.07× charged speed in one session. Both intervals include parity.

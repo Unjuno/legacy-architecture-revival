@@ -8,3 +8,4 @@ p=$(mktemp -d)
 trap 'if test -f "$p/bench"; then unlink "$p/bench"; fi; rmdir "$p"' EXIT
 g++ -std=c++17 -O3 -mavx2 -mpopcnt -ffp-contract=off "$d/r366.cpp" -o "$p/bench"
 python "$d/r366.py" "$out" "$p/bench"
+python scripts/r366_analysis.py "$out" > "$out/summary.json"
