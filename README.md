@@ -1,3 +1,5 @@
+**[R335](results/r335/README.md) · Certified late widening** — Rescoring only 93 of 1536 shortlists matched every always-wide model and cut mean total time by 27.1%. Narrow selection remained cheaper and recovered 14 fewer languages.
+
 **[R334](results/r334/README.md) · Fresh indexed confirmation** — Choosing the last question raised exact recoveries from 787 to 907 on 1536 tasks. Choosing the last twelve recovered 1302. Whole-tier rescoring changed nine targeted outputs and no exact outcomes.
 
 **[R333](results/r333_retry/README.md) · One targeted reply** — On frozen 47-answer beams, choosing the last question raised exact recoveries from 191 to 233 of 384. The same intervention raised indexed recovery from 217 to 251 on replay.
