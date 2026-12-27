@@ -23,7 +23,7 @@ def factors(fit):
     return result
 
 
-def trial(lib,key,gold,weights,priority):
+def trial(lib,key,gold,weights,priority,*,rates=RATES['H'],arms='LSCM'):
     test = words(key,900000000)
     truth = bytes(m.accepts(*gold,w) for w in test)
     tick = clock()
@@ -33,7 +33,7 @@ def trial(lib,key,gold,weights,priority):
     @Answer
     def reply(q):
         word = m.WORDS[q]
-        y = m.accepts(*gold,word)^int(rng.random()<RATES['H'][len(word)])
+        y = m.accepts(*gold,word)^int(rng.random()<rates[len(word)])
         trace.append([q,y])
         return y
 
@@ -49,7 +49,7 @@ def trial(lib,key,gold,weights,priority):
     state = rng.getstate()
     prefix = trace.copy()
     row = dict(key=key,gold=gold,common=clock()-tick,pool=bank.tobytes().hex())
-    for a in random.Random(key+350).sample('LSCM',4):
+    for a in random.Random(key+350).sample(arms,len(arms)):
         start = clock()
         trace = prefix.copy()
         rng.setstate(state)
