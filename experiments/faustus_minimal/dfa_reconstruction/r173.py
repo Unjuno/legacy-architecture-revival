@@ -40,7 +40,7 @@ def objective(z,x,y):
     return (err**2).mean(1),np.c_[dz.reshape(len(z),32),da]
 
 
-def fit(rows,seed):
+def fit(rows,seed,steps=240):
     x = np.full((8,len(rows),28),-1,np.int8)
     y = np.zeros((len(rows),28))
     for i,r in enumerate(rows):
@@ -50,7 +50,7 @@ def fit(rows,seed):
             y[i,j] = v
     z = np.random.default_rng(seed).normal(0,.5,(len(rows),36))
     u = v = 0
-    for step in range(1,241):
+    for step in range(1,steps+1):
         loss,g = objective(z,x,y)
         u = .9*u+.1*g
         v = .999*v+.001*g*g
