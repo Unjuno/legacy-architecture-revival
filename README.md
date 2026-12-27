@@ -1,3 +1,5 @@
+**[R319](results/r319/README.md) · Shared candidate budgets** — Redistributing the same rows recovered six previously excluded short-tier targets. Net exact recovery rose by four of 1152. Both local tests remain uncertain.
+
 **[R318](results/r318/README.md) · Equal row budgets** — Routing by initial loss counts matched the narrow baseline at 978 exact recoveries in 1152 fresh tasks. Adding 64 rows wherever possible admitted 11 previously missing targets and recovered one.
 
 **[R317](results/r317/README.md) · Selective expansion** — High disagreement recovered 972 of 1152 fresh languages versus 971.22 expected under random routing. It took 15.8% longer than the sampled random control. Both local gates failed.
