@@ -734,3 +734,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R280](../results/r280/README.md) passed resource gates with uncertain accuracy. Isolate the 44-answer exit next.
 
 [R281](../results/r281/README.md) isolated the 44-answer exit. Retain certified acquisition and revisit R234 matched recurrence.
+
+[R282](../results/r282_retry/README.md) H3 PASS against a five-state recurrence, H2 FAIL. Test compact voting on matched evidence next.

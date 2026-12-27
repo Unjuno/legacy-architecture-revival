@@ -1,3 +1,5 @@
+**[R282](results/r282_retry/README.md) · H3 PASS on synthetic five-state tasks** — Classical selection scored 99.62% versus 87.73% for a fitted recurrence, with 3.67× resident speed. H2 failed the teacher floor. [Invalid first cohort](results/r282/README.md).
+
 **[R281](results/r281/README.md) · 44-answer exit** — Saved 2.13 questions. Quality tolerance and 10% build savings remain uncertain. Retain the certified path.
 
 **[R280](results/r280/README.md) · Earlier observation exits** — Saved 3.00 questions and 15.4% of build time. Accuracy gate uncertain.
