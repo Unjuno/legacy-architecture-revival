@@ -1,0 +1,166 @@
+{
+  "decision": "UNCERTAIN",
+  "base": 343,
+  "calls": 129,
+  "blocks": [
+    {
+      "seed": 21701,
+      "calls": 48,
+      "base": 118,
+      "pairs": {
+        "base": 17,
+        "target": 32,
+        "random": 20,
+        "expected": 18.58512720156556,
+        "eligible": 33,
+        "reachable": 33,
+        "target_ns": 15821744,
+        "target_gains": 16,
+        "target_losses": 1,
+        "random_ns": 1092975,
+        "random_gains": 3,
+        "random_losses": 0
+      },
+      "larger": {
+        "base": 5,
+        "target": 15,
+        "random": 5,
+        "expected": 8.277886497064578,
+        "eligible": 31,
+        "reachable": 15,
+        "target_ns": 13444732,
+        "target_gains": 10,
+        "target_losses": 0,
+        "random_ns": 1606743,
+        "random_gains": 0,
+        "random_losses": 0
+      },
+      "primary": [
+        0.008660255626223091,
+        0.04760904629403131
+      ],
+      "large_minus_pair": [
+        -0.05859375,
+        0.015625
+      ]
+    },
+    {
+      "seed": 21702,
+      "calls": 35,
+      "base": 113,
+      "pairs": {
+        "base": 12,
+        "target": 25,
+        "random": 14,
+        "expected": 13.542074363992173,
+        "eligible": 25,
+        "reachable": 25,
+        "target_ns": 9484583,
+        "target_gains": 13,
+        "target_losses": 0,
+        "random_ns": 751121,
+        "random_gains": 2,
+        "random_losses": 0
+      },
+      "larger": {
+        "base": 5,
+        "target": 13,
+        "random": 6,
+        "expected": 6.360078277886497,
+        "eligible": 22,
+        "reachable": 13,
+        "target_ns": 14492117,
+        "target_gains": 8,
+        "target_losses": 0,
+        "random_ns": 759304,
+        "random_gains": 1,
+        "random_losses": 0
+      },
+      "primary": [
+        0.007361293725538161,
+        0.04293836380870841
+      ],
+      "large_minus_pair": [
+        -0.05078125,
+        0.0078125
+      ]
+    },
+    {
+      "seed": 21703,
+      "calls": 46,
+      "base": 112,
+      "pairs": {
+        "base": 13,
+        "target": 30,
+        "random": 15,
+        "expected": 14.684931506849315,
+        "eligible": 32,
+        "reachable": 32,
+        "target_ns": 15591144,
+        "target_gains": 18,
+        "target_losses": 1,
+        "random_ns": 1152311,
+        "random_gains": 2,
+        "random_losses": 0
+      },
+      "larger": {
+        "base": 12,
+        "target": 15,
+        "random": 12,
+        "expected": 12.731898238747554,
+        "eligible": 26,
+        "reachable": 15,
+        "target_ns": 7162036,
+        "target_gains": 3,
+        "target_losses": 0,
+        "random_ns": 2565144,
+        "random_gains": 0,
+        "random_losses": 0
+      },
+      "primary": [
+        -0.0024157977617416827,
+        0.020563616071428564
+      ],
+      "large_minus_pair": [
+        -0.08984375,
+        -0.0234375
+      ]
+    }
+  ],
+  "base_ns": {
+    "total": 7771786436,
+    "median": 10030095.0,
+    "span": [
+      2063758,
+      28045032
+    ]
+  },
+  "pairs": {
+    "base": 42,
+    "target": 87,
+    "random": 49,
+    "expected": 46.81213307240705,
+    "eligible": 90,
+    "reachable": 90,
+    "target_ns": 40897471,
+    "target_gains": 47,
+    "target_losses": 2,
+    "random_ns": 2996407,
+    "random_gains": 7,
+    "random_losses": 0
+  },
+  "larger": {
+    "base": 22,
+    "target": 43,
+    "random": 23,
+    "expected": 27.36986301369863,
+    "eligible": 79,
+    "reachable": 43,
+    "target_ns": 35098885,
+    "target_gains": 21,
+    "target_losses": 0,
+    "random_ns": 4931191,
+    "random_gains": 1,
+    "random_losses": 0
+  }
+}

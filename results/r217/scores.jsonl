@@ -1,0 +1,768 @@
+{"key": 21701000, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21701001, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701002, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.33659491193737767, "reachable": true, "target": 1, "random": 0}
+{"key": 21701003, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701004, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21701005, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701006, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701007, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701008, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701009, "included": true, "ties": 26, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701010, "included": true, "ties": 9, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701011, "included": true, "ties": 4, "base": 0, "eligible": true, "expected": 0.162426614481409, "reachable": false, "target": 0, "random": 0}
+{"key": 21701012, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701013, "included": true, "ties": 4, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701014, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701015, "included": true, "ties": 7, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701016, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701017, "included": true, "ties": 21, "base": 0, "eligible": true, "expected": 0.0273972602739726, "reachable": false, "target": 0, "random": 0}
+{"key": 21701018, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701019, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701020, "included": true, "ties": 4, "base": 0, "eligible": true, "expected": 0.15655577299412915, "reachable": true, "target": 1, "random": 0}
+{"key": 21701021, "included": true, "ties": 9, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701022, "included": true, "ties": 4, "base": 0, "eligible": true, "expected": 0.2309197651663405, "reachable": true, "target": 1, "random": 0}
+{"key": 21701023, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701024, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701025, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21701026, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701027, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701028, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.025440313111545987, "reachable": true, "target": 1, "random": 0}
+{"key": 21701029, "included": true, "ties": 4, "base": 0, "eligible": true, "expected": 0.25440313111545987, "reachable": true, "target": 1, "random": 0}
+{"key": 21701030, "included": true, "ties": 4, "base": 0, "eligible": true, "expected": 0.09393346379647749, "reachable": true, "target": 1, "random": 0}
+{"key": 21701031, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21701032, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701033, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701034, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701035, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701036, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701037, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701038, "included": true, "ties": 5, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701039, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701040, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701041, "included": true, "ties": 5, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701042, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21701043, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701044, "included": true, "ties": 5, "base": 0, "eligible": true, "expected": 0.12524461839530332, "reachable": true, "target": 1, "random": 0}
+{"key": 21701045, "included": true, "ties": 20, "base": 0, "eligible": true, "expected": 0.003913894324853229, "reachable": false, "target": 0, "random": 0}
+{"key": 21701046, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701047, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701048, "included": true, "ties": 5, "base": 0, "eligible": true, "expected": 0.04892367906066536, "reachable": false, "target": 0, "random": 0}
+{"key": 21701049, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701050, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701051, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701052, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701053, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.0821917808219178, "reachable": true, "target": 1, "random": 0}
+{"key": 21701054, "included": true, "ties": 6, "base": 0, "eligible": true, "expected": 0.16829745596868884, "reachable": false, "target": 0, "random": 0}
+{"key": 21701055, "included": false, "ties": 16, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701056, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21701057, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701058, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701059, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701060, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701061, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701062, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701063, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701064, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701065, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21701066, "included": true, "ties": 27, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701067, "included": true, "ties": 16, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701068, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.050880626223091974, "reachable": true, "target": 1, "random": 0}
+{"key": 21701069, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701070, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701071, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701072, "included": true, "ties": 6, "base": 0, "eligible": true, "expected": 0.07827788649706457, "reachable": false, "target": 0, "random": 0}
+{"key": 21701073, "included": true, "ties": 16, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701074, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701075, "included": true, "ties": 7, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701076, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701077, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.0410958904109589, "reachable": true, "target": 1, "random": 0}
+{"key": 21701078, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701079, "included": true, "ties": 36, "base": 0, "eligible": true, "expected": 0.0019569471624266144, "reachable": false, "target": 0, "random": 0}
+{"key": 21701080, "included": true, "ties": 7, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701081, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701082, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701083, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701084, "included": true, "ties": 8, "base": 0, "eligible": true, "expected": 0.023483365949119372, "reachable": false, "target": 0, "random": 0}
+{"key": 21701085, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701086, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21701087, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701088, "included": true, "ties": 8, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701089, "included": true, "ties": 15, "base": 0, "eligible": true, "expected": 0.003913894324853229, "reachable": false, "target": 0, "random": 0}
+{"key": 21701090, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701091, "included": true, "ties": 6, "base": 0, "eligible": true, "expected": 0.005870841487279843, "reachable": false, "target": 0, "random": 0}
+{"key": 21701092, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701093, "included": true, "ties": 5, "base": 0, "eligible": true, "expected": 0.023483365949119372, "reachable": false, "target": 0, "random": 0}
+{"key": 21701094, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701095, "included": true, "ties": 5, "base": 0, "eligible": true, "expected": 0.050880626223091974, "reachable": false, "target": 0, "random": 0}
+{"key": 21701096, "included": true, "ties": 58, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701097, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701098, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701099, "included": true, "ties": 3, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701100, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701101, "included": true, "ties": 4, "base": 0, "eligible": true, "expected": 0.16046966731898238, "reachable": true, "target": 1, "random": 0}
+{"key": 21701102, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701103, "included": true, "ties": 36, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701104, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701105, "included": true, "ties": 13, "base": 0, "eligible": true, "expected": 0.007827788649706457, "reachable": false, "target": 0, "random": 0}
+{"key": 21701106, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701107, "included": true, "ties": 3, "base": 0, "eligible": true, "expected": 0.136986301369863, "reachable": true, "target": 1, "random": 0}
+{"key": 21701108, "included": true, "ties": 7, "base": 0, "eligible": true, "expected": 0.08610567514677103, "reachable": false, "target": 0, "random": 0}
+{"key": 21701109, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.07827788649706457, "reachable": true, "target": 1, "random": 0}
+{"key": 21701110, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701111, "included": true, "ties": 3, "base": 0, "eligible": true, "expected": 0.06262230919765166, "reachable": false, "target": 0, "random": 0}
+{"key": 21701112, "included": true, "ties": 26, "base": 0, "eligible": true, "expected": 0.13894324853228962, "reachable": true, "target": 1, "random": 0}
+{"key": 21701113, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21701114, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701115, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701116, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701117, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701118, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701119, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701120, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21701121, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.046966731898238745, "reachable": true, "target": 1, "random": 0}
+{"key": 21701122, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701123, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701124, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701125, "included": false, "ties": 16, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701126, "included": true, "ties": 6, "base": 0, "eligible": true, "expected": 0.043052837573385516, "reachable": false, "target": 0, "random": 0}
+{"key": 21701127, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701128, "included": true, "ties": 7, "base": 0, "eligible": true, "expected": 0.005870841487279843, "reachable": false, "target": 0, "random": 0}
+{"key": 21701129, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701130, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701131, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701132, "included": true, "ties": 33, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701133, "included": true, "ties": 18, "base": 0, "eligible": true, "expected": 0.03913894324853229, "reachable": false, "target": 0, "random": 0}
+{"key": 21701134, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701135, "included": true, "ties": 3, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701136, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.0547945205479452, "reachable": true, "target": 1, "random": 0}
+{"key": 21701137, "included": true, "ties": 5, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701138, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701139, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701140, "included": true, "ties": 10, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701141, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701142, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701143, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 0.9256360078277887, "reachable": true, "target": 0, "random": 1}
+{"key": 21701144, "included": true, "ties": 8, "base": 0, "eligible": true, "expected": 0.015655577299412915, "reachable": false, "target": 0, "random": 0}
+{"key": 21701145, "included": true, "ties": 4, "base": 0, "eligible": true, "expected": 0.019569471624266144, "reachable": true, "target": 1, "random": 0}
+{"key": 21701146, "included": true, "ties": 4, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701147, "included": true, "ties": 22, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701148, "included": true, "ties": 313, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701149, "included": true, "ties": 4, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701150, "included": true, "ties": 6, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701151, "included": true, "ties": 3, "base": 0, "eligible": true, "expected": 0.37181996086105673, "reachable": true, "target": 1, "random": 0}
+{"key": 21701152, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701153, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701154, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701155, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.19569471624266144, "reachable": true, "target": 1, "random": 0}
+{"key": 21701156, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701157, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701158, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701159, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701160, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701161, "included": false, "ties": 9, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701162, "included": true, "ties": 33, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701163, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701164, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701165, "included": true, "ties": 9, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701166, "included": true, "ties": 3, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701167, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701168, "included": true, "ties": 6, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701169, "included": true, "ties": 17, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701170, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701171, "included": true, "ties": 21, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701172, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701173, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701174, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701175, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701176, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.0273972602739726, "reachable": true, "target": 1, "random": 0}
+{"key": 21701177, "included": true, "ties": 25, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701178, "included": true, "ties": 4, "base": 0, "eligible": true, "expected": 0.17221135029354206, "reachable": false, "target": 0, "random": 0}
+{"key": 21701179, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701180, "included": true, "ties": 9, "base": 0, "eligible": true, "expected": 0.03131115459882583, "reachable": false, "target": 0, "random": 0}
+{"key": 21701181, "included": true, "ties": 7, "base": 0, "eligible": true, "expected": 0.046966731898238745, "reachable": true, "target": 1, "random": 0}
+{"key": 21701182, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21701183, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701184, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701185, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701186, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701187, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701188, "included": true, "ties": 4, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701189, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701190, "included": true, "ties": 3, "base": 0, "eligible": true, "expected": 0.13894324853228962, "reachable": false, "target": 0, "random": 0}
+{"key": 21701191, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21701192, "included": true, "ties": 3, "base": 0, "eligible": true, "expected": 0.029354207436399216, "reachable": false, "target": 0, "random": 0}
+{"key": 21701193, "included": true, "ties": 4, "base": 0, "eligible": true, "expected": 0.273972602739726, "reachable": false, "target": 0, "random": 0}
+{"key": 21701194, "included": true, "ties": 3, "base": 0, "eligible": true, "expected": 0.18590998043052837, "reachable": false, "target": 0, "random": 0}
+{"key": 21701195, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21701196, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701197, "included": true, "ties": 14, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701198, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.13894324853228962, "reachable": true, "target": 1, "random": 1}
+{"key": 21701199, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.1898238747553816, "reachable": true, "target": 1, "random": 0}
+{"key": 21701200, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701201, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701202, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21701203, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701204, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701205, "included": true, "ties": 19, "base": 0, "eligible": true, "expected": 0.011741682974559686, "reachable": false, "target": 0, "random": 0}
+{"key": 21701206, "included": true, "ties": 3, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701207, "included": true, "ties": 5, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701208, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701209, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701210, "included": false, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701211, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701212, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21701213, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701214, "included": true, "ties": 21, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701215, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21701216, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701217, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701218, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701219, "included": true, "ties": 3, "base": 0, "eligible": true, "expected": 0.12524461839530332, "reachable": true, "target": 1, "random": 0}
+{"key": 21701220, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.10763209393346379, "reachable": true, "target": 1, "random": 0}
+{"key": 21701221, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.0547945205479452, "reachable": true, "target": 1, "random": 1}
+{"key": 21701222, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701223, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.08610567514677103, "reachable": true, "target": 1, "random": 1}
+{"key": 21701224, "included": true, "ties": 12, "base": 0, "eligible": true, "expected": 0.04500978473581213, "reachable": false, "target": 0, "random": 1}
+{"key": 21701225, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701226, "included": true, "ties": 16, "base": 0, "eligible": true, "expected": 0.0019569471624266144, "reachable": false, "target": 0, "random": 0}
+{"key": 21701227, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701228, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701229, "included": true, "ties": 5, "base": 0, "eligible": true, "expected": 0.15851272015655576, "reachable": false, "target": 0, "random": 0}
+{"key": 21701230, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.14285714285714285, "reachable": true, "target": 1, "random": 0}
+{"key": 21701231, "included": true, "ties": 12, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701232, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701233, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701234, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701235, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701236, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701237, "included": true, "ties": 24, "base": 0, "eligible": true, "expected": 0.09980430528375733, "reachable": true, "target": 1, "random": 0}
+{"key": 21701238, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21701239, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21701240, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701241, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21701242, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701243, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701244, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701245, "included": true, "ties": 10, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701246, "included": true, "ties": 80, "base": 0, "eligible": true, "expected": 0.0019569471624266144, "reachable": false, "target": 0, "random": 0}
+{"key": 21701247, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701248, "included": false, "ties": 5, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701249, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21701250, "included": true, "ties": 152, "base": 0, "eligible": true, "expected": 0.003913894324853229, "reachable": false, "target": 0, "random": 0}
+{"key": 21701251, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701252, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21701253, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701254, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21701255, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702000, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702001, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702002, "included": true, "ties": 3, "base": 0, "eligible": true, "expected": 0.1917808219178082, "reachable": true, "target": 1, "random": 0}
+{"key": 21702003, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.30332681017612523, "reachable": true, "target": 1, "random": 0}
+{"key": 21702004, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702005, "included": true, "ties": 4, "base": 0, "eligible": true, "expected": 0.0547945205479452, "reachable": true, "target": 1, "random": 0}
+{"key": 21702006, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702007, "included": true, "ties": 30, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702008, "included": true, "ties": 12, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702009, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702010, "included": true, "ties": 11, "base": 0, "eligible": true, "expected": 0.023483365949119372, "reachable": false, "target": 0, "random": 0}
+{"key": 21702011, "included": true, "ties": 268, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702012, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21702013, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702014, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702015, "included": true, "ties": 26, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702016, "included": true, "ties": 3, "base": 0, "eligible": true, "expected": 0.023483365949119372, "reachable": false, "target": 0, "random": 0}
+{"key": 21702017, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702018, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702019, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702020, "included": true, "ties": 7, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702021, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21702022, "included": true, "ties": 11, "base": 0, "eligible": true, "expected": 0.0410958904109589, "reachable": false, "target": 0, "random": 1}
+{"key": 21702023, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702024, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702025, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702026, "included": true, "ties": 4, "base": 0, "eligible": true, "expected": 0.015655577299412915, "reachable": false, "target": 0, "random": 0}
+{"key": 21702027, "included": true, "ties": 8, "base": 0, "eligible": true, "expected": 0.043052837573385516, "reachable": false, "target": 0, "random": 0}
+{"key": 21702028, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21702029, "included": true, "ties": 12, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702030, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21702031, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702032, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.20743639921722112, "reachable": true, "target": 1, "random": 0}
+{"key": 21702033, "included": true, "ties": 8, "base": 0, "eligible": true, "expected": 0.0273972602739726, "reachable": false, "target": 0, "random": 0}
+{"key": 21702034, "included": true, "ties": 6, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702035, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702036, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702037, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702038, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702039, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702040, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702041, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702042, "included": true, "ties": 10, "base": 0, "eligible": true, "expected": 0.0410958904109589, "reachable": false, "target": 0, "random": 0}
+{"key": 21702043, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702044, "included": true, "ties": 9, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702045, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702046, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702047, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702048, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702049, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.08414872798434442, "reachable": true, "target": 1, "random": 0}
+{"key": 21702050, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702051, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702052, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21702053, "included": true, "ties": 8, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702054, "included": true, "ties": 6, "base": 0, "eligible": true, "expected": 0.09980430528375733, "reachable": true, "target": 1, "random": 0}
+{"key": 21702055, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702056, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702057, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21702058, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702059, "included": true, "ties": 4, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702060, "included": true, "ties": 14, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702061, "included": true, "ties": 4, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702062, "included": true, "ties": 61, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702063, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702064, "included": false, "ties": 153, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702065, "included": true, "ties": 3, "base": 0, "eligible": true, "expected": 0.06653620352250489, "reachable": true, "target": 1, "random": 0}
+{"key": 21702066, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702067, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21702068, "included": true, "ties": 6, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702069, "included": true, "ties": 3, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702070, "included": true, "ties": 5, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702071, "included": true, "ties": 13, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702072, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702073, "included": true, "ties": 3, "base": 0, "eligible": true, "expected": 0.050880626223091974, "reachable": false, "target": 0, "random": 0}
+{"key": 21702074, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702075, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702076, "included": true, "ties": 5, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702077, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702078, "included": true, "ties": 7, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702079, "included": true, "ties": 9, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702080, "included": true, "ties": 5, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702081, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702082, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21702083, "included": true, "ties": 11, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702084, "included": true, "ties": 21, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702085, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702086, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702087, "included": true, "ties": 10, "base": 0, "eligible": true, "expected": 0.025440313111545987, "reachable": false, "target": 0, "random": 0}
+{"key": 21702088, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702089, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702090, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702091, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702092, "included": true, "ties": 6, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702093, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702094, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702095, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702096, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21702097, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702098, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702099, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702100, "included": false, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702101, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21702102, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702103, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702104, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702105, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702106, "included": true, "ties": 22, "base": 0, "eligible": true, "expected": 0.01761252446183953, "reachable": false, "target": 0, "random": 0}
+{"key": 21702107, "included": true, "ties": 4, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702108, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.03131115459882583, "reachable": true, "target": 1, "random": 0}
+{"key": 21702109, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702110, "included": true, "ties": 6, "base": 0, "eligible": true, "expected": 0.1643835616438356, "reachable": false, "target": 0, "random": 0}
+{"key": 21702111, "included": true, "ties": 3, "base": 0, "eligible": true, "expected": 0.11350293542074363, "reachable": true, "target": 1, "random": 0}
+{"key": 21702112, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.04500978473581213, "reachable": true, "target": 1, "random": 0}
+{"key": 21702113, "included": true, "ties": 4, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702114, "included": true, "ties": 3, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702115, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702116, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.06457925636007827, "reachable": true, "target": 1, "random": 0}
+{"key": 21702117, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702118, "included": true, "ties": 3, "base": 0, "eligible": true, "expected": 0.10763209393346379, "reachable": false, "target": 0, "random": 0}
+{"key": 21702119, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702120, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21702121, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702122, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702123, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21702124, "included": true, "ties": 4, "base": 0, "eligible": true, "expected": 0.043052837573385516, "reachable": true, "target": 1, "random": 0}
+{"key": 21702125, "included": true, "ties": 5, "base": 0, "eligible": true, "expected": 0.03522504892367906, "reachable": false, "target": 0, "random": 0}
+{"key": 21702126, "included": true, "ties": 6, "base": 0, "eligible": true, "expected": 0.1506849315068493, "reachable": false, "target": 0, "random": 0}
+{"key": 21702127, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702128, "included": true, "ties": 22, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702129, "included": true, "ties": 4, "base": 0, "eligible": true, "expected": 0.03522504892367906, "reachable": false, "target": 0, "random": 1}
+{"key": 21702130, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702131, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702132, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702133, "included": true, "ties": 6, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702134, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.08610567514677103, "reachable": true, "target": 1, "random": 0}
+{"key": 21702135, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21702136, "included": true, "ties": 3, "base": 0, "eligible": true, "expected": 0.18199608610567514, "reachable": true, "target": 1, "random": 0}
+{"key": 21702137, "included": true, "ties": 28, "base": 0, "eligible": true, "expected": 0.03522504892367906, "reachable": false, "target": 0, "random": 0}
+{"key": 21702138, "included": true, "ties": 24, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702139, "included": true, "ties": 5, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702140, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702141, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702142, "included": true, "ties": 5, "base": 0, "eligible": true, "expected": 0.003913894324853229, "reachable": false, "target": 0, "random": 0}
+{"key": 21702143, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702144, "included": true, "ties": 13, "base": 0, "eligible": true, "expected": 0.0547945205479452, "reachable": false, "target": 0, "random": 0}
+{"key": 21702145, "included": true, "ties": 69, "base": 0, "eligible": true, "expected": 0.003913894324853229, "reachable": false, "target": 0, "random": 0}
+{"key": 21702146, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702147, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702148, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702149, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702150, "included": true, "ties": 6, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702151, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702152, "included": true, "ties": 6, "base": 0, "eligible": true, "expected": 0.03522504892367906, "reachable": false, "target": 0, "random": 0}
+{"key": 21702153, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21702154, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702155, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702156, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702157, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702158, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702159, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702160, "included": true, "ties": 3, "base": 0, "eligible": true, "expected": 0.09393346379647749, "reachable": false, "target": 0, "random": 0}
+{"key": 21702161, "included": false, "ties": 36, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702162, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702163, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702164, "included": true, "ties": 7, "base": 0, "eligible": true, "expected": 0.01761252446183953, "reachable": false, "target": 0, "random": 0}
+{"key": 21702165, "included": true, "ties": 4, "base": 0, "eligible": true, "expected": 0.18395303326810175, "reachable": true, "target": 1, "random": 0}
+{"key": 21702166, "included": true, "ties": 7, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702167, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702168, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702169, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702170, "included": true, "ties": 13, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702171, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21702172, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702173, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702174, "included": true, "ties": 10, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702175, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702176, "included": true, "ties": 185, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702177, "included": false, "ties": 8, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702178, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702179, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.20156555772994128, "reachable": true, "target": 1, "random": 1}
+{"key": 21702180, "included": true, "ties": 3, "base": 0, "eligible": true, "expected": 0.04500978473581213, "reachable": false, "target": 0, "random": 0}
+{"key": 21702181, "included": true, "ties": 10, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702182, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702183, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702184, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702185, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702186, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702187, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702188, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.06653620352250489, "reachable": true, "target": 1, "random": 0}
+{"key": 21702189, "included": true, "ties": 5, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702190, "included": true, "ties": 3, "base": 0, "eligible": true, "expected": 0.03131115459882583, "reachable": false, "target": 0, "random": 0}
+{"key": 21702191, "included": false, "ties": 53, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702192, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21702193, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702194, "included": true, "ties": 11, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702195, "included": true, "ties": 31, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702196, "included": true, "ties": 41, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702197, "included": true, "ties": 6, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702198, "included": true, "ties": 11, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702199, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21702200, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702201, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702202, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702203, "included": true, "ties": 9, "base": 0, "eligible": true, "expected": 0.01761252446183953, "reachable": false, "target": 0, "random": 0}
+{"key": 21702204, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702205, "included": true, "ties": 7, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702206, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702207, "included": true, "ties": 3, "base": 0, "eligible": true, "expected": 0.12133072407045009, "reachable": true, "target": 1, "random": 0}
+{"key": 21702208, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21702209, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702210, "included": true, "ties": 12, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702211, "included": true, "ties": 4, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702212, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.046966731898238745, "reachable": true, "target": 1, "random": 1}
+{"key": 21702213, "included": true, "ties": 5, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702214, "included": true, "ties": 12, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702215, "included": true, "ties": 100, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702216, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.009784735812133072, "reachable": true, "target": 1, "random": 0}
+{"key": 21702217, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702218, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702219, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.3405088062622309, "reachable": true, "target": 1, "random": 0}
+{"key": 21702220, "included": true, "ties": 5, "base": 0, "eligible": true, "expected": 0.06653620352250489, "reachable": false, "target": 0, "random": 0}
+{"key": 21702221, "included": true, "ties": 5, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702222, "included": false, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702223, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702224, "included": true, "ties": 3, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702225, "included": true, "ties": 268, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702226, "included": true, "ties": 7, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702227, "included": true, "ties": 3, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702228, "included": true, "ties": 3, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702229, "included": true, "ties": 14, "base": 0, "eligible": true, "expected": 0.13111545988258316, "reachable": true, "target": 1, "random": 0}
+{"key": 21702230, "included": true, "ties": 20, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702231, "included": true, "ties": 6, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702232, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702233, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702234, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702235, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702236, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702237, "included": true, "ties": 138, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702238, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702239, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702240, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702241, "included": true, "ties": 10, "base": 0, "eligible": true, "expected": 0.050880626223091974, "reachable": false, "target": 0, "random": 0}
+{"key": 21702242, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.0547945205479452, "reachable": true, "target": 1, "random": 0}
+{"key": 21702243, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21702244, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21702245, "included": true, "ties": 10, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702246, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702247, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702248, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21702249, "included": true, "ties": 4, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702250, "included": true, "ties": 7, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702251, "included": true, "ties": 4, "base": 0, "eligible": true, "expected": 0.324853228962818, "reachable": true, "target": 1, "random": 1}
+{"key": 21702252, "included": true, "ties": 7, "base": 0, "eligible": true, "expected": 0.0019569471624266144, "reachable": false, "target": 0, "random": 0}
+{"key": 21702253, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21702254, "included": false, "ties": 114, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21702255, "included": true, "ties": 3, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703000, "included": true, "ties": 13, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703001, "included": true, "ties": 5, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703002, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703003, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703004, "included": true, "ties": 5, "base": 0, "eligible": true, "expected": 0.0019569471624266144, "reachable": false, "target": 0, "random": 0}
+{"key": 21703005, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703006, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703007, "included": true, "ties": 9, "base": 0, "eligible": true, "expected": 0.0410958904109589, "reachable": false, "target": 0, "random": 0}
+{"key": 21703008, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703009, "included": true, "ties": 55, "base": 0, "eligible": true, "expected": 0.01761252446183953, "reachable": false, "target": 0, "random": 0}
+{"key": 21703010, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703011, "included": true, "ties": 7, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703012, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703013, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703014, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703015, "included": true, "ties": 5, "base": 0, "eligible": true, "expected": 0.06262230919765166, "reachable": false, "target": 0, "random": 0}
+{"key": 21703016, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703017, "included": true, "ties": 5, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703018, "included": true, "ties": 7, "base": 0, "eligible": true, "expected": 0.07632093933463796, "reachable": false, "target": 0, "random": 0}
+{"key": 21703019, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703020, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21703021, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703022, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703023, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703024, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703025, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703026, "included": true, "ties": 4, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703027, "included": true, "ties": 14, "base": 0, "eligible": true, "expected": 0.17221135029354206, "reachable": true, "target": 1, "random": 0}
+{"key": 21703028, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703029, "included": true, "ties": 12, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703030, "included": true, "ties": 8, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703031, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.13894324853228962, "reachable": true, "target": 1, "random": 0}
+{"key": 21703032, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703033, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21703034, "included": true, "ties": 3, "base": 0, "eligible": true, "expected": 0.0273972602739726, "reachable": false, "target": 0, "random": 0}
+{"key": 21703035, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703036, "included": true, "ties": 6, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703037, "included": true, "ties": 22, "base": 0, "eligible": true, "expected": 0.003913894324853229, "reachable": false, "target": 0, "random": 0}
+{"key": 21703038, "included": true, "ties": 3, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703039, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703040, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.03131115459882583, "reachable": true, "target": 1, "random": 0}
+{"key": 21703041, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703042, "included": true, "ties": 3, "base": 0, "eligible": true, "expected": 0.07827788649706457, "reachable": false, "target": 0, "random": 0}
+{"key": 21703043, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703044, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703045, "included": true, "ties": 3, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703046, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21703047, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703048, "included": true, "ties": 3, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703049, "included": true, "ties": 8, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703050, "included": true, "ties": 5, "base": 0, "eligible": true, "expected": 0.0136986301369863, "reachable": false, "target": 0, "random": 0}
+{"key": 21703051, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703052, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21703053, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703054, "included": true, "ties": 21, "base": 0, "eligible": true, "expected": 0.0019569471624266144, "reachable": false, "target": 0, "random": 0}
+{"key": 21703055, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703056, "included": true, "ties": 6, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703057, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21703058, "included": false, "ties": 5, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703059, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 0.9432485322896281, "reachable": true, "target": 0, "random": 1}
+{"key": 21703060, "included": true, "ties": 15, "base": 0, "eligible": true, "expected": 0.0136986301369863, "reachable": false, "target": 0, "random": 0}
+{"key": 21703061, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703062, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703063, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21703064, "included": true, "ties": 11, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703065, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.07436399217221135, "reachable": true, "target": 1, "random": 0}
+{"key": 21703066, "included": false, "ties": 8, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703067, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.22700587084148727, "reachable": true, "target": 1, "random": 0}
+{"key": 21703068, "included": true, "ties": 5, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703069, "included": true, "ties": 4, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703070, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703071, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.0, "reachable": true, "target": 0, "random": 0}
+{"key": 21703072, "included": true, "ties": 3, "base": 0, "eligible": true, "expected": 0.12915851272015655, "reachable": false, "target": 0, "random": 0}
+{"key": 21703073, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21703074, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703075, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21703076, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703077, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.09393346379647749, "reachable": true, "target": 1, "random": 0}
+{"key": 21703078, "included": true, "ties": 19, "base": 0, "eligible": true, "expected": 0.003913894324853229, "reachable": false, "target": 0, "random": 0}
+{"key": 21703079, "included": true, "ties": 11, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703080, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703081, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703082, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21703083, "included": true, "ties": 3, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703084, "included": true, "ties": 26, "base": 0, "eligible": true, "expected": 0.0019569471624266144, "reachable": false, "target": 0, "random": 0}
+{"key": 21703085, "included": true, "ties": 5, "base": 0, "eligible": true, "expected": 0.015655577299412915, "reachable": false, "target": 0, "random": 0}
+{"key": 21703086, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703087, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703088, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703089, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703090, "included": true, "ties": 14, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703091, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21703092, "included": true, "ties": 4, "base": 0, "eligible": true, "expected": 0.007827788649706457, "reachable": false, "target": 0, "random": 0}
+{"key": 21703093, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.17416829745596868, "reachable": true, "target": 1, "random": 1}
+{"key": 21703094, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21703095, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21703096, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703097, "included": true, "ties": 9, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703098, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703099, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21703100, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.023483365949119372, "reachable": true, "target": 1, "random": 0}
+{"key": 21703101, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703102, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703103, "included": true, "ties": 128, "base": 0, "eligible": true, "expected": 0.03131115459882583, "reachable": false, "target": 0, "random": 0}
+{"key": 21703104, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.04500978473581213, "reachable": true, "target": 1, "random": 0}
+{"key": 21703105, "included": true, "ties": 34, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703106, "included": true, "ties": 8, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703107, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703108, "included": true, "ties": 7, "base": 0, "eligible": true, "expected": 0.05675146771037182, "reachable": false, "target": 0, "random": 0}
+{"key": 21703109, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703110, "included": true, "ties": 4, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703111, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703112, "included": true, "ties": 7, "base": 0, "eligible": true, "expected": 0.015655577299412915, "reachable": false, "target": 0, "random": 0}
+{"key": 21703113, "included": true, "ties": 18, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703114, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703115, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21703116, "included": true, "ties": 20, "base": 0, "eligible": true, "expected": 0.0019569471624266144, "reachable": false, "target": 0, "random": 0}
+{"key": 21703117, "included": true, "ties": 32, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703118, "included": true, "ties": 27, "base": 0, "eligible": true, "expected": 0.009784735812133072, "reachable": false, "target": 0, "random": 0}
+{"key": 21703119, "included": true, "ties": 12, "base": 0, "eligible": true, "expected": 0.01761252446183953, "reachable": false, "target": 0, "random": 0}
+{"key": 21703120, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703121, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703122, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703123, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21703124, "included": true, "ties": 5, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703125, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21703126, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703127, "included": false, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703128, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703129, "included": true, "ties": 3, "base": 0, "eligible": true, "expected": 0.136986301369863, "reachable": true, "target": 1, "random": 0}
+{"key": 21703130, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703131, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.10763209393346379, "reachable": true, "target": 1, "random": 1}
+{"key": 21703132, "included": true, "ties": 8, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703133, "included": true, "ties": 5, "base": 0, "eligible": true, "expected": 0.12133072407045009, "reachable": true, "target": 1, "random": 0}
+{"key": 21703134, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703135, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.1643835616438356, "reachable": true, "target": 1, "random": 0}
+{"key": 21703136, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21703137, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703138, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703139, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703140, "included": true, "ties": 3, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703141, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703142, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703143, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703144, "included": true, "ties": 16, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703145, "included": true, "ties": 5, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703146, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.015655577299412915, "reachable": true, "target": 1, "random": 0}
+{"key": 21703147, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703148, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703149, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703150, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703151, "included": true, "ties": 9, "base": 0, "eligible": true, "expected": 0.003913894324853229, "reachable": false, "target": 0, "random": 0}
+{"key": 21703152, "included": true, "ties": 54, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703153, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703154, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703155, "included": true, "ties": 4, "base": 0, "eligible": true, "expected": 0.023483365949119372, "reachable": true, "target": 1, "random": 0}
+{"key": 21703156, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21703157, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703158, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703159, "included": false, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703160, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703161, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703162, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703163, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703164, "included": true, "ties": 6, "base": 0, "eligible": true, "expected": 0.14481409001956946, "reachable": false, "target": 0, "random": 0}
+{"key": 21703165, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703166, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703167, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703168, "included": true, "ties": 8, "base": 0, "eligible": true, "expected": 0.0019569471624266144, "reachable": false, "target": 0, "random": 0}
+{"key": 21703169, "included": true, "ties": 99, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703170, "included": true, "ties": 5, "base": 0, "eligible": true, "expected": 0.09393346379647749, "reachable": false, "target": 0, "random": 0}
+{"key": 21703171, "included": true, "ties": 4, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703172, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703173, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.0273972602739726, "reachable": true, "target": 1, "random": 0}
+{"key": 21703174, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703175, "included": true, "ties": 6, "base": 0, "eligible": true, "expected": 0.16046966731898238, "reachable": false, "target": 0, "random": 0}
+{"key": 21703176, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703177, "included": true, "ties": 4, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703178, "included": true, "ties": 11, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703179, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703180, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703181, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703182, "included": true, "ties": 6, "base": 0, "eligible": true, "expected": 0.029354207436399216, "reachable": false, "target": 0, "random": 0}
+{"key": 21703183, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703184, "included": true, "ties": 32, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703185, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703186, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703187, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703188, "included": false, "ties": 25, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703189, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703190, "included": true, "ties": 3, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703191, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703192, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703193, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703194, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21703195, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.06262230919765166, "reachable": true, "target": 1, "random": 0}
+{"key": 21703196, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21703197, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21703198, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703199, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.09393346379647749, "reachable": true, "target": 1, "random": 0}
+{"key": 21703200, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21703201, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703202, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703203, "included": true, "ties": 6, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703204, "included": true, "ties": 1, "base": 0, "eligible": false}
+{"key": 21703205, "included": true, "ties": 5, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703206, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703207, "included": true, "ties": 9, "base": 0, "eligible": true, "expected": 0.021526418786692758, "reachable": false, "target": 0, "random": 0}
+{"key": 21703208, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703209, "included": false, "ties": 4, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703210, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703211, "included": false, "ties": 91, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703212, "included": true, "ties": 3, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703213, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703214, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703215, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703216, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703217, "included": true, "ties": 28, "base": 0, "eligible": true, "expected": 0.005870841487279843, "reachable": false, "target": 0, "random": 0}
+{"key": 21703218, "included": true, "ties": 767, "base": 0, "eligible": true, "expected": 0.0019569471624266144, "reachable": false, "target": 0, "random": 0}
+{"key": 21703219, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703220, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703221, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703222, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703223, "included": false, "ties": 29, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703224, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.025440313111545987, "reachable": true, "target": 1, "random": 0}
+{"key": 21703225, "included": true, "ties": 5, "base": 0, "eligible": true, "expected": 0.019569471624266144, "reachable": false, "target": 0, "random": 0}
+{"key": 21703226, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703227, "included": true, "ties": 3, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703228, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703229, "included": true, "ties": 2, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703230, "included": false, "ties": 159, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703231, "included": true, "ties": 25, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703232, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703233, "included": true, "ties": 12, "base": 0, "eligible": true, "expected": 0.10176125244618395, "reachable": false, "target": 0, "random": 0}
+{"key": 21703234, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.3561643835616438, "reachable": true, "target": 1, "random": 0}
+{"key": 21703235, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.04892367906066536, "reachable": true, "target": 1, "random": 0}
+{"key": 21703236, "included": true, "ties": 3, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703237, "included": true, "ties": 2, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703238, "included": true, "ties": 86, "base": 0, "eligible": true, "expected": 0.005870841487279843, "reachable": false, "target": 0, "random": 0}
+{"key": 21703239, "included": true, "ties": 6, "base": 0, "eligible": true, "expected": 0.03522504892367906, "reachable": false, "target": 0, "random": 0}
+{"key": 21703240, "included": true, "ties": 2, "base": 0, "eligible": true, "expected": 0.03131115459882583, "reachable": true, "target": 1, "random": 0}
+{"key": 21703241, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703242, "included": true, "ties": 3, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}
+{"key": 21703243, "included": true, "ties": 39, "base": 0, "eligible": true, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703244, "included": true, "ties": 4, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703245, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703246, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703247, "included": true, "ties": 3, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703248, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703249, "included": false, "ties": 7, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703250, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703251, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703252, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703253, "included": true, "ties": 1, "base": 1, "eligible": true}
+{"key": 21703254, "included": true, "ties": 58, "base": 0, "eligible": false, "expected": 0.0, "reachable": false, "target": 0, "random": 0}
+{"key": 21703255, "included": true, "ties": 4, "base": 1, "eligible": true, "expected": 1.0, "reachable": true, "target": 1, "random": 1}

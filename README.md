@@ -1,3 +1,5 @@
+**[R217 · Allocating one answer](results/r217/README.md)** — At 129 calls, pairs gained 45 recoveries and larger ties gained 21. Larger-tie H06 UNCERTAIN.
+
 **[R216 · One-label replication](results/r216/README.md)** — H06 PASS on fresh synthetic two-way ties. 767/1536 exact versus 688.82 expected random at 262 extra answers.
 
 **[R215 · One distinguishing label](results/r215/README.md)** — 193/384 exact versus 176.05 expected random at 64 extra answers. H06 UNCERTAIN.
