@@ -6,7 +6,7 @@ from five_targets import five_targets
 import r110_family_generalization as m
 
 
-def acquire(out,library,seed0,steps,extra_exclusions,record):
+def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None):
     out.mkdir()
     seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
             for r in map(json.loads,p.open()) if r['target'] is None}
@@ -90,12 +90,15 @@ def acquire(out,library,seed0,steps,extra_exclusions,record):
                 k = lib.extend189(pool.ctypes.data,callback(answer),extra.ctypes.data,
                                   work.ctypes.data,updated.ctypes.data)
                 if not 0<=k<1024: raise ValueError("native acquisition failed",k)
+                cutoff = int(pool[-1,0]) if diagnose else None
                 pool[:,0] = updated
                 model = pool[k,1:].tobytes()
                 elapsed = clock()-start
 
                 log = dict(trace=extra.tolist(),selected=k,model=list(model),extend_ns=elapsed)
                 record(log,n,pool,r['key'],updated,k)
+                if diagnose and n==48:
+                    diagnose(lib,trace,extra,pool,cutoff,log)
                 rec[n] = log
             print(json.dumps(rec),file=fh)
             assert time.process_time()<360

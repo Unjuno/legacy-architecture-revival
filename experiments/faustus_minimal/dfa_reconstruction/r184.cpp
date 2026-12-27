@@ -37,17 +37,17 @@ static int lower(const Bits *states,Bits labels) {
 }
 
 using Panel = array<uint32_t,5>;
-template<bool prune, bool cached=false, bool early=false>
+template<bool prune, bool cached=false, bool early=false, int N=40>
 static int run(const int *trace,Byte *out,int *stats,const Panel *index=nullptr) {
     Bits labels=0;
-    int q[40];
-    for(int i=0;i<40;i++) {
+    int q[N];
+    for(int i=0;i<N;i++) {
         q[i]=trace[2*i];
         if(unsigned(q[i])>=511 || unsigned(trace[2*i+1])>1) return -1;
         labels|=Bits(trace[2*i+1])<<i;
     }
-    array<vector<pair<const Graph*,int>>,41> bins;
-    int cutoff=40, kept=0;
+    array<vector<pair<const Graph*,int>>,N+1> bins;
+    int cutoff=N, kept=0;
     // Ties cannot beat earlier items once the cutoff bin fills.
     auto skip=[&](int bound) {return kept>=1024 && bound>=cutoff;};
     auto scan=[&](size_t first,size_t stop) {
@@ -62,7 +62,7 @@ static int run(const int *trace,Byte *out,int *stats,const Panel *index=nullptr)
                     continue;
                 }
             }
-            for(int i=cached?24:0;i<40;i++) states[g.endpoint[q[i]]]|=Bits(1)<<i;
+            for(int i=cached?24:0;i<N;i++) states[g.endpoint[q[i]]]|=Bits(1)<<i;
             if(prune && skip(lower(states,labels))) continue;
             stats[3]++;
             stats[4]+=g.masks.size();
@@ -82,7 +82,7 @@ static int run(const int *trace,Byte *out,int *stats,const Panel *index=nullptr)
     if(prune) {
         for(const Group& g:groups) {
             Bits states[6]={};
-            for(int i=0;i<40;i++) states[g.invariant[q[i]]]|=Bits(1)<<i;
+            for(int i=0;i<N;i++) states[g.invariant[q[i]]]|=Bits(1)<<i;
             stats[0]++;
             if(skip(lower(states,labels))) {stats[1]++;continue;}
             scan(g.first,g.stop);

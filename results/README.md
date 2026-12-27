@@ -560,3 +560,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R191](../results/r191/README.md) Independent likelihood allocation gained 1.05 pp over gap ranking (UNCERTAIN), with 45 corrections and two reversals.
 
 [R192](../results/r192/README.md) Ridge allocation shared 94/96 choices with likelihood ranking, recovered one fewer language and cost more (UNCERTAIN).
+
+[R193](../results/r193/README.md) Refresh restored five targets but none won. Tie ordering explained four reversals (FAIL).

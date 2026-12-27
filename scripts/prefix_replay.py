@@ -101,7 +101,7 @@ def full_pool(r):
         delta = (states[y==0]==j).sum(0,dtype=np.int16)-(states[y==1]==j).sum(0,dtype=np.int16)
         scores[2**j:2**(j+1)] = scores[:2**j]+delta
     loss = scores[1:31].T.copy()
-    loss[~valid] = 41
+    loss[~valid] = len(q)+1
     threshold = np.searchsorted(np.bincount(loss.ravel()).cumsum(),1024)
     ix = np.flatnonzero(loss.ravel()<=threshold)
     ix = ix[loss.ravel()[ix].argsort(kind='stable')[:1024]]

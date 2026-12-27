@@ -1,4 +1,4 @@
-"""Replay R190 through R192 shortlists and native predictions independently."""
+"""Replay R190 through R193 shortlists and native predictions independently."""
 import json, sys, random
 from pathlib import Path
 import multiprocessing as mp
@@ -12,7 +12,7 @@ assert len(rows)==len(logs)==384
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
         for r in map(json.loads,p.open()) if r['target'] is None}
 seed0 = rows[0]["key"]//1000
-assert seed0 in (19001,19101,19201)
+assert seed0 in (19001,19101,19201,19301)
 for cycle in (178,179,180,183,187,188,189) + tuple(range(190,seed0//100)):
     seen.update(tuple(r['gold'][0]) for r in map(json.loads,open(f'results/r{cycle}/tasks.jsonl')))
 with np.load('results/r181/train.npz') as train:
@@ -60,6 +60,17 @@ def run(block):
             assert exact==(u==target)
             rec[str(n)] = int(exact)
             if n==48:
+                if seed0 == 19301:
+                    fresh = full_pool(dict(trace=r["trace"]+x["trace"]))
+                    assert hashlib.sha256(fresh.tobytes()).hexdigest()==x["fresh_digest"]
+                    assert fresh[0,1:].tolist()==x["fresh"]
+                    rec["admitted"] = bool((fresh[:,1:]==target).all(1).any())
+                    rec["refresh"] = int(m.equivalent((x["fresh"][:10],x["fresh"][10]),r["gold"]))
+                    canonical = min(pool[loss==loss.min(),1:].tolist())
+                    assert canonical==x["canonical"] and int(pool[-1,0])==x["cutoff"]
+                    rec["canonical"] = int(canonical==target)
+                    rec["skip"] = bool(loss.min()<x["cutoff"])
+                    if rec["skip"]: assert canonical==x["fresh"]
                 assert x['loss']==loss.tolist()
                 ranked = sorted(map(int,loss))
                 rec['gap'] = ranked[1]-ranked[0]
