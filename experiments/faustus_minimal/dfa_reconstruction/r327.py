@@ -59,7 +59,7 @@ def decode(trace,heads,condition,teacher=None):
     edges = []
     for j,head in enumerate(heads[condition]):
         p = forward(x,head)
-        need = max((j+1)//2+1,5-(9-j))
+        need = min(5,max((j+1)//2+1,5-(9-j)))
         pred = seen if seen<need else int(p[:seen+1].argmax())
         edges.append(pred)
         value = pred if teacher is None else teacher[j]
