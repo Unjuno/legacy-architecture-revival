@@ -812,3 +812,5 @@ R118 post-hoc ambiguity grouping found 162/512 tasks uniquely identifiable from 
 [R133](results/r133/README.md) found 527/768 exact recoveries with unrestricted acquisition versus 400 with disagreement repeats and 385 with uniform repeats. Keep unrestricted selection. Next compare an offline learned proposal with unrestricted selection using the same permitted words and call budget.
 
 [R134](results/r134/README.md) learned rank weighting failed the five-point criterion (475/768 vs 511 unrestricted). Next test mismatch likelihood weighting under known noise.
+
+[R135](results/r135/README.md) likelihood weighting was inconclusive (535 vs 523 exact). Under uniform sampling and independent 5% flips, 24 binary calls cap expected exact recovery at 88.78%. Next vary the call budget.
