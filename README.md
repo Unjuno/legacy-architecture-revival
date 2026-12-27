@@ -1,3 +1,5 @@
+**[R240 · Native likelihood questions](results/r240/README.md)** — Weighted versus active +0.387 pp on 194 unresolved tasks. H06 UNCERTAIN.
+
 **[R239 · Targeted acquisition](results/r239/README.md)** — Four active questions improved unresolved accuracy by 3.30 pp over random. H06 UNCERTAIN at the one-point threshold.
 
 **[R238 · Symmetric grouped execution](results/r238/README.md)** — 1.65× mean speed, 0.20 pp transfer loss. H02 and H2 UNCERTAIN.

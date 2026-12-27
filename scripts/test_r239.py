@@ -10,14 +10,27 @@ from r239 import base, library, m, scan
 
 lib = library(sys.argv[2])
 rows = list(map(json.loads,(Path(sys.argv[1])/'runs.jsonl').open()))
-assert len(rows)==768 and sum(r['gate'] for r in rows)==208
-tasks,logs = [map(json.loads,(base/f'{s}.jsonl').open()) for s in ('tasks','acquired')]
+native = sys.argv[3:]==['--r240']
+assert len(rows)==768
+if native:
+    from r240 import excluded, panel, other
+    seen = excluded()
+    tasks,logs = rows, [dict(r['B'],key=r['key']) for r in rows]
+else:
+    assert sum(r['gate'] for r in rows)==208
+    tasks,logs = [map(json.loads,(base/f'{s}.jsonl').open()) for s in ('tasks','acquired')]
 for r,t,ref in zip(rows,tasks,logs,strict=True):
     key = r['key']
     assert key==t['key']==ref['key']
     assert r['gate']==(bytes.fromhex(ref['bank'])[1]==0)
     rng = random.Random(key)
     flips = [int(rng.random()<.05) for _ in range(48)]
+    if native:
+        topology = tuple(t['gold'][0])
+        assert topology not in seen
+        seen.add(topology)
+        qs = panel+random.Random(key+1000000).sample(other,16)
+        assert t['trace']==[[q,m.accepts(*t['gold'],m.WORDS[q])^z] for q,z in zip(qs,flips)]
     pool = scan(lib,t['trace'],0)
     cache = {}
 
@@ -45,11 +58,12 @@ for r,t,ref in zip(rows,tasks,logs,strict=True):
 
     truth = outputs(target)[256:]
     short = {}
-    for a in 'BRAW':
+    for a in (('BRAWX' if r['gate'] else 'B') if native else 'BRAW'):
         log = r[a]
-        current = loss.copy()
+        initial = native and a=='B'
+        current = pool[:,0].astype(int) if initial else loss.copy()
         rng = random.Random(key+2000000)
-        assert len(log['trace'])==(0 if a=='B' else 4)
+        assert len(log['trace'])==(0 if a=='B' and not native else 4)
         for j,(q,y) in enumerate(log['trace']):
             if a=='R':
                 assert q==rng.randrange(511)
@@ -63,15 +77,15 @@ for r,t,ref in zip(rows,tasks,logs,strict=True):
                         short[k] = (int(pool[k,11])>>h)&1
                 v = np.array([short[k] for k in ids])
                 weights = np.ones(16,dtype=int)
-                if a=='W':
+                if a in 'WX':
                     weights = np.array([19**(12-int(current[k]-current[ids[0]]))
                               if current[k]-current[ids[0]]<=12 else 0 for k in ids])
                 yes = weights@v
                 balance = np.minimum(yes,weights.sum()-yes)
-                if a=='A':
+                if a in 'ABX':
                     balance[v[0]==v[1]] = -1
                 assert q==int(balance.argmax())
-            assert y==m.accepts(*t['gold'],m.WORDS[q])^flips[44+j]
+            assert y==m.accepts(*t['gold'],m.WORDS[q])^flips[(40 if initial else 44)+j]
             current += predict(q)!=y
         ids = [k for k in sorted(range(1024),key=current.__getitem__)[:16] if current[k]<=current.min()+12]
         assert ids==log['ids'] and current[ids].tolist()==log['errors']
@@ -86,6 +100,8 @@ for r,t,ref in zip(rows,tasks,logs,strict=True):
         choice = int((votes[:,:256]!=teacher[:256]).sum(1).argmin())
         assert models[choice]==log['compiled']
         for label,p in zip('DAC',[votes[0],teacher,votes[choice]]):
+            if native:
+                assert bytes.fromhex(log[label+'_labels'])==bytes(p[256:].tolist())
             assert log[label]==int((p[256:]==truth).sum())
         assert log['C_exact']==(target==models[choice]) and log['D_exact']==(target==models[0])
-print('768 tasks, 2304 extensions and 3072 banks and scores verified')
+print('Verified tasks:',len(rows),'eligible:',sum(r['gate'] for r in rows))

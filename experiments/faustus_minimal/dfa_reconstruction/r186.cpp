@@ -19,7 +19,7 @@ static void expand(const U *t, Row& votes) {
     for(int i=0;i<511;i++) votes[i]=(t[10]>>state[i])&1;
 }
 
-template<bool lazy,int steps=16,int initial=40,bool weighted=false,bool learned=false,int gate=-1>
+template<bool lazy,int steps=16,int initial=40,bool weighted=false,bool learned=false,int gate=-1,bool separate=true>
 static int run(const U *pool,Answer answer,int *trace,int *stats,U *updated=nullptr,U *used=nullptr,const int *prior=nullptr) {
     constexpr int capacity=lazy ? 256 : 1024;
     Row rows[capacity];
@@ -79,7 +79,7 @@ static int run(const U *pool,Answer answer,int *trace,int *stats,U *updated=null
         Count best=total+1;
         int word=-1;
         for(int q=0;q<511;q++) {
-            if(rows[slot[top[0]]][q]==rows[slot[top[1]]][q]) continue;
+            if(separate && rows[slot[top[0]]][q]==rows[slot[top[1]]][q]) continue;
             Count gap=std::abs(2*sum[q]-total);
             if(gap<best || (used && gap==best && used[word] && !used[q])) {best=gap; word=q;}
         }

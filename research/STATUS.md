@@ -979,3 +979,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R238](../results/r238/README.md) Symmetric grouping remains below 2× in the mean. Target unresolved-case quality next.
 
 [R239](../results/r239/README.md) H06 UNCERTAIN. Validate likelihood-weighted acquisition against active selection on new tasks.
+
+[R240](../results/r240/README.md) H06 UNCERTAIN. Prefer active questioning and test allocation to confident errors.
