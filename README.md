@@ -914,3 +914,5 @@ R118 post-hoc ambiguity grouping found 162/512 tasks uniquely identifiable from 
 [R190](results/r190/README.md) Narrow-lead priority gained 1.62 pp over tie priority at equal query count (UNCERTAIN). Competing likelihood mass recovered 46 of 50 correctable cases in a secondary comparison.
 
 [R191](results/r191/README.md) Independent likelihood allocation gained 1.05 pp over gap ranking (UNCERTAIN), with 45 corrections and two reversals.
+
+[R192](results/r192/README.md) Ridge allocation shared 94/96 choices with likelihood ranking, recovered one fewer language and cost more (UNCERTAIN).
