@@ -1,3 +1,5 @@
+**[R308](results/r308/README.md) · Matched observations** — Adaptive queries improved bank selection by 4.35 points and greedy direct output by zero on average. Refitting accepting states recovered no exact languages on generated transitions.
+
 **[R307](results/r307/README.md) · Acquisition through execution** — At 128 tasks per setup the full index averaged 13.10 ms and 97.73% word accuracy. Learned beam averaged 14.04 ms and 94.28% before training charges. H09 UNCERTAIN.
 
 **[R306](results/r306/README.md) · Prefix reuse** — Caching through depth four cut six-search time by 17.7% at 9.47 MiB mean peak. All 288 ordered lists matched. Construction only.
