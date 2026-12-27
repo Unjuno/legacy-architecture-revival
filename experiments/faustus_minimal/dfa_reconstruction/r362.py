@@ -14,7 +14,7 @@ from r348 import Answer, RATES, clock, excluded, five_targets, m, other, panel, 
 from r352 import calibrate
 
 
-def fit(rows):
+def fit_route(rows):
     tick = clock()
     hist = np.array([np.frombuffer(bytes.fromhex(r['Cbank']['pool']),np.uint8)[::12]
                      for r in rows],np.int16)
@@ -145,7 +145,7 @@ def main(root,so):
         history = list(map(json.loads,f))
     assert len(history)==768
     seen.update(tuple(r['gold'][0]) for r in history)
-    rule = meta['rule'] = fit(history)
+    rule = meta['rule'] = fit_route(history)
     (root/'rule.json').write_text(json.dumps(rule,indent=2))
     del history
     meta['excluded'] = len(seen)
