@@ -33,26 +33,26 @@ extern "C" size_t baseline_bytes() {
     return n+groups.capacity()*sizeof(Group)+masks.capacity()*sizeof(Panel)+sizeof(panel);
 }
 
-template<bool parallel, bool conserve, bool instrument=false>
+template<bool parallel, bool conserve, bool instrument=false, int observations=40>
 static int scan222(const int *trace,Byte *out,int *stats) {
     if(items.empty()) return -1;
-    int offset[40],total=0;
-    __m256i signs[40];
-    for(int i=0;i<40;i++) {
+    int offset[observations],total=0;
+    __m256i signs[observations];
+    for(int i=0;i<observations;i++) {
         if(unsigned(trace[2*i])>=511 || unsigned(trace[2*i+1])>1) return -2;
         offset[i]=trace[2*i]*width;
         total+=trace[2*i+1];
         signs[i]=_mm256_set1_epi8(2*trace[2*i+1]-1);
     }
-    array<vector<uint32_t>,41> bins;
-    int cutoff=40,kept=0,visits=0;
+    array<vector<uint32_t>,observations+1> bins;
+    int cutoff=observations,kept=0,visits=0;
     const auto ids=_mm256_setr_epi8(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,
                                     16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31);
     if constexpr(instrument) stats[1]=stats[2]=0;
     for(size_t j=0;j<items.size();j+=32) {
         const Byte* base=endpoints.data()+(j/width)*511*width+j%width;
         __m256i d[5]={};
-        for(int i=0;i<40;i++) {
+        for(int i=0;i<observations;i++) {
             auto v=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(base+offset[i]));
             for(int s=0;s<(conserve?4:5);s++) {
                 auto equal=_mm256_cmpeq_epi8(v,_mm256_set1_epi8(s));
@@ -61,7 +61,7 @@ static int scan222(const int *trace,Byte *out,int *stats) {
         }
         if constexpr(conserve) {
             auto sum=_mm256_add_epi8(_mm256_add_epi8(d[0],d[1]),_mm256_add_epi8(d[2],d[3]));
-            d[4]=_mm256_sub_epi8(_mm256_set1_epi8(40-2*total),sum);
+            d[4]=_mm256_sub_epi8(_mm256_set1_epi8(observations-2*total),sum);
         }
         // d = zeros minus ones. Predicting all zeros costs total.
         __m256i bound=_mm256_set1_epi8(total);

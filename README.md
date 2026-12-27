@@ -1,3 +1,5 @@
+**[R229 · Restoring coverage](results/r229/README.md)** — All nine missing targets returned, only one recovered. Safe strict-winner rule skipped 374/384 rescans.
+
 **[R228 · Native acquisition on fresh tasks](results/r228/README.md)** — 324/384 exact versus 211 with equal random calls. H06 PASS, time overhead UNCERTAIN.
 
 **[R227 · Eight more observations](results/r227/README.md)** — Active 327/384 exact versus random 208. Warm savings returned under interleaving. Controlled replay.
