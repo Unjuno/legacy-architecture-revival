@@ -11,7 +11,7 @@ def select(trace):
     q,y = np.array(trace).T
     loss = np.zeros(len(cat),np.uint8)
     for w,v in zip(q,y):
-        loss += cols[w]^v
+        loss += cols[w]^int(v)
     ties = np.flatnonzero(loss==loss.min())
     start = time.perf_counter_ns()
     reps = {}
