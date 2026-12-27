@@ -1425,3 +1425,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R210](../results/r210/README.md) Global learned rank weights lost nine net recoveries. Test conditioning on ties.
 
 [R211](../results/r211/README.md) Conditional ranks gained one versus uniform. Prioritize direct structure generation under fewer observations.
+
+[R212](../results/r212/README.md) Direct synthesis failed quality. Compare empirical slot priors with assisted tie scores.

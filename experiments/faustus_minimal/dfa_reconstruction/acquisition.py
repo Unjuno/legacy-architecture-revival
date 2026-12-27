@@ -6,7 +6,7 @@ from five_targets import five_targets
 import r110_family_generalization as m
 
 
-def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weighted=False, novelty=False, probe_policy=None):
+def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weighted=False, novelty=False, probe_policy=None, initial_policy=None):
     out.mkdir()
     seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
             for r in map(json.loads,p.open()) if r['target'] is None}
@@ -90,6 +90,8 @@ def acquire(out,library,seed0,steps,extra_exclusions,record,diagnose=None, weigh
             count = lib.decode185(2,trace.ctypes.data,pool.ctypes.data,stats.ctypes.data)
             assert count==1024
             rec = dict(key=r['key'],scan_ns=clock()-start,digest=hashlib.sha256(pool.tobytes()).hexdigest())
+            if initial_policy:
+                initial_policy(rec, pool, trace)
             initial_cutoff = int(pool[-1,0]) if diagnose else None
             for n in range(48,steps+1,8):
                 if len(r["noise"])<n: raise ValueError("short noise vector")

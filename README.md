@@ -1,3 +1,5 @@
+**[R212 · Direct versus assisted synthesis](results/r212/README.md)** — Forty answers. Direct 0/384 exact, catalogue 144, consensus 152, zero input 155, assisted 160. Replacement FAIL, assistance UNCERTAIN.
+
 **[R211 · Conditional rank voting](results/r211/README.md)** — 369/384 versus 368 uniform. The one gain also occurred without training. H06 UNCERTAIN.
 
 **[R210 · Learned question selection](results/r210/README.md)** — Learned rank weights recovered 353/384 versus 362 uniform. One gain, ten reversals. H06 UNCERTAIN.
