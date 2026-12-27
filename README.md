@@ -1,3 +1,5 @@
+**[R235 · Identical transition functions](results/r235/README.md)** — Direct lookup 3.89× faster than dense execution but only 1.12× versus occupied-coordinate sparse execution.
+
 **[R234 · Matched lightweight recurrence](results/r234/README.md)** — Direct table 96.22% versus 84.05%, 3.66× faster. H3 UNCERTAIN on the absolute floor, H2 FAIL.
 
 **[R233 · Matched teacher sweep](results/r233/README.md)** — No joint 95% teacher accuracy and 2× speed point across ten budgets. Four unresolved, H2 UNCERTAIN.

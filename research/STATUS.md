@@ -969,3 +969,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R233](../results/r233/README.md) H2 UNCERTAIN at 41–44 answers. Compare recurrent controls on matched observations for H3.
 
 [R234](../results/r234/README.md) H3 UNCERTAIN at 44 answers. Compare equivalent dense and sparse transition execution.
+
+[R235](../results/r235/README.md) Twofold gate failed against specialized sparse execution. Match interleaving in teacher and student before transfer claims.
