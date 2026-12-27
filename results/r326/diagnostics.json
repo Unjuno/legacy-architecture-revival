@@ -1,0 +1,66 @@
+{
+  "C_A_vs_F": {
+    "gained": 59,
+    "lost": 2,
+    "unchanged": 131
+  },
+  "D_A_vs_F": {
+    "gained": 0,
+    "lost": 0,
+    "unchanged": 192
+  },
+  "G_A_vs_F": {
+    "gained": 45,
+    "lost": 18,
+    "unchanged": 129
+  },
+  "U_A_vs_F": {
+    "gained": 37,
+    "lost": 18,
+    "unchanged": 137
+  },
+  "F_G_vs_U": {
+    "gained": 20,
+    "lost": 11,
+    "unchanged": 161
+  },
+  "F_D": {
+    "edge_errors": [
+      0,
+      1,
+      1,
+      8,
+      31,
+      44,
+      40,
+      37,
+      21,
+      7,
+      2
+    ],
+    "mask_matches": 64,
+    "constant_masks": 7
+  },
+  "A_G_vs_U": {
+    "gained": 32,
+    "lost": 15,
+    "unchanged": 145
+  },
+  "A_D": {
+    "edge_errors": [
+      0,
+      1,
+      0,
+      9,
+      21,
+      44,
+      49,
+      43,
+      20,
+      4,
+      1
+    ],
+    "mask_matches": 73,
+    "constant_masks": 5
+  }
+}

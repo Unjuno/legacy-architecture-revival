@@ -1,3 +1,5 @@
+**[R326](results/r326/README.md) · Matched generation comparison** — On 192 replayed tasks with identical adaptive answers, catalogue recovery reached 163 exact languages, assisted search 80, random-start search 63 and direct generation zero. No direct transition tuple matched.
+
 **[R325](results/r325/README.md) · Native selection** — With identical outputs, 12 adaptive probes now cost 4.285 ms versus 4.583 ms for eight, including construction and 128 predictions. The R324 timing penalty reversed on replay.
 
 **[R324](results/r324/README.md) · Fixed 48 replies** — Four adaptive probes recovered 47 additional languages on identical banks (H06 PASS). Against screening after 40 replies they recovered 26 more but took 13.4% longer (H09 FAIL).
