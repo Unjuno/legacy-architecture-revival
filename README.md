@@ -908,3 +908,5 @@ R118 post-hoc ambiguity grouping found 162/512 tasks uniquely identifiable from 
 [R187](results/r187/README.md) Five-state search reached 99.58% at 3.54× the throughput of the 88.33% fitted recurrence (H3 PASS). The weak teacher failed the H2 gate.
 
 [R188](results/r188/README.md) Likelihood voting reduces exactly to one table on 377/384 tasks. Compiling it gave 1.25× speed versus the optimized teacher (H2 UNCERTAIN).
+
+[R189](results/r189/README.md) At 48 observations, targeting ties recovered 350/384 versus 329.64 expected under random allocation. The three-point threshold remains UNCERTAIN.

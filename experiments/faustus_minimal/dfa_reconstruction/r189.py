@@ -28,7 +28,7 @@ with (out/'tasks.jsonl').open('x') as fh:
             key = seed*1000+i
             rng = random.Random(key)
             words = panel+random.Random(key+1000000).sample(sorted(set(range(511))-set(panel)),32)
-            flips = [int(rng.random()<.05) for _ in words]
+            flips = [int(rng.random()<.05) for _ in range(64)]
             trace = [(q,m.accepts(*gold,m.WORDS[q])^z) for q,z in zip(words[:40],flips)]
             rows.append(dict(key=key,gold=gold,trace=trace,noise=flips))
             print(json.dumps(rows[-1]),file=fh)
@@ -91,15 +91,19 @@ with (out/'runs.jsonl').open('x') as fh:
         assert count==1024
         rec = dict(key=r['key'],scan_ns=clock()-start,digest=hashlib.sha256(pool.tobytes()).hexdigest())
         for n in (48,56,64):
+            if len(r["noise"])<n: raise ValueError("short noise vector")
             def answer(q,j):
-                return m.accepts(*r['gold'],m.WORDS[q])^r['noise'][n-8+j]
+                try:
+                    return m.accepts(*r["gold"],m.WORDS[q])^r["noise"][n-8+j]
+                except Exception:
+                    return -1
             start = clock()
             extra = np.empty((8,2),np.int32)
             work = np.empty(3,np.int32)
             updated = np.empty(1024,np.uint8)
             k = lib.extend189(pool.ctypes.data,callback(answer),extra.ctypes.data,
                               work.ctypes.data,updated.ctypes.data)
-            assert 0<=k<1024
+            if not 0<=k<1024: raise ValueError("native acquisition failed",k)
             pool[:,0] = updated
             model = pool[k,1:].tobytes()
             elapsed = clock()-start
