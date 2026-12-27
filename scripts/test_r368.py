@@ -11,7 +11,8 @@ from scipy.special import expit
 from test_r310 import run,equivalent
 
 
-def check(root,so):
+def check(root,so,cycle=368):
+    arms = "APHFN" if cycle==368 else "APHFNUV"
     lib = ct.CDLL(so)
     lib.init367()
     lib.check367.argtypes = [ct.c_void_p]*3
@@ -19,6 +20,9 @@ def check(root,so):
     for seed in range(32701,32704):
         with np.load(f'results/r327_retry/{seed}.npz') as f:
             train.update(map(tuple,f['edges']))
+    if cycle==369:
+        with gzip.open('results/r368/tasks.jsonl.gz','rt') as f:
+            train.update(tuple(r['gold'][0]) for r in map(json.loads,f))
     seen = set()
     words = [bin(k+1)[3:].translate(str.maketrans('01','ab')) for k in range(511)]
     with gzip.open(root/'tasks.jsonl.gz','rt') as f:
@@ -31,16 +35,16 @@ def check(root,so):
             seen.add(tuple(t))
             gold = t+[mask]
             key = r['key']
-            assert key==(36801+i//128)*10000+i%128
+            assert key==(cycle*100+1+i//128)*10000+i%128
             if i%16==0:
-                counts = (np.random.default_rng(key+368000000).random((64,9))<[.01]*7+[.09]*2).sum(0)
+                counts = (np.random.default_rng(key+cycle*1000000).random((64,9))<[.01]*7+[.09]*2).sum(0)
                 weights = np.rint(1000*np.log((65-counts)/(counts+1))).astype(int).tolist()
             assert r['w']==weights
             factor = [round(1e6*math.tanh(weights[len(x)]/2000)**2) for x in words]
-            rng = random.Random(key+968000000)
+            rng = random.Random(key+(cycle+600)*1000000)
             test = [''.join(rng.choices('ab',k=70)) for _ in range(128)]
             truth = bytes(run(gold,x) for x in test)
-            for a in 'APHFN':
+            for a in arms:
                 rec = r[a]
                 trace = rec['trace']
                 assert trace[:36]==r['A']['trace'][:36] and len(trace)==48
@@ -55,9 +59,9 @@ def check(root,so):
                         elif a=='H':
                             assert q==min(order,key=lambda k:len(words[k]))
                         else:
-                            if j==36 or a=='N':
+                            if j==36 or a in 'NV':
                                 p = expit(np.maximum(x@w+b,0)@v+c).astype(float)
-                                scores = p*(1-p)*factor
+                                scores = p*(1-p)*(1 if a in 'UV' else factor)
                             assert q==max(order,key=scores.__getitem__)
                     order.remove(q)
                     assert y==run(gold,words[q])^int(noise.random()<(.09 if len(words[q])>6 else .01))
@@ -74,7 +78,7 @@ def check(root,so):
                 assert rec['exact']==equivalent(model,gold) and labels.hex()==rec['labels']
                 assert rec['correct']==sum(x==y for x,y in zip(labels,truth))
     assert len(seen)==384
-    print('Verified 120 global optima, 1920 product checks and 245760 labels')
+    print(f'Verified {24*len(arms)} global optima, {384*len(arms)} product checks and {49152*len(arms)} labels')
 
 
 if __name__=='__main__':

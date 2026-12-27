@@ -9,3 +9,7 @@ trap 'for f in "$p/stream" "$p/select.so" "$p/audit.so"; do if test -f "$f"; the
 g++ -std=c++17 -O3 "$d/r367.cpp" -o "$p/stream"
 g++ -std=c++17 -O3 -mavx2 -mpopcnt -shared -fPIC "$d/r365.cpp" -o "$p/select.so"
 python "$d/r369.py" "$out" "$p/select.so" "$p/stream"
+g++ -std=c++17 -O3 -shared -fPIC -I"$d" scripts/check_r367.cpp -o "$p/audit.so"
+python scripts/test_r369.py "$out" "$p/audit.so"
+python scripts/r369_analysis.py "$out" > "$out/summary.json"
+python scripts/r369_errors.py "$out" > "$out/errors.json"
