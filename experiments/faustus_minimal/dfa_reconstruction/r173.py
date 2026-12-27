@@ -41,8 +41,10 @@ def objective(z,x,y):
 
 
 def fit(rows,seed,steps=240):
-    x = np.full((8,len(rows),28),-1,np.int8)
-    y = np.zeros((len(rows),28))
+    width = len(rows[0]['F']['trace'])
+    assert all(len(r['F']['trace'])==width for r in rows)
+    x = np.full((8,len(rows),width),-1,np.int8)
+    y = np.zeros((len(rows),width))
     for i,r in enumerate(rows):
         for j,(q,v) in enumerate(r['F']['trace']):
             w = m.WORDS[q]
