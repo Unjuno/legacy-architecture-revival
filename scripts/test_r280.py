@@ -20,10 +20,10 @@ def check(lib,r,gold):
     errors = (votes[:,qs]!=ys).cumsum(1)
     assert np.array_equal(errors[:,39],pool[:,0])
     boundary = int(errors[:,39].max())
-    for gap in (2,4):
+    for gap in gaps:
         result = arms[str(gap)]
         checks = []
-        for n in (40,44,48):
+        for n in stages:
             loss = errors[:,n-1]
             a,b = sorted(loss)[:2]
             checks.append([n,a,b,boundary])
@@ -37,22 +37,29 @@ def check(lib,r,gold):
         assert checks==result['checks']
 
 
+assert sys.argv[3:] in ([],['--r281'])
+if sys.argv[3:]:
+    start,size,gaps,stages,prior = 28101,1024,(2,),(44,),('r280',)
+else:
+    start,size,gaps,stages,prior = 28001,512,(2,4),(40,44,48),()
 lib = library(sys.argv[2])
 lib.extend240.argtypes = [ct.c_int,ct.c_void_p,callback]+[ct.c_void_p]*3
 lib.refresh256.argtypes = lib.early259.argtypes = [ct.c_void_p]*2
 lib.audit257.argtypes = [ct.c_void_p,ct.c_char_p]+[ct.c_void_p]*3
 seen = excluded()
-for name in ('r240','r242','r249/tasks','r260','r261','r262','r263','r273','r276','r277','r278','r279'):
+for name in ('r240','r242','r249/tasks','r260','r261','r262','r263','r273','r276','r277','r278','r279',*prior):
     seen.update(tuple(r['gold'][0]) for r in records('results/'+name+'/runs.jsonl'))
 for name in ('r265','r267','r269','r270'):
     seen.update(tuple(r['gold'][0]) for r in records('results/'+name+'/screen.jsonl'))
 rows = records(Path(sys.argv[1])/'runs.jsonl')
-for seed in range(28001,28004):
+for seed in range(start,start+3):
     stream = five_targets(seed,seen)
-    for i in range(512):
+    for i in range(size):
         gold = next(stream)
         r = next(rows)
         assert r['key']==seed*10000+i and r['gold']==[list(gold[0]),gold[1]]
+        if sys.argv[3:]:
+            assert list(r['arms'])==(['2','0'] if (seed+i)%2 else ['0','2'])
         check(lib,r,gold)
 assert next(rows,None) is None
-print('Verified all 4608 routes')
+print('Verified',3*size*(1+len(gaps)),'routes')

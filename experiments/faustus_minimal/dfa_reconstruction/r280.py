@@ -17,12 +17,14 @@ class Finished(Exception):
     pass
 
 
-def route(lib,key,gold,gap):
+def route(lib,key,gold,gap,stages=(40,44,48)):
     query = r260.query
     scan = r260.scan
     trace,checks = [],[]
 
     def check(pool,loss):
+        if len(trace) not in stages:
+            return
         best = int(loss.argmin())
         first,second = map(int,np.partition(loss,1)[:2])
         checks.append([len(trace),first,second,boundary])
@@ -60,12 +62,19 @@ def route(lib,key,gold,gap):
     return dict(table=table.hex(),trace=trace,checks=checks,exit_at=exit_at,ns=elapsed)
 
 
-def main(root,path,extra):
+def design(isolated):
+    if isolated:
+        return 28101,1024,(0,2),(44,),('r280',)
+    return 28001,512,(0,2,4),(40,44,48),()
+
+
+def main(root,path,extra,isolated=False):
+    first,n,gaps,stages,prior = design(isolated)
     root.mkdir()
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0,{cpu})
     seen = excluded()
-    for name in ('r240','r242','r249/tasks','r260','r261','r262','r263','r273','r276','r277','r278','r279'):
+    for name in ('r240','r242','r249/tasks','r260','r261','r262','r263','r273','r276','r277','r278','r279',*prior):
         with open('results/'+name+'/runs.jsonl') as src:
             seen.update(tuple(r['gold'][0]) for r in map(json.loads,src))
     for name in ('r265','r267','r269','r270'):
@@ -81,17 +90,16 @@ def main(root,path,extra):
     native,fallbacks = adapter(extra)
     load = clock()-start
     with (root/'runs.jsonl').open('x') as out:
-        for seed in range(28001,28004):
+        for seed in range(first,first+3):
             stream = five_targets(seed,seen)
-            for i in range(512):
+            for i in range(n):
                 key = seed*10000+i
                 gold = next(stream)
-                gaps = [0,2,4]
-                j = (seed+i)%3
+                j = (seed+i)%len(gaps)
                 rec = dict(key=key,gold=gold,arms={})
                 with patch.object(r260,'ask',native):
                     for gap in gaps[j:]+gaps[:j]:
-                        rec['arms'][gap] = route(lib,key,gold,gap)
+                        rec['arms'][gap] = route(lib,key,gold,gap,stages)
                 ref = rec['arms'][0]
                 for x in rec['arms'].values():
                     assert x['trace']==ref['trace'][:len(x['trace'])]
@@ -107,4 +115,5 @@ def main(root,path,extra):
 
 
 if __name__=='__main__':
-    main(Path(sys.argv[1]),sys.argv[2],sys.argv[3])
+    assert sys.argv[4:] in ([],['--r281'])
+    main(Path(sys.argv[1]),sys.argv[2],sys.argv[3],bool(sys.argv[4:]))
