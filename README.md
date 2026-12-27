@@ -1,3 +1,5 @@
+**[R273](results/r273/README.md) · Unfiltered build comparison** — All 1,536 tables preserved. Compilation took only 2% of reference build time, so the 5% savings gate failed.
+
 **[R272](results/r272/README.md) · Exact compiler acceleration** — 3.16× faster compilation, identical banks and tables on 384 tasks. Full-build savings unmeasured.
 
 **[R271](results/r271/README.md) · Internal probe budgets** — 64 probes cut compiler time by 64.9%. Accuracy UNCERTAIN. Keep 256 as reference.

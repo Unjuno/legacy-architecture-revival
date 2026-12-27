@@ -1043,3 +1043,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R271](../results/r271/README.md) shorter sampling passed cost only. Next preserve all 256 words and test exact packed scoring.
 
 [R272](../results/r272/README.md) exact grouped compilation passed. Test fresh full builds against R250 and direct selection.
+
+[R273](../results/r273/README.md) output preserved but full-build speed gate failed. Profile acquisition next.
