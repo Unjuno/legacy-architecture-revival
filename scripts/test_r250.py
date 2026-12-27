@@ -28,13 +28,14 @@ def student(key,bank):
     return tables[risk.index(min(risk))]
 
 
-root = Path(sys.argv[1])
-rows = list(map(json.loads,(root/'inputs.jsonl').open()))
-assert len(rows)==768
-for r in rows:
-    key = r['key']
-    table = student(key,bytes.fromhex(r['model']['j']))
-    assert table.hex()==r['model']['w']
-    raw = random.Random(key+500000000).choices([0,1],k=64*70)
-    assert bytes(predict(table,raw[i:i+70]) for i in range(0,len(raw),70)).hex()==r['labels']['w']
-print('Verified 768 narrow students from serialized votes')
+if __name__=="__main__":
+    root = Path(sys.argv[1])
+    rows = list(map(json.loads,(root/'inputs.jsonl').open()))
+    assert len(rows)==768
+    for r in rows:
+        key = r['key']
+        table = student(key,bytes.fromhex(r['model']['j']))
+        assert table.hex()==r['model']['w']
+        raw = random.Random(key+500000000).choices([0,1],k=64*70)
+        assert bytes(predict(table,raw[i:i+70]) for i in range(0,len(raw),70)).hex()==r['labels']['w']
+    print('Verified 768 narrow students from serialized votes')

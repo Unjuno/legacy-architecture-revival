@@ -1,0 +1,32 @@
+{
+  "included": {
+    "n": 36,
+    "stop": {
+      "exact": 14,
+      "accuracy": 0.9510476317128905
+    },
+    "uniform": {
+      "exact": 12,
+      "accuracy": 0.9465228144948392
+    },
+    "active": {
+      "exact": 36,
+      "accuracy": 1.0
+    }
+  },
+  "absent": {
+    "n": 24,
+    "stop": {
+      "exact": 0,
+      "accuracy": 0.926594601600158
+    },
+    "uniform": {
+      "exact": 0,
+      "accuracy": 0.9241861839630506
+    },
+    "active": {
+      "exact": 0,
+      "accuracy": 0.9276906938853957
+    }
+  }
+}

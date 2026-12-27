@@ -24,11 +24,15 @@ def measure(fn,row,gold):
     models = {k:bytes.fromhex(row['model'][k]) for k in 'jwd'}
     bank = models['g'] = models['j']
     n = int.from_bytes(bank[:2],'little')
-    assert 1<=n<=16 and len(bank)==10+19*n
-    tables = [bank[i:i+11] for i in range(10,len(bank),19)]
-    weights = [int.from_bytes(bank[i+11:i+19],'little') for i in range(10,len(bank),19)]
-    assert tables[0]==models['d'] and models['w'] in tables
-    assert sum(weights)==int.from_bytes(bank[2:10],'little')
+    if n==0:
+        assert len(bank)==13 and bank[2:]==models['d']==models['w']
+        tables,weights = [bank[2:]],[1]
+    else:
+        assert 1<=n<=16 and len(bank)==10+19*n
+        tables = [bank[i:i+11] for i in range(10,len(bank),19)]
+        weights = [int.from_bytes(bank[i+11:i+19],'little') for i in range(10,len(bank),19)]
+        assert tables[0]==models['d'] and models['w'] in tables
+        assert sum(weights)==int.from_bytes(bank[2:10],'little')
     raw = bytes(random.Random(key+900000000).choices(b'ab',k=1024*70))
     words = [raw[i:i+70] for i in range(0,len(raw),70)]
     truth = bytes(scalar(gold[0]+[gold[1]],word) for word in words)

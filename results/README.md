@@ -678,3 +678,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R250](../results/r250/README.md) narrow compilation cut mean build time but missed 2× inference. Test disputed cases separately.
 
 [R251](../results/r251/README.md) disputed cases missed the quality threshold. Test further observations under matched budgets.
+
+[R252](../results/r252/README.md) residual errors concentrated outside the frozen candidate set. Test reranking with fixed answers.
