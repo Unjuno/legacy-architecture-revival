@@ -11,10 +11,10 @@ import time
 import numpy as np
 from scipy.special import expit
 from r181 import draw, encode
-from r212 import assist, consensus
+
 from r228 import exclusions, five_targets, m, other, panel, scan
 
-from r291 import select
+from r291 import select, clock
 
 
 def propose(trace,key,weights,prior):
