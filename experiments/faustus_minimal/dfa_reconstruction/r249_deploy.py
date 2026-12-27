@@ -8,12 +8,12 @@ import sys
 import time
 
 arms = 'GJgjdc'
-route = dict(G='G',J='J',g='G',j='J',d='d',c='c')
-source = dict(G='J',J='J',g='j',j='j',d='d',c='c')
+route = dict(G='G',J='J',g='G',j='J',d='d',c='c',w='c')
+source = dict(G='J',J='J',g='j',j='j',d='d',c='c',w='w')
 clock = time.perf_counter_ns
 
 
-def order(key,run):
+def order(key,run,arms=arms):
     rng = random.Random(key+500000000)
     raw = bytes(rng.choices(b'ab',k=4480))
     if run:
@@ -21,7 +21,7 @@ def order(key,run):
     return raw,rng.sample(arms,len(arms))
 
 
-def deploy(root,lib,peak,run):
+def deploy(root,lib,peak,run,arms=arms):
     fn = ct.CDLL(lib).vote188
     fn.argtypes = [ct.c_int,ct.c_char_p,ct.c_char_p,ct.c_void_p]
     rows = list(map(json.loads,(root/'inputs.jsonl').open()))
@@ -32,7 +32,7 @@ def deploy(root,lib,peak,run):
             expected = {k:bytearray() for k in arms}
             inputs = bytearray()
             for r in rows[start:start+256]:
-                raw,seq = order(r['key'],run)
+                raw,seq = order(r['key'],run,arms)
                 inputs.extend(raw)
                 models = {k:bytes.fromhex(r['model'][source[k]]) for k in arms}
                 for k in arms:
@@ -40,7 +40,7 @@ def deploy(root,lib,peak,run):
                     expected[k].extend(bytes.fromhex(r['labels'][source[k]]))
                 buf = (ct.c_uint8*64)()
                 samples = []
-                for j in range(6):
+                for j in range(len(arms)):
                     for k in seq[j:]+seq[:j]:
                         arm,model = ord(route[k]),models[k]
                         t = clock()
@@ -62,4 +62,4 @@ def deploy(root,lib,peak,run):
 
 
 if __name__=='__main__':
-    deploy(Path(sys.argv[1]),sys.argv[2],sys.argv[3],int(sys.argv[4]))
+    deploy(Path(sys.argv[1]),sys.argv[2],sys.argv[3],int(sys.argv[4]),arms+"w" if sys.argv[5:]==["--r250"] else arms)

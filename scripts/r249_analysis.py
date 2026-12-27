@@ -8,6 +8,11 @@ sys.path.insert(0,'experiments/faustus_minimal/dfa_reconstruction')
 from r249_deploy import arms, order
 
 root = Path(sys.argv[1])
+paired = sys.argv[2:]==['--r250']
+if paired:
+    arms += 'w'
+build_keys = ('shared_ns','J_ns','c_ns','j_ns','w_ns') if paired else (
+    'shared_ns','wide_ns','compile_ns','narrow_pack_ns')
 
 
 def read(name):
@@ -22,27 +27,28 @@ for run in range(2):
     data = []
     for r,t in zip(rows,read(f'run{run}.jsonl'),strict=True):
         assert r['key']==t['key']
-        _,seq = order(r['key'],run)
-        assert [a for a,v in t['samples']]==sum([seq[i:]+seq[:i] for i in range(6)],[])
+        _,seq = order(r['key'],run,arms)
+        assert [a for a,v in t['samples']]==sum([seq[i:]+seq[:i] for i in range(len(arms))],[])
         assert min(v for a,v in t['samples'])>0
         data.append([np.mean([v for a,v in t['samples'] if a==k])/16 for k in arms])
     timings.append(data)
 timings = np.array(timings)
 times = timings.mean(0)
 accuracy = {}
-for k in 'Jjdc':
+for k in ('Jjdcw' if paired else 'Jjdc'):
     accuracy[k] = np.array([sum(x==y for x,y in zip(bytes.fromhex(r['truth']),
                          bytes.fromhex(r['labels'][k]),strict=True))/64 for r in rows])
 assert all(len(r['truth'])==128 for r in rows)
 report = dict(accuracy={k:v.mean() for k,v in accuracy.items()},
               mean_us=dict(zip(arms,times.mean(0)/1000)),
               exact={k:sum(r[k] for r in rows) for k in ('direct_exact','compiled_exact')},
-              build_ms={k:np.mean([r[k] for r in rows])/1e6 for k in
-                        ('shared_ns','wide_ns','compile_ns','narrow_pack_ns')})
+              build_ms={k:np.mean([r[k] for r in rows])/1e6 for k in build_keys})
 for name,first,label in [('wide',0,'J'),('narrow',2,'j')]:
+    student = 'w' if paired and name=='narrow' else 'c'
+    pos = arms.index(student)
     blocks = []
     sizes = [len(bytes.fromhex(r['model'][label])) for r in rows]
-    assert min(sizes)>=13 and all(len(r['model']['c'])==22 for r in rows)
+    assert min(sizes)>=13 and all(len(r['model'][student])==22 for r in rows)
     for i,seed in enumerate(range(24901,24904)):
         s = slice(256*i,256*i+256)
         peaks = sum([json.loads((root/f'{seed}.{run}.peak').read_text()) for run in range(2)],[])
@@ -56,7 +62,7 @@ for name,first,label in [('wide',0,'J'),('narrow',2,'j')]:
         flags = []
         t = accuracy[label][s]
         for field,v,cut in [('quality',t,.95),('gain',t-accuracy['d'][s],0),
-                            ('transfer',accuracy['c'][s]-t,-.01)]:
+                            ('transfer',accuracy[student][s]-t,-.01)]:
             lo,hi = np.quantile(v[ix].mean(1),[.00625,.99375])
             block[field] = [v.mean(),lo,hi]
             good = lo>cut if field=='gain' else lo>=cut
@@ -64,20 +70,20 @@ for name,first,label in [('wide',0,'J'),('narrow',2,'j')]:
             flags.append(1 if good and lo<hi else -1 if bad else 0)
         pair = slice(first,first+2)
         draws = times[s][ix].sum(1)
-        lo,hi = np.quantile(draws[:,5]/draws[:,pair].min(1),[.00625,.99375])
+        lo,hi = np.quantile(draws[:,pos]/draws[:,pair].min(1),[.00625,.99375])
         means = times[s].mean(0)
-        block['ratio'] = [means[5]/means[pair].min(),lo,hi]
+        block['ratio'] = [means[pos]/means[pair].min(),lo,hi]
         block['fastest'] = arms[first+means[pair].argmin()]
         flags.extend([1 if lo<hi<=.5 else -1 if lo>.5 else 0,
-                      1 if mem['c']<=min(mem[k] for k in arms[pair]) else -1,1])
+                      1 if mem[student]<=min(mem[k] for k in arms[pair]) else -1,1])
         block['checks'] = flags
         blocks.append(block)
     gates = np.array([b['checks'] for b in blocks])
     decision = 'PASS' if np.all(gates==1) else 'FAIL' if np.any(np.all(gates==-1,axis=0)) else 'UNCERTAIN'
 
     def speed(t):
-        means = t.reshape(3,256,6).mean(1)
-        return means[:,pair].min(1).sum()/means[:,5].sum()
+        means = t.reshape(3,256,len(arms)).mean(1)
+        return means[:,pair].min(1).sum()/means[:,pos].sum()
 
     report[name] = dict(H2=decision,blocks=blocks,speed=speed(times),
                         runs=[speed(t) for t in timings],mean_bytes=np.mean(sizes),
