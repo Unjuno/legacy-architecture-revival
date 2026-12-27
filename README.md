@@ -1,3 +1,5 @@
+**[R256 · Full catalogue refresh](results/r256/README.md)** — Eight more targets retained, no additional recoveries. H06 FAIL on fixed answers.
+
 **[R255 · Predictive questions](results/r255/README.md)** — Long probes lost 0.222 pp and increased acquisition cost. H06 UNCERTAIN.
 
 **[R254 · Question pool width](results/r254/README.md)** — Wider questions gained 0.509 pp with broad reranking and lost 0.317 pp with narrow reranking. H06 UNCERTAIN.

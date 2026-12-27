@@ -1,0 +1,93 @@
+{
+  "fallbacks": 0,
+  "excluded40": 11,
+  "top1024at52": 60,
+  "frozen": {
+    "accuracy": 0.9741195034564012,
+    "exact": 34,
+    "included": 43,
+    "entered": 0,
+    "gained": 0,
+    "lost": 0,
+    "majority": 42,
+    "changed": 0,
+    "better": 0,
+    "worse": 0,
+    "mean_ms": 4.88782455,
+    "min_median_max_ms": [
+      1.275463,
+      3.894985,
+      16.845639
+    ]
+  },
+  "fresh": {
+    "accuracy": 0.9743586827286985,
+    "exact": 34,
+    "included": 51,
+    "entered": 8,
+    "gained": 0,
+    "lost": 0,
+    "majority": 41,
+    "changed": 1,
+    "better": 1,
+    "worse": 0,
+    "mean_ms": 15.43664743333333,
+    "min_median_max_ms": [
+      8.538232,
+      14.695891,
+      28.980657
+    ]
+  },
+  "plain": {
+    "accuracy": 0.974358055215489,
+    "exact": 34,
+    "included": 52,
+    "entered": 9,
+    "gained": 1,
+    "lost": 1,
+    "majority": 41,
+    "changed": 10,
+    "better": 6,
+    "worse": 3,
+    "mean_ms": 8.073671583333335,
+    "min_median_max_ms": [
+      3.441347,
+      6.5180039999999995,
+      20.344421
+    ]
+  },
+  "excluded_outcomes": {
+    "included": 8,
+    "exact": 0
+  },
+  "blocks": [
+    {
+      "seed": 24901,
+      "n": 22,
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "seed": 24902,
+      "n": 21,
+      "delta": 0.0006833693494210159,
+      "ci": [
+        0.0,
+        0.0020501080482630478
+      ]
+    },
+    {
+      "seed": 24903,
+      "n": 17,
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "H06": "FAIL"
+}

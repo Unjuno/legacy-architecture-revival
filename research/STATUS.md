@@ -1011,3 +1011,5 @@ The source audit distinguishes NatLog's 2007 conference version (69 custom atomi
 [R254](../results/r254/README.md) question width interacted with reranking. Test long-word utility next.
 
 [R255](../results/r255/README.md) keep balancing. Test full catalogue refresh with existing answers.
+
+[R256](../results/r256/README.md) late refresh failed the improvement threshold. Test refresh before acquisition.

@@ -1513,3 +1513,5 @@ R119's numerical development gate passes strongly: active balanced-split queries
 [R254](../results/r254/README.md) question width interacted with reranking. Test long-word utility next.
 
 [R255](../results/r255/README.md) keep balancing. Test full catalogue refresh with existing answers.
+
+[R256](../results/r256/README.md) late refresh failed the improvement threshold. Test refresh before acquisition.
