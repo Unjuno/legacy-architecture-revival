@@ -9,7 +9,9 @@ fn.argtypes = [ct.c_int,ct.c_char_p,ct.c_char_p,ct.c_void_p]
 logs = list(map(json.loads,(root/'acquired.jsonl').open()))
 clock = time.perf_counter_ns
 assert len(logs)==384
-for block,seed in enumerate(range(18801,18804)):
+first = logs[0]['key']//1000
+assert first in (18801,19601)
+for block,seed in enumerate(range(first,first+3)):
     payload = {k:bytearray() for k in 'DTUC'}
     expected = {k:bytearray() for k in payload}
     inputs = bytearray()

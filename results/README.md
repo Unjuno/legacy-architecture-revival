@@ -566,3 +566,5 @@ All seven pinned revision artifacts match manifest byte sizes and SHA-256 values
 [R194](../results/r194/README.md) Weighted probes changed 376 traces but tied uniform recovery at 323/384 (UNCERTAIN).
 
 [R195](../results/r195/README.md) Unused probes cut repeats from 468 to 206 but gained only one exact language in 384 (UNCERTAIN).
+
+[R196](../results/r196/README.md) Compiled tables averaged 2.97× teacher throughput at −0.049 pp. H2 remains UNCERTAIN on teacher gain and blockwise timing.

@@ -12,7 +12,9 @@ report = {k.replace('_ns','_ms'):v for k,v in report.items()}
 for k in ('dominant','changed','disagreements','D_exact','C_exact'):
     report[k] = sum(r[k] for r in rows)
 gates = []
-for block,seed in enumerate(range(18801,18804)):
+first = logs[0]['key']//1000
+assert first in (18801,19601)
+for block,seed in enumerate(range(first,first+3)):
     batch = rows[128*block:128*(block+1)]
     peaks = json.load(open(root/f'{seed}.peak'))
     ix = np.random.default_rng(seed).integers(128,size=(10000,128))

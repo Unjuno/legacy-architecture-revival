@@ -66,14 +66,14 @@ def replay(r,log,cost,wider=()):
     return check_pool(r,log,pool,dropped)
 
 
-def check_pool(r,log,pool,dropped):
+def check_pool(r,log,pool,dropped,steps=16):
     target,mask = r['gold']
     err = pool[:,0].astype(int)
     idx = np.array([target_index[tuple(row)] for row in pool[:,1:11]])
     b = pool[:,11].astype(int)-1
     assert hashlib.sha256(pool.tobytes()).hexdigest()==log['digest']
     votes = (masks[b,None]>>end[:,idx].T)&1
-    assert len(log['trace'])==16
+    assert len(log['trace'])==steps
     for k,(word,y) in enumerate(log['trace']):
         top = sorted(range(len(pool)),key=err.__getitem__)[:16]
         v = votes[top]

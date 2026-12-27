@@ -1,4 +1,4 @@
-"""Reconstruct all R188 shortlists and native predictions independently."""
+"""Reconstruct all R188 or R196 shortlists and native predictions independently."""
 import json, sys, random
 from pathlib import Path
 import multiprocessing as mp
@@ -11,8 +11,13 @@ logs = list(map(json.loads,(root/'acquired.jsonl').open()))
 assert len(rows)==len(logs)==384
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
         for r in map(json.loads,p.open()) if r['target'] is None}
-for cycle in (178,179,180,183,187):
-    seen.update(tuple(r['gold'][0]) for r in map(json.loads,open(f'results/r{cycle}/tasks.jsonl')))
+first = rows[0]['key']//1000
+steps = {18801:16,19601:8}[first]
+for cycle in (178,179,180,183,187)+tuple(range(188,first//100)):
+    folder = Path(f'results/r{cycle}')
+    if cycle in (194,195):
+        folder /= 'uniform'
+    seen.update(tuple(r['gold'][0]) for r in map(json.loads,(folder/'tasks.jsonl').open()))
 with np.load('results/r181/train.npz') as train:
     seen.update(map(tuple,train['y'][:,:50].reshape(-1,10,5).argmax(2)))
 panel = json.load(open('results/r152/panels.json'))['panel']
@@ -23,7 +28,7 @@ for r in rows:
 
 
 def run(block):
-    seed = 18801+block
+    seed = first+block
     tests = list(map(json.loads,(root/f'{seed}.jsonl').open()))
     assert len(tests)==128
     out = []
@@ -32,11 +37,11 @@ def run(block):
         r,log = rows[128*block+i],logs[128*block+i]
         assert key==r['key']==log['key']==test['key']
         rng = random.Random(key)
-        assert r['noise']==[int(rng.random()<.05) for _ in range(56)]
+        assert r['noise']==[int(rng.random()<.05) for _ in range(40+steps)]
         qs = panel+random.Random(key+1000000).sample([q for q in range(511) if q not in panel],32)[:16]
         assert r['trace']==[[q,m.accepts(*r['gold'],m.WORDS[q])^z] for q,z in zip(qs,r['noise'])]
         pool = full_pool(r)
-        direct = check_pool(r,log,pool,0)
+        direct = check_pool(r,log,pool,0,steps)
         ids = [target_index[tuple(row[1:11])] for row in pool]
         q,y = np.array(r['trace']+log['trace']).T
         loss = (((pool[:,11]>>end[np.ix_(q,ids)])&1)!=y[:,None]).sum(0)

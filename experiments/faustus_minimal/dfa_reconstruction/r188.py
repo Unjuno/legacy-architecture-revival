@@ -6,6 +6,11 @@ from five_targets import five_targets
 import r110_family_generalization as m
 
 out = Path(sys.argv[1])
+if sys.argv[3:] not in ([], ["--r196"]):
+    raise SystemExit("optional argument: --r196")
+short = bool(sys.argv[3:])
+first = 19601 if short else 18801
+steps = 8 if short else 16
 out.mkdir()
 seen = {tuple(r['gold'][0]) for p in Path('results/r176').glob('1760?.jsonl')
         for r in map(json.loads,p.open()) if r['target'] is None}
@@ -17,17 +22,23 @@ with np.load('results/r181/train.npz') as train:
     seen.update(map(tuple,train['y'][:,:50].reshape(-1,10,5).argmax(2)))
 seen.update(tuple(r['gold'][0]) for r in map(json.loads,open('results/r183/tasks.jsonl')))
 seen.update(tuple(r['gold'][0]) for r in map(json.loads,open('results/r187/tasks.jsonl')))
+if short:
+    for cycle in range(188,196):
+        folder = Path(f'results/r{cycle}')
+        if cycle >= 194:
+            folder /= 'uniform'
+        seen.update(tuple(r['gold'][0]) for r in map(json.loads,(folder/'tasks.jsonl').open()))
 rows = []
 start = time.perf_counter_ns()
 with (out/'tasks.jsonl').open('x') as fh:
-    for seed in range(18801,18804):
+    for seed in range(first,first+3):
         targets = five_targets(seed, seen)
         for i in range(128):
             gold = next(targets)
             key = seed*1000+i
             rng = random.Random(key)
             words = panel+random.Random(key+1000000).sample(sorted(set(range(511))-set(panel)),32)
-            flips = [int(rng.random()<.05) for _ in words]
+            flips = [int(rng.random()<.05) for _ in words[:40+steps]]
             trace = [(q,m.accepts(*gold,m.WORDS[q])^z) for q,z in zip(words[:40],flips)]
             rows.append(dict(key=key,gold=gold,trace=trace,noise=flips))
             print(json.dumps(rows[-1]),file=fh)
@@ -59,13 +70,14 @@ allocated = lib.build_panel(panel.ctypes.data)
 assert allocated>0
 meta.update(panel_ns=clock()-start,panel_bytes=allocated,panel_peak_KiB=rss())
 callback = ct.CFUNCTYPE(ct.c_int,ct.c_int,ct.c_int)
-lib.select186.argtypes = [ct.c_int,ct.c_void_p,callback,ct.c_void_p,ct.c_void_p]
+select = lib.select196 if short else lib.select186
+select.argtypes = [ct.c_int,ct.c_void_p,callback,ct.c_void_p,ct.c_void_p]
 
 def native(pool,arm,answer):
     start = clock()
-    trace = np.empty((16,2),np.int32)
+    trace = np.empty((steps,2),np.int32)
     stats = np.empty(3,np.int32)
-    selected = lib.select186(int(arm=='L'),pool.ctypes.data,callback(answer),
+    selected = select(int(arm=='L'),pool.ctypes.data,callback(answer),
                              trace.ctypes.data,stats.ctypes.data)
     assert 0<=selected<1024
     return dict(selected=selected,trace=trace.tolist(),work=stats.tolist(),ns=clock()-start)
