@@ -17,6 +17,7 @@ struct Builder : stream303::Search<5> {
     }
 };
 
+#ifndef R305_LIBRARY
 int main(int argc,char **argv) {
     if(argc!=2 || (string(argv[1])!="C" && string(argv[1])!="S" && string(argv[1])!="R")) return 1;
     bool resident=argv[1][0]=='R';
@@ -66,3 +67,4 @@ int main(int argc,char **argv) {
     cerr<<"\n";
     cout.write(reinterpret_cast<char*>(out),sizeof(out));
 }
+#endif

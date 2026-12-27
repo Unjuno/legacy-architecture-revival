@@ -38,13 +38,14 @@ template<int N> struct Search {
     void emit() {
         score(minimal());
     }
-    void score(U bits) {
+    template<int K=0> void score(U bits,const Byte* prefix=nullptr,int skip=0) {
         graphs++;
         languages+=__builtin_popcountll(bits);
         if(!bits) return;
         Byte end[511];
-        end[0]=0;
-        for(int k=0;k<count;k++) {
+        if constexpr(K) copy_n(prefix,K,end);
+        else end[0]=0;
+        for(int k=skip;k<count;k++) {
             int q=nodes[k];
             end[q]=t[2*end[(q-1)/2]+(q-1)%2];
         }
