@@ -55,6 +55,7 @@ void emit(int N,const Policy& out){
     for(int j=0;j<2*N-2;++j) cout<<int(out[j])<<" ";
     cout<<"\n";
 }
+#ifndef R420_LIBRARY
 int main(){
     int N,size,seed;
     cin>>N>>size>>seed;
@@ -109,3 +110,4 @@ int main(){
     }
     for(auto& pair:saved) for(auto& p:pair) emit(N,p);
 }
+#endif
