@@ -1,3 +1,5 @@
+**[R418](results/r418/README.md) · Native reversal** — On 384 fresh specifications, direct generation retained 0.33% operating excess but lost to exact C++ construction (D/R 0.72×, repeat 0.71×). Warm exact cache hits were faster still.
+
 **[R417](results/r417/README.md) · Cost-supervised direct generation** — On R416 replay, construction was 3.15× faster than Python DP at 0.34% mean operating excess. Projected training payback exceeds the 35,700 distinct unequal-rate specifications. Native and cached comparisons remain open.
 
 **[R416](results/r416/README.md) · Direct schedule generation** — On 384 shifted specifications a small MLP compiled executable tables 2.56× faster than exact DP but missed the 1% operating-cost margin at 1.76%. Classical root repair reduced excess to 0.46% while losing the speed advantage.
