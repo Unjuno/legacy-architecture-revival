@@ -82,12 +82,22 @@ int main() {
         assert(decode364(36,trace381,bank,stats)==1024);
         auto retrieval=elapsed(tick);
 #ifdef R384
+#ifdef R385
+        int count385;
+        if(mode=='H') {
+            assert((acquire_batch<6,false,true,false,true,1024,128>(bank,order,nullptr,factor,trace381,w,&count385,answer381)==0));
+        } else if(mode=='S') {
+            assert((acquire_batch<6,false,true,false,true,128>(bank,order,nullptr,factor,trace381,w,&count385,answer381)==0));
+        } else
+#else
         int count384;
         if(mode=='S') {
             assert((acquire_batch<6,false,true,false,true,64>(bank,order,nullptr,factor,trace381,w,&count384,answer381)==0));
         } else if(mode=='H') {
+#endif
             assert((acquire_batch<6,false,true,false,true,128>(bank,order,nullptr,factor,trace381,w,&count384,answer381)==0));
         } else
+#endif
 #endif
         assert(rounds375(1,bank,order,answer381,factor,trace381,w)==0 && at381==48);
         assert(at381==48);

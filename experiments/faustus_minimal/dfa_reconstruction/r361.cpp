@@ -3,10 +3,10 @@
 
 // Same contract as acquire360, plus count of materialized prediction rows.
 // Final winner is independently selected by select348 in both paths.
-template<int batch, bool diverse=false, bool cover=false, bool reset=false, bool bulk=false, int limit=1024> static int acquire_batch(const uint8_t* bank,int* order,int (*ask)(int),
+template<int batch, bool diverse=false, bool cover=false, bool reset=false, bool bulk=false, int limit=1024, int later=limit> static int acquire_batch(const uint8_t* bank,int* order,int (*ask)(int),
                           const int* factors,const int* prefix,const int* weight,int* count, int (*deliver)(int,const int*,int*)=nullptr) {
     vector<Byte> votes;
-    static_assert(limit>0 && limit<=1024);
+    static_assert(later>0 && later<=limit && limit>0 && limit<=1024);
     votes.reserve(limit*512);
     int costs[1024]={},done[1024]={},slot[1024]={};
     int queries[48],answers[48],lengths[48];
@@ -18,7 +18,7 @@ template<int batch, bool diverse=false, bool cover=false, bool reset=false, bool
     }
     for(int step=0;step<12;step+=batch) {
         int best=INT_MAX-7624,n=0;
-        for(;n<limit;n++) {
+        for(;n<(step ? later : limit);n++) {
             const auto* r=bank+12*n;
             if(r[0]*floor>best+7624) break;
             int& c=costs[n];
