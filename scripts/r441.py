@@ -87,3 +87,16 @@ if __name__=='__main__':
     result = analyze(root)
     with (root/'summary.json').open('x') as f:
         print(json.dumps(result,indent=2),file=f)
+
+
+def repeat_shifted(root,worker):
+    """Post hoc reverse seed order sensitivity, kept separate from primary."""
+    dest = root/'repeatS'
+    collect(dest,worker,shifted,list(reversed(SEEDS)))
+    for seed in SEEDS:
+        name = f'{seed}.npz'
+        with np.load(dest/name) as src, np.load(root/'S'/name) as old:
+            assert all(np.array_equal(src[k],old[k]) for k in old.files)
+    blocks = report(dest,shifted)['blocks']
+    with (dest/'blocks.json').open('x') as f:
+        print(json.dumps(blocks,indent=2),file=f)

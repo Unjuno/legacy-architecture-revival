@@ -1,3 +1,5 @@
+**[R441](results/r441/README.md) · Price drift** — Grouping prices reduced the extra solves from resetting the cache to 229–268 across 80,000 requests. Retention lost most of its value. The timing comparison with CART remained uncertain.
+
 **[R440](results/r440/README.md) · Symmetric retention** — Direct generation saved 32–34% of modeled avoidable cost vs reset caches at two sessions. With caches retained the 5% target failed initially and remained uncertain on repeat. Retained caching won at four sessions in both runs.
 
 **[R439](results/r439/README.md) · Continuous direct generation** — CART won broad CPU time including training but missed a consistent 5% modeled advantage over lazy quantization. Of 60,000 broad inputs, 1,001 exceeded 1% operating excess under CART versus zero under quantization.
