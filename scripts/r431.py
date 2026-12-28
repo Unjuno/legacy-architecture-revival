@@ -41,36 +41,49 @@ def check_trace(policy,ids,tape,trace):
     assert np.array_equal(trace.reshape(-1,3),np.c_[n,rounds,prefix[:,-1]>=2])
 
 
-def report(root):
+def report(root,guards=False):
+    variants = "QGWS" if guards else "QG"
     runs = list(map(json.loads,(root/'runs.jsonl').read_text().splitlines()))
     fits = read(root/'meta.json')['fits']
-    assert len(runs)==480 and len(fits)==3
+    assert len(runs)==120*(2+len(variants)) and len(fits)==3
     grid = np.array([(s,l,p) for s in range(1,36) for l in range(1,36)
                      if s!=l for p in range(1,31)])
     index = {tuple(t):j for j,t in enumerate(grid)}
     keys = dict(A=np.arange(len(grid)),B=np.minimum(np.arange(len(grid)),3060))
-    for a in 'QG':
+    for a in variants:
         s,l,p = grid.T
-        center = np.where(l<=17,9,26) if a=='Q' else np.repeat(np.arange(3,34,5),5)[l-1]
-        target = np.where(s<=3,l,center+(center==s))
+        center = np.where(l<=17,9,26) if a!='G' else np.repeat(np.arange(3,34,5),5)[l-1]
+        keep = s<=3
+        if a=='W':
+            keep |= s==4
+        if a=='S':
+            keep |= (s==4)&(l<=3)
+        target = np.where(keep,l,center+(center==s))
         keys[a] = np.array([index[t] for t in zip(s,target,p)])
-        assert len(np.unique(keys[a]))==(4980 if a=='Q' else 9780)
+        assert len(np.unique(keys[a]))==dict(Q=4980,G=9780,W=5940,S=5070)[a]
     blocks = []
     for i,m in enumerate(fits):
         seed,fit = m['seed'],m['fit']
-        assert (seed,fit)==(42901+i,41911+i)
+        assert (seed,fit)==((43201 if guards else 42901)+i,41911+i)
         with gzip.open(f'results/r420/{fit}.bin.gz') as f:
             exact,tree = np.frombuffer(f.read(),'u1').reshape(-1,2,158).transpose(1,0,2)
         with np.load(f'results/r420/{fit}-values.npz') as f:
             d,t = f['costs'].T
-        with np.load(root/f'{seed}.npz') as f, np.load(f'results/r429/3000/{seed}.npz') as old:
-            assert all(np.array_equal(f[k],old[k]) for k in ('ids','x','X','H'))
+        with np.load(root/f'{seed}.npz') as f:
+            if not guards:
+                with np.load(f'results/r429/3000/{seed}.npz') as old:
+                    assert all(np.array_equal(f[k],old[k]) for k in ('ids','x','X','H'))
             ids,tape = f['ids'],np.unpackbits(f['x'],axis=1)
-            for a in 'QG':
+            if guards:
+                check_trace(exact,ids,tape,f['X'])
+                hybrid = tree.copy()
+                hybrid[:3060] = exact[:3060]
+                check_trace(hybrid,ids,tape,f['H'])
+            for a in variants:
                 check_trace(exact[keys[a]],ids,tape,f[a])
         if i==0:
             assert np.max(np.abs(expected(grid,exact)-d))<1e-9
-            approx = {a:expected(grid,exact[keys[a]]) for a in 'QG'}
+            approx = {a:expected(grid,exact[keys[a]]) for a in variants}
         assert np.max(np.abs(expected(grid,tree)-t))<1e-9
         h = next(z for z in read('results/r419/meta.json')['fits'] if z['seed']==fit and z['n']==80)
         training = m['convert_write_ns']+sum(h[k] for k in ('teacher_ns','fit_ns','pack_ns'))
@@ -97,10 +110,15 @@ def report(root):
             arms[a] = dict(misses=misses,cpu_ns=cpu,relative=float(np.mean(gap/d[ids])),
                            avoidable_ns=float(cpu+80000*gap.sum()),
                            total_ns=float(cpu+80000*values[ids].sum()))
+        if guards:
+            blocks.append(dict(seed=seed,arms=arms))
+            continue
         best = min(arms[a]['avoidable_ns'] for a in 'AB')
         saving = 1-arms['Q']['avoidable_ns']/best
         blocks.append(dict(seed=seed,arms=arms,saving=saving,
                            passed=saving>=.05 and arms['Q']['relative']<=.01))
+    if guards:
+        return blocks,approx,d,grid
     return dict(status=verdict([r['passed'] for r in blocks]),blocks=blocks)
 
 
