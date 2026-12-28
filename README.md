@@ -1,3 +1,5 @@
+**[R471](results/r471/README.md) · Adaptive reference rules** — Six probes recovered all 48 signed orders. Three targeted labels fixed all 48 R470 group errors. The generated descriptor beat the table but missed 2× against explicit tuple comparison.
+
 **[R470](results/r470/README.md) · Reference agenda** — Signed order induction recovered the complete comparator in 22/24 fits. A 27-byte table was slower than explicit tuple ordering. Synthetic supplied features only.
 
 **[R469](results/r469/README.md) · Independent replication** — CART saved 40 ms with 4096-row planning but lost 19 ms with 1024-row planning on identical fresh requests. Robust H09 advantage failed.
