@@ -1,3 +1,9 @@
+#ifdef R445_SAMPLE
+#include <csignal>
+static void checkpoint(){ std::raise(SIGSTOP); }
+#else
+static void checkpoint(){}
+#endif
 #define R444_LIBRARY
 #include "r443.cpp"
 
@@ -28,9 +34,11 @@ int main(int argc,char** argv){
     vector<double> opt(n);
     vector<Node> tree;
     Buffer data;
+    checkpoint();
     if(a=='P') restore(argv[2],data,267754);
     if(a=='T') restore(argv[2],tree,stoi(argv[3]));
     auto setup=elapsed(start);
+    checkpoint();
     long long ns=0;
     int bypass=0;
     for(int block=0;block<320;block++){
@@ -57,6 +65,7 @@ int main(int argc,char** argv){
         ns+=elapsed(start);
         emit_rows(out);
         emit_rows(trace);
+        checkpoint();
         if(a=='A') emit_rows(opt);
     }
     auto rss=kib("smaps_rollup","Rss");
@@ -64,6 +73,7 @@ int main(int argc,char** argv){
     start=Clock::now();
     Buffer().swap(data);
     vector<Node>().swap(tree);
+    checkpoint();
     ns+=elapsed(start);
     cerr<<setup<<" "<<ns<<" "<<bypass<<" "<<rss<<" "<<priv<<" "<<kib("status","VmHWM")<<"\n";
 }
