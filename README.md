@@ -1,3 +1,5 @@
+**[R406](results/r406/README.md) · Wider candidates** — Gold coverage rose from 319 to 368 of 384 tasks. Conditional question replacement recovered 347 languages vs 350 originally, failing the 1 pp gain target on replay.
+
 **[R405](results/r405/README.md) · Early targeting failed** — Keeping three rounds reduced exact recoveries from 350 to 345 on R404 replay. In 84 of 87 interventions the replacement added no further noiseless separation among tied candidates.
 
 **[R404](results/r404/README.md) · Fresh replication** — Targeted question 48 gained seven exact recoveries and lost one across 384 tasks. The 1 pp margin remains uncertain against the original policy. Estimated compute rose from 6.21 to 11.20 ms/task plus another response round.
