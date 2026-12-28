@@ -15,5 +15,6 @@ g++ -std=c++17 -O3 -I"$d" scripts/test_r392.cpp -o "$p/slots"
 python "$d/r410_panel.py" "$out" "$p" 412
 g++ -O3 -std=c++17 -shared -fPIC "$d/r396.cpp" -o "$p/loss.so"
 python "$d/r410.py" "$out" "$p/loss.so"
+python "$d/r411.py" "$out/gated" "$p/loss.so" "$out"
 g++ -O3 -std=c++17 -shared -fPIC -I"$d" scripts/check_r381.cpp -o "$p/audit.so"
 python scripts/check_r412.py "$out" "$p/audit.so"

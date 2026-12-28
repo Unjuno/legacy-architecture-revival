@@ -9,9 +9,11 @@ from test_r384 import audit
 from r384_analysis import report
 
 
-def verify(root,library,*,compact=False,integrated=False,panel400=False,panel404=False,panel410=False):
+def verify(root,library,*,compact=False,integrated=False,panel400=False,panel404=False,panel410=False,panel412=False):
     assert not integrated or compact
-    first = 41001 if panel410 else 40401 if panel404 else 40001 if panel400 else 39501 if integrated else 39201 if compact else 39001
+    panel = next(n for flag,n in [(panel412,412),(panel410,410),(panel404,404),
+                 (panel400,400),(integrated,395),(compact,392),(True,390)] if flag)
+    first = panel*100+1
     lib = ct.CDLL(library)
     lib.init367.restype = None
     lib.init367()
@@ -20,7 +22,9 @@ def verify(root,library,*,compact=False,integrated=False,panel400=False,panel404
     bank = np.empty((1024,12),np.uint8)
     winner = np.empty(11,np.uint8)
     prior = set()
-    for n in ([385,388,389,390,392,395,400,404] if panel410 else [385,388,389,390,392,395,400] if panel404 else [385,388,389,390,392,395] if panel400 else [385,388,389,390,392] if integrated else [385,388,389,390] if compact else [385,388,389]):
+    for n in (385,388,389,390,392,395,400,404,410):
+        if n>=panel:
+            break
         with gzip.open(f'results/r{n}/tasks.jsonl.gz') as f:
             prior.update(tuple(r['gold'][0]) for r in map(json.loads,f))
     runs = json.loads((root/'meta.json').read_text())['runs']

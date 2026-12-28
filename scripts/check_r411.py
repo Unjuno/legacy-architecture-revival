@@ -43,7 +43,7 @@ def verify(ref,old,prior,row):
     return item
 
 
-def report(refs,data):
+def report(refs,data,panel=PANEL):
     assert len(data)==384
     c,a,g,eligible,ask = [np.array([r[k] for r in data]) for k in ('C','A','G','eligible','ask')]
     ix = np.random.default_rng(411).integers(8,size=(10000,3,8))+np.arange(3)[None,:,None]*8
@@ -58,7 +58,7 @@ def report(refs,data):
                  saved=interval(1-sample(ask)/sample(eligible),.5),
                  delta=interval(sample(g-a)/384,-.01),
                  thinning=float(c.sum()+ask.sum()/eligible.sum()*(a-c).sum()))
-    workers = json.loads((PANEL/'meta.json').read_text())['runs']
+    workers = json.loads((panel/'meta.json').read_text())['runs']
     shared = [sum(r['cal_ns'] for r in refs)+sum(z['setup_ns'] for z in workers if z['arm']=='H' and z['rep']==i)
               +sum(z['retrieval']+z['selection'] for r in refs for z in r['runs'] if z['arm']=='H' and z['rep']==i)
               for i in range(3)]

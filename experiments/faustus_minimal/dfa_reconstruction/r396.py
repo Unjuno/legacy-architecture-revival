@@ -15,8 +15,9 @@ from sklearn.neural_network import MLPClassifier
 from r381 import words,m
 
 
-def read(n):
-    with gzip.open(f'results/r{n}/tasks.jsonl.gz') as src:
+def read(n,folder=None):
+    folder = Path(f'results/r{n}') if folder is None else folder
+    with gzip.open(folder/'tasks.jsonl.gz') as src:
         for r in map(json.loads,src):
             z = next(t for t in r['runs'] if t['arm']==('H' if n==395 else 'B'))
             yield (r['key'],bytes(r['gold'][0]+[r['gold'][1]]),

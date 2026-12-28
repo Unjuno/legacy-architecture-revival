@@ -23,7 +23,7 @@ if __name__=='__main__':
                 revision=subprocess.getoutput('git rev-parse HEAD'),gcc=subprocess.getoutput('g++ -dumpfullversion'))
     (root/'meta.json').write_text(json.dumps(meta,indent=2)+'\n')
     with gzip.open(root/'tasks.jsonl.gz','xt') as dst:
-        for key,gold,bank,trace,w,_ in base.read(410):
+        for key,gold,bank,trace,w,_ in base.read(410,Path(sys.argv[3]) if len(sys.argv)>3 else None):
             words = base.words(key,981000000)
             rng = random.Random(key+411)
             runs = [measure(bank,trace,w,a,s,key,gold,words) for s in range(40901,40904)
