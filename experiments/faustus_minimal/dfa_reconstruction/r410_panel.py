@@ -10,7 +10,8 @@ import numpy as np
 from r381 import inputs,worker,m,prepare368,five_targets
 
 
-def main(root,folder):
+def main(root,folder,panel=410):
+    assert panel in (410,412)
     root.mkdir()
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0,{cpu})
@@ -18,14 +19,14 @@ def main(root,folder):
                 compiler=subprocess.getoutput('g++ -dumpfullversion'),
                 revision=subprocess.getoutput('git rev-parse HEAD'),runs=[])
     seen,_,_ = prepare368(str(folder/'select.so'),cpu,native=True)
-    for n in [368,369,*range(371,375),*range(376,380),381,385,388,389,390,392,395,400,404]:
+    for n in [368,369,*range(371,375),*range(376,380),381,385,388,389,390,392,395,400,404]+([410] if panel==412 else []):
         with gzip.open(f'results/r{n}/tasks.jsonl.gz','rt') as src:
             seen.update(tuple(r['gold'][0]) for r in map(json.loads,src))
     meta['excluded'] = len(seen)
     with gzip.open(root/'tasks.jsonl.gz','xt') as dst:
-        for seed in range(41001,41004):
+        for seed in range(panel*100+1,panel*100+4):
             rows,buf = inputs(seed,five_targets(seed,seen))
-            rng = random.Random(seed+410)
+            rng = random.Random(seed+panel)
             records = [dict(key=r['key'],gold=r['gold'],w=r['w'],cal_ns=r.get('cal',0),runs=[]) for r in rows]
             for rep in range(3):
                 for arm in rng.sample('SHB',3):
@@ -43,4 +44,4 @@ def main(root,folder):
 
 
 if __name__=='__main__':
-    main(Path(sys.argv[1]),Path(sys.argv[2]))
+    main(Path(sys.argv[1]),Path(sys.argv[2]),*map(int,sys.argv[3:]))
