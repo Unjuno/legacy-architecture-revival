@@ -35,6 +35,9 @@ for k in (1,2,3,4,5,6,8):
 questions = [x for x in it.product((-1,0,1),repeat=3) if any(x)]
 rules = list(it.product(it.permutations(range(3)),it.product((-1,1),repeat=3)))
 votes = [[tuple(x[j]*s for j,s in zip(p,d))>(0,0,0) for p,d in rules] for x in questions]
+price = int(sys.argv[2]) if len(sys.argv)>2 else 2
+assert price in (2,3)
+scale = 3600//price
 scores = {}
 with gzip.open('results/r480/leaves.gz','rt') as f:
     for line in f:
@@ -42,7 +45,7 @@ with gzip.open('results/r480/leaves.gz','rt') as f:
         misses = [9-sum(z) for z in zip(*(votes[j] for j in xs))]
         del misses[a]
         w = 135*misses.count(0)+misses.count(1)+misses.count(2)
-        score = 1800*(2*c-99*e)-99*20**9*w
+        score = scale*(2*c-99*e)-99*20**9*w
         if score>0:
             scores[bytes(xs)] = score
 sizes = [len(scores)]
@@ -55,8 +58,8 @@ for _ in range(9):
             row[q] = row.get(q,0)+value
     scores = {p:max(r.values()) for p,r in parent.items()}
     sizes.append(len(scores))
-assert F(scores[b''],1800*48*20**9)+cap/10==F(bounds[2]['rational'])
-status = 'PASS' if F(bounds[2]['rational'])<F(3,5) else 'UNCERTAIN'
-print(status,bounds[2])
+assert F(scores[b''],scale*48*20**9)+cap*price/20==F(bounds[price]['rational'])
+status = 'PASS' if F(bounds[price]['rational'])<F(3,5) else 'UNCERTAIN'
+print(status,bounds[price])
 with (root/'summary.json').open('x') as f:
     print(json.dumps(dict(status=status,bounds=bounds,sizes=sizes),indent=2),file=f)
