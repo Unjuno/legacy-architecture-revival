@@ -1,3 +1,5 @@
+**[R450](results/r450/README.md) · Independent specialist test** — On 960,000 fresh synthetic requests, the regional hybrid saved 0.058–0.061% of modeled full cost vs CART using observed work at 40 µs per equivalent. CART served faster. The hybrid used fewer binary bytes.
+
 **[R449](results/r449/README.md) · Low-rate specialist** — A 256-example regional CART plus compressed grid used 308–309 kB, below standalone CART. Modeled costs fell on reused requests at 40 µs per equivalent. Standalone CART still served faster.
 
 **[R448](results/r448/README.md) · Hybrid confirmation** — At an assumed 40 µs per equivalent, expected savings passed conditional tests on fresh streams. Realized savings vs CART remained uncertain. CART alone served faster and used less model storage.
