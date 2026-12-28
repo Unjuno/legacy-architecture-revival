@@ -25,9 +25,9 @@ int main(){
     array<Rates459,256> x;
     array<Policy,256> y;
     array<array<double,82>,256> powers;
-    for(auto buf:{make_pair((char*)x.data(),sizeof(x)),make_pair((char*)y.data(),sizeof(y)),
-                  make_pair((char*)powers.data(),sizeof(powers))})
-        cin.read(buf.first,buf.second);
+    cin.read(reinterpret_cast<char*>(x.data()),sizeof(x));
+    cin.read(reinterpret_cast<char*>(y.data()),sizeof(y));
+    cin.read(reinterpret_cast<char*>(powers.data()),sizeof(powers));
     int count=0;
     cin>>count;
     assert(cin && count>0 && count<=511);

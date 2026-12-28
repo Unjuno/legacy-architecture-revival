@@ -1,3 +1,5 @@
+**[R459](results/r459/README.md) · Fused selector** — Offline selection fell from 25.52 to 6.21 ms. Work decreased on fresh streams, but full savings at 80,000 requests remain uncertain under the 40 µs assumption.
+
 **[R458](results/r458/README.md) · Charged leaf selection** — On 1.92 million fresh mixed requests, optimized leaves reduced exploration but added 24.95 ms per 80,000 requests after construction at an assumed 40 µs per equivalent. The attempted scorer acceleration failed.
 
 **[R457](results/r457/README.md) · Fixed splits, different schedules** — Selecting leaves by expected work reduced observed regional work in all 32 paired fits. Retaining the mean as an option saved 0.0540% vs rounding alone. Selection cost remains to be amortized.
