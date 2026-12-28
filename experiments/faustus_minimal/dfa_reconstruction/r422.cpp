@@ -54,6 +54,7 @@ __attribute__((noinline)) void lookup422(Spec t,Policy& out,const Buffer& data){
         assert(k>=1 && k<=80-n);
     }
 }
+#ifndef R423_LIBRARY
 int main(int argc,char** argv){
     assert(argc==4);
     string prefix=argv[2];
@@ -135,3 +136,4 @@ int main(int argc,char** argv){
         }
     }
 }
+#endif
