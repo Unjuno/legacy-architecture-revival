@@ -11,7 +11,7 @@ from scipy.special import expit
 from test_r310 import run,equivalent
 
 
-def check(root,so,cycle=368, matched=False):
+def check(root,so,cycle=368, matched=False, *, replay_arms=None):
     arms = "APHFN" if cycle==368 else "APHFNUV"
     if cycle==379:
         arms = "MCTL"
@@ -33,6 +33,8 @@ def check(root,so,cycle=368, matched=False):
         arms = "ARM"
         with gzip.open("results/r369/tasks.jsonl.gz","rt") as f:
             source = list(map(json.loads,f))
+    if replay_arms is not None:
+        arms = replay_arms
     lib = ct.CDLL(so)
     lib.init367()
     lib.check367.argtypes = [ct.c_void_p]*3
