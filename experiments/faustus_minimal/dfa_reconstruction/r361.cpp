@@ -2,7 +2,7 @@
 
 // Same contract as acquire360, plus count of materialized prediction rows.
 // Final winner is independently selected by select348 in both paths.
-extern "C" int acquire361(const uint8_t* bank,int* order,int (*ask)(int),
+template<int batch> static int acquire_batch(const uint8_t* bank,int* order,int (*ask)(int),
                           const int* factors,const int* prefix,const int* weight,int* count) {
     vector<Byte> votes;
     votes.reserve(1024*512);
@@ -14,7 +14,7 @@ extern "C" int acquire361(const uint8_t* bank,int* order,int (*ask)(int),
         answers[j]=prefix[2*j+1];
         lengths[j]=31-__builtin_clz(unsigned(queries[j]+1));
     }
-    for(int step=0;step<12;step++) {
+    for(int step=0;step<12;step+=batch) {
         int best=INT_MAX-7624,n=0;
         for(;n<1024;n++) {
             const auto* r=bank+12*n;
@@ -55,6 +55,7 @@ extern "C" int acquire361(const uint8_t* bank,int* order,int (*ask)(int),
             const auto* v=votes.data()+slot[i]-1;
             for(int q=0;q<512;q++) yes[q]+=mass*v[q];
         }
+        for(int offset=0;offset<batch;offset++) {
         long long high=-1;
         int idx=-1;
         for(int j=0;j<475;j++) {
@@ -66,10 +67,16 @@ extern "C" int acquire361(const uint8_t* bank,int* order,int (*ask)(int),
         }
         int q=order[idx];
         order[idx]=-1;
-        queries[36+step]=q;
-        lengths[36+step]=31-__builtin_clz(unsigned(q+1));
-        answers[36+step]=ask(q);
+        queries[36+step+offset]=q;
+        lengths[36+step+offset]=31-__builtin_clz(unsigned(q+1));
+        answers[36+step+offset]=ask(q);
+        }
     }
     *count=int(votes.size()/512);
     return 0;
+}
+
+extern "C" int acquire361(const uint8_t* bank,int* order,int (*ask)(int),
+                          const int* factors,const int* prefix,const int* weight,int* count) {
+    return acquire_batch<1>(bank,order,ask,factors,prefix,weight,count);
 }
