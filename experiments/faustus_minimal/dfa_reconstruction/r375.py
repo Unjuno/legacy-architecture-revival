@@ -18,7 +18,7 @@ pointer = ct.POINTER(ct.c_int)
 Batch = ct.CFUNCTYPE(ct.c_int,ct.c_int,pointer,pointer)
 
 
-def run(lib,solver,key,gold,test,w,factors,a,delay,*,banks=None):
+def run(lib,solver,key,gold,test,w,factors,a,delay,*,banks=None,selector=None):
     start = clock()
     rng = random.Random(key)
     trace,waits,sizes = [],[],[]
@@ -52,11 +52,16 @@ def run(lib,solver,key,gold,test,w,factors,a,delay,*,banks=None):
     random.Random(key+610000000).shuffle(order)
     for q in qs:
         order.remove(q)
-    pool = scan(SimpleNamespace(decode323=lib.decode364),trace)
-    x = np.array(trace,np.int32)
-    ids = np.array(order,np.int32)
-    rc = lib.rounds375(a=='M',pool.ctypes.data,ids.ctypes.data,deliver,
-                       factors.ctypes.data,x.ctypes.data,w.ctypes.data)
+    if selector is not None:
+        for _ in range(2):
+            request(selector(trace,order,factors))
+        rc = 0
+    else:
+        pool = scan(SimpleNamespace(decode323=lib.decode364),trace)
+        x = np.array(trace,np.int32)
+        ids = np.array(order,np.int32)
+        rc = lib.rounds375({'M':1,'A':0,'B':2}[a],pool.ctypes.data,ids.ctypes.data,deliver,
+                           factors.ctypes.data,x.ctypes.data,w.ctypes.data)
     if rc or len(trace)!=48:
         raise RuntimeError('batch failed')
     acquired = clock()
@@ -67,7 +72,7 @@ def run(lib,solver,key,gold,test,w,factors,a,delay,*,banks=None):
     built = clock()
     labels = bytes(m.accepts(model[:10],model[10],word) for word in test)
     end = clock()
-    if banks is not None:
+    if banks is not None and selector is None:
         banks.append(pool.tobytes())
     return dict(a=a,delay_us=delay,sizes=sizes,wait_ns=waits,trace=trace,
                 model=model.hex(),cost=cost,labels=labels.hex(),total=end-start,

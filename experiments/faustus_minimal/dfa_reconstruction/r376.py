@@ -10,18 +10,25 @@ from r375 import run, bind, clock, words, m, calibrate, RATES
 from r368 import prepare368, five_targets
 
 
-def main(root,so,worker):
+def main(root,so,worker,cycle=376):
+    arms = {376:"AM",377:"MBNH"}[cycle]
     root.mkdir()
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0,{cpu})
     seen,meta,lib = prepare368(so,cpu,native=True)
-    for n in (368,369,371,372,373,374):
+    for n in [368,369,371,372,373,374,*range(376,cycle)]:
         with gzip.open(f'results/r{n}/tasks.jsonl.gz','rt') as src:
             seen.update(tuple(r['gold'][0]) for r in map(json.loads,src))
     meta['excluded'] = len(seen)
+    meta["catalogue_ns"] = meta["setup"]
     solver = bind(lib,worker,meta)
+    meta["binding_ns"] = meta["setup"]-meta["catalogue_ns"]
     with gzip.open(root/'tasks.jsonl.gz','xt') as dst:
-        for seed in range(37601,37604):
+        for seed in range(cycle*100+1,cycle*100+4):
+            selectors = {}
+            if cycle==377:
+                from r377_policy import policies
+                selectors = policies(seed,meta)
             stream = five_targets(seed,seen)
             for i in range(128):
                 key = seed*10000+i
@@ -29,18 +36,18 @@ def main(root,so,worker):
                 row = dict(key=key,gold=gold)
                 if i%16==0:
                     tick = clock()
-                    flips = np.random.default_rng(key+376000000).random((64,9))<RATES['H']
+                    flips = np.random.default_rng(key+cycle*1000000).random((64,9))<RATES['H']
                     elapsed = clock()-tick
                     w,p,fit = calibrate(flips)
                     row['cal'] = elapsed+fit['base']+fit['convert']
                 row['w'] = w.tolist()
-                test = words(key,976000000)
+                test = words(key,(cycle+600)*1000000)
                 truth = bytes(m.accepts(*gold,x) for x in test)
-                rng = random.Random(key+376)
+                rng = random.Random(key+cycle)
                 banks = []
                 for rep in range(3):
-                    for a in rng.sample('AM',2):
-                        rec = run(lib,solver,key,gold,test,w,p['C'],a,3000,banks=banks)
+                    for a in rng.sample(arms,len(arms)):
+                        rec = run(lib,solver,key,gold,test,w,p['C'],a,3000,banks=banks,selector=selectors.get(a))
                         if not rep:
                             raw = bytes.fromhex(rec['model'])
                             labels = bytes.fromhex(rec['labels'])
