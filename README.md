@@ -1,3 +1,5 @@
+**[R400](results/r400/README.md) · Fresh generalization test** — With auxiliary replies the decoder reached 100% training recovery but 87.24% on fresh graphs at epoch 100. At epoch 40 its train–test gap exceeded marginal-only decoding by 6.84 pp.
+
 **[R399](results/r399/README.md) · Question presence and answer alignment** — Presence alone stayed within 1 pp of marginal-only decoding. Adding signed replies failed to outperform stagewise shuffled replies. All arms retained answer-derived marginals on R395 replay.
 
 **[R398](results/r398/README.md) · Auxiliary input scale** — Matching training block norms recovered 4.17 pp over unscaled joint input but still trailed marginal-only decoding by 2.17 pp. All six R397 control fits reproduced exactly.
