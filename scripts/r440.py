@@ -19,7 +19,7 @@ def inputs(seed):
     return x,(rng.random(rates.shape)<rates/100).astype('u1')
 
 
-def collect(root,worker):
+def collect(root,worker,source=inputs,seeds=SEEDS):
     root.mkdir()
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0,{cpu})
@@ -30,8 +30,8 @@ def collect(root,worker):
                 gcc=subprocess.getoutput('g++ -dumpfullversion'))
     (root/'meta.json').write_text(json.dumps(meta,indent=2)+'\n')
     with (root/'runs.jsonl').open('x') as log:
-        for seed in SEEDS:
-            x,tape = inputs(seed)
+        for seed in seeds:
+            x,tape = source(seed)
             proc = subprocess.run([worker,str(seed),f'results/r419/80-{seed-2090}.txt'],
                                   input=x.tobytes()+tape.tobytes(),capture_output=True,check=True)
             src = io.BytesIO(proc.stdout)
@@ -50,7 +50,7 @@ def collect(root,worker):
             np.savez_compressed(root/f'{seed}.npz',**data)
 
 
-def report(root):
+def report(root,source=inputs):
     runs = list(map(json.loads,(root/'runs.jsonl').read_text().splitlines()))
     assert len(runs)==240
     train = json.loads(Path('results/r419/meta.json').read_text())['fits']
@@ -59,7 +59,7 @@ def report(root):
         fit = seed-2090
         h = next(z for z in train if z['n']==80 and z['seed']==fit)
         training = sum(h[k] for k in ('teacher_ns','fit_ns','pack_ns'))
-        x,tape = inputs(seed)
+        x,tape = source(seed)
         with np.load(root/f'{seed}.npz') as f:
             assert np.array_equal(x,f['grid']) and np.array_equal(tape,np.unpackbits(f['tape'],axis=1))
             opt = f['opt']
