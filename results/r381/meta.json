@@ -1,0 +1,140 @@
+{
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "affinity": 0,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "compiler": "14.2.0",
+  "revision": "22c609f0dc19bdf594d24c737071981b6b79898e",
+  "excluded": 88205,
+  "fits": {},
+  "sklearn": "1.8.0",
+  "load": [],
+  "runs": [
+    {
+      "seed": 38101,
+      "arm": "Q",
+      "graphs": 40168,
+      "catalogue_bytes": 6070652,
+      "setup_ns": 18839735,
+      "input_ns": 1339698,
+      "wall_ns": 2463228425,
+      "peak_kib": 8792
+    },
+    {
+      "seed": 38101,
+      "arm": "H",
+      "graphs": 80337,
+      "catalogue_bytes": 12139276,
+      "setup_ns": 38820577,
+      "input_ns": 1221994,
+      "wall_ns": 2423340241,
+      "peak_kib": 14412
+    },
+    {
+      "seed": 38101,
+      "arm": "F",
+      "graphs": 160675,
+      "catalogue_bytes": 24276524,
+      "setup_ns": 77336637,
+      "input_ns": 784606,
+      "wall_ns": 2654086504,
+      "peak_kib": 26272
+    },
+    {
+      "seed": 38101,
+      "arm": "S",
+      "graphs": 10042,
+      "catalogue_bytes": 1545116,
+      "setup_ns": 4839135,
+      "input_ns": 328092,
+      "wall_ns": 1992271922,
+      "peak_kib": 4004
+    },
+    {
+      "seed": 38102,
+      "arm": "H",
+      "graphs": 80337,
+      "catalogue_bytes": 12139276,
+      "setup_ns": 42533238,
+      "input_ns": 491546,
+      "wall_ns": 2194631678,
+      "peak_kib": 14764
+    },
+    {
+      "seed": 38102,
+      "arm": "Q",
+      "graphs": 40168,
+      "catalogue_bytes": 6070652,
+      "setup_ns": 16355480,
+      "input_ns": 601224,
+      "wall_ns": 2169237351,
+      "peak_kib": 8768
+    },
+    {
+      "seed": 38102,
+      "arm": "S",
+      "graphs": 10042,
+      "catalogue_bytes": 1545116,
+      "setup_ns": 4806055,
+      "input_ns": 417848,
+      "wall_ns": 1857033315,
+      "peak_kib": 4064
+    },
+    {
+      "seed": 38102,
+      "arm": "F",
+      "graphs": 160675,
+      "catalogue_bytes": 24276524,
+      "setup_ns": 143816108,
+      "input_ns": 747206,
+      "wall_ns": 2602506891,
+      "peak_kib": 26696
+    },
+    {
+      "seed": 38103,
+      "arm": "Q",
+      "graphs": 40168,
+      "catalogue_bytes": 6070652,
+      "setup_ns": 26109093,
+      "input_ns": 602399,
+      "wall_ns": 2212015199,
+      "peak_kib": 8448
+    },
+    {
+      "seed": 38103,
+      "arm": "H",
+      "graphs": 80337,
+      "catalogue_bytes": 12139276,
+      "setup_ns": 34547836,
+      "input_ns": 642421,
+      "wall_ns": 2441842057,
+      "peak_kib": 14856
+    },
+    {
+      "seed": 38103,
+      "arm": "S",
+      "graphs": 10042,
+      "catalogue_bytes": 1545116,
+      "setup_ns": 5971910,
+      "input_ns": 568874,
+      "wall_ns": 1961886127,
+      "peak_kib": 3924
+    },
+    {
+      "seed": 38103,
+      "arm": "F",
+      "graphs": 160675,
+      "catalogue_bytes": 24276524,
+      "setup_ns": 126623734,
+      "input_ns": 738428,
+      "wall_ns": 2623722470,
+      "peak_kib": 26648
+    }
+  ],
+  "controller_setup_ns": 76586279,
+  "permutation_ns": [
+    3418739,
+    5237257,
+    6455394
+  ]
+}

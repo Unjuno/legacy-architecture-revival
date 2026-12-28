@@ -1,3 +1,5 @@
+**[R381](results/r381/README.md) · Catalogue size** — Halving the graph catalogue saved 44–45% of native worker peak RAM but reduced exact recoveries from 352 to 325 of 384. Neither quality margin was established.
+
 **[R380](results/r380/README.md) · Target exclusion diagnostic** — Removing every target-graph row from question selection retained 310/384 exact recoveries versus 316 unchanged and 242 with training retrieval. The final solver remained unrestricted. Reuses R379.
 
 **[R379](results/r379/README.md) · Fixed-width retrieval** — At 64 candidates, catalogue retrieval recovered 316/384 languages versus 242 from training examples. Neural tie ranking reached 326, below the weighted classical reference at 355 and 33.12% slower on reuse.

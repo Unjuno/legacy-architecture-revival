@@ -1,0 +1,59 @@
+{
+  "F": {
+    "retained": {
+      "tasks": 384,
+      "full": 352,
+      "subset": 352,
+      "gains": 0,
+      "losses": 0
+    }
+  },
+  "H": {
+    "omitted": {
+      "tasks": 207,
+      "full": 188,
+      "subset": 164,
+      "gains": 2,
+      "losses": 26
+    },
+    "retained": {
+      "tasks": 177,
+      "full": 164,
+      "subset": 161,
+      "gains": 6,
+      "losses": 9
+    }
+  },
+  "Q": {
+    "omitted": {
+      "tasks": 302,
+      "full": 273,
+      "subset": 227,
+      "gains": 4,
+      "losses": 50
+    },
+    "retained": {
+      "tasks": 82,
+      "full": 79,
+      "subset": 72,
+      "gains": 2,
+      "losses": 9
+    }
+  },
+  "S": {
+    "omitted": {
+      "tasks": 356,
+      "full": 326,
+      "subset": 259,
+      "gains": 5,
+      "losses": 72
+    },
+    "retained": {
+      "tasks": 28,
+      "full": 26,
+      "subset": 22,
+      "gains": 1,
+      "losses": 5
+    }
+  }
+}
