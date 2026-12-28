@@ -1,3 +1,5 @@
+**[R419](results/r419/README.md) · Compact schedule generation** — At 80 probes a multi-output tree built 158-byte schedules 32.98× faster than native DP, with 0.106% mean operating excess on new in-distribution specifications. Projected payback requires 7665–9178 uncached builds.
+
 **[R418](results/r418/README.md) · Native reversal** — On 384 fresh specifications, direct generation retained 0.33% operating excess but lost to exact C++ construction (D/R 0.72×, repeat 0.71×). Warm exact cache hits were faster still.
 
 **[R417](results/r417/README.md) · Cost-supervised direct generation** — On R416 replay, construction was 3.15× faster than Python DP at 0.34% mean operating excess. Projected training payback exceeds the 35,700 distinct unequal-rate specifications. Native and cached comparisons remain open.

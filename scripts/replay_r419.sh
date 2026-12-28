@@ -9,3 +9,5 @@ trap 'rm -f "$p/worker"; rmdir "$p"' EXIT
 g++ -std=c++17 -mavx2 -O3 -Wall -Wextra "$d/r419.cpp" -o "$p/worker"
 python "$d/r419.py" "$out" "$p/worker"
 python scripts/check_r419.py "$out"
+python scripts/r419_analysis.py "$out"
+python scripts/test_r419.py "$out"
