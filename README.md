@@ -1,3 +1,5 @@
+**[R470](results/r470/README.md) · Reference agenda** — Signed order induction recovered the complete comparator in 22/24 fits. A 27-byte table was slower than explicit tuple ordering. Synthetic supplied features only.
+
 **[R469](results/r469/README.md) · Independent replication** — CART saved 40 ms with 4096-row planning but lost 19 ms with 1024-row planning on identical fresh requests. Robust H09 advantage failed.
 
 **[R468](results/r468/README.md) · Matched caching** — On identical recurring inputs, CART saved 46 ms with full calls and lost 48 ms with cached widths. Splitting uncached calls alone made the comparison inconclusive.
