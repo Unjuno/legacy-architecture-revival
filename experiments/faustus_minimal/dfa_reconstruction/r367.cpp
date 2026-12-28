@@ -64,6 +64,7 @@ struct Search {
         }
     }
 };
+#ifndef R367_LIBRARY
 int main() {
     for(int i=0;i<128;i++) {
         Search s;
@@ -87,3 +88,5 @@ int main() {
     }
     return 1;
 }
+
+#endif
