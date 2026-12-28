@@ -1,3 +1,5 @@
+**[R429](results/r429/README.md) · Reuse reversal** — Exact caching won at zero turnover and hybrid generation won at 30% turnover under assumed observation costs. Pure generation was fastest on CPU alone. Differences in modeled total cost stayed below 0.07%.
+
 **[R428](results/r428/README.md) · Full exact controls** — At 80 µs per observation equivalent the persistent hybrid saved 15.71–21.47% of avoidable cost but only 0.027–0.039% of modeled total cost. Pure generation missed the 5% avoidable target.
 
 **[R427](results/r427/README.md) · Eight-session payback** — Precomputing the routed prefix saved 22–24% over resetting the lazy cache each session. Persisting lazy results removed the reliable advantage.

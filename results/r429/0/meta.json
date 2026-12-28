@@ -1,0 +1,26 @@
+{
+  "cpu": "model name\t: INTEL(R) XEON(R) PLATINUM 8573C",
+  "affinity": 0,
+  "revision": "352546059785638385edb86e052d7cde28e9dc77",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "gcc": "14.2.0",
+  "fits": [
+    {
+      "seed": 42901,
+      "fit": 41911,
+      "convert_write_ns": 4089758
+    },
+    {
+      "seed": 42902,
+      "fit": 41912,
+      "convert_write_ns": 4662188
+    },
+    {
+      "seed": 42903,
+      "fit": 41913,
+      "convert_write_ns": 4497625
+    }
+  ],
+  "clock": "cpu MHz\t\t: 2300.000"
+}
