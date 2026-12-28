@@ -11,7 +11,7 @@ from r368 import prepare368, five_targets
 
 
 def main(root,so,worker,cycle=376):
-    arms = {376:"AM",377:"MBNH",378:"MNJST"}[cycle]
+    arms = {376:"AM",377:"MBNH",378:"MNJST",379:"MCTL"}[cycle]
     root.mkdir()
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0,{cpu})
@@ -29,6 +29,9 @@ def main(root,so,worker,cycle=376):
             if cycle==377:
                 from r377_policy import policies
                 selectors = policies(seed,meta)
+            if cycle==379:
+                from r379_policy import policies
+                selectors = policies(seed,meta,lib)
             if cycle==378:
                 from r378_policy import policies
                 selectors = policies(seed,meta)
