@@ -7,4 +7,8 @@ d=experiments/faustus_minimal/dfa_reconstruction
 p=$(mktemp -d)
 trap 'for f in "$p"/*; do if test -f "$f"; then unlink "$f"; fi; done; rmdir "$p"' EXIT
 g++ -std=c++17 -O3 -mavx2 -mpopcnt -DR382_PACKED -DR383 "$d/r381.cpp" -o "$p/worker"
+g++ -std=c++17 -I"$d" scripts/test_r383.cpp -o "$p/check"
+"$p/check"
 python "$d/r383.py" "$out" "$p"
+python scripts/test_r383.py "$out" > "$out/audit.json"
+python scripts/r383_analysis.py "$out" > "$out/summary.json"

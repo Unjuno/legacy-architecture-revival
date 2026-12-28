@@ -1,3 +1,5 @@
+**[R383](results/r383/README.md) · Verified search bounds** — Reusing retrieved candidates reduced native time from 7.217 to 2.435 s across 384 synthetic tasks with identical outputs. Both arms use classical search.
+
 **[R382](results/r382/README.md) · Lossless endpoint packing** — Retaining all 160,675 graphs while packing two endpoint IDs per byte saved 39.4–40.1% of native worker peak RAM. All 4,608 replays matched R381 full results. Native time ratio was 0.964.
 
 **[R381](results/r381/README.md) · Catalogue size** — Halving the graph catalogue saved 44–45% of native worker peak RAM but reduced exact recoveries from 352 to 325 of 384. Neither quality margin was established.
