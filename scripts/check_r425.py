@@ -14,10 +14,10 @@ def read(path):
     return json.loads(Path(path).read_text())
 
 
-def report(root):
+def report(root,compact=False):
     runs = list(map(json.loads,(root/'runs.jsonl').read_text().splitlines()))
     meta = read(root/'meta.json')['fits']
-    assert len(runs)==60 and len(meta)==3
+    assert len(runs)==(90 if compact else 60) and len(meta)==3
     seen = set(list(split())[:2048])
     grid = [(s,l,p) for s in range(1,36) for l in range(1,36)
             if s!=l for p in range(1,31)]
@@ -38,6 +38,10 @@ def report(root):
             prefix = np.pad(x.cumsum(axis=1,dtype=int),((0,0),(1,0)))
             rate = np.array([grid[j][0] for j in ids])
             route = dict(L=rate>0,T=rate<0,H=rate<=3,M=(17<=rate)&(rate<=19))
+            if compact:
+                route.update(C=route["H"],O=route["H"])
+                with np.load(f"results/r425/{seed}.npz") as old:
+                    assert all(np.array_equal(old[k],f[k]) for k in old.files)
             for a in 'LT':
                 t = f[a]
                 for j,s in enumerate(ids):
@@ -47,7 +51,7 @@ def report(root):
                         n += int(policies[s,int(a=='T'),idx])
                         rounds += 1
                     assert tuple(t[j])==(n,rounds,prefix[j,80]>=2)
-            for a in 'HM':
+            for a in ("HMCO" if compact else "HM"):
                 assert np.array_equal(f[a],np.where(route[a][:,None],f['L'],f['T']))
         with np.load(f'results/r420/{fit}-values.npz') as f:
             d,t = f['costs'][ids].T

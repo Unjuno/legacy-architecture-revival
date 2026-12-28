@@ -4,6 +4,7 @@
 bool exact425(char a,Spec t){
     return a=='L' || (a=='H' && t[0]<=3) || (a=='M' && t[0]>=17 && t[0]<=19);
 }
+#ifndef R426_LIBRARY
 int main(int argc,char** argv){
     assert(argc==4);
     string base=argv[2];
@@ -48,3 +49,4 @@ int main(int argc,char** argv){
         }
     }
 }
+#endif
