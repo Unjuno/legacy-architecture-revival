@@ -39,6 +39,8 @@ def choose(t,mass,trace,arm,rng):
         err = np.where(unused<127,.01,.09)[:,None]
         score = sum((mass*np.where(pred==y,1-err,err)).max(1) for y in (0,1))
         score = np.round(score/mass.sum(),12)
+    if arm=='G' and score.max()-mass[0]/mass.sum()<.05:
+        return -1
     return int(unused[score.argmax()])
 
 
@@ -50,7 +52,9 @@ def trial(bank,trace,w,arm,seed,key,gold):
     prepared = clock()
     q,y,i = -1,-1,0
     if len(t)>1:
-        q = choose(t,mass,trace,arm,rng)
+        if arm!='G' or (.99*mass[1:].max()-.01*mass[0])/mass.sum()>=.05:
+            q = choose(t,mass,trace,arm,rng)
+    if q>=0:
         y = answer(gold,q,u)
         err = .01 if q<127 else .09
         i = int((mass*np.array([1-err if predict(a,q)==y else err for a in t])).argmax())
