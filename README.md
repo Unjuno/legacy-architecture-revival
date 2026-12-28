@@ -1,3 +1,5 @@
+**[R468](results/r468/README.md) · Matched caching** — On identical recurring inputs, CART saved 46 ms with full calls and lost 48 ms with cached widths. Splitting uncached calls alone made the comparison inconclusive.
+
 **[R467](results/r467/README.md) · Fresh inputs and cached widths** — Direct CART saved 55 ms (about 0.13%) over optimized enumeration at 16 fresh blocks but lost 51 ms with recurring slots. Four blocks failed both gates against the optimized control.
 
 **[R466](results/r466/README.md) · Flexible probe order** — Classical reordering cut modeled cost by 31.0–55.5%. Direct width prediction failed the single-use speed gate. Projected reuse favored it only on uniform inputs.
