@@ -1,0 +1,56 @@
+[
+  {
+    "seed": 44401,
+    "concurrent_shortfalls": 0,
+    "post_release_drops": 6,
+    "P": [
+      2096,
+      2096,
+      2096
+    ],
+    "T": [
+      2148,
+      2152,
+      2152
+    ],
+    "lower": true,
+    "1": 8,
+    "4": 10
+  },
+  {
+    "seed": 44402,
+    "concurrent_shortfalls": 0,
+    "post_release_drops": 6,
+    "P": [
+      2096,
+      2092,
+      2096
+    ],
+    "T": [
+      2152,
+      2148,
+      2152
+    ],
+    "lower": true,
+    "1": 8,
+    "4": 10
+  },
+  {
+    "seed": 44403,
+    "concurrent_shortfalls": 0,
+    "post_release_drops": 6,
+    "P": [
+      2096,
+      2096,
+      2096
+    ],
+    "T": [
+      2152,
+      2152,
+      2152
+    ],
+    "lower": true,
+    "1": 8,
+    "4": 10
+  }
+]
