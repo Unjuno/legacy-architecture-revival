@@ -1,3 +1,5 @@
+**[R461](results/r461/README.md) · Matched lifetimes** — At an assumed 40 µs per equivalent, 160,000 requests was the first tested lifetime with positive mean savings on both metrics. At 80,000 savings remained uncertain. R460 inputs reused.
+
 **[R460](results/r460/README.md) · Longer reuse** — With 320,000 requests per build, fused leaf selection saved 20.54 ms on average at an assumed 40 µs per observed probe equivalent. Measured processing alone increased by 4.85 ms.
 
 **[R459](results/r459/README.md) · Fused selector** — Offline selection fell from 25.52 to 6.21 ms. Work decreased on fresh streams, but full savings at 80,000 requests remain uncertain under the 40 µs assumption.
