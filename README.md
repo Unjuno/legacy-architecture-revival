@@ -1,3 +1,5 @@
+**[R414](results/r414/README.md) · Reference checks** — Ten checks per 128 tasks saved 27.93% of extra requests at 30% noise but increased them by 54.84% at nominal noise. The benefit depends on checks tracking the task channel.
+
 **[R413](results/r413/README.md) · Unknown last-reply noise** — Historical calibration saved 67% of extra requests while retaining accuracy against the ungated policy across four simulated shifts. At 30% error, stopping after 48 replies recovered more languages. Earlier observations stayed fixed.
 
 **[R412](results/r412/README.md) · Fresh selective-query test** — Extra replies fell from 160 to 52 with 358.92 vs 357.93 expected exact recoveries on 384 new tasks. Both registered criteria passed. Unlike R411, no skipped query could rescue a failure on this panel.
