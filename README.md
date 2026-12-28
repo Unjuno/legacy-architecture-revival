@@ -1,3 +1,5 @@
+**[R436](results/r436/README.md) · Empty cache payback** — No broad keys repeated at 16 requests. Indexed storage saved at least 20% of construction time vs exact DP at 8192 and 20000 in both runs. Dense storage missed that margin in one repeat block.
+
 **[R435](results/r435/README.md) · Continuous cache reuse** — Half-step keys cut broad schedule construction time by 46.73–51.78% using 1.82 MB of cache. No sampled operating excess exceeded 1%. Modeled total savings stayed below 0.4%.
 
 **[R434](results/r434/README.md) · Continuous inputs** — Three late-rate bins had zero observed 1% violations in 75,000 draws. Every projected key remained unique, so construction missed the 20% savings target.
