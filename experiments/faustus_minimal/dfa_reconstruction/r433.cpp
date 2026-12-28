@@ -28,6 +28,7 @@ double oracle(Rates t) {
     return v[0][0];
 }
 
+#ifndef R434_LIBRARY
 int main(){
     for(int s=2;s<=70;s++) for(int l=2;l<=70;l++) if(s!=l)
         for(int p=2;p<=60;p++){
@@ -40,3 +41,4 @@ int main(){
         }
     assert(cout);
 }
+#endif
