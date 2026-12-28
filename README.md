@@ -1,3 +1,5 @@
+**[R396](results/r396/README.md) · Learned selection and direct tables** — A retrieval-conditioned MLP recovered 351/384 languages on average vs 355 for minimum loss and 358 for R395. None of its 20 out-of-bank outputs was correct. Learned selection and construction savings failed their targets.
+
 **[R395](results/r395/README.md) · Integrated classical control** — On 384 fresh tasks the combined path was 1.97x as fast as always-search. All canonical outputs matched and peak RAM passed. The 2x criterion remains uncertain.
 
 **[R394](results/r394/README.md) · Fixed panel retrieval** — Direct access had the lowest observed native time on R392 replay. Grouped accumulation saved 12.0% of retrieval and 6.2% overall, with both thresholds uncertain. All outputs matched.
