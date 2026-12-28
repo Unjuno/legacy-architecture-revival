@@ -1,3 +1,5 @@
+**[R449](results/r449/README.md) · Low-rate specialist** — A 256-example regional CART plus compressed grid used 308–309 kB, below standalone CART. Modeled costs fell on reused requests at 40 µs per equivalent. Standalone CART still served faster.
+
 **[R448](results/r448/README.md) · Hybrid confirmation** — At an assumed 40 µs per equivalent, expected savings passed conditional tests on fresh streams. Realized savings vs CART remained uncertain. CART alone served faster and used less model storage.
 
 **[R447](results/r447/README.md) · Low-rate bypass** — Routing 5.9% of requests to CART removed 91–99% of the service gap but increased modeled cost at 80 µs per probe equivalent. A narrower price range favored combining the two assets in exploratory analysis.
