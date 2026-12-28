@@ -23,6 +23,10 @@ struct Search {
         for(int i=0;i<5;i++) for(int j=0;j<i;j++) if(label[i]==label[j]) return false;
         return true;
     }
+#ifdef R391
+    struct Pending { int stamp,weight[2]; };
+    Pending* pending=nullptr;
+#endif
     void visit(int pos,int seen) {
         ++visited;
         int count[2][5]={},bound=0;
@@ -33,7 +37,23 @@ struct Search {
                 if(k>=pos) break;
                 h=t[k];
             }
-            if(b>=0) continue;
+            if(b>=0) {
+#ifdef R391
+                if(pending) {
+                    // Include the leading sentinel to distinguish suffix lengths.
+                    int start=1<<(b+1);
+                    Pending& g=pending[h*512+start+(q[j]&(start-1))];
+                    if(g.stamp!=visited) g={visited,{0,0}};
+                    int& own=g.weight[y[j]];
+                    int opposing=g.weight[1-y[j]];
+                    bound-=min(own,opposing);
+                    own+=w[j];
+                    bound+=min(own,opposing);
+                    if(bound>=best) return;
+                }
+#endif
+                continue;
+            }
             int& a=count[y[j]][h];
             int other=count[1-y[j]][h];
             bound-=min(a,other);

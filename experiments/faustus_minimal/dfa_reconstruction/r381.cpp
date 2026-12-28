@@ -143,11 +143,18 @@ int main() {
 #ifdef R389
 #ifdef R390
         int bound=-1;
+#ifdef R391
+        if(mode!='S') {
+#else
         if(mode!='B') {
+#endif
             int d=bank[12*1023];
             assert(d<=36);
             bound=d*(*min_element(w,w+9));
-            if(mode=='H') {
+#ifndef R391
+            if(mode=='H')
+#endif
+            {
                 int weights[36];
                 copy_n(s.w,36,weights);
                 sort(weights,weights+36);
@@ -173,6 +180,14 @@ int main() {
             }
             copy_n(chosen,11,s.winner.begin());
             s.best=upper;
+        } else
+#endif
+#ifdef R391
+        if(mode=='H') {
+            Search::Pending scratch[5*512]={};
+            s.pending=scratch;
+            s.visit(0,1);
+            s.pending=nullptr;
         } else
 #endif
         s.visit(0,1);
