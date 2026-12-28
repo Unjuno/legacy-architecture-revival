@@ -53,7 +53,11 @@ static int answer381(int n,const int* ids,int* out) {
 #ifdef R383
 #include "incumbent383.hpp"
 int main(int argc,char** argv) {
+#ifdef R387
+    assert(argc==2 || argc==3);
+#else
     assert(argc==2);
+#endif
     char mode=argv[1][0];
 #ifdef R384
     assert(mode=='S' || mode=='H' || mode=='B');
@@ -68,6 +72,10 @@ int main() {
     int panel[24];
     read381(panel);
     auto tick=Clock381::now();
+#ifdef R387
+    Head387 head;
+    if(mode=='H') { assert(argc==3); head.load(argv[2]); }
+#endif
     int64_t bytes=build381(panel);
     write381(bytes);
     write381(elapsed(tick));
@@ -82,7 +90,13 @@ int main() {
         assert(decode364(36,trace381,bank,stats)==1024);
         auto retrieval=elapsed(tick);
 #ifdef R384
-#if defined(R386)
+#if defined(R387)
+        if(mode!='B') {
+            int predictions[511],count387;
+            if(mode=='H') head.predict(trace381,predictions);
+            assert((acquire_batch<6,false,true,false,true,1024,1024,64,true>(bank,order,nullptr,factor,trace381,w,&count387,answer381,mode=='H'?predictions:nullptr)==0));
+        } else
+#elif defined(R386)
         int count386;
         if(mode=='H') {
             assert((acquire_batch<6,false,true,false,true,1024,1024,128>(bank,order,nullptr,factor,trace381,w,&count386,answer381)==0));

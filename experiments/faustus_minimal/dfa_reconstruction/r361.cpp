@@ -1,10 +1,13 @@
 #include "r360.cpp"
 #include "pair_coverage.hpp"
+#ifdef R387
+#include "r387.hpp"
+#endif
 
 // Same contract as acquire360, plus count of materialized prediction rows.
 // Final winner is independently selected by select348 in both paths.
-template<int batch, bool diverse=false, bool cover=false, bool reset=false, bool bulk=false, int limit=1024, int later=limit, int top=0> static int acquire_batch(const uint8_t* bank,int* order,int (*ask)(int),
-                          const int* factors,const int* prefix,const int* weight,int* count, int (*deliver)(int,const int*,int*)=nullptr) {
+template<int batch, bool diverse=false, bool cover=false, bool reset=false, bool bulk=false, int limit=1024, int later=limit, int top=0, bool early=false> static int acquire_batch(const uint8_t* bank,int* order,int (*ask)(int),
+                          const int* factors,const int* prefix,const int* weight,int* count, int (*deliver)(int,const int*,int*)=nullptr, const int* predictions=nullptr) {
     vector<Byte> votes;
     static_assert(later>0 && later<=limit && limit>0 && limit<=1024);
     votes.reserve(limit*512);
@@ -38,14 +41,28 @@ template<int batch, bool diverse=false, bool cover=false, bool reset=false, bool
             if(c<best) best=c;
         }
         // Only completed rows within the vote window have nonzero mass.
+        bool excluded387[early ? limit : 1]={};
         pair<int,int> cutoff{INT_MAX,INT_MAX};
         if constexpr(top>0) {
             static_assert(top<=limit && later==limit);
-            if(step && n>top) {
+            if((early ? !step : step) && n>top) {
                 pair<int,int> ranking[limit];
                 for(int i=0;i<n;i++) ranking[i]={costs[i],i};
                 nth_element(ranking,ranking+top-1,ranking+n);
                 cutoff=ranking[top-1];
+#ifdef R387
+                if constexpr(early) if(predictions && cutoff.first<=best+7624) {
+                    int below=0,ties=0;
+                    for(int i=0;i<n;i++) {
+                        below+=costs[i]<cutoff.first;
+                        if(costs[i]==cutoff.first)
+                            ranking[ties++]={disagreement387(bank+12*i,predictions),i};
+                    }
+                    sort(ranking,ranking+ties);
+                    for(int j=top-below;j<ties;j++) excluded387[ranking[j].second]=true;
+                    cutoff.second=INT_MAX;
+                }
+#endif
             }
         }
         PairCoverage pairs;
@@ -54,6 +71,7 @@ template<int batch, bool diverse=false, bool cover=false, bool reset=false, bool
         int yes[512]={},total=0;
         for(int i=0;i<n;i++) {
             int gap=costs[i]-best;
+            if constexpr(early) if(excluded387[i]) continue;
             if(gap>7624) continue;
             if constexpr(top>0) if(make_pair(costs[i],i)>cutoff) continue;
             if(!slot[i]) {

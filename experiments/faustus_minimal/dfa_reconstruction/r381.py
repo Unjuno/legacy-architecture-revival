@@ -45,13 +45,13 @@ def inputs(seed,seen):
     return rows,buf.getvalue()
 
 
-def worker(exe,seed,a,perm,rows,buf,*,mode=None):
+def worker(exe,seed,a,perm,rows,buf,*,mode=None,model=None):
     tick = clock()
     mask = np.zeros(len(perm),np.uint8)
     mask[perm[:len(perm)//SIZES[a]]] = 1
     data = np.asarray(panel,np.int32).tobytes()+mask.tobytes()+buf
     start = clock()
-    f = io.BytesIO(subprocess.check_output([exe,mode] if mode else [exe],input=data,timeout=300))
+    f = io.BytesIO(subprocess.check_output([exe,mode,model] if model else [exe,mode] if mode else [exe],input=data,timeout=300))
     wall = clock()-start
     size,setup = struct.unpack('=qq',f.read(16))
     for r in rows:
