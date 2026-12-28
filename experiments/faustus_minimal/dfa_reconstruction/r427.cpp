@@ -21,32 +21,40 @@ int main(int argc,char** argv){
     cout<<elapsed(start)<<"\n";
     mt19937 rng(stoi(argv[3]));
     for(int rep=0;rep<5;rep++){
+#ifdef R428
+        string jobs="CEPTLF";
+#else
         string jobs="CEPT";
+#endif
         shuffle(jobs.begin(),jobs.end(),rng);
         for(char a:jobs){
+            bool exact=a=='L'||a=='F';
+            bool eager=a=='E'||a=='F';
+            bool persist=a=='P'||a=='L';
+            int rows=exact?count420:small426;
             long long create=0;
-            if(a=='E'){
+            if(eager){
                 start=Clock::now();
-                vector<Policy> all(small426);
-                for(int j=0;j<small426;j++) build(80,grid[j],all[j],{});
-                save(base+"E",all);
+                vector<Policy> all(rows);
+                for(int j=0;j<rows;j++) build(80,grid[j],all[j],{});
+                save(base+a,all);
                 create=elapsed(start);
-                for(int j=0;j<small426;j++) assert(all[j]==ref[2*j]);
+                for(int j=0;j<rows;j++) assert(all[j]==ref[2*j]);
             }
             for(int s=0;s<8;s++){
                 start=Clock::now();
                 vector<Node> tree;
                 vector<Policy> cache;
-                restore(base+"tree",tree,model.size());
-                if(a=='E'||(a=='P'&&s)) restore(base+a,cache,small426);
-                else if(a!='T') cache.resize(small426);
+                if(!exact) restore(base+"tree",tree,model.size());
+                if(eager||(persist&&s)) restore(base+a,cache,rows);
+                else if(a!='T') cache.resize(rows);
                 auto setup=elapsed(start);
                 start=Clock::now();
                 int misses=0;
                 for(int j=0;j<N;j++){
                     int i=s*N+j;
                     auto t=grid[ids[i]];
-                    if(a!='T' && exact425('H',t)){
+                    if(exact || (a!='T' && exact425('H',t))){
                         misses+=!cache[address(t)][0];
                         lookup(t,out[j],cache);
                     }else build(80,t,out[j],tree);
@@ -54,14 +62,14 @@ int main(int argc,char** argv){
                 }
                 auto online=elapsed(start);
                 long long write=0;
-                if(a=='P' && (misses||!s)){
+                if(persist && (misses||!s)){
                     start=Clock::now();
-                    save(base+"P",cache);
+                    save(base+a,cache);
                     write=elapsed(start);
                 }
                 for(int j=0;j<N;j++){
                     int id=ids[s*N+j];
-                    assert(out[j]==ref[2*id+(a=='T'||id>=small426)]);
+                    assert(out[j]==ref[2*id+(!exact && (a=='T'||id>=small426))]);
                 }
                 // Archive every arm on pass zero, then compare within arm.
                 string own=base+a+"trace"+to_string(s);

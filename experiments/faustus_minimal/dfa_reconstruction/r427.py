@@ -8,7 +8,7 @@ import sys
 import numpy as np
 
 
-def main(root,tmp):
+def main(root,tmp,arms='CEPT'):
     root.mkdir()
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0,{cpu})
@@ -40,13 +40,14 @@ def main(root,tmp):
                 rep,a,*vals = line.split()
                 print(json.dumps([seed,int(rep),a,*map(int,vals)]),file=dst)
             traces = {}
-            for a in 'CEPT':
+            for a in arms:
                 trace = np.array([np.fromfile(tmp/f'cache{a}trace{s}',dtype='u1').reshape(20000,3)
                                   for s in range(8)])
-                assert np.array_equal(traces.setdefault('T' if a=='T' else 'H',trace),trace)
+                key = 'X' if a in 'LF' else 'T' if a=='T' else 'H'
+                assert np.array_equal(traces.setdefault(key,trace),trace)
             np.savez_compressed(root/f'{seed}.npz',ids=ids,x=np.packbits(x,axis=1),**traces)
     (root/'meta.json').write_text(json.dumps(meta,indent=2)+'\n')
 
 
 if __name__=='__main__':
-    main(Path(sys.argv[1]),Path(sys.argv[2]))
+    main(Path(sys.argv[1]),Path(sys.argv[2]),*sys.argv[3:])

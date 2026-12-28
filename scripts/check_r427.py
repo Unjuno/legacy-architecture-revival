@@ -7,10 +7,11 @@ import gzip
 import numpy as np
 
 
-def report(root):
+def report(root,extended=False):
+    arms = 'CEPTLF' if extended else 'CEPT'
     runs = list(map(json.loads,(root/'runs.jsonl').read_text().splitlines()))
     meta = read(root/'meta.json')['fits']
-    assert len(runs)==480 and len(meta)==3
+    assert len(runs)==120*len(arms) and len(meta)==3
     train = set(list(split())[:2048])
     grid = [(s,l,p) for s in range(1,36) for l in range(1,36)
             if s!=l for p in range(1,31)]
@@ -24,6 +25,10 @@ def report(root):
             ids = f['ids']
             x = np.unpackbits(f['x'],axis=1)
             assert ids.shape==(8,20000) and x.shape==(160000,80)
+            if extended:
+                with np.load(f'results/r427/{seed}.npz') as old:
+                    assert all(np.array_equal(old[k],f[k]) for k in old.files)
+            visited,unseen = set(),[]
             seen = set()
             cold,fresh = [],[]
             for stream in ids:
@@ -34,12 +39,14 @@ def report(root):
                 cold.append(len(routed))
                 fresh.append(len(routed-seen))
                 seen.update(routed)
+                unseen.append(len(set(unique)-visited))
+                visited.update(unique)
             prefix = np.pad(x.cumsum(axis=1,dtype=int),((0,0),(1,0)))
             ix = np.arange(len(x))
-            for a in 'HT':
+            for a in ('HTX' if extended else 'HT'):
                 n = np.zeros(len(x),int)
                 rounds = n.copy()
-                col = np.where((ids.ravel()<3060)&(a=='H'),0,1)
+                col = np.where((a=='X')|((ids.ravel()<3060)&(a=='H')),0,1)
                 for _ in range(80):
                     e = prefix[ix,n]
                     j = ix[(e<2)&(n-e<79)]
@@ -54,20 +61,32 @@ def report(root):
         h = next(z for z in read('results/r419/meta.json')['fits'] if z['seed']==fit and z['n']==80)
         creation = m['convert_write_ns']+sum(h[k] for k in ('teacher_ns','fit_ns','pack_ns'))
         full,priced = {},{}
-        for a in 'CEPT':
+        for a in arms:
             trajectories = []
             for rep in range(5):
                 samples = sorted(r[3:] for r in runs if r[:3]==[seed,rep,a])
                 assert [r[0] for r in samples]==list(range(8))
                 for s,build,setup,online,write,miss in samples:
-                    assert miss==({'P':fresh,'C':cold}.get(a,[0]*8)[s])
-                    assert (write>0)==(a=='P' and (miss>0 or s==0))
-                    assert (build>0)==(a=='E' and s==0) and min(setup,online)>0
-                trajectories.append(np.cumsum([sum(r[1:5]) for r in samples])+creation)
+                    assert miss==({'L':unseen,'P':fresh,'C':cold}.get(a,[0]*8)[s])
+                    assert (write>0)==(a in 'PL' and (miss>0 or s==0))
+                    assert (build>0)==(a in 'EF' and s==0) and min(setup,online)>0
+                trajectories.append(np.cumsum([sum(r[1:5]) for r in samples])+(0 if a in 'LF' else creation))
             med = np.median(trajectories,axis=0)
             full[a] = med.astype(int).tolist()
-            extra = np.where((ids<3060)&(a!='T'),0,t-d).sum(axis=1)
+            extra = np.where((a in 'LF')|((ids<3060)&(a!='T')),0,t-d).sum(axis=1)
             priced[a] = (med+80000*extra.cumsum()).astype(float).tolist()
+        if extended:
+            best = min(full[a][-1] for a in 'LF')
+            metrics = {}
+            for a in 'PTE':
+                gap = np.where((ids<3060)&(a!='T'),0,t-d)
+                excess = float(np.mean(gap/d))
+                saving = 1-priced[a][-1]/best
+                metrics[a] = dict(relative=excess,saving=saving,
+                                  parity_ns=float((best-full[a][-1])/gap.sum()),
+                                  passed=saving>=.05 and excess<=.01)
+            rows.append(dict(seed=seed,misses=unseen,cpu_ns=full,priced_ns=priced,metrics=metrics))
+            continue
         saving,lead = {},{}
         for a in 'CP':
             saving[a] = 1-full['E'][-1]/full[a][-1]
@@ -75,11 +94,13 @@ def report(root):
                             zip(full['E'][k:],full[a][k:]))),None)
         rows.append(dict(seed=seed,cold=cold,fresh=fresh,cpu_ns=full,priced_ns=priced,
                          saving=saving,sustained=lead))
+    if extended:
+        return dict(status={a:verdict([r['metrics'][a]['passed'] for r in rows]) for a in 'PT'},rows=rows)
     return dict(status={a:verdict([r['saving'][a]>=.05 for r in rows]) for a in 'CP'},rows=rows)
 
 
 if __name__=='__main__':
     root = Path(sys.argv[1])
-    data = report(root)
+    data = report(root,extended=sys.argv[2:]==['--full'])
     with (root/'summary.json').open('x') as f:
         print(json.dumps(data,indent=2),file=f)
