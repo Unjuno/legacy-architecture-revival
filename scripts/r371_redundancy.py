@@ -7,8 +7,8 @@ import numpy as np
 from test_r350 import votes
 
 
-def report(root):
-    out = {a:dict(repeated=0,constant=0,flips=0,visited=0) for a in 'ABF'}
+def report(root,cycle=371):
+    out = {a:dict(repeated=0,constant=0,flips=0,visited=0) for a in ('ADF' if cycle==372 else 'ABF')}
     with gzip.open(root/'tasks.jsonl.gz','rt') as f:
         for r in map(json.loads,f):
             bank = np.frombuffer(bytes.fromhex(r['pool']),np.uint8).reshape(1024,12)

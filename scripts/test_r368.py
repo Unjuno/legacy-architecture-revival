@@ -15,6 +15,8 @@ def check(root,so,cycle=368, matched=False):
     arms = "APHFN" if cycle==368 else "APHFNUV"
     if cycle==371:
         arms = "ABF"
+    if cycle==372:
+        arms = "ADF"
     if matched:
         arms = "ARM"
         with gzip.open("results/r369/tasks.jsonl.gz","rt") as f:
@@ -35,7 +37,7 @@ def check(root,so,cycle=368, matched=False):
         for i,r in enumerate(map(json.loads,f)):
             if matched:
                 assert all(r[k]==source[i][k] for k in ("gold","w","A","key"))
-            if i%128==0:
+            if i%128==0 and cycle<371:
                 with np.load(f'results/r339/{33901+i//128}.npz') as net:
                     w,v,b,c = net.values()
             t,mask = r['gold']
@@ -61,7 +63,7 @@ def check(root,so,cycle=368, matched=False):
                 noise = random.Random(key)
                 x = np.zeros(511,np.float32)
                 for j,(q,y) in enumerate(trace):
-                    if j>=36 and a!='A' and cycle!=371:
+                    if j>=36 and a!='A' and cycle<371:
                         if matched:
                             size = len(words[r["A"]["trace"][j][0]])
                             allowed = [k for k in order if len(words[k])==size]
