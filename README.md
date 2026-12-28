@@ -1,3 +1,5 @@
+**[R422](results/r422/README.md) · Exact schedule sharing** — Position-specific 16-byte chunks cut storage from 5.64 to 1.22 MB with identical outputs. Session savings over the tree varied from 2.33% to 32.84% at 50% distinct. The 20% target remains uncertain.
+
 **[R421](results/r421/README.md) · Mixed reuse** — At 15,000 distinct inputs in 30,000 requests, tree construction saved 50–56% including creation. With both assets already saved, exact lookup missed its 20% advantage target. Lazy caching won at 5% distinct with creation charged.
 
 **[R420](results/r420/README.md) · Construction payback** — At 30,000 distinct specifications the tree saved 74–78% vs the fastest exact builder including training. When 256 specifications recurred, lazy exact caching won. Service costs can reverse the construction result.
