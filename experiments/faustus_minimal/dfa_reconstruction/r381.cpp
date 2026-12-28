@@ -134,6 +134,14 @@ int main() {
         } else
 #endif
 #endif
+#ifdef R393
+        int count393;
+        if(mode=='H') {
+            assert((acquire_batch<6,false,true,false,true,1024,1024,0,false,2>(bank,order,nullptr,factor,trace381,w,&count393,answer381)==0));
+        } else if(mode=='S') {
+            assert((acquire_batch<6,false,true,false,true,1024,1024,0,false,1>(bank,order,nullptr,factor,trace381,w,&count393,answer381)==0));
+        } else
+#endif
         assert(rounds375(1,bank,order,answer381,factor,trace381,w)==0 && at381==48);
         assert(at381==48);
         auto acquisition=elapsed(tick);
@@ -158,7 +166,9 @@ int main() {
 #ifdef R389
 #ifdef R390
         int bound=-1;
-#if defined(R391) && !defined(R392)
+#ifdef R393
+        {
+#elif defined(R391) && !defined(R392)
         if(mode!='S') {
 #else
         if(mode!='B') {
@@ -197,7 +207,9 @@ int main() {
             s.best=upper;
         } else
 #endif
-#ifdef R392
+#ifdef R393
+        compact392(s);
+#elif defined(R392)
         if(mode=='H') compact392(s);
         else if(mode=='S') dense392(s);
         else
@@ -209,7 +221,9 @@ int main() {
             s.pending=nullptr;
         } else
 #endif
+#ifndef R393
         s.visit(0,1);
+#endif
         auto built=elapsed(tick);
         for(int i=0;i<128;i++) {
             int h=0;

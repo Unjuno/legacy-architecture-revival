@@ -1,12 +1,15 @@
 #include "r360.cpp"
 #include "pair_coverage.hpp"
+#ifdef R393
+#include "r393.hpp"
+#endif
 #ifdef R387
 #include "r387.hpp"
 #endif
 
 // Same contract as acquire360, plus count of materialized prediction rows.
 // Final winner is independently selected by select348 in both paths.
-template<int batch, bool diverse=false, bool cover=false, bool reset=false, bool bulk=false, int limit=1024, int later=limit, int top=0, bool early=false> static int acquire_batch(const uint8_t* bank,int* order,int (*ask)(int),
+template<int batch, bool diverse=false, bool cover=false, bool reset=false, bool bulk=false, int limit=1024, int later=limit, int top=0, bool early=false, int reuse=0> static int acquire_batch(const uint8_t* bank,int* order,int (*ask)(int),
                           const int* factors,const int* prefix,const int* weight,int* count, int (*deliver)(int,const int*,int*)=nullptr, const int* predictions=nullptr) {
     vector<Byte> votes;
     static_assert(later>0 && later<=limit && limit>0 && limit<=1024);
@@ -19,6 +22,14 @@ template<int batch, bool diverse=false, bool cover=false, bool reset=false, bool
         answers[j]=prefix[2*j+1];
         lengths[j]=31-__builtin_clz(unsigned(queries[j]+1));
     }
+    int base=0,correction[36],size=0;
+    if constexpr(reuse) {
+        int freq[9]={};
+        for(int len=0;len<36;len++)
+            for(int k=0;k<9;k++) freq[k]+=weight[lengths[len]]==weight[k];
+        base=weight[max_element(freq,freq+9)-freq];
+        for(int j=0;j<36;j++) if(weight[lengths[j]]!=base) correction[size++]=j;
+    }
     for(int step=0;step<12;step+=batch) {
         int best=INT_MAX-7624,n=0;
         for(;n<(step ? later : limit);n++) {
@@ -27,6 +38,15 @@ template<int batch, bool diverse=false, bool cover=false, bool reset=false, bool
             int& c=costs[n];
             if(c>best+7624) continue;
             int& j=done[n];
+            if constexpr(reuse) if(!j) {
+                c=r[0]*base;
+                for(int i=0;i<size;i++) {
+                    int u=correction[i],h=0,q=queries[u]+1;
+                    for(int b=lengths[u]-1;b>=0;b--) h=r[1+2*h+((q>>b)&1)];
+                    if(((r[11]>>h)&1)!=answers[u]) c+=weight[lengths[u]]-base;
+                }
+                j=36;
+            }
             while(j<36+step && c<=best+7624) {
                 int y;
                 if(slot[n]) y=votes[slot[n]-1+queries[j]];
@@ -80,6 +100,10 @@ template<int batch, bool diverse=false, bool cover=false, bool reset=false, bool
                 slot[i]=int(votes.size())+1;
                 votes.resize(votes.size()+512);
                 auto* v=votes.data()+slot[i]-1;
+#ifdef R393
+                if constexpr(reuse==2) votes393(r,v);
+                else
+#endif
                 for(int q=0;q<511;q++) {
                     if(q) h[q]=r[1+2*h[(q-1)/2]+(q-1)%2];
                     v[q]=(r[11]>>h[q])&1;
