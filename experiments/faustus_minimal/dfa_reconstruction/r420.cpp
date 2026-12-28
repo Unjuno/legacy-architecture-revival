@@ -34,6 +34,7 @@ __attribute__((noinline)) void lookup(Spec t,Policy& out,vector<Policy>& cache){
         assert(k>=1 && k<=80-n);
     }
 }
+#ifndef R421_LIBRARY
 int main(int argc,char** argv){
     assert(argc==4);
     vector<Spec> grid;
@@ -93,3 +94,4 @@ int main(int argc,char** argv){
         }
     }
 }
+#endif
