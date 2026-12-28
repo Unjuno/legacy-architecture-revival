@@ -1,3 +1,5 @@
+**[R377](results/r377/README.md) · Matched three-round acquisition** — The frozen MLP cut reuse time 21.62% against classical coverage but lost 5.02 word accuracy points and cost 56.23% more with training. Exact recovery was 224 vs 352 of 384.
+
 **[R376](results/r376/README.md) · Batched acquisition replication** — At 3 ms simulated delay per request, midpoint acquisition reached 2.089× pipeline speed with a 0.366-point word accuracy loss on 384 fresh graphs. Exact recoveries fell from 357 to 348. Removing waits gave a 1.014× ratio.
 
 **[R375](results/r375/README.md) · Batched replies** — Two six-question batches versus twelve single calls gave 2.08× measured pipeline speed at 3 ms injected delay on 96 replay tasks. The interval includes speeds below 2×. This measures waiting during acquisition.

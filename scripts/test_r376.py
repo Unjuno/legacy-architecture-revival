@@ -27,12 +27,12 @@ def check_target(gold):
                 raise AssertionError('equivalent target states')
 
 
-def audit(root,so):
+def audit(root,so,cycle=376):
     with gzip.open(root/'tasks.jsonl.gz','rt') as src:
         for i,r in enumerate(map(json.loads,src)):
             check_target(r['gold'])
             assert ('cal' in r)==(i%16==0)
-            for a in 'AM':
+            for a in ('MBNH' if cycle==377 else 'AM'):
                 expected = [36]+([1]*12 if a=='A' else [6,6])
                 assert len(r[a]['samples'])==3
                 for rep,z in enumerate(r[a]['samples']):
@@ -40,8 +40,8 @@ def audit(root,so):
                     assert z['sizes']==expected and len(z['wait_ns'])==len(expected)
                     assert min(z['wait_ns'])>=3000000 and sum(z['wait_ns'])<=z['supply']
                     assert z['total']==z['supply']+z['build']+z['execute']
-    verify(root,376)
-    check(root,so,376)
+    verify(root,cycle)
+    check(root,so,cycle)
 
 
 if __name__=='__main__':

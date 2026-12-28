@@ -7,13 +7,13 @@ import numpy as np
 from test_r350 import votes
 
 
-def summarize(root):
-    out = {a:dict(distance=[0]*13,misses=[0]*13,flips=0,isolated_misses=0,pairs=0,unresolved=0) for a in 'AGF'}
+def summarize(root,arms='AGF'):
+    out = {a:dict(distance=[0]*13,misses=[0]*13,flips=0,isolated_misses=0,pairs=0,unresolved=0) for a in arms}
     with gzip.open(root/'tasks.jsonl.gz','rt') as src:
         for r in map(json.loads,src):
             bank = np.frombuffer(bytes.fromhex(r['pool']),np.uint8).reshape(1024,12)
             v = votes(bank[:,1:])
-            cost = sum(r['w'][(q+1).bit_length()-1]*(v[q]!=y) for q,y in r['A']['trace'][:36])
+            cost = sum(r['w'][(q+1).bit_length()-1]*(v[q]!=y) for q,y in r[arms[0]]['trace'][:36])
             mass = np.rint(1024*np.exp((cost.min()-cost)/1000)).astype(np.int64)
             active = np.flatnonzero(mass)
             w = mass[active]
