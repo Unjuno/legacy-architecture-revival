@@ -1,3 +1,5 @@
+**[R397](results/r397/README.md) · Matched decoder inputs** — With identical model sizes and training budgets, retrieval marginals improved exact recovery by 91.49 pp over raw replies. Adding raw replies to marginals lost 6.34 pp. R395 replay, all fits reached the epoch cap.
+
 **[R396](results/r396/README.md) · Learned selection and direct tables** — A retrieval-conditioned MLP recovered 351/384 languages on average vs 355 for minimum loss and 358 for R395. None of its 20 out-of-bank outputs was correct. Learned selection and construction savings failed their targets.
 
 **[R395](results/r395/README.md) · Integrated classical control** — On 384 fresh tasks the combined path was 1.97x as fast as always-search. All canonical outputs matched and peak RAM passed. The 2x criterion remains uncertain.
