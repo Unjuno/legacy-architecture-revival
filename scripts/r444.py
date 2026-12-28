@@ -21,7 +21,11 @@ log = (root/'runs.jsonl').open('x')
 
 
 def invoke(a, arg, payload=b''):
-    proc = subprocess.run([worker, a, root/f'{seed}{a.upper()}.bin', str(arg)],
+    asset = 'P' if a=='H' else a.upper()
+    cmd = [worker, a, root/f'{seed}{asset}.bin', str(arg)]
+    if hybrid:
+        cmd.append(root/f'{seed}T.bin')
+    proc = subprocess.run(cmd,
                           input=payload, capture_output=True)
     if proc.returncode:
         raise RuntimeError(proc.stderr)
@@ -29,10 +33,11 @@ def invoke(a, arg, payload=b''):
     return proc.stdout
 
 
-retained = sys.argv[3:]==["--retain-four"]
+hybrid = sys.argv[3:]==["--hybrid"]
+retained = hybrid or sys.argv[3:]==["--retain-four"]
 streams = 4 if retained else 1
 for offset in range(3):
-    seed = 44601+4*offset if retained else 44401+offset
+    seed = (44801 if hybrid else 44601)+4*offset if retained else 44401+offset
     fit = 41911+offset
     model = Path(f'results/r419/80-{fit}.txt')
     nodes = int(model.read_text().splitlines()[0])
@@ -45,11 +50,16 @@ for offset in range(3):
         for a in rng.permutation(['p','t']):
             invoke(a, model)
         assert (root/f'{seed}P.bin').read_bytes()==Path('results/r443/44001M.bin').read_bytes()
-        for a in rng.permutation(['P','T']):
+        for a in rng.permutation(list('PTH' if hybrid else 'PT')):
             raw = np.frombuffer(invoke(a, nodes, payload),'u1').reshape(320*streams,250*161)
             for name, arr in [(a,raw[:,:39500].reshape(-1,158)),
                               (a+'trace',raw[:,39500:].reshape(-1,3))]:
                 assert np.array_equal(data.setdefault(name,arr),arr)
+    if hybrid:
+        mask = x[:,0]<=3
+        for suffix in ('','trace'):
+            assert np.array_equal(data.pop('H'+suffix), np.where(
+                mask[:,None],data['T'+suffix],data['P'+suffix]))
     ref = np.frombuffer(invoke('A',0,payload),'u1').reshape(320*streams,250*169)
     assert np.array_equal(data['P'],ref[:,:39500].reshape(-1,158))
     assert np.array_equal(data['T'],predict(fit,x))
