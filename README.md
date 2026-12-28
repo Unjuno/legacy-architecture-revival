@@ -1,3 +1,5 @@
+**[R444](results/r444/README.md) · Isolated deployment** — CART served 80,000 fresh requests in 28–31 ms vs 111–116 ms for compressed DP. Modeled cost savings varied across runs. Kernel peak readings contradicted live RSS. Both gates remain uncertain.
+
 **[R443](results/r443/README.md) · Compressed schedule grid** — 267,778 resident bytes cover all 11,505 reusable keys. Mixed CPU time fell 68–71% vs LRU. CART still won on CPU alone. Modeled cost favored compression on mixed inputs.
 
 **[R442](results/r442/README.md) · Capacity limit** — With 318,388 bytes and 1,800 LRU rows, the quantized cache lost to CART in both orders. Even offline optimal replacement required over 23,000 extra solves on mixed inputs vs the full cache.
