@@ -1,3 +1,5 @@
+**[R407](results/r407/README.md) · Learned selection and direct generation** — On R404 replay an ideal bank selector could recover 371/384 languages. Weighted loss recovered 349, learned ranking 346–347 and direct decoding 345–346. Neither learned path saved measured time.
+
 **[R406](results/r406/README.md) · Wider candidates** — Gold coverage rose from 319 to 368 of 384 tasks. Conditional question replacement recovered 347 languages vs 350 originally, failing the 1 pp gain target on replay.
 
 **[R405](results/r405/README.md) · Early targeting failed** — Keeping three rounds reduced exact recoveries from 350 to 345 on R404 replay. In 84 of 87 interventions the replacement added no further noiseless separation among tied candidates.
