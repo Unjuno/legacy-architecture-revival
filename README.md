@@ -1,3 +1,5 @@
+**[R480](results/r480/README.md) and [R481](results/r481/README.md) · Adaptive priority acquisition** — Ten probes reached 63.025% correct adoption with 0.972% error among installations at independent 5% flips. Reordering reduced adjacent error from 1.907% to 0.277%. Individual risks still exceed 1%.
+
 **[R477](results/r477/README.md)–[R479](results/r479/README.md) · Installed-rule precision** — At independent 5% reversals, keeping the original first six probes forces at least 1.205% error among adopted rules with three checks. Free choice of all nine permits 0.225% on one transcript. Useful coverage remains open.
 
 **[R476](results/r476/README.md) · Individual caps** — Lookahead retained 63.025% correct adoption under independent 5% reversals with worst-target wrong adoption 0.960%. Fixed V cannot reach 60% under the joint constraints. Both fail 10% stress.
