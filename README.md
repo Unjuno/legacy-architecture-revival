@@ -1,3 +1,5 @@
+**[R437](results/r437/README.md) · Streaming selection** — Switching at the first repeated key stayed within the 10% hindsight overhead target. A 5% gain over the best fixed strategy remained uncertain in both collections.
+
 **[R436](results/r436/README.md) · Empty cache payback** — No broad keys repeated at 16 requests. Indexed storage saved at least 20% of construction time vs exact DP at 8192 and 20000 in both runs. Dense storage missed that margin in one repeat block.
 
 **[R435](results/r435/README.md) · Continuous cache reuse** — Half-step keys cut broad schedule construction time by 46.73–51.78% using 1.82 MB of cache. No sampled operating excess exceeded 1%. Modeled total savings stayed below 0.4%.
