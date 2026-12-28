@@ -3,6 +3,7 @@
 
 // The first three short rates form a contiguous prefix in address().
 constexpr int small426=3*34*30;
+#ifndef R427_LIBRARY
 int main(int argc,char** argv){
     assert(argc==4);
     string base=argv[2];
@@ -57,3 +58,4 @@ int main(int argc,char** argv){
         }
     }
 }
+#endif
