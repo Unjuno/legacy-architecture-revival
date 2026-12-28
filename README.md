@@ -1,3 +1,5 @@
+**[R440](results/r440/README.md) · Symmetric retention** — Direct generation saved 32–34% of modeled avoidable cost vs reset caches at two sessions. With caches retained the 5% target failed initially and remained uncertain on repeat. Retained caching won at four sessions in both runs.
+
 **[R439](results/r439/README.md) · Continuous direct generation** — CART won broad CPU time including training but missed a consistent 5% modeled advantage over lazy quantization. Of 60,000 broad inputs, 1,001 exceeded 1% operating excess under CART versus zero under quantization.
 
 **[R438](results/r438/README.md) · Deferred allocation** — Waiting for the first eligible input skipped directory allocation in six of 16 cases per seed and matched immediate caching outputs. It missed the 5% speed advantage target over repeat monitoring in both runs.
