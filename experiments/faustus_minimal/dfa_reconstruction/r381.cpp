@@ -55,7 +55,11 @@ static int answer381(int n,const int* ids,int* out) {
 int main(int argc,char** argv) {
     assert(argc==2);
     char mode=argv[1][0];
+#ifdef R384
+    assert(mode=='S' || mode=='H' || mode=='B');
+#else
     assert(mode=='U' || mode=='F' || mode=='B');
+#endif
 #else
 int main() {
 #endif
@@ -77,7 +81,16 @@ int main() {
         answer381(36,prefix,answers);
         assert(decode364(36,trace381,bank,stats)==1024);
         auto retrieval=elapsed(tick);
+#ifdef R384
+        int count384;
+        if(mode=='S') {
+            assert((acquire_batch<6,false,true,false,true,64>(bank,order,nullptr,factor,trace381,w,&count384,answer381)==0));
+        } else if(mode=='H') {
+            assert((acquire_batch<6,false,true,false,true,128>(bank,order,nullptr,factor,trace381,w,&count384,answer381)==0));
+        } else
+#endif
         assert(rounds375(1,bank,order,answer381,factor,trace381,w)==0 && at381==48);
+        assert(at381==48);
         auto acquisition=elapsed(tick);
         Search s;
         for(int i=0;i<48;i++) {
@@ -88,7 +101,7 @@ int main() {
 #ifdef R383
         int idx=-1,upper=-1,scored=0;
         if(mode!='U') {
-            idx=mode=='B' ? select348(bank,trace381,w,&scored) : 0;
+            idx=mode=='F' ? 0 : select348(bank,trace381,w,&scored);
             assert(idx>=0 && idx<1024);
             upper=cost383(s,bank+12*idx);
             if(upper<0) return 2;
