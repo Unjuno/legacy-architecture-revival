@@ -1,3 +1,5 @@
+**[R382](results/r382/README.md) · Lossless endpoint packing** — Retaining all 160,675 graphs while packing two endpoint IDs per byte saved 39.4–40.1% of native worker peak RAM. All 4,608 replays matched R381 full results. Native time ratio was 0.964.
+
 **[R381](results/r381/README.md) · Catalogue size** — Halving the graph catalogue saved 44–45% of native worker peak RAM but reduced exact recoveries from 352 to 325 of 384. Neither quality margin was established.
 
 **[R380](results/r380/README.md) · Target exclusion diagnostic** — Removing every target-graph row from question selection retained 310/384 exact recoveries versus 316 unchanged and 242 with training retrieval. The final solver remained unrestricted. Reuses R379.
