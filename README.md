@@ -1,3 +1,5 @@
+**[R420](results/r420/README.md) · Construction payback** — At 30,000 distinct specifications the tree saved 74–78% vs the fastest exact builder including training. When 256 specifications recurred, lazy exact caching won. Service costs can reverse the construction result.
+
 **[R419](results/r419/README.md) · Compact schedule generation** — At 80 probes a multi-output tree built 158-byte schedules 32.98× faster than native DP, with 0.106% mean operating excess on new in-distribution specifications. Projected payback requires 7665–9178 uncached builds.
 
 **[R418](results/r418/README.md) · Native reversal** — On 384 fresh specifications, direct generation retained 0.33% operating excess but lost to exact C++ construction (D/R 0.72×, repeat 0.71×). Warm exact cache hits were faster still.
