@@ -1,3 +1,5 @@
+**[R402](results/r402/README.md) · One extra reply on ties** — On R400 replay, 22 discriminating questions raised expected exact recoveries to 355.64/384 versus 348.30 with random questions. The 1 pp practical margin remains uncertain. Both policies use extra observations.
+
 **[R401](results/r401/README.md) · Selective learned tie breaking** — On R400 replay only 22/384 tasks had multiple global optima. Each learned fit lost three correct answers. Even ideal tie selection could fix only 13 of 36 baseline errors.
 
 **[R400](results/r400/README.md) · Fresh generalization test** — With auxiliary replies the decoder reached 100% training recovery but 87.24% on fresh graphs at epoch 100. At epoch 40 its train–test gap exceeded marginal-only decoding by 6.84 pp.
