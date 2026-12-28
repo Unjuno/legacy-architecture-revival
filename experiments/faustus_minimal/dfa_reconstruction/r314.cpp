@@ -7,11 +7,23 @@ struct Partial {
 #else
     static constexpr int cached=24;
 #endif
-    static constexpr int columns=31+80+cached;
+    static constexpr int logical_columns=31+80+cached;
+#ifdef R382_PACKED
+    static constexpr int columns=(logical_columns+1)/2;
+#else
+    static constexpr int columns=logical_columns;
+#endif
     static inline int direct_col[511];
     static inline __m256i load(const Byte* base,int q) {
         auto read=[&](int col) {
+#ifdef R382_PACKED
+            auto pair=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(base+(col/2)*width));
+            // Mask each byte after shifting so the adjacent lane cannot contribute.
+            if(col&1) pair=_mm256_srli_epi16(pair,4);
+            return _mm256_and_si256(pair,_mm256_set1_epi8(15));
+#else
             return _mm256_loadu_si256(reinterpret_cast<const __m256i*>(base+col*width));
+#endif
         };
         if(direct_col[q]>=0) return read(direct_col[q]);
         auto prefix=read(((q+1)>>4)-1);
@@ -38,7 +50,7 @@ static void collect314(array<Byte,10>& t,int pos,int seen,const int* fixed,
     if(keep && !keep[(*ordinal)++]) return;
     const auto j=items.size();
     items.push_back(Item{t,valid_masks(t)});
-    Byte row[Partial::columns]={};
+    Byte row[Partial::logical_columns+1]={};
     for(int q=1;q<31;q++) row[q]=t[2*row[(q-1)/2]+(q-1)%2];
     for(int s=0;s<5;s++) {
         Byte tree[31];
@@ -51,7 +63,11 @@ static void collect314(array<Byte,10>& t,int pos,int seen,const int* fixed,
         row[111+k]=v<=31 ? row[v-1] : row[31+5*(v&15)+row[(v>>4)-1]];
     }
     auto dest=endpoints.data()+(j/width)*Partial::columns*width+j%width;
+#ifdef R382_PACKED
+    for(int k=0;k<Partial::columns;k++) dest[k*width]=row[2*k]|(row[2*k+1]<<4);
+#else
     for(int k=0;k<Partial::columns;k++) dest[k*width]=row[k];
+#endif
 }
 
 extern "C" size_t build314(const int* fixed) {

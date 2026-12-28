@@ -36,6 +36,9 @@ extern "C" size_t baseline_bytes() {
 template<bool parallel, bool conserve, bool instrument=false, int observations=40, class Layout=void, bool weighted=false, bool panel_check=false, bool sparse=false, bool profile=false>
 static int scan222(const int *trace,Byte *out,int *stats,const int *weights=nullptr) {
     if(items.empty()) return -1;
+#ifdef R382_PACKED
+    static_assert(!sparse, "Sparse scalar lane access requires byte columns");
+#endif
     static_assert(!panel_check || (conserve && !weighted && observations==36));
     int panel_ones=0;
     if constexpr(panel_check) {

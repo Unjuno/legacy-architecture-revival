@@ -26,7 +26,7 @@ static size_t build381(int* fixed) {
     assert(cin);
     size_t n=count(keep.begin(),keep.end(),1);
     for(int q=0;q<511;q++) Partial::direct_col[q]=q<31?q:-1;
-    for(int k=0;k<24;k++) Partial::direct_col[fixed[k]]=111+k;
+    for(int k=0;k<Partial::cached;k++) Partial::direct_col[fixed[k]]=111+k;
     items.reserve(n);
     endpoints.resize(((n+width-1)/width)*Partial::columns*width);
     size_t ordinal=0;
