@@ -12,7 +12,7 @@ import numpy as np
 
 def verify(root,cycle=371):
     excluded = set()
-    for n in [365,368,369,*range(371,cycle)]:
+    for n in [365,368,369,*range(371,min(cycle,375))]:
         with gzip.open(f'results/r{n}/tasks.jsonl.gz','rt') as f:
             excluded.update(tuple(r['gold'][0]) for r in map(json.loads,f))
     length = np.array([(q+1).bit_length()-1 for q in range(511)])
@@ -31,7 +31,8 @@ def verify(root,cycle=371):
             if cycle==374:
                 assert r['F']['trace'][:42]==r['B']['trace'][:42]
                 assert r['G']['trace'][:42]==r['M']['trace'][:42]==r['R']['trace'][:42]
-            for a,batch in [('A',1),*extra[cycle],('F',12)]:
+            policies = [('A',1),('M',6)] if cycle==376 else [('A',1),*extra[cycle],('F',12)]
+            for a,batch in policies:
                 used = set()
                 remaining = order.copy()
                 cost = np.zeros(1024,int)

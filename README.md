@@ -1,3 +1,5 @@
+**[R376](results/r376/README.md) · Batched acquisition replication** — At 3 ms simulated delay per request, midpoint acquisition reached 2.089× pipeline speed with a 0.366-point word accuracy loss on 384 fresh graphs. Exact recoveries fell from 357 to 348. Removing waits gave a 1.014× ratio.
+
 **[R375](results/r375/README.md) · Batched replies** — Two six-question batches versus twelve single calls gave 2.08× measured pipeline speed at 3 ms injected delay on 96 replay tasks. The interval includes speeds below 2×. This measures waiting during acquisition.
 
 **[R374](results/r374/README.md) · One feedback round** — Updating pair coverage at six answers recovered 349/384 languages versus 311 for a reset alone. Word accuracy was within one point of fully adaptive selection, but local time rose 5.76%.
