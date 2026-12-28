@@ -12,7 +12,7 @@ def read(root):
         return list(map(json.loads,src))
 
 
-def check(root,*,reuse=False):
+def check(root,*,reuse=False,panel=False):
     first = 39201 if reuse else 39001
     rows = read(root)
     stats = audit(root,fresh=True,first_seed=first,shared=48)
@@ -32,7 +32,7 @@ def check(root,*,reuse=False):
     runs = json.loads((root/'meta.json').read_text())['runs']
     assert len(runs)==27 and {(r['seed'],r['arm'],r['rep']) for r in runs}=={
         (seed,a,i) for seed in range(first,first+3) for a in 'BHS' for i in range(3)}
-    ix = np.random.default_rng(393 if reuse else 391).integers(8,size=(10000,3,8))+np.arange(3)[None,:,None]*8
+    ix = np.random.default_rng(394 if panel else 393 if reuse else 391).integers(8,size=(10000,3,8))+np.arange(3)[None,:,None]*8
     draws = {}
     for a,s in stats.items():
         workers = sorted((w for w in runs if w['arm']==a),key=lambda w:(w['seed'],w['rep']))
@@ -46,12 +46,14 @@ def check(root,*,reuse=False):
                  searches=int(np.count_nonzero(med['visits'])),
                  replica_ns=(times['total'].sum(0)+setup.sum(0)).tolist(),
                  stage_ns_or_counts={k:v.sum() for k,v in med.items()})
-        for k in ('total','visits','selection'):
+        for k in (('total','retrieval') if panel else ('total','visits','selection')):
             overhead = base if k=='total' else 0
             s[k] = med[k].sum()+overhead
             draws[a,k] = med[k].reshape(24,16).sum(1)[ix].sum((1,2))+overhead
     result = dict(arms=stats,equivalence='PASS')
     tests = [('total',.10,'H'),('selection',.05,'S')] if reuse else [('total',.05,'H'),('visits',.10,'H')]
+    if panel:
+        tests = [('total',.05,'H'),('retrieval',.10,'H')]
     for k,target,arm in tests:
         assert draws['B',k].min()>0
         lo,hi = np.quantile(1-draws[arm,k]/draws['B',k],[.0125,.9875])

@@ -10,3 +10,6 @@ g++ -std=c++17 -O3 -mavx2 -mpopcnt -DR382_PACKED -DR383 -DR389 -DR390 -DR391 -DR
 g++ -std=c++17 -I"$d" scripts/test_r383.cpp -o "$p/check"
 "$p/check"
 python "$d/r394.py" "$out" "$p"
+g++ -std=c++17 -O3 -mavx2 -mpopcnt -DR382_PACKED -DR394 -I"$d" scripts/test_r394.cpp -o "$p/panel"
+"$p/panel"
+python scripts/check_r394.py "$out"
