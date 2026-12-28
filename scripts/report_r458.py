@@ -6,12 +6,17 @@ import numpy as np
 from r440 import inputs
 
 root = Path(sys.argv[1])
+fused = sys.argv[2:]==['--fused']
+first = 45901 if fused else 45801
+if fused:
+    checks = list(map(json.loads,(root/'parity.jsonl').read_text().splitlines()))
+    assert checks==[[s,True] for s in [*range(45651,45683),*range(45801,45825)]]
 rows = list(map(json.loads,(root/'runs.jsonl').read_text().splitlines()))
 assert len(rows)==144
 records = {(s,r,a):v for s,r,a,*v in rows}
 assert len(records)==144
 units = []
-for s in range(45801,45825):
+for s in range(first,first+24):
     x,tape = inputs(s+50)
     low = x[:,0]<=3
     g = dict(seed=s,regional=int(low.sum()))
@@ -40,7 +45,7 @@ for s in range(45801,45825):
         g[k+'_ns'] = np.median(saving)
         g[k+'_fraction'] = np.median(saving/(np.array(g['A']['cpu'])+40000*g['A'][k]))
     units.append(g)
-ix = np.random.default_rng(45899).integers(24,size=(20000,24))
+ix = np.random.default_rng(first+98).integers(24,size=(20000,24))
 out = dict(units=units)
 for key in ('speed','expected','actual','expected_ns','actual_ns'):
     v = np.array([g[key] for g in units])

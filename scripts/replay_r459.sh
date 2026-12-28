@@ -10,3 +10,5 @@ for tool in select459 r444 score452 labels449; do
     g++ -ffp-contract=off -DR447_ROUTE -std=c++17 -O3 -mavx2 -Wall -Wextra "$d/$tool.cpp" -o "$p/$tool"
 done
 PYTHONPATH="$d" python scripts/r459.py "$out" "$p"
+python scripts/report_r458.py "$out" --fused
+python scripts/check_r459.py "$out"
