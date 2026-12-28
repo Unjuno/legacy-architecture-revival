@@ -1,3 +1,5 @@
+**[R401](results/r401/README.md) · Selective learned tie breaking** — On R400 replay only 22/384 tasks had multiple global optima. Each learned fit lost three correct answers. Even ideal tie selection could fix only 13 of 36 baseline errors.
+
 **[R400](results/r400/README.md) · Fresh generalization test** — With auxiliary replies the decoder reached 100% training recovery but 87.24% on fresh graphs at epoch 100. At epoch 40 its train–test gap exceeded marginal-only decoding by 6.84 pp.
 
 **[R399](results/r399/README.md) · Question presence and answer alignment** — Presence alone stayed within 1 pp of marginal-only decoding. Adding signed replies failed to outperform stagewise shuffled replies. All arms retained answer-derived marginals on R395 replay.
