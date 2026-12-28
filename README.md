@@ -1,3 +1,5 @@
+**[R413](results/r413/README.md) · Unknown last-reply noise** — Historical calibration saved 67% of extra requests while retaining accuracy against the ungated policy across four simulated shifts. At 30% error, stopping after 48 replies recovered more languages. Earlier observations stayed fixed.
+
 **[R412](results/r412/README.md) · Fresh selective-query test** — Extra replies fell from 160 to 52 with 358.92 vs 357.93 expected exact recoveries on 384 new tasks. Both registered criteria passed. Unlike R411, no skipped query could rescue a failure on this panel.
 
 **[R411](results/r411/README.md) · Selective requests** — On R410 replay a predicted-gain threshold reduced extra replies from 158 to 58. Expected exact recovery fell from 356.50 to 354.14 of 384. The 1 pp retention criterion remains uncertain.
