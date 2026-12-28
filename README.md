@@ -1,3 +1,5 @@
+**[R416](results/r416/README.md) · Direct schedule generation** — On 384 shifted specifications a small MLP compiled executable tables 2.56× faster than exact DP but missed the 1% operating-cost margin at 1.76%. Classical root repair reduced excess to 0.46% while losing the speed advantage.
+
 **[R415](results/r415/README.md) · Exact early stopping** — Sequential checks cut extra requests by 31.44% at 30% noise while preserving all 1024 decisions. A 1 KiB compiled schedule reduced the equal-weight probe-plus-round objective from 11 to 10.47.
 
 **[R414](results/r414/README.md) · Reference checks** — Ten checks per 128 tasks saved 27.93% of extra requests at 30% noise but increased them by 54.84% at nominal noise. The benefit depends on checks tracking the task channel.
