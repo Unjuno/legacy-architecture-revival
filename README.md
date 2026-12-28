@@ -1,3 +1,5 @@
+**[R426](results/r426/README.md) · Fallback cache** — Restricting the cache saved 91.43% of its payload. Initializing it saved about 0.5 ms, while removing first misses in a diagnostic saved 13–15 ms. The 5% cost target failed in the primary run.
+
 **[R425](results/r425/README.md) · Selective fallback** — Routing roughly 8–9% of requests to exact DP removed about 42% of excess expected probe work. Neither timing run met the 5% avoidable cost target.
 
 **[R424](results/r424/README.md) · First service** — Including one in-memory execution per schedule, direct trees saved 26.53–39.95% against lazy exact DP across three held-out workload blocks. Prebuilt dense lookup won when creation was excluded.
