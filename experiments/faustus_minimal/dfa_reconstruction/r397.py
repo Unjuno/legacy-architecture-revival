@@ -29,7 +29,7 @@ def encode(rows,i,a):
     return x
 
 
-def main(root):
+def main(root,*,arms=ARMS,encoder=encode,prepare=None):
     root.mkdir()
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0,{cpu})
@@ -43,16 +43,18 @@ def main(root):
     assert len(train)==1920 and len(test)==384
     assert len({t[1][:10] for t in train+test})==2304
     Y = base.slots(np.frombuffer(b''.join(t[1] for t in train),np.uint8).reshape(-1,11)).astype(int)
+    if prepare:
+        prepare(train,meta)
     X = {}
-    for a in ARMS:
+    for a in arms:
         tick = clock()
-        X[a] = np.stack([encode(train,i,a) for i in range(len(train))])
+        X[a] = np.stack([encoder(train,i,a) for i in range(len(train))])
         meta['prep_ns'][a] = clock()-tick
     with gzip.open(root/'tasks.jsonl.gz','xt') as out:
         for seed in range(39701,39704):
             rng = random.Random(seed)
             nets = {}
-            for a in rng.sample(ARMS,4):
+            for a in rng.sample(arms,len(arms)):
                 tick = clock()
                 model = MLPClassifier((64,),random_state=seed,max_iter=40,batch_size=64,tol=0,
                                       n_iter_no_change=41).fit(X[a],Y)
@@ -64,9 +66,9 @@ def main(root):
                 words = base.words(t[0],981000000)
                 row = dict(seed=seed,key=t[0],runs=[])
                 for rep in range(3):
-                    for a in rng.sample(ARMS,4):
+                    for a in rng.sample(arms,len(arms)):
                         start = clock()
-                        x = encode(test,i,a)
+                        x = encoder(test,i,a)
                         w,v,b,c = nets[a]
                         table = base.decode(expit(np.maximum(x@w+b,0)@v+c))
                         assert len(table)==11 and max(table[:10])<5 and table[10]<32
