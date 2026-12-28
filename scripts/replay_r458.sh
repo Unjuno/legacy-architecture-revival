@@ -11,3 +11,4 @@ for tool in r444 score452 labels449; do
 done
 PYTHONPATH="$d" python scripts/r458.py "$out" "$p"
 python scripts/report_r458.py "$out"
+python scripts/profile_r458.py "$out" "$p/score452"
