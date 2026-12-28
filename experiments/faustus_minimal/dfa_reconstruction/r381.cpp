@@ -59,7 +59,7 @@ int main(int argc,char** argv) {
     assert(argc==2);
 #endif
     char mode=argv[1][0];
-#ifdef R384
+#if defined(R384) || defined(R389)
     assert(mode=='S' || mode=='H' || mode=='B');
 #else
     assert(mode=='U' || mode=='F' || mode=='B');
@@ -139,6 +139,21 @@ int main() {
             s.best=upper+1;
         }
         auto seeded=elapsed(tick);
+#endif
+#ifdef R389
+        if(mode!='B') {
+            const Byte* chosen=bank+12*idx+1;
+            if(mode=='S') {
+                int floor=*min_element(w,w+9);
+                for(int i=idx+1;i<1024 && bank[12*i]*floor<=upper;i++) {
+                    const Byte* t=bank+12*i+1;
+                    if(lexicographical_compare(t,t+11,chosen,chosen+11)
+                       && cost383(s,t-1)==upper) chosen=t;
+                }
+            }
+            copy_n(chosen,11,s.winner.begin());
+            s.best=upper;
+        } else
 #endif
         s.visit(0,1);
         auto built=elapsed(tick);
