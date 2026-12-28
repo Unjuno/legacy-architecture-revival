@@ -1,3 +1,7 @@
+**[R476](results/r476/README.md) · Individual caps** — Lookahead retained 63.025% correct adoption under independent 5% reversals with worst-target wrong adoption 0.960%. Fixed V cannot reach 60% under the joint constraints. Both fail 10% stress.
+
+**[R475](results/r475/README.md) · Average risk** — Both question trees passed average caps, yet 15–20 of 48 targets exceeded 1% wrong adoption individually under independent errors.
+
 **[R474](results/r474/README.md) · Bounded correction** — Lookahead correctly installed 384/480 single-slot cases with no wrong installations, but wrong adoption reached 17.71% under paired errors.
 
 **[R473](results/r473/README.md) · Verification limits** — Unique decoding recovered 112/480 versus 64 for verification. Greedy balancing held every clean rule.
