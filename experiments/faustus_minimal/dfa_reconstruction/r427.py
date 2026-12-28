@@ -48,7 +48,7 @@ def main(root,tmp,arms='CEPT',step=None):
             for a in arms:
                 trace = np.array([np.fromfile(tmp/f'cache{a}trace{s}',dtype='u1').reshape(20000,3)
                                   for s in range(8)])
-                key = 'X' if a in 'LFA' else 'T' if a=='T' else 'H'
+                key = a if a in 'QG' else 'X' if a in 'LFA' else 'T' if a=='T' else 'H'
                 assert np.array_equal(traces.setdefault(key,trace),trace)
             np.savez_compressed(root/f'{seed}.npz',ids=ids,x=np.packbits(x,axis=1),**traces)
     (root/'meta.json').write_text(json.dumps(meta,indent=2)+'\n')
