@@ -6,8 +6,8 @@ import sys
 import numpy as np
 
 
-def verify(t,policy):
-    s,l,p = (D(int(x))/200 for x in t)
+def verify(t,policy,continuous=False):
+    s,l,p = ((D.from_float(float(x))/100 if continuous else D(int(x))/200) for x in t)
     optimum = [[D(0)]*3 for _ in range(81)]
     actual = [[D(0)]*3 for _ in range(81)]
     for n in reversed(range(80)):

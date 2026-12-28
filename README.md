@@ -1,3 +1,5 @@
+**[R434](results/r434/README.md) · Continuous inputs** — Three late-rate bins had zero observed 1% violations in 75,000 draws. Every projected key remained unique, so construction missed the 20% savings target.
+
 **[R433](results/r433/README.md) · Interpolation failures** — Both R432 guards failed between integer grid points. Of 241,128 new specifications, 54 exceeded 1% operating excess under selective routing and nine under wider routing.
 
 **[R432](results/r432/README.md) · Selective exact fallback** — Adding 90 slots removed all nine grid cases above 1% operating excess. Worst excess fell to 0.9335%. Both registered guards passed on fresh workload draws from the known grid.
