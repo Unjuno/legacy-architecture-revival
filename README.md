@@ -1,3 +1,5 @@
+**[R373](results/r373/README.md) · Candidate pair coverage** — Fixed greedy selection recovered 317/384 languages versus 286 with fixed ranking and 364 with feedback. It took 2.82% longer than feedback in this run and missed the 10% savings target.
+
 **[R372](results/r372/README.md) · Fixed question batches** — Deferring repeated splits reduced them from 485 to 32 but left exact recovery at 295/384. Updating after each reply recovered 362. All three practical targets for the fixed intervention failed.
 
 **[R371](results/r371/README.md) · Feedback frequency** — Updating classical votes after every reply recovered 357/384 fresh languages versus 262 with a fixed batch. Four-question updates recovered 316 and saved 14.41% of measured time, with both practical margins uncertain.

@@ -12,7 +12,7 @@ import numpy as np
 
 def verify(root,cycle=371):
     excluded = set()
-    for n in ([365,368,369,371] if cycle==372 else [365,368,369]):
+    for n in [365,368,369,*range(371,cycle)]:
         with gzip.open(f'results/r{n}/tasks.jsonl.gz','rt') as f:
             excluded.update(tuple(r['gold'][0]) for r in map(json.loads,f))
     length = np.array([(q+1).bit_length()-1 for q in range(511)])
@@ -26,7 +26,7 @@ def verify(root,cycle=371):
             random.Random(r['key']+610000000).shuffle(order)
             weights = r['w']
             factor = np.array([round(1e6*math.tanh(w/2000)**2) for w in weights])[length]
-            for a,batch in [('A',1),(('D',12) if cycle==372 else ('B',4)),('F',12)]:
+            for a,batch in [('A',1),{371:('B',4),372:('D',12),373:('G',12)}[cycle],('F',12)]:
                 used = set()
                 remaining = order.copy()
                 cost = np.zeros(1024,int)
@@ -44,6 +44,20 @@ def verify(root,cycle=371):
                                 parts = np.packbits(v[:,active]^v[:,active[:1]],axis=1)
                                 codes = list(map(bytes,parts))
                                 used.add(bytes(parts.shape[1]))
+                            if a=='G':
+                                signatures = np.zeros(len(active),int)
+                                base = score
+                        if a=='G':
+                            # Rebuild equivalence classes from binary prediction histories.
+                            score = np.zeros(511,np.int64)
+                            for tag in np.unique(signatures):
+                                ids = active[signatures==tag]
+                                if len(ids)>1:
+                                    yes = v[:,ids]@mass[ids]
+                                    score += yes*(mass[ids].sum()-yes)*factor
+                            if not score[remaining].any():
+                                score = base
+                            signatures = 2*signatures+v[q,active]
                         options = remaining
                         if a=='D':
                             options = [k for k in remaining if codes[k] not in used] or remaining
