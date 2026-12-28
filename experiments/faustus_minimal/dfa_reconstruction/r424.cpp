@@ -12,6 +12,7 @@ __attribute__((noinline)) Trace execute424(const Policy& p,const Tape& x){
     }
     return {uint8_t(n),uint8_t(r),uint8_t(e>=2)};
 }
+#ifndef R425_LIBRARY
 int main(int argc,char** argv){
     assert(argc==4);
     string base=argv[2];
@@ -59,3 +60,4 @@ int main(int argc,char** argv){
         }
     }
 }
+#endif
