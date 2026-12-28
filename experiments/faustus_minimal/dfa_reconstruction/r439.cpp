@@ -7,6 +7,7 @@ template<class T> void emit_rows(const vector<T>& v){
     cout.write(reinterpret_cast<const char*>(v.data()),sizeof(T)*v.size());
 }
 
+#ifndef R440_LIBRARY
 int main(int argc,char** argv){
     assert(argc==3);
     mt19937 rng(stoi(argv[1]));
@@ -55,3 +56,4 @@ int main(int argc,char** argv){
     }
     assert(cout);
 }
+#endif
