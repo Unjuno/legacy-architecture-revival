@@ -1,0 +1,54 @@
+{
+  "tied": 22,
+  "changed": 21,
+  "prefix_ns": 623804463,
+  "policy_ns": 66291721,
+  "B": {
+    "expected": 347.43,
+    "actual": 348,
+    "final_ns": 657059363,
+    "gains": 0,
+    "losses": 0
+  },
+  "T": {
+    "expected": 354.1,
+    "actual": 354,
+    "final_ns": 563233393,
+    "gains": 6,
+    "losses": 0
+  },
+  "R1": {
+    "expected": 347.45000000000005,
+    "actual": 348,
+    "final_ns": 699189559,
+    "gains": 0,
+    "losses": 0
+  },
+  "R2": {
+    "expected": 347.45000000000005,
+    "actual": 348,
+    "final_ns": 594856990,
+    "gains": 0,
+    "losses": 0
+  },
+  "R3": {
+    "expected": 347.45000000000005,
+    "actual": 348,
+    "final_ns": 666600376,
+    "gains": 0,
+    "losses": 0
+  },
+  "R_expected": 347.45000000000005,
+  "T-B": {
+    "delta": 0.017369791666666665,
+    "lo": 0.007057291666666667,
+    "hi": 0.02997395833333333,
+    "status": "UNCERTAIN"
+  },
+  "T-R": {
+    "delta": 0.017317708333333338,
+    "lo": 0.006979166666666671,
+    "hi": 0.029896158854166695,
+    "status": "UNCERTAIN"
+  }
+}

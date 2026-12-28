@@ -1,3 +1,5 @@
+**[R403](results/r403/README.md) · Fixed 48-reply budget** — Retargeting the last question corrected six failures without losing a success on R400 replay. Expected improvement was 1.74 pp, with the 1 pp margin uncertain. The policy requires another adaptive round.
+
 **[R402](results/r402/README.md) · One extra reply on ties** — On R400 replay, 22 discriminating questions raised expected exact recoveries to 355.64/384 versus 348.30 with random questions. The 1 pp practical margin remains uncertain. Both policies use extra observations.
 
 **[R401](results/r401/README.md) · Selective learned tie breaking** — On R400 replay only 22/384 tasks had multiple global optima. Each learned fit lost three correct answers. Even ideal tie selection could fix only 13 of 36 baseline errors.
