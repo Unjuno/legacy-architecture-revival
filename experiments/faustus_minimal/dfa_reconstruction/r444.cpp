@@ -16,7 +16,13 @@ long kib(string file,string field){
 }
 
 int main(int argc,char** argv){
+    #ifdef R447_ROUTE
+    assert(argc==5);
+    bool hybrid=argv[1][0]=='H', clamp=argv[1][0]=='C';
+    #else
     assert(argc==4);
+    constexpr bool hybrid=false, clamp=false;
+    #endif
     char a=argv[1][0];
     auto start=Clock::now();
     if(a=='p'||a=='t'){
@@ -25,7 +31,7 @@ int main(int argc,char** argv){
         cerr<<elapsed(start)<<" "<<kib("status","VmHWM")<<"\n";
         return 0;
     }
-    assert(a=='P'||a=='T'||a=='A');
+    assert(hybrid||clamp||a=='P'||a=='T'||a=='A');
     constexpr int n=250;
     #ifdef R446_RETAIN
     constexpr int streams=4;
@@ -40,8 +46,8 @@ int main(int argc,char** argv){
     vector<Node> tree;
     Buffer data;
     checkpoint();
-    if(a=='P') restore(argv[2],data,267754);
-    if(a=='T') restore(argv[2],tree,stoi(argv[3]));
+    if(hybrid||clamp||a=='P') restore(argv[2],data,267754);
+    if(hybrid||a=='T') restore(argv[hybrid?4:2],tree,stoi(argv[3]));
     auto setup=elapsed(start);
     checkpoint();
     long long ns=0;
@@ -54,11 +60,13 @@ int main(int argc,char** argv){
         start=Clock::now();
         for(int i=0;i<n;i++){
             auto t=grid[i];
-            if(a=='T') build_rates(80,t,out[i],tree);
+            if(a=='T'||(hybrid&&t[0]<=3)) build_rates(80,t,out[i],tree);
             else {
                 auto k=quantize(t,'H');
                 if(a=='A') opt[i]=oracle(t);
-                if(a=='A'||t[0]<=3||k[1]==10||k[1]==27){
+                if(clamp&&t[0]<=3)
+                    k=Rates{3,t[1]<=4?2.:t[1]<=17?9.:26.,round(t[2]*2)/2};
+                if(a=='A'||(!clamp&&t[0]<=3)||k[1]==10||k[1]==27){
                     ++bypass;
                     build_rates(80,k,out[i],{});
                 }else{
