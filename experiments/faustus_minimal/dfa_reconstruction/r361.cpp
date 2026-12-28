@@ -3,7 +3,7 @@
 
 // Same contract as acquire360, plus count of materialized prediction rows.
 // Final winner is independently selected by select348 in both paths.
-template<int batch, bool diverse=false, bool cover=false> static int acquire_batch(const uint8_t* bank,int* order,int (*ask)(int),
+template<int batch, bool diverse=false, bool cover=false, bool reset=false> static int acquire_batch(const uint8_t* bank,int* order,int (*ask)(int),
                           const int* factors,const int* prefix,const int* weight,int* count) {
     vector<Byte> votes;
     votes.reserve(1024*512);
@@ -37,7 +37,8 @@ template<int batch, bool diverse=false, bool cover=false> static int acquire_bat
             if(c<best) best=c;
         }
         PairCoverage pairs;
-        static_assert(!cover || (batch==12 && !diverse));
+        static_assert(!cover || !diverse);
+        static_assert(!reset || (cover && batch==12));
         int yes[512]={},total=0;
         for(int i=0;i<n;i++) {
             int gap=costs[i]-best;
@@ -54,7 +55,12 @@ template<int batch, bool diverse=false, bool cover=false> static int acquire_bat
                 }
             }
             int mass=int(lround(1024*exp(-gap/1000.0)));
-            if constexpr(cover) pairs.mass.push_back(mass);
+            if constexpr(cover) {
+                // Rows cached at earlier updates can now have zero mass.
+                int row=(slot[i]-1)/512;
+                if(row>=int(pairs.mass.size())) pairs.mass.resize(row+1);
+                pairs.mass[row]=mass;
+            }
             total+=mass;
             const auto* v=votes.data()+slot[i]-1;
             for(int q=0;q<512;q++) yes[q]+=mass*v[q];
@@ -64,6 +70,9 @@ template<int batch, bool diverse=false, bool cover=false> static int acquire_bat
         if constexpr(cover) pairs.initialize();
         bool deferred[511]={};
         for(int offset=0;offset<batch;offset++) {
+            if constexpr(reset) {
+                if(offset==6) pairs.initialize();
+            }
             long long gains[511]={};
             if constexpr(cover) pairs.score(votes.data(),gains);
             long long high=-1, fallback=-1;

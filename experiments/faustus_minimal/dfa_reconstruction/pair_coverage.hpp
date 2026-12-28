@@ -9,8 +9,9 @@ struct PairCoverage {
     std::vector<std::vector<int>> groups;
 
     void initialize() {
+        groups.clear();
         groups.emplace_back();
-        for(int i=0;i<int(mass.size());++i) groups.back().push_back(i);
+        for(int i=0;i<int(mass.size());++i) if(mass[i]) groups.back().push_back(i);
     }
 
     void score(const uint8_t* votes, long long* gains) const {

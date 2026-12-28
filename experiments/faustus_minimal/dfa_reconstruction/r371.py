@@ -6,7 +6,7 @@ from r368 import (acquire, solve, prepare368, os, gzip, json, clock, np, five_ta
 
 
 def main(root,so,exe,cycle=371):
-    arms = {371:"ABF",372:"ADF",373:"AGF"}[cycle]
+    arms = {371:"ABF",372:"ADF",373:"AGF",374:"AFBGRM"}[cycle]
     root.mkdir()
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0,{cpu})
@@ -19,7 +19,8 @@ def main(root,so,exe,cycle=371):
     lib = ct.CDLL(so)
     policies = {'A':calls}
     for a in arms[1:]:
-        fn = getattr(lib,'acquire373G' if a=='G' else 'acquire372D' if a=='D' else 'acquire371'+a)
+        version = 374 if cycle==374 and a in 'BRM' else {'G':373,'D':372}.get(a,371)
+        fn = getattr(lib,f'acquire{version}{a}')
         fn.argtypes = calls.acquire361.argtypes
         policies[a] = SimpleNamespace(decode323=calls.decode323,acquire361=fn,select348=calls.select348)
     meta['excluded'] = len(seen)
@@ -39,19 +40,19 @@ def main(root,so,exe,cycle=371):
                     row['fit'] = fit
                     row['cal'] = elapsed+fit['base']+fit['convert']
                 row.update(key=key,gold=gold,w=w.tolist())
-                for a in random.Random(key).sample(arms,3):
+                for a in random.Random(key).sample(arms,len(arms)):
                     src = trial(policies[a],key,gold,w,p,None,offset=(cycle+600)*1000000,order_override='L')
                     pool = src['Cbank']['pool']
                     assert row.setdefault('pool',pool)==pool
                     row[a] = dict(trace=src['L']['trace'],acquire=src['L']['acquire'],
                                   supply=src['common']+src['Cbank']['retrieve']+src['L']['acquire'])
                 rows.append(row)
-            for a in random.Random(seed).sample(arms,3):
+            for a in random.Random(seed).sample(arms,len(arms)):
                 solve(exe,rows,a,meta)
             for r in rows:
                 test = words(r['key'],(cycle+600)*1000000)
                 truth = bytes(m.accepts(*r['gold'],x) for x in test)
-                for a in random.Random(r['key']+cycle).sample(arms,3):
+                for a in random.Random(r['key']+cycle).sample(arms,len(arms)):
                     rec = r[a]
                     raw = bytes.fromhex(rec['model'])
                     model = raw[:10],raw[10]
