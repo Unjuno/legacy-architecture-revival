@@ -1,3 +1,5 @@
+**[R467](results/r467/README.md) · Fresh inputs and cached widths** — Direct CART saved 55 ms (about 0.13%) over optimized enumeration at 16 fresh blocks but lost 51 ms with recurring slots. Four blocks failed both gates against the optimized control.
+
 **[R466](results/r466/README.md) · Flexible probe order** — Classical reordering cut modeled cost by 31.0–55.5%. Direct width prediction failed the single-use speed gate. Projected reuse favored it only on uniform inputs.
 
 **[R465](results/r465/README.md) · Exact acquisition limit** — Even free scheduling with foresight cannot reach 1.247× over rounded A on the 72 archived lifetimes under ordered exact reads at 40 µs per equivalent.
