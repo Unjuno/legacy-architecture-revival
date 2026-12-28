@@ -1,3 +1,5 @@
+**[R415](results/r415/README.md) · Exact early stopping** — Sequential checks cut extra requests by 31.44% at 30% noise while preserving all 1024 decisions. A 1 KiB compiled schedule reduced the equal-weight probe-plus-round objective from 11 to 10.47.
+
 **[R414](results/r414/README.md) · Reference checks** — Ten checks per 128 tasks saved 27.93% of extra requests at 30% noise but increased them by 54.84% at nominal noise. The benefit depends on checks tracking the task channel.
 
 **[R413](results/r413/README.md) · Unknown last-reply noise** — Historical calibration saved 67% of extra requests while retaining accuracy against the ungated policy across four simulated shifts. At 30% error, stopping after 48 replies recovered more languages. Earlier observations stayed fixed.
