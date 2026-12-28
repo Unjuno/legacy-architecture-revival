@@ -1,3 +1,5 @@
+**[R384](results/r384/README.md) · Question selection width** — Using 128 of 1024 candidates cut selection time from 412 to 99 ms but lost 13 exact recoveries across 384 tasks. Long-word accuracy met the one-point margin.
+
 **[R383](results/r383/README.md) · Verified search bounds** — Reusing retrieved candidates reduced native time from 7.217 to 2.435 s across 384 synthetic tasks with identical outputs. Both arms use classical search.
 
 **[R382](results/r382/README.md) · Lossless endpoint packing** — Retaining all 160,675 graphs while packing two endpoint IDs per byte saved 39.4–40.1% of native worker peak RAM. All 4,608 replays matched R381 full results. Native time ratio was 0.964.

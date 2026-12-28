@@ -10,3 +10,5 @@ g++ -std=c++17 -O3 -mavx2 -mpopcnt -DR382_PACKED -DR383 -DR384 "$d/r381.cpp" -o 
 g++ -std=c++17 -I"$d" scripts/test_r383.cpp -o "$p/check"
 "$p/check"
 python "$d/r384.py" "$out" "$p"
+python scripts/test_r384.py "$out" > "$out/audit.json"
+python scripts/r384_analysis.py "$out" > "$out/summary.json"
