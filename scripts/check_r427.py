@@ -7,8 +7,8 @@ import gzip
 import numpy as np
 
 
-def report(root,extended=False):
-    arms = 'CEPTLF' if extended else 'CEPT'
+def report(root,extended=False,step=None):
+    arms = 'LPT' if step is not None else 'CEPTLF' if extended else 'CEPT'
     runs = list(map(json.loads,(root/'runs.jsonl').read_text().splitlines()))
     meta = read(root/'meta.json')['fits']
     assert len(runs)==120*len(arms) and len(meta)==3
@@ -18,14 +18,14 @@ def report(root,extended=False):
     rows = []
     for i,m in enumerate(meta):
         seed,fit = m['seed'],m['fit']
-        assert (seed,fit)==(42701+i,41911+i)
+        assert (seed,fit)==((42701 if step is None else 42901)+i,41911+i)
         with gzip.open(f'results/r420/{fit}.bin.gz') as f:
             policies = np.frombuffer(f.read(),'u1').reshape(35700,2,158)
         with np.load(root/f'{seed}.npz') as f:
             ids = f['ids']
             x = np.unpackbits(f['x'],axis=1)
             assert ids.shape==(8,20000) and x.shape==(160000,80)
-            if extended:
+            if extended and step is None:
                 with np.load(f'results/r427/{seed}.npz') as old:
                     assert all(np.array_equal(old[k],f[k]) for k in old.files)
             visited,unseen = set(),[]
@@ -41,6 +41,10 @@ def report(root,extended=False):
                 seen.update(routed)
                 unseen.append(len(set(unique)-visited))
                 visited.update(unique)
+            if step is not None:
+                assert unseen==[10000]+[step]*7
+                for left,right in zip(ids,ids[1:]):
+                    assert len(set(left)&set(right))==10000-step
             prefix = np.pad(x.cumsum(axis=1,dtype=int),((0,0),(1,0)))
             ix = np.arange(len(x))
             for a in ('HTX' if extended else 'HT'):
@@ -75,6 +79,16 @@ def report(root,extended=False):
             full[a] = med.astype(int).tolist()
             extra = np.where((a in 'LF')|((ids<3060)&(a!='T')),0,t-d).sum(axis=1)
             priced[a] = (med+80000*extra.cumsum()).astype(float).tolist()
+        if step is not None:
+            best = min(priced[a][-1] for a in 'PT')
+            exact = full['L'][-1]
+            baseline = float(d.sum())*80000
+            gap = np.where(ids<3060,0,t-d)
+            rows.append(dict(seed=seed,misses=unseen,routed=fresh,cpu_ns=full,priced_ns=priced,
+                             total_ns={a:v[-1]+baseline for a,v in priced.items()},
+                             lazy_saving=1-exact/best,hybrid_saving=1-priced['P'][-1]/exact,
+                             relative=float(np.mean(gap/d))))
+            continue
         if extended:
             best = min(full[a][-1] for a in 'LF')
             metrics = {}
@@ -94,6 +108,8 @@ def report(root,extended=False):
                             zip(full['E'][k:],full[a][k:]))),None)
         rows.append(dict(seed=seed,cold=cold,fresh=fresh,cpu_ns=full,priced_ns=priced,
                          saving=saving,sustained=lead))
+    if step is not None:
+        return rows
     if extended:
         return dict(status={a:verdict([r['metrics'][a]['passed'] for r in rows]) for a in 'PT'},rows=rows)
     return dict(status={a:verdict([r['saving'][a]>=.05 for r in rows]) for a in 'CP'},rows=rows)

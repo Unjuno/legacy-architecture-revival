@@ -8,7 +8,7 @@ import sys
 import numpy as np
 
 
-def main(root,tmp,arms='CEPT'):
+def main(root,tmp,arms='CEPT',step=None):
     root.mkdir()
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0,{cpu})
@@ -23,10 +23,15 @@ def main(root,tmp,arms='CEPT'):
     pool = np.random.default_rng(42700).permutation([i for i,t in enumerate(grid) if t not in train])
     with (root/'runs.jsonl').open('x') as dst:
         for i in range(3):
-            seed,fit = 42701+i,41911+i
+            seed,fit = (42701 if step is None else 42901)+i,41911+i
             rng = np.random.default_rng(seed)
-            ids = np.array([rng.permutation(np.tile(rng.choice(pool,10000,replace=False),2))
-                            for _ in range(8)])
+            if step is None:
+                ids = np.array([rng.permutation(np.tile(rng.choice(pool,10000,replace=False),2))
+                                for _ in range(8)])
+            else:
+                order = rng.permutation(pool)
+                ids = np.array([rng.permutation(np.tile(order[j*step:j*step+10000],2))
+                                for j in range(8)])
             rates = np.asarray(grid)[ids.ravel()][:,(np.arange(80)>=64).astype(int)]
             x = (rng.integers(100,size=rates.shape)<rates).astype('u1')
             x.tofile(tmp/'cachex')

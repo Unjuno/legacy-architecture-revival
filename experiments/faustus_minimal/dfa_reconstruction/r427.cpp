@@ -21,7 +21,9 @@ int main(int argc,char** argv){
     cout<<elapsed(start)<<"\n";
     mt19937 rng(stoi(argv[3]));
     for(int rep=0;rep<5;rep++){
-#ifdef R428
+#ifdef R429
+        string jobs="LPT";
+#elif defined(R428)
         string jobs="CEPTLF";
 #else
         string jobs="CEPT";
