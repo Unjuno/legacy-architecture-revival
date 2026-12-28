@@ -9,7 +9,7 @@ from test_r350 import votes
 from test_r310 import run,equivalent
 
 
-def audit(root,*,fresh=False,shared=42,first_seed=38501):
+def audit(root,*,fresh=False,shared=42,first_seed=38501,bank_only=False):
     stats = {a:dict(exact=0,correct=0,gains=0,losses=0,changed_trace=0) for a in 'BHS'}
     with gzip.open(root/'tasks.jsonl.gz') as f, gzip.open('results/r381/tasks.jsonl.gz') as g:
         seen = set()
@@ -56,6 +56,10 @@ def audit(root,*,fresh=False,shared=42,first_seed=38501):
                     cost += w*(run(model,x)!=y)
                     loss += w*(pred[q]!=y)
                 assert cost==z['cost']<=z['upper']==loss.min() and z['index']==loss.argmin()
+                if bank_only and a!="B":
+                    assert trace==old["trace"] and z["visits"]==z["leaves"]==0
+                    winners = bank[np.flatnonzero(loss==cost),1:]
+                    assert model==(bytes(winners[0]) if a=="H" else min(map(bytes,winners)))
                 s['exact']+=z['exact']
                 s['correct']+=z['correct']
                 s['gains']+=z['exact'] and not old['exact']

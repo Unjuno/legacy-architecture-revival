@@ -1,3 +1,5 @@
+**[R389](results/r389/README.md) · Bank-only construction** — Removing final search sped up construction plus 128 predictions per task by 2.33x on 384 fresh tasks. Long-word accuracy passed. Exact recovery fell from 335 to 333 and remains uncertain. Both lost targets were absent from the bank.
+
 **[R388](results/r388/README.md) · Independent ranking replication** — On 384 fresh tasks, learned tie ranking recovered six more languages than classical ties but took 18.2% longer. The speed criterion failed. Bank-only selection warrants a timed test.
 
 **[R387](results/r387/README.md) · Early learned ranking** — R339 tie breaking recovered 354/384 languages vs 351 with classical ranking and 353 with all candidates. All three registered comparisons remain uncertain on R385 reuse.
