@@ -1,3 +1,5 @@
+**[R462](results/r462/README.md) · Payback depends on traffic** — At 160,000 requests and an assumed 40 µs per equivalent, leaf selection lost at 1% regional traffic and saved time on average at 5.8825% and 15%. Median savings at 15% were only 0.0162%.
+
 **[R461](results/r461/README.md) · Matched lifetimes** — At an assumed 40 µs per equivalent, 160,000 requests was the first tested lifetime with positive mean savings on both metrics. At 80,000 savings remained uncertain. R460 inputs reused.
 
 **[R460](results/r460/README.md) · Longer reuse** — With 320,000 requests per build, fused leaf selection saved 20.54 ms on average at an assumed 40 µs per observed probe equivalent. Measured processing alone increased by 4.85 ms.
