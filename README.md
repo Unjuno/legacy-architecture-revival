@@ -1,3 +1,5 @@
+**[R391](results/r391/README.md) · Shared suffix conflicts** — On R390 replay, earlier pruning saved 75.8% of fallback nodes and 17.7% of native time with identical outputs. Maximum worker peak increased 20 KiB.
+
 **[R390](results/r390/README.md) · Certified fallback** — Skipping 348 of 384 searches preserved every canonical table under independent exhaustive verification. Native savings were 25.9%, below the 50% target.
 
 **[R389](results/r389/README.md) · Bank-only construction** — Removing final search sped up construction plus 128 predictions per task by 2.33x on 384 fresh tasks. Long-word accuracy passed. Exact recovery fell from 335 to 333 and remains uncertain. Both lost targets were absent from the bank.
