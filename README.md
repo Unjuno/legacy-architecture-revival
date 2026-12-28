@@ -1,3 +1,5 @@
+**[R455](results/r455/README.md) · Regional sampling** — At 256 labels, stratification saved 0.0119% of mean expected work vs iid sampling. Observed savings and reductions in training variability remained uncertain.
+
 **[R454](results/r454/README.md) · Training sensitivity** — Across three draws and three CART states, draw differences accounted for 84.83% of variation in the low-rate expected work gap. The realized contrast remained uncertain.
 
 **[R453](results/r453/README.md) · Crossed inputs and fits** — The same specialist pair lost on expected work across all three input blocks. Low-rate losses outweighed grid savings. Realized differences remained uncertain.
