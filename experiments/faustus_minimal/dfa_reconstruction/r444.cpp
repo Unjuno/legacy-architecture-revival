@@ -17,7 +17,11 @@ long kib(string file,string field){
 
 int main(int argc,char** argv){
     #ifdef R447_ROUTE
+    #ifdef R461_PREFIX
+    assert(argc==6);
+    #else
     assert(argc==5);
+    #endif
     bool hybrid=argv[1][0]=='H', clamp=argv[1][0]=='C';
     #else
     assert(argc==4);
@@ -33,7 +37,10 @@ int main(int argc,char** argv){
     }
     assert(hybrid||clamp||a=='P'||a=='T'||a=='A');
     constexpr int n=250;
-    #ifdef R452_LONG
+    #ifdef R461_PREFIX
+    const int streams=stoi(argv[5]);
+    assert(streams==1 || streams==2 || streams==4);
+    #elif defined(R452_LONG)
     constexpr int streams=16;
     #elif defined(R446_RETAIN)
     constexpr int streams=4;
