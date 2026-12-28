@@ -1,3 +1,5 @@
+**[R448](results/r448/README.md) · Hybrid confirmation** — At an assumed 40 µs per equivalent, expected savings passed conditional tests on fresh streams. Realized savings vs CART remained uncertain. CART alone served faster and used less model storage.
+
 **[R447](results/r447/README.md) · Low-rate bypass** — Routing 5.9% of requests to CART removed 91–99% of the service gap but increased modeled cost at 80 µs per probe equivalent. A narrower price range favored combining the two assets in exploratory analysis.
 
 **[R446](results/r446/README.md) · Retained deployment** — Across 960,000 fresh requests CART served about four times faster. Packed DP reduced modeled full cost by 0.010–0.065% on realized tapes at an assumed 80 µs per probe equivalent.
