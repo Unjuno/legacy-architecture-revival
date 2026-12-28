@@ -1,3 +1,5 @@
+**[R472](results/r472/README.md) · Selective rule installation** — Targeted checks prevented all wrong installations with a single reversal but held 416/480 cases. A hidden field constant during questioning escaped detection in all 192 cases.
+
 **[R471](results/r471/README.md) · Adaptive reference rules** — Six probes recovered all 48 signed orders. Three targeted labels fixed all 48 R470 group errors. The generated descriptor beat the table but missed 2× against explicit tuple comparison.
 
 **[R470](results/r470/README.md) · Reference agenda** — Signed order induction recovered the complete comparator in 22/24 fits. A 27-byte table was slower than explicit tuple ordering. Synthetic supplied features only.
