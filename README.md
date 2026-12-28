@@ -1,3 +1,5 @@
+**[R456](results/r456/README.md) · Sampling design confirmation** — The selected 4 × 8 × 8 design showed no clear advantage over iid or the prior grid on fresh draws. All four paired intervals included zero.
+
 **[R455](results/r455/README.md) · Regional sampling** — At 256 labels, stratification saved 0.0119% of mean expected work vs iid sampling. Observed savings and reductions in training variability remained uncertain.
 
 **[R454](results/r454/README.md) · Training sensitivity** — Across three draws and three CART states, draw differences accounted for 84.83% of variation in the low-rate expected work gap. The realized contrast remained uncertain.
