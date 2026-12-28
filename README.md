@@ -1,3 +1,5 @@
+**[R390](results/r390/README.md) · Certified fallback** — Skipping 348 of 384 searches preserved every canonical table under independent exhaustive verification. Native savings were 25.9%, below the 50% target.
+
 **[R389](results/r389/README.md) · Bank-only construction** — Removing final search sped up construction plus 128 predictions per task by 2.33x on 384 fresh tasks. Long-word accuracy passed. Exact recovery fell from 335 to 333 and remains uncertain. Both lost targets were absent from the bank.
 
 **[R388](results/r388/README.md) · Independent ranking replication** — On 384 fresh tasks, learned tie ranking recovered six more languages than classical ties but took 18.2% longer. The speed criterion failed. Bank-only selection warrants a timed test.
