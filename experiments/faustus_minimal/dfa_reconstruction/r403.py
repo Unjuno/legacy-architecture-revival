@@ -38,17 +38,18 @@ def policy(tables,prefix,original,key):
                    for i in range(1,4)})
 
 
-def main(root):
-    root.mkdir()
+def main(root,rows=None):
+    if rows is None:
+        root.mkdir()
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0,{cpu})
     meta = dict(cpu=next(s.strip() for s in Path('/proc/cpuinfo').read_text().splitlines()
                          if s.startswith('model name')),affinity=cpu,python=sys.version,numpy=np.__version__,
                 revision=subprocess.getoutput('git rev-parse HEAD'))
-    with (root/'meta.json').open('x') as f:
+    with (root/("meta.json" if rows is None else "suffix_meta.json")).open('x') as f:
         print(json.dumps(meta,indent=2),file=f)
     with (root/'tasks.jsonl').open('x') as out:
-        for row in load(400):
+        for row in (load(400) if rows is None else rows):
             key = row['key']
             z = next(t for t in row['runs'] if t['arm']=='H')
             prefix = z['trace'][:47]

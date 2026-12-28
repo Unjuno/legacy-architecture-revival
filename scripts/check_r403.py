@@ -9,14 +9,14 @@ from check_r402 import read,votes,equivalent
 from check_r396 import minimal
 
 
-def check(root,so):
+def check(root,so,refs=None):
     lib = ct.CDLL(so)
     lib.init367.restype = None
     lib.init367()
     lib.count401.argtypes = [ct.c_void_p,ct.c_void_p,ct.c_int]
     lib.check367.argtypes = [ct.c_void_p]*3
     with (root/'tasks.jsonl').open() as src:
-        for r,ref in zip(map(json.loads,src),read(400),strict=True):
+        for r,ref in zip(map(json.loads,src),read(400) if refs is None else refs,strict=True):
             key = r['key']
             assert key==ref['key']
             old = next(z for z in ref['runs'] if z['arm']=='H')
