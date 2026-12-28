@@ -1,3 +1,5 @@
+**[R425](results/r425/README.md) · Selective fallback** — Routing roughly 8–9% of requests to exact DP removed about 42% of excess expected probe work. Neither timing run met the 5% avoidable cost target.
+
 **[R424](results/r424/README.md) · First service** — Including one in-memory execution per schedule, direct trees saved 26.53–39.95% against lazy exact DP across three held-out workload blocks. Prebuilt dense lookup won when creation was excluded.
 
 **[R423](results/r423/README.md) · Exact schedule packing** — Dense references saved 16.83% over R422. At 50% distinct inputs session time changed by −5.88% to +5.31%. Conversion outweighed first-session savings.
