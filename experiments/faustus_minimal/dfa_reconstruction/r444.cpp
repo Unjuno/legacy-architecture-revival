@@ -33,7 +33,9 @@ int main(int argc,char** argv){
     }
     assert(hybrid||clamp||a=='P'||a=='T'||a=='A');
     constexpr int n=250;
-    #ifdef R446_RETAIN
+    #ifdef R452_LONG
+    constexpr int streams=16;
+    #elif defined(R446_RETAIN)
     constexpr int streams=4;
     #else
     constexpr int streams=1;
