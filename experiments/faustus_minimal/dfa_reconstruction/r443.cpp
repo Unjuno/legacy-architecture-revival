@@ -59,6 +59,7 @@ void decode443(const Buffer& data,int key,Policy& out){
     for(int n=0;n<80;n++) for(int j=(n==79);j<=min(1,n);j++)
         assert(out[slot(n,j,80)]>=1 && out[slot(n,j,80)]<=80-n);
 }
+#ifndef R444_LIBRARY
 int main(int argc,char** argv){
     assert(argc==4);
     constexpr int n=20000, total=4*n;
@@ -121,3 +122,4 @@ int main(int argc,char** argv){
         }
     }
 }
+#endif
