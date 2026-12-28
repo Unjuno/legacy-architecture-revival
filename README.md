@@ -1,3 +1,5 @@
+**[R428](results/r428/README.md) · Full exact controls** — At 80 µs per observation equivalent the persistent hybrid saved 15.71–21.47% of avoidable cost but only 0.027–0.039% of modeled total cost. Pure generation missed the 5% avoidable target.
+
 **[R427](results/r427/README.md) · Eight-session payback** — Precomputing the routed prefix saved 22–24% over resetting the lazy cache each session. Persisting lazy results removed the reliable advantage.
 
 **[R426](results/r426/README.md) · Fallback cache** — Restricting the cache saved 91.43% of its payload. Initializing it saved about 0.5 ms, while removing first misses in a diagnostic saved 13–15 ms. The 5% cost target failed in the primary run.
