@@ -1,3 +1,5 @@
+**[R466](results/r466/README.md) · Flexible probe order** — Classical reordering cut modeled cost by 31.0–55.5%. Direct width prediction failed the single-use speed gate. Projected reuse favored it only on uniform inputs.
+
 **[R465](results/r465/README.md) · Exact acquisition limit** — Even free scheduling with foresight cannot reach 1.247× over rounded A on the 72 archived lifetimes under ordered exact reads at 40 µs per equivalent.
 
 **[R464](results/r464/README.md) · Paired timing** — Interleaved trials reduced observed variability. Modeled mean trace savings were 5.29–6.79 ms per lifetime. Endpoint equivalence remains uncertain.
