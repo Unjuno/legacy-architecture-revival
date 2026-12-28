@@ -141,9 +141,29 @@ int main() {
         auto seeded=elapsed(tick);
 #endif
 #ifdef R389
+#ifdef R390
+        int bound=-1;
         if(mode!='B') {
+            int d=bank[12*1023];
+            assert(d<=36);
+            bound=d*(*min_element(w,w+9));
+            if(mode=='H') {
+                int weights[36];
+                copy_n(s.w,36,weights);
+                sort(weights,weights+36);
+                bound=0;
+                for(int i=0;i<d;i++) bound+=weights[i];
+            }
+        }
+        if(bound>upper) {
+#else
+        if(mode!='B') {
+#endif
             const Byte* chosen=bank+12*idx+1;
-            if(mode=='S') {
+#ifndef R390
+            if(mode=='S')
+#endif
+            {
                 int floor=*min_element(w,w+9);
                 for(int i=idx+1;i<1024 && bank[12*i]*floor<=upper;i++) {
                     const Byte* t=bank+12*i+1;
