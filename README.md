@@ -1,3 +1,7 @@
+**[R474](results/r474/README.md) · Bounded correction** — Lookahead correctly installed 384/480 single-slot cases with no wrong installations, but wrong adoption reached 17.71% under paired errors.
+
+**[R473](results/r473/README.md) · Verification limits** — Unique decoding recovered 112/480 versus 64 for verification. Greedy balancing held every clean rule.
+
 **[R472](results/r472/README.md) · Selective rule installation** — Targeted checks prevented all wrong installations with a single reversal but held 416/480 cases. A hidden field constant during questioning escaped detection in all 192 cases.
 
 **[R471](results/r471/README.md) · Adaptive reference rules** — Six probes recovered all 48 signed orders. Three targeted labels fixed all 48 R470 group errors. The generated descriptor beat the table but missed 2× against explicit tuple comparison.
