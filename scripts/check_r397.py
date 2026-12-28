@@ -27,7 +27,7 @@ def inputs(r,arm='H'):
     return raw,marginal
 
 
-def verify(root,*,arms=ARMS,scale=None):
+def verify(root,*,arms=ARMS,scale=None,auxiliary_fn=None):
     original = rows(Path('results/r395'))
     trials = rows(root)
     assert len(trials)==1152 and len(original)==384
@@ -47,7 +47,9 @@ def verify(root,*,arms=ARMS,scale=None):
             truth = bytes(run(gold,s) for s in words)
             result = dict(seed=trial['seed'],key=r['key'])
             for a,(w,v,b,c) in nets.items():
-                if scale is None:
+                if auxiliary_fn is not None:
+                    x = np.r_[auxiliary_fn(a,r,blocks,i)*scale,np.array(r["w"])/5000,marginal]
+                elif scale is None:
                     x = np.r_[raw if a!='M' else np.zeros(511),np.array(r['w'])/5000,
                               dict(R=np.zeros(55),M=marginal,J=marginal,U=blocks[i-1][1])[a]]
                 else:

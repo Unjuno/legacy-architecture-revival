@@ -1,3 +1,5 @@
+**[R399](results/r399/README.md) · Question presence and answer alignment** — Presence alone stayed within 1 pp of marginal-only decoding. Adding signed replies failed to outperform stagewise shuffled replies. All arms retained answer-derived marginals on R395 replay.
+
 **[R398](results/r398/README.md) · Auxiliary input scale** — Matching training block norms recovered 4.17 pp over unscaled joint input but still trailed marginal-only decoding by 2.17 pp. All six R397 control fits reproduced exactly.
 
 **[R397](results/r397/README.md) · Matched decoder inputs** — With identical model sizes and training budgets, retrieval marginals improved exact recovery by 91.49 pp over raw replies. Adding raw replies to marginals lost 6.34 pp. R395 replay, all fits reached the epoch cap.
