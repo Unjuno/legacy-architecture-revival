@@ -1,8 +1,9 @@
 #include "r360.cpp"
+#include "pair_coverage.hpp"
 
 // Same contract as acquire360, plus count of materialized prediction rows.
 // Final winner is independently selected by select348 in both paths.
-template<int batch, bool diverse=false> static int acquire_batch(const uint8_t* bank,int* order,int (*ask)(int),
+template<int batch, bool diverse=false, bool cover=false> static int acquire_batch(const uint8_t* bank,int* order,int (*ask)(int),
                           const int* factors,const int* prefix,const int* weight,int* count) {
     vector<Byte> votes;
     votes.reserve(1024*512);
@@ -35,6 +36,8 @@ template<int batch, bool diverse=false> static int acquire_batch(const uint8_t* 
             }
             if(c<best) best=c;
         }
+        PairCoverage pairs;
+        static_assert(!cover || (batch==12 && !diverse));
         int yes[512]={},total=0;
         for(int i=0;i<n;i++) {
             int gap=costs[i]-best;
@@ -51,14 +54,18 @@ template<int batch, bool diverse=false> static int acquire_batch(const uint8_t* 
                 }
             }
             int mass=int(lround(1024*exp(-gap/1000.0)));
+            if constexpr(cover) pairs.mass.push_back(mass);
             total+=mass;
             const auto* v=votes.data()+slot[i]-1;
             for(int q=0;q<512;q++) yes[q]+=mass*v[q];
         }
         // In the fixed batch all materialized rows have positive mass.
         static_assert(!diverse || batch==12);
+        if constexpr(cover) pairs.initialize();
         bool deferred[511]={};
         for(int offset=0;offset<batch;offset++) {
+            long long gains[511]={};
+            if constexpr(cover) pairs.score(votes.data(),gains);
             long long high=-1, fallback=-1;
             int idx=-1, backup=-1;
             for(int j=0;j<475;j++) {
@@ -66,6 +73,11 @@ template<int batch, bool diverse=false> static int acquire_batch(const uint8_t* 
                 if(q<0) continue;
                 int len=31-__builtin_clz(unsigned(q+1));
                 long long score=1LL*yes[q]*(total-yes[q])*factors[len];
+                if constexpr(cover) {
+                    if(score>fallback) {fallback=score; backup=j;}
+                    score=gains[q]*factors[len];
+                    if(!score) continue;
+                }
                 if constexpr(diverse) {
                     if(score>fallback) {fallback=score; backup=j;}
                     if(deferred[q] || !yes[q] || yes[q]==total) continue;
@@ -85,6 +97,7 @@ template<int batch, bool diverse=false> static int acquire_batch(const uint8_t* 
                     deferred[k]=(i==votes.size());
                 }
             }
+            if constexpr(cover) pairs.split(votes.data(),q);
             order[idx]=-1;
             queries[36+step+offset]=q;
             lengths[36+step+offset]=31-__builtin_clz(unsigned(q+1));

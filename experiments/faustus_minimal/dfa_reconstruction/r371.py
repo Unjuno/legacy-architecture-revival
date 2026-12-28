@@ -6,12 +6,12 @@ from r368 import (acquire, solve, prepare368, os, gzip, json, clock, np, five_ta
 
 
 def main(root,so,exe,cycle=371):
-    arms = {371:"ABF",372:"ADF"}[cycle]
+    arms = {371:"ABF",372:"ADF",373:"AGF"}[cycle]
     root.mkdir()
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0,{cpu})
     seen,meta,calls = prepare368(so,cpu)
-    for n in ([368,369] if cycle==371 else [368,369,371]):  # R366 and R367 reuse R365 graphs
+    for n in [368,369,*range(371,cycle)]:  # R366 and R367 reuse R365 graphs
         opener = open if n<368 else gzip.open
         suffix = '' if n<368 else '.gz'
         with opener(f'results/r{n}/tasks.jsonl{suffix}','rt') as f:
@@ -19,7 +19,7 @@ def main(root,so,exe,cycle=371):
     lib = ct.CDLL(so)
     policies = {'A':calls}
     for a in arms[1:]:
-        fn = getattr(lib,'acquire372D' if a=='D' else 'acquire371'+a)
+        fn = getattr(lib,'acquire373G' if a=='G' else 'acquire372D' if a=='D' else 'acquire371'+a)
         fn.argtypes = calls.acquire361.argtypes
         policies[a] = SimpleNamespace(decode323=calls.decode323,acquire361=fn,select348=calls.select348)
     meta['excluded'] = len(seen)
