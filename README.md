@@ -1,3 +1,5 @@
+**[R452](results/r452/README.md) · Sustained service** — Across 3.84 million fresh requests the specialist lost its consistent expected cost advantage over the larger tree once construction was excluded. Observed work left both comparisons uncertain. The compact single tree served fastest.
+
 **[R451](results/r451/README.md) · Equal teacher budgets** — With 11,761 identical labels the specialist hybrid cost less to build. A similarly sized single tree served faster. Most modeled savings came from construction on reused synthetic streams.
 
 **[R450](results/r450/README.md) · Independent specialist test** — On 960,000 fresh synthetic requests, the regional hybrid saved 0.058–0.061% of modeled full cost vs CART using observed work at 40 µs per equivalent. CART served faster. The hybrid used fewer binary bytes.
