@@ -9,3 +9,4 @@ trap 'rm -f "$p/loss.so" "$p/worker" "$p/check.so"; rmdir "$p"' EXIT
 g++ -O3 -std=c++17 -shared -fPIC "$d/r396.cpp" -o "$p/loss.so"
 python "$d/r409.py" "$out" "$p/loss.so"
 python scripts/check_r409.py "$out"
+python scripts/r409_analysis.py "$out"
