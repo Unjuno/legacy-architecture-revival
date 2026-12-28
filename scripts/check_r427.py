@@ -90,7 +90,7 @@ def report(root,extended=False,step=None,resident=False):
                              relative=float(np.mean(gap/d))))
             continue
         if extended:
-            best = min(full[a][-1] for a in 'LFA')
+            best = min(full[a][-1] for a in 'LF')
             metrics = {}
             for a in 'PTE':
                 gap = np.where((ids<3060)&(a!='T'),0,t-d)
