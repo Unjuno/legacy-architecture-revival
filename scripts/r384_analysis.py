@@ -6,7 +6,7 @@ import sys
 import numpy as np
 
 
-def report(root,*,seed=384,rerank=False):
+def report(root,*,seed=384,rerank=False,time_ref="B",saving=.10):
     meta = json.loads((root/'meta.json').read_text())
     audit = json.loads((root/'audit.json').read_text())
     with gzip.open(root/'tasks.jsonl.gz','rt') as f:
@@ -32,13 +32,13 @@ def report(root,*,seed=384,rerank=False):
             values = np.array([group[0][k] for group in trials])/den
             draws[a+k] = values.reshape(24,16).mean(1)[ix].mean((1,2))
     result = dict(arms=stats)
-    tests = [("exact",-.01),("",.10)]
+    tests = [("exact",-.01),("",saving)]
     tests.insert(1,("gain_vs_S",.01) if rerank else ("correct",-.01))
     for k,threshold in tests:
         if k=='gain_vs_S':
             delta = draws['Hexact']-draws['Sexact']
         else:
-            delta = draws['H'+k]-draws['B'+k] if k else 1-draws['H']/draws['B']
+            delta = draws['H'+k]-draws['B'+k] if k else 1-draws["H"]/draws[time_ref]
         lo,hi = np.quantile(delta,[.008,.992])
         result[k or 'saving'] = dict(lo=lo,hi=hi,
             status='UNCERTAIN' if hi==lo else 'PASS' if lo>=threshold else

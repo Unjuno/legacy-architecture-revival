@@ -9,7 +9,7 @@ from test_r350 import votes
 from test_r310 import run,equivalent
 
 
-def audit(root,*,fresh=False,shared=42):
+def audit(root,*,fresh=False,shared=42,first_seed=38501):
     stats = {a:dict(exact=0,correct=0,gains=0,losses=0,changed_trace=0) for a in 'BHS'}
     with gzip.open(root/'tasks.jsonl.gz') as f, gzip.open('results/r381/tasks.jsonl.gz') as g:
         seen = set()
@@ -19,7 +19,7 @@ def audit(root,*,fresh=False,shared=42):
             if fresh:
                 seen.add(tuple(ref['gold'][0]))
                 ref = dict(row,F=dict(next(z for z in row['runs'] if z['arm']=='B'),pool=row['pool']))
-                assert key==(38501+(n-1)//128)*10000+(n-1)%128
+                assert key==(first_seed+(n-1)//128)*10000+(n-1)%128
             else:
                 assert key==ref['key']
             assert len(row['runs'])==9

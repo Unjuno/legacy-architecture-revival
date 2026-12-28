@@ -31,12 +31,12 @@ def verify_questions(r,trace,ids,y,mass,factors):
                   if len(h:=g[y[q,g]==bit])>1]
 
 
-def check(root):
+def check(root,first_seed=38501):
     lengths = np.array([(q+1).bit_length()-1 for q in range(511)])
     models = {}
     for i in range(3):
         with np.load(f'results/r339/{33901+i}.npz') as net:
-            models[38501+i] = tuple(x.astype(float) for x in net.values())
+            models[first_seed+i] = tuple(x.astype(float) for x in net.values())
     counts = dict(changed_membership=0,truncated=0,changed_vs_S=0,gains_vs_S=0,losses_vs_S=0)
     with gzip.open(root/'tasks.jsonl.gz') as src:
         for r in map(json.loads,src):

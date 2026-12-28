@@ -1,3 +1,5 @@
+**[R388](results/r388/README.md) · Independent ranking replication** — On 384 fresh tasks, learned tie ranking recovered six more languages than classical ties but took 18.2% longer. The speed criterion failed. Bank-only selection warrants a timed test.
+
 **[R387](results/r387/README.md) · Early learned ranking** — R339 tie breaking recovered 354/384 languages vs 351 with classical ranking and 353 with all candidates. All three registered comparisons remain uncertain on R385 reuse.
 
 **[R386](results/r386/README.md) · Updated candidate ranking** — Rescoring after 42 replies recovered 354/384 languages versus 344 with the original prefix and 353 with all candidates. Savings versus full selection were 0.07% of native time. Reuses R385.
