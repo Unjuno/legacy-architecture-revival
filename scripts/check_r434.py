@@ -8,14 +8,14 @@ import json
 import numpy as np
 
 
-def audit(root):
+def audit(root,seeds=SEEDS,arms='QKW'):
     rows = []
     with localcontext() as ctx:
         ctx.prec = 45
-        for seed in SEEDS:
+        for seed in seeds:
             for n in SIZES:
                 with np.load(root/f'{seed}-{n}.npz') as f:
-                    for a in 'QKW':
+                    for a in arms:
                         policy,x = f[a],f['grid']
                         gap = score(x,policy)/f['opt']-1
                         for i in np.unique([gap.argmax(),abs(gap-.01).argmin()]):

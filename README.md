@@ -1,3 +1,5 @@
+**[R435](results/r435/README.md) · Continuous cache reuse** — Half-step keys cut broad schedule construction time by 46.73–51.78% using 1.82 MB of cache. No sampled operating excess exceeded 1%. Modeled total savings stayed below 0.4%.
+
 **[R434](results/r434/README.md) · Continuous inputs** — Three late-rate bins had zero observed 1% violations in 75,000 draws. Every projected key remained unique, so construction missed the 20% savings target.
 
 **[R433](results/r433/README.md) · Interpolation failures** — Both R432 guards failed between integer grid points. Of 241,128 new specifications, 54 exceeded 1% operating excess under selective routing and nine under wider routing.
