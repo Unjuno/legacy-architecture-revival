@@ -1,3 +1,5 @@
+**[R457](results/r457/README.md) · Fixed splits, different schedules** — Selecting leaves by expected work reduced observed regional work in all 32 paired fits. Retaining the mean as an option saved 0.0540% vs rounding alone. Selection cost remains to be amortized.
+
 **[R456](results/r456/README.md) · Sampling design confirmation** — The selected 4 × 8 × 8 design showed no clear advantage over iid or the prior grid on fresh draws. All four paired intervals included zero.
 
 **[R455](results/r455/README.md) · Regional sampling** — At 256 labels, stratification saved 0.0119% of mean expected work vs iid sampling. Observed savings and reductions in training variability remained uncertain.
