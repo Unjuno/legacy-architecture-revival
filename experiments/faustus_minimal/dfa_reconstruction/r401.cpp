@@ -5,6 +5,7 @@
 #include "r367.cpp"
 #include "r396.cpp"
 
+#ifndef R403_LIBRARY
 int main() {
     for(int i=0;i<384;i++) {
         int trace[96],w[9],loss[1024];
@@ -32,3 +33,4 @@ int main() {
         cout<<"\n";
     }
 }
+#endif
