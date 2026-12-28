@@ -15,7 +15,8 @@ using Policy=array<unsigned char,158>;
 struct Node {int col,left,right; double cut; Policy leaf;};
 int slot(int n,int e,int N){return !n?0:n==N-1?2*N-3:2*n-1+e;}
 
-__attribute__((noinline)) void build(int N,Spec t,Policy& out,const vector<Node>& tree){
+template<class Rates>
+__attribute__((noinline)) void build_rates(int N,Rates t,Policy& out,const vector<Node>& tree){
     assert(t[0]>0 && t[0]<=35 && t[1]>0 && t[1]<=35 && t[2]>0 && t[2]<=30);
     if(tree.empty()){
         double v[81][3]={};
@@ -47,6 +48,9 @@ __attribute__((noinline)) void build(int N,Spec t,Policy& out,const vector<Node>
         int k=out[slot(n,e,N)];
         assert(1<=k && k<=N-n);
     }
+}
+inline void build(int N,Spec t,Policy& out,const vector<Node>& tree){
+    build_rates(N,t,out,tree);
 }
 long long elapsed(Clock::time_point t){
     return chrono::duration_cast<chrono::nanoseconds>(Clock::now()-t).count();
