@@ -8,3 +8,4 @@ p=$(mktemp -d)
 trap 'rm -rf "$p"' EXIT
 g++ -std=c++17 -mavx2 -O3 -Wall -Wextra "$d/r444.cpp" -o "$p/worker"
 python scripts/r444.py "$out" "$p/worker"
+python scripts/report_r444.py "$out"
