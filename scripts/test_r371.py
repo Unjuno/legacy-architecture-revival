@@ -31,7 +31,9 @@ def verify(root,cycle=371):
             if cycle==374:
                 assert r['F']['trace'][:42]==r['B']['trace'][:42]
                 assert r['G']['trace'][:42]==r['M']['trace'][:42]==r['R']['trace'][:42]
-            if cycle in (376,377):
+            if cycle==378:
+                policies = [('M',6)]
+            elif cycle in (376,377):
                 policies = [('A',1),('M',6)] if cycle==376 else [('B',6),('M',6)]
             else:
                 policies = [('A',1),*extra[cycle],('F',12)]

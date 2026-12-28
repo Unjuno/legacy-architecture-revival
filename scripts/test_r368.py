@@ -13,6 +13,8 @@ from test_r310 import run,equivalent
 
 def check(root,so,cycle=368, matched=False):
     arms = "APHFN" if cycle==368 else "APHFNUV"
+    if cycle==378:
+        arms = "MNJST"
     if cycle==377:
         arms = "MBNH"
     if cycle==376:
@@ -45,7 +47,7 @@ def check(root,so,cycle=368, matched=False):
         for i,r in enumerate(map(json.loads,f)):
             if matched:
                 assert all(r[k]==source[i][k] for k in ("gold","w","A","key"))
-            if i%128==0 and (cycle<371 or cycle==377):
+            if i%128==0 and (cycle<371 or cycle in (377,378)):
                 with np.load(f'results/r339/{33901+i//128}.npz') as net:
                     w,v,b,c = net.values()
             t,mask = r['gold']
@@ -71,7 +73,7 @@ def check(root,so,cycle=368, matched=False):
                 noise = random.Random(key)
                 x = np.zeros(511,np.float32)
                 for j,(q,y) in enumerate(trace):
-                    if j>=36 and ((a!='A' and cycle<371) or (cycle==377 and a in 'NH')):
+                    if j>=36 and ((a!='A' and cycle<371) or (cycle in (377,378) and a in 'NH')):
                         if matched:
                             size = len(words[r["A"]["trace"][j][0]])
                             allowed = [k for k in order if len(words[k])==size]
@@ -86,7 +88,7 @@ def check(root,so,cycle=368, matched=False):
                         elif a=='H':
                             assert q==min(order,key=lambda k:len(words[k]))
                         else:
-                            if j==36 or (a in 'NV' and (cycle!=377 or j==42)):
+                            if j==36 or (a in 'NV' and (cycle<377 or j==42)):
                                 p = expit(np.maximum(x@w+b,0)@v+c).astype(float)
                                 scores = p*(1-p)*(1 if a in 'UV' else factor)
                             assert q==max(order,key=scores.__getitem__)
