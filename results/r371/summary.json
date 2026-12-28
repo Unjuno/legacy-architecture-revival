@@ -1,0 +1,102 @@
+{
+  "arms": {
+    "A": {
+      "exact": 357,
+      "by_seed": [
+        115,
+        121,
+        121
+      ],
+      "accuracy": 0.9958089192708334,
+      "total_ns": 7404178174,
+      "local_ns_min_median_max": [
+        3361753.0,
+        15680234.5,
+        99293872.0
+      ],
+      "supply_ns": 1039059274,
+      "acquire_ns": 291824834,
+      "build_ns": 5984783694,
+      "weight_ns": 3777359,
+      "execute_ns": 173726471
+    },
+    "B": {
+      "exact": 316,
+      "by_seed": [
+        100,
+        106,
+        110
+      ],
+      "accuracy": 0.9831949869791666,
+      "total_ns": 6337309746,
+      "local_ns_min_median_max": [
+        3392585.0,
+        13701142.5,
+        75997904.0
+      ],
+      "supply_ns": 1027110365,
+      "acquire_ns": 253717630,
+      "build_ns": 4877185001,
+      "weight_ns": 5604048,
+      "execute_ns": 224578956
+    },
+    "F": {
+      "exact": 262,
+      "by_seed": [
+        84,
+        89,
+        89
+      ],
+      "accuracy": 0.962158203125,
+      "total_ns": 6066409581,
+      "local_ns_min_median_max": [
+        3006040.0,
+        12359953.5,
+        87304537.0
+      ],
+      "supply_ns": 1091414919,
+      "acquire_ns": 220687376,
+      "build_ns": 4593544798,
+      "weight_ns": 4193354,
+      "execute_ns": 174425134
+    }
+  },
+  "tests": {
+    "A-F_exact": {
+      "delta": 0.24739583333333334,
+      "lo": 0.20572916666666666,
+      "hi": 0.2890625,
+      "status": "PASS",
+      "exact_gains": 97,
+      "exact_losses": 2,
+      "exact_same": 285
+    },
+    "A-F_accuracy": {
+      "delta": 0.033650716145833336,
+      "lo": 0.025655110677083332,
+      "hi": 0.042317830403645826,
+      "status": "PASS",
+      "exact_gains": 97,
+      "exact_losses": 2,
+      "exact_same": 285
+    },
+    "B-A_accuracy": {
+      "delta": -0.012613932291666666,
+      "lo": -0.0191651611328125,
+      "hi": -0.006245686848958357,
+      "status": "UNCERTAIN",
+      "exact_gains": 3,
+      "exact_losses": 44,
+      "exact_same": 337
+    },
+    "B-A_time": {
+      "delta": 0.14409005333587754,
+      "lo": 0.09972990620637606,
+      "hi": 0.19022746994692896,
+      "status": "UNCERTAIN",
+      "exact_gains": 3,
+      "exact_losses": 44,
+      "exact_same": 337
+    }
+  }
+}
