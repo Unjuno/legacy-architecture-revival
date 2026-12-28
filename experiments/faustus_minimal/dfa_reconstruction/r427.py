@@ -8,7 +8,7 @@ import sys
 import numpy as np
 
 
-def main(root,tmp,arms='CEPT',step=None):
+def main(root,tmp,arms='CEPT',step=None,first_seed=None):
     root.mkdir()
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0,{cpu})
@@ -23,7 +23,7 @@ def main(root,tmp,arms='CEPT',step=None):
     pool = np.random.default_rng(42700).permutation([i for i,t in enumerate(grid) if t not in train])
     with (root/'runs.jsonl').open('x') as dst:
         for i in range(3):
-            seed,fit = (42701 if step is None else 42901)+i,41911+i
+            seed,fit = (first_seed or (42701 if step is None else 42901))+i,41911+i
             rng = np.random.default_rng(seed)
             if step is None:
                 ids = np.array([rng.permutation(np.tile(rng.choice(pool,10000,replace=False),2))
@@ -48,7 +48,7 @@ def main(root,tmp,arms='CEPT',step=None):
             for a in arms:
                 trace = np.array([np.fromfile(tmp/f'cache{a}trace{s}',dtype='u1').reshape(20000,3)
                                   for s in range(8)])
-                key = a if a in 'QG' else 'X' if a in 'LFA' else 'T' if a=='T' else 'H'
+                key = a if a in 'QGWS' else 'X' if a in 'LFA' else 'T' if a=='T' else 'H'
                 assert np.array_equal(traces.setdefault(key,trace),trace)
             np.savez_compressed(root/f'{seed}.npz',ids=ids,x=np.packbits(x,axis=1),**traces)
     (root/'meta.json').write_text(json.dumps(meta,indent=2)+'\n')

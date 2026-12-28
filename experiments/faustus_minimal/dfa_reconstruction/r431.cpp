@@ -2,11 +2,16 @@
 #include "r426.cpp"
 
 // Prefix rows retain the exact R420 address. Other rows use a compact lattice.
-int representative(Spec& t,int bins){
+int representative(Spec& t,int bins,char arm){
     if(t[0]<=3) return address(t);
+    if(t[0]==4){
+        if(arm=='W') return address(t);
+        if(arm=='S' && t[1]<=3) return 4980+address(t)-small426;
+    }
     int b=bins==2 ? int(t[1]>17) : (t[1]-1)/5;
     t[1]=bins==2 ? 9+17*b : 3+5*b;
     if(t[1]==t[0]) ++t[1];
+    if(arm=='W') return 4080+((t[0]-5)*2+b)*30+t[2]-1;
     return small426+((t[0]-4)*bins+b)*30+t[2]-1;
 }
 
@@ -30,11 +35,17 @@ int main(int argc,char** argv){
     cout<<elapsed(start)<<"\n";
     mt19937 rng(stoi(argv[3]));
     for(int rep=0;rep<5;rep++){
+#ifdef R432
+        string jobs="ABQGWS";
+#else
         string jobs="ABQG";
+#endif
         shuffle(jobs.begin(),jobs.end(),rng);
         for(char a:jobs){
-            int bins=a=='Q'?2:a=='G'?7:0;
+            int bins=a=='G'?7:(a=='Q'||a=='W'||a=='S')?2:0;
             int rows=a=='A'?count420:small426+32*bins*30;
+            if(a=='W') rows=4080+31*2*30;
+            if(a=='S') rows+=90;
             vector<Policy> cache;
             for(int s=0;s<8;s++){
                 start=Clock::now();
@@ -48,7 +59,7 @@ int main(int argc,char** argv){
                     int i=s*N+j;
                     auto t=grid[ids[i]];
                     if(bins && t[0]>3){
-                        int key=representative(t,bins);
+                        int key=representative(t,bins,a);
                         assert(key>=small426 && key<rows);
                         auto& p=cache[key];
                         if(!p[0]){
@@ -70,7 +81,7 @@ int main(int argc,char** argv){
                 auto online=elapsed(start);
                 for(int j=0;j<N;j++){
                     auto t=grid[ids[s*N+j]];
-                    if(bins) representative(t,bins);
+                    if(bins) representative(t,bins,a);
                     assert(out[j]==ref[2*address(t)+(a=='B' && t[0]>3)]);
                 }
                 string own=base+a+"trace"+to_string(s);
