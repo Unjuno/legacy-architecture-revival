@@ -16,6 +16,7 @@ template<class V> void restore(const string& path,vector<V>& v,size_t n){
     assert(in && in.peek()==EOF);
 }
 
+#ifndef R422_LIBRARY
 int main(int argc,char** argv){
     assert(argc==4);
     string prefix=argv[2];
@@ -76,3 +77,4 @@ int main(int argc,char** argv){
         }
     }
 }
+#endif
