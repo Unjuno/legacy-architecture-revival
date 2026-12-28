@@ -1,3 +1,5 @@
+**[R369](results/r369/README.md) · Query reliability** — Removing reliability from refreshed neural selection raised long queries from 15 to 3224 of 4608. Exact recovery moved from 237 to 232 of 384, missing the five-point improvement target.
+
 **[R368](results/r368/README.md) · Neural question selection** — Refreshing a small MLP recovered 224/384 languages versus 206 random, 228 fixed MLP and 368 with active bank voting. Only 3 of its 4,608 extra queries had length 7–8.
 
 **[R367](results/r367/README.md) · Catalogue-free construction** — Exact streaming matched exhaustive optimization on 768 traces. Replacing 12 adaptive questions with passive ones lost 157 of 384 recoveries under that same solver. The fully catalogue-free path was slower.
