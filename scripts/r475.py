@@ -36,7 +36,7 @@ def paths(tree):
     return queries,leaves
 
 
-def compile_policy(tree):
+def compile_policy(tree,individual=False):
     start = clock()
     queries,leaves = paths(tree)
     adj = {(1<<j)|(1<<((j+1)%10)) for j in range(10)}
@@ -56,9 +56,21 @@ def compile_policy(tree):
     global_rows = np.column_stack([np.vstack([-right.reshape(2,-1),wrong.reshape(2,-1)]),
                                    [1,1,0,0]])
     rows = hstack([kron(eye(512),np.ones((1,48))),csr_matrix((512,1))])
+    if individual:
+        # For target j, wrong mass at a leaf is the sum of all
+        # installation probabilities other than j, times its likelihood.
+        caps = vstack([hstack([kron(csr_matrix((law*48).T[:,i:i+1]),
+                                    csr_matrix(np.ones((48,48))-np.eye(48)))
+                               for i in range(512)]+[csr_matrix((48,1))])
+                       for law in right])
+        constraints = vstack([csr_matrix(global_rows[:2]*scale),caps*scale,rows])
+        limits = np.r_[0,0,np.full(96,.01*scale),np.ones(512)]
+    else:
+        constraints = vstack([csr_matrix(global_rows*scale),rows])
+        limits = np.r_[0,0,.01*scale,.01*scale,np.ones(512)]
     sol = linprog(np.r_[np.zeros(512*48),-1],
-                  A_ub=vstack([csr_matrix(global_rows*scale),rows]),
-                  b_ub=np.r_[0,0,.01*scale,.01*scale,np.ones(512)],method='highs',
+                  A_ub=constraints,
+                  b_ub=limits,method='highs',
                   options={'threads':1})
     if not sol.success:
         raise RuntimeError(sol.message)
@@ -66,7 +78,7 @@ def compile_policy(tree):
     action = np.where(probs.max(axis=1)>.999999,probs.argmax(axis=1),-1)
     end = clock()
     return dict(queries=queries,actions=action.tolist(),relaxed=float(-sol.fun),
-                dual=(-sol.ineqlin.marginals[:4]*scale).tolist(),
+                dual=(-sol.ineqlin.marginals[:len(limits)-512]*scale).tolist(),
                 prep_ns=prep-start,solve_export_ns=end-prep)
 
 
@@ -81,7 +93,7 @@ if __name__=='__main__':
     (root/'meta.json').write_text(json.dumps(meta,indent=2)+'\n')
     prior = json.loads(Path('results/r474/policy.json').read_text())['policies']
     for name,tree in [('V',None),('lookahead',prior)]:
-        result = compile_policy(tree)
+        result = compile_policy(tree,individual=sys.argv[2:]==["individual"])
         with (root/f'{name}.json').open('x') as f:
             print(json.dumps(result),file=f)
         print(name,result['relaxed'],result['dual'])
