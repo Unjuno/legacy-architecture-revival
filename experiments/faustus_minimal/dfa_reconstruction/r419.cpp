@@ -1,3 +1,5 @@
+#ifndef R419_INCLUDED
+#define R419_INCLUDED
 // Both builders emit the same count-indexed schedule, without heap expansion.
 #include <algorithm>
 #include <array>
@@ -114,4 +116,5 @@ int main(){
     }
     for(auto& pair:saved) for(auto& p:pair) emit(N,p);
 }
+#endif
 #endif

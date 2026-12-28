@@ -58,6 +58,7 @@ template<char Arm> void run(const vector<Rates>& x,vector<Policy>& out,int n,int
     assert(bool(stream.ids)==bool(at) && bool(stream.rows)==bool(at));
 }
 
+#ifndef R439_LIBRARY
 int main(int argc,char** argv){
     assert(argc==2);
     mt19937 rng(stoi(argv[1]));
@@ -85,3 +86,4 @@ int main(int argc,char** argv){
         }
     }
 }
+#endif
