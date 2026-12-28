@@ -11,3 +11,4 @@ g++ -ffp-contract=off -DR447_ROUTE -std=c++17 -mavx2 -O3 -Wall -Wextra "$d/r464.
 python scripts/r464.py "$out" "$p/worker"
 python scripts/report_r463.py "$out"
 python scripts/check_r463.py
+python scripts/check_r464.py "$out"
