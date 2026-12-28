@@ -21,7 +21,7 @@ def prepare(bank,trace,w):
     return bank[keep,1:],np.exp((cost[best]-cost[keep])/1000.)
 
 
-def choose(t,mass,trace,arm,rng):
+def choose(t,mass,trace,arm,rng,rates=None):
     used = set(trace[:,0])
     unused = np.array([i for i in range(511) if i not in used])
     if arm=='R':
@@ -36,7 +36,7 @@ def choose(t,mass,trace,arm,rng):
         yes = pred.sum(1,dtype=np.int64)
         score = yes*(len(t)-yes)*np.where(unused<127,98,82)**2
     else:
-        err = np.where(unused<127,.01,.09)[:,None]
+        err = (np.where(unused<127,.01,.09) if rates is None else rates[unused])[:,None]
         score = sum((mass*np.where(pred==y,1-err,err)).max(1) for y in (0,1))
         score = np.round(score/mass.sum(),12)
     if arm=='G' and score.max()-mass[0]/mass.sum()<.05:
