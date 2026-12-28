@@ -36,9 +36,6 @@ extern "C" size_t baseline_bytes() {
 template<bool parallel, bool conserve, bool instrument=false, int observations=40, class Layout=void, bool weighted=false, bool panel_check=false, bool sparse=false, bool profile=false>
 static int scan222(const int *trace,Byte *out,int *stats,const int *weights=nullptr) {
     if(items.empty()) return -1;
-#ifdef R382_PACKED
-    static_assert(!sparse, "Sparse scalar lane access requires byte columns");
-#endif
     static_assert(!panel_check || (conserve && !weighted && observations==36));
     int panel_ones=0;
     if constexpr(panel_check) {
@@ -125,10 +122,17 @@ static int scan222(const int *trace,Byte *out,int *stats,const int *weights=null
                 for(unsigned left=active;left;left&=left-1) {
                     int lane=__builtin_ctz(left);
                     const Byte* col=base+lane;
+                    auto scalar=[&](int k) {
+#ifdef R382_PACKED
+                        return (col[(k/2)*width]>>(4*(k%2)))&15;
+#else
+                        return int(col[k*width]);
+#endif
+                    };
                     for(int i=24;i<36;i++) {
                         int q=trace[2*i],k=Layout::direct_col[q];
-                        if(k<0) k=31+5*((q+1)&15)+col[(((q+1)>>4)-1)*width];
-                        delta[col[k*width]][lane]+=1-2*trace[2*i+1];
+                        if(k<0) k=31+5*((q+1)&15)+scalar(((q+1)>>4)-1);
+                        delta[scalar(k)][lane]+=1-2*trace[2*i+1];
                     }
                     int lower=total;
                     for(int st=0;st<5;st++) lower+=min(0,int(delta[st][lane]));
