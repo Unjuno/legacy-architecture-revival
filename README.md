@@ -1,3 +1,5 @@
+**[R411](results/r411/README.md) · Selective requests** — On R410 replay a predicted-gain threshold reduced extra replies from 158 to 58. Expected exact recovery fell from 356.50 to 354.14 of 384. The 1 pp retention criterion remains uncertain.
+
 **[R410](results/r410/README.md) · Fresh replication** — Decision queries raised expected recovery from 346 to 356.50 of 384 with 158 extra replies. The gain over random was 2.61 pp [0.96, 4.43], leaving the 1 pp joint criterion uncertain. Pair separation reached 356.66.
 
 **[R409](results/r409/README.md) · One targeted reply** — On R404 replay, asking 167 of 384 tasks one extra question raised expected exact recoveries from 349 to 361.22. The gain over equal-budget random questions was 3.15 pp. Fresh replication and latency evaluation remain open.
