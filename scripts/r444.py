@@ -29,11 +29,14 @@ def invoke(a, arg, payload=b''):
     return proc.stdout
 
 
-for seed in range(44401,44404):
-    fit = seed-2490
+retained = sys.argv[3:]==["--retain-four"]
+streams = 4 if retained else 1
+for offset in range(3):
+    seed = 44601+4*offset if retained else 44401+offset
+    fit = 41911+offset
     model = Path(f'results/r419/80-{fit}.txt')
     nodes = int(model.read_text().splitlines()[0])
-    x, tape = inputs(seed)
+    x, tape = (np.concatenate(parts) for parts in zip(*(inputs(seed+i) for i in range(streams))))
     payload = b''.join(x[i:i+250].tobytes()+tape[i:i+250].tobytes()
                        for i in range(0,len(x),250))
     rng = np.random.default_rng(seed+1000)
@@ -43,11 +46,11 @@ for seed in range(44401,44404):
             invoke(a, model)
         assert (root/f'{seed}P.bin').read_bytes()==Path('results/r443/44001M.bin').read_bytes()
         for a in rng.permutation(['P','T']):
-            raw = np.frombuffer(invoke(a, nodes, payload),'u1').reshape(320,250*161)
+            raw = np.frombuffer(invoke(a, nodes, payload),'u1').reshape(320*streams,250*161)
             for name, arr in [(a,raw[:,:39500].reshape(-1,158)),
                               (a+'trace',raw[:,39500:].reshape(-1,3))]:
                 assert np.array_equal(data.setdefault(name,arr),arr)
-    ref = np.frombuffer(invoke('A',0,payload),'u1').reshape(320,250*169)
+    ref = np.frombuffer(invoke('A',0,payload),'u1').reshape(320*streams,250*169)
     assert np.array_equal(data['P'],ref[:,:39500].reshape(-1,158))
     assert np.array_equal(data['T'],predict(fit,x))
     data['opt'] = ref[:,40250:].copy().view('<f8').ravel()

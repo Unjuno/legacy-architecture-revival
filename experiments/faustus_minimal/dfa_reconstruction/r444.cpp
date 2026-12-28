@@ -27,6 +27,11 @@ int main(int argc,char** argv){
     }
     assert(a=='P'||a=='T'||a=='A');
     constexpr int n=250;
+    #ifdef R446_RETAIN
+    constexpr int streams=4;
+    #else
+    constexpr int streams=1;
+    #endif
     vector<Rates> grid(n);
     vector<Tape> tape(n);
     vector<Policy> out(n);
@@ -41,7 +46,8 @@ int main(int argc,char** argv){
     checkpoint();
     long long ns=0;
     int bypass=0;
-    for(int block=0;block<320;block++){
+    const int blocks=320*streams;
+    for(int block=0;block<blocks;block++){
         cin.read(reinterpret_cast<char*>(grid.data()),sizeof(Rates)*n);
         cin.read(reinterpret_cast<char*>(tape.data()),sizeof(Tape)*n);
         assert(cin);
