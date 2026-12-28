@@ -1,3 +1,5 @@
+**[R482](results/r482/README.md)–[R484](results/r484/README.md) · Limits of noisy rule acquisition** — Randomized coordinates equalized risk on the two original channels. With uniform paired errors added as a requirement, the 1% conditional risk cap limits independent correct adoption to at most 58.174% in the ten-probe model.
+
 **[R480](results/r480/README.md) and [R481](results/r481/README.md) · Adaptive priority acquisition** — Ten probes reached 63.025% correct adoption with 0.972% error among installations at independent 5% flips. Reordering reduced adjacent error from 1.907% to 0.277%. Individual risks still exceed 1%.
 
 **[R477](results/r477/README.md)–[R479](results/r479/README.md) · Installed-rule precision** — At independent 5% reversals, keeping the original first six probes forces at least 1.205% error among adopted rules with three checks. Free choice of all nine permits 0.225% on one transcript. Useful coverage remains open.
