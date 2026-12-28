@@ -7,7 +7,12 @@ import sys
 import numpy as np
 from r440 import check_trace, score
 
-root, tools = map(Path,sys.argv[1:])
+root, tools = map(Path,sys.argv[1:3])
+stage = sys.argv[3] if len(sys.argv)>3 else 'original'
+test_seed,count,arms = dict(original=(45500,32,'IB'),dev=(45600,12,'IBCDEL'),
+                            confirm=(45650,32,'IB'))[stage]
+if stage=='confirm':
+    arms += json.loads((root.parent/'dev/summary.json').read_text())['winner']
 root.mkdir()
 cpu = min(os.sched_getaffinity(0))
 os.sched_setaffinity(0, {cpu})
@@ -28,7 +33,7 @@ def teach(z):
     return np.frombuffer(raw,'u1').reshape(len(z),158)
 
 
-rng = np.random.default_rng(45500)
+rng = np.random.default_rng(test_seed)
 x = rng.uniform([1,1,1],[3,35,30],(80000,3))
 rates = x[:,(np.arange(80)>=64).astype(int)]
 tape = (rng.random(rates.shape)<rates/100).astype('u1')
@@ -36,16 +41,22 @@ payload = b''.join(x[i:i+250].tobytes()+tape[i:i+250].tobytes()
                    for i in range(0,len(x),250))
 np.savez_compressed(root/'test.npz',x=x,tape=np.packbits(tape,axis=1))
 
-bins = np.array([8,4,8])
-cells = np.indices(bins).reshape(3,-1).T
+shapes = dict(B=(8,4,8),C=(16,2,8),D=(8,2,16),E=(4,8,8))
+cells = {a:np.indices(b).reshape(3,-1).T for a,b in shapes.items()}
 state = 45550
-for sample in range(45501,45533):
+for sample in range(test_seed+1,test_seed+count+1):
     rng = np.random.default_rng(sample)
     jitter = rng.random((256,3))
     order = rng.permutation(256)
-    for a in 'IB':
+    for a in arms:
         start = clock()
-        unit = jitter if a=='I' else (cells+jitter)/bins
+        if a=='I':
+            unit = jitter
+        elif a=='L':
+            strata = np.column_stack([rng.permutation(256) for _ in range(3)])
+            unit = (strata+jitter)/256
+        else:
+            unit = (cells[a]+jitter)/shapes[a]
         z = 1+unit[order]*[2,34,29]
         drawn = clock()
         y = teach(z)
