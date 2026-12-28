@@ -10,7 +10,7 @@ def main(root,so,exe):
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0,{cpu})
     seen,meta,calls = prepare368(so,cpu)
-    for n in (366,367,368,371):
+    for n in (368,369):  # R366 and R367 reuse R365 graphs
         opener = open if n<368 else gzip.open
         suffix = '' if n<368 else '.gz'
         with opener(f'results/r{n}/tasks.jsonl{suffix}','rt') as f:

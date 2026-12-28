@@ -13,6 +13,8 @@ from test_r310 import run,equivalent
 
 def check(root,so,cycle=368, matched=False):
     arms = "APHFN" if cycle==368 else "APHFNUV"
+    if cycle==371:
+        arms = "ABF"
     if matched:
         arms = "ARM"
         with gzip.open("results/r369/tasks.jsonl.gz","rt") as f:
@@ -59,7 +61,7 @@ def check(root,so,cycle=368, matched=False):
                 noise = random.Random(key)
                 x = np.zeros(511,np.float32)
                 for j,(q,y) in enumerate(trace):
-                    if j>=36 and a!='A':
+                    if j>=36 and a!='A' and cycle!=371:
                         if matched:
                             size = len(words[r["A"]["trace"][j][0]])
                             allowed = [k for k in order if len(words[k])==size]
