@@ -14,13 +14,17 @@ den = [20**10,40,10**10]
 
 def certify(policy,counts):
     # A convex combination of correct rates bounds their minimum.
-    a,b,c,d = [F(str(max(0,x))) for x in policy['dual']]
+    a,b,*penalties = [F(str(max(0,x))) for x in policy['dual']]
     benefit = [a/(a+b),b/(a+b)]
-    penalty = [c,d]
-    bound = (c+d)/100
+    assert len(penalties) in (2,96)
+    bound = sum(penalties)/100
+    if len(penalties)==2:
+        prices = [[v]*48 for v in penalties]
+    else:
+        prices = [[48*v for v in penalties[k:k+48]] for k in (0,48)]
     for row in counts:
-        total = [sum(z) for z in row]
-        score = [sum((benefit[k]*row[k][j]-penalty[k]*(total[k]-row[k][j]))/
+        total = [sum(v*n for v,n in zip(price,z)) for price,z in zip(prices,row)]
+        score = [sum((benefit[k]*row[k][j]-(total[k]-prices[k][j]*row[k][j]))/
                      (48*den[k]) for k in range(2)) for j in range(48)]
         bound += max([F(0)]+score)
     return bound
@@ -62,7 +66,7 @@ def audit(name):
         out[law] = dict(correct=c/n,wrong=e/n,held=h/n,wrong_given_adopt=e/(c+e),
                         worst_wrong=max(r[k][1] for r in results)/den[k],
                         over_cap=sum(100*r[k][1]>den[k] for r in results),
-                        passes=100*e<=n and 5*c>=3*n)
+                        passes=100*e<=n and 5*c>=3*n and (len(p['dual'])==4 or all(100*r[k][1]<=den[k] for r in results)))
     bound = certify(p,counts)
     out['upper'] = str(bound)
     out['upper_float'] = float(bound)
