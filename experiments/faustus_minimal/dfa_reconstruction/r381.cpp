@@ -52,6 +52,21 @@ static int answer381(int n,const int* ids,int* out) {
 }
 #ifdef R383
 #include "incumbent383.hpp"
+#ifdef R392
+static_assert(sizeof(Search::Slot)==16 && sizeof(Search::Pending)==12);
+static __attribute__((noinline)) void compact392(Search& s) {
+    Search::Slot scratch[128]={};
+    s.slots=scratch;
+    s.visit(0,1);
+    s.slots=nullptr;
+}
+static __attribute__((noinline)) void dense392(Search& s) {
+    Search::Pending scratch[5*512]={};
+    s.pending=scratch;
+    s.visit(0,1);
+    s.pending=nullptr;
+}
+#endif
 int main(int argc,char** argv) {
 #ifdef R387
     assert(argc==2 || argc==3);
@@ -143,7 +158,7 @@ int main() {
 #ifdef R389
 #ifdef R390
         int bound=-1;
-#ifdef R391
+#if defined(R391) && !defined(R392)
         if(mode!='S') {
 #else
         if(mode!='B') {
@@ -182,7 +197,11 @@ int main() {
             s.best=upper;
         } else
 #endif
-#ifdef R391
+#ifdef R392
+        if(mode=='H') compact392(s);
+        else if(mode=='S') dense392(s);
+        else
+#elif defined(R391)
         if(mode=='H') {
             Search::Pending scratch[5*512]={};
             s.pending=scratch;

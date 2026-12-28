@@ -26,6 +26,18 @@ struct Search {
 #ifdef R391
     struct Pending { int stamp,weight[2]; };
     Pending* pending=nullptr;
+#ifdef R392
+    struct Slot { Pending group; unsigned key; };
+    Slot* slots=nullptr;
+    Pending& lookup(unsigned key) {
+        if(!slots) return pending[key];
+        unsigned i=(key*2654435769u)>>25;
+        while(slots[i].group.stamp==visited && slots[i].key!=key)
+            i=(i+1)&127;
+        slots[i].key=key;
+        return slots[i].group;
+    }
+#endif
 #endif
     void visit(int pos,int seen) {
         ++visited;
@@ -39,10 +51,19 @@ struct Search {
             }
             if(b>=0) {
 #ifdef R391
+#ifdef R392
+                if(pending || slots) {
+#else
                 if(pending) {
+#endif
                     // Include the leading sentinel to distinguish suffix lengths.
                     int start=1<<(b+1);
-                    Pending& g=pending[h*512+start+(q[j]&(start-1))];
+                    int key=h*512+start+(q[j]&(start-1));
+#ifdef R392
+                    Pending& g=lookup(key);
+#else
+                    Pending& g=pending[key];
+#endif
                     if(g.stamp!=visited) g={visited,{0,0}};
                     int& own=g.weight[y[j]];
                     int opposing=g.weight[1-y[j]];
