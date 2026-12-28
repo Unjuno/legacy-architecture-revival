@@ -33,7 +33,7 @@ def project(x,a):
     return y
 
 
-def collect(root,worker):
+def collect(root,worker,seeds=SEEDS,arms=ARMS,projection=project,cached=False):
     root.mkdir()
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0,{cpu})
@@ -44,7 +44,7 @@ def collect(root,worker):
                 gcc=subprocess.getoutput('g++ -dumpfullversion'))
     (root/'meta.json').write_text(json.dumps(meta,indent=2)+'\n')
     with (root/'runs.jsonl').open('x') as log:
-        for seed in SEEDS:
+        for seed in seeds:
             grids = draws(seed)
             proc = subprocess.run([worker,str(seed)],input=np.vstack(grids).tobytes(),
                                   capture_output=True,check=True)
@@ -54,17 +54,19 @@ def collect(root,worker):
                 n = len(grid)
                 opt = np.frombuffer(src.read(8*n),'<f8')
                 data = dict(grid=grid,opt=opt)
-                for a in ARMS:
+                for a in arms:
                     key = np.frombuffer(src.read(24*n),'<f8').reshape(n,3)
-                    assert np.array_equal(key,project(grid,a))
-                    assert len(np.unique(key,axis=0))==n
+                    assert np.array_equal(key,projection(grid,a))
+                    if not cached:
+                        assert len(np.unique(key,axis=0))==n
                     data[a] = np.frombuffer(src.read(158*n),'u1').reshape(n,158)
                 for rep in range(5):
-                    for _ in ARMS:
-                        size,r,a,ns = next(timings).split()
+                    for _ in arms:
+                        size,r,a,ns,*extra = next(timings).split()
                         assert (int(size),int(r))==(n,rep)
                         assert src.read(158*n)==data[a].tobytes()
-                        print(json.dumps([seed,n,rep,a,int(ns)]),file=log)
+                        assert len(extra)==int(cached)
+                        print(json.dumps([seed,n,rep,a,int(ns),*map(int,extra)]),file=log)
                 np.savez_compressed(root/f'{seed}-{n}.npz',**data)
             assert not src.read() and not list(timings)
 

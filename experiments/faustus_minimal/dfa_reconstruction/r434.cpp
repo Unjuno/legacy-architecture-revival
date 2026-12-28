@@ -8,6 +8,7 @@ Rates project(Rates t,char a){
     return t;
 }
 
+#ifndef R435_LIBRARY
 int main(int argc,char** argv){
     assert(argc==2);
     mt19937 rng(stoi(argv[1]));
@@ -41,3 +42,4 @@ int main(int argc,char** argv){
         }
     }
 }
+#endif
