@@ -1,3 +1,5 @@
+**[R395](results/r395/README.md) · Integrated classical control** — On 384 fresh tasks the combined path was 1.97x as fast as always-search. All canonical outputs matched and peak RAM passed. The 2x criterion remains uncertain.
+
 **[R394](results/r394/README.md) · Fixed panel retrieval** — Direct access had the lowest observed native time on R392 replay. Grouped accumulation saved 12.0% of retrieval and 6.2% overall, with both thresholds uncertain. All outputs matched.
 
 **[R393](results/r393/README.md) · Reuse retrieval counts** — On R392 replay, count reuse saved 13.6% of question selection time. Adding SIMD vote expansion saved 8.2% of native time versus baseline with identical results. The 10% total target remains uncertain.

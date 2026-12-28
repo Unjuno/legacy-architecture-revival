@@ -9,8 +9,9 @@ from test_r384 import audit
 from r384_analysis import report
 
 
-def verify(root,library,*,compact=False):
-    first = 39201 if compact else 39001
+def verify(root,library,*,compact=False,integrated=False):
+    assert not integrated or compact
+    first = 39501 if integrated else 39201 if compact else 39001
     lib = ct.CDLL(library)
     lib.init367.restype = None
     lib.init367()
@@ -19,7 +20,7 @@ def verify(root,library,*,compact=False):
     bank = np.empty((1024,12),np.uint8)
     winner = np.empty(11,np.uint8)
     prior = set()
-    for n in ([385,388,389,390] if compact else [385,388,389]):
+    for n in ([385,388,389,390,392] if integrated else [385,388,389,390] if compact else [385,388,389]):
         with gzip.open(f'results/r{n}/tasks.jsonl.gz') as f:
             prior.update(tuple(r['gold'][0]) for r in map(json.loads,f))
     runs = json.loads((root/'meta.json').read_text())['runs']
