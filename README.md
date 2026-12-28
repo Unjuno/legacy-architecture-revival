@@ -1,3 +1,5 @@
+**[R453](results/r453/README.md) · Crossed inputs and fits** — The same specialist pair lost on expected work across all three input blocks. Low-rate losses outweighed grid savings. Realized differences remained uncertain.
+
 **[R452](results/r452/README.md) · Sustained service** — Across 3.84 million fresh requests the specialist lost its consistent expected cost advantage over the larger tree once construction was excluded. Observed work left both comparisons uncertain. The compact single tree served fastest.
 
 **[R451](results/r451/README.md) · Equal teacher budgets** — With 11,761 identical labels the specialist hybrid cost less to build. A similarly sized single tree served faster. Most modeled savings came from construction on reused synthetic streams.
