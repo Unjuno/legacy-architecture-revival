@@ -1,3 +1,5 @@
+**[R379](results/r379/README.md) · Fixed-width retrieval** — At 64 candidates, catalogue retrieval recovered 316/384 languages versus 242 from training examples. Neural tie ranking reached 326, below the weighted classical reference at 355 and 33.12% slower on reuse.
+
 **[R378](results/r378/README.md) · Generated answer patterns** — All 49,152 neural count-adjusted signatures required more than five states. Using them to choose questions recovered 225/384 languages versus 349 with classical catalogue coverage. Unmodified templates recovered 227.
 
 **[R377](results/r377/README.md) · Matched three-round acquisition** — The frozen MLP cut reuse time 21.62% against classical coverage but lost 5.02 word accuracy points and cost 56.23% more with training. Exact recovery was 224 vs 352 of 384.

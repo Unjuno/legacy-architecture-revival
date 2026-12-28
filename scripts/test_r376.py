@@ -32,7 +32,7 @@ def audit(root,so,cycle=376):
         for i,r in enumerate(map(json.loads,src)):
             check_target(r['gold'])
             assert ('cal' in r)==(i%16==0)
-            for a in {376:'AM',377:'MBNH',378:'MNJST'}[cycle]:
+            for a in {376:'AM',377:'MBNH',378:'MNJST',379:'MCTL'}[cycle]:
                 expected = [36]+([1]*12 if a=='A' else [6,6])
                 assert len(r[a]['samples'])==3
                 for rep,z in enumerate(r[a]['samples']):

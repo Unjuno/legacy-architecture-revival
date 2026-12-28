@@ -21,18 +21,18 @@ def report(root,cycle=377):
         return v.reshape(24,16).sum(1)[ix].sum((1,2))
 
     stats,draws,acc,exact = {},{},{},{}
-    for a in {377:'MBNH',378:'MNJST'}[cycle]:
+    for a in {377:'MBNH',378:'MNJST',379:'MCTL'}[cycle]:
         group = [r[a] for r in rows]
         setup = meta['binding_ns']
-        if a in 'MB':
+        if a in 'MBCL':
             setup += meta['catalogue_ns']
-        if a in 'NJS':
+        if a in 'NJSL':
             setup += sum(meta['load'])
-        if cycle==378 and a!='M':
+        if cycle in (378,379) and a!='M':
             setup += sum(meta['length_ns'])
         if a in 'JST':
             setup += sum(meta['templates_ns'])
-        offline = prior if a in 'NJS' else 0
+        offline = prior if a in 'NJSL' else 0
         if a=='T':
             offline = sum(z['data'] for z in fits)
         trials = {k:np.array([[z[k] for z in r['samples']] for r in group])
@@ -56,12 +56,24 @@ def report(root,cycle=377):
             replicate_total_ns=(trials['total'].sum(0)+cal.sum()+setup).tolist())
 
     def decide(point,samples,margin):
-        lo,hi = np.quantile(samples,[.006,.994] if cycle==377 else [.005,.995])
+        lo,hi = np.quantile(samples,[.006,.994] if cycle in (377,379) else [.005,.995])
         status = ('UNCERTAIN' if lo==hi else 'PASS' if lo>=margin else
                   'FAIL' if hi<margin else 'UNCERTAIN')
         return dict(point=point,lo=lo,hi=hi,status=status)
 
     tests = {}
+    if cycle==379:
+        switches = {}
+        for a,b in ('CT','LC','LM'):
+            diff = exact[a]-exact[b]
+            switches[a+'-'+b] = dict(gains=int(sum(diff>0)),losses=int(sum(diff<0)),unchanged=int(sum(diff==0)))
+            if b!='M':
+                tests['exact_'+a+'-'+b] = decide(diff.mean(),boot(diff)/384,.05)
+        diff = acc['L']-acc['M']
+        tests['accuracy_L-M'] = decide(diff.mean(),boot(diff)/384,-.01)
+        tests['reuse_savings'] = decide(1-stats['L']['reuse_ns']/stats['M']['reuse_ns'],
+                                        1-draws['L']/draws['M'],.10)
+        return dict(arms=stats,tests=tests,exact_changes=switches)
     if cycle==378:
         switches = {}
         for a in 'STNM':

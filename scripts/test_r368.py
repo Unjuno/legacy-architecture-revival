@@ -13,6 +13,8 @@ from test_r310 import run,equivalent
 
 def check(root,so,cycle=368, matched=False):
     arms = "APHFN" if cycle==368 else "APHFNUV"
+    if cycle==379:
+        arms = "MCTL"
     if cycle==378:
         arms = "MNJST"
     if cycle==377:

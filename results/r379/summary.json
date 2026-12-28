@@ -1,0 +1,264 @@
+{
+  "arms": {
+    "M": {
+      "exact": 355,
+      "accuracy": 0.9923909505208334,
+      "by_seed": [
+        {
+          "seed": 37901,
+          "exact": 119,
+          "accuracy": 0.99432373046875,
+          "local_ns": 3565687812.0
+        },
+        {
+          "seed": 37902,
+          "exact": 118,
+          "accuracy": 0.98956298828125,
+          "local_ns": 3714541695.0
+        },
+        {
+          "seed": 37903,
+          "exact": 118,
+          "accuracy": 0.9932861328125,
+          "local_ns": 3481281153.0
+        }
+      ],
+      "reuse_ns": 10845526017.0,
+      "prior_ns": 0,
+      "full_ns": 10845526017.0,
+      "setup_ns": 84015357,
+      "residual_ns": 7237991079.0,
+      "supply_less_wait_ns": 1428322953.0,
+      "solver_ns": 5499373805.0,
+      "execution_ns": 159147537.0,
+      "long_queries": 1158,
+      "trials_ns_min_median_max": [
+        12120516.0,
+        26152317.0,
+        111061992.0
+      ],
+      "replicate_total_ns": [
+        11077327946,
+        11103851027,
+        11053651512
+      ]
+    },
+    "C": {
+      "exact": 316,
+      "accuracy": 0.9806925455729166,
+      "by_seed": [
+        {
+          "seed": 37901,
+          "exact": 108,
+          "accuracy": 0.98089599609375,
+          "local_ns": 4633968429.0
+        },
+        {
+          "seed": 37902,
+          "exact": 109,
+          "accuracy": 0.9881591796875,
+          "local_ns": 4743002742.0
+        },
+        {
+          "seed": 37903,
+          "exact": 99,
+          "accuracy": 0.9730224609375,
+          "local_ns": 4510084806.0
+        }
+      ],
+      "reuse_ns": 13971268233.0,
+      "prior_ns": 0,
+      "full_ns": 13971268233.0,
+      "setup_ns": 84212256,
+      "residual_ns": 10372390588.0,
+      "supply_less_wait_ns": 4571707734.0,
+      "solver_ns": 5464904328.0,
+      "execution_ns": 160491938.0,
+      "long_queries": 867,
+      "trials_ns_min_median_max": [
+        19726304.0,
+        34059438.0,
+        149622889.0
+      ],
+      "replicate_total_ns": [
+        14299857779,
+        14407230874,
+        14230029981
+      ]
+    },
+    "T": {
+      "exact": 242,
+      "accuracy": 0.9555867513020834,
+      "by_seed": [
+        {
+          "seed": 37901,
+          "exact": 81,
+          "accuracy": 0.95928955078125,
+          "local_ns": 3413027246.0
+        },
+        {
+          "seed": 37902,
+          "exact": 78,
+          "accuracy": 0.95050048828125,
+          "local_ns": 3546080766.0
+        },
+        {
+          "seed": 37903,
+          "exact": 83,
+          "accuracy": 0.95697021484375,
+          "local_ns": 3273196892.0
+        }
+      ],
+      "reuse_ns": 10306514595.0,
+      "prior_ns": 2517967539,
+      "full_ns": 12824482134.0,
+      "setup_ns": 74209691,
+      "residual_ns": 6713242208.0,
+      "supply_less_wait_ns": 2490987867.0,
+      "solver_ns": 3917903775.0,
+      "execution_ns": 156708681.0,
+      "long_queries": 217,
+      "trials_ns_min_median_max": [
+        14896394.0,
+        24821709.5,
+        140665917.0
+      ],
+      "replicate_total_ns": [
+        10407875181,
+        10654300543,
+        10470450836
+      ]
+    },
+    "L": {
+      "exact": 326,
+      "accuracy": 0.9839884440104166,
+      "by_seed": [
+        {
+          "seed": 37901,
+          "exact": 112,
+          "accuracy": 0.98828125,
+          "local_ns": 4739495164.0
+        },
+        {
+          "seed": 37902,
+          "exact": 110,
+          "accuracy": 0.98443603515625,
+          "local_ns": 4960828323.0
+        },
+        {
+          "seed": 37903,
+          "exact": 104,
+          "accuracy": 0.979248046875,
+          "local_ns": 4646430570.0
+        }
+      ],
+      "reuse_ns": 14437667945.0,
+      "prior_ns": 7920964520,
+      "full_ns": 22358632465.0,
+      "setup_ns": 90913888,
+      "residual_ns": 10831901430.0,
+      "supply_less_wait_ns": 5319098954.0,
+      "solver_ns": 5179828860.0,
+      "execution_ns": 159318603.0,
+      "long_queries": 790,
+      "trials_ns_min_median_max": [
+        20824951.0,
+        34994742.0,
+        139336100.0
+      ],
+      "replicate_total_ns": [
+        15028693938,
+        15072563868,
+        14872235314
+      ]
+    }
+  },
+  "tests": {
+    "exact_C-T": {
+      "point": 0.19270833333333334,
+      "lo": 0.15364583333333334,
+      "hi": 0.234375,
+      "status": "PASS"
+    },
+    "exact_L-C": {
+      "point": 0.026041666666666668,
+      "lo": -0.018229166666666668,
+      "hi": 0.07291666666666667,
+      "status": "UNCERTAIN"
+    },
+    "accuracy_L-M": {
+      "point": -0.008402506510416666,
+      "lo": -0.014852010091145834,
+      "hi": -0.0025227864583333335,
+      "status": "UNCERTAIN"
+    },
+    "reuse_savings": {
+      "point": -0.33120956257625833,
+      "lo": -0.3638764333705212,
+      "hi": -0.2979433955323134,
+      "status": "FAIL"
+    }
+  },
+  "exact_changes": {
+    "C-T": {
+      "gains": 87,
+      "losses": 13,
+      "unchanged": 284
+    },
+    "L-C": {
+      "gains": 29,
+      "losses": 19,
+      "unchanged": 336
+    },
+    "L-M": {
+      "gains": 8,
+      "losses": 37,
+      "unchanged": 339
+    }
+  },
+  "coverage": {
+    "C": [
+      {
+        "hits": 324,
+        "mean_best": 1.4947916666666667,
+        "mean_cut": 3.8046875
+      },
+      {
+        "hits": 371,
+        "mean_best": 1.9296875,
+        "mean_cut": 5.606770833333333
+      }
+    ],
+    "T": [
+      {
+        "hits": 0,
+        "mean_best": 5.09375,
+        "mean_cut": 9.229166666666666
+      },
+      {
+        "hits": 0,
+        "mean_best": 6.565104166666667,
+        "mean_cut": 11.661458333333334
+      }
+    ],
+    "L": [
+      {
+        "hits": 324,
+        "mean_best": 1.4947916666666667,
+        "mean_cut": 3.8046875
+      },
+      {
+        "hits": 373,
+        "mean_best": 1.9375,
+        "mean_cut": 5.611979166666667
+      }
+    ],
+    "sets_changed_on_L_history": [
+      380,
+      381
+    ],
+    "first_questions_changed": 378,
+    "first_target_gains": 9,
+    "first_target_losses": 9
+  }
+}
