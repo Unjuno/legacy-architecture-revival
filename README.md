@@ -1,3 +1,5 @@
+**[R469](results/r469/README.md) · Independent replication** — CART saved 40 ms with 4096-row planning but lost 19 ms with 1024-row planning on identical fresh requests. Robust H09 advantage failed.
+
 **[R468](results/r468/README.md) · Matched caching** — On identical recurring inputs, CART saved 46 ms with full calls and lost 48 ms with cached widths. Splitting uncached calls alone made the comparison inconclusive.
 
 **[R467](results/r467/README.md) · Fresh inputs and cached widths** — Direct CART saved 55 ms (about 0.13%) over optimized enumeration at 16 fresh blocks but lost 51 ms with recurring slots. Four blocks failed both gates against the optimized control.
