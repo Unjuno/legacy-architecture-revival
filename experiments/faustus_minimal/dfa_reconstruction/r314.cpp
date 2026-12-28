@@ -24,16 +24,18 @@ struct Partial {
     }
 };
 
-static void collect314(array<Byte,10>& t,int pos,int seen,const int* fixed) {
+static void collect314(array<Byte,10>& t,int pos,int seen,const int* fixed,
+                       const Byte* keep=nullptr,size_t* ordinal=nullptr) {
     if(pos<10) {
         if(pos/2>=seen) return;
         for(int x=0;x<=min(seen,4);x++) {
             t[pos]=x;
-            collect314(t,pos+1,max(seen,x+1),fixed);
+            collect314(t,pos+1,max(seen,x+1),fixed,keep,ordinal);
         }
         return;
     }
     if(seen!=5) return;
+    if(keep && !keep[(*ordinal)++]) return;
     const auto j=items.size();
     items.push_back(Item{t,valid_masks(t)});
     Byte row[Partial::columns]={};
