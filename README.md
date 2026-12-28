@@ -1,3 +1,5 @@
+**[R405](results/r405/README.md) · Early targeting failed** — Keeping three rounds reduced exact recoveries from 350 to 345 on R404 replay. In 84 of 87 interventions the replacement added no further noiseless separation among tied candidates.
+
 **[R404](results/r404/README.md) · Fresh replication** — Targeted question 48 gained seven exact recoveries and lost one across 384 tasks. The 1 pp margin remains uncertain against the original policy. Estimated compute rose from 6.21 to 11.20 ms/task plus another response round.
 
 **[R403](results/r403/README.md) · Fixed 48-reply budget** — Retargeting the last question corrected six failures without losing a success on R400 replay. Expected improvement was 1.74 pp, with the 1 pp margin uncertain. The policy requires another adaptive round.
