@@ -59,10 +59,11 @@ def compile_policy(tree,individual=False):
     if individual:
         # For target j, wrong mass at a leaf is the sum of all
         # installation probabilities other than j, times its likelihood.
-        caps = vstack([hstack([kron(csr_matrix((law*48).T[:,i:i+1]),
-                                    csr_matrix(np.ones((48,48))-np.eye(48)))
-                               for i in range(512)]+[csr_matrix((48,1))])
-                       for law in right])
+        offdiag = np.ones((48,48))-np.eye(48)
+        caps = vstack([hstack([csr_matrix(((law.T*48)[:,:,None]*
+                                           offdiag[:,None,:]).reshape(48,-1)),
+                               csr_matrix((48,1))]) for law in right])
+        assert caps.shape==(96,512*48+1)
         constraints = vstack([csr_matrix(global_rows[:2]*scale),caps*scale,rows])
         limits = np.r_[0,0,np.full(96,.01*scale),np.ones(512)]
     else:
