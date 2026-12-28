@@ -8,3 +8,5 @@ p=$(mktemp -d)
 trap 'rm -rf "$p"' EXIT
 g++ -DR446_RETAIN -DR447_ROUTE -std=c++17 -mavx2 -O3 -Wall -Wextra "$d/r444.cpp" -o "$p/worker"
 python scripts/r444.py "$out" "$p/worker" --hybrid
+python scripts/report_r448.py "$out"
+python scripts/check_r446.py "$out" --hybrid
