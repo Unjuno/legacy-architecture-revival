@@ -36,6 +36,7 @@ int construct(const vector<Rates>& x,char a,vector<Policy>& out){
     }
     return solves;
 }
+#ifndef R436_LIBRARY
 int main(int argc,char** argv){
     assert(argc==2);
     mt19937 rng(stoi(argv[1]));
@@ -69,3 +70,4 @@ int main(int argc,char** argv){
         }
     }
 }
+#endif
