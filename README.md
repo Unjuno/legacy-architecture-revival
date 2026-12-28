@@ -1,3 +1,5 @@
+**[R427](results/r427/README.md) · Eight-session payback** — Precomputing the routed prefix saved 22–24% over resetting the lazy cache each session. Persisting lazy results removed the reliable advantage.
+
 **[R426](results/r426/README.md) · Fallback cache** — Restricting the cache saved 91.43% of its payload. Initializing it saved about 0.5 ms, while removing first misses in a diagnostic saved 13–15 ms. The 5% cost target failed in the primary run.
 
 **[R425](results/r425/README.md) · Selective fallback** — Routing roughly 8–9% of requests to exact DP removed about 42% of excess expected probe work. Neither timing run met the 5% avoidable cost target.
