@@ -1,3 +1,5 @@
+**[R410](results/r410/README.md) · Fresh replication** — Decision queries raised expected recovery from 346 to 356.50 of 384 with 158 extra replies. The gain over random was 2.61 pp [0.96, 4.43], leaving the 1 pp joint criterion uncertain. Pair separation reached 356.66.
+
 **[R409](results/r409/README.md) · One targeted reply** — On R404 replay, asking 167 of 384 tasks one extra question raised expected exact recoveries from 349 to 361.22. The gain over equal-budget random questions was 3.15 pp. Fresh replication and latency evaluation remain open.
 
 **[R408](results/r408/README.md) · Pairwise ranking ceiling** — All three fits matched 349/384. On this panel no monotone reranking of the three error summaries can improve that count under the fixed tie rule. Of 35 failures, 13 lacked gold, 15 collided and 7 were dominated.
