@@ -102,7 +102,12 @@ int main() {
         tick=Clock381::now();
         at381=0;
         answer381(36,prefix,answers);
-#ifdef R394
+#ifdef R395
+        using namespace transposed;
+        if(mode=='H') {
+            assert((scan222<true,true,false,36,Partial,false,true,false,false,1>(trace381,bank,stats)==1024));
+        } else
+#elif defined(R394)
         using namespace transposed;
         if(mode=='H') {
             assert((scan222<true,true,false,36,Partial,false,true,false,false,2>(trace381,bank,stats)==1024));
@@ -142,7 +147,12 @@ int main() {
         } else
 #endif
 #endif
-#ifdef R393
+#ifdef R395
+        if(mode!='B') {
+            int count395;
+            assert((acquire_batch<6,false,true,false,true,1024,1024,0,false,2>(bank,order,nullptr,factor,trace381,w,&count395,answer381)==0));
+        } else
+#elif defined(R393)
         int count393;
 #ifdef R394
         {
@@ -157,7 +167,7 @@ int main() {
         } else
 #endif
 #endif
-#ifndef R394
+#if !defined(R394) || defined(R395)
         assert(rounds375(1,bank,order,answer381,factor,trace381,w)==0 && at381==48);
 #endif
         assert(at381==48);
@@ -183,7 +193,7 @@ int main() {
 #ifdef R389
 #ifdef R390
         int bound=-1;
-#ifdef R393
+#if defined(R393) && !defined(R395)
         {
 #elif defined(R391) && !defined(R392)
         if(mode!='S') {
@@ -224,7 +234,10 @@ int main() {
             s.best=upper;
         } else
 #endif
-#ifdef R393
+#ifdef R395
+        if(mode=='B') s.visit(0,1);
+        else compact392(s);
+#elif defined(R393)
         compact392(s);
 #elif defined(R392)
         if(mode=='H') compact392(s);
