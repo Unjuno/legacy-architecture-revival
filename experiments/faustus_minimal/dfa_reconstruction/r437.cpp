@@ -57,6 +57,7 @@ struct Stream {
     }
 };
 
+#ifndef R438_LIBRARY
 int main(int argc,char** argv){
     assert(argc==2);
     mt19937 rng(stoi(argv[1]));
@@ -92,3 +93,4 @@ int main(int argc,char** argv){
         }
     }
 }
+#endif
