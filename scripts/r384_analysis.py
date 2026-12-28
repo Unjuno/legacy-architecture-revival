@@ -6,12 +6,12 @@ import sys
 import numpy as np
 
 
-def report(root):
+def report(root,*,seed=384):
     meta = json.loads((root/'meta.json').read_text())
     audit = json.loads((root/'audit.json').read_text())
     with gzip.open(root/'tasks.jsonl.gz','rt') as f:
         rows = list(map(json.loads,f))
-    ix = np.random.default_rng(384).integers(8,size=(10000,3,8))+np.arange(3)[None,:,None]*8
+    ix = np.random.default_rng(seed).integers(8,size=(10000,3,8))+np.arange(3)[None,:,None]*8
     stats,draws,peak = {},{},{}
     for a in 'BHS':
         runs = sorted((r for r in meta['runs'] if r['arm']==a),key=lambda r:(r['seed'],r['rep']))

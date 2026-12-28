@@ -1,3 +1,5 @@
+**[R385](results/r385/README.md) · Delayed truncation** — On 384 fresh graphs, narrowing only the second question batch saved 1.71% of native time and reduced exact recovery from 353 to 344. The 10% speed target failed.
+
 **[R384](results/r384/README.md) · Question selection width** — Using 128 of 1024 candidates cut selection time from 412 to 99 ms but lost 13 exact recoveries across 384 tasks. Long-word accuracy met the one-point margin.
 
 **[R383](results/r383/README.md) · Verified search bounds** — Reusing retrieved candidates reduced native time from 7.217 to 2.435 s across 384 synthetic tasks with identical outputs. Both arms use classical search.

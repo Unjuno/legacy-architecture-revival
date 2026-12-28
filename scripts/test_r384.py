@@ -9,13 +9,20 @@ from test_r350 import votes
 from test_r310 import run,equivalent
 
 
-def audit(root):
+def audit(root,*,fresh=False):
     stats = {a:dict(exact=0,correct=0,gains=0,losses=0,changed_trace=0) for a in 'BHS'}
     with gzip.open(root/'tasks.jsonl.gz') as f, gzip.open('results/r381/tasks.jsonl.gz') as g:
+        seen = set()
         for n,(line,original) in enumerate(zip(f,g,strict=True),1):
             row,ref = map(json.loads,(line,original))
             key = row['key']
-            assert key==ref['key'] and len(row['runs'])==9
+            if fresh:
+                seen.add(tuple(ref['gold'][0]))
+                ref = dict(row,F=dict(next(z for z in row['runs'] if z['arm']=='B'),pool=row['pool']))
+                assert key==(38501+(n-1)//128)*10000+(n-1)%128
+            else:
+                assert key==ref['key']
+            assert len(row['runs'])==9
             old = ref['F']
             gold = ref['gold'][0]+[ref['gold'][1]]
             bank = np.frombuffer(bytes.fromhex(old['pool']),np.uint8).reshape(1024,12)
@@ -35,6 +42,8 @@ def audit(root):
                 assert labels.hex()==z['labels']
                 assert sum(x==y for x,y in zip(labels,truth))==z['correct']
                 trace = z['trace']
+                if fresh and a=='H':
+                    assert trace[:42]==old['trace'][:42]
                 assert trace[:36]==old['trace'][:36] and len(set(q for q,y in trace))==48
                 noise = random.Random(key)
                 cost = 0
@@ -53,6 +62,10 @@ def audit(root):
                 s['losses']+=old['exact'] and not z['exact']
                 s['changed_trace']+=trace!=old['trace']
     assert n==384
+    if fresh:
+        with gzip.open(root/'tasks.jsonl.gz') as f:
+            graphs = {tuple(r['gold'][0]) for r in map(json.loads,f)}
+        assert len(graphs)==384 and graphs.isdisjoint(seen)
     return stats
 
 
