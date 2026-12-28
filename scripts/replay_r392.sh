@@ -10,5 +10,8 @@ g++ -std=c++17 -O3 -mavx2 -mpopcnt -DR382_PACKED -DR383 -DR389 -DR390 -DR391 -DR
 g++ -std=c++17 -I"$d" scripts/test_r383.cpp -o "$p/check"
 "$p/check"
 g++ -std=c++17 -O3 -mavx2 -mpopcnt -shared -fPIC "$d/r375.cpp" -o "$p/select.so"
+g++ -std=c++17 -O3 -I"$d" scripts/test_r392.cpp -o "$p/slots"
+"$p/slots"
 python "$d/r392.py" "$out" "$p"
 g++ -std=c++17 -O3 -shared -fPIC -I"$d" scripts/check_r381.cpp -o "$p/audit.so"
+python scripts/check_r392.py "$out" "$p/audit.so"

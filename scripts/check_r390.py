@@ -9,7 +9,8 @@ from test_r384 import audit
 from r384_analysis import report
 
 
-def verify(root,library):
+def verify(root,library,*,compact=False):
+    first = 39201 if compact else 39001
     lib = ct.CDLL(library)
     lib.init367.restype = None
     lib.init367()
@@ -18,13 +19,13 @@ def verify(root,library):
     bank = np.empty((1024,12),np.uint8)
     winner = np.empty(11,np.uint8)
     prior = set()
-    for n in (385,388,389):
+    for n in ([385,388,389,390] if compact else [385,388,389]):
         with gzip.open(f'results/r{n}/tasks.jsonl.gz') as f:
             prior.update(tuple(r['gold'][0]) for r in map(json.loads,f))
     runs = json.loads((root/'meta.json').read_text())['runs']
     assert len(runs)==27 and {(r['seed'],r['arm'],r['rep']) for r in runs}=={
-        (seed,a,i) for seed in range(39001,39004) for a in 'BHS' for i in range(3)}
-    stats = audit(root,fresh=True,first_seed=39001,shared=48)
+        (seed,a,i) for seed in range(first,first+3) for a in 'BHS' for i in range(3)}
+    stats = audit(root,fresh=True,first_seed=first,shared=48)
     for s in stats.values():
         s.update(skipped=0,equalities=0)
     with gzip.open(root/'tasks.jsonl.gz') as f, (root/'bounds.jsonl').open('x') as out:
@@ -40,12 +41,20 @@ def verify(root,library):
             d = int(bank[-1,0])
             bounds = dict(B=-1,S=d*min(r['w']),H=int(sum(sorted(weights[:36])[:d])))
             assert bounds['H']>=bounds['S']
+            if compact:
+                bounds['S'] = bounds['H']
+                dense = next(t for t in r['runs'] if t['arm']=='S')
             for z in r['runs']:
                 a = z['arm']
                 assert z['trace']==ref['trace'] and z['labels']==ref['labels']
                 assert cost==z['cost'] and winner.tobytes().hex()==z['model']
                 skip = bounds[a]>z['upper']
-                assert z['visits']==(0 if skip else ref['visits'])
+                if compact and a!='B':
+                    assert z['visits']==dense['visits']<=ref['visits']
+                    assert (z['visits']==0)==skip
+                    assert z['leaves']==dense['leaves']
+                else:
+                    assert z['visits']==(0 if skip else ref['visits'])
                 if not z['rep']:
                     stats[a]['skipped']+=skip
                     stats[a]['equalities']+=bounds[a]==z['upper']

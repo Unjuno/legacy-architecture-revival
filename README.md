@@ -1,3 +1,5 @@
+**[R392](results/r392/README.md) · Independent compact fallback** — On 384 fresh tasks, all tables matched exhaustive enumeration and peak RAM matched always-search. Speedup was 1.66x, below the registered 2x target.
+
 **[R391](results/r391/README.md) · Shared suffix conflicts** — On R390 replay, earlier pruning saved 75.8% of fallback nodes and 17.7% of native time with identical outputs. Maximum worker peak increased 20 KiB.
 
 **[R390](results/r390/README.md) · Certified fallback** — Skipping 348 of 384 searches preserved every canonical table under independent exhaustive verification. Native savings were 25.9%, below the 50% target.
