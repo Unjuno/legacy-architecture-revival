@@ -13,7 +13,7 @@ def report(root,cycle=371):
     assert len(rows)==384
     result = dict(arms={},tests={})
     data = {}
-    for a in {371:'ABF',372:'ADF',373:'AGF'}[cycle]:
+    for a in {371:'ABF',372:'ADF',373:'AGF',374:'AFBGRM'}[cycle]:
         z = [r[a] for r in rows]
         exact = np.array([int(v['exact']) for v in z])
         local = np.array([sum(v[k] for k in ('supply','weight','build','execute')) for v in z])
@@ -29,6 +29,11 @@ def report(root,cycle=371):
     if cycle>=372:
         arm = 'D' if cycle==372 else 'G'
         tests = [(arm,'F','exact',.05),(arm,'A','accuracy',-.01),(arm,'A','time',.10)]
+    bounds = [.008,.992] if cycle>=372 else [.006,.994]
+    if cycle==374:
+        bounds = [.005,.995]
+        tests = [('B','F','exact',.05),('M','R','exact',.05),('M','G','exact',.05),
+                 ('M','A','accuracy',-.01),('M','A','time',.10)]
     for a,b,k,target in tests:
         x,y = data[a][k],data[b][k]
         def sample(v):
@@ -39,7 +44,7 @@ def report(root,cycle=371):
         else:
             point = (x-y).mean()
             draws = sample(x-y)/384
-        lo,hi = np.quantile(draws,[.008,.992] if cycle>=372 else [.006,.994])
+        lo,hi = np.quantile(draws,bounds)
         status = ('UNCERTAIN' if lo==hi else 'PASS' if lo>=target else
                   'FAIL' if hi<target else 'UNCERTAIN')
         e = data[a]['exact']-data[b]['exact']

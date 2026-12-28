@@ -1,3 +1,5 @@
+**[R374](results/r374/README.md) · One feedback round** — Updating pair coverage at six answers recovered 349/384 languages versus 311 for a reset alone. Word accuracy was within one point of fully adaptive selection, but local time rose 5.76%.
+
 **[R373](results/r373/README.md) · Candidate pair coverage** — Fixed greedy selection recovered 317/384 languages versus 286 with fixed ranking and 364 with feedback. It took 2.82% longer than feedback in this run and missed the 10% savings target.
 
 **[R372](results/r372/README.md) · Fixed question batches** — Deferring repeated splits reduced them from 485 to 32 but left exact recovery at 295/384. Updating after each reply recovered 362. All three practical targets for the fixed intervention failed.

@@ -1,0 +1,66 @@
+{
+  "BF": {
+    "leading-leading": {
+      "tasks": 223,
+      "changed": 222,
+      "gains": 8,
+      "losses": 1
+    },
+    "behind-leading": {
+      "tasks": 86,
+      "changed": 86,
+      "gains": 11,
+      "losses": 1
+    },
+    "behind-behind": {
+      "tasks": 57,
+      "changed": 57,
+      "gains": 8,
+      "losses": 2
+    },
+    "absent-absent": {
+      "tasks": 13,
+      "changed": 13,
+      "gains": 0,
+      "losses": 0
+    },
+    "leading-behind": {
+      "tasks": 5,
+      "changed": 5,
+      "gains": 2,
+      "losses": 1
+    }
+  },
+  "MR": {
+    "leading-leading": {
+      "tasks": 219,
+      "changed": 219,
+      "gains": 7,
+      "losses": 3
+    },
+    "behind-leading": {
+      "tasks": 99,
+      "changed": 99,
+      "gains": 19,
+      "losses": 0
+    },
+    "behind-behind": {
+      "tasks": 44,
+      "changed": 44,
+      "gains": 19,
+      "losses": 1
+    },
+    "leading-behind": {
+      "tasks": 9,
+      "changed": 9,
+      "gains": 0,
+      "losses": 0
+    },
+    "absent-absent": {
+      "tasks": 13,
+      "changed": 13,
+      "gains": 0,
+      "losses": 3
+    }
+  }
+}

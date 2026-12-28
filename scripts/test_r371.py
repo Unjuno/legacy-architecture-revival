@@ -26,7 +26,12 @@ def verify(root,cycle=371):
             random.Random(r['key']+610000000).shuffle(order)
             weights = r['w']
             factor = np.array([round(1e6*math.tanh(w/2000)**2) for w in weights])[length]
-            for a,batch in [('A',1),{371:('B',4),372:('D',12),373:('G',12)}[cycle],('F',12)]:
+            extra = {371:[('B',4)],372:[('D',12)],373:[('G',12)],
+                     374:[('B',6),('G',12),('R',12),('M',6)]}
+            if cycle==374:
+                assert r['F']['trace'][:42]==r['B']['trace'][:42]
+                assert r['G']['trace'][:42]==r['M']['trace'][:42]==r['R']['trace'][:42]
+            for a,batch in [('A',1),*extra[cycle],('F',12)]:
                 used = set()
                 remaining = order.copy()
                 cost = np.zeros(1024,int)
@@ -44,10 +49,12 @@ def verify(root,cycle=371):
                                 parts = np.packbits(v[:,active]^v[:,active[:1]],axis=1)
                                 codes = list(map(bytes,parts))
                                 used.add(bytes(parts.shape[1]))
-                            if a=='G':
+                            if a in 'GRM':
                                 signatures = np.zeros(len(active),int)
                                 base = score
-                        if a=='G':
+                        if a in 'GRM':
+                            if a=='R' and j==42:
+                                signatures.fill(0)
                             # Rebuild equivalence classes from binary prediction histories.
                             score = np.zeros(511,np.int64)
                             for tag in np.unique(signatures):

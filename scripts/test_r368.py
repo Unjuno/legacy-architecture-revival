@@ -15,6 +15,8 @@ def check(root,so,cycle=368, matched=False):
     arms = "APHFN" if cycle==368 else "APHFNUV"
     if cycle==371:
         arms = "ABF"
+    if cycle==374:
+        arms = "AFBGRM"
     if cycle==373:
         arms = "AGF"
     if cycle==372:
