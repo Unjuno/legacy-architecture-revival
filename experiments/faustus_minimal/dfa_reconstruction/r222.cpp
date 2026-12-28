@@ -33,11 +33,22 @@ extern "C" size_t baseline_bytes() {
     return n+groups.capacity()*sizeof(Group)+masks.capacity()*sizeof(Panel)+sizeof(panel);
 }
 
-template<bool parallel, bool conserve, bool instrument=false, int observations=40, class Layout=void, bool weighted=false, bool panel_check=false, bool sparse=false, bool profile=false>
+template<bool parallel, bool conserve, bool instrument=false, int observations=40, class Layout=void, bool weighted=false, bool panel_check=false, bool sparse=false, bool profile=false, int panel_mode=0>
 static int scan222(const int *trace,Byte *out,int *stats,const int *weights=nullptr) {
     if(items.empty()) return -1;
     static_assert(!panel_check || (conserve && !weighted && observations==36));
     int panel_ones=0;
+#ifdef R394
+    int by_sign[24];
+    if constexpr(panel_mode) {
+        static_assert(panel_check && Layout::cached==24 && Layout::columns==68);
+        int zero=0,one=23;
+        for(int i=0;i<24;i++) {
+            assert(unsigned(trace[2*i])<511 && Layout::direct_col[trace[2*i]]==111+i);
+            by_sign[trace[2*i+1] ? one-- : zero++]=i;
+        }
+    }
+#endif
     if constexpr(panel_check) {
         stats[3]=stats[4]=0;
         for(int i=0;i<24;i++) panel_ones+=trace[2*i+1];
@@ -79,6 +90,36 @@ static int scan222(const int *trace,Byte *out,int *stats,const int *weights=null
         bool narrow=false;
         if constexpr(panel_check) {
             ++stats[3];
+#ifdef R394
+            if constexpr(panel_mode) {
+                auto load_panel=[&](int i) {
+                    int col=111+i;
+                    auto x=_mm256_loadu_si256((const __m256i*)(base+(col/2)*width));
+                    if(col&1) x=_mm256_srli_epi16(x,4);
+                    return _mm256_and_si256(x,_mm256_set1_epi8(15));
+                };
+                if constexpr(panel_mode==1) {
+                    for(int i=0;i<24;i++) {
+                        auto v=load_panel(i);
+                        for(int s=0;s<4;s++) {
+                            auto eq=_mm256_cmpeq_epi8(v,_mm256_set1_epi8(s));
+                            d[s]=_mm256_sub_epi8(d[s],_mm256_and_si256(eq,signs[i]));
+                        }
+                    }
+                } else {
+                    for(int i=0;i<24-panel_ones;i++) {
+                        auto v=load_panel(by_sign[i]);
+                        for(int s=0;s<4;s++)
+                            d[s]=_mm256_sub_epi8(d[s],_mm256_cmpeq_epi8(v,_mm256_set1_epi8(s)));
+                    }
+                    for(int i=24-panel_ones;i<24;i++) {
+                        auto v=load_panel(by_sign[i]);
+                        for(int s=0;s<4;s++)
+                            d[s]=_mm256_add_epi8(d[s],_mm256_cmpeq_epi8(v,_mm256_set1_epi8(s)));
+                    }
+                }
+            } else
+#endif
             for(int i=0;i<24;i++) update(i);
             auto unseen=_mm256_set1_epi8(24-2*panel_ones);
             auto partial=_mm256_set1_epi8(panel_ones);

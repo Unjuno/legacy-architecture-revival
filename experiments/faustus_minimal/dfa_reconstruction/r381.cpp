@@ -102,6 +102,14 @@ int main() {
         tick=Clock381::now();
         at381=0;
         answer381(36,prefix,answers);
+#ifdef R394
+        using namespace transposed;
+        if(mode=='H') {
+            assert((scan222<true,true,false,36,Partial,false,true,false,false,2>(trace381,bank,stats)==1024));
+        } else if(mode=='S') {
+            assert((scan222<true,true,false,36,Partial,false,true,false,false,1>(trace381,bank,stats)==1024));
+        } else
+#endif
         assert(decode364(36,trace381,bank,stats)==1024);
         auto retrieval=elapsed(tick);
 #ifdef R384
@@ -136,13 +144,22 @@ int main() {
 #endif
 #ifdef R393
         int count393;
+#ifdef R394
+        {
+#else
         if(mode=='H') {
+#endif
             assert((acquire_batch<6,false,true,false,true,1024,1024,0,false,2>(bank,order,nullptr,factor,trace381,w,&count393,answer381)==0));
-        } else if(mode=='S') {
+        }
+#ifndef R394
+        else if(mode=='S') {
             assert((acquire_batch<6,false,true,false,true,1024,1024,0,false,1>(bank,order,nullptr,factor,trace381,w,&count393,answer381)==0));
         } else
 #endif
+#endif
+#ifndef R394
         assert(rounds375(1,bank,order,answer381,factor,trace381,w)==0 && at381==48);
+#endif
         assert(at381==48);
         auto acquisition=elapsed(tick);
         Search s;
