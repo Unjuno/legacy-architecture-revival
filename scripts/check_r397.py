@@ -10,8 +10,8 @@ from check_r396 import rows,minimal,greedy,votes,run,equivalent
 ARMS = 'RMJU'
 
 
-def inputs(r):
-    z = next(t for t in r['runs'] if t['arm']=='H')
+def inputs(r,arm='H'):
+    z = next(t for t in r['runs'] if t['arm']==arm)
     tables = np.frombuffer(bytes.fromhex(r['pool']),np.uint8).reshape(1024,12)[:,1:]
     ids,y = np.array(z['trace']).T
     weights = np.array([r['w'][int(q+1).bit_length()-1] for q in ids])
@@ -27,14 +27,14 @@ def inputs(r):
     return raw,marginal
 
 
-def verify(root):
+def verify(root,*,arms=ARMS,scale=None):
     original = rows(Path('results/r395'))
     trials = rows(root)
     assert len(trials)==1152 and len(original)==384
     blocks = list(map(inputs,original))
     for j in range(3):
         nets = {}
-        for a in ARMS:
+        for a in arms:
             with np.load(root/f'{39701+j}{a}.npz') as src:
                 nets[a] = tuple(src.values())
         for i,r in enumerate(original):
@@ -47,8 +47,13 @@ def verify(root):
             truth = bytes(run(gold,s) for s in words)
             result = dict(seed=trial['seed'],key=r['key'])
             for a,(w,v,b,c) in nets.items():
-                x = np.r_[raw if a!='M' else np.zeros(511),np.array(r['w'])/5000,
-                          dict(R=np.zeros(55),M=marginal,J=marginal,U=blocks[i-1][1])[a]]
+                if scale is None:
+                    x = np.r_[raw if a!='M' else np.zeros(511),np.array(r['w'])/5000,
+                              dict(R=np.zeros(55),M=marginal,J=marginal,U=blocks[i-1][1])[a]]
+                else:
+                    auxiliary = blocks[i-1][0] if a in ('U','V') else raw
+                    factor = dict(M=0.,J=1.,E=scale,U=scale,V=1.)[a]
+                    x = np.r_[auxiliary*factor,np.array(r['w'])/5000,marginal]
                 logits = np.maximum(x@w+b,0)@v+c
                 t = greedy(1/(1+np.exp(-logits)))
                 seen = 1
@@ -68,12 +73,12 @@ def verify(root):
             yield result
 
 
-def report(records):
+def report(records,*,arms=ARMS,seed=397,tests=(('M','R',.10),('J','M',.01),('J','U',.10))):
     def values(a,k):
         return np.array([r[a][k] for r in records]).reshape(3,384)
-    idx = np.random.default_rng(397).integers(8,size=(10000,3,8))+np.arange(3)[None,:,None]*8
-    stats = {a:{k:values(a,k).sum(1).tolist() for k in records[0][a]} for a in ARMS}
-    for a,b,target in [('M','R',.10),('J','M',.01),('J','U',.10)]:
+    idx = np.random.default_rng(seed).integers(8,size=(10000,3,8))+np.arange(3)[None,:,None]*8
+    stats = {a:{k:values(a,k).sum(1).tolist() for k in records[0][a]} for a in arms}
+    for a,b,target in tests:
         diff = values(a,'exact').astype(int)-values(b,'exact')
         sample = diff.mean(0).reshape(24,16).mean(1)[idx].mean((1,2))
         lo,hi = np.quantile(sample,[.008,.992])

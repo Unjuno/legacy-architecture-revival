@@ -8,3 +8,4 @@ p=$(mktemp -d)
 trap 'rm -f "$p/loss.so"; rmdir "$p"' EXIT
 g++ -O3 -std=c++17 -shared -fPIC "$d/r396.cpp" -o "$p/loss.so"
 python "$d/r398.py" "$out" "$p/loss.so"
+python scripts/check_r398.py "$out"

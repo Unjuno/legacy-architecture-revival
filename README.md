@@ -1,3 +1,5 @@
+**[R398](results/r398/README.md) · Auxiliary input scale** — Matching training block norms recovered 4.17 pp over unscaled joint input but still trailed marginal-only decoding by 2.17 pp. All six R397 control fits reproduced exactly.
+
 **[R397](results/r397/README.md) · Matched decoder inputs** — With identical model sizes and training budgets, retrieval marginals improved exact recovery by 91.49 pp over raw replies. Adding raw replies to marginals lost 6.34 pp. R395 replay, all fits reached the epoch cap.
 
 **[R396](results/r396/README.md) · Learned selection and direct tables** — A retrieval-conditioned MLP recovered 351/384 languages on average vs 355 for minimum loss and 358 for R395. None of its 20 out-of-bank outputs was correct. Learned selection and construction savings failed their targets.
