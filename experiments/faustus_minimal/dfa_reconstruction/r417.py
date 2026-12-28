@@ -58,7 +58,7 @@ def main(root):
             with warnings.catch_warnings(record=True) as log:
                 warnings.simplefilter('always')
                 start = clock()
-                model = MLPRegressor((64,),max_iter=80,batch_size=64,random_state=seed,
+                model = MLPRegressor(hidden_layer_sizes=(64,),max_iter=80,batch_size=64,random_state=seed,
                                      n_iter_no_change=81,tol=0).fit(x,labels)
                 elapsed = clock()-start
             assert model.n_iter_==80
