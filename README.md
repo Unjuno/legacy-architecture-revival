@@ -1,3 +1,5 @@
+**[R408](results/r408/README.md) · Pairwise ranking ceiling** — All three fits matched 349/384. On this panel no monotone reranking of the three error summaries can improve that count under the fixed tie rule. Of 35 failures, 13 lacked gold, 15 collided and 7 were dominated.
+
 **[R407](results/r407/README.md) · Learned selection and direct generation** — On R404 replay an ideal bank selector could recover 371/384 languages. Weighted loss recovered 349, learned ranking 346–347 and direct decoding 345–346. Neither learned path saved measured time.
 
 **[R406](results/r406/README.md) · Wider candidates** — Gold coverage rose from 319 to 368 of 384 tasks. Conditional question replacement recovered 347 languages vs 350 originally, failing the 1 pp gain target on replay.
