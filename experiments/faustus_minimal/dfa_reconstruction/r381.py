@@ -45,17 +45,19 @@ def inputs(seed,seen):
     return rows,buf.getvalue()
 
 
-def worker(exe,seed,a,perm,rows,buf):
+def worker(exe,seed,a,perm,rows,buf,*,mode=None):
     tick = clock()
     mask = np.zeros(len(perm),np.uint8)
     mask[perm[:len(perm)//SIZES[a]]] = 1
     data = np.asarray(panel,np.int32).tobytes()+mask.tobytes()+buf
     start = clock()
-    f = io.BytesIO(subprocess.check_output([exe],input=data,timeout=300))
+    f = io.BytesIO(subprocess.check_output([exe,mode] if mode else [exe],input=data,timeout=300))
     wall = clock()-start
     size,setup = struct.unpack('=qq',f.read(16))
     for r in rows:
         retrieval,acquisition,built,total = struct.unpack('=4q',f.read(32))
+        if mode:
+            seeded,idx,upper,scored,visits,leaves = struct.unpack('=q5i',f.read(28))
         trace = np.frombuffer(f.read(384),np.int32).reshape(48,2).tolist()
         bank = f.read(12288)
         table = bytes(struct.unpack('=11i',f.read(44)))
@@ -66,6 +68,9 @@ def worker(exe,seed,a,perm,rows,buf):
                     correct=sum(x==y for x,y in zip(labels,r['truth'],strict=True)),
                     retrieval=retrieval,selection=acquisition-retrieval,build=built-acquisition,
                     execute=total-built,total=total)
+        if mode:
+            r[a].update(seed_ns=seeded-acquisition,index=idx,upper=upper,scored=scored,
+                        visits=visits,leaves=leaves)
     peak, = struct.unpack('=i',f.read(4))
     assert not f.read()
     return dict(seed=seed,arm=a,graphs=int(mask.sum()),catalogue_bytes=size,setup_ns=setup,

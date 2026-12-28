@@ -50,7 +50,15 @@ static int answer381(int n,const int* ids,int* out) {
     }
     return 0;
 }
+#ifdef R383
+#include "incumbent383.hpp"
+int main(int argc,char** argv) {
+    assert(argc==2);
+    char mode=argv[1][0];
+    assert(mode=='U' || mode=='F' || mode=='B');
+#else
 int main() {
+#endif
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     int panel[24];
@@ -77,6 +85,18 @@ int main() {
             s.y[i]=trace381[2*i+1];
             s.w[i]=w[31-__builtin_clz(unsigned(s.q[i]))];
         }
+#ifdef R383
+        int idx=-1,upper=-1,scored=0;
+        if(mode!='U') {
+            idx=mode=='B' ? select348(bank,trace381,w,&scored) : 0;
+            assert(idx>=0 && idx<1024);
+            upper=cost383(s,bank+12*idx);
+            if(upper<0) return 2;
+            // Preserve ties until DFS encounters its own first optimum.
+            s.best=upper+1;
+        }
+        auto seeded=elapsed(tick);
+#endif
         s.visit(0,1);
         auto built=elapsed(tick);
         for(int i=0;i<128;i++) {
@@ -86,6 +106,10 @@ int main() {
         }
         auto total=elapsed(tick);
         write381(retrieval); write381(acquisition); write381(built); write381(total);
+#ifdef R383
+        write381(seeded); write381(idx); write381(upper); write381(scored);
+        write381(s.visited); write381(s.leaves);
+#endif
         write381(trace381); write381(bank); write381(s.winner); write381(s.best); write381(labels);
     }
     write381(peak381());
