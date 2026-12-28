@@ -22,6 +22,19 @@ for g in report['groups']:
             x,y = inputs(g['seed']+j)
             sl = slice(80000*j,80000*(j+1))
             assert np.array_equal(grid[sl],x) and np.array_equal(tape[sl],y)
+        if specialist:
+            from r440 import check_trace, score
+            ix = np.flatnonzero(grid[:,0]<=3)
+            assert np.array_equal(ix,f['ix'])
+            z = np.random.default_rng(g['specialist']).uniform([1,1,1],[3,35,30],(256,3))
+            assert np.array_equal(z,f['Sx'])
+            assert not np.isin(grid[:,0],z[:,0]).any()
+            policy = f['P']
+            policy[ix] = f['Spolicy']
+            check_trace(policy,np.arange(len(grid)),tape,f['Strace'])
+            penalty = f['Pgap']
+            penalty[ix] = score(grid[ix],policy[ix])-f['opt'][ix]
+            assert np.max(abs(penalty-f['Sgap']))<1e-9
         for a in ('PTS' if specialist else 'PTH' if hybrid else 'PT'):
             def routed(key):
                 if a!='H':
