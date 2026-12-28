@@ -1,3 +1,5 @@
+**[R446](results/r446/README.md) · Retained deployment** — Across 960,000 fresh requests CART served about four times faster. Packed DP reduced modeled full cost by 0.010–0.065% on realized tapes at an assumed 80 µs per probe equivalent.
+
 **[R445](results/r445/README.md) · Memory and reuse** — Reported Linux high-water marks fell after release in all 18 workers. Packed DP saved 56 KiB in median sampled maxima. At an assumed 80 µs per probe equivalent, projected full savings after 320,000 requests were 0.041–0.073%.
 
 **[R444](results/r444/README.md) · Isolated deployment** — CART served 80,000 fresh requests in 28–31 ms vs 111–116 ms for compressed DP. Modeled cost savings varied across runs. Kernel peak readings contradicted live RSS. Both gates remain uncertain.
