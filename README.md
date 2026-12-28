@@ -1,3 +1,5 @@
+**[R372](results/r372/README.md) · Fixed question batches** — Deferring repeated splits reduced them from 485 to 32 but left exact recovery at 295/384. Updating after each reply recovered 362. All three practical targets for the fixed intervention failed.
+
 **[R371](results/r371/README.md) · Feedback frequency** — Updating classical votes after every reply recovered 357/384 fresh languages versus 262 with a fixed batch. Four-question updates recovered 316 and saved 14.41% of measured time, with both practical margins uncertain.
 
 **[R370](results/r370/README.md) · Matched query lengths** — Preserving the active schedule and all reply flips while randomizing words reduced exact recovery from 371 to 214 of 384. Neural ranking recovered 229. This diagnostic reuses R369.
