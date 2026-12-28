@@ -9,3 +9,4 @@ trap 'rm -rf "$p"' EXIT
 g++ -DR446_RETAIN -std=c++17 -mavx2 -O3 -Wall -Wextra "$d/r444.cpp" -o "$p/worker"
 python scripts/r444.py "$out" "$p/worker" --retain-four
 python scripts/report_r446.py "$out"
+python scripts/check_r446.py "$out"
