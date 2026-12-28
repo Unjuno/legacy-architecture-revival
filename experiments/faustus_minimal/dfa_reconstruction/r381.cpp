@@ -82,7 +82,14 @@ int main() {
         assert(decode364(36,trace381,bank,stats)==1024);
         auto retrieval=elapsed(tick);
 #ifdef R384
-#ifdef R385
+#if defined(R386)
+        int count386;
+        if(mode=='H') {
+            assert((acquire_batch<6,false,true,false,true,1024,1024,128>(bank,order,nullptr,factor,trace381,w,&count386,answer381)==0));
+        } else if(mode=='S') {
+            assert((acquire_batch<6,false,true,false,true,1024,128>(bank,order,nullptr,factor,trace381,w,&count386,answer381)==0));
+        } else
+#elif defined(R385)
         int count385;
         if(mode=='H') {
             assert((acquire_batch<6,false,true,false,true,1024,128>(bank,order,nullptr,factor,trace381,w,&count385,answer381)==0));

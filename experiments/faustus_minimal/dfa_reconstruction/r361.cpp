@@ -3,7 +3,7 @@
 
 // Same contract as acquire360, plus count of materialized prediction rows.
 // Final winner is independently selected by select348 in both paths.
-template<int batch, bool diverse=false, bool cover=false, bool reset=false, bool bulk=false, int limit=1024, int later=limit> static int acquire_batch(const uint8_t* bank,int* order,int (*ask)(int),
+template<int batch, bool diverse=false, bool cover=false, bool reset=false, bool bulk=false, int limit=1024, int later=limit, int top=0> static int acquire_batch(const uint8_t* bank,int* order,int (*ask)(int),
                           const int* factors,const int* prefix,const int* weight,int* count, int (*deliver)(int,const int*,int*)=nullptr) {
     vector<Byte> votes;
     static_assert(later>0 && later<=limit && limit>0 && limit<=1024);
@@ -37,6 +37,17 @@ template<int batch, bool diverse=false, bool cover=false, bool reset=false, bool
             }
             if(c<best) best=c;
         }
+        // Only completed rows within the vote window have nonzero mass.
+        pair<int,int> cutoff{INT_MAX,INT_MAX};
+        if constexpr(top>0) {
+            static_assert(top<=limit && later==limit);
+            if(step && n>top) {
+                pair<int,int> ranking[limit];
+                for(int i=0;i<n;i++) ranking[i]={costs[i],i};
+                nth_element(ranking,ranking+top-1,ranking+n);
+                cutoff=ranking[top-1];
+            }
+        }
         PairCoverage pairs;
         static_assert(!cover || !diverse);
         static_assert(!reset || (cover && batch==12));
@@ -44,6 +55,7 @@ template<int batch, bool diverse=false, bool cover=false, bool reset=false, bool
         for(int i=0;i<n;i++) {
             int gap=costs[i]-best;
             if(gap>7624) continue;
+            if constexpr(top>0) if(make_pair(costs[i],i)>cutoff) continue;
             if(!slot[i]) {
                 const auto* r=bank+12*i;
                 Byte h[511]={};
