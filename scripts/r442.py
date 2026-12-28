@@ -14,7 +14,7 @@ def source(seed,order):
     return Path('results/r441')/order/f'{seed}.npz'
 
 
-def collect(root,worker):
+def collect(root,worker,packed=False):
     root.mkdir()
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0,{cpu})
@@ -30,7 +30,10 @@ def collect(root,worker):
                 with np.load(source(seed,order)) as f:
                     parts = [f['grid'],np.unpackbits(f['tape'],axis=1),f['L'],f['T']]
                     parts.extend(f[a+str(j)] for a in 'LT' for j in range(4))
-                raw = subprocess.check_output([worker,str(seed),f'results/r419/80-{seed-2090}.txt'],
+                args = [worker,str(seed),f'results/r419/80-{seed-2090}.txt']
+                if packed:
+                    args.append(str(root/f'{seed}{order}.bin'))
+                raw = subprocess.check_output(args,
                                               input=b''.join(v.tobytes() for v in parts))
                 for line in raw.decode().splitlines():
                     r,a,*values = line.split()

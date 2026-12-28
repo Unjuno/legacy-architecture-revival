@@ -49,6 +49,7 @@ struct Lru {
     }
 };
 
+#ifndef R443_LIBRARY
 int main(int argc,char** argv){
     assert(argc==3);
     constexpr int n=20000, total=4*n;
@@ -100,3 +101,4 @@ int main(int argc,char** argv){
         }
     }
 }
+#endif
