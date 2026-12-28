@@ -1,3 +1,5 @@
+**[R393](results/r393/README.md) · Reuse retrieval counts** — On R392 replay, count reuse saved 13.6% of question selection time. Adding SIMD vote expansion saved 8.2% of native time versus baseline with identical results. The 10% total target remains uncertain.
+
 **[R392](results/r392/README.md) · Independent compact fallback** — On 384 fresh tasks, all tables matched exhaustive enumeration and peak RAM matched always-search. Speedup was 1.66x, below the registered 2x target.
 
 **[R391](results/r391/README.md) · Shared suffix conflicts** — On R390 replay, earlier pruning saved 75.8% of fallback nodes and 17.7% of native time with identical outputs. Maximum worker peak increased 20 KiB.
