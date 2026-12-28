@@ -1,3 +1,5 @@
+**[R439](results/r439/README.md) · Continuous direct generation** — CART won broad CPU time including training but missed a consistent 5% modeled advantage over lazy quantization. Of 60,000 broad inputs, 1,001 exceeded 1% operating excess under CART versus zero under quantization.
+
 **[R438](results/r438/README.md) · Deferred allocation** — Waiting for the first eligible input skipped directory allocation in six of 16 cases per seed and matched immediate caching outputs. It missed the 5% speed advantage target over repeat monitoring in both runs.
 
 **[R437](results/r437/README.md) · Streaming selection** — Switching at the first repeated key stayed within the 10% hindsight overhead target. A 5% gain over the best fixed strategy remained uncertain in both collections.
