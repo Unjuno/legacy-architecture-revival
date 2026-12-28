@@ -1,11 +1,11 @@
 #define R403_LIBRARY
 #include "r401.cpp"
 
-// Always solve the full objective. The first 47 rows determine the prefix.
+// Always solve the full objective. Only observed rows determine the objective.
 // A repeated observation with zero weight pads the legacy fixed-size arrays.
 extern "C" int solve403(int n,const int* trace,const int* w,const uint8_t* bank,
                         uint8_t* out,int cap,int* cost) {
-    assert(n==47 || n==48);
+    assert(n==42 || n==47 || n==48);
     Search s;
     Search::Slot slots[128]={};
     s.slots=slots;
