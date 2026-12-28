@@ -1,3 +1,5 @@
+**[R438](results/r438/README.md) · Deferred allocation** — Waiting for the first eligible input skipped directory allocation in six of 16 cases per seed and matched immediate caching outputs. It missed the 5% speed advantage target over repeat monitoring in both runs.
+
 **[R437](results/r437/README.md) · Streaming selection** — Switching at the first repeated key stayed within the 10% hindsight overhead target. A 5% gain over the best fixed strategy remained uncertain in both collections.
 
 **[R436](results/r436/README.md) · Empty cache payback** — No broad keys repeated at 16 requests. Indexed storage saved at least 20% of construction time vs exact DP at 8192 and 20000 in both runs. Dense storage missed that margin in one repeat block.
