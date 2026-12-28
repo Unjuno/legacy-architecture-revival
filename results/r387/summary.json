@@ -1,0 +1,141 @@
+{
+  "arms": {
+    "B": {
+      "exact": 353,
+      "correct": 48693,
+      "gains": 0,
+      "losses": 0,
+      "changed_trace": 0,
+      "peak_kib": [
+        16016,
+        15996,
+        16016,
+        16212,
+        16196,
+        16216,
+        16208,
+        16200,
+        16204
+      ],
+      "setup_ns": 158558677.0,
+      "native_ns": 2466436699.0,
+      "replica_ns": [
+        2865159901,
+        2528735567,
+        2529510306
+      ],
+      "task_ns_min_median_max": [
+        1155686.0,
+        4358363.0,
+        78044250.0
+      ],
+      "stage_ns_or_counts": {
+        "retrieval": 539640957.0,
+        "selection": 432130389.0,
+        "build": 1312011050.0,
+        "execute": 5214016.0,
+        "seed_ns": 17586633.0,
+        "visits": 1832261.0,
+        "total": 2307878022.0
+      }
+    },
+    "H": {
+      "exact": 354,
+      "correct": 48724,
+      "gains": 6,
+      "losses": 5,
+      "changed_trace": 225,
+      "changed_membership": 238,
+      "truncated": 273,
+      "changed_vs_S": 130,
+      "gains_vs_S": 8,
+      "losses_vs_S": 5,
+      "peak_kib": [
+        15972,
+        15976,
+        15976,
+        15728,
+        15728,
+        15728,
+        15544,
+        15544,
+        15544
+      ],
+      "setup_ns": 177334684.0,
+      "native_ns": 2212882817.0,
+      "replica_ns": [
+        2304360844,
+        2258097032,
+        2283883474
+      ],
+      "task_ns_min_median_max": [
+        1221466.0,
+        3906835.0,
+        49482687.0
+      ],
+      "stage_ns_or_counts": {
+        "retrieval": 529525929.0,
+        "selection": 222158752.0,
+        "build": 1252783602.0,
+        "execute": 5140377.0,
+        "seed_ns": 17039301.0,
+        "visits": 1744146.0,
+        "total": 2035548133.0
+      }
+    },
+    "S": {
+      "exact": 351,
+      "correct": 48752,
+      "gains": 7,
+      "losses": 9,
+      "changed_trace": 229,
+      "peak_kib": [
+        15780,
+        15784,
+        15784,
+        15636,
+        15632,
+        15632,
+        15428,
+        15428,
+        15428
+      ],
+      "setup_ns": 194993186.0,
+      "native_ns": 2280484569.0,
+      "replica_ns": [
+        2512099439,
+        2279073592,
+        2366109359
+      ],
+      "task_ns_min_median_max": [
+        1174036.0,
+        3657633.0,
+        106614374.0
+      ],
+      "stage_ns_or_counts": {
+        "retrieval": 524321709.0,
+        "selection": 198847053.0,
+        "build": 1330289976.0,
+        "execute": 5314261.0,
+        "seed_ns": 15951803.0,
+        "visits": 1838670.0,
+        "total": 2085491383.0
+      }
+    }
+  },
+  "exact": {
+    "lo": -0.01822916666666663,
+    "hi": 0.0234375,
+    "status": "UNCERTAIN"
+  },
+  "gain_vs_S": {
+    "lo": -0.0078125,
+    "hi": 0.02864583333333326,
+    "status": "UNCERTAIN"
+  },
+  "saving": {
+    "lo": 0.03594680609009637,
+    "hi": 0.1595931027629044,
+    "status": "UNCERTAIN"
+  }
+}

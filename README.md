@@ -1,3 +1,5 @@
+**[R387](results/r387/README.md) · Early learned ranking** — R339 tie breaking recovered 354/384 languages vs 351 with classical ranking and 353 with all candidates. All three registered comparisons remain uncertain on R385 reuse.
+
 **[R386](results/r386/README.md) · Updated candidate ranking** — Rescoring after 42 replies recovered 354/384 languages versus 344 with the original prefix and 353 with all candidates. Savings versus full selection were 0.07% of native time. Reuses R385.
 
 **[R385](results/r385/README.md) · Delayed truncation** — On 384 fresh graphs, narrowing only the second question batch saved 1.71% of native time and reduced exact recovery from 353 to 344. The 10% speed target failed.

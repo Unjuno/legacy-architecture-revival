@@ -9,7 +9,7 @@ from test_r350 import votes
 from test_r310 import run,equivalent
 
 
-def audit(root,*,fresh=False):
+def audit(root,*,fresh=False,shared=42):
     stats = {a:dict(exact=0,correct=0,gains=0,losses=0,changed_trace=0) for a in 'BHS'}
     with gzip.open(root/'tasks.jsonl.gz') as f, gzip.open('results/r381/tasks.jsonl.gz') as g:
         seen = set()
@@ -43,7 +43,7 @@ def audit(root,*,fresh=False):
                 assert sum(x==y for x,y in zip(labels,truth))==z['correct']
                 trace = z['trace']
                 if fresh and a=='H':
-                    assert trace[:42]==old['trace'][:42]
+                    assert trace[:shared]==old['trace'][:shared]
                 assert trace[:36]==old['trace'][:36] and len(set(q for q,y in trace))==48
                 noise = random.Random(key)
                 cost = 0
