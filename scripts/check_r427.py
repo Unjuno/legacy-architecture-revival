@@ -7,8 +7,8 @@ import gzip
 import numpy as np
 
 
-def report(root,extended=False,step=None):
-    arms = 'LPT' if step is not None else 'CEPTLF' if extended else 'CEPT'
+def report(root,extended=False,step=None,resident=False):
+    arms = 'LPTAB' if resident else 'LPT' if step is not None else 'CEPTLF' if extended else 'CEPT'
     runs = list(map(json.loads,(root/'runs.jsonl').read_text().splitlines()))
     meta = read(root/'meta.json')['fits']
     assert len(runs)==120*len(arms) and len(meta)==3
@@ -71,13 +71,13 @@ def report(root,extended=False,step=None):
                 samples = sorted(r[3:] for r in runs if r[:3]==[seed,rep,a])
                 assert [r[0] for r in samples]==list(range(8))
                 for s,build,setup,online,write,miss in samples:
-                    assert miss==({'L':unseen,'P':fresh,'C':cold}.get(a,[0]*8)[s])
+                    assert miss==({'A':unseen,'B':fresh,'L':unseen,'P':fresh,'C':cold}.get(a,[0]*8)[s])
                     assert (write>0)==(a in 'PL' and (miss>0 or s==0))
                     assert (build>0)==(a in 'EF' and s==0) and min(setup,online)>0
-                trajectories.append(np.cumsum([sum(r[1:5]) for r in samples])+(0 if a in 'LF' else creation))
+                trajectories.append(np.cumsum([sum(r[1:5]) for r in samples])+(0 if a in 'LFA' else creation))
             med = np.median(trajectories,axis=0)
             full[a] = med.astype(int).tolist()
-            extra = np.where((a in 'LF')|((ids<3060)&(a!='T')),0,t-d).sum(axis=1)
+            extra = np.where((a in 'LFA')|((ids<3060)&(a!='T')),0,t-d).sum(axis=1)
             priced[a] = (med+80000*extra.cumsum()).astype(float).tolist()
         if step is not None:
             best = min(priced[a][-1] for a in 'PT')
@@ -90,7 +90,7 @@ def report(root,extended=False,step=None):
                              relative=float(np.mean(gap/d))))
             continue
         if extended:
-            best = min(full[a][-1] for a in 'LF')
+            best = min(full[a][-1] for a in 'LFA')
             metrics = {}
             for a in 'PTE':
                 gap = np.where((ids<3060)&(a!='T'),0,t-d)

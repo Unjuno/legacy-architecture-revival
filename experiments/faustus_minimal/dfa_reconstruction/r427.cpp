@@ -21,7 +21,9 @@ int main(int argc,char** argv){
     cout<<elapsed(start)<<"\n";
     mt19937 rng(stoi(argv[3]));
     for(int rep=0;rep<5;rep++){
-#ifdef R429
+#ifdef R430
+        string jobs="LPTAB";
+#elif defined(R429)
         string jobs="LPT";
 #elif defined(R428)
         string jobs="CEPTLF";
@@ -30,7 +32,8 @@ int main(int argc,char** argv){
 #endif
         shuffle(jobs.begin(),jobs.end(),rng);
         for(char a:jobs){
-            bool exact=a=='L'||a=='F';
+            bool exact=a=='L'||a=='F'||a=='A';
+            bool resident=a=='A'||a=='B';
             bool eager=a=='E'||a=='F';
             bool persist=a=='P'||a=='L';
             int rows=exact?count420:small426;
@@ -43,13 +46,15 @@ int main(int argc,char** argv){
                 create=elapsed(start);
                 for(int j=0;j<rows;j++) assert(all[j]==ref[2*j]);
             }
+            vector<Policy> retained;
             for(int s=0;s<8;s++){
                 start=Clock::now();
                 vector<Node> tree;
-                vector<Policy> cache;
+                vector<Policy> local;
+                auto& cache=resident?retained:local;
                 if(!exact) restore(base+"tree",tree,model.size());
                 if(eager||(persist&&s)) restore(base+a,cache,rows);
-                else if(a!='T') cache.resize(rows);
+                else if(a!='T' && (!resident||!s)) cache.resize(rows);
                 auto setup=elapsed(start);
                 start=Clock::now();
                 int misses=0;
