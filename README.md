@@ -1,3 +1,5 @@
+**[R386](results/r386/README.md) · Updated candidate ranking** — Rescoring after 42 replies recovered 354/384 languages versus 344 with the original prefix and 353 with all candidates. Savings versus full selection were 0.07% of native time. Reuses R385.
+
 **[R385](results/r385/README.md) · Delayed truncation** — On 384 fresh graphs, narrowing only the second question batch saved 1.71% of native time and reduced exact recovery from 353 to 344. The 10% speed target failed.
 
 **[R384](results/r384/README.md) · Question selection width** — Using 128 of 1024 candidates cut selection time from 412 to 99 ms but lost 13 exact recoveries across 384 tasks. Long-word accuracy met the one-point margin.
