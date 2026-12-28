@@ -1,3 +1,5 @@
+**[R417](results/r417/README.md) · Cost-supervised direct generation** — On R416 replay, construction was 3.15× faster than Python DP at 0.34% mean operating excess. Projected training payback exceeds the 35,700 distinct unequal-rate specifications. Native and cached comparisons remain open.
+
 **[R416](results/r416/README.md) · Direct schedule generation** — On 384 shifted specifications a small MLP compiled executable tables 2.56× faster than exact DP but missed the 1% operating-cost margin at 1.76%. Classical root repair reduced excess to 0.46% while losing the speed advantage.
 
 **[R415](results/r415/README.md) · Exact early stopping** — Sequential checks cut extra requests by 31.44% at 30% noise while preserving all 1024 decisions. A 1 KiB compiled schedule reduced the equal-weight probe-plus-round objective from 11 to 10.47.
