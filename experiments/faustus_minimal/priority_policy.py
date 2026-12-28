@@ -4,11 +4,14 @@ from itertools import permutations, product
 ORDERS = tuple(product(permutations(range(3)),product((-1,1),repeat=3)))
 
 
-def compile_policy(data):
+def compile_policy(data, *, depth=9):
+    if depth not in (9,10):
+        raise ValueError("unsupported depth")
+    size = 1 << depth
     queries = data['queries']
     actions = data['actions']
-    keys = ['']+[format(i,'b')[1:] for i in range(2,512)]
-    if set(queries)!=set(keys) or len(actions)!=512:
+    keys = ['']+[format(i,'b')[1:] for i in range(2,size)]
+    if set(queries)!=set(keys) or len(actions)!=size:
         raise ValueError('incomplete policy')
     packed = bytearray()
     for k in keys:
@@ -23,12 +26,12 @@ def compile_policy(data):
     return bytes(packed)
 
 
-def acquire(policy,ask):
+def acquire(policy,ask, *, depth=9):
     """Use compile_policy output. Return (permutation, signs) or None."""
-    if type(policy)!=bytes or len(policy)!=1023:
+    if depth not in (9,10) or type(policy)!=bytes or len(policy)!=(2 << depth)-1:
         raise ValueError('invalid payload')
     i = 0
-    for _ in range(9):
+    for _ in range(depth):
         v = policy[i]
         if v>26 or v==13:
             raise ValueError('invalid probe')
@@ -43,7 +46,7 @@ def acquire(policy,ask):
     return ORDERS[a-1] if a and type(y)==int and y==1 else None
 
 
-def acquire_balanced(policy,ask,rng):
+def acquire_balanced(policy,ask,rng, *, depth=9):
     """Draw one coordinate frame per call. Answers must be frame-independent."""
     axes,signs = rng.choice(ORDERS)
     a,b,c = axes
@@ -54,7 +57,7 @@ def acquire_balanced(policy,ask,rng):
         y[a],y[b],y[c] = u*x[0],v*x[1],w*x[2]
         return ask(tuple(y))
 
-    order = acquire(policy,translate)
+    order = acquire(policy,translate,depth=depth)
     if order is None:
         return None
     p,d = order
