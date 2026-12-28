@@ -14,3 +14,4 @@ for stage in dev confirm; do
     PYTHONPATH="$d" python scripts/r455.py "$out/$stage" "$p" "$stage"
     python scripts/report_r456.py "$out/$stage" "$stage"
 done
+python scripts/check_r456.py "$out" "$p/labels449"
