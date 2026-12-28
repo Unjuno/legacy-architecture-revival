@@ -1,3 +1,5 @@
+**[R431](results/r431/README.md) · Fixed grid beats learned hybrid** — Two late-rate bins saved 63.60–64.82% of avoidable cost at 30% turnover, about 0.093% of modeled total cost. Nine of 35,700 specs exceeded 1% operating regret.
+
 **[R430](results/r430/README.md) · Resident caches** — The modeled turnover reversal persisted without DP snapshot I/O. With 20% replacement the file and memory controls ranked differently. Total scenario differences stayed below 0.07%.
 
 **[R429](results/r429/README.md) · Reuse reversal** — Exact caching won at zero turnover and hybrid generation won at 30% turnover under assumed observation costs. Pure generation was fastest on CPU alone. Differences in modeled total cost stayed below 0.07%.
