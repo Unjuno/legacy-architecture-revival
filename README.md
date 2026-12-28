@@ -1,3 +1,5 @@
+**[R487](results/r487/README.md) and [R488](results/r488/README.md) · Where must questions change?** — Keeping R481’s first nine comparisons limits independent correct adoption to 52.358% under the full paired-error requirement. Redesigning two to four remains unresolved.
+
 **[R485](results/r485/README.md) and [R486](results/r486/README.md) · Eleven probes** — One extra comparison plus selective correction met all three synthetic design gates. Concentrated paired errors still raised wrong installations to 4.396% at the same 5% marginal reversal probability.
 
 **[R482](results/r482/README.md)–[R484](results/r484/README.md) · Limits of noisy rule acquisition** — Randomized coordinates equalized risk on the two original channels. With uniform paired errors added as a requirement, the 1% conditional risk cap limits independent correct adoption to at most 58.174% in the ten-probe model.
