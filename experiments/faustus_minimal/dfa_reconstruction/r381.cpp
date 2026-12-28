@@ -94,7 +94,6 @@ int main() {
         if(mode=='S') {
             assert((acquire_batch<6,false,true,false,true,64>(bank,order,nullptr,factor,trace381,w,&count384,answer381)==0));
         } else if(mode=='H') {
-#endif
             assert((acquire_batch<6,false,true,false,true,128>(bank,order,nullptr,factor,trace381,w,&count384,answer381)==0));
         } else
 #endif
