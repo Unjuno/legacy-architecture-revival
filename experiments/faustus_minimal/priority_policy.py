@@ -41,3 +41,21 @@ def acquire(policy,ask):
     if a>48:
         raise ValueError('invalid order')
     return ORDERS[a-1] if a and type(y)==int and y==1 else None
+
+
+def acquire_balanced(policy,ask,rng):
+    """Draw one coordinate frame per call. Answers must be frame-independent."""
+    axes,signs = rng.choice(ORDERS)
+    a,b,c = axes
+    u,v,w = signs
+
+    def translate(x):
+        y = [0,0,0]
+        y[a],y[b],y[c] = u*x[0],v*x[1],w*x[2]
+        return ask(tuple(y))
+
+    order = acquire(policy,translate)
+    if order is None:
+        return None
+    p,d = order
+    return tuple(axes[i] for i in p),tuple(signs[i]*s for i,s in zip(p,d))
