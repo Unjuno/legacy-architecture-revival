@@ -54,7 +54,7 @@ def solve(exe,rows,mode,meta):
         r[mode].update(build=dt,visited=n,leaves=l,cost=cost,model=bytes(table).hex())
 
 
-def prepare368(so,cpu):
+def prepare368(so,cpu,*,native=False):
     seen = excluded(True)
     with open('results/r340/tasks.jsonl') as f:
         seen.update(tuple(r['gold'][0]) for r in map(json.loads, f))
@@ -103,7 +103,7 @@ def prepare368(so,cpu):
     meta.update(load=[],runs=[])
     calls = SimpleNamespace(decode323=lib.decode364,acquire361=lib.acquire361,select348=lib.select348)
     meta['excluded'] = len(seen)
-    return seen,meta,calls
+    return seen,meta,(lib if native else calls)
 
 
 def main(root,so,exe):

@@ -18,7 +18,7 @@ pointer = ct.POINTER(ct.c_int)
 Batch = ct.CFUNCTYPE(ct.c_int,ct.c_int,pointer,pointer)
 
 
-def run(lib,solver,key,gold,test,w,factors,a,delay):
+def run(lib,solver,key,gold,test,w,factors,a,delay,*,banks=None):
     start = clock()
     rng = random.Random(key)
     trace,waits,sizes = [],[],[]
@@ -67,6 +67,8 @@ def run(lib,solver,key,gold,test,w,factors,a,delay):
     built = clock()
     labels = bytes(m.accepts(model[:10],model[10],word) for word in test)
     end = clock()
+    if banks is not None:
+        banks.append(pool.tobytes())
     return dict(a=a,delay_us=delay,sizes=sizes,wait_ns=waits,trace=trace,
                 model=model.hex(),cost=cost,labels=labels.hex(),total=end-start,
                 supply=acquired-start,build=built-acquired,execute=end-built)
@@ -77,12 +79,7 @@ def main(root,so,worker):
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0,{cpu})
     meta,lib = setup(so,cpu,True)
-    tick = clock()
-    solver = ct.CDLL(worker)
-    solver.solve375.argtypes = [ct.c_void_p]*3
-    lib.decode364.argtypes = lib.decode323.argtypes
-    lib.rounds375.argtypes = [ct.c_int,ct.c_void_p,ct.c_void_p,Batch]+[ct.c_void_p]*3
-    meta['setup'] += clock()-tick
+    solver = bind(lib,worker,meta)
     meta['cal'] = []
     rng = random.Random(375)
     with gzip.open('results/r374/tasks.jsonl.gz','rt') as src, gzip.open(root/'tasks.jsonl.gz','xt') as dst:
@@ -106,6 +103,16 @@ def main(root,so,worker):
                         samples.append(dict(rep=rep,**rec))
                 print(json.dumps(dict(key=key,samples=samples),separators=(',',':')),file=dst)
     (root/'meta.json').write_text(json.dumps(meta,indent=2))
+
+
+def bind(lib,worker,meta):
+    tick = clock()
+    solver = ct.CDLL(worker)
+    solver.solve375.argtypes = [ct.c_void_p]*3
+    lib.decode364.argtypes = lib.decode323.argtypes
+    lib.rounds375.argtypes = [ct.c_int,ct.c_void_p,ct.c_void_p,Batch]+[ct.c_void_p]*3
+    meta['setup'] += clock()-tick
+    return solver
 
 
 if __name__=='__main__':
