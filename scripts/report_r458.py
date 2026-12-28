@@ -6,8 +6,10 @@ import numpy as np
 from r440 import inputs
 
 root = Path(sys.argv[1])
-fused = sys.argv[2:]==['--fused']
-first = 45901 if fused else 45801
+from streams460 import retained_inputs
+long_run = sys.argv[2:]==['--retain-four']
+fused = long_run or sys.argv[2:]==['--fused']
+first = 46001 if long_run else 45901 if fused else 45801
 if fused:
     checks = list(map(json.loads,(root/'parity.jsonl').read_text().splitlines()))
     assert checks==[[s,True] for s in [*range(45651,45683),*range(45801,45825)]]
@@ -17,7 +19,7 @@ records = {(s,r,a):v for s,r,a,*v in rows}
 assert len(records)==144
 units = []
 for s in range(first,first+24):
-    x,tape = inputs(s+50)
+    x,tape = retained_inputs(s) if long_run else inputs(s+50)
     low = x[:,0]<=3
     g = dict(seed=s,regional=int(low.sum()))
     with np.load(root/f'{s}.npz') as f:

@@ -8,7 +8,8 @@ import numpy as np
 from r440 import check_trace, score
 
 root, tools = map(Path,sys.argv[1:3])
-test_seed = 45700
+from streams460 import retained_inputs
+long_run = sys.argv[3:]==['--retain-four']
 root.mkdir()
 cpu = min(os.sched_getaffinity(0))
 os.sched_setaffinity(0, {cpu})
@@ -63,8 +64,9 @@ with (root/'parity.jsonl').open('x') as logcheck:
 grid = tools/'grid.bin'
 bins = np.array([8,4,8])
 cells = np.indices(bins).reshape(3,-1).T
-for seed in range(45901,45925):
-    x,tape = inputs(seed+50)
+first = 46001 if long_run else 45901
+for seed in range(first,first+24):
+    x,tape = retained_inputs(seed) if long_run else inputs(seed+50)
     mask = x[:,0]<=3
     payload = b''.join(x[i:i+250].tobytes()+tape[i:i+250].tobytes()
                        for i in range(0,len(x),250))
@@ -106,7 +108,7 @@ for seed in range(45901,45925):
             convert = clock()-t
             proc = subprocess.run([tools/'r444','H',grid,lines[0],binary],
                                   input=payload,capture_output=True,check=True)
-            raw = np.frombuffer(proc.stdout,'u1').reshape(320,40250)
+            raw = np.frombuffer(proc.stdout,'u1').reshape(len(x)//250,40250)
             p = raw[:,:39500].reshape(-1,158)
             tr = raw[:,39500:].reshape(-1,3)
             digest = sha256(proc.stdout).hexdigest()
