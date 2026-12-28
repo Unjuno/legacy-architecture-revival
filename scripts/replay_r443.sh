@@ -7,4 +7,5 @@ d=experiments/faustus_minimal/dfa_reconstruction
 p=$(mktemp -d)
 trap 'rm -rf "$p"' EXIT
 g++ -std=c++17 -mavx2 -O3 -Wall -Wextra "$d/r443.cpp" -o "$p/worker"
-python scripts/r443.py "$out" "$p/worker"
+g++ -std=c++17 -O3 -mavx2 -Wall -Wextra "$d/check_r443.cpp" -o "$p/check"
+python scripts/r443.py "$out" "$p/worker" "$p/check"
