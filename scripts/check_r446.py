@@ -9,8 +9,11 @@ root = Path(sys.argv[1])
 report = json.loads((root/'summary.json').read_text())
 hybrid = sys.argv[2:]==['--hybrid']
 seeds = [44801,44805,44809] if hybrid else [44601,44605,44609]
+specialist = sys.argv[2:]==['--specialist']
+if specialist:
+    seeds = [45001,45005,45009]
 assert [g['seed'] for g in report['groups']]==seeds
-price = 40000 if hybrid else 80000
+price = 40000 if hybrid or specialist else 80000
 for g in report['groups']:
     with np.load(root/f"{g['seed']}.npz") as f:
         grid = f['grid']
@@ -19,7 +22,7 @@ for g in report['groups']:
             x,y = inputs(g['seed']+j)
             sl = slice(80000*j,80000*(j+1))
             assert np.array_equal(grid[sl],x) and np.array_equal(tape[sl],y)
-        for a in ('PTH' if hybrid else 'PT'):
+        for a in ('PTS' if specialist else 'PTH' if hybrid else 'PT'):
             def routed(key):
                 if a!='H':
                     return f[a+key]
