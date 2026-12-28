@@ -8,7 +8,13 @@
 #include <sstream>
 using namespace std;
 using Table=array<int,11>;
+#ifdef R401
+#include <vector>
+#endif
 struct Search {
+#ifdef R401
+    vector<Table> ties;
+#endif
     Table t{},winner{};
     int q[48],y[48],w[48],best=1000000000,visited=0,leaves=0;
     bool minimal(int mask) const {
@@ -98,9 +104,16 @@ struct Search {
             int cost=0;
             for(int i=0;i<5;i++) cost+=count[1-((m>>i)&1)][i];
             if(cost<best && minimal(m)) {
+#ifdef R401
+                if(cost+1<best) ties.clear();
+                best=cost+1;
+                t[10]=m;
+                ties.push_back(t);
+#else
                 best=cost;
                 winner=t;
                 winner[10]=m;
+#endif
             }
         }
     }
