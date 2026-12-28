@@ -41,43 +41,7 @@ src = Path('results/r456/confirm')
 records = [r for r in map(json.loads,(src/'runs.jsonl').read_text().splitlines()) if r[2]=='B']
 
 
-def route(lines,grid):
-    ids = np.zeros(len(grid),int)
-    for i,line in enumerate(lines[1:]):
-        col,left,right,cut = line.split()[:4]
-        if int(col)>=0:
-            ix = np.flatnonzero(ids==i)
-            ids[ix] = np.where(grid[ix,int(col)]<=float(cut),int(left),int(right))
-    return ids
-
-
-def select(lines,z,y):
-    leaves = route(lines,z)
-    trees = {a:lines.copy() for a in 'ATU'}
-    cases,policies,groups = [],[],[]
-    for leaf in np.unique(leaves):
-        ix = np.flatnonzero(leaves==leaf)
-        mean = np.rint(y[ix].mean(axis=0)).astype('u1')
-        old = np.array(lines[leaf+1].split()[4:],int)
-        assert np.array_equal(old,mean) and len(ix)>=2
-        candidates = np.vstack((mean,y[ix]))
-        groups.append((leaf,ix,candidates))
-        cases.append(np.tile(z[ix],(len(candidates),1)))
-        policies.append(np.repeat(candidates,len(ix),axis=0))
-    losses = score(np.vstack(cases),np.vstack(policies))
-    offset = 0
-    audit = []
-    for leaf,ix,candidates in groups:
-        end = offset+len(ix)*len(candidates)
-        values = losses[offset:end].reshape(len(candidates),len(ix)).mean(axis=1)
-        offset = end
-        choices = [0,1+int(values[1:].argmin()),int(values.argmin())]
-        prefix = lines[leaf+1].split()[:4]
-        for a,k in zip('ATU',choices):
-            trees[a][leaf+1] = ' '.join(prefix+list(map(str,candidates[k])))
-        audit.append([int(leaf),ix.tolist(),values.tolist(),choices])
-    assert offset==len(losses) and trees['A']==lines
-    return trees,audit
+from leaf457 import route, select
 
 
 for sample,state,_,tree,*_ in records:
