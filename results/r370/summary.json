@@ -1,0 +1,66 @@
+{
+  "arms": {
+    "A": {
+      "by_seed": [
+        124,
+        122,
+        125
+      ],
+      "exact": 371,
+      "accuracy": 0.99652099609375,
+      "build_ns": 9838087559,
+      "supply_ns": 1912480658
+    },
+    "R": {
+      "by_seed": [
+        66,
+        75,
+        73
+      ],
+      "exact": 214,
+      "accuracy": 0.9397176106770834,
+      "build_ns": 4637441328,
+      "supply_ns": 247426026
+    },
+    "M": {
+      "by_seed": [
+        77,
+        74,
+        78
+      ],
+      "exact": 229,
+      "accuracy": 0.9417521158854166,
+      "build_ns": 5083187786,
+      "supply_ns": 439613661
+    }
+  },
+  "tests": {
+    "A-R_exact": {
+      "delta": 0.4088541666666667,
+      "lo": 0.3541666666666667,
+      "hi": 0.46875,
+      "status": "PASS",
+      "gains": 157,
+      "losses": 0,
+      "unchanged": 227
+    },
+    "A-R_correct": {
+      "delta": 0.056803385416666664,
+      "lo": 0.0473427734375,
+      "hi": 0.06638606770833333,
+      "status": "PASS",
+      "gains": 156,
+      "losses": 3,
+      "unchanged": 225
+    },
+    "M-R_exact": {
+      "delta": 0.0390625,
+      "lo": -0.015625,
+      "hi": 0.09635416666666667,
+      "status": "UNCERTAIN",
+      "gains": 48,
+      "losses": 33,
+      "unchanged": 303
+    }
+  }
+}

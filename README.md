@@ -1,3 +1,5 @@
+**[R370](results/r370/README.md) · Matched query lengths** — Preserving the active schedule and all reply flips while randomizing words reduced exact recovery from 371 to 214 of 384. Neural ranking recovered 229. This diagnostic reuses R369.
+
 **[R369](results/r369/README.md) · Query reliability** — Removing reliability from refreshed neural selection raised long queries from 15 to 3224 of 4608. Exact recovery moved from 237 to 232 of 384, missing the five-point improvement target.
 
 **[R368](results/r368/README.md) · Neural question selection** — Refreshing a small MLP recovered 224/384 languages versus 206 random, 228 fixed MLP and 368 with active bank voting. Only 3 of its 4,608 extra queries had length 7–8.

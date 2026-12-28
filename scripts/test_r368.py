@@ -11,8 +11,12 @@ from scipy.special import expit
 from test_r310 import run,equivalent
 
 
-def check(root,so,cycle=368):
+def check(root,so,cycle=368, matched=False):
     arms = "APHFN" if cycle==368 else "APHFNUV"
+    if matched:
+        arms = "ARM"
+        with gzip.open("results/r369/tasks.jsonl.gz","rt") as f:
+            source = list(map(json.loads,f))
     lib = ct.CDLL(so)
     lib.init367()
     lib.check367.argtypes = [ct.c_void_p]*3
@@ -27,6 +31,8 @@ def check(root,so,cycle=368):
     words = [bin(k+1)[3:].translate(str.maketrans('01','ab')) for k in range(511)]
     with gzip.open(root/'tasks.jsonl.gz','rt') as f:
         for i,r in enumerate(map(json.loads,f)):
+            if matched:
+                assert all(r[k]==source[i][k] for k in ("gold","w","A","key"))
             if i%128==0:
                 with np.load(f'results/r339/{33901+i//128}.npz') as net:
                     w,v,b,c = net.values()
@@ -54,7 +60,16 @@ def check(root,so,cycle=368):
                 x = np.zeros(511,np.float32)
                 for j,(q,y) in enumerate(trace):
                     if j>=36 and a!='A':
-                        if a=='P':
+                        if matched:
+                            size = len(words[r["A"]["trace"][j][0]])
+                            allowed = [k for k in order if len(words[k])==size]
+                            if a=="M":
+                                p = expit(np.maximum(x@w+b,0)@v+c).astype(float)
+                                scores = p*(1-p)
+                                assert q==max(allowed,key=scores.__getitem__)
+                            else:
+                                assert q==allowed[0]
+                        elif a=='P':
                             assert q==order[0]
                         elif a=='H':
                             assert q==min(order,key=lambda k:len(words[k]))
