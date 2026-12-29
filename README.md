@@ -1,3 +1,5 @@
+**[R665–667](results/r665/README.md) · Ranking and count errors overlap** — Only 54 of 132 ranking misses can be repaired at fixed count. Whole-set retrieval and learned graph features fell short of the 322/535 lexical baseline on reused development data.
+
 **[R660–664](results/r660/README.md) · Limits of linear transfer** — On 535 WebNLG development texts, direct lexical ridge recovered 322 sets versus 328 with MiniLM fusion. Matched projection cancels algebraically. Changing its penalty recovered 316. Direct serving was 143× faster than fusion here. The one-point quality gate remains uncertain.
 
 **[R654–659](results/r654/README.md) · Joint set decoding** — Additive optimization recovered 328/768 sets versus 280.8 for a direct neural decoder. Most improvement came from predicting set size. On development, sparse inference was 111.8× as fast as fusion, but one-point quality retention was inconclusive.
