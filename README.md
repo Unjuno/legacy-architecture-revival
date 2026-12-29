@@ -1,3 +1,5 @@
+**[R555–557](results/r555/README.md) · Exact decisions under query costs** — Learned rank tables failed both the question and amortized time targets. Cached skipping was fastest locally. With a modeled 1 ms per reply, compiled first conflict reduced mean time from 22.19 to 20.04 ms on synthetic tasks.
+
 **[R553](results/r553/README.md)–[R554](results/r554/README.md) · Exact adaptive comparisons** — With transitive caching, balanced merging cut mean calls from 31.01 to 23.42. Skipping constant fields reached 21.74. Testing winner sufficiency after every reply failed the 10% savings target. Synthetic eight-chain tasks with variable query budgets.
 
 **[R550](results/r550/README.md)–[R552](results/r552/README.md) · Scaling and information limits** — At 24 fields in eight chains, directly interleaving chains built rules faster than the MLP. One comparison has a 40.44% upper confidence endpoint. Even four unrestricted answer bits fall short of 99% on this synthetic population.
