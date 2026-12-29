@@ -33,12 +33,12 @@ def select(edges,name,models):
     return qs[np.floor(y.astype(float)*1e10+.5).argmax()]
 
 
-def tree(edges,name,models,depth=0):
+def tree(edges,name,models,depth=0,budget=2):
     node = dict(rule=balance(edges))
-    if depth<2:
+    if depth<budget:
         q = select(edges,name,models)
         node['q'] = q
-        node['branches'] = [tree(edges+[e],name,models,depth+1)
+        node['branches'] = [tree(edges+[e],name,models,depth+1,budget)
                             for e in [q,q[::-1]] if balance_valid(edges,e)]
     return node
 
