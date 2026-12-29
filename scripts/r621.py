@@ -58,7 +58,7 @@ def data():
     return support,cases
 
 
-def teacher(model_dir):
+def teacher(model_dir, *, probabilities=False):
     from experiments.r61_faustus_transfer import h2_dev as h
     import joblib
     import numpy as np
@@ -83,6 +83,9 @@ def teacher(model_dir):
             m = mask[:,:,None].astype(z.dtype)
             z = (z*m).sum(1)/np.maximum(m.sum(1),1e-9)
         z = z/np.maximum(np.linalg.norm(z,axis=1,keepdims=True),1e-12)
+        if probabilities:
+            assert head.classes_.tolist()==list(range(4))
+            return head.predict_proba(z.astype(np.float32)).tolist()
         return head.predict(z.astype(np.float32)).tolist()
     return predict
 
