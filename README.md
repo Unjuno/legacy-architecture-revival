@@ -1,3 +1,5 @@
+**[R573–574](results/r573/README.md) · Decisions without order tables** — Dominance voting took 84 μs vs 472 μs for single-use entropy compilation with 0.24 extra questions. At 90 uses, lazy reuse took 325 μs vs 5,112 μs for recomputing votes. Both gates passed on synthetic four-chain tasks.
+
 **[R571–572](results/r571/README.md) · Factored order masks** — Process peak fell 19.48% vs recursive dense storage with identical trees. A table-free scan was fast for single use but required 4.35 additional comparisons, failing its question budget.
 
 **[R569–570](results/r569/README.md) · Exact entropy shortcuts** — Screening skipped 29.16% of entropy evaluations with identical trees. On fresh groups, its incremental typical time saving over binary arithmetic was 4.8%, uncertain against a 5% target.

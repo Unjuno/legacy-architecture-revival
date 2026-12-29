@@ -3,7 +3,7 @@ import json,sys
 from pathlib import Path
 from r572 import orders,summary,draw,compact,train,direct,compiled,query
 
-def audit(root,number=572,extra=None):
+def audit(root,number=572,extra=None,custom=None,summarize=None):
     extra = extra or {}
     rows = list(map(json.loads,(root/'runs.jsonl').read_text().splitlines()))
     ctx = compact()
@@ -11,6 +11,8 @@ def audit(root,number=572,extra=None):
     for row,(seed,j,g) in zip(rows,list(draw(number))[128:],strict=True):
         assert (row['seed'],row['j'],row['group'])==(seed,j,g)
         methods = {'direct':direct(g),'compiled':compiled(g,ctx,choose)}
+        if custom:
+            methods = custom(g,ctx,choose)
         methods.update({m:fn(g) for m,fn in extra.items()})
         assert set(methods)==set(row)-{"seed","j","group"}
         ranks = list(orders(seed,j))
@@ -35,8 +37,10 @@ def audit(root,number=572,extra=None):
                     for i in range(8):
                         if (x&~gold)>>i&1:
                             assert (x^gold)&pred[i]
-    assert summary(rows,json.loads((root/'meta.json').read_text()),['compiled','direct',*extra])==json.loads((root/'report.json').read_text())
-    print(len(rows)*90*(2+len(extra)),'transcripts verified')
+    meta = json.loads((root/'meta.json').read_text())
+    result = summarize(rows,meta) if summarize else summary(rows,meta,['compiled','direct',*extra])
+    assert result==json.loads((root/'report.json').read_text())
+    print(len(rows)*90*len(methods),'transcripts verified')
 
 
 if __name__=='__main__':
