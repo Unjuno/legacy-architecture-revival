@@ -17,6 +17,8 @@ arms = ['sets','cached','patch','packed']
 
 
 class Cached(Sets):
+    limit = 9
+
     def __init__(self,lemmas,graph):
         super().__init__(lemmas,graph)
         self.by_id = {}
@@ -26,7 +28,7 @@ class Cached(Sets):
         for word in targets:
             u = self.lemmas[word][0]
             if u not in self.by_id:
-                if len(self.by_id)>=9:
+                if len(self.by_id)>=self.limit:
                     raise ValueError('too many targets')
                 seen = set()
                 stack = [u]
@@ -45,30 +47,35 @@ class Cached(Sets):
 
 
 class Packed(Reverse):
+    limit = 9
+
     def __init__(self,lemmas,graph):
         super().__init__(lemmas,graph)
         self.bits = {}
         self.tables = {}
+
+    def extend(self,ids):
+        for u in ids:
+            if u in self.bits:
+                continue
+            if len(self.bits)>=self.limit:
+                raise ValueError('too many targets')
+            bit = 1<<len(self.bits)
+            self.bits[u] = bit
+            stack = [u]
+            while stack:
+                v = stack.pop()
+                old = self.flags.get(v,0)
+                if not old&bit:
+                    self.flags[v] = old|bit
+                    stack.extend(self.children.get(v,()))
 
     def update(self,targets,patch):
         if len(targets)!=5:
             raise ValueError('expected five output slots')
         ids = tuple(self.lemmas[w][0] for w in targets)
         if ids not in self.tables:
-            for u in ids:
-                if u in self.bits:
-                    continue
-                if len(self.bits)>=9:
-                    raise ValueError('too many targets')
-                bit = 1<<len(self.bits)
-                self.bits[u] = bit
-                stack = [u]
-                while stack:
-                    v = stack.pop()
-                    old = self.flags.get(v,0)
-                    if not old&bit:
-                        self.flags[v] = old|bit
-                        stack.extend(self.children.get(v,()))
+            self.extend(ids)
             # Later-added target bits must not change an earlier projection.
             shifts = [0]*9
             for i,u in enumerate(ids):
