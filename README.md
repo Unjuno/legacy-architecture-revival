@@ -1,3 +1,5 @@
+**[R545](results/r545/README.md)–[R547](results/r547/README.md) · Learned question scoring** — All three small MLPs only changed classical ties. Extracted ordinal scores reproduced every decision, but gave just 1.20× full-route speed versus live neural scoring. The classical score and dense learned table were effectively tied in R545. No strong teacher comparison.
+
 **[R540](results/r540/README.md)–[R544](results/r544/README.md) · Compact posterior** — Seven representatives per answer leaf replicated at 2.175× full classical throughput with 0.412 pp accuracy loss and 71.7% fewer packed bytes. Synthetic panel, eight requests per acquisition. Accuracy was 98.834%, below 99% absolute. Teacher comparison remains open.
 
 **[R538](results/r538/README.md)–[R539](results/r539/README.md) · Executable winners** — 32537/32768 correct on fresh synthetic requests. Native prepartitioning gave 1.45× at one use (669 ns including simulated acquisition), 1.05× at eight. Shared-prefix filtering failed to accelerate service. No teacher comparison.
