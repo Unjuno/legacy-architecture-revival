@@ -22,6 +22,14 @@ def labels(g):
     return [max(g,key=lambda x:tuple(x>>i&1 for i in o)) for o in orders]
 
 
+def vector(q,left,right):
+    u,x = left
+    v,z = right
+    i,j = pairs[q]
+    lo,hi = sorted((u,v))
+    return [u[2]+v[2],len(x&z),i%2+j%2]+lo+hi
+
+
 def generate(y,model=None,samples=None):
     @cache
     def dp(s):
@@ -41,11 +49,7 @@ def generate(y,model=None,samples=None):
         moves = branches(s)
         vectors = []
         for q,a,b in moves:
-            u,x = features(a)
-            v,z = features(b)
-            i,j = pairs[q]
-            lo,hi = sorted((u,v))
-            vectors.append([u[2]+v[2],len(x&z),i%2+j%2]+lo+hi)
+            vectors.append(vector(q,features(a),features(b)))
             if samples is not None:
                 samples.append((vectors[-1],(s.bit_count()+dp(a)+dp(b)-dp(s))/s.bit_count()))
         scores = model.predict(vectors) if model is not None else [v[0] for v in vectors]
