@@ -1,3 +1,5 @@
+**[R677–680](results/r677/README.md) · Voting-rule construction** — At width 16, exact passive elimination recovered 375/384 rules versus 289 for a learned shortlist. With chosen queries and at most one wrong response, an ordered search recovered every five-slot rule in at most 29 calls. These access conditions differ.
+
 **[R671–676](results/r671/README.md) · Compiling voting rules** — On 1,260 synthetic tasks a learned direct decoder recovered 554 masks, learned shortlists 1,173 and enumeration 1,235. A packed index reproduced enumeration. Projected construction speed at 100 tasks ranged from 1.96× to 4.56×. Size-routed WebNLG graphs did not beat the lexical baseline.
 
 **[R668–670](results/r668/README.md) · Limits of predicate summaries** — A learned switch repaired two sets and broke three. A separate construction shows that exact low-order marginals plus the size histogram can leave the optimal set ambiguous. Proof and enumeration through order ten included.
