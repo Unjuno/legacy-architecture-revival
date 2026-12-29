@@ -1,3 +1,5 @@
+**[R599](results/r599/README.md) · Held-out query policies** — Vectorized empirical search recovered 77.88% of synthetic tables. Learned scoring selected identical policies at higher cost. Direct neural generation recovered 58.65%, below greedy at 76.46%.
+
 **[R598](results/r598/README.md) · Choosing two observations** — On synthetic branch-dependent collision rules, adaptive probes recovered 82.5% of tables versus 62.5% for fitted fixed pairs. Greedy reached 81.875%. All two-probe policies fell to 12.5% under uniform inversions.
 
 **[R596–597](results/r596/README.md) · Missing collision rules** — Direct neural completion and fitted thresholds recovered all 287 synthetic tables on the original convention. Fitting cost less. One extra observation resolved a shared inversion, while independent hidden inversions limited exact four-slot recovery to 6.25%.
