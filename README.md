@@ -1,3 +1,5 @@
+**[R500](results/r500/README.md) · Cost of robust acquisition** — Compact R499 uses 3,869 bytes and takes 13.4% longer than deterministic R485 by median paired ratio. R485 fails concentrated noise. No teacher speedup established.
+
 **[R498](results/r498/README.md) and [R499](results/r499/README.md) · Noise sensitivity** — R495 fails at 5.001% reversal probability. Reweighting existing trees preserves at least 60.259% correct adoption and at most 1% installed error throughout 5.0–5.1% under the two synthetic noise models.
 
 **[R496](results/r496/README.md) and [R497](results/r497/README.md) · Deterministic controls** — No verified deterministic replacement found. The expanded search timed out.

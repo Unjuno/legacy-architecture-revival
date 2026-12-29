@@ -1,0 +1,29 @@
+{
+  "cpu": 0,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "revision": "4e8e2ce51e286935739b9d442b73e7dc1a71d851",
+  "host": "model name\t: INTEL(R) XEON(R) PLATINUM 8573C",
+  "MHz": "cpu MHz\t\t: 2300.000",
+  "build": {
+    "485": {
+      "bytes": 2047,
+      "compile_ns": 6160114,
+      "peak_kib": 12296
+    },
+    "495": {
+      "bytes": 3659,
+      "compile_ns": 46186035,
+      "peak_kib": 14648
+    },
+    "499": {
+      "bytes": 3869,
+      "compile_ns": 33627584,
+      "peak_kib": 14336
+    },
+    "499full": {
+      "bytes": 39612,
+      "compile_ns": 35708659,
+      "peak_kib": 14336
+    }
+  }
+}
