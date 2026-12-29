@@ -31,7 +31,7 @@ def audit(root,number=575,methods=arms,make=build,draw=datasets,summarize=report
     for b,(c,seed,data) in zip(blocks,draw(number),strict=True):
         assert (b['c'],b['seed'])==(c,seed)
         for m in methods:
-            if number in (578,579):
+            if number in (578,579,580):
                 # Repeated arms share a process, unlike the R575 fork workers.
                 assert b[m]['peak']>0 and b[m]['before']>0
                 if b[m]['peak']<b[m]['before']:

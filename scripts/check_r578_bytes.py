@@ -26,7 +26,7 @@ def measure(root):
 for path in sys.argv[1:]:
     blocks = load(Path(path))
     number = blocks[0]['seed']//100
-    assert number in (578,579)
+    assert number in (578,579,580)
     create = make if number==578 else builder
     for b,(c,seed,data) in zip(blocks,draw(number),strict=True):
         assert (b['c'],b['seed'])==(c,seed)
