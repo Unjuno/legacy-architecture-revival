@@ -1,3 +1,5 @@
+**[R654–659](results/r654/README.md) · Joint set decoding** — Additive optimization recovered 328/768 sets versus 280.8 for a direct neural decoder. Most improvement came from predicting set size. On development, sparse inference was 111.8× as fast as fusion, but one-point quality retention was inconclusive.
+
 **[R649–653](results/r649/README.md) · External schema expansion** — DBpedia raised the possible full-set ceiling from 690 to 731 of 768. Joint lexical and MiniLM retrieval found six correct new predicate occurrences on average, but exact recovery stayed at 267. A one-insertion policy could repair at most seven records from the top-one union.
 
 **[R645–648](results/r645/README.md) · Expanding the predicate bank** — Labeled single-fact support raised complete recovery from 267 to 295 of 768, including three newly covered records. Closed-bank teacher labels yielded 246. Better support-label accuracy did not predict better downstream sets. Exploratory R638 split reuse.
