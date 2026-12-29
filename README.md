@@ -1,3 +1,5 @@
+**[R550](results/r550/README.md)–[R552](results/r552/README.md) · Scaling and information limits** — At 24 fields in eight chains, directly interleaving chains built rules faster than the MLP. One comparison has a 40.44% upper confidence endpoint. Even four unrestricted answer bits fall short of 99% on this synthetic population.
+
 **[R548](results/r548/README.md)–[R549](results/r549/README.md) · Generating rule tables** — Without enumerating all leaf orders, subset-count sampling plus moment selection scored 98.624% versus 98.327% for learned proposals at the same 28-slot cap. The learned advantage failed. Initial question trees still depend on earlier enumeration.
 
 **[R545](results/r545/README.md)–[R547](results/r547/README.md) · Learned question scoring** — All three small MLPs only changed classical ties. Extracted ordinal scores reproduced every decision, but gave just 1.20× full-route speed versus live neural scoring. The classical score and dense learned table were effectively tied in R545. No strong teacher comparison.
