@@ -1,3 +1,5 @@
+**[R504](results/r504/README.md)–[R506](results/r506/README.md) · Learned question selection** — Native MLP proposals beat exact DP 3.32× for selection and 1.87× through downstream decisions. Cheap balance was competitive overall. Original cross-backend tie failure retained in [R505](results/r505/README.md).
+
 **[R502](results/r502/README.md) and [R503](results/r503/README.md) · Unseen signed priorities** — Direct generation matched every observation but gained only 0.23 pp on missing comparisons over transitive balance. One targeted question raised downstream accuracy from 83.47% to 87.01%. Its advantage over a random question remains uncertain at the 1 pp gate.
 
 **[R501](results/r501/README.md) · Matched terminal decisions** — Tabulation ran 4.77× faster than online MLP imitation in a native acquisition benchmark. All three exports exactly reproduce the available R500 table. Direct reuse saves training and conversion.
