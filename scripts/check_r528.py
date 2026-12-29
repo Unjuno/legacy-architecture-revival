@@ -1,10 +1,10 @@
-"""Recompute every timing statistic and checksum from the two archives."""
+"""Recompute every timing statistic and checksum from the archives."""
 import json
 from pathlib import Path
 from r517 import fixture, sizes
 
 _,targets,_ = fixture()
-for run,methods,limit in [(528,['table','mask'],2),(529,['mask','rows'],1.25)]:
+for run,methods,limit in [(528,['table','mask'],2),(529,['mask','rows'],1.25),(530,['rows','delta'],1.10)]:
     root = Path(f'results/r{run}')
     report = json.loads((root/'report.json').read_text())
     rows = [json.loads(line) for line in (root/'blocks.jsonl').read_text().splitlines()]

@@ -18,10 +18,13 @@ meta = dict(revision=subprocess.getoutput('git rev-parse HEAD'),python=sys.versi
             MHz=subprocess.getoutput('grep -m1 MHz /proc/cpuinfo'))
 (root/'meta.json').write_text(json.dumps(meta,indent=2)+'\n')
 data,expected,_ = fixture()
-variant = sys.argv[3:] == ['rows']
-assert variant or len(sys.argv)==3
-first,threshold = (52901,1.25) if variant else (52801,2)
-arms = [s+'_'+e for s in ('mlp','levels') for e in (('mask','rows') if variant else ('table','mask'))]
+settings = {
+    (): (52801,2,('table','mask')),
+    ('rows',): (52901,1.25,('mask','rows')),
+    ('delta',): (53001,1.10,('rows','delta')),
+}
+first,threshold,methods = settings[tuple(sys.argv[3:])]
+arms = [s+'_'+e for s in ('mlp','levels') for e in methods]
 rows = []
 with tempfile.NamedTemporaryFile() as file,(root/'blocks.jsonl').open('x') as f:
     file.write(data)

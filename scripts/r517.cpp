@@ -39,22 +39,40 @@ Output acquire_rule(const Task& t,int k,int arm){
     };
     for(auto [i,j]:t.pairs) reveal(i,j);
     Output out{};
+#ifdef R530
+#if !defined(R529) || defined(R518)
+#error R530 requires R529 and live question selection
+#endif
+    X a;
+    out.question=choose(g,k,arm,&a);
+#else
 #ifdef R518
     if(arm==4) out.question=t.recorded[k];
     else
 #endif
         out.question=choose(g,k,arm);
+#endif
     int q=out.question;
     for(int i=0;i<8 && q>=0;i++) for(int j=i+1;j<8;j++){
         if((g.edges[i]>>j|g.edges[j]>>i)&1) continue;
-        if(q--==0){reveal(i,j);break;}
+        if(q--==0){
+#ifdef R530
+            if(t.ask(i,j)>0) insert_edge(a,i,j);
+            else insert_edge(a,j,i);
+#else
+            reveal(i,j);
+#endif
+            break;
+        }
     }
     assert(q==-1);
+#ifndef R530
     auto& a=g.edges;
 #ifdef R529
     close_rows(a);
 #else
     for(int i=0;i<8;i++) for(int j=0;j<8;j++) if(a[j]>>i&1) a[j]|=a[i];
+#endif
 #endif
     X key;
     for(int i=0;i<8;i++){

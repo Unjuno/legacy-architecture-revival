@@ -12,3 +12,10 @@ inline X transpose_rows(const X& a){
         in[j]|=((a[i]>>j)&1)<<i;
     return in;
 }
+
+// Input is already transitively closed. Add all paths crossing u -> v.
+inline void insert_edge(X& a,int u,int v){
+    int suffix=a[v]|(1<<v);
+    for(int& row:a) row|=suffix & -((row>>u)&1);
+    a[u]|=suffix;
+}

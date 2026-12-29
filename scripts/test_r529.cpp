@@ -11,6 +11,13 @@ int main(){
         for(int& row:g) row=rng()&255;
         X a=g;
         close_rows(a);
+        for(int u=0;u<8;u++) for(int v=0;v<8;v++){
+            X updated=a,reference=g;
+            insert_edge(updated,u,v);
+            reference[u]|=1<<v;
+            close_rows(reference);
+            assert(updated==reference);
+        }
         auto in=transpose_rows(a);
         for(int i=0;i<8;i++){
             int seen=0,todo=g[i];

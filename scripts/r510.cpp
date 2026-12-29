@@ -62,10 +62,17 @@ double predict(const X& x,int k){
 #ifdef R529
 #include "graph_r529.hpp"
 #endif
+#ifdef R530
+int choose(const Graph& g,int k,int arm,X* saved=nullptr){
+#else
 int choose(const Graph& g,int k,int arm){
+#endif
     X out=g.edges,in{},s{};
 #ifdef R529
     close_rows(out);
+#ifdef R530
+    if(saved) *saved=out;
+#endif
     in=transpose_rows(out);
 #else
     for(int i=0;i<8;i++) for(int j=0;j<8;j++)
