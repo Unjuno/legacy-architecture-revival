@@ -1,3 +1,5 @@
+**[R681–684](results/r681/README.md) · Optimal query depth for a bounded grammar** — Six compiled policies recovered every five-of-sixteen voting rule in at most 17 distinct queries despite one permanently inverted complement pair. A counting bound rules out 16. The faster heap interpreter used more memory.
+
 **[R677–680](results/r677/README.md) · Voting-rule construction** — At width 16, exact passive elimination recovered 375/384 rules versus 289 for a learned shortlist. With chosen queries and at most one wrong response, an ordered search recovered every five-slot rule in at most 29 calls. These access conditions differ.
 
 **[R671–676](results/r671/README.md) · Compiling voting rules** — On 1,260 synthetic tasks a learned direct decoder recovered 554 masks, learned shortlists 1,173 and enumeration 1,235. A packed index reproduced enumeration. Projected construction speed at 100 tasks ranged from 1.96× to 4.56×. Size-routed WebNLG graphs did not beat the lexical baseline.
