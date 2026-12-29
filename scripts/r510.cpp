@@ -28,7 +28,27 @@ int pop(int x){return __builtin_popcount(unsigned(x));}
 #ifdef R514
 #include "levels_r514.hpp"
 #endif
+#ifdef R521
+#include <xmmintrin.h>
+#endif
 double predict(const X& x,int k){
+#ifdef R521
+    static_assert(sizeof(Real)==sizeof(float));
+    __m128 h[8]{};
+    for(int i=0;i<9;i++){
+        auto v=_mm_set1_ps(i==8?logs[k]:float(x[i]));
+        for(int j=0;j<8;j++)
+            h[j]=_mm_add_ps(h[j],_mm_mul_ps(v,_mm_loadu_ps(m.a[i]+4*j)));
+    }
+    Real y=m.c;
+    for(int j=0;j<8;j++){
+        auto a=_mm_max_ps(_mm_setzero_ps(),_mm_add_ps(h[j],_mm_loadu_ps(m.b+4*j)));
+        float terms[4];
+        _mm_storeu_ps(terms,_mm_mul_ps(a,_mm_loadu_ps(m.w+4*j)));
+        for(float term:terms) y+=term;
+    }
+    return floor(y*1e10+.5);
+#else
     Real y=m.c;
     for(int j=0;j<32;j++){
         Real h=0;
@@ -37,6 +57,7 @@ double predict(const X& x,int k){
         y+=max(Real(0),h+m.b[j])*m.w[j];
     }
     return floor(y*1e10+.5);
+#endif
 }
 int choose(const Graph& g,int k,int arm){
     X out=g.edges,in{},s{};
