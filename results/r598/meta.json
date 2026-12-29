@@ -1,0 +1,10 @@
+{
+  "revision": "26402b6eafdd0d950d2c854bc3877380666ec112",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "cpu": [
+    0
+  ],
+  "hardware": "model name\t: INTEL(R) XEON(R) PLATINUM 8573C\ncpu MHz\t\t: 2300.000"
+}
