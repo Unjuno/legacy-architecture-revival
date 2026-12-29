@@ -1,3 +1,5 @@
+**[R522](results/r522/README.md)–[R525](results/r525/README.md) · Width and transfer** — On independent 64-candidate groups, AVX-512 filtering beat scalar tables by 7.96–10.87× for 16–64 fields. On the eight-field mixed full path versus vector tables the ratio was 0.99×. Different workloads and controls.
+
 **[R519](results/r519/README.md)–[R521](results/r521/README.md) · Downstream compilation** — At eight uses, vector tables versus direct scoring with a vectorized MLP gave 2.12× (1.89–2.45). With the same fast executor, changing the selector gave only 1.17×. The system gate remains unmet.
 
 **[R516](results/r516/README.md)–[R518](results/r518/README.md) · Full acquisition cost** — Binary32 preserves every question in 1412 bytes. Integer levels achieve 1.32× through one group and 1.15× through eight. Even a recorded question gives only 1.48× at eight uses. No system speed gate passed.
