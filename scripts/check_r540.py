@@ -9,7 +9,7 @@ import numpy as np
 
 root = Path(sys.argv[1])
 report = json.loads((root/'report.json').read_text())
-run = 542 if 'pair6' in report['arms'] else 541 if 'pair8' in report['arms'] else 538
+run = 543 if 'pair7' in report['arms'] else 542 if 'pair6' in report['arms'] else 541 if 'pair8' in report['arms'] else 538
 reference = root if run>=541 else Path('results/r538')
 arms = list(report['arms'])
 pool = np.array(list(permutations(range(8))),dtype=np.int16)
@@ -53,7 +53,7 @@ for i,row in enumerate(tasks):
             selection[f'mid{k}'] = candidates if n<=k else [candidates[int(n*(b+.5)/k)] for b in range(k)]
         selection['random8'] = candidates if n<=8 else sorted(rr.sample(candidates,8))
         if run>=541:
-            for arm in (['mean8','pair8'] if run==541 else ['pair6']):
+            for arm in (['mean8','pair8'] if run==541 else [a for a in arms if a.startswith('pair')]):
                 chosen = []
                 x = 2*answers[candidates].astype(np.int64)-1
                 if arm.startswith('pair'):
@@ -103,7 +103,7 @@ for a in arms:
 from scipy.stats import t as student
 blocks = [json.loads(line) for line in (root/'blocks.jsonl').read_text().splitlines()]
 experiment = 540 if run==538 else run
-count = 41 if run==542 else 21
+count = 41 if run>=542 else 21
 assert [r['seed'] for r in blocks]==list(range(100*experiment+11,100*experiment+11+count))
 def summary(v):
     return np.sort(v)[[0,12,20,28,40] if count==41 else [0,4,10,16,20]]

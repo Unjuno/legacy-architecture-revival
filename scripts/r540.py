@@ -38,7 +38,7 @@ def match(bucket,second,k=8):
 def thin(bucket,arm,rng):
     if arm=='full':
         return bucket
-    if arm in ('mean8','pair8','pair6'):
+    if arm in ('mean8','pair8','pair6','pair7'):
         return match(bucket,arm.startswith('pair'),int(arm[-1]))
     k = 8 if arm=='random8' else int(arm[3:])
     n = len(bucket)
@@ -102,17 +102,18 @@ def summarize(raw,outputs,rows,primary):
     gap,v = p['gap'],p['speed']
     status = ('PASS' if gap[0]>=-.01 and v[1]>=2 else
               'FAIL' if gap[2]<-.01 or v[3]<2 else 'UNCERTAIN')
-    if primary=='pair6' and (p['bytes']>result['full']['bytes'] or p['peak'][2]>result['full']['peak'][2]):
+    if primary in ('pair6','pair7') and (p['bytes']>result['full']['bytes'] or p['peak'][2]>result['full']['peak'][2]):
         status = 'FAIL'
     return dict(status=status,arms=result)
 
 
 def main(root,exe,run=540):
-    assert run in (540,541,542)
+    assert run in (540,541,542,543)
     arms = ['full','mid8','random8']+(['mean8','pair8'] if run==541 else ['mid4','mid16'])
     primary = 'pair8' if run==541 else 'mid8'
-    if run==542:
-        arms,primary = ['full','pair6'],'pair6'
+    if run>=542:
+        primary = 'pair6' if run==542 else 'pair7'
+        arms = ['full',primary]
     fixture = run if run>=541 else 538
     root.mkdir()
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
@@ -139,7 +140,7 @@ def main(root,exe,run=540):
             meta['thin_ns'][arm] = time.perf_counter_ns()-start
             (Path(tmp)/arm).write_bytes(blob+inputs)
         (root/'meta.json').write_text(json.dumps(meta,indent=2)+'\n')
-        for seed in range(100*run+11,100*run+(52 if run==542 else 32)):
+        for seed in range(100*run+11,100*run+(52 if run>=542 else 32)):
             jobs = {}
             for a in random.Random(seed).sample(arms,len(arms)):
                 proc = subprocess.run([exe,Path(tmp)/a,str(seed),'8'],capture_output=True,check=True)
