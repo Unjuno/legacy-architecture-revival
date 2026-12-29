@@ -24,7 +24,7 @@ def sample(rng, mask):
 
 def features(x,y):
     freq = x.mean(0)
-    return np.c_[(x==y[:,None]).mean(0),freq,np.full(10,y.mean()),abs(freq-.5)]
+    return np.c_[(x==y[:,None]).mean(0),freq,np.full(x.shape[1],y.mean()),abs(freq-.5)]
 
 
 def train(rng):
