@@ -13,7 +13,8 @@ from r489 import D,edges,base,patterns,stats,I
 from r485 import votes
 
 
-SCALE = 5000 if sys.argv[3:]==["fine"] else 100
+FOUR = sys.argv[3:]==["four"]
+SCALE = 5000 if FOUR or sys.argv[3:]==["fine"] else 100
 
 def optimize(k,prices,laws):
     size = 1<<(10-k)
@@ -63,11 +64,13 @@ def run(root):
     root.mkdir()
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
     start = clock()
-    src = Path('results/r490')
+    src = Path('results/r492' if FOUR else 'results/r490')
+    size = 64 if FOUR else 128
+    factor = 1 if FOUR else SCALE//100
     laws = json.loads((src/'laws.json').read_text())
-    prices = [x*(SCALE//100) for x in json.loads((src/'winner.json').read_text())["prices"]]
+    prices = [x*factor for x in json.loads((src/'winner.json').read_text())["prices"]]
     prices += [0]*(1+len(laws)-len(prices))
-    assert optimize(2,prices,laws)[0]==json.loads((src/"winner.json").read_text())["score"]*(SCALE//100)
+    assert optimize(3 if FOUR else 2,prices,laws)[0]==json.loads((src/"winner.json").read_text())["score"]*factor
     cuts,limits,log,seen = [],[],[],set()
     n = len(prices)
     best = 10**20
@@ -76,7 +79,7 @@ def run(root):
             break
         seen.add(tuple(prices))
         assert min(prices)>=0 and sum(prices)<=SCALE
-        score,policy,outcomes,coeff = optimize(3,prices,laws)
+        score,policy,outcomes,coeff = optimize(4 if FOUR else 3,prices,laws)
         assert int((coeff@np.array([SCALE]+prices,dtype=object)).sum())==score
         c,_,_,worst = stats(outcomes)
         item = dict(scale=SCALE,score=score,prices=prices,upper=score/(48*SCALE*D),worst=worst,correct=c/(48*D))
@@ -88,10 +91,10 @@ def run(root):
         if 5*score<3*48*SCALE*D:
             break
         a = coeff/D
-        cuts.append(hstack([csr_matrix(a[:,1:]),-eye(128)]))
+        cuts.append(hstack([csr_matrix(a[:,1:]),-eye(size)]))
         limits.append(-a[:,0])
-        lp = linprog(np.r_[np.zeros(n),np.ones(128)],
-                     A_ub=vstack(cuts+[csr_matrix(np.r_[np.ones(n),np.zeros(128)][None,:])]),
+        lp = linprog(np.r_[np.zeros(n),np.ones(size)],
+                     A_ub=vstack(cuts+[csr_matrix(np.r_[np.ones(n),np.zeros(size)][None,:])]),
                      b_ub=np.concatenate(limits+[[1.]]),method='highs')
         assert lp.success
         prices = np.floor(lp.x[:n]*SCALE+1e-8).astype(int).tolist()
