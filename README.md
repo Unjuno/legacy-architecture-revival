@@ -1,3 +1,5 @@
+**[R610–611](results/r610/README.md) · Reusing a WordNet index** — Across four high-volume streams, retaining the reverse index saved 24.60% versus rebuilding the same index. This reversed the ranking against memoization on five of twelve workload seeds. The graph itself was static.
+
 **[R608–609](results/r608/README.md) · WordNet acquisition without a reverse index** — On fresh streams, forward memoization saved 30.14% versus shared walks at low volume and 10.57% versus sets at high volume. The latter interval includes savings below 10%.
 
 **[R606–607](results/r606/README.md) · Revising WordNet targets** — Repairing one bit reduced four-update cost by about 60% but total time by only 9.56%. With 16 revisions and 256 queries per version, total savings reached 39.88%. The workload interaction remains uncertain.
