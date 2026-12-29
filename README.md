@@ -1,3 +1,5 @@
+**[R493](results/r493/README.md) and [R494](results/r494/README.md) · Four free comparisons** — The certified upper bound falls from 67.506% to 62.399%. Feasibility at 60% remains open.
+
 **[R491](results/r491/README.md) and [R492](results/r492/README.md) · Three free comparisons** — With the first seven R481 probes fixed, independent correct adoption cannot exceed 59.278% under the joint 1% installed-error requirement.
 
 **[R489](results/r489/README.md) and [R490](results/r490/README.md) · Two free comparisons** — Under the full paired-risk requirement, retaining R481’s first eight probes caps independent correct adoption at 54.583%.
