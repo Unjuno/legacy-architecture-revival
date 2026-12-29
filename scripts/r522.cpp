@@ -63,8 +63,12 @@ __attribute__((noinline)) array<Byte,8> run(const Task<T>& task,int stress,int u
         VectorScores vec(t);
         for(int j=0;j<uses;j++){
             auto p=task.x[stress][j];
+#ifdef R527
+            result[j]=vec.winner_index(p,64);
+#else
             Byte winner=vec.winner(p,64);
             result[j]=find(p,p+64,winner)-p;
+#endif
         }
     }else if constexpr(mode==1){
         for(int j=0;j<uses;j++){

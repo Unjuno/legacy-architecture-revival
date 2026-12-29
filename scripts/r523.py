@@ -22,4 +22,5 @@ def summarize(rows):
     return base
 
 
-r522.run(Path(sys.argv[1]),sys.argv[2],52301,summarize)
+if __name__=='__main__':
+    r522.run(Path(sys.argv[1]),sys.argv[2],52301,summarize)

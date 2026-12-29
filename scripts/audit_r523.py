@@ -60,7 +60,7 @@ def audit(n):
     gates = []
     for key,cell in report['cells'].items():
         w,s,u = map(int,key.split('-'))
-        times = [collected[w,m,s,u] for m in range(3+(w==8)+(n==523))]
+        times = [collected[w,m,s,u] for m in range(3+(w==8)+(n in (523,527)))]
         assert cell['ns']==[stats(x/512 for x in t) for t in times]
         for label,a,b in [('early_table',1,2),('table_mask',2,-1),('vector_mask',3,-1)]:
             if label in cell:
@@ -68,6 +68,8 @@ def audit(n):
         if w>8 and s==0 and u==8:
             gates.append(cell['early_table' if n==522 else 'table_mask'])
     assert len(gates)==3
+    if n==527:
+        gates = [report["cells"]["8-0-8"]["vector_mask"]]
     assert report['status']==('FAIL' if min(g[3] for g in gates)<2 else
                               'PASS' if min(g[1] for g in gates)>=2 else 'UNCERTAIN')
     print(n,len(data),report['status'],flush=True)
