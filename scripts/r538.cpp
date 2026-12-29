@@ -57,6 +57,9 @@ struct Prefix {
     }
 };
 
+#ifdef R545
+#include "score_r545.hpp"
+#endif
 struct Votes {
     __m256i sums[64];
     uint64_t seen=0;
@@ -71,8 +74,14 @@ struct Votes {
         if(!(seen&(seen-1))) return {0,p[__builtin_ctzll(seen)]};
         alignas(32) uint16_t yes[16]{},no[16]{};
         int a[16]{},b[16]{};
+#ifdef R545
+        auto counts=_mm256_setzero_si256();
+#endif
         for(uint64_t s=seen;s;s&=s-1){
             int j=__builtin_ctzll(s);
+#ifdef R545
+            counts=_mm256_add_epi16(counts,sums[j]);
+#endif
             alignas(32) uint16_t row[16];
             _mm256_store_si256(reinterpret_cast<__m256i*>(row),sums[j]);
             for(int k=0;k<=14;k++){
@@ -81,10 +90,21 @@ struct Votes {
                 if(reverse>no[k]){no[k]=reverse;b[k]=j;}
             }
         }
+#ifdef R545
+        uint16_t totals[16];
+        _mm256_storeu_si256(reinterpret_cast<__m256i*>(totals),counts);
+        int n=totals[14],q=-1;
+        float top=learned_score(n,0,0,yes[14]);
+        for(int k=0;k<14;k++){
+            float value=learned_score(n,totals[k],yes[k],no[k]);
+            if(value>top){top=value;q=k;}
+        }
+#else
         int top=yes[14],q=-1;
         for(int k=0;k<14;k++) if(yes[k]+no[k]>top){
             top=yes[k]+no[k];q=k;
         }
+#endif
         int idx=q<0?a[14]:(t.ask(q)?a[q]:b[q]);
         return {Byte(q+1),p[idx]};
     }

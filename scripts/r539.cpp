@@ -26,7 +26,14 @@ __attribute__((noinline)) void acquire(Task& t){
 }
 
 int main(int argc,char** argv){
+#ifdef R545
+    assert(argc==5);
+    ifstream model(argv[4],ios::binary);
+    model.read(reinterpret_cast<char*>(weights),sizeof(weights));
+    assert(model && model.get()==EOF);
+#else
     assert(argc==4);
+#endif
     ifstream in(argv[1],ios::binary);
     int bytes=0;
     for(auto& g:graphs){
@@ -40,6 +47,9 @@ int main(int argc,char** argv){
         for(auto q:g.q) assert(q<14);
         bytes+=5+10*n;
     }
+#ifdef R545
+    bytes+=sizeof(weights);
+#endif
     auto setup=chrono::steady_clock::now();
 #ifdef BUCKET
     for(auto& g:graphs){
