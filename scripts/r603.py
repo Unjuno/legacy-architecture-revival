@@ -16,7 +16,7 @@ arms = ['shared','compiled']
 sizes = [1024,8192,32768,65536]
 
 
-def worker(archive,seed,arm):
+def worker(archive,seed,arm,factory=None):
     lemmas,graph,prep = load_db(archive)
     keys = sorted(lemmas)
     random.Random(602).shuffle(keys)
@@ -24,14 +24,18 @@ def worker(archive,seed,arm):
     chunks = [workload[a:b] for a,b in zip([0]+sizes,sizes)]
     before = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     start = now()
-    query = routes(lemmas,graph,arm=='compiled')[0][arm]
+    query = (factory(lemmas,graph,arm) if factory else
+             routes(lemmas,graph,arm=='compiled')[0][arm])
     times = [now()-start]
     answers = []
     for chunk in chunks:
         answers.extend(map(query,chunk))
         times.append(now()-start)
     rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    print(json.dumps(dict(prep=prep,ns=times,rss_kib=[before,rss],output=bytes(answers).hex())))
+    record = dict(prep=prep,ns=times,rss_kib=[before,rss],output=bytes(answers).hex())
+    if hasattr(query, "statistics"):
+        record.update(query.statistics())
+    print(json.dumps(record))
 
 
 def run(root,archive):
