@@ -9,7 +9,7 @@ from r616 import load_db,pools,schedule,sequence,streams,seeds,arms
 from check_r612 import oracle
 
 
-def audit(root,archive):
+def verify_answers(root,archive,seeds):
     lemmas,graph,_ = load_db(archive)
     bins = pools(graph)[1]
     keys = sorted(lemmas)
@@ -32,6 +32,11 @@ def audit(root,archive):
                 table = tables[v]
                 expected = bytes(table[current[w]] for w in words)
                 assert len(words)==4096 and expected.hex()==encoded
+    return rows
+
+
+def audit(root,archive):
+    rows = verify_answers(root,archive,seeds)
     report = {}
     total,maintenance = {},{}
     for arm in arms:
