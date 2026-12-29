@@ -26,14 +26,14 @@ def select(index,ids,y):
     return rules[(remaining & -remaining).bit_length()-1]
 
 
-def run(seed):
+def run(seed, compiler=compile_index, offset=200):
     raw = json.loads(Path(f'results/r673/{seed}.json').read_text())
     head,cost = train(np.random.default_rng(np.random.SeedSequence(seed).spawn(4)[0]))
     start = now()
-    index = compile_index()
+    index = compiler()
     compile_ns = now()-start
     size = sys.getsizeof(index)+sum(sys.getsizeof(a)+sum(map(sys.getsizeof,a)) for a in index)
-    rng = np.random.default_rng(seed+200)
+    rng = np.random.default_rng(seed+offset)
     rows = []
     for row in raw['rows']:
         ids,y = np.array(row['ids']),np.array(row['labels'])
