@@ -17,7 +17,7 @@ def pack(cache,local):
     (local/'texts').write_text(json.dumps([r['text'] for r in train[:32]+test]))
 
 
-def worker(local,model,arm,seed):
+def worker(local,model,arm,seed,cardinality=False):
     texts = json.loads((local/'texts').read_text())
     start = now()
     vocab = json.loads((local/'vocab').read_text())
@@ -34,6 +34,10 @@ def worker(local,model,arm,seed):
         z = vec.transform(batch)@w+bias
         if arm=='fusion':
             z += encode([dict(text=s) for s in batch])@wd
+        if cardinality:
+            sizes = np.rint(z.sum(axis=1)).clip(1,3).astype(int)
+            return [[vocab[j] for j in sorted(np.argsort(-row,kind='stable')[:n])]
+                    for row,n in zip(z,sizes,strict=True)]
         return [[vocab[j] for j in np.flatnonzero(row>=.5)] for row in z]
 
     start = now()
