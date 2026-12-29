@@ -51,7 +51,11 @@ Output acquire_rule(const Task& t,int k,int arm){
     }
     assert(q==-1);
     auto& a=g.edges;
+#ifdef R529
+    close_rows(a);
+#else
     for(int i=0;i<8;i++) for(int j=0;j<8;j++) if(a[j]>>i&1) a[j]|=a[i];
+#endif
     X key;
     for(int i=0;i<8;i++){
         int score=-pop(a[i]);

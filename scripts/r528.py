@@ -18,13 +18,16 @@ meta = dict(revision=subprocess.getoutput('git rev-parse HEAD'),python=sys.versi
             MHz=subprocess.getoutput('grep -m1 MHz /proc/cpuinfo'))
 (root/'meta.json').write_text(json.dumps(meta,indent=2)+'\n')
 data,expected,_ = fixture()
-arms = ['mlp_table','mlp_mask','levels_table','levels_mask']
+variant = sys.argv[3:] == ['rows']
+assert variant or len(sys.argv)==3
+first,threshold = (52901,1.25) if variant else (52801,2)
+arms = [s+'_'+e for s in ('mlp','levels') for e in (('mask','rows') if variant else ('table','mask'))]
 rows = []
 with tempfile.NamedTemporaryFile() as file,(root/'blocks.jsonl').open('x') as f:
     file.write(data)
     file.flush()
-    for seed in range(52801,52822):
-        fit = 50901+(seed-52801)%3
+    for seed in range(first,first+21):
+        fit = 50901+(seed-first)%3
         gold = expected[f'multi{fit}',1]
         jobs = {}
         for arm in random.Random(seed).sample(arms,len(arms)):
@@ -57,6 +60,6 @@ for n in sizes:
               for a,b in [tuple(arms[:2]),tuple(arms[2:]),(arms[0],arms[3]),(arms[1],arms[3])]}
     cells[n] = dict(ns={a:stats(t) for a,t in times.items()},ratios=ratios)
 gates = list(cells[64]['ratios'].values())[:2]
-status = 'PASS' if min(v[1] for v in gates)>=2 else 'FAIL' if min(v[3] for v in gates)<2 else 'UNCERTAIN'
+status = 'PASS' if min(v[1] for v in gates)>=threshold else 'FAIL' if min(v[3] for v in gates)<threshold else 'UNCERTAIN'
 (root/'report.json').write_text(json.dumps(dict(status=status,cells=cells),indent=2)+'\n')
 print(status,cells[64])

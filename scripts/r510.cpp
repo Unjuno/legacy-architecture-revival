@@ -59,12 +59,20 @@ double predict(const X& x,int k){
     return floor(y*1e10+.5);
 #endif
 }
+#ifdef R529
+#include "graph_r529.hpp"
+#endif
 int choose(const Graph& g,int k,int arm){
     X out=g.edges,in{},s{};
+#ifdef R529
+    close_rows(out);
+    in=transpose_rows(out);
+#else
     for(int i=0;i<8;i++) for(int j=0;j<8;j++)
         if(out[j]>>i&1) out[j]|=out[i];
     for(int i=0;i<8;i++) for(int j=0;j<8;j++)
         if(out[i]>>j&1) in[j]|=1<<i;
+#endif
     for(int i=0;i<8;i++) s[i]=pop(in[i])-pop(out[i]);
     int idx=-1,n=0;
     double best=-1e100;
