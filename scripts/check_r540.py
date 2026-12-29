@@ -9,8 +9,8 @@ import numpy as np
 
 root = Path(sys.argv[1])
 report = json.loads((root/'report.json').read_text())
-run = 541 if 'pair8' in report['arms'] else 538
-reference = root if run==541 else Path('results/r538')
+run = 542 if 'pair6' in report['arms'] else 541 if 'pair8' in report['arms'] else 538
+reference = root if run>=541 else Path('results/r538')
 arms = list(report['arms'])
 pool = np.array(list(permutations(range(8))),dtype=np.int16)
 trees = list(map(json.loads,Path('results/r537/trees.jsonl').read_text().splitlines()))
@@ -47,13 +47,13 @@ for i,row in enumerate(tasks):
             n = len(candidates)
             selection[f'mid{k}'] = candidates if n<=k else [candidates[int(n*(b+.5)/k)] for b in range(k)]
         selection['random8'] = candidates if n<=8 else sorted(rr.sample(candidates,8))
-        if run==541:
-            for arm in ['mean8','pair8']:
+        if run>=541:
+            for arm in (['mean8','pair8'] if run==541 else ['pair6']):
                 chosen = []
                 x = 2*answers[candidates].astype(np.int64)-1
-                if arm=='pair8':
+                if arm.startswith('pair'):
                     x = np.column_stack([x]+[x[:,a]*x[:,b] for a,b in combinations(range(14),2)])
-                for step in range(min(8,n)):
+                for step in range(min(int(arm[-1]),n)):
                     diff = n*(x[chosen].sum(axis=0)+x)-(step+1)*x.sum(axis=0)
                     costs = (diff**2).sum(axis=1)
                     costs[chosen] = np.iinfo(np.int64).max
