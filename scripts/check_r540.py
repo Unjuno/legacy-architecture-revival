@@ -9,7 +9,7 @@ import numpy as np
 
 root = Path(sys.argv[1])
 report = json.loads((root/'report.json').read_text())
-run = 543 if 'pair7' in report['arms'] else 542 if 'pair6' in report['arms'] else 541 if 'pair8' in report['arms'] else 538
+run = json.loads((root/'tasks.jsonl').read_text().splitlines()[0])['seed']//100 if 'pair7' in report['arms'] else 542 if 'pair6' in report['arms'] else 541 if 'pair8' in report['arms'] else 538
 reference = root if run>=541 else Path('results/r538')
 arms = list(report['arms'])
 pool = np.array(list(permutations(range(8))),dtype=np.int16)

@@ -108,7 +108,7 @@ def summarize(raw,outputs,rows,primary):
 
 
 def main(root,exe,run=540):
-    assert run in (540,541,542,543)
+    assert run in (540,541,542,543,544)
     arms = ['full','mid8','random8']+(['mean8','pair8'] if run==541 else ['mid4','mid16'])
     primary = 'pair8' if run==541 else 'mid8'
     if run>=542:
