@@ -1,3 +1,5 @@
+**[R528](results/r528/README.md)–[R529](results/r529/README.md) · Single-use acquisition** — Filtering alone missed 2× with both selectors. Changing shared graph processing gave 1.49× with the MLP and 1.42× with integer levels at 64 candidates. Synthetic inputs, unchanged outputs, no system pass.
+
 **[R526](results/r526/README.md)–[R527](results/r527/README.md) · Comparator correction** — Returning the SIMD winner index directly removed the apparent eight-field filtering advantage at eight uses. Fresh table/mask ratio 1.012× (0.970–1.048). One use gave 2.210× without acquisition. The full system target remains open.
 
 **[R522](results/r522/README.md)–[R525](results/r525/README.md) · Width and transfer** — On independent 64-candidate groups, AVX-512 filtering beat scalar tables by 7.96–10.87× for 16–64 fields. On the eight-field mixed full path versus vector tables the ratio was 0.99×. Different workloads and controls.
