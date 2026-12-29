@@ -13,6 +13,8 @@ fixed = int(sys.argv[2]) if len(sys.argv)>2 else 8
 winner = json.loads((root/'winner.json').read_text())
 laws = json.loads((root/'laws.json').read_text())
 prices = winner['prices']
+scale = winner.get("scale",100)
+assert scale in (100,5000)
 assert all(type(p)==int and p>=0 for p in prices) and len(prices)<=len(laws)+1
 base = json.loads(Path('results/r481/policy.json').read_text())['queries']
 table = winner['policy']
@@ -26,7 +28,7 @@ for price,law in zip(prices[1:],laws):
     penalty[0] += 29*price*(D//40)
     for i,j in enumerate(law):
         penalty[((1<<i)+(1<<j))%1024] += price*(D//40)
-gains = [100*(a+b) for a,b in zip(prior,penalty)]
+gains = [scale*a+100*b for a,b in zip(prior,penalty)]
 votes = {x:[int(next(x[k]*s for k,s in zip(p,d) if x[k])>0) for p,d in ORDERS]
          for x in list(it.product((-1,0,1),repeat=3))[:13]}
 
@@ -99,9 +101,9 @@ risk = adverse(lambda c,e,h:99*e-c)
 loss = adverse(lambda c,e,h:-c)
 assert risk['value']==sum(99*counts[(1<<i)+(1<<j)][1]-counts[(1<<i)+(1<<j)][0]
                           for i,j in enumerate(winner['worst']))
-status = 'PASS' if 5*sum(expected)<3*4800*D else 'FAIL' if all(
+status = 'PASS' if 5*sum(expected)<3*48*scale*D else 'FAIL' if all(
     v['passes'] for v in (iid,risk,loss)) else 'UNCERTAIN'
-out = dict(status=status,upper=sum(expected)/(4800*D),iid=iid,risk=risk,loss=loss)
+out = dict(status=status,upper=sum(expected)/(48*scale*D),iid=iid,risk=risk,loss=loss)
 print(out)
 with (root/'audit.json').open('x') as f:
     print(json.dumps(dict(out,prefix=expected),indent=2),file=f)

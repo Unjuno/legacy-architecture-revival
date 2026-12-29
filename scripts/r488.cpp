@@ -28,7 +28,7 @@ Plan search(const State& state,int depth) {
                 best.id=i;
             }
         }
-        best.value-=99LL*total;
+        best.value = total > best.value/99 ? 0 : best.value-99LL*total;
         if(best.value<=0) {best.value=0; best.id=-1;}
         best.nodes[0]=best.id;
         return best;
@@ -58,7 +58,7 @@ int main(int argc,char** argv) {
     for(int m=0;m<1024;m++) {
         if(argc==2) {
             cin>>gain[m]>>penalty[m];
-            assert(gain[m]>=0 && penalty[m]>=0 && penalty[m]<=1000000000000000LL);
+            assert(gain[m]>=0 && penalty[m]>=0 && penalty[m]<=40000000000000000LL);
             continue;
         }
         cin>>pairw[m];

@@ -13,6 +13,8 @@ from r489 import D,edges,base,patterns,stats,I
 from r485 import votes
 
 
+SCALE = 5000 if sys.argv[3:]==["fine"] else 100
+
 def optimize(k,prices,laws):
     size = 1<<(10-k)
     queries = {b:x for b,x in base.items() if len(b)<10-k}
@@ -24,7 +26,7 @@ def optimize(k,prices,laws):
     penalty = prices[0]*I+pair*(D//40)
     stream = [*np.array(list(map(votes,patterns))).ravel(),
               *(patterns.index(tuple(base[bin(i)[3:]])) for i in range(1,512)),
-              *np.column_stack([100*(I+penalty),penalty]).ravel()]
+              *np.column_stack([SCALE*I+100*penalty,penalty]).ravel()]
     proc = subprocess.run([sys.argv[2],str(k)],input=' '.join(map(str,stream)),
                           text=True,capture_output=True,check=True)
     outcomes = np.zeros((size,2,1024),dtype=np.int64)
@@ -54,7 +56,7 @@ def optimize(k,prices,laws):
     coeff = np.column_stack([outcomes[:,0]@I,margin@I]+[
         (29*margin[:,0]+margin[:,edges[np.arange(11),law]].sum(axis=1))*(D//40)
         for law in laws])
-    assert (coeff@np.array([100]+prices)).tolist()==values
+    assert (coeff@np.array([SCALE]+prices,dtype=object)).tolist()==values
     return sum(values),dict(queries=queries,actions=actions),outcomes.sum(axis=0),coeff
 
 def run(root):
@@ -63,9 +65,9 @@ def run(root):
     start = clock()
     src = Path('results/r490')
     laws = json.loads((src/'laws.json').read_text())
-    prices = json.loads((src/'winner.json').read_text())['prices']
+    prices = [x*(SCALE//100) for x in json.loads((src/'winner.json').read_text())["prices"]]
     prices += [0]*(1+len(laws)-len(prices))
-    assert optimize(2,prices,laws)[0]==json.loads((src/"winner.json").read_text())["score"]
+    assert optimize(2,prices,laws)[0]==json.loads((src/"winner.json").read_text())["score"]*(SCALE//100)
     cuts,limits,log,seen = [],[],[],set()
     n = len(prices)
     best = 10**20
@@ -73,17 +75,17 @@ def run(root):
         if tuple(prices) in seen:
             break
         seen.add(tuple(prices))
-        assert min(prices)>=0 and sum(prices)<=100
+        assert min(prices)>=0 and sum(prices)<=SCALE
         score,policy,outcomes,coeff = optimize(3,prices,laws)
-        assert int((coeff@np.array([100]+prices)).sum())==score
+        assert int((coeff@np.array([SCALE]+prices,dtype=object)).sum())==score
         c,_,_,worst = stats(outcomes)
-        item = dict(score=score,prices=prices,upper=score/(4800*D),worst=worst,correct=c/(48*D))
+        item = dict(scale=SCALE,score=score,prices=prices,upper=score/(48*SCALE*D),worst=worst,correct=c/(48*D))
         log.append(item)
         print(len(log),item['upper'],flush=True)
         if score<best:
             best = score
             winner = dict(item,policy=policy,iteration=len(log))
-        if 5*score<3*4800*D:
+        if 5*score<3*48*SCALE*D:
             break
         a = coeff/D
         cuts.append(hstack([csr_matrix(a[:,1:]),-eye(128)]))
@@ -92,7 +94,7 @@ def run(root):
                      A_ub=vstack(cuts+[csr_matrix(np.r_[np.ones(n),np.zeros(128)][None,:])]),
                      b_ub=np.concatenate(limits+[[1.]]),method='highs')
         assert lp.success
-        prices = np.floor(lp.x[:n]*100+1e-8).astype(int).tolist()
+        prices = np.floor(lp.x[:n]*SCALE+1e-8).astype(int).tolist()
     meta = dict(ns=clock()-start,revision=subprocess.getoutput('git rev-parse HEAD'),python=sys.version,
                 numpy=np.__version__,scipy=scipy.__version__,cpu=list(os.sched_getaffinity(0)),
                 hw=subprocess.getoutput("grep -m1 'model name' /proc/cpuinfo"),
