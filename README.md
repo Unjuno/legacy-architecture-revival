@@ -1,3 +1,5 @@
+**[R630–631](results/r630/README.md) · Learned counts versus direct tables** — On 72 new synthetic frames, simple linear calibration plus four mandatory relation slots scored 98.87% on path queries. This exploratory control needs validation when relations can be absent.
+
 **[R628–629](results/r628/README.md) · Relation counts** — Classical assignment with supplied counts recovered all 64 synthetic labels. Forcing equal counts on shifted inventories imposed at least eight errors and produced nine. Single-pass confidence review remained inconclusive.
 
 **[R626–627](results/r626/README.md) · Review versus a second prediction** — Disagreement targeting beat expected random review by 7.44 points on one synthetic inventory. A second prediction alone matched it there, but lost 9.03 points on older wording.
