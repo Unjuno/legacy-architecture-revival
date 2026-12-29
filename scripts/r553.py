@@ -72,7 +72,7 @@ def execute(rows,d,group,ask,mode):
 
 
 def trial(seed,j):
-    rows,d,g,ranks = draw(seed,j,1)
+    rows,d,g,_,ranks = draw(seed,j,1)
     rows,d,g,rank = rows.tolist(),d.tolist(),g.tolist(),ranks[0].tolist()
     order = sorted(range(24),key=rank.__getitem__)
     gold = max(range(64),key=lambda k:tuple(d[i]*(g[k]>>i&1) for i in order))
