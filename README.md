@@ -1,3 +1,5 @@
+**[R581–582](results/r581/README.md) · Reuse horizon** — Packed duel passed the 5% time gate at 128 and 180 uses, with 90 uncertain under simultaneous intervals. A learned selector failed to beat fixed packed duel at 90 even with free training.
+
 **[R578–580](results/r578/README.md) · Compact decision prefixes** — Packing pending duel states halved retained tree bytes. At 90 uses on fresh synthetic groups, packed duel took 2.084 ms vs 2.412 ms for closure-only scan and saved 2.88 questions per decision, at a mean 72 KB of tree storage.
 
 **[R575–577](results/r575/README.md) · Scaling without order tables** — At eight chains lazy voting beat recomputing votes but lost to cached scanning on local time. A streaming duel saved 3.06 comparisons per decision vs scan. Its 5% timing advantage remains uncertain.
