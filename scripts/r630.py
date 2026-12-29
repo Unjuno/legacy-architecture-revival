@@ -67,7 +67,7 @@ H works as an employee at T"""
 
 def inventories():
     seen = set(r628.r624.keys+r628.r626.keys)
-    seen.update(r628.base)
+    seen.update(r628.r624.base)
     seen.update(p for ps in r628.novel.values() for p in ps)
     seen.update(k for _,_,g in r628.inventories() for k in g)
     for seed,block in enumerate(blocks.split('\n\n'),63001):
