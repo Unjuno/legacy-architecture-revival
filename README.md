@@ -1,3 +1,5 @@
+**[R489](results/r489/README.md) and [R490](results/r490/README.md) · Two free comparisons** — Under the full paired-risk requirement, retaining R481’s first eight probes caps independent correct adoption at 54.583%.
+
 **[R487](results/r487/README.md) and [R488](results/r488/README.md) · Where must questions change?** — Keeping R481’s first nine comparisons limits independent correct adoption to 52.358% under the full paired-error requirement. Redesigning two to four remains unresolved.
 
 **[R485](results/r485/README.md) and [R486](results/r486/README.md) · Eleven probes** — One extra comparison plus selective correction met all three synthetic design gates. Concentrated paired errors still raised wrong installations to 4.396% at the same 5% marginal reversal probability.
