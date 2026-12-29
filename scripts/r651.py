@@ -11,7 +11,7 @@ from sklearn.preprocessing import StandardScaler
 from r650 import inventory,data,schema,read,ROOT,scores
 
 
-def features(matrices,indices,count):
+def features(matrices,indices,count,depth=1):
     # Input columns are in alphabetical order.
     winners,first,second = [],[],[]
     for matrix in matrices:
@@ -24,7 +24,14 @@ def features(matrices,indices,count):
         z[rows,top] = -np.inf
         second.append(z.max(axis=1))
         winners.append(top)
-    w = np.sort(np.column_stack(winners),axis=1)
+        if depth>1:
+            if len(winners)==1:
+                additional = []
+            for _ in range(depth-1):
+                nxt = z.argmax(axis=1)
+                additional.append(nxt)
+                z[rows,nxt] = -np.inf
+    w = np.sort(np.column_stack(winners+(additional if depth>1 else [])),axis=1)
     i,j = np.nonzero(np.c_[np.ones(len(w),bool),np.diff(w,axis=1)!=0])
     ids = w[i,j]
     x = []
@@ -35,14 +42,14 @@ def features(matrices,indices,count):
     return i,ids,np.column_stack(x)
 
 
-def fit(matrices,n,mask,aligned,targets,seed):
+def fit(matrices,n,mask,aligned,targets,seed,depth=1):
     order = aligned.copy()
     random.Random(seed).shuffle(order)
     xx,yy = [],[]
     for fold in range(5):
         allowed = mask.copy()
         allowed[order[fold::5]] = True
-        i,ids,x = features(matrices,slice(0,n),allowed)
+        i,ids,x = features(matrices,slice(0,n),allowed,depth)
         xx.append(x)
         yy.extend(k in targets[t] for t,k in zip(i,ids,strict=True))
     net = make_pipeline(StandardScaler(),LogisticRegression(max_iter=1000))
