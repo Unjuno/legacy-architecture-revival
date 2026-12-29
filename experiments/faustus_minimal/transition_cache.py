@@ -178,3 +178,61 @@ def bind_replacements(graph,patch=True):
     search.replace = replace
     search.storage = storage
     return search
+
+
+def bind_rank_masks(graph):
+    """Fixed-slot replacement contract as in bind_replacements, using bit ranks."""
+    import sys
+    reverse = defaultdict(list)
+    for (s,edge),t in TRANSITIONS.items():
+        reverse[edge].append((s,t))
+    cache = {}
+
+    def successors(u,s):
+        item = cache.get(u)
+        if item is None:
+            masks = [0]*9
+            rows = [[] for _ in range(9)]
+            for i,(a,b,v) in enumerate(graph.get(u,())):
+                for state,t in reverse.get((a,b),()):
+                    rows[state].append((v,t))
+                    masks[state] |= 1<<i
+            item = cache[u] = masks,rows
+        return item[1][s]
+
+    def replace(u,i,edge):
+        if type(i) is not int or i<0 or u not in graph:
+            raise IndexError('invalid source or edge slot')
+        links = graph[u]
+        a,b,_ = links[i]
+        label,inverse,v = edge
+        old = reverse.get((a,b),())
+        new = reverse.get((label,inverse),())
+        links[i] = edge
+        item = cache.get(u)
+        if item is None:
+            return
+        masks,rows = item
+        bit = 1<<i
+        lower = bit-1
+        for s,_ in old:
+            assert masks[s]&bit
+            rows[s].pop((masks[s]&lower).bit_count())
+            masks[s] ^= bit
+        for s,t in new:
+            rows[s].insert((masks[s]&lower).bit_count(),(v,t))
+            masks[s] |= bit
+
+    def storage():
+        size = sys.getsizeof
+        total = size(reverse)+sum(size(v)+sum(map(size,v)) for v in reverse.values())+size(cache)
+        for item in cache.values():
+            masks,rows = item
+            total += size(item)+size(masks)+sum(map(size,masks))+size(rows)
+            total += sum(size(row)+sum(map(size,row)) for row in rows)
+        return total
+
+    search = _traversal(successors)
+    search.replace = replace
+    search.storage = storage
+    return search

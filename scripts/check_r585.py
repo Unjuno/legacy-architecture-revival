@@ -5,7 +5,7 @@ from r585 import prepare,tape,collect,arms,policy,describe,bind,propose_collisio
 from verify_faustus_marker_graph_parity import independent_accepts,independent_collisions,signature
 
 
-def audit(root,number=585,methods=arms,controls=('stock','clear'),target='local',factory=policy,primary=1):
+def audit(root,number=585,methods=arms,controls=('stock','clear'),target='local',factory=policy,primary=1,summarize=describe):
     rows = list(map(json.loads,(root/'runs.jsonl').read_text().splitlines()))
     assert [(r['seed'],r['j'],r['edits']) for r in sorted(rows,key=lambda r:(r['seed'],r['j'],r['edits']))]==[
         (s,j,e) for s in range(number*100+1,number*100+9) for j in range(16) for e in (1,8)]
@@ -31,7 +31,7 @@ def audit(root,number=585,methods=arms,controls=('stock','clear'),target='local'
             assert r['counts'][k]==[len(wanted),len(proposals)]
             old = stale(origins)
             failures[r['edits']] += (list(old.items()),propose_collisions(old))!=(accepted,proposals)
-    assert describe(rows,methods,controls,target,primary)==json.loads((root/'report.json').read_text())
+    assert summarize(rows,methods,controls,target,primary)==json.loads((root/'report.json').read_text())
     print('8192 batches verified. Stale mismatches',failures)
 
 

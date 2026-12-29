@@ -90,7 +90,7 @@ def describe(rows,methods,controls,target,primary=1):
     return result
 
 
-def run(root,number=585,methods=arms,controls=('stock','clear'),target='local',factory=policy,primary=1):
+def run(root,number=585,methods=arms,controls=('stock','clear'),target='local',factory=policy,primary=1,summarize=describe):
     root.mkdir()
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
     meta = dict(revision=subprocess.getoutput('git rev-parse HEAD'),python=sys.version,numpy=np.__version__,
@@ -120,7 +120,7 @@ def run(root,number=585,methods=arms,controls=('stock','clear'),target='local',f
                                counts=[[sum(len(v) for _,v in a),len(p)] for a,p in reference])
                     print(json.dumps(row,separators=(',',':')),file=f)
                     rows.append(row)
-    result = describe(rows,methods,controls,target,primary)
+    result = summarize(rows,methods,controls,target,primary)
     (root/'report.json').write_text(json.dumps(result,indent=2)+'\n')
     print(result['status'])
 

@@ -1,12 +1,12 @@
 """Exercise ordered duplicates, all directed labels and repeated slot changes."""
 import unittest
-from r587 import factory
+from r588 import factory
 from r585 import bind,propose_collisions
 from experiments.faustus_minimal.marker_states import TRANSITIONS
 
 
 class Replacements(unittest.TestCase):
-    modes = ('evict','patch')
+    modes = ('evict','patch','mask')
 
     def test_duplicate_slots(self):
         for mode in self.modes:
