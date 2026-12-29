@@ -7,20 +7,20 @@ import sys
 from r665 import save
 
 
-def audit(root,seed):
+def audit(root,seed,width=128,budget=32):
     meta = json.loads((root/f'{seed}.json').read_text())
     data = (root/f'{seed}.bin').read_bytes()
     assert len(data)==meta['size'] and len(data)%10==0 and meta['entry']==0
     nodes = list(struct.iter_unpack('<HII',data))
     pool = set(meta['pool'])
-    assert len(pool)==128 and all(0<=x<32768 and x.bit_count()==8 for x in pool)
+    assert len(pool)==width and all(0<=x<32768 and x.bit_count()==8 for x in pool)
     visited = set()
     missing = 4294967295
 
     def check(i,path):
         if i==missing:
             return
-        assert i not in visited and i<len(nodes) and len(path)<=32
+        assert i not in visited and i<len(nodes) and len(path)<=budget
         visited.add(i)
         value,no,yes = nodes[i]
         if value.bit_count()==5:
@@ -65,7 +65,7 @@ def audit(root,seed):
 
 if __name__=='__main__':
     root = Path(sys.argv[1])
-    runs = [audit(root,s) for s in range(68201,68204)]
+    runs = [audit(root,s,*map(int,sys.argv[2:])) for s in range(68201,68204)]
     flags = [r['passed'] for r in runs]
     status = 'PASS' if all(flags) else 'FAIL' if not any(flags) else 'UNCERTAIN'
     save(root/'report.json',dict(runs=runs,status=status))
