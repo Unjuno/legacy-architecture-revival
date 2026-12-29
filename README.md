@@ -1,3 +1,5 @@
+**[R578–580](results/r578/README.md) · Compact decision prefixes** — Packing pending duel states halved retained tree bytes. At 90 uses on fresh synthetic groups, packed duel took 2.084 ms vs 2.412 ms for closure-only scan and saved 2.88 questions per decision, at a mean 72 KB of tree storage.
+
 **[R575–577](results/r575/README.md) · Scaling without order tables** — At eight chains lazy voting beat recomputing votes but lost to cached scanning on local time. A streaming duel saved 3.06 comparisons per decision vs scan. Its 5% timing advantage remains uncertain.
 
 **[R573–574](results/r573/README.md) · Decisions without order tables** — Dominance voting took 84 μs vs 472 μs for single-use entropy compilation with 0.24 extra questions. At 90 uses, lazy reuse took 325 μs vs 5,112 μs for recomputing votes. Both gates passed on synthetic four-chain tasks.
