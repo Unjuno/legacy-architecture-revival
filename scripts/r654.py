@@ -101,7 +101,7 @@ def additive(x,y,z):
     return choices,dict(ns=[mid-start,end-mid],logits=logits.tolist(),bonus=bonus.tolist())
 
 
-def direct(x,y,z,seed):
+def direct(x,y,z,seed,limit=150):
     start = now()
     rng = np.random.default_rng(seed)
     idx = {tuple(m):i for i,m in enumerate(masks)}
@@ -130,7 +130,7 @@ def direct(x,y,z,seed):
         return loss,np.concatenate([a.ravel() for a in grads])
 
     fit = minimize(objective,np.concatenate([a.ravel() for a in init]),jac=True,method='L-BFGS-B',
-                   options=dict(maxiter=150))
+                   options=dict(maxiter=limit))
     mid = now()
     choices = forward(fit.x,z)[0].argmax(axis=1)
     end = now()
@@ -138,13 +138,13 @@ def direct(x,y,z,seed):
                         message=str(fit.message),loss=float(fit.fun))
 
 
-def run(source,cache,path):
+def run(source,cache,path,limit=150):
     x,y,z,bank,names,test,meta = prepare(source,cache)
     scaler = StandardScaler().fit(x)
     x,z = scaler.transform(x),scaler.transform(z)
     runs = {}
     for seed in [-1,0,*range(65401,65406)]:
-        choices,info = additive(x,y,z) if seed==-1 else direct(x,y,z,seed)
+        choices,info = additive(x,y,z) if seed==-1 else direct(x,y,z,seed,limit)
         key = {-1:'additive',0:'linear'}.get(seed,str(seed))
         runs[key] = dict(choices=choices.tolist(),**info)
     unknown = sorted({k for r in test for k in r['labels']}-set(names))
