@@ -1,0 +1,9 @@
+{
+  "split": "R61 development",
+  "facts": 3608,
+  "head_seeds": [17,23,41],
+  "batch_size": 32,
+  "standalone_label_mismatches": [20,20,20],
+  "original_prefix_length": 11,
+  "original_batch_label_mismatches": [0,0,0]
+}

@@ -5,7 +5,7 @@ import sys
 from r621 import archive,old,ROOT
 from experiments.r61_faustus_transfer import h2_dev as h
 
-def replay(model):
+def replay(model,aligned=True):
     if model.resolve().is_relative_to(ROOT):
         raise ValueError('keep model outside repository')
     manifest = h.json.loads(h.MODEL_MANIFEST.read_text())
@@ -19,7 +19,7 @@ def replay(model):
     facts = [f for s in h.read(old/'data/development.jsonl') for f in s['facts']]
     # Original encoder saw train and development in one sequence.
     training = [f['text'] for s in h.read(old/'data/train.jsonl') for f in s['facts']]
-    offset = len(training)%32
+    offset = len(training)%32 if aligned else 0
     prefix = training[-offset:] if offset else []
     x = h.embed(prefix+[f['text'] for f in facts],model)[0][offset:]
     for seed in h.SEEDS:
@@ -30,4 +30,4 @@ def replay(model):
 
 
 if __name__=='__main__':
-    replay(Path(sys.argv[1]))
+    replay(Path(sys.argv[1]),sys.argv[2:]!=['standalone'])

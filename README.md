@@ -1,3 +1,5 @@
+**[R621–623](results/r621/README.md) · MiniLM to finite relation rules** — A 373-byte table reached 100% on recurring synthetic wording and 50% on unregistered phrases. Registering new phrases recovered accuracy in a separate diagnostic. A compiled small MLP matched lookup on recurring forms.
+
 **[R619–620](results/r619/README.md) · Reusing projections across output orders** — Canonical order cut inferred sparse entries by 93% on a WordNet stress test. Including order restoration, neither 10% speed advantage was established.
 
 **[R617–618](results/r617/README.md) · Reusing target membership** — Stable bits saved 26.67% over replacing sets at nine targets. Against retained sets the 10% advantage remained uncertain. Sparse projection missed that target on a 32-concept schedule.
