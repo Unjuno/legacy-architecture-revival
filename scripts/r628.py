@@ -64,14 +64,14 @@ def inventories():
         yield seed,forms,gold
 
 
-def collect(root,model):
+def collect(root,model,source=inventories):
     root.mkdir()
     start = now()
     predict = teacher(model,probabilities=True)
     meta = dict(load_ns=now()-start,commit=subprocess.getoutput('git rev-parse HEAD'))
     (root/'meta.json').write_text(json.dumps(meta)+'\n')
     with (root/'probes.jsonl').open('x') as out:
-        for seed,_,gold in inventories():
+        for seed,_,gold in source():
             names = gen.Names(random.Random(seed+10000),set())
             for nonce in (False,True):
                 start = now()
