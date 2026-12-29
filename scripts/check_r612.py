@@ -10,7 +10,7 @@ from scipy.stats import t
 from r612 import seeds, streams, arms, load_db, cuts, sequence
 
 
-def oracle(lemmas,graph,removed):
+def oracle(lemmas,graph,removed,sequence=sequence):
     # A distinct bit for each target across all versions.
     targets = sorted({w for v in sequence for w in v})
     ids = {lemmas[w][0]:1<<i for i,w in enumerate(targets)}
