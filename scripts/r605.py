@@ -12,7 +12,7 @@ from r602 import terms, digest, resource
 from r603 import worker
 
 
-def consume(lemmas,graph,arm):
+def consume(lemmas,graph,arm,terms=terms):
     """Takes exclusive ownership of graph. Parent tuples become five-bit flags."""
     flags = {lemmas[w][0]:16>>i for i,w in enumerate(terms)}
 

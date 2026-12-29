@@ -37,7 +37,7 @@ def resource(archive):
         return lemmas,graph,[parsed-start,now()-parsed]
 
 
-def routes(lemmas,graph,compile_flags=True):
+def routes(lemmas,graph,compile_flags=True,terms=terms):
     targets = [lemmas[w][0] for w in terms]
     flags = {v:16>>i for i,v in enumerate(targets)}
     assert len(flags)==5
