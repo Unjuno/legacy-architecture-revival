@@ -10,6 +10,8 @@ import sys
 import numpy as np
 
 root = Path(sys.argv[1])
+run = int(sys.argv[2]) if len(sys.argv)>2 else 534
+width = {534:4,535:16}[run]
 rows = {r['graph']:r for r in map(json.loads,(root/'runs.jsonl').read_text().splitlines())}
 source = Path('results/r509/runs.jsonl').read_text().splitlines()
 pool = np.array(list(permutations(range(8))),dtype=np.int16)
@@ -40,29 +42,29 @@ def brute(t,groups):
 
 seen = defaultdict(int)
 rates = [[],[]]
-for seed in range(53401,53405):
+for seed in range(run*100+1,run*100+5):
     rng = random.Random(seed)
     for _ in range(1024):
         i = rng.randrange(512)
-        groups = [rng.sample(range(256),64) for _ in range(4)]
+        groups = [rng.sample(range(256),64) for _ in range(width)]
         r = rows[i]
         j = seen[i]
         b = r['bounds'][j]
         if len(rates[0])<8:
             assert brute(json.loads(source[i])['task'],groups)==b
-        assert all(0<x<=r['n'] for x in b[:4])
-        assert max(max(s[j]) for s in r['scores'].values())<=b[-1]<=sum(b[:4])
-        for k,v in enumerate([sum(b[:4]),b[-1]]):
-            rates[k].append(v/(4*r['n']))
+        assert all(0<x<=r['n'] for x in b[:-1])
+        assert max(max(s[j]) for s in r['scores'].values())<=b[-1]<=sum(b[:-1])
+        for k,v in enumerate([sum(b[:-1]),b[-1]]):
+            rates[k].append(v/(width*r['n']))
         seen[i] += 1
 assert seen=={i:len(r['bounds']) for i,r in rows.items()}
 report = json.loads((root/'report.json').read_text())
 for j,v in enumerate(rates):
-    rad = math.sqrt(statistics.variance(v)*math.log(160)/2048)+7*math.log(160)/12285
+    rad = math.sqrt(statistics.variance(v)*math.log(160 if width==4 else 80)/2048)+7*math.log(160 if width==4 else 80)/12285
     assert math.isclose(report['radius'][j],rad)
     assert math.isclose(report['mean'][j],statistics.mean(v))
 for k,v in report['policies'].items():
     for d in range(2):
-        avg = statistics.mean(s[d]/(4*r['n']) for r in rows.values() for s in r['scores'][k])
+        avg = statistics.mean(s[d]/(width*r['n']) for r in rows.values() for s in r['scores'][k])
         assert math.isclose(avg,v[d])
 print('Checked 8 partitions, 4096 paired blocks and all policy means')
