@@ -43,6 +43,7 @@ def tree_policy(g,eager,chains=4,select=step):
                 return node
             parent,i = node,2 if ask(node[0],node[1]) else 3
     decide.size = lambda:size
+    decide.root = root
     return decide
 
 
