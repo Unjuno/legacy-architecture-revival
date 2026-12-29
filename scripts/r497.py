@@ -52,7 +52,7 @@ for p,(_,options) in enumerate(groups):
     for k,ids in options:
         keys.append((p,k,ids))
         columns.append(np.zeros((2,1024),dtype=int))
-n = len(keys)
+n = len(columns)
 data = np.array(columns)
 rows, lower = [], []
 
