@@ -5,6 +5,9 @@
 #include "r510.cpp"
 using Byte=unsigned char;
 using Rule=array<Byte,8>;
+#ifdef R519
+#include "nibbles_r519.hpp"
+#endif
 struct Task {
     X rank,sign;
 #ifdef R518
@@ -57,13 +60,20 @@ Output run(const Task& t,int k,int arm,int repeats){
         int i=unsigned(key[j])&7;
         out.rule[j]=2*i+(sign[i]>0);
     }
+#ifdef R519
+    Nibbles table(out.rule);
+#endif
     const Byte* v=t.groups[k].data();
     for(int j=0;j<repeats;j++){
         int best=-1;
         for(int l=0;l<sizes[k];l++){
             int candidate=*v++,score=0;
+#ifdef R519
+            score=table.score(candidate);
+#else
             for(int b:out.rule)
                 score=score*2+(((candidate>>(b>>1))&1)==(b&1));
+#endif
             if(score>best){best=score;out.winners[j]=candidate;}
         }
     }
@@ -73,7 +83,7 @@ Output run(const Task& t,int k,int arm,int repeats){
 int main(int argc,char** argv){
     assert(argc==6);
     int arm=stoi(argv[1]),seed=stoi(argv[3]),repeats=stoi(argv[4]);
-    assert(repeats==1 || repeats==8);
+    assert(repeats==1 || repeats==2 || repeats==4 || repeats==8);
     for(int i=0;i<8;i++) logs[i]=log2(sizes[i]);
     ifstream f(argv[2],ios::binary|ios::ate);
     if(arm==3){
@@ -114,6 +124,14 @@ int main(int argc,char** argv){
     assert(input.get()==EOF);
     for(auto& t:tasks) for(int k=0;k<8;k++){
         auto result=run(t,k,arm,repeats);
+#ifdef R519
+        Nibbles check(result.rule);
+        for(int v=0;v<256;v++){
+            int score=0;
+            for(int b:result.rule) score=score*2+(((v>>(b>>1))&1)==(b&1));
+            assert(score==check.score(v));
+        }
+#endif
         cout.write(reinterpret_cast<char*>(&result),sizeof(result));
     }
     cout.flush();
