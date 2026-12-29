@@ -37,7 +37,7 @@ def records(cache):
     return rows
 
 
-def split(rows):
+def split(rows,subject_only=False):
     from scipy.cluster.hierarchy import DisjointSet
     subjects = list(dict.fromkeys(r['subject'] for r in rows))
     ds = DisjointSet(subjects)
@@ -54,7 +54,7 @@ def split(rows):
         return list(result.values())
     grouped = groups(True)
     largest = max(map(len,grouped))
-    fallback = largest>len(rows)*.2
+    fallback = subject_only or largest>len(rows)*.2
     if fallback:
         grouped = groups(False)
     rng = random.Random(63700)
@@ -72,8 +72,8 @@ def split(rows):
     return clean[:1600],test[:900],dict(total=len(rows),largest=largest,fallback=fallback,purged=len(train)-len(clean))
 
 
-def collect(cache,model,root):
-    train,test,meta = split(records(cache))
+def collect(cache,model,root,subject_only=False):
+    train,test,meta = split(records(cache),subject_only)
     print(len(train),len(test),len({r['group'] for r in test}),meta,flush=True)
     assert len(test)>=400 and len({r['group'] for r in test})>=30
     root.mkdir()
@@ -95,4 +95,4 @@ def collect(cache,model,root):
 
 
 if __name__=='__main__':
-    collect(*map(Path,sys.argv[1:]))
+    collect(*map(Path,sys.argv[1:4]),subject_only=sys.argv[4:]==["--subject-only"])
