@@ -12,24 +12,29 @@
 using namespace std;
 using X=array<int,8>;
 struct Entry { uint32_t id; uint16_t rank[8]; };
-struct Model { double a[9][32],w[32],b[32],c; };
-static_assert(sizeof(Model)==353*8 && sizeof(Entry)==20);
+#ifdef R516
+using Real=float;
+#else
+using Real=double;
+#endif
+struct Model { Real a[9][32],w[32],b[32],c; };
+static_assert(sizeof(Model)==353*sizeof(Real) && sizeof(Entry)==20);
 struct Graph { X edges{}; };
 Model m;
 vector<Entry> table;
 constexpr int sizes[]={2,6,16,64,4,12,32,128};
-double logs[8];
+Real logs[8];
 int pop(int x){return __builtin_popcount(unsigned(x));}
 #ifdef R514
 #include "levels_r514.hpp"
 #endif
 double predict(const X& x,int k){
-    double y=m.c;
+    Real y=m.c;
     for(int j=0;j<32;j++){
-        double h=0;
+        Real h=0;
         for(int i=0;i<8;i++) h+=m.a[i][j]*x[i];
         h+=m.a[8][j]*logs[k];
-        y+=max(0.,h+m.b[j])*m.w[j];
+        y+=max(Real(0),h+m.b[j])*m.w[j];
     }
     return floor(y*1e10+.5);
 }
@@ -71,6 +76,7 @@ int choose(const Graph& g,int k,int arm){
     assert(n==14);
     return idx;
 }
+#ifndef R517
 int main(int argc,char** argv){
     assert(argc==4);
     int arm=stoi(argv[1]),seed=stoi(argv[3]);
@@ -135,3 +141,4 @@ int main(int argc,char** argv){
     assert(peak>0);
     cout<<ns<<" "<<peak<<" "<<check<<"\n";
 }
+#endif
