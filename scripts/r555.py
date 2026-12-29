@@ -34,8 +34,11 @@ def insert(pred,succ,a,b):
             pred[i] |= left
 
 
-def probe(pred,succ,pref,mode):
-    order = sorted(range(24),key=lambda i:(pred[i].bit_count(),-succ[i].bit_count(),i))
+def probe(pred,succ,pref,mode,table=None):
+    if table is not None:
+        order = sorted(range(24),key=lambda i:table[pred[i].bit_count()][succ[i].bit_count()])
+    else:
+        order = sorted(range(24),key=lambda i:(pred[i].bit_count(),-succ[i].bit_count(),i))
     live = (1<<64)-1
     for i in order:
         live = live&pref[i] or live
@@ -66,12 +69,12 @@ def probe(pred,succ,pref,mode):
     return good,bad
 
 
-def solve(rows,d,g,oracle,mode):
+def solve(rows,d,g,oracle,mode,table=None):
     if mode=='cached_skip':
         return cached(rows,d,g,oracle,mode)
     pred,succ,pref = initialize(rows,d,g)
     while True:
-        action = probe(pred,succ,pref,mode)
+        action = probe(pred,succ,pref,mode,table)
         if isinstance(action,int):
             return action
         i,j = action
@@ -79,7 +82,7 @@ def solve(rows,d,g,oracle,mode):
         insert(pred,succ,a,b)
 
 
-def trial(seed,j,arms=names,policy=solve):
+def trial(seed,j,arms=names,policy=solve,summarize=report):
     rows,d,g,_,ranks = draw(seed,j,1)
     truth = int((((g[:,None]>>np.arange(24))&1)*d@(1<<(23-ranks[0]))).argmax())
     rows,d,g,rank = rows.tolist(),d.tolist(),g.tolist(),ranks[0].tolist()
@@ -112,7 +115,7 @@ def report(rows,arms=names):
     return dict(status=status,interval=[delta.mean()-rad,delta.mean(),delta.mean()+rad],arms=result)
 
 
-def main(root,run=555,arms=names,policy=solve):
+def main(root,run=555,arms=names,policy=solve,summarize=report):
     root.mkdir()
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
     meta = dict(revision=subprocess.getoutput('git rev-parse HEAD'),python=sys.version,numpy=np.__version__,
@@ -125,7 +128,7 @@ def main(root,run=555,arms=names,policy=solve):
             for j in range(256):
                 rows.append(trial(seed,j,arms,policy))
                 print(json.dumps(rows[-1],separators=(',',':')),file=f)
-    out = report(rows,arms)
+    out = summarize(rows,arms)
     (root/'report.json').write_text(json.dumps(out,indent=2)+'\n')
     print(out)
 
