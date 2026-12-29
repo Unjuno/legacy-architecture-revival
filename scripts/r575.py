@@ -17,14 +17,14 @@ def signature(g,c):
     return tuple(sorted(tuple(sorted(x>>(2*i)&3 for x in g)) for i in range(c)))
 
 
-def datasets(number=575,widths=(4,6,8)):
+def datasets(number=575,widths=(4,6,8),streams=4):
     for c in widths:
         seen = {}
         if c==4:
             for n in range(567,575):
                 for _,_,g in groups(n):
                     seen.setdefault(signature(g,c),set()).add(tuple(sorted(g)))
-        for seed in range(number*100+1,number*100+5):
+        for seed in range(number*100+1,number*100+1+streams):
             rng = random.Random(f'{seed}:{c}')
             data = []
             for j in range(16):
