@@ -1,3 +1,5 @@
+**[R583](results/r583/README.md)–[R584](results/r584/README.md) · Reuse and marker propagation** — A learned switch failed to beat fixed packed duel. On dense synthetic FAUSTUS graphs, lazy successor caching cut time for 32 batches from 7.02 to 4.05 ms while preserving paths and proposals. No semantic quality claim.
+
 **[R581–582](results/r581/README.md) · Reuse horizon** — Packed duel passed the 5% time gate at 128 and 180 uses, with 90 uncertain under simultaneous intervals. A learned selector failed to beat fixed packed duel at 90 even with free training.
 
 **[R578–580](results/r578/README.md) · Compact decision prefixes** — Packing pending duel states halved retained tree bytes. At 90 uses on fresh synthetic groups, packed duel took 2.084 ms vs 2.412 ms for closure-only scan and saved 2.88 questions per decision, at a mean 72 KB of tree storage.
