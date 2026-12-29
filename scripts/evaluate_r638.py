@@ -21,14 +21,14 @@ def data(cache):
     return train,test,vocab,targets(train),targets(test)
 
 
-def sparse(train,test):
+def sparse(train,test,return_vectorizer=False):
     start = now()
     vec = FeatureUnion([('word',TfidfVectorizer(ngram_range=(1,2))),
                         ('char',TfidfVectorizer(analyzer='char',ngram_range=(3,5)))])
     x = vec.fit_transform([r['text'] for r in train])
     mid = now()
     z = vec.transform([r['text'] for r in test])
-    return x,z,[mid-start,now()-mid]
+    return x,z,vec if return_vectorizer else [mid-start,now()-mid]
 
 
 def save(root,name,prob,**meta):
