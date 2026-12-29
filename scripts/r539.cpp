@@ -22,7 +22,9 @@ __attribute__((noinline)) void acquire(Task& t){
         if((row.answers&mask)==key) *end++=row;
     t.view={scratch.data(),end};
 #endif
+#ifndef R548
     assert(t.view.first<t.view.second);
+#endif
 }
 
 int main(int argc,char** argv){

@@ -111,6 +111,9 @@ struct Votes {
 };
 
 __attribute__((noinline)) Output serve(const Task& t,const Byte* p){
+#ifdef R548
+    if(t.view.first==t.view.second) return {255,0};
+#endif
     Votes votes;
 #ifdef SHARED
     Prefix prefix(p,t.state.front().rule);
