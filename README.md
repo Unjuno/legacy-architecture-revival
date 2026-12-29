@@ -1,3 +1,5 @@
+**[R567–568](results/r567/README.md) · Four chains** — Partial reuse helped online but fresh construction was cheapest at 10,000 builds. Learned ordering improved on fixed eight-pair lists, yet averaged 23.93 internal nodes versus 9.77 for exhaustive entropy and took longer.
+
 **[R564–566](results/r564/README.md) · Reuse under chain renaming** — Canonicalization added 77 hits in 512 tasks. With caching matched, greedy templates cost 265 μs vs 427 μs for exact templates per build and 90 decisions at 10,000 builds. A modeled 1 ms reply delay gave exact templates only 1.46% savings.
 
 **[R562–563](results/r562/README.md) · Reusable question trees** — Tied split features raised the relaxed optimum on only 2 of 512 new tasks. Exact templates saved 0.010 questions, below target. Caching ordinary entropy trees cut mean build time from 1.036 to 0.801 ms on this synthetic mix.
