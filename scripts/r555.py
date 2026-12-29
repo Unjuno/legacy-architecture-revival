@@ -82,7 +82,7 @@ def solve(rows,d,g,oracle,mode,table=None):
         insert(pred,succ,a,b)
 
 
-def trial(seed,j,arms=names,policy=solve,summarize=report):
+def trial(seed,j,arms=names,policy=solve):
     rows,d,g,_,ranks = draw(seed,j,1)
     truth = int((((g[:,None]>>np.arange(24))&1)*d@(1<<(23-ranks[0]))).argmax())
     rows,d,g,rank = rows.tolist(),d.tolist(),g.tolist(),ranks[0].tolist()
