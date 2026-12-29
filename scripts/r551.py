@@ -14,7 +14,7 @@ from r550 import select
 methods = ['first7','moment7','all28','all256','skip']
 
 
-def draw(seed,trial):
+def draw(seed,trial,count=512):
     rng = random.Random(f'{seed}/{trial}')
     rows = np.array(rng.sample(range(24),24)).reshape(8,3)
     d = np.array(rng.choices([-1,1],k=24))
