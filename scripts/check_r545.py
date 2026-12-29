@@ -21,6 +21,14 @@ for seed in [54521,54522,54523]:
             hidden += np.float32((key>>(9-3*i)&7)/7)*w[16*i:16*i+16]
         assert table[key]==sum(np.maximum(hidden,0)*w[64:80],start=w[96])
     tables[str(seed)] = table
+if len(sys.argv)>2:
+    folder = Path(sys.argv[2])
+    keys = json.loads((folder/'keys.json').read_text())
+    for name in tables:
+        scores = np.full(4096,-1)
+        for (n,s,a,b),rank in zip(keys,(folder/f'{name}.tie').read_bytes(),strict=True):
+            scores[n*512+s*64+a*8+b] = 16*(a+b)+rank
+        tables[name] = scores
 tables['classical'] = np.array([(k&7)+(k>>3&7) for k in range(4096)])
 outputs = {a:(root/f'{a}.bin').read_bytes() for a in tables}
 gold = (root/'gold.bin').read_bytes()
@@ -84,6 +92,7 @@ for split in [0,1]:
                 if split:
                     assert gold[pos]==truth
                     for name,table in tables.items():
+                        assert min(table[keys])>=0 if len(sys.argv)>2 else True
                         q = int(table[keys].argmax()) if len(set(win[1:]))>1 else 0
                         assert outputs[name][2*pos:2*pos+2]==bytes([q,pred[q]])
                     for fit in tables:
