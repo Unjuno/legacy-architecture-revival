@@ -1,3 +1,5 @@
+**[R668–670](results/r668/README.md) · Limits of predicate summaries** — A learned switch repaired two sets and broke three. A separate construction shows that exact low-order marginals plus the size histogram can leave the optimal set ambiguous. Proof and enumeration through order ten included.
+
 **[R665–667](results/r665/README.md) · Ranking and count errors overlap** — Only 54 of 132 ranking misses can be repaired at fixed count. Whole-set retrieval and learned graph features fell short of the 322/535 lexical baseline on reused development data.
 
 **[R660–664](results/r660/README.md) · Limits of linear transfer** — On 535 WebNLG development texts, direct lexical ridge recovered 322 sets versus 328 with MiniLM fusion. Matched projection cancels algebraically. Changing its penalty recovered 316. Direct serving was 143× faster than fusion here. The one-point quality gate remains uncertain.
