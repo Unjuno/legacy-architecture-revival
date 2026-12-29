@@ -103,3 +103,78 @@ def bind_by_link(graph,eager=False):
     search.invalidate = invalidate
     search.storage = storage
     return search
+
+
+def bind_replacements(graph,patch=True):
+    """Own fixed-slot changes through search.replace(source, position, edge).
+
+    Do not mutate graph externally during this binding's lifetime. Rebind
+    after any change to the number or ordering of source adjacency slots.
+    """
+    from bisect import bisect_left
+    import sys
+    reverse = defaultdict(list)
+    for (s,edge),t in TRANSITIONS.items():
+        reverse[edge].append((s,t))
+    cache = {}
+
+    def successors(u,s):
+        if not patch:
+            key = (u,s)
+            if key not in cache:
+                cache[key] = [(v,t) for a,b,v in graph.get(u,())
+                              if (t:=TRANSITIONS.get((s,(a,b)))) is not None]
+            return cache[key]
+        rows = cache.get(u)
+        if rows is None:
+            rows = [([],[]) for _ in range(9)]
+            for i,(a,b,v) in enumerate(graph.get(u,())):
+                for state,t in reverse.get((a,b),()):
+                    slots,edges = rows[state]
+                    slots.append(i)
+                    edges.append((v,t))
+            cache[u] = rows
+        return rows[s][1]
+
+    def replace(u,i,edge):
+        if type(i) is not int or i<0 or u not in graph:
+            raise IndexError('invalid source or edge slot')
+        links = graph[u]
+        a,b,_ = links[i]
+        label,inverse,v = edge
+        old = reverse.get((a,b),())
+        new = reverse.get((label,inverse),())
+        links[i] = edge
+        if not patch:
+            for s,_ in old:
+                cache.pop((u,s),None)
+            for s,_ in new:
+                cache.pop((u,s),None)
+            return
+        rows = cache.get(u)
+        if rows is None:
+            return
+        for s,_ in old:
+            slots,edges = rows[s]
+            pos = bisect_left(slots,i)
+            assert slots[pos]==i
+            slots.pop(pos)
+            edges.pop(pos)
+        for s,t in new:
+            slots,edges = rows[s]
+            pos = bisect_left(slots,i)
+            slots.insert(pos,i)
+            edges.insert(pos,(v,t))
+
+    def storage():
+        size = sys.getsizeof
+        total = size(reverse)+sum(size(v)+sum(map(size,v)) for v in reverse.values())+size(cache)
+        if not patch:
+            return total+sum(size(k)+size(v)+sum(map(size,v)) for k,v in cache.items())
+        return total+sum(size(rows)+sum(size(pair)+size(pair[0])+size(pair[1])
+                         +sum(map(size,pair[1])) for pair in rows) for rows in cache.values())
+
+    search = _traversal(successors)
+    search.replace = replace
+    search.storage = storage
+    return search

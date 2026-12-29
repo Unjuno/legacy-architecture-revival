@@ -42,16 +42,21 @@ def collect(inputs,m,measure=False,factory=policy):
     start = now()
     graph = prepare(edges)
     search = factory(graph,m)
+    replace = getattr(search,'replace',None)
     init = now()-start
     update = 0
     outputs,sizes = [],[]
     for origins,edits in zip(batches,changes,strict=True):
         if edits:
             begin = now()
-            for u,i,value in edits:
-                graph[u][i] = value
-            if m!='stock':
-                search.invalidate(None if m=='clear' else {u for u,_,_ in edits})
+            if replace is not None:
+                for u,i,value in edits:
+                    replace(u,i,value)
+            else:
+                for u,i,value in edits:
+                    graph[u][i] = value
+                if m!='stock':
+                    search.invalidate(None if m=='clear' else {u for u,_,_ in edits})
             update += now()-begin
         accepted = search(origins)
         outputs.append((list(accepted.items()),propose_collisions(accepted)))
@@ -60,7 +65,7 @@ def collect(inputs,m,measure=False,factory=policy):
     return outputs,[now()-start,init,update],sizes
 
 
-def describe(rows,methods,controls,target):
+def describe(rows,methods,controls,target,primary=1):
     result = {}
     for edits in sorted({r['edits'] for r in rows}):
         subset = [r for r in rows if r['edits']==edits]
@@ -80,12 +85,12 @@ def describe(rows,methods,controls,target):
             rad = t.ppf(.9875,7)*d.std(ddof=1)/np.sqrt(8)
             margins[m] = [d.mean()-rad,d.mean(),d.mean()+rad]
         result[str(edits)] = dict(stats=stats,margins=margins)
-    ranges = result['1']['margins'].values()
+    ranges = result[str(primary)]['margins'].values()
     result['status'] = 'PASS' if all(v[0]>=0 for v in ranges) else 'FAIL' if any(v[2]<0 for v in ranges) else 'UNCERTAIN'
     return result
 
 
-def run(root,number=585,methods=arms,controls=('stock','clear'),target='local',factory=policy):
+def run(root,number=585,methods=arms,controls=('stock','clear'),target='local',factory=policy,primary=1):
     root.mkdir()
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
     meta = dict(revision=subprocess.getoutput('git rev-parse HEAD'),python=sys.version,numpy=np.__version__,
@@ -115,7 +120,7 @@ def run(root,number=585,methods=arms,controls=('stock','clear'),target='local',f
                                counts=[[sum(len(v) for _,v in a),len(p)] for a,p in reference])
                     print(json.dumps(row,separators=(',',':')),file=f)
                     rows.append(row)
-    result = describe(rows,methods,controls,target)
+    result = describe(rows,methods,controls,target,primary)
     (root/'report.json').write_text(json.dumps(result,indent=2)+'\n')
     print(result['status'])
 
