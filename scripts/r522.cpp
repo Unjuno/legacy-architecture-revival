@@ -20,6 +20,9 @@ template<class T> struct Task {
     T x[2][8][64];
     Byte truth[2][8];
 };
+#ifdef R523
+#include "mask_r523.hpp"
+#endif
 template<class T> struct Blocks {
     T table[2*sizeof(T)][16];
     explicit Blocks(const Task<T>& t){
@@ -50,6 +53,11 @@ template<class T> inline bool better(T x,T y,const Task<T>& task){
 template<int mode,class T>
 __attribute__((noinline)) array<Byte,8> run(const Task<T>& task,int stress,int uses){
     array<Byte,8> result{};
+#ifdef R523
+    if constexpr(mode==4){
+        for(int j=0;j<uses;j++) result[j]=filter(task,task.x[stress][j]);
+    }else
+#endif
     if constexpr(mode==3){
         Nibbles t(task.rule);
         VectorScores vec(t);
@@ -92,6 +100,9 @@ template<class T> void bench(istream& f,mt19937& rng,int seed){
     using Fn=array<Byte,8>(*)(const Task<T>&,int,int);
     vector<Fn> methods={run<0,T>,run<1,T>,run<2,T>};
     if constexpr(sizeof(T)==1) methods.push_back(run<3,T>);
+#ifdef R523
+    methods.push_back(run<4,T>);
+#endif
     vector<array<int,3>> jobs;
     for(int m=0;m<int(methods.size());m++) for(int s:{0,1}) for(int u:{1,8})
         jobs.push_back({m,s,u});

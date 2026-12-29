@@ -57,7 +57,7 @@ def report(rows):
     return dict(status=status,cells=cells)
 
 
-def run(root,exe,first=52201):
+def run(root,exe,first=52201,analyze=report):
     root.mkdir()
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
     meta = dict(revision=subprocess.getoutput('git rev-parse HEAD'),python=sys.version,
@@ -84,7 +84,7 @@ def run(root,exe,first=52201):
             assert len(row)==len(jobs)
             rows.append(row)
             print(json.dumps(dict(seed=seed,peak_kib=int(proc.stderr),jobs=jobs)),file=f,flush=True)
-    result = report(rows)
+    result = analyze(rows)
     (root/'report.json').write_text(json.dumps(result,indent=2)+'\n')
     print(result['status'])
 
