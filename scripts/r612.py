@@ -27,7 +27,7 @@ def cuts(graph,seed):
     return [[],records[:512],records[512:],[]]
 
 
-def intervention(schedule,repair):
+def intervention(schedule,repair,remove_batch=None):
     def apply(j,engine,graph):
         start = now()
         restores = schedule[j-1] if j else []
@@ -39,8 +39,11 @@ def intervention(schedule,repair):
         if repair:
             for u,parents,i in restores:
                 engine.children[parents[i]].append(u)
-            for u,parents,i in schedule[j]:
-                engine.children[parents[i]].remove(u)
+            if remove_batch is None:
+                for u,parents,i in schedule[j]:
+                    engine.children[parents[i]].remove(u)
+            else:
+                remove_batch(engine.children,schedule[j])
         return [changed-start,now()-changed]
     return apply
 
