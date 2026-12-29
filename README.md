@@ -1,3 +1,5 @@
+**[R516](results/r516/README.md)–[R518](results/r518/README.md) · Full acquisition cost** — Binary32 preserves every question in 1412 bytes. Integer levels achieve 1.32× through one group and 1.15× through eight. Even a recorded question gives only 1.48× at eight uses. No system speed gate passed.
+
 **[R513](results/r513/README.md)–[R515](results/r515/README.md) · Shared integer levels** — Exact question choices fit in 2595–2730 bytes including the coefficient table versus 2824 bytes for the float64 MLP. Selector speed ratio 2.07× (1.91–2.43). Median peak RAM exceeded the MLP by 4 KiB. Resource gate failed.
 
 **[R511](results/r511/README.md) and [R512](results/r512/README.md) · Exact pruning** — Only 693 of 2692 feature keys are reachable. Keeping only possible winners preserves decisions in 7244–7532 bytes, still above the 2824-byte MLP.

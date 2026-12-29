@@ -21,7 +21,7 @@ for seed in range(50901,50904):
     path = root/f'{seed}.bin'
     w.tofile(path)
     raw = subprocess.check_output([sys.argv[2],'0',path,'0'],input=text,text=True)
-    (root/f'{seed}.txt').write_text(raw)
+    (root/f'{seed}.txt').write_text('\n'.join(line.rstrip() for line in raw.splitlines())+'\n')
     scores = np.fromstring(raw,sep=' ',dtype=np.int64).reshape(693,8)
     a = w[:288].reshape(9,32)
     for k,size in enumerate(sizes):
