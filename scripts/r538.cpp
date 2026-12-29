@@ -17,7 +17,12 @@ using Rule=array<Byte,8>;
 struct Record {Rule rule; uint16_t answers;};
 static_assert(sizeof(Record)==10);
 struct Task {
+#ifdef R539
+    pair<const Record*,const Record*> view;
+    uint16_t graph;
+#else
     vector<Record> state;
+#endif
     uint16_t oracle;
     Byte groups[8][64];
     bool ask(int q) const {return (oracle>>q)&1;}
@@ -90,7 +95,12 @@ __attribute__((noinline)) Output serve(const Task& t,const Byte* p){
 #ifdef SHARED
     Prefix prefix(p,t.state.front().rule);
 #endif
+#ifdef R539
+    for(auto ptr=t.view.first;ptr!=t.view.second;++ptr){
+        const Record& r=*ptr;
+#else
     for(const auto& r:t.state){
+#endif
 #ifdef SHARED
         int idx=prefix.index(r.rule);
 #else
@@ -101,6 +111,7 @@ __attribute__((noinline)) Output serve(const Task& t,const Byte* p){
     return votes.decide(t,p);
 }
 
+#ifndef R539
 int main(int argc,char** argv){
     assert(argc==3);
     ifstream in(argv[1],ios::binary);
@@ -148,3 +159,4 @@ int main(int argc,char** argv){
     assert(peak>0);
     cerr<<ns<<" "<<peak<<" "<<sum<<"\n";
 }
+#endif
