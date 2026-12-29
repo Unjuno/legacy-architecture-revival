@@ -8,6 +8,7 @@
 #include <random>
 #include <vector>
 using namespace std;
+bool stable=false;
 using Row=array<int,8>;
 struct Graph { Row out{},in{}; };
 struct Task {
@@ -73,6 +74,7 @@ int choose(const Task& t,int arm){
                 for(int m=0;m<8;m++) z+=x[m]*net.a[m][l];
                 v+=max(0.,z+net.b[l])*net.w[l];
             }
+            if(stable) v=floor(v*1e10+0.5);
         }
         if(v<best){best=v;idx=k;}
     }
@@ -98,7 +100,8 @@ int serve(const Task& t,int idx){
     }
     return wins;
 }
-int main(){
+int main(int argc,char**){
+    stable=argc==2;
     for(auto& m:models){
         for(auto& r:m.a) for(double& v:r) cin>>v;
         for(double& v:m.b) cin>>v;
@@ -121,6 +124,7 @@ int main(){
         assert(cin);
         for(int a=0;a<5;a++){
             int k=choose(t,a);
+            if(k!=t.picks[a] || serve(t,k)!=t.wins[a]) cerr<<(&t-tasks.data())<<" "<<a<<" "<<k<<" "<<t.picks[a]<<" "<<serve(t,k)<<" "<<t.wins[a]<<endl;
             assert(k==t.picks[a] && serve(t,k)==t.wins[a]);
         }
     }
