@@ -1,3 +1,5 @@
+**[R495](results/r495/README.md) · Four free comparisons suffice** — A randomized continuation achieves 62.131% correct adoption under independent errors and at least 61.490% across paired assignments, with installed error below 1% in both models. Synthetic uniform order recovery only.
+
 **[R493](results/r493/README.md) and [R494](results/r494/README.md) · Four free comparisons** — The certified upper bound falls from 67.506% to 62.399%. Feasibility at 60% remains open.
 
 **[R491](results/r491/README.md) and [R492](results/r492/README.md) · Three free comparisons** — With the first seven R481 probes fixed, independent correct adoption cannot exceed 59.278% under the joint 1% installed-error requirement.
