@@ -12,8 +12,8 @@ import numpy as np
 from r621 import ROOT,teacher
 
 
-def records(cache):
-    m = json.loads((ROOT/'research/R637_sources.json').read_text())
+def records(cache,manifest='R637_sources.json'):
+    m = json.loads((ROOT/'research'/manifest).read_text())
     cache.mkdir(exist_ok=True)
     rows = []
     for path,sha in m['files'].items():
