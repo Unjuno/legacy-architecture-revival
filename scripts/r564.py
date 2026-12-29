@@ -65,7 +65,7 @@ def groups(run=564):
             yield seed,j,g
 
 
-def report(rows,meta,methods):
+def report(rows,meta,methods,delay=0):
     assert len(rows)==512
     stats = {}
     total = {}
@@ -75,7 +75,7 @@ def report(rows,meta,methods):
         for k in ('build_ns','run90_ns'):
             a = [j[k] for j in jobs]
             stats[m][k] = [min(a),float(np.median(a)),max(a),np.mean(a)]
-        total[m] = np.array([j['build_ns']+j['run90_ns'] for j in jobs])+meta.get(m,{}).get('ns',0)/10000
+        total[m] = np.array([j['build_ns']+j['run90_ns']+delay*j['calls'] for j in jobs])+meta.get(m,{}).get('ns',0)/10000
         stats[m]['total_ns'] = total[m].mean()
     a,b = methods[:2]
     delta = .95*total[a]-total[b]
@@ -105,6 +105,9 @@ def run(out,number=564,prepare=None):
         meta['entropy'] = dict(ns=elapsed)
         meta['table_ns'] = elapsed
         encoders = dict(entropy=packed,canonical=packed,scalar=labels)
+    if number==566:
+        methods = ['greedy','canonical','entropy']
+        encoders['greedy'] = packed
     for m in methods:
         if m=='entropy':
             continue
@@ -114,9 +117,9 @@ def run(out,number=564,prepare=None):
         for g in training:
             key,_,_ = encode(encoders[m](g),transforms)
             if key not in lib:
-                lib[key] = exact(key)
+                lib[key] = generate(key) if m=='greedy' else exact(key)
         elapsed = now()-start
-        if m=='canonical' and prepare:
+        if m in ('canonical','greedy') and prepare:
             elapsed += meta['table_ns']
         blob = json.dumps({k.hex():v for k,v in lib.items()},separators=(',',':')).encode()
         meta[m] = dict(ns=elapsed,size=len(lib),bytes=len(blob))
@@ -137,6 +140,8 @@ def run(out,number=564,prepare=None):
             rows.append(dict(seed=seed,j=j,group=g,jobs=jobs))
             print(json.dumps(rows[-1]),file=f)
     result = report(rows,meta,methods)
+    if number==566:
+        result = dict(local=result,primary=report(rows,meta,methods,1000000))
     (out/'report.json').write_text(json.dumps(result,indent=2)+'\n')
     print(result)
 
