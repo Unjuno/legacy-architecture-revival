@@ -37,7 +37,7 @@ def resource(archive):
         return lemmas,graph,[parsed-start,now()-parsed]
 
 
-def routes(lemmas,graph):
+def routes(lemmas,graph,compile_flags=True):
     targets = [lemmas[w][0] for w in terms]
     flags = {v:16>>i for i,v in enumerate(targets)}
     assert len(flags)==5
@@ -75,6 +75,8 @@ def routes(lemmas,graph):
             tree = tree[1+probe(word,tree[0])]
         return tree
 
+    if not compile_flags:
+        return dict(shared=shared,five=five),predict,0
     start = now()
     cache = {}
     def propagate(u):
