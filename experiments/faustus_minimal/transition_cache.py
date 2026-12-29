@@ -41,10 +41,10 @@ def bind(graph,mode):
     return search
 
 
-def _traversal(successors):
+def _traversal(successors,queue_type=deque):
     def search(origins):
         accepted = defaultdict(list)
-        queue = deque((m,u,START,(u,)) for m,u in origins.items())
+        queue = queue_type((m,u,START,(u,)) for m,u in origins.items())
         seen = set()
         while queue:
             m,u,s,path = queue.popleft()
@@ -105,7 +105,7 @@ def bind_by_link(graph,eager=False):
     return search
 
 
-def bind_replacements(graph,patch=True):
+def bind_replacements(graph,patch=True,*,reservation="late",queue_type=deque):
     """Own fixed-slot changes through search.replace(source, position, edge).
 
     Do not mutate graph externally during this binding's lifetime. Rebind
@@ -174,7 +174,12 @@ def bind_replacements(graph,patch=True):
         return total+sum(size(rows)+sum(size(pair)+size(pair[0])+size(pair[1])
                          +sum(map(size,pair[1])) for pair in rows) for rows in cache.values())
 
-    search = _traversal(successors)
+    if reservation=='late':
+        search = _traversal(successors,queue_type)
+    elif reservation in ('early','split'):
+        search = _reserve(successors,reservation=='split',queue_type)
+    else:
+        raise ValueError(reservation)
     search.replace = replace
     search.storage = storage
     return search
@@ -235,4 +240,28 @@ def bind_rank_masks(graph):
     search = _traversal(successors)
     search.replace = replace
     search.storage = storage
+    return search
+
+
+def _reserve(successors,split,queue_type):
+    """Only the first FIFO discovery can supply the retained path."""
+    def search(origins):
+        accepted = defaultdict(list)
+        queue = queue_type((m,u,START,(u,)) for m,u in origins.items())
+        if split:
+            markers = {m:{(u,START)} for m,u in origins.items()}
+        else:
+            seen = {(m,u,START) for m,u in origins.items()}
+        while queue:
+            m,u,s,path = queue.popleft()
+            for shape in ACCEPT.get(s,()):
+                accepted[u].append((m,shape,path))
+            if split:
+                seen = markers[m]
+            for v,t in successors(u,s):
+                key = (v,t) if split else (m,v,t)
+                if key not in seen:
+                    seen.add(key)
+                    queue.append((m,v,t,path+(v,)))
+        return accepted
     return search
