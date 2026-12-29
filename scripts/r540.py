@@ -10,14 +10,36 @@ import sys
 import tempfile
 import time
 from scipy.stats import t
-from fixture_r538 import compile_graph
+from fixture_r538 import compile_graph,build
+import numpy as np
 
-arms = ['full','mid4','mid8','mid16','random8']
+def match(bucket,second):
+    n = len(bucket)
+    if n<=8:
+        return bucket
+    masks = np.array([int.from_bytes(r[8:],'little') for r in bucket])
+    x = 2*((masks[:,None]>>np.arange(14))&1)-1
+    if second:
+        a,b = np.triu_indices(14,1)
+        x = np.column_stack([x,x[:,a]*x[:,b]])
+    # All feature norms are identical. Maximize dot product with residual.
+    target = x.sum(axis=0)
+    residual = target.copy()
+    selected = []
+    for _ in range(8):
+        scores = x@residual
+        scores[selected] = np.iinfo(scores.dtype).min
+        j = int(scores.argmax())
+        selected.append(j)
+        residual += target-n*x[j]
+    return [bucket[i] for i in sorted(selected)]
 
 
 def thin(bucket,arm,rng):
     if arm=='full':
         return bucket
+    if arm in ('mean8','pair8'):
+        return match(bucket,arm=='pair8')
     k = 8 if arm=='random8' else int(arm[3:])
     n = len(bucket)
     if n<=k:
@@ -43,9 +65,9 @@ def pack(graphs,trees,arm):
     return blob
 
 
-def requests(graphs):
+def requests(graphs,run):
     buf = bytearray()
-    for seed in range(53801,53805):
+    for seed in range(100*run+1,100*run+5):
         rng = random.Random(seed)
         for _ in range(1024):
             i = rng.randrange(512)
@@ -55,7 +77,7 @@ def requests(graphs):
     return buf
 
 
-def summarize(raw,outputs,rows):
+def summarize(raw,outputs,rows,primary):
     gold = raw[2::3]
     correct = {a:[int(x==y) for x,y in zip(out[1::2],gold,strict=True)] for a,out in outputs.items()}
     def stats(values):
@@ -75,14 +97,18 @@ def summarize(raw,outputs,rows):
                          peak=stats(r[a][1] for r in rows),
                          packing=stats(r[a][3] for r in rows),
                          bytes=rows[0][a][4]+5120)
-    p = result['mid8']
+    p = result[primary]
     gap,v = p['gap'],p['speed']
     status = ('PASS' if gap[0]>=-.01 and v[1]>=2 else
               'FAIL' if gap[2]<-.01 or v[3]<2 else 'UNCERTAIN')
     return dict(status=status,arms=result)
 
 
-def main(root,exe):
+def main(root,exe,run=540):
+    assert run in (540,541)
+    arms = ['full','mid8','random8']+(['mean8','pair8'] if run==541 else ['mid4','mid16'])
+    primary = 'pair8' if run==541 else 'mid8'
+    fixture = 541 if run==541 else 538
     root.mkdir()
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
     meta = dict(revision=subprocess.getoutput('git rev-parse HEAD'),python=sys.version,
@@ -95,8 +121,11 @@ def main(root,exe):
     graphs = [compile_graph(t) for t in tasks]
     meta['compile_ns'] = time.perf_counter_ns()-start
     meta['thin_ns'] = {}
-    inputs = requests(graphs)
-    raw = Path('results/r538/expected.bin').read_bytes()
+    inputs = requests(graphs,fixture)
+    if run==541:
+        with tempfile.TemporaryDirectory() as tmp:
+            build(root,Path(tmp)/'source',fixture)
+    raw = ((root if run==541 else Path('results/r538'))/'expected.bin').read_bytes()
     rows,outputs = [],{}
     with tempfile.TemporaryDirectory() as tmp,(root/'blocks.jsonl').open('x') as f:
         for arm in arms:
@@ -105,7 +134,7 @@ def main(root,exe):
             meta['thin_ns'][arm] = time.perf_counter_ns()-start
             (Path(tmp)/arm).write_bytes(blob+inputs)
         (root/'meta.json').write_text(json.dumps(meta,indent=2)+'\n')
-        for seed in range(54011,54032):
+        for seed in range(100*run+11,100*run+32):
             jobs = {}
             for a in random.Random(seed).sample(arms,len(arms)):
                 proc = subprocess.run([exe,Path(tmp)/a,str(seed),'8'],capture_output=True,check=True)
@@ -117,11 +146,11 @@ def main(root,exe):
                 assert jobs[a][2]==4*(256*sum(proc.stdout[::2])+sum(proc.stdout[1::2]))
             rows.append(jobs)
             print(json.dumps(dict(seed=seed,jobs=jobs)),file=f,flush=True)
-    assert outputs['full']==Path('results/r538/direct.bin').read_bytes()
-    report = summarize(raw,outputs,rows)
+    assert outputs['full']==bytes(x for j,x in enumerate(raw) if j%3!=2)
+    report = summarize(raw,outputs,rows,primary)
     (root/'report.json').write_text(json.dumps(report,indent=2)+'\n')
     print(report['status'])
 
 
 if __name__=='__main__':
-    main(*map(Path,sys.argv[1:]))
+    main(Path(sys.argv[1]),Path(sys.argv[2]),*map(int,sys.argv[3:]))

@@ -51,14 +51,14 @@ def reference(t,groups,qs,reply,selected,true_order):
         yield bytes([q,groups[j][rows[q][j].argmax()],groups[j][gold[j]]])
 
 
-def build(root,path):
+def build(root,path,run=538):
     tasks = [json.loads(s)['task'] for s in Path('results/r509/runs.jsonl').read_text().splitlines()]
     trees = list(map(json.loads,Path('results/r537/trees.jsonl').read_text().splitlines()))
     start = time.perf_counter_ns()
     graphs = [compile_graph(t) for t in tasks]
     compile_ns = time.perf_counter_ns()-start
     with path.open('xb') as f,(root/'expected.bin').open('xb') as gold,(root/'tasks.jsonl').open('x') as log:
-        for seed in range(53801,53805):
+        for seed in range(100*run+1,100*run+5):
             rng = random.Random(seed)
             for _ in range(1024):
                 i = rng.randrange(512)
