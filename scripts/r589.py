@@ -11,9 +11,9 @@ degrees = [8,32,64]
 arms = ['stock','delayed','patch','mask']
 
 
-def tape(seed,j,d):
+def tape(seed,j,d,vertices=8):
     rng = random.Random(f'{seed}/{j}/degree')
-    nodes = list(range(8))
+    nodes = list(range(vertices))
     def link():
         return rng.choice(LABELS),bool(rng.randrange(2)),rng.choice(nodes)
     current = [[link() for _ in range(64)] for u in nodes]
@@ -22,7 +22,7 @@ def tape(seed,j,d):
     changes = [[]]
     for _ in range(15):
         batch = []
-        for u in rng.sample(nodes,4):
+        for u in rng.sample(nodes,vertices//2):
             for start in range(0,64,8):
                 i = start+rng.randrange(8)
                 v = link()
@@ -35,13 +35,13 @@ def tape(seed,j,d):
     return edges,origins,changes
 
 
-def summary(rows,methods,controls,target):
+def summary(rows,methods,controls,target,axis='degree'):
     result = {}
-    levels = sorted({r['degree'] for r in rows})
+    levels = sorted({r[axis] for r in rows})
     seeds = sorted({r['seed'] for r in rows})
     count = len(seeds)
     for d in levels:
-        subset = [r for r in rows if r['degree']==d]
+        subset = [r for r in rows if r[axis]==d]
         assert [r["seed"] for r in subset]==[s for s in seeds for _ in range(len(subset)//count)]
         means,stats = {},{}
         for m in methods:
@@ -63,7 +63,7 @@ def summary(rows,methods,controls,target):
     return result
 
 
-def run(root,number=589,methods=arms,controls=('delayed',),target='patch',build=factory,fixture=tape,levels=degrees,streams=8,graphs=8,rounds=3):
+def run(root,number=589,methods=arms,controls=('delayed',),target='patch',build=factory,fixture=tape,levels=degrees,streams=8,graphs=8,rounds=3,axis='degree'):
     root.mkdir()
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
     meta = dict(revision=subprocess.getoutput('git rev-parse HEAD'),python=sys.version,numpy=np.__version__,
@@ -89,11 +89,12 @@ def run(root,number=589,methods=arms,controls=('delayed',),target='patch',build=
                     for m in methods:
                         out,_,sizes[m] = collect(inputs,m,True,build)
                         assert out==reference
-                    row = dict(seed=seed,j=j,degree=d,times=times,sizes=sizes,
+                    row = dict(seed=seed,j=j,times=times,sizes=sizes,
                                counts=[[sum(len(v) for _,v in a),len(p)] for a,p in reference])
+                    row[axis] = d
                     print(json.dumps(row,separators=(',',':')),file=f)
                     rows.append(row)
-    result = summary(rows,methods,controls,target)
+    result = summary(rows,methods,controls,target,axis)
     (root/'report.json').write_text(json.dumps(result,indent=2)+'\n')
     print([r['status'] for r in result.values()])
 
