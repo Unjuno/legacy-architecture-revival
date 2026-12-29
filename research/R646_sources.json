@@ -1,0 +1,29 @@
+{
+  "revision": "711a8ca37eff2d694d664edcaeb07b0ccf8f56c2",
+  "files": {
+    "data/v1.6/en/train/4triples/Airport.xml": "45a3d20f1a2404c944e45e0bc656c70b12288e48",
+    "data/v1.6/en/train/4triples/Astronaut.xml": "52fad9724bff57fac518c1bd1552085e70f86440",
+    "data/v1.6/en/train/4triples/Building.xml": "bcd718899ab6e8d90ce275a430460605e2dbf0c9",
+    "data/v1.6/en/train/4triples/ComicsCharacter.xml": "754fe04c44305eeec61f0a10e22bc1cb73a0bc59",
+    "data/v1.6/en/train/4triples/Food.xml": "7b16940e806e5bd18849a9dea4a68f112800b11e",
+    "data/v1.6/en/train/4triples/Monument.xml": "f181e3a30a0319e44403a0aea3a07c67bcd5a17b",
+    "data/v1.6/en/train/4triples/SportsTeam.xml": "54feb539db3327ae65e9f402dd7f5c6e62f7425f",
+    "data/v1.6/en/train/4triples/University.xml": "bc33ff83646881e0a35ff30b8274593ab67693f6",
+    "data/v1.6/en/train/4triples/WrittenWork.xml": "0a68a18e97f468e1bca5ffe09a549560723d36c9",
+    "data/v1.6/en/train/5triples/Airport.xml": "81b759b1445ffaa495ab57a303164d9632009e41",
+    "data/v1.6/en/train/5triples/Astronaut.xml": "a777859539bc8a52be628676b614c00d2e973600",
+    "data/v1.6/en/train/5triples/Building.xml": "f89d8e72da25e0e5662b035e1ef86afb8457919a",
+    "data/v1.6/en/train/5triples/ComicsCharacter.xml": "65da87cefe02463b68b55037c273e745a447138f",
+    "data/v1.6/en/train/5triples/Food.xml": "c0eecd38a28481feccf044f0a365e04790ea9a13",
+    "data/v1.6/en/train/5triples/Monument.xml": "b7378e8da3ba2fbd243bd1052ef8f926398e1978",
+    "data/v1.6/en/train/5triples/SportsTeam.xml": "45cb2d827bd004759950f3fc192ad2ad9cc60b7e",
+    "data/v1.6/en/train/5triples/University.xml": "379f0c7dc0c0d32fa894782d6ba49a2d4527a19d",
+    "data/v1.6/en/train/5triples/WrittenWork.xml": "19d9e9c64a6682dea50996725138431d4fd07f28",
+    "data/v1.6/en/train/6triples/Astronaut.xml": "b2e839cc8bf57a50b2ec6f413a4d801f1447f4ad",
+    "data/v1.6/en/train/6triples/Monument.xml": "f2cf1aad3b7f6764d0890afce4123da95a4f08d2",
+    "data/v1.6/en/train/6triples/University.xml": "a57d9d42f12f5473df2682f3fbe68b9721d20c7c",
+    "data/v1.6/en/train/7triples/Astronaut.xml": "001db92cb643912f78a732f9adbe5ad3ba8c21a1",
+    "data/v1.6/en/train/7triples/Monument.xml": "963f1b64623d3a355da97180a09d8ce9712ee829",
+    "data/v1.6/en/train/7triples/University.xml": "b320663ad2b56216ce04fbb2e3b7e7a13234a614"
+  }
+}
