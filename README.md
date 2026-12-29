@@ -1,3 +1,5 @@
+**[R526](results/r526/README.md)–[R527](results/r527/README.md) · Comparator correction** — Returning the SIMD winner index directly removed the apparent eight-field filtering advantage at eight uses. Fresh table/mask ratio 1.012× (0.970–1.048). One use gave 2.210× without acquisition. The full system target remains open.
+
 **[R522](results/r522/README.md)–[R525](results/r525/README.md) · Width and transfer** — On independent 64-candidate groups, AVX-512 filtering beat scalar tables by 7.96–10.87× for 16–64 fields. On the eight-field mixed full path versus vector tables the ratio was 0.99×. Different workloads and controls.
 
 **[R519](results/r519/README.md)–[R521](results/r521/README.md) · Downstream compilation** — At eight uses, vector tables versus direct scoring with a vectorized MLP gave 2.12× (1.89–2.45). With the same fast executor, changing the selector gave only 1.17×. The system gate remains unmet.
