@@ -17,7 +17,11 @@ def replay(model):
             subprocess.run(['curl','-fsSL',url,'-o',str(path)],check=True)
         assert h.sha(path)==a['sha256']
     facts = [f for s in h.read(old/'data/development.jsonl') for f in s['facts']]
-    x = h.embed([f['text'] for f in facts],model)[0]
+    # Original encoder saw train and development in one sequence.
+    training = [f['text'] for s in h.read(old/'data/train.jsonl') for f in s['facts']]
+    offset = len(training)%32
+    prefix = training[-offset:] if offset else []
+    x = h.embed(prefix+[f['text'] for f in facts],model)[0][offset:]
     for seed in h.SEEDS:
         clf = h.joblib.load(archive/f'seed_{seed}/teacher.joblib')
         ref = {r['fact_id']:r['B'] for r in h.read(archive/'fact_predictions.jsonl') if r['seed']==seed}
