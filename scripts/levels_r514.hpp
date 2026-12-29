@@ -37,7 +37,18 @@ int lookup_level(const X& x,int k){
     int n=read_at<uint16_t>(0);
     int start=352+n;
     int pos=read_at<uint16_t>(start+2*(row/16))+pop(mask&((1<<k)-1));
+#ifdef R515
+    // Count preceding masks in this 16-row chunk. Unused bytes
+    // in the final chunk may overlap offsets and are masked out.
+    int p=352+(row&~15);
+    int shift=(row&7)*8;
+    uint64_t prior=(uint64_t(1)<<shift)-1;
+    uint64_t upper=uint64_t(0)-uint64_t((row>>3)&1);
+    pos+=__builtin_popcountll(read_at<uint64_t>(p)&(prior|upper));
+    pos+=__builtin_popcountll(read_at<uint64_t>(p+8)&(prior&upper));
+#else
     for(int j=row&~15;j<row;j++) pos+=pop(payload[352+j]);
+#endif
     int offset=7*pos;
     uint16_t val=read_at<uint16_t>(start+2*((n+15)/16)+offset/8);
     return 1+((val>>(offset%8))&127);

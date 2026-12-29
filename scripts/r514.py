@@ -10,6 +10,8 @@ import numpy as np
 root = Path(sys.argv[1])
 root.mkdir()
 exe = sys.argv[2]
+control = sys.argv[3] if len(sys.argv)>3 else None
+first = 51501 if control else 51401
 os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
 src = Path('results/r513')
 levels = np.loadtxt(src/'levels.txt',dtype=np.int64)
@@ -21,8 +23,9 @@ paths = {}
 for i in range(3):
     seed = 50901+i
     paths[seed] = [Path(f'results/r511/{seed}.bin'),src/f'{seed}.bin',Path('/dev/null')]
-    raw = subprocess.check_output([exe,'3',paths[seed][1],'0'],text=True,input=text)
-    assert np.array_equal(np.fromstring(raw,sep=' ',dtype=int).reshape(-1,8),levels[:,1+8*i:9+8*i])
+    for binary in ([exe,control] if control else [exe]):
+        raw = subprocess.check_output([binary,'3',paths[seed][1],'0'],text=True,input=text)
+        assert np.array_equal(np.fromstring(raw,sep=' ',dtype=int).reshape(-1,8),levels[:,1+8*i:9+8*i])
 meta = dict(revision=subprocess.getoutput('git rev-parse HEAD'),cpu=list(os.sched_getaffinity(0)),
             hw=subprocess.getoutput('grep -m1 "model name" /proc/cpuinfo'),
             MHz=subprocess.getoutput('grep -m1 MHz /proc/cpuinfo'),python=sys.version,numpy=np.__version__,
@@ -40,17 +43,19 @@ def stream(name):
 
 blocks = []
 with (root/'blocks.jsonl').open('x') as f:
-    for block in range(51401,51422):
-        seed = 50901+(block-51401)%3
+    for block in range(first,first+21):
+        seed = 50901+(block-first)%3
         row = {}
-        for j in random.Random(block).sample(range(3),3):
+        jobs = 6 if control else 3
+        for job in random.Random(block).sample(range(jobs),jobs):
+            j = job%3
             arm = [0,3,2][j]
             name = 'switch' if j==2 else f'multi{seed}'
-            out = subprocess.check_output([exe,str(arm),paths[seed][j],str(block)],
+            out = subprocess.check_output([exe if job<3 else control,str(arm),paths[seed][j],str(block)],
                                           input=''.join(stream(name)),text=True)
-            row[j] = list(map(int,out.split()))
-            assert row[j][2]==4*sum(sum(t['picks'][name]) for t in tasks)
-        blocks.append([row[j] for j in range(3)])
+            row[job] = list(map(int,out.split()))
+            assert row[job][2]==4*sum(sum(t['picks'][name]) for t in tasks)
+        blocks.append([row[j] for j in range(jobs)])
         print(json.dumps(dict(seed=block,fit=seed,results=row)),file=f,flush=True)
 a = np.array(blocks)
 ratio = np.sort(a[:,0,0]/a[:,1,0])
@@ -60,5 +65,8 @@ small = max(sizes)+144<=2824 and peak[1]<=peak[0]
 status = 'FAIL' if not small or ratio[15]<2 else 'PASS' if ratio[5]>=2 else 'UNCERTAIN'
 report = dict(functional='PASS',resource=status,peak_kib=peak.tolist(),bytes=sizes,coeff_bytes=144,
               ns=(np.median(a[:,:,0],axis=0)/16384).tolist(),ratio=ratio[[0,5,10,15,20]].tolist())
+if control:
+    report['scan_ratio'] = np.sort(a[:,3,0]/a[:,4,0])[[0,5,10,15,20]].tolist()
+    report['scan_over_word'] = np.sort(a[:,4,0]/a[:,1,0])[[0,5,10,15,20]].tolist()
 (root/'report.json').write_text(json.dumps(report,indent=2)+'\n')
 print(report)
