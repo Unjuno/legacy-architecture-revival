@@ -1,3 +1,7 @@
+**[R498](results/r498/README.md) and [R499](results/r499/README.md) · Noise sensitivity** — R495 fails at 5.001% reversal probability. Reweighting existing trees preserves at least 60.259% correct adoption and at most 1% installed error throughout 5.0–5.1% under the two synthetic noise models.
+
+**[R496](results/r496/README.md) and [R497](results/r497/README.md) · Deterministic controls** — No verified deterministic replacement found. The expanded search timed out.
+
 **[R495](results/r495/README.md) · Four free comparisons suffice** — A randomized continuation achieves 62.131% correct adoption under independent errors and at least 61.490% across paired assignments, with installed error below 1% in both models. Synthetic uniform order recovery only.
 
 **[R493](results/r493/README.md) and [R494](results/r494/README.md) · Four free comparisons** — The certified upper bound falls from 67.506% to 62.399%. Feasibility at 60% remains open.
