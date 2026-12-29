@@ -96,9 +96,9 @@ def prepare(root,model_dir):
     labels = [y for j in range(0,len(facts),32) for y in predict(facts[j:j+32])]
     scored = now()
     table = frame.compile_bank(facts,labels)
-    (root/'table.json').write_text(json.dumps(table,sort_keys=True)+'\n')
+    (root/'frames.json').write_text(json.dumps(table,sort_keys=True)+'\n')
     compiled = now()
-    (root/'gold_bank.json').write_text(json.dumps(frame.compile_bank(facts,gold),sort_keys=True)+'\n')
+    (root/'author_frames.json').write_text(json.dumps(frame.compile_bank(facts,gold),sort_keys=True)+'\n')
     (root/'support.json').write_text(json.dumps(dict(labels=labels,load_ns=loaded-start,
                 score_ns=scored-loaded,compile_write_ns=compiled-scored),indent=2)+'\n')
 
@@ -124,7 +124,7 @@ def worker(root,model_dir,arm):
             score = lambda x:h.sm_predict(x,w,b)
         predict = lambda facts:score(h.sparse([f['text'] for f in facts])).tolist()
     else:
-        files = [root/('gold_bank.json' if arm=='gold_bank' else 'table.json')]
+        files = [root/('author_frames.json' if arm=='gold_bank' else 'frames.json')]
         predict = frame.bind(json.loads(files[0].read_text()),nearest=arm=='nearest')
     load = now()-start
     predict([f for f,_ in support[:6]])

@@ -20,7 +20,7 @@ arms = ['direct','compiled','table']
 
 def run(root,source):
     root.mkdir()
-    table = json.loads((source/'table.json').read_text())
+    table = json.loads((source/'frames.json').read_text())
     support,cases = data()
     meta = dict(revision=subprocess.getoutput('git rev-parse HEAD'),cpu=list(os.sched_getaffinity(0)),
                 source=source.name,training=[])

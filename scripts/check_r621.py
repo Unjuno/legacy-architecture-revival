@@ -28,7 +28,7 @@ def audit(root):
     for (f,_),y in zip(support,info['labels'],strict=True):
         votes[frame.key(f)][y] += 1
     assert len(votes)==8 and all(sum(c.values())==16 for c in votes.values())
-    table = json.loads((root/'table.json').read_text())
+    table = json.loads((root/'frames.json').read_text())
     assert table=={k:sorted(c,key=lambda x:(-c[x],x))[0] for k,c in votes.items()}
     assert not set(table).intersection(x for forms in novel.values() for x in forms)
     assert set(table)==set(x for forms in bank.values() for x in forms)
