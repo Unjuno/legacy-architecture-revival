@@ -37,11 +37,11 @@ def probes(seed):
     return facts
 
 
-def stories(seed):
+def stories(seed, forms=forms, gold=gold, count=24):
     rng = random.Random(seed)
     names = gen.Names(rng,set())
-    for j in range(24):
-        s = gen.story(rng,names,forms,f'{seed}-{j}',range(4))
+    for j in range(count):
+        s = gen.story(rng,names,forms,f'{seed}-{j}',range(len(forms[gen.REL[0]])))
         pos,neg = s['queries']
         neg['target'] = pos['target']
         neg['relations'] = pos['relations'].copy()
