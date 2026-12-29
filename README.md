@@ -1,3 +1,5 @@
+**[R626–627](results/r626/README.md) · Review versus a second prediction** — Disagreement targeting beat expected random review by 7.44 points on one synthetic inventory. A second prediction alone matched it there, but lost 9.03 points on older wording.
+
 **[R624–625](results/r624/README.md) · Coverage and teacher errors** — On 16 new synthetic forms, full registration reached 92.01% versus 92.36% direct teacher accuracy. Noninferiority remains uncertain. Five-vote probes produced zero perfect banks in 12 trials.
 
 **[R621–623](results/r621/README.md) · MiniLM to finite relation rules** — A 373-byte table reached 100% on recurring synthetic wording and 50% on unregistered phrases. Registering new phrases recovered accuracy in a separate diagnostic. A compiled small MLP matched lookup on recurring forms.
