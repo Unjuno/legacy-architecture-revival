@@ -1,3 +1,5 @@
+**[R513](results/r513/README.md)–[R515](results/r515/README.md) · Shared integer levels** — Exact question choices fit in 2595–2730 bytes including the coefficient table versus 2824 bytes for the float64 MLP. Selector speed ratio 2.07× (1.91–2.43). Median peak RAM exceeded the MLP by 4 KiB. Resource gate failed.
+
 **[R511](results/r511/README.md) and [R512](results/r512/README.md) · Exact pruning** — Only 693 of 2692 feature keys are reachable. Keeping only possible winners preserves decisions in 7244–7532 bytes, still above the 2824-byte MLP.
 
 **[R509](results/r509/README.md) and [R510](results/r510/README.md) · Size-aware questions** — Learned selection gains 1.03 and 1.35 pp over a fixed switch on two panels. Both lower bounds fall below 1 pp. Exact rank compilation expands the model 19.1× for a 1.30× selector speedup.
