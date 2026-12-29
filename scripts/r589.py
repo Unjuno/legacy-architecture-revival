@@ -37,21 +37,24 @@ def tape(seed,j,d):
 
 def summary(rows,methods,controls,target):
     result = {}
-    for d in degrees:
+    levels = sorted({r['degree'] for r in rows})
+    seeds = sorted({r['seed'] for r in rows})
+    count = len(seeds)
+    for d in levels:
         subset = [r for r in rows if r['degree']==d]
-        assert len(subset)==64
+        assert [r["seed"] for r in subset]==[s for s in seeds for _ in range(len(subset)//count)]
         means,stats = {},{}
         for m in methods:
             a = np.array([r['times'][m] for r in subset])
             typical = np.median(a,axis=1)
-            means[m] = typical[:,0].reshape(8,8).mean(axis=1)
+            means[m] = typical[:,0].reshape(count,-1).mean(axis=1)
             stats[m] = dict(typical_ns=typical.mean(axis=0).tolist(),raw_ns=a[:,:,0].mean(),
                             ns=np.quantile(a[:,:,0],[0,.5,1]).tolist(),
                             mean_peak_bytes=np.mean([max(r['sizes'][m]) for r in subset]))
         margins = {}
         for m in controls:
             delta = .9*means[m]-means[target]
-            rad = t.ppf(1-.025/(len(degrees)*len(controls)),7)*delta.std(ddof=1)/np.sqrt(8)
+            rad = t.ppf(1-.025/(len(levels)*len(controls)),count-1)*delta.std(ddof=1)/np.sqrt(count)
             margins[m] = [delta.mean()-rad,delta.mean(),delta.mean()+rad]
         status = ('PASS' if all(a[0]>=0 for a in margins.values()) else
                   'FAIL' if any(a[2]<0 for a in margins.values()) else 'UNCERTAIN')
@@ -60,7 +63,7 @@ def summary(rows,methods,controls,target):
     return result
 
 
-def run(root,number=589,methods=arms,controls=('delayed',),target='patch',build=factory,fixture=tape):
+def run(root,number=589,methods=arms,controls=('delayed',),target='patch',build=factory,fixture=tape,levels=degrees,streams=8,graphs=8,rounds=3):
     root.mkdir()
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
     meta = dict(revision=subprocess.getoutput('git rev-parse HEAD'),python=sys.version,numpy=np.__version__,
@@ -68,14 +71,14 @@ def run(root,number=589,methods=arms,controls=('delayed',),target='patch',build=
     (root/'meta.json').write_text(json.dumps(meta,indent=2)+'\n')
     rows = []
     with (root/'runs.jsonl').open('x') as f:
-        for seed in range(100*number+1,100*number+9):
+        for seed in range(100*number+1,100*number+1+streams):
             rng = random.Random(seed)
-            for j in range(8):
-                for d in rng.sample(degrees,3):
+            for j in range(graphs):
+                for d in rng.sample(levels,len(levels)):
                     inputs = fixture(seed,j,d)
                     times = {m:[] for m in methods}
                     reference = None
-                    for _ in range(3):
+                    for _ in range(rounds):
                         for m in rng.sample(methods,len(methods)):
                             outputs,cost,_ = collect(inputs,m,factory=build)
                             if reference is None:

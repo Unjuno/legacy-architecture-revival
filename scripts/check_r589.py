@@ -6,10 +6,10 @@ from r585 import prepare
 from verify_faustus_marker_graph_parity import independent_accepts,independent_collisions,signature
 
 
-def audit(root,number=589,methods=arms,controls=('delayed',),target='patch',build=factory,fixture=tape):
+def audit(root,number=589,methods=arms,controls=('delayed',),target='patch',build=factory,fixture=tape,levels=degrees,streams=8,graphs=8,rounds=3):
     rows = list(map(json.loads,(root/'runs.jsonl').read_text().splitlines()))
     assert sorted((r['seed'],r['j'],r['degree']) for r in rows)==[
-        (s,j,d) for s in range(number*100+1,number*100+9) for j in range(8) for d in degrees]
+        (s,j,d) for s in range(number*100+1,number*100+1+streams) for j in range(graphs) for d in levels]
     for row in rows:
         seed,j,d = row['seed'],row['j'],row['degree']
         inputs = fixture(seed,j,d)
@@ -23,7 +23,7 @@ def audit(root,number=589,methods=arms,controls=('delayed',),target='patch',buil
         for m in methods:
             outputs,_,sizes = collect(inputs,m,True,build)
             assert outputs==baseline and sizes==row['sizes'][m]
-            assert len(row['times'][m])==3 and all(0<i+u<t for t,i,u in row['times'][m])
+            assert len(row['times'][m])==rounds and all(0<i+u<t for t,i,u in row['times'][m])
         for k,(start,edits,(items,proposals)) in enumerate(zip(batches,changes,baseline,strict=True)):
             assert edits==[x for x in full[k] if x[1]<d]
             if k:
