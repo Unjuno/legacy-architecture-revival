@@ -1,3 +1,5 @@
+**[R592–594](results/r592/README.md) · Graph size and duplicate work** — On synthetic 128-vertex graphs, reserving markers at discovery cut total time by 29.6%. With outputs fixed, adding parallel copies increased propagation savings by 0.569 ms per 16 batches. The original full-time contrast remains uncertain.
+
 **[R589–591](results/r589/README.md) · Dense FAUSTUS graphs** — On 96 fresh eight-vertex graphs with 64 outgoing edges per vertex, suppressing duplicate marker states at enqueue cut 16-batch time by 14.3% with identical ordered paths and proposals. The advantage of slot patching over source rebuild remains uncertain.
 
 **[R587–588](results/r587/README.md) · Ordered FAUSTUS updates** — Patching changed slots preserved every witness and proposal. At eight edits, bit ranks cut index bytes 24.6% vs sorted slots, but the 5% slowdown limit remained unresolved.
