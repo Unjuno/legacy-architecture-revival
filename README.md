@@ -1,3 +1,5 @@
+**[R649–653](results/r649/README.md) · External schema expansion** — DBpedia raised the possible full-set ceiling from 690 to 731 of 768. Joint lexical and MiniLM retrieval found six correct new predicate occurrences on average, but exact recovery stayed at 267. A one-insertion policy could repair at most seven records from the top-one union.
+
 **[R645–648](results/r645/README.md) · Expanding the predicate bank** — Labeled single-fact support raised complete recovery from 267 to 295 of 768, including three newly covered records. Closed-bank teacher labels yielded 246. Better support-label accuracy did not predict better downstream sets. Exploratory R638 split reuse.
 
 **[R637–644](results/r638/README.md) · WebNLG predicate recovery** — Across 768 held-out records the 190-output sparse decoder recovered 267 complete sets versus 273 for fusion. Its 188× warm speed ratio did not establish quality retention. Dual storage cut sparse payload from 74.20 to 9.10 MB with identical decisions and higher latency.
