@@ -27,6 +27,7 @@ raw = {a:np.fromfile(root/(a+'.bin'),dtype=np.uint8).reshape(4096,8,2) for a in 
 ids = defaultdict(list)
 for j,line in enumerate((reference/'tasks.jsonl').read_text().splitlines()):
     ids[json.loads(line)['graph']].append(j)
+gold = np.fromfile(reference/'expected.bin',dtype=np.uint8).reshape(4096,8,3)[:,:,2]
 rr = random.Random(54000)
 sizes = dict.fromkeys(arms,0)
 for i,row in enumerate(tasks):
@@ -40,6 +41,10 @@ for i,row in enumerate(tasks):
     answers = np.array([ranks[:,a]<ranks[:,b] for a,b in qs]).T
     q,yes,no = trees[i]['tree']
     leaf = 2*answers[:,q]+np.where(answers[:,q],answers[:,yes[0]],answers[:,no[0]])
+    for z,(h,groups) in zip(ids[i],samples[i],strict=True):
+        order = ranks[h].argsort().tolist()
+        for j,group in enumerate(groups):
+            assert gold[z,j]==max(group,key=lambda x:tuple((x>>b&1)*t['d'][b] for b in order))
     for j in range(4):
         candidates = np.where(leaf==j)[0].tolist()
         selection = {'full':candidates}
@@ -94,3 +99,25 @@ for a in arms:
     print(a,'lost, skipped vs live, changed live, same query',
           lost.sum(),(lost&(q==0)&(base[:,0]!=0)).sum(),(lost&(q!=0)&(base[:,0]!=q)).sum(),
           (lost&(base[:,0]==q)).sum())
+
+from scipy.stats import t as student
+blocks = [json.loads(line) for line in (root/'blocks.jsonl').read_text().splitlines()]
+experiment = 540 if run==538 else run
+count = 41 if run==542 else 21
+assert [r['seed'] for r in blocks]==list(range(100*experiment+11,100*experiment+11+count))
+def summary(v):
+    return np.sort(v)[[0,12,20,28,40] if count==41 else [0,4,10,16,20]]
+for a in arms:
+    m = report['arms'][a]
+    jobs = np.array([r['jobs'][a] for r in blocks])
+    baseline = np.array([r['jobs']['full'][0] for r in blocks])
+    q,w = raw[a].reshape(-1,2).astype(int).T
+    assert np.all(jobs[:,2]==4*(256*q+w).sum())
+    assert np.all(jobs[:,4]+5120==m['bytes'])
+    for k,v in [('speed',baseline/jobs[:,0]),('peak',jobs[:,1]),('ns',jobs[:,0]/16384),('packing',jobs[:,3])]:
+        np.testing.assert_allclose(summary(v),m[k],rtol=1e-12)
+    paired = ((w==gold).astype(float)-(base[:,1]==gold)).reshape(-1,8).mean(axis=1)
+    radius = student.ppf(.9875,4095)*paired.std(ddof=1)/64
+    np.testing.assert_allclose(paired.mean()+np.array([-radius,0,radius]),m['gap'])
+    assert (w==gold).mean()==m['accuracy'] and (q!=0).mean()==m['live']
+print('All labels and timing summaries verified',experiment)
