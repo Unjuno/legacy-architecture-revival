@@ -161,6 +161,20 @@ int main(int argc,char** argv){
     if(seed==0) return 0;
     mt19937 rng(seed);
     shuffle(tasks.begin(),tasks.end(),rng);
+#ifdef R525
+    X strata={0,1,2,3,4,5,6,7};
+    shuffle(strata.begin(),strata.end(),rng);
+    for(int k:strata){
+        auto start=chrono::steady_clock::now();
+        uint64_t sum=0;
+        for(int rep=0;rep<32;rep++) for(auto& t:tasks){
+            auto result=run(t,k,arm,repeats);
+            for(int j=0;j<repeats;j++) sum+=result.winners[j];
+        }
+        auto ns=chrono::duration_cast<chrono::nanoseconds>(chrono::steady_clock::now()-start).count();
+        cerr<<sizes[k]<<" "<<ns<<" "<<sum<<"\n";
+    }
+#else
     auto start=chrono::steady_clock::now();
     uint64_t sum=0;
     for(int rep=0;rep<4;rep++) for(auto& t:tasks) for(int k=0;k<8;k++){
@@ -177,4 +191,5 @@ int main(int argc,char** argv){
     }
     assert(peak>0);
     cerr<<ns<<" "<<peak<<" "<<sum<<"\n";
+#endif
 }
