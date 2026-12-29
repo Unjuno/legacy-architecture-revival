@@ -14,13 +14,13 @@ from r554 import cached
 names = ['cached_skip','first','focused']
 
 
-def initialize(rows,d,g):
+def initialize(rows,d,g,encoder=None):
     pred,succ = [0]*24,[0]*24
     for row in rows:
         for j,i in enumerate(row):
             pred[i] = sum(1<<x for x in row[:j])
             succ[i] = sum(1<<x for x in row[j+1:])
-    pref = [sum(int((x>>i&1)==(d[i]>0))<<j for j,x in enumerate(g)) for i in range(24)]
+    pref = encoder(g,d) if encoder else [sum(int((x>>i&1)==(d[i]>0))<<j for j,x in enumerate(g)) for i in range(24)]
     return pred,succ,pref
 
 
@@ -69,10 +69,10 @@ def probe(pred,succ,pref,mode,table=None):
     return good,bad
 
 
-def solve(rows,d,g,oracle,mode,table=None):
+def solve(rows,d,g,oracle,mode,table=None,encoder=None):
     if mode=='cached_skip':
-        return cached(rows,d,g,oracle,mode)
-    pred,succ,pref = initialize(rows,d,g)
+        return cached(rows,d,g,oracle,mode,encoder)
+    pred,succ,pref = initialize(rows,d,g,encoder)
     while True:
         action = probe(pred,succ,pref,mode,table)
         if isinstance(action,int):

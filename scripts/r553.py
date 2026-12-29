@@ -12,8 +12,8 @@ from r551 import draw
 arms = ['full','scan','balanced','skip']
 
 
-def execute(rows,d,group,ask,mode):
-    preferred = [sum((int((x>>i&1)==(d[i]>0)))<<k for k,x in enumerate(group))
+def execute(rows,d,group,ask,mode,encoder=None):
+    preferred = encoder(group,d) if encoder else [sum((int((x>>i&1)==(d[i]>0)))<<k for k,x in enumerate(group))
                  for i in range(24)]
     live = (1<<64)-1
     queues = [list(reversed(row)) for row in rows]

@@ -7,7 +7,7 @@ from r555 import names,solve,report
 from check_r553 import guaranteed
 
 
-def audit(root,run=555,arms=names,policy=solve,summarize=report):
+def audit(root,run=555,arms=names,policy=solve,summarize=report,skip=('cached_skip',)):
     data = list(map(json.loads,(root/'runs.jsonl').read_text().splitlines()))
     for idx,r in enumerate(data):
         assert (r['seed'],r['trial'])==(100*run+1+idx//256,idx%256)
@@ -25,7 +25,7 @@ def audit(root,run=555,arms=names,policy=solve,summarize=report):
                 return code%2
             assert policy(rows,d,g,answer,method)==job['winner']==gold
             assert next(stream,None) is None and guaranteed(rows,job['calls'],d,g,gold)
-            if method!='cached_skip' and job['calls']:
+            if method not in skip and job['calls']:
                 assert not guaranteed(rows,job['calls'][:-1],d,g,gold)
     assert summarize(data,arms)==json.loads((root/'report.json').read_text())
     print(len(data)*len(arms),'verified')

@@ -18,7 +18,7 @@ class Forced(Exception):
     pass
 
 
-def cached(rows,d,g,oracle,mode):
+def cached(rows,d,g,oracle,mode,encoder=None):
     if mode in ('scan','balanced'):
         return execute(rows,d,g,oracle,mode)[0]
     pred = [0]*24
@@ -60,7 +60,7 @@ def cached(rows,d,g,oracle,mode):
     try:
         if mode=='proof':
             certify()
-        return execute(rows,d,g,ask,'balanced' if mode=='proof' else mode[7:])[0]
+        return execute(rows,d,g,ask,'balanced' if mode=='proof' else mode[7:],encoder)[0]
     except Forced as e:
         return e.args[0]
 
