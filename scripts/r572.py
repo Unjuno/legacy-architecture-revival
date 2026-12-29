@@ -7,14 +7,14 @@ from scipy.stats import t
 from r571 import compact,draw,train,synth
 
 
-def direct(g):
-    pref = [sum(((x>>i)&1)<<k for k,x in enumerate(g)) for i in range(8)]
+def direct(g,chains=4):
+    pref = [sum(((x>>i)&1)<<k for k,x in enumerate(g)) for i in range(2*chains)]
     def decide(ask):
         live = 255
-        heads = [0,2,4,6]
+        heads = list(range(0,2*chains,2))
         while live.bit_count()>1:
             best = -1
-            for j in range(4):
+            for j in range(chains):
                 while heads[j]<2*j+2 and live&pref[heads[j]] in (0,live):
                     heads[j] += 1
                 if heads[j]<2*j+2 and (best<0 or ask(heads[j],heads[best])):
@@ -44,7 +44,7 @@ def orders(seed,j):
         seq = tuple(rng.sample([0,1,2,3]*2,8))
         if seq not in seen:
             seen.add(seq)
-            yield [seq.index(i//2) if i%2==0 else 7-seq[::-1].index(i//2) for i in range(8)]
+            yield [seq.index(i//2) if i%2==0 else 7-seq[::-1].index(i//2) for i in range(2*chains)]
 
 
 def query(decide,rank):

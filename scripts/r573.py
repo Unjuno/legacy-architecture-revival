@@ -5,21 +5,21 @@ import sys
 from r572 import direct,run
 
 
-def initial():
-    return [0,1,0,4,0,16,0,64]
+def initial(chains=4):
+    return [0 if i%2==0 else 1<<(i-1) for i in range(2*chains)]
 
 
 def insert(pred,i,j):
     add = pred[i]|1<<i
-    for k in range(8):
+    for k in range(len(pred)):
         if k==j or pred[k]>>j&1:
             pred[k] |= add
 
 
-def cached(g):
-    scan = direct(g)
+def cached(g,chains=4):
+    scan = direct(g,chains)
     def decide(ask):
-        pred = initial()
+        pred = initial(chains)
         def compare(i,j):
             if pred[j]>>i&1:
                 return True
@@ -70,9 +70,9 @@ def step(live,pred,vote=True):
     return live,(a,b)
 
 
-def dominance(g,vote=True):
+def dominance(g,vote=True,chains=4):
     def decide(ask):
-        pred = initial()
+        pred = initial(chains)
         live = g
         while len(live)>1:
             live,pair = step(live,pred,vote)

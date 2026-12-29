@@ -22,7 +22,7 @@ def expand(state):
     return [a,b,(live,left),(live,right)]
 
 
-def tree_policy(g,eager):
+def tree_policy(g,eager,chains=4):
     size = 0
     def fill(state):
         nonlocal size
@@ -32,7 +32,7 @@ def tree_policy(g,eager):
             node[2] = fill(node[2])
             node[3] = fill(node[3])
         return node
-    root = [None,None,fill((g,initial())) if eager else (g,initial())]
+    root = [None,None,fill((g,initial(chains))) if eager else (g,initial(chains))]
     def decide(ask):
         parent,i = root,2
         while True:
