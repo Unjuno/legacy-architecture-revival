@@ -1,3 +1,5 @@
+**[R548](results/r548/README.md)–[R549](results/r549/README.md) · Generating rule tables** — Without enumerating all leaf orders, subset-count sampling plus moment selection scored 98.624% versus 98.327% for learned proposals at the same 28-slot cap. The learned advantage failed. Initial question trees still depend on earlier enumeration.
+
 **[R545](results/r545/README.md)–[R547](results/r547/README.md) · Learned question scoring** — All three small MLPs only changed classical ties. Extracted ordinal scores reproduced every decision, but gave just 1.20× full-route speed versus live neural scoring. The classical score and dense learned table were effectively tied in R545. No strong teacher comparison.
 
 **[R540](results/r540/README.md)–[R544](results/r544/README.md) · Compact posterior** — Seven representatives per answer leaf replicated at 2.175× full classical throughput with 0.412 pp accuracy loss and 71.7% fewer packed bytes. Synthetic panel, eight requests per acquisition. Accuracy was 98.834%, below 99% absolute. Teacher comparison remains open.

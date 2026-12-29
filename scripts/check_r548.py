@@ -11,7 +11,8 @@ from build_r548 import leaves
 root = Path(sys.argv[1])
 tasks = [json.loads(s)['task'] for s in Path('results/r509/runs.jsonl').read_text().splitlines()]
 trees = [json.loads(s)['tree'] for s in Path('results/r537/trees.jsonl').read_text().splitlines()]
-train = json.loads((root/'train.json').read_text())
+training_root = Path('results/r548') if (root/'dpmoment54801.tbl').exists() else root
+train = json.loads((training_root/'train.json').read_text())
 sigs = {signature(e) for e in train}
 assert len(sigs)==len(train)==512
 assert all(signature(e) not in sigs for t,node in zip(tasks,trees) for e in leaves(t,node))
