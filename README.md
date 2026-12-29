@@ -1,3 +1,5 @@
+**[R613–614](results/r613/README.md) · Concentrated graph edits** — Choosing individual or grouped removal by parent count cut deletion time by 51–60% on a balanced mixture. Full-path savings from list repair versus rebuilding remain uncertain under concentrated edits.
+
 **[R612](results/r612/README.md) · Editing WordNet links** — Repairing reverse lists saved 23.68% versus rebuilding on synthetic deletions and restorations. The 10% advantage over forward memo remains uncertain. Ignoring edits would corrupt 0.471% of masks in the disrupted streams.
 
 **[R610–611](results/r610/README.md) · Reusing a WordNet index** — Across four high-volume streams, retaining the reverse index saved 24.60% versus rebuilding the same index. This reversed the ranking against memoization on five of twelve workload seeds. The graph itself was static.
