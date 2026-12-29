@@ -45,7 +45,7 @@ def build(method,ids,y,k,head,rng):
     if method=='full':
         pool = bank(k)
     elif method=='random':
-        pool = rng.choice(bank(k),16,replace=False)
+        pool = rng.choice(bank(k),min(16,len(bank(k))),replace=False)
     else:
         scores = (head.decision_function(features(x,y)) if method.startswith('learned')
                   else (x==y[:,None]).mean(0))
