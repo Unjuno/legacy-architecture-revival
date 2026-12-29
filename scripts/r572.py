@@ -56,7 +56,7 @@ def query(decide,rank):
     return [decide(ask),log]
 
 
-def summary(rows,meta):
+def summary(rows,meta,arms=('compiled','direct')):
     assert len(rows)==512
     stats = {}
     def ci(d):
@@ -65,19 +65,21 @@ def summary(rows,meta):
     for n in [1,90]:
         cost,calls = {},{}
         stats[str(n)] = s = {}
-        for m in ['compiled','direct']:
+        for m in arms:
             jobs = [r[m] for r in rows]
             cost[m] = np.array([x['build']+x[str(n)] for x in jobs])+meta[m]/10000
             calls[m] = np.array([sum(len(log) for _,log in x['answers'][:n])/n for x in jobs])
             s[m] = dict(mean_ns=cost[m].mean(),ns=np.quantile(cost[m],[0,.5,1]).tolist(),calls=calls[m].mean())
-        s['margin_ns'] = ci(.5*cost['compiled']-cost['direct'])
-        s['extra_calls'] = ci(calls['direct']-calls['compiled'])
+        s['margin_ns'] = ci(.5*cost['compiled']-cost[arms[-1]])
+        s['extra_calls'] = ci(calls[arms[-1]]-calls['compiled'])
     a,b = stats['1']['margin_ns'],stats['1']['extra_calls']
     stats['status'] = 'FAIL' if a[2]<0 or b[0]>1 else 'PASS' if a[0]>=0 and b[2]<=1 else 'UNCERTAIN'
     return stats
 
 
-def run(root):
+def run(root,number=572,extra=None):
+    extra = extra or {}
+    arms = ['compiled','direct',*extra]
     root.mkdir()
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
     meta = dict(revision=subprocess.getoutput('git rev-parse HEAD'),python=sys.version,numpy=np.__version__,
@@ -86,15 +88,17 @@ def run(root):
     ctx = compact()
     choose = train([],ctx,'combined')[1]
     meta.update(compiled=now()-start,direct=0)
+    meta.update(dict.fromkeys(extra,0))
     (root/'meta.json').write_text(json.dumps(meta,indent=2)+'\n')
     rows = []
     with (root/'runs.jsonl').open('x') as f:
-        for seed,j,g in list(draw(572))[128:]:
+        for seed,j,g in list(draw(number))[128:]:
             ranks = list(orders(seed,j))
             row = dict(seed=seed,j=j,group=g)
-            for m in random.Random(f'{seed}/{j}').sample(['compiled','direct'],2):
+            for m in random.Random(f'{seed}/{j}').sample(arms,len(arms)):
                 start = now()
-                decide = direct(g) if m=='direct' else compiled(g,ctx,choose)
+                decide = (compiled(g,ctx,choose) if m=='compiled' else
+                          direct(g) if m=='direct' else extra[m](g))
                 mid = now()
                 first = query(decide,ranks[0])
                 stop = now()
@@ -104,7 +108,7 @@ def run(root):
                 row[m] = {'build':mid-start,'1':stop-mid,'90':end-stop,'answers':answers}
             rows.append(row)
             print(json.dumps(row,separators=(',',':')),file=f)
-    result = summary(rows,meta)
+    result = summary(rows,meta,arms)
     (root/'report.json').write_text(json.dumps(result,indent=2)+'\n')
     print(result)
 
