@@ -7,6 +7,9 @@ using Byte=unsigned char;
 using Rule=array<Byte,8>;
 struct Task {
     X rank,sign;
+#ifdef R518
+    Rule recorded;
+#endif
     array<pair<int,int>,14> pairs;
     array<vector<Byte>,8> groups;
     int ask(int i,int j) const {
@@ -30,7 +33,11 @@ Output run(const Task& t,int k,int arm,int repeats){
     };
     for(auto [i,j]:t.pairs) reveal(i,j);
     Output out{};
-    out.question=choose(g,k,arm);
+#ifdef R518
+    if(arm==4) out.question=t.recorded[k];
+    else
+#endif
+        out.question=choose(g,k,arm);
     int q=out.question;
     for(int i=0;i<8 && q>=0;i++) for(int j=i+1;j<8;j++){
         if((g.edges[i]>>j|g.edges[j]>>i)&1) continue;
@@ -77,7 +84,13 @@ int main(int argc,char** argv){
     }else if(arm==0){
         assert(size_t(f.tellg())==sizeof(m));
         f.seekg(0);f.read(reinterpret_cast<char*>(&m),sizeof(m));assert(f);
-    }else assert(arm==2);
+    }else {
+#ifdef R518
+        assert(arm==4);
+#else
+        assert(arm==2);
+#endif
+    }
     vector<Task> tasks(512);
     ifstream input(argv[5],ios::binary);
     for(auto& t:tasks){
@@ -91,6 +104,13 @@ int main(int argc,char** argv){
         }
         assert(input);
     }
+#ifdef R518
+    for(auto& t:tasks) for(Byte& q:t.recorded){
+        int v=input.get();
+        assert(v>=0 && v<14);
+        q=v;
+    }
+#endif
     assert(input.get()==EOF);
     for(auto& t:tasks) for(int k=0;k<8;k++){
         auto result=run(t,k,arm,repeats);
