@@ -32,6 +32,18 @@ class Replacements(unittest.TestCase):
                         search.replace('s',k,('D',False,'c'))
                 check()
 
+    def test_high_slot_and_target_changes(self):
+        for mode in self.modes:
+            graph = {'u':[('X',False,'t') for _ in range(513)]}
+            origins = {'x':'u','y':'u'}
+            search = factory(graph,mode)
+            search(origins)
+            for i in [512,255,63,31,0,32,64,256,511]:
+                for label,v in [('I','a'),('I','b'),('D','a'),('I',str(i))]:
+                    search.replace('u',i,(label,False,v))
+                    gold = bind(graph,'stock')(origins)
+                    self.assertEqual(list(search(origins).items()),list(gold.items()))
+
     def test_all_labels(self):
         labels = sorted({edge for _,edge in TRANSITIONS}|{('X',False)})
         for mode in self.modes:

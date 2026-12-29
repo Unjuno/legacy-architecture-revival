@@ -1,3 +1,5 @@
+**[R587–588](results/r587/README.md) · Ordered FAUSTUS updates** — Patching changed slots preserved every witness and proposal. At eight edits, bit ranks cut index bytes 24.6% vs sorted slots, but the 5% slowdown limit remained unresolved.
+
 **[R583](results/r583/README.md), [R585–586](results/r585/README.md) · Switching and mutable FAUSTUS graphs** — The learned switch failed. On dense supplied graphs with one edit per boundary, local invalidation cut 32-batch time from 9.31 to 5.10 ms. Further savings from link indexing were uncertain against the local control.
 
 **[R584](results/r584/README.md) · Static marker propagation** — On dense synthetic FAUSTUS graphs, lazy successor caching cut time for 32 batches from 7.02 to 4.05 ms while preserving paths and proposals. No semantic quality claim.
