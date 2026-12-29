@@ -12,7 +12,7 @@ import numpy as np
 from scipy.stats import t
 
 
-def fixture(root):
+def fixture(root,run=548):
     ranks = np.array(list(itertools.permutations(range(8))),dtype=np.int16)
     panels = []
     for line in Path('results/r509/runs.jsonl').read_text().splitlines():
@@ -25,7 +25,7 @@ def fixture(root):
         panels.append((task['d'],pool,qs))
     raw = bytearray()
     gold = bytearray()
-    for seed in range(54811,54815):
+    for seed in range(run*100+11,run*100+15):
         rng = random.Random(seed)
         for _ in range(1024):
             i = rng.randrange(512)
@@ -72,13 +72,13 @@ def summarize(root):
                 'PASS' if gap[0]>=-.01 else 'UNCERTAIN',H09='UNCERTAIN')
 
 
-def main(root,exe):
+def measure(root,exe,run=548):
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
     meta = dict(revision=subprocess.getoutput('git rev-parse HEAD'),
                 compiler=subprocess.getoutput('g++ --version | head -1'),
                 cpu=list(os.sched_getaffinity(0)),hw=subprocess.getoutput('grep -m1 "model name" /proc/cpuinfo'),
                 MHz=subprocess.getoutput('grep -m1 MHz /proc/cpuinfo'))
-    raw,gold = fixture(root)
+    raw,gold = fixture(root,run)
     with (root/'gold.bin').open('xb') as f:
         f.write(gold)
     paths = sorted(root.glob('*.tbl'))
@@ -96,6 +96,10 @@ def main(root,exe):
         assert jobs[path.stem][2]==4*(sum(p.stdout[::2])*256+sum(p.stdout[1::2]))
     meta['jobs'] = jobs
     (root/'meta.json').write_text(json.dumps(meta,indent=2)+'\n')
+
+
+def main(root,exe):
+    measure(root,exe)
     report = summarize(root)
     (root/'report.json').write_text(json.dumps(report,indent=2)+'\n')
     print(report['methods'],report['H08'])

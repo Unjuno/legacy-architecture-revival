@@ -54,16 +54,16 @@ def predecessors(edges):
     return [sum(1<<i for i,j in edges if j==x) for x in axes]
 
 
-def sample(edges,rng,exact):
+def sample(edges,rng,exact,budget=7):
     pred = predecessors(edges)
     def options(mask):
         return [i for i in axes if not mask>>i&1 and not pred[i]&~mask]
     @lru_cache(None)
     def count(mask):
         return 1 if mask==255 else sum(count(mask|1<<i) for i in options(mask))
-    total = count(0) if exact else 7
+    total = count(0) if exact else budget
     result = []
-    for ticket in rng.sample(range(total),min(total,7)):
+    for ticket in rng.sample(range(total),min(total,budget)):
         mask = 0
         order = []
         while mask!=255:
@@ -84,7 +84,10 @@ def sample(edges,rng,exact):
 
 
 def predict(edges,net,rng,guided):
-    y = net.predict(features(edges))
+    return decode(edges,net.predict(features(edges)),rng,guided)
+
+
+def decode(edges,y,rng,guided):
     assert y.shape==(8,7) and np.isfinite(y).all()
     scores = [rng.sample(row.tolist(),7) for row in y]
     pred = predecessors(edges) if guided else [0]*8

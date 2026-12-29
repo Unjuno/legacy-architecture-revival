@@ -15,7 +15,10 @@ train = json.loads((root/'train.json').read_text())
 sigs = {signature(e) for e in train}
 assert len(sigs)==len(train)==512
 assert all(signature(e) not in sigs for t,node in zip(tasks,trees) for e in leaves(t,node))
-raw,gold = fixture(root)
+run = 549 if (root/'dpmoment54801.tbl').exists() else 548
+if run==549:
+    from r549 import summarize
+raw,gold = fixture(root,run)
 assert gold==(root/'gold.bin').read_bytes()
 records = np.frombuffer(raw,dtype=[('id','<u2'),('reply','<u2'),('groups','u1',(8,64))])
 indices = {}
@@ -47,8 +50,8 @@ for path in sorted(root.glob('*.tbl')):
                 buckets[2*u+(answer>>(yes if u else no)&1)].append((tuple(order),answer))
             for j,bucket in enumerate(buckets):
                 if log is not None:
-                    slots,valid,distinct = log[4*i+j]
-                    assert slots<=7 and valid==len(bucket) and len(set(bucket))==distinct
+                    slots,valid,distinct = log[4*i+j][:3]
+                    assert slots<=28 and valid<=7 and valid==len(bucket) and len(set(bucket))==distinct
                 ids = indices[i][j]
                 if not len(ids):
                     continue
