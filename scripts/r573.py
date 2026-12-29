@@ -39,38 +39,46 @@ def fields(x):
         x ^= b
 
 
+def step(live,pred,vote=True):
+    lost = set()
+    disputes = []
+    for x,y in combinations(live,2):
+        if x in lost or y in lost:
+            continue
+        diff = x^y
+        minimal = sum(1<<i for i in fields(diff) if not pred[i]&diff)
+        if not x&minimal:
+            lost.add(x)
+        elif not y&minimal:
+            lost.add(y)
+        else:
+            disputes.append((x,y,minimal))
+    live = [x for x in live if x not in lost]
+    if len(live)==1:
+        return live,None
+    votes = {}
+    for x,y,m in disputes:
+        if x in lost or y in lost:
+            continue
+        for i in fields(x&m):
+            for j in fields(y&m):
+                pair = (min(i,j),max(i,j))
+                votes[pair] = votes.get(pair,0)+1
+        if not vote:
+            break
+    a,b = min(votes,key=lambda p:(-votes[p],p)) if vote else next(iter(votes))
+    return live,(a,b)
+
+
 def dominance(g,vote=True):
     def decide(ask):
         pred = initial()
         live = g
         while len(live)>1:
-            lost = set()
-            disputes = []
-            for x,y in combinations(live,2):
-                if x in lost or y in lost:
-                    continue
-                diff = x^y
-                minimal = sum(1<<i for i in fields(diff) if not pred[i]&diff)
-                if not x&minimal:
-                    lost.add(x)
-                elif not y&minimal:
-                    lost.add(y)
-                else:
-                    disputes.append((x,y,minimal))
-            live = [x for x in live if x not in lost]
-            if len(live)==1:
+            live,pair = step(live,pred,vote)
+            if pair is None:
                 break
-            votes = {}
-            for x,y,m in disputes:
-                if x in lost or y in lost:
-                    continue
-                for i in fields(x&m):
-                    for j in fields(y&m):
-                        pair = (min(i,j),max(i,j))
-                        votes[pair] = votes.get(pair,0)+1
-                if not vote:
-                    break
-            a,b = min(votes,key=lambda p:(-votes[p],p)) if vote else next(iter(votes))
+            a,b = pair
             insert(pred,a,b) if ask(a,b) else insert(pred,b,a)
         return live[0]
     return decide
