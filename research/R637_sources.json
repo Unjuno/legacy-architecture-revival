@@ -1,0 +1,23 @@
+{
+  "revision": "711a8ca37eff2d694d664edcaeb07b0ccf8f56c2",
+  "files": {
+    "data/v1.6/en/train/2triples/Airport.xml": "23f26c0fc2f6f390988db712531b1e2163104484",
+    "data/v1.6/en/train/2triples/Astronaut.xml": "d4930407518e51e13e3fa491509c4a2d7fe3f85d",
+    "data/v1.6/en/train/2triples/Building.xml": "f37cf44a112eeadeaffd36f9722bb71791778db2",
+    "data/v1.6/en/train/2triples/ComicsCharacter.xml": "35596092b017f7ada70212b56d948fbf2d3de855",
+    "data/v1.6/en/train/2triples/Food.xml": "8099d555846e19454b0ffaec6aeb4dc56b5bf430",
+    "data/v1.6/en/train/2triples/Monument.xml": "8a996b93cb3ec3d8fdefa82c7738c3df29000578",
+    "data/v1.6/en/train/2triples/SportsTeam.xml": "345335f5beeb2c845d868a3a1c2a34420dafa20a",
+    "data/v1.6/en/train/2triples/University.xml": "d70a7984253ba1dcddcf1c5f1276f8dd84bee8da",
+    "data/v1.6/en/train/2triples/WrittenWork.xml": "8392dac578a6fee1b4ec4cccdb4965102927fb28",
+    "data/v1.6/en/train/3triples/Airport.xml": "a343d3975371fcc31233bb4ba2b8c3dab6f44b1d",
+    "data/v1.6/en/train/3triples/Astronaut.xml": "6677a336bb1f2f9c1e445faff72ffa6733341cac",
+    "data/v1.6/en/train/3triples/Building.xml": "80488dcefbf3ad27d2b79133757bf8e5376905a3",
+    "data/v1.6/en/train/3triples/ComicsCharacter.xml": "f34f723d0fe6a1b9046d978d7e8234783784c953",
+    "data/v1.6/en/train/3triples/Food.xml": "35a02ebf4ecc40a78fde5ac5bb399f57548e7242",
+    "data/v1.6/en/train/3triples/Monument.xml": "e6d73c0b759d31db4208aa2d475445a07199e12b",
+    "data/v1.6/en/train/3triples/SportsTeam.xml": "f38f036c38067432b0d4600b8ae8957352d8649c",
+    "data/v1.6/en/train/3triples/University.xml": "1e848ddaac853760e849c78d58964e2d428c5840",
+    "data/v1.6/en/train/3triples/WrittenWork.xml": "5253f5b3b9f3ab055f0676550c00fe14bf1f0669"
+  }
+}
