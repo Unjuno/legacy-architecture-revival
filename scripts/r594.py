@@ -10,12 +10,13 @@ from r585 import prepare,propose_collisions,collect
 from verify_faustus_marker_graph_parity import independent_accepts,independent_collisions,signature
 
 
-def timed(inputs,m):
+def timed(inputs,m,build=None):
     edges,origins,changes = inputs
     updates = search = proposals = compute = 0
     outputs = []
     start = now()
     fn = factory(prepare(edges),m)
+    propose = build() if build else propose_collisions
     ready = now()
     for markers,tape in zip(origins,changes,strict=True):
         begin = now()
@@ -28,7 +29,7 @@ def timed(inputs,m):
         search += now()-begin
         compute += cpu()-clock
         begin = now()
-        outputs.append((list(accepted.items()),propose_collisions(accepted)))
+        outputs.append((list(accepted.items()),propose(accepted)))
         proposals += now()-begin
     return outputs,[now()-start,ready-start,updates,search,proposals,compute]
 
