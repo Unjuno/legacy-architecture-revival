@@ -1,3 +1,5 @@
+**[R600](results/r600/README.md) · Policy alignment** — Aligning input and output coordinates improved synthetic table recovery by 9.40 points. Quadrupling histories alone gave no measurable gain. Empirical search still led at 78.58%.
+
 **[R599](results/r599/README.md) · Held-out query policies** — Vectorized empirical search recovered 77.88% of synthetic tables. Learned scoring selected identical policies at higher cost. Direct neural generation recovered 58.65%, below greedy at 76.46%.
 
 **[R598](results/r598/README.md) · Choosing two observations** — On synthetic branch-dependent collision rules, adaptive probes recovered 82.5% of tables versus 62.5% for fitted fixed pairs. Greedy reached 81.875%. All two-probe policies fell to 12.5% under uniform inversions.
