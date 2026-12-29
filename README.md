@@ -1,3 +1,5 @@
+**[R612](results/r612/README.md) · Editing WordNet links** — Repairing reverse lists saved 23.68% versus rebuilding on synthetic deletions and restorations. The 10% advantage over forward memo remains uncertain. Ignoring edits would corrupt 0.471% of masks in the disrupted streams.
+
 **[R610–611](results/r610/README.md) · Reusing a WordNet index** — Across four high-volume streams, retaining the reverse index saved 24.60% versus rebuilding the same index. This reversed the ranking against memoization on five of twelve workload seeds. The graph itself was static.
 
 **[R608–609](results/r608/README.md) · WordNet acquisition without a reverse index** — On fresh streams, forward memoization saved 30.14% versus shared walks at low volume and 10.57% versus sets at high volume. The latter interval includes savings below 10%.
