@@ -1,0 +1,733 @@
+{
+  "load_ns": 408666135,
+  "probe_ns": 858653477,
+  "votes": {
+    "{head} brought {tail} into the world.": 0,
+    "{head} draws a paycheck from {tail}.": 3,
+    "{head} forms a segment of {tail}.": 0,
+    "{head} holds a job with {tail}.": 3,
+    "{head} is one of {tail}\u2019s parents.": 0,
+    "{head} makes up a fraction of {tail}.": 1,
+    "{head} occupies a spot in {tail}.": 2,
+    "{head} stands within the boundaries of {tail}.": 2,
+    "{tail} calls {head} their parent.": 0,
+    "{tail} contains {head} as a constituent.": 1,
+    "{tail} grew up as the child of {head}.": 0,
+    "{tail} has {head} as one of its parts.": 1,
+    "{tail} has {head} on its payroll.": 3,
+    "{tail} is home to the site of {head}.": 2,
+    "{tail} is the company that hired {head}.": 3,
+    "{tail} is where {head} is situated.": 2
+  },
+  "commit": "e9e5f6f18da8900af6e1e4430ee4d8debedb76bd",
+  "setup": {
+    "62401_0": [
+      [],
+      3471,
+      17227931
+    ],
+    "62401_2": [
+      [
+        "{head} is one of {tail}\u2019s parents.",
+        "{tail} grew up as the child of {head}.",
+        "{tail} has {head} as one of its parts.",
+        "{tail} contains {head} as a constituent.",
+        "{head} stands within the boundaries of {tail}.",
+        "{tail} is home to the site of {head}.",
+        "{head} draws a paycheck from {tail}.",
+        "{tail} has {head} on its payroll."
+      ],
+      5511,
+      12195898
+    ],
+    "62401_3": [
+      [
+        "{head} is one of {tail}\u2019s parents.",
+        "{tail} grew up as the child of {head}.",
+        "{head} brought {tail} into the world.",
+        "{tail} has {head} as one of its parts.",
+        "{tail} contains {head} as a constituent.",
+        "{head} makes up a fraction of {tail}.",
+        "{head} stands within the boundaries of {tail}.",
+        "{tail} is home to the site of {head}.",
+        "{tail} is where {head} is situated.",
+        "{head} draws a paycheck from {tail}.",
+        "{tail} has {head} on its payroll.",
+        "{tail} is the company that hired {head}."
+      ],
+      4684,
+      20816055
+    ],
+    "62401_4": [
+      [
+        "{head} is one of {tail}\u2019s parents.",
+        "{tail} grew up as the child of {head}.",
+        "{head} brought {tail} into the world.",
+        "{tail} calls {head} their parent.",
+        "{tail} has {head} as one of its parts.",
+        "{tail} contains {head} as a constituent.",
+        "{head} makes up a fraction of {tail}.",
+        "{head} forms a segment of {tail}.",
+        "{head} stands within the boundaries of {tail}.",
+        "{tail} is home to the site of {head}.",
+        "{tail} is where {head} is situated.",
+        "{head} occupies a spot in {tail}.",
+        "{head} draws a paycheck from {tail}.",
+        "{tail} has {head} on its payroll.",
+        "{tail} is the company that hired {head}.",
+        "{head} holds a job with {tail}."
+      ],
+      4870,
+      14230329
+    ],
+    "62402_0": [
+      [],
+      2824,
+      24374170
+    ],
+    "62402_2": [
+      [
+        "{tail} grew up as the child of {head}.",
+        "{tail} calls {head} their parent.",
+        "{tail} contains {head} as a constituent.",
+        "{head} forms a segment of {tail}.",
+        "{head} stands within the boundaries of {tail}.",
+        "{head} occupies a spot in {tail}.",
+        "{head} holds a job with {tail}.",
+        "{tail} is the company that hired {head}."
+      ],
+      7711,
+      30643370
+    ],
+    "62402_3": [
+      [
+        "{tail} grew up as the child of {head}.",
+        "{tail} calls {head} their parent.",
+        "{head} is one of {tail}\u2019s parents.",
+        "{tail} contains {head} as a constituent.",
+        "{head} forms a segment of {tail}.",
+        "{tail} has {head} as one of its parts.",
+        "{head} stands within the boundaries of {tail}.",
+        "{head} occupies a spot in {tail}.",
+        "{tail} is home to the site of {head}.",
+        "{head} holds a job with {tail}.",
+        "{tail} is the company that hired {head}.",
+        "{tail} has {head} on its payroll."
+      ],
+      5715,
+      26875017
+    ],
+    "62402_4": [
+      [
+        "{tail} grew up as the child of {head}.",
+        "{tail} calls {head} their parent.",
+        "{head} is one of {tail}\u2019s parents.",
+        "{head} brought {tail} into the world.",
+        "{tail} contains {head} as a constituent.",
+        "{head} forms a segment of {tail}.",
+        "{tail} has {head} as one of its parts.",
+        "{head} makes up a fraction of {tail}.",
+        "{head} stands within the boundaries of {tail}.",
+        "{head} occupies a spot in {tail}.",
+        "{tail} is home to the site of {head}.",
+        "{tail} is where {head} is situated.",
+        "{head} holds a job with {tail}.",
+        "{tail} is the company that hired {head}.",
+        "{tail} has {head} on its payroll.",
+        "{head} draws a paycheck from {tail}."
+      ],
+      6017,
+      30913533
+    ],
+    "62403_0": [
+      [],
+      2736,
+      20381498
+    ],
+    "62403_2": [
+      [
+        "{tail} calls {head} their parent.",
+        "{head} brought {tail} into the world.",
+        "{head} makes up a fraction of {tail}.",
+        "{head} forms a segment of {tail}.",
+        "{tail} is home to the site of {head}.",
+        "{tail} is where {head} is situated.",
+        "{tail} is the company that hired {head}.",
+        "{tail} has {head} on its payroll."
+      ],
+      5059,
+      18276029
+    ],
+    "62403_3": [
+      [
+        "{tail} calls {head} their parent.",
+        "{head} brought {tail} into the world.",
+        "{head} is one of {tail}\u2019s parents.",
+        "{head} makes up a fraction of {tail}.",
+        "{head} forms a segment of {tail}.",
+        "{tail} contains {head} as a constituent.",
+        "{tail} is home to the site of {head}.",
+        "{tail} is where {head} is situated.",
+        "{head} occupies a spot in {tail}.",
+        "{tail} is the company that hired {head}.",
+        "{tail} has {head} on its payroll.",
+        "{head} holds a job with {tail}."
+      ],
+      5011,
+      22865082
+    ],
+    "62403_4": [
+      [
+        "{tail} calls {head} their parent.",
+        "{head} brought {tail} into the world.",
+        "{head} is one of {tail}\u2019s parents.",
+        "{tail} grew up as the child of {head}.",
+        "{head} makes up a fraction of {tail}.",
+        "{head} forms a segment of {tail}.",
+        "{tail} contains {head} as a constituent.",
+        "{tail} has {head} as one of its parts.",
+        "{tail} is home to the site of {head}.",
+        "{tail} is where {head} is situated.",
+        "{head} occupies a spot in {tail}.",
+        "{head} stands within the boundaries of {tail}.",
+        "{tail} is the company that hired {head}.",
+        "{tail} has {head} on its payroll.",
+        "{head} holds a job with {tail}.",
+        "{head} draws a paycheck from {tail}."
+      ],
+      5868,
+      21894609
+    ],
+    "62404_0": [
+      [],
+      3132,
+      14403484
+    ],
+    "62404_2": [
+      [
+        "{head} brought {tail} into the world.",
+        "{tail} calls {head} their parent.",
+        "{head} forms a segment of {tail}.",
+        "{tail} contains {head} as a constituent.",
+        "{head} occupies a spot in {tail}.",
+        "{head} stands within the boundaries of {tail}.",
+        "{tail} has {head} on its payroll.",
+        "{head} holds a job with {tail}."
+      ],
+      10247,
+      19886435
+    ],
+    "62404_3": [
+      [
+        "{head} brought {tail} into the world.",
+        "{tail} calls {head} their parent.",
+        "{tail} grew up as the child of {head}.",
+        "{head} forms a segment of {tail}.",
+        "{tail} contains {head} as a constituent.",
+        "{tail} has {head} as one of its parts.",
+        "{head} occupies a spot in {tail}.",
+        "{head} stands within the boundaries of {tail}.",
+        "{tail} is where {head} is situated.",
+        "{tail} has {head} on its payroll.",
+        "{head} holds a job with {tail}.",
+        "{head} draws a paycheck from {tail}."
+      ],
+      5918,
+      28174028
+    ],
+    "62404_4": [
+      [
+        "{head} brought {tail} into the world.",
+        "{tail} calls {head} their parent.",
+        "{tail} grew up as the child of {head}.",
+        "{head} is one of {tail}\u2019s parents.",
+        "{head} forms a segment of {tail}.",
+        "{tail} contains {head} as a constituent.",
+        "{tail} has {head} as one of its parts.",
+        "{head} makes up a fraction of {tail}.",
+        "{head} occupies a spot in {tail}.",
+        "{head} stands within the boundaries of {tail}.",
+        "{tail} is where {head} is situated.",
+        "{tail} is home to the site of {head}.",
+        "{tail} has {head} on its payroll.",
+        "{head} holds a job with {tail}.",
+        "{head} draws a paycheck from {tail}.",
+        "{tail} is the company that hired {head}."
+      ],
+      5534,
+      59217288
+    ],
+    "62405_0": [
+      [],
+      3403,
+      19716029
+    ],
+    "62405_2": [
+      [
+        "{tail} grew up as the child of {head}.",
+        "{head} brought {tail} into the world.",
+        "{head} makes up a fraction of {tail}.",
+        "{tail} contains {head} as a constituent.",
+        "{tail} is home to the site of {head}.",
+        "{tail} is where {head} is situated.",
+        "{head} draws a paycheck from {tail}.",
+        "{head} holds a job with {tail}."
+      ],
+      5013,
+      18904544
+    ],
+    "62405_3": [
+      [
+        "{tail} grew up as the child of {head}.",
+        "{head} brought {tail} into the world.",
+        "{head} is one of {tail}\u2019s parents.",
+        "{head} makes up a fraction of {tail}.",
+        "{tail} contains {head} as a constituent.",
+        "{head} forms a segment of {tail}.",
+        "{tail} is home to the site of {head}.",
+        "{tail} is where {head} is situated.",
+        "{head} stands within the boundaries of {tail}.",
+        "{head} draws a paycheck from {tail}.",
+        "{head} holds a job with {tail}.",
+        "{tail} is the company that hired {head}."
+      ],
+      5374,
+      18409153
+    ],
+    "62405_4": [
+      [
+        "{tail} grew up as the child of {head}.",
+        "{head} brought {tail} into the world.",
+        "{head} is one of {tail}\u2019s parents.",
+        "{tail} calls {head} their parent.",
+        "{head} makes up a fraction of {tail}.",
+        "{tail} contains {head} as a constituent.",
+        "{head} forms a segment of {tail}.",
+        "{tail} has {head} as one of its parts.",
+        "{tail} is home to the site of {head}.",
+        "{tail} is where {head} is situated.",
+        "{head} stands within the boundaries of {tail}.",
+        "{head} occupies a spot in {tail}.",
+        "{head} draws a paycheck from {tail}.",
+        "{head} holds a job with {tail}.",
+        "{tail} is the company that hired {head}.",
+        "{tail} has {head} on its payroll."
+      ],
+      5147,
+      20885353
+    ],
+    "62406_0": [
+      [],
+      3751,
+      21026795
+    ],
+    "62406_2": [
+      [
+        "{tail} calls {head} their parent.",
+        "{head} is one of {tail}\u2019s parents.",
+        "{tail} has {head} as one of its parts.",
+        "{tail} contains {head} as a constituent.",
+        "{tail} is where {head} is situated.",
+        "{head} stands within the boundaries of {tail}.",
+        "{tail} is the company that hired {head}.",
+        "{head} holds a job with {tail}."
+      ],
+      5655,
+      26272327
+    ],
+    "62406_3": [
+      [
+        "{tail} calls {head} their parent.",
+        "{head} is one of {tail}\u2019s parents.",
+        "{tail} grew up as the child of {head}.",
+        "{tail} has {head} as one of its parts.",
+        "{tail} contains {head} as a constituent.",
+        "{head} forms a segment of {tail}.",
+        "{tail} is where {head} is situated.",
+        "{head} stands within the boundaries of {tail}.",
+        "{tail} is home to the site of {head}.",
+        "{tail} is the company that hired {head}.",
+        "{head} holds a job with {tail}.",
+        "{head} draws a paycheck from {tail}."
+      ],
+      5636,
+      24099849
+    ],
+    "62406_4": [
+      [
+        "{tail} calls {head} their parent.",
+        "{head} is one of {tail}\u2019s parents.",
+        "{tail} grew up as the child of {head}.",
+        "{head} brought {tail} into the world.",
+        "{tail} has {head} as one of its parts.",
+        "{tail} contains {head} as a constituent.",
+        "{head} forms a segment of {tail}.",
+        "{head} makes up a fraction of {tail}.",
+        "{tail} is where {head} is situated.",
+        "{head} stands within the boundaries of {tail}.",
+        "{tail} is home to the site of {head}.",
+        "{head} occupies a spot in {tail}.",
+        "{tail} is the company that hired {head}.",
+        "{head} holds a job with {tail}.",
+        "{head} draws a paycheck from {tail}.",
+        "{tail} has {head} on its payroll."
+      ],
+      6480,
+      21296010
+    ],
+    "62407_0": [
+      [],
+      3141,
+      12275331
+    ],
+    "62407_2": [
+      [
+        "{head} brought {tail} into the world.",
+        "{head} is one of {tail}\u2019s parents.",
+        "{head} forms a segment of {tail}.",
+        "{head} makes up a fraction of {tail}.",
+        "{tail} is where {head} is situated.",
+        "{head} stands within the boundaries of {tail}.",
+        "{head} holds a job with {tail}.",
+        "{tail} is the company that hired {head}."
+      ],
+      4453,
+      14220024
+    ],
+    "62407_3": [
+      [
+        "{head} brought {tail} into the world.",
+        "{head} is one of {tail}\u2019s parents.",
+        "{tail} grew up as the child of {head}.",
+        "{head} forms a segment of {tail}.",
+        "{head} makes up a fraction of {tail}.",
+        "{tail} contains {head} as a constituent.",
+        "{tail} is where {head} is situated.",
+        "{head} stands within the boundaries of {tail}.",
+        "{head} occupies a spot in {tail}.",
+        "{head} holds a job with {tail}.",
+        "{tail} is the company that hired {head}.",
+        "{head} draws a paycheck from {tail}."
+      ],
+      5250,
+      11956416
+    ],
+    "62407_4": [
+      [
+        "{head} brought {tail} into the world.",
+        "{head} is one of {tail}\u2019s parents.",
+        "{tail} grew up as the child of {head}.",
+        "{tail} calls {head} their parent.",
+        "{head} forms a segment of {tail}.",
+        "{head} makes up a fraction of {tail}.",
+        "{tail} contains {head} as a constituent.",
+        "{tail} has {head} as one of its parts.",
+        "{tail} is where {head} is situated.",
+        "{head} stands within the boundaries of {tail}.",
+        "{head} occupies a spot in {tail}.",
+        "{tail} is home to the site of {head}.",
+        "{head} holds a job with {tail}.",
+        "{tail} is the company that hired {head}.",
+        "{head} draws a paycheck from {tail}.",
+        "{tail} has {head} on its payroll."
+      ],
+      5373,
+      22114377
+    ],
+    "62408_0": [
+      [],
+      3554,
+      42247701
+    ],
+    "62408_2": [
+      [
+        "{head} brought {tail} into the world.",
+        "{tail} grew up as the child of {head}.",
+        "{tail} contains {head} as a constituent.",
+        "{head} makes up a fraction of {tail}.",
+        "{tail} is where {head} is situated.",
+        "{head} occupies a spot in {tail}.",
+        "{tail} is the company that hired {head}.",
+        "{head} draws a paycheck from {tail}."
+      ],
+      5360,
+      38617973
+    ],
+    "62408_3": [
+      [
+        "{head} brought {tail} into the world.",
+        "{tail} grew up as the child of {head}.",
+        "{tail} calls {head} their parent.",
+        "{tail} contains {head} as a constituent.",
+        "{head} makes up a fraction of {tail}.",
+        "{tail} has {head} as one of its parts.",
+        "{tail} is where {head} is situated.",
+        "{head} occupies a spot in {tail}.",
+        "{head} stands within the boundaries of {tail}.",
+        "{tail} is the company that hired {head}.",
+        "{head} draws a paycheck from {tail}.",
+        "{head} holds a job with {tail}."
+      ],
+      5529,
+      131237110
+    ],
+    "62408_4": [
+      [
+        "{head} brought {tail} into the world.",
+        "{tail} grew up as the child of {head}.",
+        "{tail} calls {head} their parent.",
+        "{head} is one of {tail}\u2019s parents.",
+        "{tail} contains {head} as a constituent.",
+        "{head} makes up a fraction of {tail}.",
+        "{tail} has {head} as one of its parts.",
+        "{head} forms a segment of {tail}.",
+        "{tail} is where {head} is situated.",
+        "{head} occupies a spot in {tail}.",
+        "{head} stands within the boundaries of {tail}.",
+        "{tail} is home to the site of {head}.",
+        "{tail} is the company that hired {head}.",
+        "{head} draws a paycheck from {tail}.",
+        "{head} holds a job with {tail}.",
+        "{tail} has {head} on its payroll."
+      ],
+      6255,
+      77345075
+    ],
+    "62409_0": [
+      [],
+      3440,
+      27376004
+    ],
+    "62409_2": [
+      [
+        "{head} brought {tail} into the world.",
+        "{tail} grew up as the child of {head}.",
+        "{head} makes up a fraction of {tail}.",
+        "{tail} has {head} as one of its parts.",
+        "{tail} is home to the site of {head}.",
+        "{head} stands within the boundaries of {tail}.",
+        "{tail} has {head} on its payroll.",
+        "{head} holds a job with {tail}."
+      ],
+      5456,
+      34363477
+    ],
+    "62409_3": [
+      [
+        "{head} brought {tail} into the world.",
+        "{tail} grew up as the child of {head}.",
+        "{tail} calls {head} their parent.",
+        "{head} makes up a fraction of {tail}.",
+        "{tail} has {head} as one of its parts.",
+        "{tail} contains {head} as a constituent.",
+        "{tail} is home to the site of {head}.",
+        "{head} stands within the boundaries of {tail}.",
+        "{tail} is where {head} is situated.",
+        "{tail} has {head} on its payroll.",
+        "{head} holds a job with {tail}.",
+        "{head} draws a paycheck from {tail}."
+      ],
+      6122,
+      30384326
+    ],
+    "62409_4": [
+      [
+        "{head} brought {tail} into the world.",
+        "{tail} grew up as the child of {head}.",
+        "{tail} calls {head} their parent.",
+        "{head} is one of {tail}\u2019s parents.",
+        "{head} makes up a fraction of {tail}.",
+        "{tail} has {head} as one of its parts.",
+        "{tail} contains {head} as a constituent.",
+        "{head} forms a segment of {tail}.",
+        "{tail} is home to the site of {head}.",
+        "{head} stands within the boundaries of {tail}.",
+        "{tail} is where {head} is situated.",
+        "{head} occupies a spot in {tail}.",
+        "{tail} has {head} on its payroll.",
+        "{head} holds a job with {tail}.",
+        "{head} draws a paycheck from {tail}.",
+        "{tail} is the company that hired {head}."
+      ],
+      5951,
+      41337724
+    ],
+    "62410_0": [
+      [],
+      5177,
+      21643162
+    ],
+    "62410_2": [
+      [
+        "{tail} grew up as the child of {head}.",
+        "{head} brought {tail} into the world.",
+        "{tail} has {head} as one of its parts.",
+        "{head} makes up a fraction of {tail}.",
+        "{head} occupies a spot in {tail}.",
+        "{tail} is where {head} is situated.",
+        "{tail} is the company that hired {head}.",
+        "{head} holds a job with {tail}."
+      ],
+      5615,
+      16213065
+    ],
+    "62410_3": [
+      [
+        "{tail} grew up as the child of {head}.",
+        "{head} brought {tail} into the world.",
+        "{tail} calls {head} their parent.",
+        "{tail} has {head} as one of its parts.",
+        "{head} makes up a fraction of {tail}.",
+        "{tail} contains {head} as a constituent.",
+        "{head} occupies a spot in {tail}.",
+        "{tail} is where {head} is situated.",
+        "{head} stands within the boundaries of {tail}.",
+        "{tail} is the company that hired {head}.",
+        "{head} holds a job with {tail}.",
+        "{head} draws a paycheck from {tail}."
+      ],
+      6122,
+      12569131
+    ],
+    "62410_4": [
+      [
+        "{tail} grew up as the child of {head}.",
+        "{head} brought {tail} into the world.",
+        "{tail} calls {head} their parent.",
+        "{head} is one of {tail}\u2019s parents.",
+        "{tail} has {head} as one of its parts.",
+        "{head} makes up a fraction of {tail}.",
+        "{tail} contains {head} as a constituent.",
+        "{head} forms a segment of {tail}.",
+        "{head} occupies a spot in {tail}.",
+        "{tail} is where {head} is situated.",
+        "{head} stands within the boundaries of {tail}.",
+        "{tail} is home to the site of {head}.",
+        "{tail} is the company that hired {head}.",
+        "{head} holds a job with {tail}.",
+        "{head} draws a paycheck from {tail}.",
+        "{tail} has {head} on its payroll."
+      ],
+      5408,
+      25901713
+    ],
+    "62411_0": [
+      [],
+      3340,
+      23507868
+    ],
+    "62411_2": [
+      [
+        "{tail} calls {head} their parent.",
+        "{head} brought {tail} into the world.",
+        "{tail} has {head} as one of its parts.",
+        "{head} forms a segment of {tail}.",
+        "{tail} is where {head} is situated.",
+        "{head} occupies a spot in {tail}.",
+        "{tail} is the company that hired {head}.",
+        "{head} holds a job with {tail}."
+      ],
+      5822,
+      29217922
+    ],
+    "62411_3": [
+      [
+        "{tail} calls {head} their parent.",
+        "{head} brought {tail} into the world.",
+        "{head} is one of {tail}\u2019s parents.",
+        "{tail} has {head} as one of its parts.",
+        "{head} forms a segment of {tail}.",
+        "{tail} contains {head} as a constituent.",
+        "{tail} is where {head} is situated.",
+        "{head} occupies a spot in {tail}.",
+        "{head} stands within the boundaries of {tail}.",
+        "{tail} is the company that hired {head}.",
+        "{head} holds a job with {tail}.",
+        "{head} draws a paycheck from {tail}."
+      ],
+      5957,
+      23388637
+    ],
+    "62411_4": [
+      [
+        "{tail} calls {head} their parent.",
+        "{head} brought {tail} into the world.",
+        "{head} is one of {tail}\u2019s parents.",
+        "{tail} grew up as the child of {head}.",
+        "{tail} has {head} as one of its parts.",
+        "{head} forms a segment of {tail}.",
+        "{tail} contains {head} as a constituent.",
+        "{head} makes up a fraction of {tail}.",
+        "{tail} is where {head} is situated.",
+        "{head} occupies a spot in {tail}.",
+        "{head} stands within the boundaries of {tail}.",
+        "{tail} is home to the site of {head}.",
+        "{tail} is the company that hired {head}.",
+        "{head} holds a job with {tail}.",
+        "{head} draws a paycheck from {tail}.",
+        "{tail} has {head} on its payroll."
+      ],
+      5953,
+      62254479
+    ],
+    "62412_0": [
+      [],
+      2875,
+      32881573
+    ],
+    "62412_2": [
+      [
+        "{head} is one of {tail}\u2019s parents.",
+        "{tail} grew up as the child of {head}.",
+        "{head} forms a segment of {tail}.",
+        "{head} makes up a fraction of {tail}.",
+        "{tail} is where {head} is situated.",
+        "{head} stands within the boundaries of {tail}.",
+        "{tail} is the company that hired {head}.",
+        "{tail} has {head} on its payroll."
+      ],
+      5997,
+      31770309
+    ],
+    "62412_3": [
+      [
+        "{head} is one of {tail}\u2019s parents.",
+        "{tail} grew up as the child of {head}.",
+        "{head} brought {tail} into the world.",
+        "{head} forms a segment of {tail}.",
+        "{head} makes up a fraction of {tail}.",
+        "{tail} has {head} as one of its parts.",
+        "{tail} is where {head} is situated.",
+        "{head} stands within the boundaries of {tail}.",
+        "{tail} is home to the site of {head}.",
+        "{tail} is the company that hired {head}.",
+        "{tail} has {head} on its payroll.",
+        "{head} draws a paycheck from {tail}."
+      ],
+      6518,
+      36217115
+    ],
+    "62412_4": [
+      [
+        "{head} is one of {tail}\u2019s parents.",
+        "{tail} grew up as the child of {head}.",
+        "{head} brought {tail} into the world.",
+        "{tail} calls {head} their parent.",
+        "{head} forms a segment of {tail}.",
+        "{head} makes up a fraction of {tail}.",
+        "{tail} has {head} as one of its parts.",
+        "{tail} contains {head} as a constituent.",
+        "{tail} is where {head} is situated.",
+        "{head} stands within the boundaries of {tail}.",
+        "{tail} is home to the site of {head}.",
+        "{head} occupies a spot in {tail}.",
+        "{tail} is the company that hired {head}.",
+        "{tail} has {head} on its payroll.",
+        "{head} draws a paycheck from {tail}.",
+        "{head} holds a job with {tail}."
+      ],
+      6679,
+      43393318
+    ]
+  }
+}

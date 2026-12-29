@@ -1,0 +1,272 @@
+{
+  "1": [
+    {
+      "seed": 62501,
+      "ns": 852539722,
+      "gain": 22,
+      "loss": 26,
+      "accuracy": 0.90625,
+      "errors": [
+        "{head} brought {tail} into the world."
+      ]
+    },
+    {
+      "seed": 62502,
+      "ns": 1022669594,
+      "gain": 22,
+      "loss": 26,
+      "accuracy": 0.90625,
+      "errors": [
+        "{head} brought {tail} into the world."
+      ]
+    },
+    {
+      "seed": 62503,
+      "ns": 1118504974,
+      "gain": 22,
+      "loss": 26,
+      "accuracy": 0.90625,
+      "errors": [
+        "{head} brought {tail} into the world."
+      ]
+    },
+    {
+      "seed": 62504,
+      "ns": 827181503,
+      "gain": 22,
+      "loss": 26,
+      "accuracy": 0.90625,
+      "errors": [
+        "{head} brought {tail} into the world."
+      ]
+    },
+    {
+      "seed": 62505,
+      "ns": 830156653,
+      "gain": 23,
+      "loss": 0,
+      "accuracy": 1.0,
+      "errors": []
+    },
+    {
+      "seed": 62506,
+      "ns": 808974137,
+      "gain": 22,
+      "loss": 26,
+      "accuracy": 0.90625,
+      "errors": [
+        "{head} brought {tail} into the world."
+      ]
+    },
+    {
+      "seed": 62507,
+      "ns": 878181190,
+      "gain": 22,
+      "loss": 26,
+      "accuracy": 0.90625,
+      "errors": [
+        "{head} brought {tail} into the world."
+      ]
+    },
+    {
+      "seed": 62508,
+      "ns": 821841353,
+      "gain": 22,
+      "loss": 26,
+      "accuracy": 0.90625,
+      "errors": [
+        "{head} brought {tail} into the world."
+      ]
+    },
+    {
+      "seed": 62509,
+      "ns": 1189660402,
+      "gain": 22,
+      "loss": 26,
+      "accuracy": 0.90625,
+      "errors": [
+        "{head} brought {tail} into the world."
+      ]
+    },
+    {
+      "seed": 62510,
+      "ns": 856138981,
+      "gain": 22,
+      "loss": 26,
+      "accuracy": 0.90625,
+      "errors": [
+        "{head} brought {tail} into the world."
+      ]
+    },
+    {
+      "seed": 62511,
+      "ns": 759703048,
+      "gain": 22,
+      "loss": 26,
+      "accuracy": 0.90625,
+      "errors": [
+        "{head} brought {tail} into the world."
+      ]
+    },
+    {
+      "seed": 62512,
+      "ns": 927981165,
+      "gain": 22,
+      "loss": 26,
+      "accuracy": 0.90625,
+      "errors": [
+        "{head} brought {tail} into the world."
+      ]
+    }
+  ],
+  "5": [
+    {
+      "seed": 62501,
+      "ns": 4920964665,
+      "gain": 22,
+      "loss": 26,
+      "accuracy": 0.90625,
+      "errors": [
+        "{head} brought {tail} into the world."
+      ]
+    },
+    {
+      "seed": 62502,
+      "ns": 5428395240,
+      "gain": 22,
+      "loss": 26,
+      "accuracy": 0.90625,
+      "errors": [
+        "{head} brought {tail} into the world."
+      ]
+    },
+    {
+      "seed": 62503,
+      "ns": 5286421001,
+      "gain": 22,
+      "loss": 26,
+      "accuracy": 0.90625,
+      "errors": [
+        "{head} brought {tail} into the world."
+      ]
+    },
+    {
+      "seed": 62504,
+      "ns": 4837584548,
+      "gain": 22,
+      "loss": 26,
+      "accuracy": 0.90625,
+      "errors": [
+        "{head} brought {tail} into the world."
+      ]
+    },
+    {
+      "seed": 62505,
+      "ns": 5055652606,
+      "gain": 22,
+      "loss": 26,
+      "accuracy": 0.90625,
+      "errors": [
+        "{head} brought {tail} into the world."
+      ]
+    },
+    {
+      "seed": 62506,
+      "ns": 5094107125,
+      "gain": 22,
+      "loss": 26,
+      "accuracy": 0.90625,
+      "errors": [
+        "{head} brought {tail} into the world."
+      ]
+    },
+    {
+      "seed": 62507,
+      "ns": 4706404578,
+      "gain": 22,
+      "loss": 26,
+      "accuracy": 0.90625,
+      "errors": [
+        "{head} brought {tail} into the world."
+      ]
+    },
+    {
+      "seed": 62508,
+      "ns": 4976619874,
+      "gain": 22,
+      "loss": 26,
+      "accuracy": 0.90625,
+      "errors": [
+        "{head} brought {tail} into the world."
+      ]
+    },
+    {
+      "seed": 62509,
+      "ns": 6085539729,
+      "gain": 22,
+      "loss": 26,
+      "accuracy": 0.90625,
+      "errors": [
+        "{head} brought {tail} into the world."
+      ]
+    },
+    {
+      "seed": 62510,
+      "ns": 4677273647,
+      "gain": 22,
+      "loss": 26,
+      "accuracy": 0.90625,
+      "errors": [
+        "{head} brought {tail} into the world."
+      ]
+    },
+    {
+      "seed": 62511,
+      "ns": 5151474529,
+      "gain": 22,
+      "loss": 26,
+      "accuracy": 0.90625,
+      "errors": [
+        "{head} brought {tail} into the world."
+      ]
+    },
+    {
+      "seed": 62512,
+      "ns": 3910637259,
+      "gain": 22,
+      "loss": 26,
+      "accuracy": 0.90625,
+      "errors": [
+        "{head} brought {tail} into the world."
+      ]
+    }
+  ],
+  "1_summary": {
+    "perfect": 1,
+    "interval": [
+      0.0021075932318616332,
+      0.38479616515094384
+    ],
+    "mean_accuracy": 0.9140625,
+    "ms": [
+      759.703048,
+      854.3393515,
+      1189.660402
+    ],
+    "status": "control"
+  },
+  "5_summary": {
+    "perfect": 0,
+    "interval": [
+      0.0,
+      0.26464846939705117
+    ],
+    "mean_accuracy": 0.90625,
+    "ms": [
+      3910.637259,
+      5016.13624,
+      6085.539729
+    ],
+    "status": "FAIL"
+  }
+}
