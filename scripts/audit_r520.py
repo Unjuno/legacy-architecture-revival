@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 
 for run in map(int,sys.argv[1:]):
-    assert run in (519,520)
+    assert run in (519,520,524)
     root = Path(f'results/r{run}')
     report = json.loads((root/'report.json').read_text())
     blocks = [json.loads(s) for s in (root/'blocks.jsonl').read_text().splitlines()]

@@ -8,6 +8,9 @@ using Rule=array<Byte,8>;
 #ifdef R519
 #include "nibbles_r519.hpp"
 #endif
+#ifdef R524
+#include "survivors_r524.hpp"
+#endif
 struct Task {
     X rank,sign;
 #ifdef R518
@@ -64,6 +67,10 @@ Output run(const Task& t,int k,int arm,int repeats){
     Nibbles table(out.rule);
 #endif
     const Byte* v=t.groups[k].data();
+#ifdef R524
+    for(int j=0;j<repeats;j++) out.winners[j]=mask_winner(out.rule,v+j*sizes[k],sizes[k]);
+    return out;
+#endif
 #ifdef R520
     if(sizes[k]>=16){
         VectorScores vec(table);
