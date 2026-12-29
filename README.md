@@ -1,3 +1,5 @@
+**[R562–563](results/r562/README.md) · Reusable question trees** — Tied split features raised the relaxed optimum on only 2 of 512 new tasks. Exact templates saved 0.010 questions, below target. Caching ordinary entropy trees cut mean build time from 1.036 to 0.801 ms on this synthetic mix.
+
 **[R560–561](results/r560/README.md) · Candidate-aware question trees** — On six fields, freeing the first provisional order saved 0.082 expected questions with optimal continuation. Learned tree construction beat repeated first conflict but lost to greedy entropy in both queries and construction time.
 
 **[R558–559](results/r558/README.md) · Faster masks** — Vectorization sped up cached decisions 2.44× with identical questions. Frozen learned tables still lost to compiled first even with free training. Synthetic interactive tasks, no teacher speed claim.

@@ -1,0 +1,19 @@
+{
+  "revision": "8c1cbbaeee5a9866c583b6cfb35be0cdfdec0279",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "cpu": [
+    0
+  ],
+  "hardware": "model name\t: INTEL(R) XEON(R) PLATINUM 8573C\ncpu MHz\t\t: 2300.000",
+  "greedy_cache": {
+    "ns": 571445431,
+    "size": 244,
+    "bytes": 51241
+  },
+  "library": {
+    "ns": 3259061393,
+    "size": 244,
+    "bytes": 51024
+  }
+}
