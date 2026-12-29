@@ -31,6 +31,17 @@ int main(int argc,char** argv){
     ifstream model(argv[4],ios::binary);
     model.read(reinterpret_cast<char*>(weights),sizeof(weights));
     assert(model && model.get()==EOF);
+#ifdef R547
+    int index=0;
+    for(int n=1;n<=7;n++) for(int s=0;s<=n/2;s++)
+        for(int a=(s>0);a<=s;a++) for(int b=(2*s==n?a:1);b<=n-s;b++){
+            assert(weights[16*n+4*s+a]+b-1==index);
+            int expected=16*(a+b)+weights[128+index++];
+            assert(learned_score(n,s,a,b)==expected);
+            assert(learned_score(n,n-s,b,a)==expected);
+        }
+    assert(index==94);
+#endif
 #else
     assert(argc==4);
 #endif

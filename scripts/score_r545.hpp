@@ -1,5 +1,7 @@
 #pragma once
-#ifdef LIVE545
+#ifdef R547
+Byte weights[128+94];
+#elif defined(LIVE545)
 float weights[97];
 #else
 float weights[4096];
@@ -10,7 +12,11 @@ inline float learned_score(int n,int count,int yes,int no){
         count=n-count;
         swap(yes,no);
     }
-#ifdef LIVE545
+#ifdef R547
+    int offset=weights[n*16+count*4+yes];
+    int tie=weights[128+offset+no-1];
+    return 16*(yes+no)+tie;
+#elif defined(LIVE545)
     auto z=_mm512_loadu_ps(weights+80);
     int i=0;
     for(int x:{n,count,yes,no}){
