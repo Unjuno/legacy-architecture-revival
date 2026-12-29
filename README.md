@@ -1,3 +1,5 @@
+**[R553](results/r553/README.md)–[R554](results/r554/README.md) · Exact adaptive comparisons** — With transitive caching, balanced merging cut mean calls from 31.01 to 23.42. Skipping constant fields reached 21.74. Testing winner sufficiency after every reply failed the 10% savings target. Synthetic eight-chain tasks with variable query budgets.
+
 **[R550](results/r550/README.md)–[R552](results/r552/README.md) · Scaling and information limits** — At 24 fields in eight chains, directly interleaving chains built rules faster than the MLP. One comparison has a 40.44% upper confidence endpoint. Even four unrestricted answer bits fall short of 99% on this synthetic population.
 
 **[R548](results/r548/README.md)–[R549](results/r549/README.md) · Generating rule tables** — Without enumerating all leaf orders, subset-count sampling plus moment selection scored 98.624% versus 98.327% for learned proposals at the same 28-slot cap. The learned advantage failed. Initial question trees still depend on earlier enumeration.
