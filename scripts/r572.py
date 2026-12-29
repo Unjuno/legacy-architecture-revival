@@ -44,7 +44,7 @@ def orders(seed,j):
         seq = tuple(rng.sample([0,1,2,3]*2,8))
         if seq not in seen:
             seen.add(seq)
-            yield [seq.index(i//2) if i%2==0 else 7-seq[::-1].index(i//2) for i in range(2*chains)]
+            yield [seq.index(i//2) if i%2==0 else 7-seq[::-1].index(i//2) for i in range(8)]
 
 
 def query(decide,rank):
