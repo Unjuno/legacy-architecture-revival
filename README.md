@@ -1,3 +1,5 @@
+**[R596–597](results/r596/README.md) · Missing collision rules** — Direct neural completion and fitted thresholds recovered all 287 synthetic tables on the original convention. Fitting cost less. One extra observation resolved a shared inversion, while independent hidden inversions limited exact four-slot recovery to 6.25%.
+
 **[R595](results/r595/README.md) · FAUSTUS collision rules** — One complete demonstration recovered five rules. Compiled execution including acquisition saved 17.38% on duplicate-rich synthetic graphs. Known rules gave the same outputs without acquisition. Dense timing remains uncertain.
 
 **[R592–594](results/r592/README.md) · Graph size and duplicate work** — On synthetic 128-vertex graphs, reserving markers at discovery cut total time by 29.6%. With outputs fixed, adding parallel copies increased propagation savings by 0.569 ms per 16 batches. The original full-time contrast remains uncertain.
