@@ -20,6 +20,9 @@ vector<Entry> table;
 constexpr int sizes[]={2,6,16,64,4,12,32,128};
 double logs[8];
 int pop(int x){return __builtin_popcount(unsigned(x));}
+#ifdef R514
+#include "levels_r514.hpp"
+#endif
 double predict(const X& x,int k){
     double y=m.c;
     for(int j=0;j<32;j++){
@@ -50,6 +53,9 @@ int choose(const Graph& g,int k,int arm){
             X x={gap,related,pop(in[i]|in[j]),pop(in[i]&in[j]),abs(pop(in[i])-pop(in[j])),
                  pop(out[i]|out[j]),pop(out[i]&out[j]),abs(pop(out[i])-pop(out[j]))};
             if(arm==0) score=predict(x,k);
+#ifdef R514
+            else if(arm==3) score=lookup_level(x,k);
+#endif
             else{
                 uint32_t key=0;
                 for(int v:x) key=16*key+v;
@@ -77,6 +83,23 @@ int main(int argc,char** argv){
     }else if(arm==0){
         f.seekg(0);f.read(reinterpret_cast<char*>(&m),sizeof(m));assert(f);
     }
+#ifdef R514
+    if(arm==3){
+        assert(f && f.tellg()>0);
+        payload.resize(f.tellg());
+        f.seekg(0);f.read(reinterpret_cast<char*>(payload.data()),payload.size());
+        assert(f && payload.capacity()==payload.size());
+        if(seed==0){
+            X x;
+            while(cin>>x[0]){
+                for(int j=1;j<8;j++) cin>>x[j];
+                for(int k=0;k<8;k++) cout<<lookup_level(x,k)<<' ';
+                cout<<'\n';
+            }
+            return 0;
+        }
+    }
+#endif
     if(seed==0){
         X x;
         while(cin>>x[0]){
