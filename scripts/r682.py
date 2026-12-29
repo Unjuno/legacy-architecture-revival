@@ -12,12 +12,13 @@ NODE = Struct('<HII')
 NONE = (1<<32)-1
 
 
-def build(seed,root,budget=32,width=128):
+def build(seed,root,budget=32,width=128,*,slots=16):
+    node = NODE if slots<=16 else Struct("<III")
     start = now()
-    rules = [sum(1<<i for i in c) for c in combinations(range(16),5)]
-    pool = random.Random(seed).sample([x for x in range(32768) if x.bit_count()==8],128)
+    rules = [sum(1<<i for i in c) for c in combinations(range(slots),5)]
+    pool = random.Random(seed).sample([x for x in range(1<<(slots-1)) if x.bit_count()==slots//2],128)
     if width>128:
-        rest = [x for x in range(32768) if x.bit_count()==8 and x not in set(pool)]
+        rest = [x for x in range(1<<(slots-1)) if x.bit_count()==slots//2 and x not in set(pool)]
         pool.extend(random.Random(seed+100).sample(rest,width-128))
     hits = [sum(1<<j for j,m in enumerate(rules) if (m&x).bit_count()>=3) for x in pool]
     table = bytearray()
@@ -29,8 +30,8 @@ def build(seed,root,budget=32,width=128):
             return NONE
         offset = len(table)
         if union.bit_count()==1:
-            table.extend(NODE.pack(rules[union.bit_length()-1],NONE,NONE))
-            return offset//NODE.size
+            table.extend(node.pack(rules[union.bit_length()-1],NONE,NONE))
+            return offset//node.size
         na,nb = a.bit_count(),b.bit_count()
         total = (q+1)*na+nb
         best = total
@@ -47,13 +48,13 @@ def build(seed,root,budget=32,width=128):
         if chosen is None:
             failures.append([q,na,nb])
             return NONE
-        table.extend(bytes(NODE.size))
+        table.extend(bytes(node.size))
         t = hits[chosen]
         rest = tuple(i for i in left if i!=chosen)
         no = emit(a&~t,(b&~t)|(a&t),rest,q-1)
         yes = emit(a&t,(b&t)|(a&~t),rest,q-1)
-        NODE.pack_into(table,offset,pool[chosen],no,yes)
-        return offset//NODE.size
+        node.pack_into(table,offset,pool[chosen],no,yes)
+        return offset//node.size
 
     entry = emit((1<<len(rules))-1,0,tuple(range(len(pool))),budget)
     elapsed = now()-start
