@@ -88,15 +88,15 @@ def stream(lemmas,seed):
     return [keys[i*8192:(i+1)*8192] for i in range(5)]
 
 
-def measure(arm,lemmas,graph,batches,pipe):
+def measure(arm,lemmas,graph,batches,pipe,sequence=versions,index_type=Reverse):
     snapshots = [memory()]
     start = now()
-    index = Reverse(lemmas,graph) if arm in ('reverse','patch') else None
+    index = index_type(lemmas,graph) if arm in ('reverse','patch','sets') else None
     index_ns = now()-start
     snapshots.append(memory())
     records = []
     query = None
-    for targets,batch in zip(versions,batches,strict=True):
+    for targets,batch in zip(sequence,batches,strict=True):
         start = now()
         query = None
         if index:
