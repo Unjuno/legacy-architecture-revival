@@ -1,3 +1,5 @@
+**[R540](results/r540/README.md)–[R544](results/r544/README.md) · Compact posterior** — Seven representatives per answer leaf replicated at 2.175× full classical throughput with 0.412 pp accuracy loss and 71.7% fewer packed bytes. Synthetic panel, eight requests per acquisition. Accuracy was 98.834%, below 99% absolute. Teacher comparison remains open.
+
 **[R538](results/r538/README.md)–[R539](results/r539/README.md) · Executable winners** — 32537/32768 correct on fresh synthetic requests. Native prepartitioning gave 1.45× at one use (669 ns including simulated acquisition), 1.05× at eight. Shared-prefix filtering failed to accelerate service. No teacher comparison.
 
 **[R536](results/r536/README.md)–[R537](results/r537/README.md) · Two stored answers and one live comparison** — Classical per-graph calibration reached 99.242% synthetic winner accuracy (99.194–99.290%). A further reply was needed on 38.109% of requests after two stored answers. Posterior enumeration and group-specific information are required. No online speed result.
