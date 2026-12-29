@@ -1,3 +1,5 @@
+**[R536](results/r536/README.md)–[R537](results/r537/README.md) · Two stored answers and one live comparison** — Classical per-graph calibration reached 99.242% synthetic winner accuracy (99.194–99.290%). A further reply was needed on 38.109% of requests after two stored answers. Posterior enumeration and group-specific information are required. No online speed result.
+
 **[R534](results/r534/README.md)–[R535](results/r535/README.md) · When questions can be reused** — With three replies and group access, optimal mean winner accuracy reached 99.91%. Acquiring all replies before seeing candidates has a 97.37% upper confidence endpoint on the synthetic panel. No deployment speed inference.
 
 **[R532](results/r532/README.md)–[R533](results/r533/README.md) · Two adaptive replies** — On the synthetic panel the frozen MLP improved winner accuracy by 3.57 pp over closest balance with the same rule builder. With group access and unrestricted decoding the estimated optimal mean was 98.938% (95% interval 98.913–98.963%). This is a conditional information limit, not a teacher speed result.
