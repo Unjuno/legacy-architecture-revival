@@ -32,7 +32,7 @@ def chunks(inputs,mode):
     return result
 
 
-def run(root,archive):
+def run(root,archive,seeds=seeds,modes=modes,engines=engines):
     root.mkdir()
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
     lemmas,graph,prep = load_db(archive)
@@ -49,7 +49,7 @@ def run(root,archive):
             source = streams(keys,seed)
             inputs = {mode:chunks(source,mode) for mode in modes}
             k,edits = schedule(bins,seed)
-            row = dict(seed=seed,hub=k,stable={},churn={})
+            row = dict(seed=seed,hub=k,**{m:{} for m in modes})
             order = [(mode,a) for mode in modes for a in engines]
             random.Random(seed).shuffle(order)
             for mode,arm in order:

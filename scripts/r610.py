@@ -26,6 +26,7 @@ def measure(arm,lemmas,graph,inputs,pipe,rebuild=False,edits=None,engine_type=No
     start_cpu = cpu()
     start = now()
     engine = (engine_type or methods[arm])(lemmas,graph)
+    decode = getattr(engine,"decode",None)
     setup = [now()-start,cpu()-start_cpu]
     snapshots.append(memory())
     times,outputs = [],[]
@@ -44,7 +45,10 @@ def measure(arm,lemmas,graph,inputs,pipe,rebuild=False,edits=None,engine_type=No
             tick = now()
             engine.update(targets,arm=='patch')
             updates += now()-tick
-            answers.append(bytes(map(engine.query,words)))
+            if decode is None:
+                answers.append(bytes(map(engine.query,words)))
+            else:
+                answers.append(decode(bytes(map(engine.query,words))))
         # Keep only the target-independent reverse index.
         if engine_type is not None:
             engine.clear_targets()
