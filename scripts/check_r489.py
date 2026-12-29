@@ -9,13 +9,14 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from experiments.faustus_minimal.priority_policy import ORDERS,compile_policy,acquire
 
 root = Path(sys.argv[1])
+fixed = int(sys.argv[2]) if len(sys.argv)>2 else 8
 winner = json.loads((root/'winner.json').read_text())
 laws = json.loads((root/'laws.json').read_text())
 prices = winner['prices']
 assert all(type(p)==int and p>=0 for p in prices) and len(prices)<=len(laws)+1
 base = json.loads(Path('results/r481/policy.json').read_text())['queries']
 table = winner['policy']
-assert all(table['queries'][b]==x for b,x in base.items() if len(b)<8)
+assert all(table['queries'][b]==x for b,x in base.items() if len(b)<fixed)
 packed = compile_policy(table,depth=10)
 D = 20**10
 prior = [19**(10-m.bit_count()) for m in range(1024)]
@@ -38,14 +39,14 @@ def score(state,depth):
 
 
 expected = []
-for i in range(256):
-    b = format(i,'08b')
+for i in range(1<<fixed):
+    b = format(i,f'0{fixed}b')
     state = [0]*48
     for j,y in enumerate(b):
         state = [m+((v^int(y))<<j) for m,v in zip(state,votes[tuple(base[b[:j]])])]
-    expected.append(score(state,8))
+    expected.append(score(state,fixed))
 assert sum(expected)==winner['score']
-observed = [0]*256
+observed = [0]*(1<<fixed)
 counts = [[0,0,0] for _ in range(2048)]
 with gzip.open(root/'out.gz','xb') as f:
     for i,(p,d) in enumerate(ORDERS):
@@ -63,7 +64,7 @@ with gzip.open(root/'out.gz','xb') as f:
             f.write(bytes([1+ORDERS.index(o) if o else 0]))
             counts[m][2 if not o else int(o!=(p,d))] += 1
             if o and m<1024:
-                observed[int(''.join(bits[:8]),2)] += gains[m]*int(o==(p,d))-99*penalty[m]
+                observed[int(''.join(bits[:fixed]),2)] += gains[m]*int(o==(p,d))-99*penalty[m]
 assert expected==observed
 
 

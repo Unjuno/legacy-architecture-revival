@@ -12,23 +12,23 @@ struct Plan {
     array<int,31> nodes{};
 };
 int vote[13][48], pairw[1024], prefixq[511];
-ll gain[1024];
+ll gain[1024], penalty[1024];
 long long leaves;
 
 Plan search(const State& state,int depth) {
     Plan best;
     if(depth==10) {
         ++leaves;
-        int total=0;
+        ll total=0;
         for(int i=0;i<48;i++) {
             int m=state[i];
-            total+=pairw[m];
+            total+=penalty[m];
             if(gain[m]>best.value) {
                 best.value=gain[m];
                 best.id=i;
             }
         }
-        best.value-=99LL*total*5120000000LL;
+        best.value-=99LL*total;
         if(best.value<=0) {best.value=0; best.id=-1;}
         best.nodes[0]=best.id;
         return best;
@@ -52,17 +52,24 @@ Plan search(const State& state,int depth) {
     return best;
 }
 
-int main() {
+int main(int argc,char** argv) {
     for(auto &v:vote) for(auto &x:v) {cin>>x; assert(x==0 || x==1);}
     for(auto &x:prefixq) {cin>>x; assert(x>=0 && x<13);}
     for(int m=0;m<1024;m++) {
+        if(argc==2) {
+            cin>>gain[m]>>penalty[m];
+            assert(gain[m]>=0 && penalty[m]>=0 && penalty[m]<=1000000000000000LL);
+            continue;
+        }
         cin>>pairw[m];
+        penalty[m]=pairw[m]*5120000000LL;
         ll w=1;
         for(int i=0;i<10-__builtin_popcount(m);i++) w*=19;
         gain[m]=w+100LL*pairw[m]*5120000000LL;
     }
     assert(cin);
     for(int k=1;k<=4;k++) {
+        if(argc==2 && k!=stoi(argv[1])) continue;
         int fixed=10-k;
         leaves=0;
         ll total=0;
