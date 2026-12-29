@@ -1,3 +1,5 @@
+**[R538](results/r538/README.md)–[R539](results/r539/README.md) · Executable winners** — 32537/32768 correct on fresh synthetic requests. Native prepartitioning gave 1.45× at one use (669 ns including simulated acquisition), 1.05× at eight. Shared-prefix filtering failed to accelerate service. No teacher comparison.
+
 **[R536](results/r536/README.md)–[R537](results/r537/README.md) · Two stored answers and one live comparison** — Classical per-graph calibration reached 99.242% synthetic winner accuracy (99.194–99.290%). A further reply was needed on 38.109% of requests after two stored answers. Posterior enumeration and group-specific information are required. No online speed result.
 
 **[R534](results/r534/README.md)–[R535](results/r535/README.md) · When questions can be reused** — With three replies and group access, optimal mean winner accuracy reached 99.91%. Acquiring all replies before seeing candidates has a 97.37% upper confidence endpoint on the synthetic panel. No deployment speed inference.
