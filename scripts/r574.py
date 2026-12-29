@@ -10,9 +10,9 @@ from r573 import dominance,initial,step,insert
 arms = ['compiled','vote','lazy','eager']
 
 
-def expand(state):
+def expand(state,select=step):
     live,pred = state
-    live,pair = step(live,pred)
+    live,pair = select(live,pred)
     if pair is None:
         return live[0]
     a,b = pair
@@ -22,11 +22,11 @@ def expand(state):
     return [a,b,(live,left),(live,right)]
 
 
-def tree_policy(g,eager,chains=4):
+def tree_policy(g,eager,chains=4,select=step):
     size = 0
     def fill(state):
         nonlocal size
-        node = expand(state)
+        node = expand(state,select)
         size += 1
         if eager and type(node) is list:
             node[2] = fill(node[2])

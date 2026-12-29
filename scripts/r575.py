@@ -72,7 +72,7 @@ def worker(m,c,data,make):
         sizes = []
         for i,r in enumerate(ranks,1):
             answers.append(ask_one(fn,r))
-            if m=='lazy' and i in (1,10,90):
+            if hasattr(fn,'size') and i in (1,10,90):
                 sizes.append(fn.size())
         end = now()
         jobs.append(dict(build=mid-start,ns=end-start,sizes=sizes,answers=answers))
