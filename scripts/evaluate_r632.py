@@ -16,7 +16,7 @@ def calibrator():
     root = Path(__file__).resolve().parents[1]/'results/r628'
     rows = map(json.loads,(root/'probes.jsonl').read_text().splitlines())
     pool = {k:v for row in rows if not row['nonce'] for k,v in row['scores'].items()}
-    gold = {k:y for _,_,g in r628.inventories() for k in g}
+    gold = {k:y for _,_,g in r628.inventories() for k,y in g.items()}
     assert set(pool)==set(gold) and len(pool)==64
     net = LogisticRegression(C=1,solver='lbfgs',max_iter=1000)
     net.fit(np.log(list(pool.values())),[gold[k] for k in pool])
