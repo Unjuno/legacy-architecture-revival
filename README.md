@@ -1,3 +1,5 @@
+**[R645–648](results/r645/README.md) · Expanding the predicate bank** — Labeled single-fact support raised complete recovery from 267 to 295 of 768, including three newly covered records. Closed-bank teacher labels yielded 246. Better support-label accuracy did not predict better downstream sets. Exploratory R638 split reuse.
+
 **[R637–644](results/r638/README.md) · WebNLG predicate recovery** — Across 768 held-out records the 190-output sparse decoder recovered 267 complete sets versus 273 for fusion. Its 188× warm speed ratio did not establish quality retention. Dual storage cut sparse payload from 74.20 to 9.10 MB with identical decisions and higher latency.
 
 **[R634–636](results/r634/README.md) · FewRel train-only transfer** — Direct supervised TF-IDF scored 62/72 on external sentences and averaged 85.55× the warm speed of the MiniLM baseline on synthetic query batches. The paired path accuracy interval did not establish noninferiority. Exploratory reuse of R25 splits.
