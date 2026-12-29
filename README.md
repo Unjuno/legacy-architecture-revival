@@ -1,3 +1,5 @@
+**[R671–676](results/r671/README.md) · Compiling voting rules** — On 1,260 synthetic tasks a learned direct decoder recovered 554 masks, learned shortlists 1,173 and enumeration 1,235. A packed index reproduced enumeration. Projected construction speed at 100 tasks ranged from 1.96× to 4.56×. Size-routed WebNLG graphs did not beat the lexical baseline.
+
 **[R668–670](results/r668/README.md) · Limits of predicate summaries** — A learned switch repaired two sets and broke three. A separate construction shows that exact low-order marginals plus the size histogram can leave the optimal set ambiguous. Proof and enumeration through order ten included.
 
 **[R665–667](results/r665/README.md) · Ranking and count errors overlap** — Only 54 of 132 ranking misses can be repaired at fixed count. Whole-set retrieval and learned graph features fell short of the 322/535 lexical baseline on reused development data.
