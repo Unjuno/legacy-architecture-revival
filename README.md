@@ -1,3 +1,5 @@
+**[R491](results/r491/README.md) and [R492](results/r492/README.md) · Three free comparisons** — With the first seven R481 probes fixed, independent correct adoption cannot exceed 59.278% under the joint 1% installed-error requirement.
+
 **[R489](results/r489/README.md) and [R490](results/r490/README.md) · Two free comparisons** — Under the full paired-risk requirement, retaining R481’s first eight probes caps independent correct adoption at 54.583%.
 
 **[R487](results/r487/README.md) and [R488](results/r488/README.md) · Where must questions change?** — Keeping R481’s first nine comparisons limits independent correct adoption to 52.358% under the full paired-error requirement. Redesigning two to four remains unresolved.
