@@ -66,7 +66,7 @@ def train(groups,idx,seed):
     models = {}
     for arm,x,label in zip(arms[-2:],inputs,[y,y.ravel()]):
         start = now()
-        model = MLPRegressor((32,),activation='tanh',max_iter=100,random_state=seed)
+        model = MLPRegressor(hidden_layer_sizes=(32,),activation='tanh',max_iter=100,random_state=seed)
         model.fit(x,label)
         costs.append([now()-start,model.n_iter_])
         models[arm] = model
