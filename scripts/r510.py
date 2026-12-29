@@ -46,12 +46,26 @@ def stream(seed,arm):
 
 
 start = now()
-keys = domain()
+if len(sys.argv)==5:
+    first = 51101
+    census = subprocess.check_output([sys.argv[3]],text=True)
+    elapsed = now()-start
+    (root/'witness.txt').write_text(census)
+    lines = census.splitlines()
+    ids = [int(line.split()[0]) for line in lines[1:]]
+    keys = [tuple((key>>j)&15 for j in range(28,-1,-4)) for key in ids]
+    check = subprocess.check_output([sys.argv[4]],text=True).splitlines()
+    assert check[0]==lines[0] and ids==list(map(int,check[1:]))
+else:
+    first = 51001
+    keys = domain()
 meta = dict(keys=len(keys),domain_ns=now()-start,cpu=list(os.sched_getaffinity(0)),
             host=subprocess.getoutput('grep -m1 "model name" /proc/cpuinfo'),
             MHz=subprocess.getoutput('grep -m1 MHz /proc/cpuinfo'),
             revision=subprocess.getoutput('git rev-parse HEAD'),python=sys.version,numpy=np.__version__,
             compiler=subprocess.getoutput('g++ --version | head -1'),conversion_ns={})
+if first==51101:
+    meta.update(census_ns=elapsed,first=first)
 assert all(0<=v<16 for x in keys for v in x) and len(keys)<65536
 text = ''.join(' '.join(map(str,x))+'\n' for x in keys)
 for seed in range(50901,50904):
@@ -76,8 +90,8 @@ for seed in range(50901,50904):
     assert np.array_equal(ranks,native_ranks)
 with (root/'blocks.jsonl').open('x') as f:
     blocks = []
-    for block in range(51001,51022):
-        seed = 50901+(block-51001)%3
+    for block in range(first,first+21):
+        seed = 50901+(block-first)%3
         results = {}
         for arm in random.Random(block).sample(range(3),3):
             path = root/f'{seed}.{"table" if arm==1 else "bin"}'

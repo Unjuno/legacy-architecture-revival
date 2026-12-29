@@ -13,6 +13,9 @@ for seed in range(50901,50904):
     assert len(records)==meta['keys']
     ids = records['key'].astype(np.int64)
     assert np.all(np.diff(ids)>0)
+    if meta.get('first')==51101:
+        lines = (root/'witness.txt').read_text().splitlines()
+        assert ids.tolist()==[int(line.split()[0]) for line in lines[1:]]
     x = ((ids[:,None] >> np.arange(28,-1,-4)) & 15).astype(float)
     with np.load(f'results/r509/{seed}.npz') as net:
         a,b,c,d = [net[f'arr_{i}'] for i in range(4)]
@@ -24,7 +27,8 @@ for seed in range(50901,50904):
         assert records['values'][:,j].tolist()==[order[s] for s in bins]
 rows = [json.loads(line) for line in (root/'blocks.jsonl').read_text().splitlines()]
 tasks = [json.loads(line) for line in Path('results/r509/runs.jsonl').read_text().splitlines()]
-assert [r['seed'] for r in rows]==list(range(51001,51022))
+first = meta.get('first',51001)
+assert [r['seed'] for r in rows]==list(range(first,first+21))
 for i,r in enumerate(rows):
     assert r['fit']==50901+i%3
     for arm,v in r['results'].items():
