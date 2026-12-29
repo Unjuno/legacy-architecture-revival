@@ -16,7 +16,7 @@ from r485 import votes
 FOUR = sys.argv[3:]==["four"]
 SCALE = 5000 if FOUR or sys.argv[3:]==["fine"] else 100
 
-def optimize(k,prices,laws):
+def optimize(k,prices,laws,with_margin=False):
     size = 1<<(10-k)
     queries = {b:x for b,x in base.items() if len(b)<10-k}
     actions = []
@@ -58,7 +58,8 @@ def optimize(k,prices,laws):
         (29*margin[:,0]+margin[:,edges[np.arange(11),law]].sum(axis=1))*(D//40)
         for law in laws])
     assert (coeff@np.array([SCALE]+prices,dtype=object)).tolist()==values
-    return sum(values),dict(queries=queries,actions=actions),outcomes.sum(axis=0),coeff
+    result = sum(values),dict(queries=queries,actions=actions),outcomes.sum(axis=0),coeff
+    return (*result,margin) if with_margin else result
 
 def run(root):
     root.mkdir()
