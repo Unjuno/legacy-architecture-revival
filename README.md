@@ -1,3 +1,5 @@
+**[R628–629](results/r628/README.md) · Relation counts** — Classical assignment with supplied counts recovered all 64 synthetic labels. Forcing equal counts on shifted inventories imposed at least eight errors and produced nine. Single-pass confidence review remained inconclusive.
+
 **[R626–627](results/r626/README.md) · Review versus a second prediction** — Disagreement targeting beat expected random review by 7.44 points on one synthetic inventory. A second prediction alone matched it there, but lost 9.03 points on older wording.
 
 **[R624–625](results/r624/README.md) · Coverage and teacher errors** — On 16 new synthetic forms, full registration reached 92.01% versus 92.36% direct teacher accuracy. Noninferiority remains uncertain. Five-vote probes produced zero perfect banks in 12 trials.
