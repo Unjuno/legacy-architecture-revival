@@ -1,3 +1,5 @@
+**[R571–572](results/r571/README.md) · Factored order masks** — Process peak fell 19.48% vs recursive dense storage with identical trees. A table-free scan was fast for single use but required 4.35 additional comparisons, failing its question budget.
+
 **[R569–570](results/r569/README.md) · Exact entropy shortcuts** — Screening skipped 29.16% of entropy evaluations with identical trees. On fresh groups, its incremental typical time saving over binary arithmetic was 4.8%, uncertain against a 5% target.
 
 **[R567–568](results/r567/README.md) · Four chains** — Partial reuse helped online but fresh construction was cheapest at 10,000 builds. Learned ordering improved on fixed eight-pair lists, yet averaged 23.93 internal nodes versus 9.77 for exhaustive entropy and took longer.
