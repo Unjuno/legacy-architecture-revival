@@ -12,7 +12,7 @@ from check_r555 import audit
 arms = ['compiled','first','cached_skip','ratio']+fits
 
 
-def setup():
+def setup(encoder=None):
     log = json.loads(Path('results/r556/training.json').read_text())
     tables = {}
     costs = dict(first=0,cached_skip=0)
@@ -25,7 +25,7 @@ def setup():
         costs[k] = log['extract_ns']+v['train_ns']+v['compile_ns']
 
     def policy(rows,d,g,oracle,mode):
-        return solve(rows,d,g,oracle,'cached_skip' if mode=='cached_skip' else 'first',tables.get(mode))
+        return solve(rows,d,g,oracle,'cached_skip' if mode=='cached_skip' else "first",tables.get(mode),encoder)
     return policy,costs
 
 
