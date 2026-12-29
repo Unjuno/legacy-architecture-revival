@@ -1,3 +1,5 @@
+**[R615–616](results/r615/README.md) · Learning a deletion rule** — A measured threshold cut warm deletion time by 35.32% versus the R614 rule. A tiny MLP chose the same actions. Parent-specific decisions led on warm copies but showed no clear full-stream advantage.
+
 **[R613–614](results/r613/README.md) · Concentrated graph edits** — Choosing individual or grouped removal by parent count cut deletion time by 51–60% on a balanced mixture. Full-path savings from list repair versus rebuilding remain uncertain under concentrated edits.
 
 **[R612](results/r612/README.md) · Editing WordNet links** — Repairing reverse lists saved 23.68% versus rebuilding on synthetic deletions and restorations. The 10% advantage over forward memo remains uncertain. Ignoring edits would corrupt 0.471% of masks in the disrupted streams.
