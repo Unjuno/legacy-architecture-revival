@@ -1,3 +1,5 @@
+**[R604–605](results/r604/README.md) · WordNet memory tradeoffs** — A lazy byte array saved 2,142 KiB of peak RSS versus the eager dictionary. Both compact arrays and a disposable graph matched all 117,798 noun keys. Twofold speed with no added peak versus shared traversal remains uncertain.
+
 **[R602–603](results/r602/README.md) · WordNet noun reachability** — Compiling five flags beat shared traversal at 32,768 and 65,536 queries, lost at 1,024 and 8,192, and raised median peak RSS. At 65,536 queries the ratio was 2.65× on a loaded graph and 1.22× including extraction and parsing.
 
 **[R601](results/r601/README.md) · Scaling exact query policies** — With three synthetic probes, dynamic programming saved 75.43% over enumeration for construction plus one replay with identical trees. Enumeration won at two probes. Reusing a built tree removes the construction advantage from subsequent calls.
