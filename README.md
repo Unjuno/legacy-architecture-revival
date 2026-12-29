@@ -1,3 +1,5 @@
+**[R509](results/r509/README.md) and [R510](results/r510/README.md) · Size-aware questions** — Learned selection gains 1.03 and 1.35 pp over a fixed switch on two panels. Both lower bounds fall below 1 pp. Exact rank compilation expands the model 19.1× for a 1.30× selector speedup.
+
 **[R507](results/r507/README.md) and [R508](results/r508/README.md) · Which question helps?** — Training on winner agreement gains 2.63 pp over learning balanced splits for six candidates, but only 0.11 pp over early priority. At 64 candidates, closest balance leads early priority by 3.25 pp.
 
 **[R504](results/r504/README.md)–[R506](results/r506/README.md) · Learned question selection** — Native MLP proposals beat exact DP 3.32× for selection and 1.87× through downstream decisions. Cheap balance was competitive overall. Original cross-backend tie failure retained in [R505](results/r505/README.md).
