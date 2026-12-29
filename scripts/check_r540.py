@@ -1,0 +1,82 @@
+"""Independent permutation replay of emitted winner and question bytes."""
+from collections import defaultdict
+from itertools import combinations,permutations
+import json
+from pathlib import Path
+import random
+import sys
+import numpy as np
+
+root = Path(sys.argv[1])
+report = json.loads((root/'report.json').read_text())
+arms = list(report['arms'])
+pool = np.array(list(permutations(range(8))),dtype=np.int16)
+trees = list(map(json.loads,Path('results/r537/trees.jsonl').read_text().splitlines()))
+tasks = list(map(json.loads,Path('results/r509/runs.jsonl').read_text().splitlines()))
+samples = defaultdict(list)
+for seed in range(53801,53805):
+    rng = random.Random(seed)
+    for _ in range(1024):
+        i = rng.randrange(512)
+        h = rng.randrange(trees[i]['n'])
+        groups = [rng.sample(range(256),64) for _ in range(8)]
+        samples[i].append((h,groups))
+raw = {a:np.fromfile(root/(a+'.bin'),dtype=np.uint8).reshape(4096,8,2) for a in arms}
+ids = defaultdict(list)
+for j,line in enumerate(Path('results/r538/tasks.jsonl').read_text().splitlines()):
+    ids[json.loads(line)['graph']].append(j)
+rr = random.Random(54000)
+sizes = dict.fromkeys(arms,0)
+for i,row in enumerate(tasks):
+    t = row['task']
+    edges = set(map(tuple,t['edges']))
+    ranks = pool
+    for a,b in sorted(edges):
+        ranks = ranks[ranks[:,a]<ranks[:,b]]
+    ranks = np.array(sorted(map(tuple,ranks.argsort(axis=1).tolist()))).argsort(axis=1)
+    qs = [q for q in combinations(range(8),2) if q not in edges and q[::-1] not in edges]
+    answers = np.array([ranks[:,a]<ranks[:,b] for a,b in qs]).T
+    q,yes,no = trees[i]['tree']
+    leaf = 2*answers[:,q]+np.where(answers[:,q],answers[:,yes[0]],answers[:,no[0]])
+    for j in range(4):
+        candidates = np.where(leaf==j)[0].tolist()
+        selection = {'full':candidates}
+        for k in [4,8,16]:
+            n = len(candidates)
+            selection[f'mid{k}'] = candidates if n<=k else [candidates[int(n*(b+.5)/k)] for b in range(k)]
+        selection['random8'] = candidates if n<=8 else sorted(rr.sample(candidates,8))
+        for a in arms:
+            sizes[a] += len(selection[a])*10
+        sub = [(z,h,g) for z,(h,g) in zip(ids[i],samples[i],strict=True) if leaf[h]==j]
+        if not sub:
+            continue
+        idx,h,g = zip(*sub)
+        g = np.array(g).reshape(-1,64)
+        bits = ((g[:,:,None]>>np.arange(8))&1)*t['d']
+        for a in arms:
+            sel = selection[a]
+            win = (bits@(128>>ranks[sel].T)).argmax(axis=1)
+            # Candidate order is the stable tie breaker.
+            votes = (win[:,:,None]==np.arange(64)).astype(np.int16)
+            total = votes.sum(axis=1)
+            positive = votes.transpose(0,2,1)@answers[sel].astype(np.int16)
+            negative = total[:,:,None]-positive
+            gains = positive.max(axis=1)+negative.max(axis=1)
+            pick = np.column_stack([total.max(axis=1),gains]).argmax(axis=1)
+            direction = np.repeat(answers[list(h)],8,axis=0)
+            final = np.where(direction[:,None,:],positive,negative)
+            hist = np.concatenate([total[:,:,None],final],axis=2)
+            winners = hist[np.arange(len(g)),:,pick].argmax(axis=1)
+            predicted = np.column_stack([pick,g[np.arange(len(g)),winners]])
+            assert np.array_equal(predicted,raw[a][list(idx)].reshape(-1,2))
+for a in arms:
+    assert sizes[a]+512*15==report['arms'][a]['bytes']
+gold = np.fromfile('results/r538/expected.bin',dtype=np.uint8).reshape(-1,3)[:,2]
+base = raw['full'].reshape(-1,2)
+for a in arms:
+    q,w = raw[a].reshape(-1,2).T
+    lost = (base[:,1]==gold)&(w!=gold)
+    assert lost.sum()==report['arms'][a]['loss']
+    print(a,'lost, skipped vs live, changed live, same query',
+          lost.sum(),(lost&(q==0)&(base[:,0]!=0)).sum(),(lost&(q!=0)&(base[:,0]!=q)).sum(),
+          (lost&(base[:,0]==q)).sum())
