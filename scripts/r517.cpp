@@ -64,6 +64,13 @@ Output run(const Task& t,int k,int arm,int repeats){
     Nibbles table(out.rule);
 #endif
     const Byte* v=t.groups[k].data();
+#ifdef R520
+    if(sizes[k]>=16){
+        VectorScores vec(table);
+        for(int j=0;j<repeats;j++) out.winners[j]=vec.winner(v+j*sizes[k],sizes[k]);
+        return out;
+    }
+#endif
     for(int j=0;j<repeats;j++){
         int best=-1;
         for(int l=0;l<sizes[k];l++){
@@ -126,6 +133,15 @@ int main(int argc,char** argv){
         auto result=run(t,k,arm,repeats);
 #ifdef R519
         Nibbles check(result.rule);
+#ifdef R520
+        VectorScores vec(check);
+        for(int base=0;base<256;base+=16){
+            Byte input16[16],output16[16];
+            for(int j=0;j<16;j++) input16[j]=base+j;
+            _mm_storeu_si128(reinterpret_cast<__m128i*>(output16),vec.score(input16));
+            for(int j=0;j<16;j++) assert(output16[j]==check.score(input16[j]));
+        }
+#endif
         for(int v=0;v<256;v++){
             int score=0;
             for(int b:result.rule) score=score*2+(((v>>(b>>1))&1)==(b&1));
