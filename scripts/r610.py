@@ -21,7 +21,7 @@ def streams(keys,seed):
     return [plan(keys,10*seed+j,4096,'online') for j in range(4)]
 
 
-def measure(arm,lemmas,graph,inputs,pipe,rebuild=False):
+def measure(arm,lemmas,graph,inputs,pipe,rebuild=False,edits=None):
     snapshots = [memory()]
     start_cpu = cpu()
     start = now()
@@ -29,9 +29,12 @@ def measure(arm,lemmas,graph,inputs,pipe,rebuild=False):
     setup = [now()-start,cpu()-start_cpu]
     snapshots.append(memory())
     times,outputs = [],[]
+    edit_times = []
     for j,batches in enumerate(inputs):
         start_cpu = cpu()
         start = now()
+        if edits:
+            edit_times.append(edits(j,engine,graph))
         if rebuild and j:
             del engine
             engine = methods[arm](lemmas,graph)
@@ -54,7 +57,10 @@ def measure(arm,lemmas,graph,inputs,pipe,rebuild=False):
         times.append([updates,now()-start,cpu()-start_cpu])
         snapshots.append(memory())
         outputs.append(answers)
-    pipe.send((dict(setup=setup,times=times,kib=snapshots),outputs))
+    record = dict(setup=setup,times=times,kib=snapshots)
+    if edits:
+        record['edit_ns'] = edit_times
+    pipe.send((record,outputs))
     pipe.close()
 
 
