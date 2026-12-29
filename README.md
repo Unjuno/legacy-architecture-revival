@@ -1,3 +1,5 @@
+**[R632–633](results/r632/README.md) · Missing relations** — Forcing all four relations when one was absent capped synthetic chain accuracy at 77.31%. Calibration alone reached 97.16%. A learned selector reproduced the same 336 tables.
+
 **[R630–631](results/r630/README.md) · Learned counts versus direct tables** — On 72 new synthetic frames, simple linear calibration plus four mandatory relation slots scored 98.87% on path queries. This exploratory control needs validation when relations can be absent.
 
 **[R628–629](results/r628/README.md) · Relation counts** — Classical assignment with supplied counts recovered all 64 synthetic labels. Forcing equal counts on shifted inventories imposed at least eight errors and produced nine. Single-pass confidence review remained inconclusive.
