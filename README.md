@@ -1,3 +1,5 @@
+**[R511](results/r511/README.md) and [R512](results/r512/README.md) · Exact pruning** — Only 693 of 2692 feature keys are reachable. Keeping only possible winners preserves decisions in 7244–7532 bytes, still above the 2824-byte MLP.
+
 **[R509](results/r509/README.md) and [R510](results/r510/README.md) · Size-aware questions** — Learned selection gains 1.03 and 1.35 pp over a fixed switch on two panels. Both lower bounds fall below 1 pp. Exact rank compilation expands the model 19.1× for a 1.30× selector speedup.
 
 **[R507](results/r507/README.md) and [R508](results/r508/README.md) · Which question helps?** — Training on winner agreement gains 2.63 pp over learning balanced splits for six candidates, but only 0.11 pp over early priority. At 64 candidates, closest balance leads early priority by 3.25 pp.
