@@ -39,8 +39,8 @@ def restore(tree,slots,tests):
     return [k,restore(a,slots,tests),restore(b,slots,tests)]
 
 
-def build(g,method,libs):
-    y = labels(g)
+def build(g,method,libs,encoder=labels):
+    y = encoder(g)
     if method=='entropy':
         return generate(y),False
     lib,transforms = libs[method]
@@ -88,35 +88,48 @@ def report(rows,meta,methods):
                 status='FAIL' if lost or delta.mean()+rad<0 else 'PASS' if delta.mean()-rad>=0 else 'UNCERTAIN')
 
 
-def run(out):
+def run(out,number=564,prepare=None):
     out.mkdir()
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
     meta = dict(revision=subprocess.getoutput('git rev-parse HEAD'),python=sys.version,numpy=np.__version__,
                 cpu=list(os.sched_getaffinity(0)),hardware=subprocess.getoutput("grep -m2 -E 'model name|MHz' /proc/cpuinfo"))
     training = [json.loads(line)['group'] for line in Path('results/r560/runs.jsonl').read_text().splitlines()]
     libs = {}
-    for m in ['direct','canonical']:
+    methods = ['direct','canonical','entropy']
+    encoders = dict.fromkeys(methods,labels)
+    if prepare:
+        methods = ['entropy','canonical','scalar']
         start = now()
-        transforms = maps() if m=='canonical' else None
+        packed = prepare()
+        elapsed = now()-start
+        meta['entropy'] = dict(ns=elapsed)
+        meta['table_ns'] = elapsed
+        encoders = dict(entropy=packed,canonical=packed,scalar=labels)
+    for m in methods:
+        if m=='entropy':
+            continue
+        start = now()
+        transforms = maps() if m!='direct' else None
         lib = {}
         for g in training:
-            key,_,_ = encode(labels(g),transforms)
+            key,_,_ = encode(encoders[m](g),transforms)
             if key not in lib:
                 lib[key] = exact(key)
         elapsed = now()-start
+        if m=='canonical' and prepare:
+            elapsed += meta['table_ns']
         blob = json.dumps({k.hex():v for k,v in lib.items()},separators=(',',':')).encode()
         meta[m] = dict(ns=elapsed,size=len(lib),bytes=len(blob))
         (out/(m+'.json')).write_bytes(blob)
         libs[m] = lib,transforms
     (out/'meta.json').write_text(json.dumps(meta,indent=2)+'\n')
-    methods = list(libs)+['entropy']
     rows = []
     with (out/'runs.jsonl').open('x') as f:
-        for seed,j,g in groups():
+        for seed,j,g in groups(number):
             jobs = {}
             for m in random.Random(f'{seed}:{j}').sample(methods,len(methods)):
                 start = now()
-                tree,hit = build(g,m,libs)
+                tree,hit = build(g,m,libs,encoders[m])
                 mid = now()
                 answers = [execute(tree,k) for k in range(90)]
                 end = now()
