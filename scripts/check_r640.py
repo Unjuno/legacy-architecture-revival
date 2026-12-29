@@ -11,8 +11,13 @@ def audit(targets,models,root):
     info = read(targets/'targets.json')
     data = read(models/'models.json')
     index = np.array(info['truth'])
+    return check(info,data,root,('fusion','mixed','sparse'))
+
+
+def check(info,data,root,arms):
+    index = np.array(info['truth'])
     report,latency = {},{}
-    for arm in ('fusion','mixed','sparse'):
+    for arm in arms:
         rss,load,size,times,warm = [],[],[],[],[]
         expected = [np.flatnonzero(v).tolist() for v in data[arm]['pred']]
         for i in range(3):
