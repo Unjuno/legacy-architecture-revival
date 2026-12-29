@@ -2,7 +2,7 @@
 #include <immintrin.h>
 
 // Bit zero corresponds to the first candidate in this chunk.
-inline Byte chunk_winner(const Rule& rule,const Byte* p,int n){
+inline Byte chunk_index(const Rule& rule,const Byte* p,int n){
     uint64_t live=n==64?~uint64_t(0):(uint64_t(1)<<n)-1;
     auto v=_mm512_maskz_loadu_epi8(live,p);
     for(int b:rule){
@@ -12,7 +12,10 @@ inline Byte chunk_winner(const Rule& rule,const Byte* p,int n){
         if(uint64_t next=live&mask) live=next;
         if(!(live&(live-1))) break;
     }
-    return p[__builtin_ctzll(live)];
+    return __builtin_ctzll(live);
+}
+inline Byte chunk_winner(const Rule& rule,const Byte* p,int n){
+    return p[chunk_index(rule,p,n)];
 }
 inline Byte mask_winner(const Rule& rule,const Byte* p,int n){
     assert(n>0 && n<=128);

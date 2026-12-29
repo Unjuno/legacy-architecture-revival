@@ -29,7 +29,7 @@ struct Output {
 };
 static_assert(sizeof(Output)==17);
 
-Output run(const Task& t,int k,int arm,int repeats){
+Output acquire_rule(const Task& t,int k,int arm){
     X sign;
     Graph g{};
     for(int i=0;i<8;i++) sign[i]=t.ask(i,-1);
@@ -63,6 +63,11 @@ Output run(const Task& t,int k,int arm,int repeats){
         int i=unsigned(key[j])&7;
         out.rule[j]=2*i+(sign[i]>0);
     }
+    return out;
+}
+
+Output run(const Task& t,int k,int arm,int repeats){
+    auto out=acquire_rule(t,k,arm);
 #ifdef R519
     Nibbles table(out.rule);
 #endif
@@ -94,6 +99,7 @@ Output run(const Task& t,int k,int arm,int repeats){
     return out;
 }
 
+#ifndef R526
 int main(int argc,char** argv){
     assert(argc==6);
     int arm=stoi(argv[1]),seed=stoi(argv[3]),repeats=stoi(argv[4]);
@@ -193,3 +199,4 @@ int main(int argc,char** argv){
     cerr<<ns<<" "<<peak<<" "<<sum<<"\n";
 #endif
 }
+#endif

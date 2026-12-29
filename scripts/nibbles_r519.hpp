@@ -35,7 +35,7 @@ struct VectorScores {
         return _mm_xor_si128(_mm_shuffle_epi8(lo,_mm_and_si128(v,mask)),
             _mm_shuffle_epi8(hi,_mm_and_si128(_mm_srli_epi16(v,4),mask)));
     }
-    Byte winner(const Byte* p,int n) const {
+    Byte winner_index(const Byte* p,int n) const {
         assert(n>=16 && n<=128 && n%16==0);
         __m128i scores[8];
         auto best=_mm_setzero_si128();
@@ -50,9 +50,12 @@ struct VectorScores {
         auto peak=_mm_shuffle_epi8(best,_mm_setzero_si128());
         for(int j=0;j<n;j+=16){
             unsigned matches=_mm_movemask_epi8(_mm_cmpeq_epi8(scores[j/16],peak));
-            if(matches) return p[j+__builtin_ctz(matches)];
+            if(matches) return j+__builtin_ctz(matches);
         }
         abort();
+    }
+    Byte winner(const Byte* p,int n) const {
+        return p[winner_index(p,n)];
     }
 };
 #endif
