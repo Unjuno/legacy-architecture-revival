@@ -1,3 +1,5 @@
+**[R519](results/r519/README.md)–[R521](results/r521/README.md) · Downstream compilation** — At eight uses, vector tables versus direct scoring with a vectorized MLP gave 2.12× (1.89–2.45). With the same fast executor, changing the selector gave only 1.17×. The system gate remains unmet.
+
 **[R516](results/r516/README.md)–[R518](results/r518/README.md) · Full acquisition cost** — Binary32 preserves every question in 1412 bytes. Integer levels achieve 1.32× through one group and 1.15× through eight. Even a recorded question gives only 1.48× at eight uses. No system speed gate passed.
 
 **[R513](results/r513/README.md)–[R515](results/r515/README.md) · Shared integer levels** — Exact question choices fit in 2595–2730 bytes including the coefficient table versus 2824 bytes for the float64 MLP. Selector speed ratio 2.07× (1.91–2.43). Median peak RAM exceeded the MLP by 4 KiB. Resource gate failed.
