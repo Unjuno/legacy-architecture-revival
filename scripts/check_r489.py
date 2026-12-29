@@ -40,13 +40,22 @@ def score(state,depth):
                    for y in (0,1)) for row in votes.values())
 
 
-expected = []
+states = []
 for i in range(1<<fixed):
     b = format(i,f'0{fixed}b')
     state = [0]*48
     for j,y in enumerate(b):
         state = [m+((v^int(y))<<j) for m,v in zip(state,votes[tuple(base[b[:j]])])]
-    expected.append(score(state,fixed))
+    states.append(state)
+if len(sys.argv)>3:
+    import subprocess
+    digits = [[v^y for v in row] for row in votes.values() for y in (0,1)]
+    lines = [[fixed],gains,penalty,*digits,*states]
+    data = ''.join(' '.join(map(str,line))+'\n' for line in lines)
+    expected = list(map(int,subprocess.check_output([sys.argv[3]],input=data,text=True).split()))
+    assert len(expected)==len(states)
+else:
+    expected = [score(state,fixed) for state in states]
 assert sum(expected)==winner['score']
 observed = [0]*(1<<fixed)
 counts = [[0,0,0] for _ in range(2048)]
