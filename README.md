@@ -1,3 +1,5 @@
+**[R532](results/r532/README.md)–[R533](results/r533/README.md) · Two adaptive replies** — On the synthetic panel the frozen MLP improved winner accuracy by 3.57 pp over closest balance with the same rule builder. With group access and unrestricted decoding the estimated optimal mean was 98.938% (95% interval 98.913–98.963%). This is a conditional information limit, not a teacher speed result.
+
 **[R530](results/r530/README.md)–[R531](results/r531/README.md) · Limits of one comparison** — Incremental closure was inconclusive at 1.10×. On the fixed synthetic R509 panel, even a group-aware optimal question and decoder reached an estimated 94.39% winner accuracy (95% upper endpoint 97.85%) under uniform compatible orders.
 
 **[R528](results/r528/README.md)–[R529](results/r529/README.md) · Single-use acquisition** — Filtering alone missed 2× with both selectors. Changing shared graph processing gave 1.49× with the MLP and 1.42× with integer levels at 64 candidates. Synthetic inputs, unchanged outputs, no system pass.
