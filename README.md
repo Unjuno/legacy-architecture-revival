@@ -1,3 +1,5 @@
+**[R601](results/r601/README.md) · Scaling exact query policies** — With three synthetic probes, dynamic programming saved 75.43% over enumeration for construction plus one replay with identical trees. Enumeration won at two probes. Reusing a built tree removes the construction advantage from subsequent calls.
+
 **[R600](results/r600/README.md) · Policy alignment** — Aligning input and output coordinates improved synthetic table recovery by 9.40 points. Quadrupling histories alone gave no measurable gain. Empirical search still led at 78.58%.
 
 **[R599](results/r599/README.md) · Held-out query policies** — Vectorized empirical search recovered 77.88% of synthetic tables. Learned scoring selected identical policies at higher cost. Direct neural generation recovered 58.65%, below greedy at 76.46%.
