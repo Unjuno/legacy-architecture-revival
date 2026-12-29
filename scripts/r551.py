@@ -23,7 +23,7 @@ def draw(seed,trial,count=512):
     qs = [(a,b) for a,b in combinations(range(24),2) if cid[a]!=cid[b]]
     # Stable sorting repeated chain labels locates each successive field.
     gen = np.random.default_rng([seed,trial])
-    labels = gen.permuted(np.broadcast_to(np.repeat(np.arange(8),3),(512,24)),axis=1)
+    labels = gen.permuted(np.broadcast_to(np.repeat(np.arange(8),3),(count,24)),axis=1)
     ranks = labels.argsort(axis=1,kind='stable')[:,rows.ravel().argsort()]
     return rows,d,group,qs,ranks
 

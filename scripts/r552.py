@@ -10,6 +10,7 @@ from r551 import draw,interval
 
 
 def summarize(rows):
+    assert len(rows)==1024 and all([sum(v) for v in r["counts"]]==[512,512] for r in rows)
     bounds = []
     for k in range(6):
         high,low = [],[]
@@ -34,6 +35,7 @@ def main(root):
         for seed in range(55201,55205):
             for trial in range(256):
                 chains,d,group,_,ranks = draw(seed,trial,1024)
+                assert ranks.shape==(1024,24)
                 assert (np.diff(ranks[:,chains],axis=2)>0).all()
                 bits = ((group[:,None]>>np.arange(24))&1)*d
                 truth = (bits@(1<<(23-ranks.T))).argmax(axis=0)
