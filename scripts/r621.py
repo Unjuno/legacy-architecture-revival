@@ -62,7 +62,7 @@ def teacher(model_dir, *, probabilities=False, embeddings=False):
     from experiments.r61_faustus_transfer import h2_dev as h
     import joblib
     import numpy as np
-    head = joblib.load(heads/'teacher.joblib')
+    head = None if embeddings else joblib.load(heads/'teacher.joblib')
     _,_,_,session,tok = h.embed(['warmup'],model_dir)
     inputs = {x.name:x.type for x in session.get_inputs()}
 
