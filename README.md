@@ -1,3 +1,5 @@
+**[R560–561](results/r560/README.md) · Candidate-aware question trees** — On six fields, freeing the first provisional order saved 0.082 expected questions with optimal continuation. Learned tree construction beat repeated first conflict but lost to greedy entropy in both queries and construction time.
+
 **[R558–559](results/r558/README.md) · Faster masks** — Vectorization sped up cached decisions 2.44× with identical questions. Frozen learned tables still lost to compiled first even with free training. Synthetic interactive tasks, no teacher speed claim.
 
 **[R555–557](results/r555/README.md) · Exact decisions under query costs** — Learned rank tables failed both the question and amortized time targets. Cached skipping was fastest locally. With a modeled 1 ms per reply, compiled first conflict reduced mean time from 22.19 to 20.04 ms on synthetic tasks.
