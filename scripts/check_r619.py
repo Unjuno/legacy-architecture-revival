@@ -11,7 +11,7 @@ from r618 import terms
 from check_r612 import oracle
 
 
-def validate(rows,archive):
+def validate(rows,archive,seeds=seeds,stable_recorded=True):
     lemmas,graph,_ = load_db(archive)
     keys = sorted(lemmas)
     bins = pools(graph)[1]
@@ -29,16 +29,17 @@ def validate(rows,archive):
             flags = oracle(lemmas,graph,removed,windows) if removed else original
             known = 0
             seen = {mode:set() for mode in modes}
-            data = {mode:bytes.fromhex(row[mode]['output'][j]) for mode in modes}
+            data = {mode:bytes.fromhex(row[mode]['output'][j]) for mode in modes if stable_recorded or mode!='stable'}
             assert all(len(v)==17*4096 for v in data.values())
             for b,(v,(_,words)) in enumerate(zip(windows,batch,strict=True)):
                 slots = tuple(positions[w] for w in v)
                 known |= sum(slots)
                 for i in range(64):
                     start = 4096*b+64*i
-                    stable = data['stable'][start:start+64]
                     churn = data['churn'][start:start+64]
-                    assert stable==bytes(undo[i][x] for x in churn)
+                    stable = bytes(undo[i][x] for x in churn)
+                    if stable_recorded:
+                        assert stable==data['stable'][start:start+64]
                     perm = tuple(slots[k] for k in orders[i])
                     for w,y in zip(words[i*64:i*64+64],stable,strict=True):
                         value = flags[w]

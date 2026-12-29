@@ -1,3 +1,5 @@
+**[R619–620](results/r619/README.md) · Reusing projections across output orders** — Canonical order cut inferred sparse entries by 93% on a WordNet stress test. Including order restoration, neither 10% speed advantage was established.
+
 **[R617–618](results/r617/README.md) · Reusing target membership** — Stable bits saved 26.67% over replacing sets at nine targets. Against retained sets the 10% advantage remained uncertain. Sparse projection missed that target on a 32-concept schedule.
 
 **[R615–616](results/r615/README.md) · Learning a deletion rule** — A measured threshold cut warm deletion time by 35.32% versus the R614 rule. A tiny MLP chose the same actions. Parent-specific decisions led on warm copies but showed no clear full-stream advantage.

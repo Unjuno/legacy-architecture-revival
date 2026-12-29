@@ -1,0 +1,142 @@
+{
+  "revision": "6524f2a1cd0ca986867f3826baa6fea1b90b7967",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "archive": "658b1ba191f5f98c2e9bae3e25c186013158f30ef779f191d2a44e5d25046dc8",
+  "cpu": [
+    0
+  ],
+  "hardware": "model name\t: INTEL(R) XEON(R) PLATINUM 8573C\ncpu MHz\t\t: 2300.000",
+  "extract_parse_ns": [
+    583395254,
+    493369509
+  ],
+  "parent_kib": [
+    179316,
+    178272,
+    183000
+  ],
+  "versions": [
+    [
+      "animal",
+      "plant",
+      "artifact",
+      "person",
+      "location"
+    ],
+    [
+      "artifact",
+      "person",
+      "location",
+      "bird",
+      "tree"
+    ],
+    [
+      "location",
+      "bird",
+      "tree",
+      "vehicle",
+      "worker"
+    ],
+    [
+      "tree",
+      "vehicle",
+      "worker",
+      "dog",
+      "cat"
+    ],
+    [
+      "worker",
+      "dog",
+      "cat",
+      "fish",
+      "mammal"
+    ],
+    [
+      "cat",
+      "fish",
+      "mammal",
+      "flower",
+      "food"
+    ],
+    [
+      "mammal",
+      "flower",
+      "food",
+      "tool",
+      "machine"
+    ],
+    [
+      "food",
+      "tool",
+      "machine",
+      "building",
+      "city"
+    ],
+    [
+      "machine",
+      "building",
+      "city",
+      "country",
+      "river"
+    ],
+    [
+      "city",
+      "country",
+      "river",
+      "mountain",
+      "book"
+    ],
+    [
+      "river",
+      "mountain",
+      "book",
+      "music",
+      "science"
+    ],
+    [
+      "book",
+      "music",
+      "science",
+      "language",
+      "student"
+    ],
+    [
+      "science",
+      "language",
+      "student",
+      "teacher",
+      "doctor"
+    ],
+    [
+      "student",
+      "teacher",
+      "doctor",
+      "artist",
+      "sport"
+    ],
+    [
+      "doctor",
+      "artist",
+      "sport",
+      "disease",
+      "animal"
+    ],
+    [
+      "sport",
+      "disease",
+      "animal",
+      "plant",
+      "artifact"
+    ],
+    [
+      "animal",
+      "plant",
+      "artifact",
+      "person",
+      "location"
+    ]
+  ],
+  "stump": 259
+}
