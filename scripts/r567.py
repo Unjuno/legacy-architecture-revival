@@ -147,12 +147,12 @@ def train(data,ctx,m):
     return lib,greedy
 
 
-def run(out,number=567,arms=methods,trainer=train):
+def run(out,number=567,arms=methods,trainer=train,draw=groups,summarize=report):
     out.mkdir()
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
     meta = dict(revision=subprocess.getoutput('git rev-parse HEAD'),python=sys.version,numpy=np.__version__,
                 cpu=list(os.sched_getaffinity(0)),hardware=subprocess.getoutput("grep -m2 -E 'model name|MHz' /proc/cpuinfo"))
-    data = list(groups(number))
+    data = list(draw(number))
     start = now()
     ctx = setup()
     meta['setup_ns'] = now()-start
@@ -161,6 +161,8 @@ def run(out,number=567,arms=methods,trainer=train):
         start = now()
         lib,choose = trainer(data[:128],ctx,m)
         meta[m] = dict(ns=now()-start,entries=len(lib))
+        if hasattr(choose,"counts"):
+            meta[m]["counts"] = choose.counts
         libs[m] = lib,choose
     (out/'meta.json').write_text(json.dumps(meta,indent=2)+'\n')
     rows = []
@@ -180,7 +182,7 @@ def run(out,number=567,arms=methods,trainer=train):
                 assert len(answers)==90
             rows.append(dict(seed=seed,j=j,group=g,jobs=jobs))
             print(json.dumps(rows[-1]),file=f)
-    result = report(rows,meta,arms)
+    result = summarize(rows,meta,arms)
     (out/'report.json').write_text(json.dumps(result,indent=2)+'\n')
     print(result)
 

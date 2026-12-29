@@ -5,7 +5,7 @@ import numpy as np
 from r567 import groups,setup,report,train,synth,methods
 
 
-def audit(root,number=567,arms=methods,trainer=train):
+def audit(root,number=567,arms=methods,trainer=train,draw=groups,summarize=report):
     ctx = setup()
     orders = np.asarray(ctx[0])
     assert len(set(ctx[0]))==2520 and all(sorted(o)==list(range(8)) for o in ctx[0])
@@ -15,7 +15,7 @@ def audit(root,number=567,arms=methods,trainer=train):
     for x,row in enumerate(ctx[4]):
         bits = np.packbits(scores[x]>scores,axis=1,bitorder='little')
         assert row==[int.from_bytes(b,'little') for b in bits]
-    data = list(groups(number))
+    data = list(draw(number))
     libs = {m:trainer(data[:128],ctx,m) for m in arms}
     rows = list(map(json.loads,(root/'runs.jsonl').read_text().splitlines()))
     meta = json.loads((root/'meta.json').read_text())
@@ -36,12 +36,14 @@ def audit(root,number=567,arms=methods,trainer=train):
         for m in arms:
             lib,choose = libs[m]
             assert len(lib)==meta[m]['entries']
+            if hasattr(choose,"counts"):
+                assert choose.counts==meta[m]["counts"]
             job = jobs[m]
             assert synth(g,ctx,m,lib,choose=choose)==(job['tree'],job['hits'])
             assert inspect(job['tree'],np.arange(2520))==job['calls']
             if number==567:
                 assert job['tree']==jobs['fresh']['tree']
-    assert report(rows,meta,arms)==json.loads((root/'report.json').read_text())
+    assert summarize(rows,meta,arms)==json.loads((root/'report.json').read_text())
     print(len(rows)*len(arms),'trees verified')
 
 
