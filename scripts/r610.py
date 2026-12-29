@@ -21,11 +21,11 @@ def streams(keys,seed):
     return [plan(keys,10*seed+j,4096,'online') for j in range(4)]
 
 
-def measure(arm,lemmas,graph,inputs,pipe,rebuild=False,edits=None):
+def measure(arm,lemmas,graph,inputs,pipe,rebuild=False,edits=None,engine_type=None):
     snapshots = [memory()]
     start_cpu = cpu()
     start = now()
-    engine = methods[arm](lemmas,graph)
+    engine = (engine_type or methods[arm])(lemmas,graph)
     setup = [now()-start,cpu()-start_cpu]
     snapshots.append(memory())
     times,outputs = [],[]
@@ -37,7 +37,7 @@ def measure(arm,lemmas,graph,inputs,pipe,rebuild=False,edits=None):
             edit_times.append(edits(j,engine,graph))
         if rebuild and j:
             del engine
-            engine = methods[arm](lemmas,graph)
+            engine = (engine_type or methods[arm])(lemmas,graph)
         updates = 0
         answers = []
         for targets,words in batches:
@@ -46,7 +46,9 @@ def measure(arm,lemmas,graph,inputs,pipe,rebuild=False,edits=None):
             updates += now()-tick
             answers.append(bytes(map(engine.query,words)))
         # Keep only the target-independent reverse index.
-        if arm=='memo':
+        if engine_type is not None:
+            engine.clear_targets()
+        elif arm=='memo':
             engine.cache.clear()
             engine.flags.clear()
         else:
