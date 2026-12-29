@@ -49,7 +49,7 @@ def build():
     log = dict(sklearn=sklearn.__version__,counts_sums=data.tolist(),extract_ns=now()-start,fits={})
     for i,key in enumerate(fits):
         start = now()
-        model = MLPRegressor((16,),solver='lbfgs',max_iter=500,random_state=55611+i)
+        model = MLPRegressor(hidden_layer_sizes=(16,),solver='lbfgs',max_iter=500,random_state=55611+i)
         with warnings.catch_warnings(record=True) as msgs:
             model.fit(x[w>0],y[w>0]/w[w>0]/23,sample_weight=w[w>0])
         mid = now()
