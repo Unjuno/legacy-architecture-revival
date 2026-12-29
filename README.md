@@ -1,3 +1,5 @@
+**[R602–603](results/r602/README.md) · WordNet noun reachability** — Compiling five flags beat shared traversal at 32,768 and 65,536 queries, lost at 1,024 and 8,192, and raised median peak RSS. At 65,536 queries the ratio was 2.65× on a loaded graph and 1.22× including extraction and parsing.
+
 **[R601](results/r601/README.md) · Scaling exact query policies** — With three synthetic probes, dynamic programming saved 75.43% over enumeration for construction plus one replay with identical trees. Enumeration won at two probes. Reusing a built tree removes the construction advantage from subsequent calls.
 
 **[R600](results/r600/README.md) · Policy alignment** — Aligning input and output coordinates improved synthetic table recovery by 9.40 points. Quadrupling histories alone gave no measurable gain. Empirical search still led at 78.58%.
