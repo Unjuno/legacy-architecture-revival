@@ -8,10 +8,10 @@ arms = ('mid','fit','sklearn','dense','split')
 rates = (0,.2,.4,.6,.8)
 
 
-def prior(seed):
+def prior(seed,count=1024):
     rng = random.Random(str(seed)+'train')
     start = clock()
-    data = [sample(rng,7,.8)[0] for _ in range(1024)]
+    data = [sample(rng,7,.8)[0] for _ in range(count)]
     ready = clock()
     same = sum(a==b for row in data for a,b in combinations(row,2))
     p = sqrt((6*same/(21*len(data))-1)/5)
