@@ -1,3 +1,5 @@
+**[R739–740](results/r739/README.md) · Probe redundancy** — Sequential penalties eliminated duplicate signatures but missed the recovery target. Replacing exact repeats alone gained only 0.07–0.12 points over independent sampling.
+
 **[R737–738](results/r737/README.md) · Learned proposals** — At 16 candidates a trained sampler gained 1.61 points over uniform but only 0.31 over a balance heuristic. It missed the half-point advantage under the full cost cap even at 1000 builds.
 
 **[R735–736](results/r735/README.md) · Faster probe design** — Precomputation fit 236 candidates into the historical construction budget. Frozen two-round policies improved rule recovery by 1.65 points and nonempty evidence agreement by 1.60 points over greedy on fresh synthetic graphs.
