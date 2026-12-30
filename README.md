@@ -1,3 +1,5 @@
+**[R788–790](results/r788/README.md) · Robust collision acquisition** — One wrong threshold answer requires exactly 31 adaptive or 45 fixed probes for unrestricted support. Feedback reduced local acquisition and compilation time by 29.2%. Full graph speedup remains uncertain.
+
 **[R784–787](results/r784/README.md) · Collision support** — Counting distinct marker pairs before emitting one bit identifies all 32768 rule supports in 15 probes. The threshold code matched unlabeled proposals on 384 synthetic FAUSTUS graph batches. Ordinary any-event observations cannot distinguish all supports.
 
 **[R783](results/r783/README.md) · Cold construction** — Calibrating on eight tasks raised first-deployment cost from 33.62 to 49.05 ms vs fixed compact. Estimated payback requires 28 deployments sharing the profile.
