@@ -8,9 +8,9 @@ GRID = list(product(range(4,45,10),repeat=2))
 DIST = np.count_nonzero(TRUTH[:,None]!=TRUTH[None,:],axis=2)
 
 
-def draw(seed,i,weights,div):
-    uniforms = np.random.default_rng([seed,i]).random((N[-1],4))
-    w = np.tile(weights,(N[-1],1))
+def draw(seed,i,weights,div,size=N[-1]):
+    uniforms = np.random.default_rng([seed,i]).random((size,4))
+    w = np.tile(weights,(size,1))
     columns = []
     for u in uniforms.T:
         cdf = np.cumsum(w/w.sum(1,keepdims=True),axis=1)
@@ -22,17 +22,16 @@ def draw(seed,i,weights,div):
     return np.stack(columns,axis=1)
 
 
-def audit(seed,root):
-    raw = json.loads((root/f'{seed}.json').read_text())
-    training = json.loads(Path(f'results/r737/{seed-200}.json').read_text())['training']
-    assert raw['training_ns']==training['ns']
-    ratio = verify_training(seed-200,training)
+def verify_arms(seed,raw,ratio,counts):
     prior,p,bins = context(FIRST)
     report = {}
     for arm in ARMS:
         weights = p*(1-p) if arm.startswith('balance') else ratio[bins]
-        bags = np.stack([draw(seed,i,row,arm.endswith('_div')) for i,row in enumerate(weights)])
-        for n in N:
+        sizes = counts[arm]
+        if not sizes:
+            continue
+        bags = np.stack([draw(seed,i,row,arm.endswith('_div'),max(sizes)) for i,row in enumerate(weights)])
+        for n in sizes:
             name = f'{arm}_{n}'
             rec = raw['arms'][name]
             (first,second),masks = rec['policy']
@@ -53,6 +52,15 @@ def audit(seed,root):
             assert t.shape==(3,) and t.min()>0
             report[name] = dict(grid=list(map(float,scores)),mean=str(sum(scores)/len(scores)),
                                 redundant=int(repeats),ns=[int(min(t)),int(np.median(t)),int(max(t))])
+    return report
+
+
+def audit(seed,root):
+    raw = json.loads((root/f'{seed}.json').read_text())
+    training = json.loads(Path(f'results/r737/{seed-200}.json').read_text())['training']
+    assert raw['training_ns']==training['ns']
+    ratio = verify_training(seed-200,training)
+    report = verify_arms(seed,raw,ratio,{a:N for a in ARMS})
     menu = {}
     for reuse in (1,100,1000):
         choices = []
