@@ -1,8 +1,8 @@
 """Transfer the frozen R737 proposal distribution to ternary collision rules."""
 from itertools import combinations_with_replacement, combinations
 import json
-from r729 import BAGS
-from r737 import (N, METHODS, expand, FIRST, RATES, propose, features, scores,
+from r729 import BAGS, RATES
+from r737 import (N, METHODS, expand, FIRST, propose, features, scores,
                   cache, compile_policy, np, Path, save, now, sys)
 
 KEYS = list(combinations_with_replacement(range(5),3))
