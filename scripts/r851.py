@@ -7,7 +7,7 @@ from experiments.faustus_minimal.lane_hits import fused
 arms = ('ready','fused','lanes')
 
 
-def ready(bits,blob,q,rules):
+def preencoded(bits,blob,q,rules):
     return evaluate(bits|int.from_bytes(blob,'little'),q,rules)
 
 
@@ -43,7 +43,7 @@ def run(root):
             for count in rng.sample([5,35,175],3):
                 q = queries[:count]
                 row = dict(encode_ns=elapsed,seed=seed,i=i,n=n,task=[x,h,q],trials=[])
-                methods = dict(ready=(ready,masks[n]),fused=(fused,rules[n]),lanes=(lanes,masks[n]))
+                methods = dict(ready=(preencoded,masks[n]),fused=(fused,rules[n]),lanes=(lanes,masks[n]))
                 for order in rng.sample(list(permutations(arms)),6):
                     trial = {}
                     for a in order:
