@@ -1,3 +1,5 @@
+**[R694–695](results/r694/README.md) · Learned collision proposals** — With one check, observed matches recovered 2,130 of 2,500 synthetic rules versus 2,059 learned. Removing the learned firing-frequency preference reproduced every match shortlist.
+
 **[R692–693](results/r692/README.md) · FAUSTUS rule repair** — One dense labeled batch restored every omitted proposal without false additions. The extra table was redundant. With one binary check, a guaranteed complete two-rule shortlist raised exact repair from 2/11 to 1 in a controlled simulation.
 
 **[R690–691](results/r690/README.md) · Reuse and missing rules** — Filling decision prefixes on demand saved 9.6–23.2% against depth 14 across three 10,000-task runs. Diverse FAUSTUS probes repaired context-local omissions. Shared omissions persisted and could affect every dense batch.
