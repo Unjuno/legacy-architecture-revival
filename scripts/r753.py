@@ -10,9 +10,13 @@ masks = [sum(1 << i for i, k in enumerate(keys) if Counter(k) <= Counter(b)) for
 full = (1 << len(keys)) - 1
 
 
-def build(depth, greedy):
+def build(depth, greedy, reject=None, spine=()):
     start = perf_counter()
     states = 0
+    prefix = [(full,0)]
+    for i in spine:
+        a,b = prefix[-1]
+        prefix.append((a & ~masks[i], (b & ~masks[i]) | (a & masks[i])))
 
     @cache
     def solve(a, b, d):
@@ -23,10 +27,14 @@ def build(depth, greedy):
         if (a | b).bit_count() == 1:
             return (a | b).bit_length()-1
         weight = (d+1)*a.bit_count()+b.bit_count()
+        if reject and reject(a, b, d):
+            return None
         if weight > 1 << d:
             return None
         options = {}
         for i, m in enumerate(masks):
+            if depth-d < len(spine) and (a,b)==prefix[depth-d] and i != spine[depth-d]:
+                continue
             # The heavier child goes first. Complementary partitions are equivalent.
             yes = (a & m, (b & m) | (a & ~m))
             no = (a & ~m, (b & ~m) | (a & m))
