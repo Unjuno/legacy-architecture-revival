@@ -1,3 +1,5 @@
+**[R774–776](results/r774/README.md) · Completion labels and exact search** — Learning all valid final probes gained 3 points over a single label (uncertain). Exact bit-set intersection solved all 600 supplied-prefix cases. Inside full search it cut mean build time by 13.8%. A larger pair index showed additional exploratory savings.
+
 **[R772–773](results/r772/README.md) · Joint panel generation** — On 291 feasible tasks, sequential prediction solved 5 before fallback. A capacity filter raised this to 114, while greedy separation with the same filter solved 250. Rare-pair search remained cheapest in the timed comparison.
 
 **[R769–771](results/r769/README.md) · Construction cost on unseen vocabularies** — Rare-pair exact search cut mean panel build time from 283.77 to 90.68 µs on 300 new tasks. Most savings came from faster rejection. Learned shortlists and direct panels with fallback cost more than this classical control.
