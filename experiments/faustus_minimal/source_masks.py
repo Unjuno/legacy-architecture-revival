@@ -2,7 +2,9 @@
 from .column_queries import compile_columns, START, ACCEPT, label_map
 
 
-def compile_sources(graph, table, persistent=True, *, lazy=False):
+def compile_sources(graph, table, persistent=True, *, lazy=False, capacity=None, audit=None):
+    if capacity is not None and (type(capacity) is not int or capacity<1):
+        raise ValueError("positive integer mask capacity required")
     rules = label_map(table)
     states = {name:s for s,names in ACCEPT.items() for name in names}
     _,previous = compile_columns(graph,True,lazy)
@@ -11,6 +13,8 @@ def compile_sources(graph, table, persistent=True, *, lazy=False):
     def sources(node,state):
         key = node,state
         if key in cache:
+            if audit is not None:
+                audit.append((True,False,len(cache)))
             return cache[key]
         todo = [key]
         seen = {key}
@@ -24,7 +28,12 @@ def compile_sources(graph, table, persistent=True, *, lazy=False):
                     elif (u,src) not in seen:
                         seen.add((u,src))
                         todo.append((u,src))
+        evict = capacity is not None and len(cache)==capacity
+        if evict:
+            cache.pop(next(iter(cache)))
         cache[key] = mask
+        if audit is not None:
+            audit.append((False,evict,len(cache)))
         return mask
 
     def run(origins,queries):

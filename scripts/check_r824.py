@@ -3,7 +3,7 @@ from r824 import Path,sys,json,fit,factory,arms,cases,compile_bounded,acquire
 from check_r820 import np,truth,independent_collisions,independent_accepts
 
 
-def verify(root,source,cap,methods):
+def verify(root,source,cap,methods,mask_builder=None):
     decisions,cells = fit()
     training = json.loads((root/'training.json').read_text())
     assert training['rows']==[[*k,*cells[k],v] for k,v in decisions.items()]
@@ -25,13 +25,20 @@ def verify(root,source,cap,methods):
         assert r['expected']==expected
         stats = {}
         for m in methods:
-            if m in ('early','unlimited'):
+            if m=='fifo':
+                audit = []
+                run = mask_builder(g,audit)
+            elif m in ('early','unlimited'):
                 run = factory(decisions)(g,m)
             else:
                 audit = []
                 run = compile_bounded(g,acquire(),cap,m,decisions,audit)
             assert [run(o,q) for o,q in jobs]==expected
-            if m not in ('early','unlimited'):
+            if m=='fifo':
+                hit,evict,size = np.asarray(audit).T
+                assert max(size)<=2*cap and len(size)-sum(hit)-sum(evict)==size[-1]
+                stats[m] = [int(sum(hit)),int(sum(evict)),int(max(size))]
+            elif m not in ('early','unlimited'):
                 hit,evict,size,stored = np.asarray(audit).T
                 assert len(size)==96 and max(size)<=cap
                 assert sum(stored)-sum(hit)-sum(evict)==size[-1]
@@ -40,7 +47,7 @@ def verify(root,source,cap,methods):
     return rows,peaks,audits
 
 
-def analyze(rows,peaks,audits,methods,seed):
+def analyze(rows,peaks,audits,methods,seed,bounds=(.025,.975)):
     assert len(rows)==128
     assert np.array_equal([r['key'][0] for r in rows],np.repeat(np.arange(seed*100+1,seed*100+17),8))
     raw = np.array([[r['16'][m] for m in methods] for r in rows])
@@ -56,7 +63,7 @@ def analyze(rows,peaks,audits,methods,seed):
         draws = a.reshape(16,-1,len(methods)).mean(1)[ix].mean(1)
         ratios = draws[:,-1]/draws[:,controls].min(1)
         result[hot] = dict(ratio=a[:,-1].mean()/a[:,controls].mean(0).min(),
-            ci=np.quantile(ratios,[.025,.975]).tolist(),
+            ci=np.quantile(ratios,bounds).tolist(),
             mean_us=dict(zip(methods,a.mean(0))),median_us=dict(zip(methods,np.median(a,0))),
             range_us=dict(zip(methods,[[min(x),max(x)] for x in a.T])),
             mean_peak_bytes={m:np.mean([r[m] for r,k in zip(peaks,keep) if k]) for m in methods},
