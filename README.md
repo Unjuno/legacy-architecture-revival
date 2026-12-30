@@ -1,3 +1,5 @@
+**[R798–799](results/r798/README.md) · Shared Boolean traversal** — Six FAUSTUS label probes took 40% less time than cached shape traversal on synthetic graphs. With reusable plans the saving persisted at six but a single probe took 1.93× as long.
+
 **[R794–797](results/r794/README.md) · Output contracts** — Direct projected events saved 23.3% vs dictionary streaming. Sharing marker entries saved 16.5% for full labeled output but did not improve the existing Boolean query. Its compiled transitions matched the supplied regex exactly.
 
 **[R791–793](results/r791/README.md) · Direct collision output** — On synthetic FAUSTUS graphs, a local one-bit sensor and direct unlabeled output reduced mean full time from 14.70 to 9.83 ms. Direct projection accounted for most of the gain. Threshold bits alone cannot recover labels.
