@@ -1,3 +1,5 @@
+**[R741–742](results/r741/README.md) · Search budgets** — Reserving 20% of the policy build budget cut observed overruns from 15 to 1 for balance and 11 to 2 for learned proposals in 50 paired trials, with less than 0.18 points of mean recovery loss.
+
 **[R739–740](results/r739/README.md) · Probe redundancy** — Sequential penalties eliminated duplicate signatures but missed the recovery target. Replacing exact repeats alone gained only 0.07–0.12 points over independent sampling.
 
 **[R737–738](results/r737/README.md) · Learned proposals** — At 16 candidates a trained sampler gained 1.61 points over uniform but only 0.31 over a balance heuristic. It missed the half-point advantage under the full cost cap even at 1000 builds.
