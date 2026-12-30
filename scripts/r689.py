@@ -60,12 +60,12 @@ def compile_prefix(depth,hits,initial):
     return bytes(data)
 
 
-def hybrid(pool,depth):
+def hybrid(pool,depth,lazy=False):
     start = now()
     rules,hits = prepare(pool)
     initial = (1<<len(rules))-1
     mid = now()
-    prefix = compile_prefix(depth,hits,initial)
+    prefix = bytearray([255])*(1<<depth) if lazy else compile_prefix(depth,hits,initial)
     end = now()
     def solve(ask):
         a,b,j,used = initial,0,1,set()
@@ -73,6 +73,9 @@ def hybrid(pool,depth):
             if (a|b).bit_count()==1:
                 break
             i = prefix[j] if j<len(prefix) else split(a,b,q,hits,used)
+            if i==255:
+                i = split(a,b,q,hits,used)
+                prefix[j] = i
             used.add(i)
             bit = ask(pool[i])
             j = 2*j+bit
