@@ -1,3 +1,5 @@
+**[R866–868](results/r866/README.md) · Recurring query banks** — Compiling output positions for 175 requests across 16 graphs gave 2.71× speed including shared rule acquisition. Reacquiring rules for every graph cut the ratio to 1.33×.
+
 **[R864–865](results/r864/README.md) · Evidence budgets** — Probing every unresolved type returned exact answers with 0.90 Boolean reads per task. When all cutoffs were accessible together, eager packed retrieval was faster locally.
 
 **[R860–863](results/r860/README.md) · Decision-sensitive queries** — Screening saved 52.4% of disagreement detection time. Only 0.22% of repeated queries disagreed in replication. Realized accuracy gain on those cases remained uncertain (+8.19 pp, interval −0.63 to +16.80).
