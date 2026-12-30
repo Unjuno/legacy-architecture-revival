@@ -1,6 +1,5 @@
 """Exact batch scheduling for one fixed prefix."""
 from functools import lru_cache
-from itertools import combinations
 from collections import Counter
 import json
 from r747 import partition, MASKS, BAGS, Path, sys, save
@@ -29,14 +28,30 @@ def tree(cell,schedule):
             unique.setdefault(v,i)
     width = schedule[0]
     ids = sorted(unique.values(),key=lambda i:abs(2*(MASKS[i]&cell).bit_count()-n))
-    for choice in combinations(ids,min(width,len(ids))):
-        batch = list(choice)+[0]*max(0,width-len(ids))
-        parts = {'':cell}
-        for i in batch:
-            parts = {s+str(j):x for s,c in parts.items()
-                     for j,x in enumerate((c&~MASKS[i],c&MASKS[i])) if x}
-        if len(parts)==1:
-            continue
+    def refine(parts,start,left):
+        capacity = 2**sum(schedule[1:])
+        if any(c.bit_count()>capacity*2**left for c in parts.values()):
+            return
+        if not left:
+            yield [],parts
+            return
+        # In each current cell at most capacity keys may share each batch code.
+        needed = sum(max(0,c.bit_count()-capacity)+max(0,c.bit_count()-capacity*(left+1))
+                     for c in parts.values())
+        if needed>sum(sorted((min((cell&MASKS[i]).bit_count(),(cell&~MASKS[i]).bit_count())
+                              for i in ids[start:]),reverse=True)[:left]):
+            return
+        for j in range(start,len(ids)-left+1):
+            m = MASKS[ids[j]]
+            nxt = {s+str(k):x for s,c in parts.items()
+                   for k,x in enumerate((c&~m,c&m)) if x}
+            for tail,leaves in refine(nxt,j+1,left-1):
+                yield [ids[j]]+tail,leaves
+
+    for batch,parts in refine({'':cell},0,min(width,len(ids))):
+        while len(batch)<width:
+            batch.append(0)
+            parts = {s+str(int(bool(c&MASKS[0]))):c for s,c in parts.items()}
         children = {}
         for s,c in sorted(parts.items(),key=lambda x:-x[1].bit_count()):
             child = tree(c,schedule[1:])
