@@ -7,7 +7,7 @@ from experiments.faustus_minimal.output_masks import EDGES,compile_bank,evaluate
 arms = ('mid','fit','direct','project','answers','extract','gold')
 
 
-def fit_answers(seed):
+def fit_answers(seed,width=16):
     start = clock()
     rng = random.Random(str(seed)+'train')
     data = [sample(rng,7,.8) for _ in range(1024)]
@@ -16,7 +16,7 @@ def fit_answers(seed):
     for ks,z in data:
         X.extend(features(z,z))
         Y.extend([[int(d>=k) for d in range(1,6)] for k in ks])
-    model = MLPClassifier(hidden_layer_sizes=(16,),activation='tanh',random_state=seed,
+    model = MLPClassifier(hidden_layer_sizes=(width,),activation='tanh',random_state=seed,
                           learning_rate_init=.01,max_iter=150).fit(X,Y)
     return model,[ready-start,clock()-ready,model.n_iter_]
 
