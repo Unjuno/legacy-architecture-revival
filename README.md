@@ -1,3 +1,5 @@
+**[R692–693](results/r692/README.md) · FAUSTUS rule repair** — One dense labeled batch restored every omitted proposal without false additions. The extra table was redundant. With one binary check, a guaranteed complete two-rule shortlist raised exact repair from 2/11 to 1 in a controlled simulation.
+
 **[R690–691](results/r690/README.md) · Reuse and missing rules** — Filling decision prefixes on demand saved 9.6–23.2% against depth 14 across three 10,000-task runs. Diverse FAUSTUS probes repaired context-local omissions. Shared omissions persisted and could affect every dense batch.
 
 **[R689](results/r689/README.md) · Partial compilation** — Caching 16 levels cut warm acquisition time by 31–32× versus online decisions at width 20. Including setup, depth 14 cost least at 10,000 projected uses. Online won at 100.
