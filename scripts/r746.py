@@ -4,7 +4,7 @@ from math import comb
 from r745 import BAGS, MASKS, FULL, split, separate, compile_triple, Path, sys, save
 
 
-def run():
+def orbits():
     lookup = {b:i for i,b in enumerate(BAGS)}
     maps = [[lookup[tuple(sorted(p[j] for j in b))] for b in BAGS]
             for p in permutations(range(5))]
@@ -23,6 +23,11 @@ def run():
         assert covered==comb(126,depth)
         levels.append([len(reps),covered])
         print(levels[-1],flush=True)
+    return reps,levels
+
+
+def run():
+    reps,levels = orbits()
     rejected = 0
     for trial,first in enumerate(sorted(reps),1):
         zero = FULL

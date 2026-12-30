@@ -1,3 +1,5 @@
+**[R743–746](results/r743/README.md) · A two-round limit** — No two batches of four size-five probes can identify all 35 triple rules, even without noise. The inherited first batch limits uniform recovery to 31/35. Two separation checks agree across 89,937 first-batch orbits.
+
 **[R741–742](results/r741/README.md) · Search budgets** — Reserving 20% of the policy build budget cut observed overruns from 15 to 1 for balance and 11 to 2 for learned proposals in 50 paired trials, with less than 0.18 points of mean recovery loss.
 
 **[R739–740](results/r739/README.md) · Probe redundancy** — Sequential penalties eliminated duplicate signatures but missed the recovery target. Replacing exact repeats alone gained only 0.07–0.12 points over independent sampling.
