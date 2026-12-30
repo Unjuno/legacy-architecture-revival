@@ -16,6 +16,11 @@ def reverse(index,origins,queries,table):
     previous = {}
     for (s,(link,inv)),dst in TRANSITIONS.items():
         previous.setdefault(dst,[]).append((link,inv,s))
+    return read_reverse(index, origins, queries, rules, states, previous)
+
+
+def read_reverse(index, origins, queries, rules, states, previous):
+    """Use precompiled tuple-key plans without retaining batch answers."""
     markers = {}
     for i,node in enumerate(origins.values()):
         markers[node] = markers.get(node,0) | (1<<i)

@@ -41,6 +41,11 @@ def answer_columns(graph, origins, queries, table, dense, lazy=False):
     rules = label_map(table)
     states = {name:s for s,names in ACCEPT.items() for name in names}
     _, previous = compile_columns(graph, dense, lazy)
+    return read_columns(origins, queries, rules, states, previous, dense)
+
+
+def read_columns(origins, queries, rules, states, previous, dense):
+    """Read an immutable graph plan. Markers and caches are batch-local."""
     markers = {}
     for i, node in enumerate(origins.values()):
         markers[node] = markers.get(node, 0) | (1 << i)
