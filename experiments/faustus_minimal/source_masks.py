@@ -1,0 +1,48 @@
+"""Inverse relations for immutable graphs with dense nonnegative node IDs."""
+from .column_queries import compile_columns, START, ACCEPT, label_map
+
+
+def compile_sources(graph, table, persistent=True):
+    rules = label_map(table)
+    states = {name:s for s,names in ACCEPT.items() for name in names}
+    _,previous = compile_columns(graph,True)
+    cache = {}
+
+    def sources(node,state):
+        key = node,state
+        if key in cache:
+            return cache[key]
+        todo = [key]
+        seen = {key}
+        mask = 0
+        while todo:
+            v,s = todo.pop()
+            for column,src in previous[s]:
+                for u in column[v]:
+                    if src==START:
+                        mask |= 1<<u
+                    elif (u,src) not in seen:
+                        seen.add((u,src))
+                        todo.append((u,src))
+        cache[key] = mask
+        return mask
+
+    def run(origins,queries):
+        if not persistent:
+            cache.clear()
+        active = repeated = 0
+        for u in origins.values():
+            bit = 1<<u
+            repeated |= active & bit
+            active |= bit
+        result = []
+        for t,label in queries:
+            a,b = rules[label]
+            left = active & sources(t,states[a])
+            right = left and active & sources(t,states[b])
+            union = left | right
+            result.append(bool(left and right and
+                               (union.bit_count()>1 or union & repeated)))
+        return result
+
+    return run

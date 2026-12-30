@@ -6,6 +6,7 @@ from experiments.faustus_minimal.boolean_queries import collision
 from experiments.faustus_minimal.reverse_queries import incoming,reverse
 from experiments.faustus_minimal.indexed_forward import outgoing,forward
 from experiments.faustus_minimal.column_queries import answer_columns
+from experiments.faustus_minimal.source_masks import compile_sources
 
 def test_bits():
     for x in range(16):
@@ -24,6 +25,11 @@ def test_reuse():
                 hits = {(t,l) for t,_,_,l in independent_collisions(independent_accepts(graph,origins))}
                 expected = [x in hits for x in q]
                 assert truth(graph,origins,q)==expected
+                for persistent in (False,True):
+                    run = compile_sources(graph,table,persistent)
+                    assert run(origins,q)==expected
+                    assert not any(run({},q))
+                    assert run(origins,q)==expected
                 assert reverse(incoming(graph),origins,q,table)==expected
                 assert forward(outgoing(graph),origins,q,table)==expected
                 for dense,lazy in ((False,False),(True,False),(True,True)):

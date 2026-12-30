@@ -4,9 +4,9 @@ from r820 import (Path,sys,json,stream,arms,counts,build,truth,verify_index,
 from check_r798 import np,independent_collisions,independent_accepts
 
 
-def verify(rows):
+def verify(rows,source=stream,arms=arms,build=build):
     shares = []
-    for r,(key,g,jobs) in zip(rows,stream(),strict=True):
+    for r,(key,g,jobs) in zip(rows,source(),strict=True):
         assert r['key']==list(key) and r['jobs']==json.loads(json.dumps(jobs))
         assert len({json.dumps(j) for j in jobs})==16
         topology = [[v for _,_,v in edges] for edges in g.values()]
@@ -24,9 +24,9 @@ def verify(rows):
     return np.array(shares)
 
 
-def analyze(rows,shares):
+def analyze(rows,shares,arms=arms,seed=820,threshold=.95):
     assert len(rows)==96
-    ix = np.random.default_rng(820).integers(16,size=(10000,16))
+    ix = np.random.default_rng(seed).integers(16,size=(10000,16))
     report = {}
     for n in counts:
         positives = np.array([np.mean(r['expected'][:n]) for r in rows])
@@ -39,16 +39,21 @@ def analyze(rows,shares):
             mask = [name=='all' or r['key'][-1]==name for r in rows]
             a = times[mask]
             draws = a.reshape(16,-1,4,4).mean(1)[ix].mean(1)
-            ratios = draws[:,3,:]/draws[:,0,:]
+            baseline = a[:,0,0].mean()
+            denom = draws[:,0,:]
+            if seed==821:
+                baseline = min(baseline,a[:,1,0].mean())
+                denom = draws[np.arange(len(draws)),draws[:,:2,0].argmin(1)]
+            ratios = draws[:,3,:]/denom
             report[n][name] = dict(usable=shares[mask].mean(),positive=positives[mask].mean(),
                 mean_us=dict(zip(arms,a.mean(0).tolist())),
                 median_us=dict(zip(arms,np.median(a[:,:,0],axis=0).tolist())),
                 range_us=dict(zip(arms,[[min(x),max(x)] for x in a[:,:,0].T])),
-                ratio=a[:,3,0].mean()/a[:,0,0].mean(),
+                ratio=a[:,3,0].mean()/baseline,
                 ci=np.quantile(ratios[:,0],[.025,.975]).tolist(),
                 phase_ci=np.quantile(ratios[:,1:],[.025,.975],axis=0).T.tolist())
     lo,hi = report[16]['all']['ci']
-    report['status'] = 'PASS' if hi<=.95 else 'FAIL' if lo>.95 else 'UNCERTAIN'
+    report['status'] = 'PASS' if hi<=threshold else 'FAIL' if lo>threshold else 'UNCERTAIN'
     return report
 
 

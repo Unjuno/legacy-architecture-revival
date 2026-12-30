@@ -56,11 +56,11 @@ def build(g,m):
     return lambda o,q:read_columns(o,q,rules,states,prev,dense)
 
 
-def timed(g,jobs,m):
+def timed(g,jobs,m,builder=build):
     gc.disable()
     try:
         start = now()
-        run = build(g,m)
+        run = builder(g,m)
         ready = now()
         out = [run(o,q) for o,q in jobs]
         done = now()
@@ -71,18 +71,18 @@ def timed(g,jobs,m):
     return out,[end-start,ready-start,done-ready,end-done]
 
 
-def measure(root):
-    rng = random.Random(820)
+def measure(root,source=stream,methods=arms,builder=build,seed=820):
+    rng = random.Random(seed)
     with (root/'runs.jsonl').open('x') as f:
-        for key,g,jobs in stream():
+        for key,g,jobs in source():
             expected = [truth(g,o,q) for o,q in jobs]
             row = dict(key=key,jobs=jobs,expected=expected)
             gc.collect()
             for n in rng.sample(counts,len(counts)):
-                row[n] = {m:[] for m in arms}
+                row[n] = {m:[] for m in methods}
                 for _ in range(5):
-                    for m in rng.sample(arms,len(arms)):
-                        out,t = timed(g,jobs[:n],m)
+                    for m in rng.sample(methods,len(methods)):
+                        out,t = timed(g,jobs[:n],m,builder)
                         assert out==expected[:n]
                         row[n][m].append(t)
             print(json.dumps(row),file=f,flush=True)
