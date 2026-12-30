@@ -22,7 +22,7 @@ def features(keys,seed):
     return np.column_stack((np.ones(len(keys)),np.tanh(x@weights)))
 
 
-def predict(y,seed):
+def predict(y,seed,anchors=anchors,tasks=tasks):
     x = features(anchors,seed)
     a = x.T@x+.01*np.eye(x.shape[1])
     b = x.T@y.reshape(len(x),12)
@@ -33,7 +33,7 @@ def predict(y,seed):
     return (features(tasks,seed)@w).reshape(len(tasks),4,3),residual
 
 
-def validate(table):
+def validate(table,tasks=tasks):
     if set(table)!=set(tasks):
         raise ValueError('domain')
     for outputs in table.values():
@@ -52,26 +52,35 @@ def fit(log=None):
         assert len(group)==32
         costs[key] = np.mean([[[median(r[str(k)][m]) for m in fixed]
                                for k in sizes] for r in group],axis=0)
-    stats = dict(load_ns=now()-start)
-    table = {key:[] for key in tasks}
+    return build(costs,tasks,tasks,interpolate,now()-start,log)
+
+
+def interpolate(costs,d,n,h):
+    return ((8-n)*costs[d,2,h]+(n-2)*costs[d,8,h])/6
+
+
+def build(costs,keys,inputs,linear,load_ns,log):
+    anchors = list(costs)
+    stats = dict(load_ns=load_ns)
+    table = {key:[] for key in keys}
     for method in builders:
         start = now()
         if method=='linear':
-            scores = np.array([((8-n)*costs[d,2,h]+(n-2)*costs[d,8,h])/6 for d,n,h in tasks])
+            scores = np.array([linear(costs,*x) for x in inputs])
         else:
             y = np.array(list(costs.values()))
             y = np.eye(3)[y.argmin(2)] if method=='direct' else y/y.mean()
-            predictions,residuals = zip(*(predict(y,s) for s in (11,22,33)))
+            predictions,residuals = zip(*(predict(y,s,anchors,inputs) for s in (11,22,33)))
             stats[method+'_residuals'] = residuals
             scores = np.mean(predictions,axis=0)
         if not np.isfinite(scores).all():
             raise ValueError('score')
         actions = scores.argmax(2) if method=='direct' else scores.argmin(2)
-        for key,slots in zip(tasks,actions,strict=True):
+        for key,slots in zip(keys,actions,strict=True):
             table[key].append([fixed[i] for i in slots])
         stats[method+'_ns'] = now()-start
     start = now()
-    validate(table)
+    validate(table,keys)
     stats['validation_ns'] = now()-start
     if log is not None:
         log.append(stats)

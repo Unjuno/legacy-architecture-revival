@@ -1,0 +1,602 @@
+{
+  "status": "FAIL",
+  "ratio": 1.023431890407304,
+  "ci": [
+    1.014814547971664,
+    1.0386895313798805
+  ],
+  "mean_us": {
+    "selected": 140.92644335937507,
+    "cold_r": 113.33598925781253,
+    "cold_f": 135.74558691406256,
+    "sum": 110.97036230468757,
+    "single": 127.17476660156254,
+    "average": 115.3525839843749,
+    "linear": 104.98183496093762,
+    "assisted": 105.17720996093735,
+    "direct": 107.4417578125001
+  },
+  "median_us": {
+    "selected": 123.639,
+    "cold_r": 95.617,
+    "cold_f": 127.6995,
+    "sum": 93.7495,
+    "single": 102.472,
+    "average": 97.5695,
+    "linear": 92.332,
+    "assisted": 93.489,
+    "direct": 95.58699999999999
+  },
+  "range_us": {
+    "selected": [
+      30.114,
+      583.837
+    ],
+    "cold_r": [
+      62.644,
+      582.224
+    ],
+    "cold_f": [
+      70.094,
+      452.361
+    ],
+    "sum": [
+      30.555,
+      504.849
+    ],
+    "single": [
+      32.478,
+      596.556
+    ],
+    "average": [
+      34.891,
+      465.601
+    ],
+    "linear": [
+      31.587,
+      682.764
+    ],
+    "assisted": [
+      30.535,
+      285.194
+    ],
+    "direct": [
+      33.159,
+      352.794
+    ]
+  },
+  "retrospective_us": 102.24243457031251,
+  "retrospective_counts": {
+    "selected": 11,
+    "cold_r": 19,
+    "cold_f": 2
+  },
+  "projected_us": {
+    "sum": 109.34537207031251,
+    "single": 127.40431933593749,
+    "average": 114.86840624999999,
+    "linear": 102.3518408203125,
+    "assisted": 103.08611035156251,
+    "direct": 104.5495576171875
+  },
+  "direct_vs_linear_better_equal_worse": [
+    0,
+    28,
+    4
+  ],
+  "slots": {
+    "14_3_1_1": {
+      "choices": {
+        "sum": "selected",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 48.14681249999998,
+        "cold_r": 74.18396875000002,
+        "cold_f": 88.11096874999998
+      },
+      "best": "selected"
+    },
+    "14_3_1_3": {
+      "choices": {
+        "sum": "selected",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 66.90284375,
+        "cold_r": 89.061,
+        "cold_f": 102.76793750000002
+      },
+      "best": "selected"
+    },
+    "14_3_1_6": {
+      "choices": {
+        "sum": "selected",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "selected",
+        "assisted": "cold_r",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 75.6195625,
+        "cold_r": 90.41275,
+        "cold_f": 102.859125
+      },
+      "best": "selected"
+    },
+    "14_3_1_24": {
+      "choices": {
+        "sum": "selected",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 83.96184374999999,
+        "cold_r": 132.425125,
+        "cold_f": 112.04390624999998
+      },
+      "best": "selected"
+    },
+    "14_3_2_1": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 59.464875000000006,
+        "cold_r": 73.233125,
+        "cold_f": 90.53040625
+      },
+      "best": "selected"
+    },
+    "14_3_2_3": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "cold_r",
+        "assisted": "cold_r",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 84.10109374999999,
+        "cold_r": 82.82471875,
+        "cold_f": 101.93549999999998
+      },
+      "best": "cold_r"
+    },
+    "14_3_2_6": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "cold_r",
+        "assisted": "cold_r",
+        "direct": "cold_r"
+      },
+      "fixed_us": {
+        "selected": 93.55643750000002,
+        "cold_r": 90.6224375,
+        "cold_f": 109.6913125
+      },
+      "best": "cold_r"
+    },
+    "14_3_2_24": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 102.89403125000001,
+        "cold_r": 127.076625,
+        "cold_f": 119.55881250000003
+      },
+      "best": "selected"
+    },
+    "14_6_1_1": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "selected",
+        "linear": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 58.11662499999999,
+        "cold_r": 76.836,
+        "cold_f": 92.65484375
+      },
+      "best": "selected"
+    },
+    "14_6_1_3": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "selected",
+        "linear": "cold_r",
+        "assisted": "cold_r",
+        "direct": "cold_r"
+      },
+      "fixed_us": {
+        "selected": 75.29553125000001,
+        "cold_r": 78.79653125,
+        "cold_f": 101.360875
+      },
+      "best": "selected"
+    },
+    "14_6_1_6": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "selected",
+        "linear": "cold_r",
+        "assisted": "cold_r",
+        "direct": "cold_r"
+      },
+      "fixed_us": {
+        "selected": 96.13265625,
+        "cold_r": 88.02662499999998,
+        "cold_f": 115.7495
+      },
+      "best": "cold_r"
+    },
+    "14_6_1_24": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "selected",
+        "linear": "selected",
+        "assisted": "selected",
+        "direct": "cold_r"
+      },
+      "fixed_us": {
+        "selected": 97.61378124999999,
+        "cold_r": 129.01665625,
+        "cold_f": 118.82468750000001
+      },
+      "best": "selected"
+    },
+    "14_6_5_1": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "cold_r",
+        "assisted": "cold_r",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 105.0666875,
+        "cold_r": 76.12243750000002,
+        "cold_f": 105.99840625
+      },
+      "best": "cold_r"
+    },
+    "14_6_5_3": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "cold_r",
+        "assisted": "cold_r",
+        "direct": "cold_r"
+      },
+      "fixed_us": {
+        "selected": 140.17028125,
+        "cold_r": 80.61440625,
+        "cold_f": 124.12940625
+      },
+      "best": "cold_r"
+    },
+    "14_6_5_6": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "cold_r",
+        "assisted": "cold_r",
+        "direct": "cold_r"
+      },
+      "fixed_us": {
+        "selected": 164.65578125,
+        "cold_r": 87.21618750000003,
+        "cold_f": 146.51843749999998
+      },
+      "best": "cold_r"
+    },
+    "14_6_5_24": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "cold_r",
+        "assisted": "cold_r",
+        "direct": "cold_r"
+      },
+      "fixed_us": {
+        "selected": 173.7853125,
+        "cold_r": 130.88378125000003,
+        "cold_f": 150.46228125000002
+      },
+      "best": "cold_r"
+    },
+    "18_3_1_1": {
+      "choices": {
+        "sum": "selected",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 93.89034374999997,
+        "cold_r": 99.78259375000002,
+        "cold_f": 117.8181875
+      },
+      "best": "selected"
+    },
+    "18_3_1_3": {
+      "choices": {
+        "sum": "selected",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "cold_r",
+        "assisted": "cold_r",
+        "direct": "cold_r"
+      },
+      "fixed_us": {
+        "selected": 136.847125,
+        "cold_r": 117.69446875,
+        "cold_f": 142.33965625
+      },
+      "best": "cold_r"
+    },
+    "18_3_1_6": {
+      "choices": {
+        "sum": "selected",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "cold_r",
+        "assisted": "cold_r",
+        "direct": "cold_r"
+      },
+      "fixed_us": {
+        "selected": 149.83446875,
+        "cold_r": 128.1470625,
+        "cold_f": 154.63843749999998
+      },
+      "best": "cold_r"
+    },
+    "18_3_1_24": {
+      "choices": {
+        "sum": "selected",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "selected",
+        "assisted": "cold_f",
+        "direct": "cold_f"
+      },
+      "fixed_us": {
+        "selected": 162.43687500000001,
+        "cold_r": 213.63265625,
+        "cold_f": 171.14031250000002
+      },
+      "best": "selected"
+    },
+    "18_3_2_1": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "cold_r",
+        "assisted": "cold_r",
+        "direct": "cold_r"
+      },
+      "fixed_us": {
+        "selected": 114.91778124999998,
+        "cold_r": 95.11809375,
+        "cold_f": 128.22675000000004
+      },
+      "best": "cold_r"
+    },
+    "18_3_2_3": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "cold_r",
+        "assisted": "cold_r",
+        "direct": "cold_r"
+      },
+      "fixed_us": {
+        "selected": 164.10593749999995,
+        "cold_r": 105.10262499999999,
+        "cold_f": 150.99743750000005
+      },
+      "best": "cold_r"
+    },
+    "18_3_2_6": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "cold_r",
+        "assisted": "cold_r",
+        "direct": "cold_r"
+      },
+      "fixed_us": {
+        "selected": 183.60340624999998,
+        "cold_r": 123.66281249999999,
+        "cold_f": 163.75309375
+      },
+      "best": "cold_r"
+    },
+    "18_3_2_24": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "cold_f",
+        "assisted": "cold_f",
+        "direct": "cold_f"
+      },
+      "fixed_us": {
+        "selected": 193.56381250000004,
+        "cold_r": 205.30306249999998,
+        "cold_f": 164.39343750000003
+      },
+      "best": "cold_f"
+    },
+    "18_6_1_1": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "selected",
+        "linear": "cold_r",
+        "assisted": "cold_r",
+        "direct": "cold_r"
+      },
+      "fixed_us": {
+        "selected": 112.49290625,
+        "cold_r": 93.185875,
+        "cold_f": 127.630125
+      },
+      "best": "cold_r"
+    },
+    "18_6_1_3": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "selected",
+        "linear": "cold_r",
+        "assisted": "cold_r",
+        "direct": "cold_r"
+      },
+      "fixed_us": {
+        "selected": 154.30450000000002,
+        "cold_r": 107.62403125000002,
+        "cold_f": 137.52224999999999
+      },
+      "best": "cold_r"
+    },
+    "18_6_1_6": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "selected",
+        "linear": "cold_r",
+        "assisted": "cold_r",
+        "direct": "cold_r"
+      },
+      "fixed_us": {
+        "selected": 181.74625000000003,
+        "cold_r": 124.98703124999997,
+        "cold_f": 158.0291875
+      },
+      "best": "cold_r"
+    },
+    "18_6_1_24": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "selected",
+        "linear": "cold_f",
+        "assisted": "cold_f",
+        "direct": "cold_f"
+      },
+      "fixed_us": {
+        "selected": 187.38053124999996,
+        "cold_r": 215.5726875,
+        "cold_f": 161.60246875
+      },
+      "best": "cold_f"
+    },
+    "18_6_5_1": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "cold_r",
+        "assisted": "cold_r",
+        "direct": "cold_r"
+      },
+      "fixed_us": {
+        "selected": 196.05778125,
+        "cold_r": 96.80221875,
+        "cold_f": 150.94203124999996
+      },
+      "best": "cold_r"
+    },
+    "18_6_5_3": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "cold_r",
+        "assisted": "cold_r",
+        "direct": "cold_r"
+      },
+      "fixed_us": {
+        "selected": 271.98553125000007,
+        "cold_r": 100.13240625,
+        "cold_f": 198.09715624999998
+      },
+      "best": "cold_r"
+    },
+    "18_6_5_6": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "cold_r",
+        "assisted": "cold_r",
+        "direct": "cold_r"
+      },
+      "fixed_us": {
+        "selected": 334.064125,
+        "cold_r": 117.42290625000001,
+        "cold_f": 217.18765625000003
+      },
+      "best": "cold_r"
+    },
+    "18_6_5_24": {
+      "choices": {
+        "sum": "cold_r",
+        "single": "varies",
+        "average": "cold_r",
+        "linear": "cold_r",
+        "assisted": "cold_r",
+        "direct": "cold_r"
+      },
+      "fixed_us": {
+        "selected": 346.93065625,
+        "cold_r": 175.22875000000002,
+        "cold_f": 216.34418749999998
+      },
+      "best": "cold_r"
+    }
+  },
+  "order_checks": 6144
+}

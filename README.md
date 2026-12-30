@@ -1,3 +1,5 @@
+**[R809–810](results/r809/README.md) · Unseen origin counts** — On mixed starts, cost interpolation took 104.98 µs versus 113.34 µs for fixed reverse. Direct action prediction missed both timing gates despite numerically verified fits.
+
 **[R807–808](results/r807/README.md) · Offline routing generation** — At eight origins the direct MLP table always chose reverse. Fixed reverse averaged 106.0 µs vs 112.1 µs through the table. Neural cost assistance matched linear interpolation in all 32 slots. All neural fits warned of nonconvergence.
 
 **[R804–806](results/r804/README.md) · Skewed graphs** — Adding an origin degree bit to a latency table saved 7.0% for homogeneous starts. Routing on that bit alone made mixed-start workloads 1.43× slower under an equivalent reordering.
