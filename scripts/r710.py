@@ -10,10 +10,10 @@ import sys
 OFF = ((.12,.12),(.32,.32),(.12,.32),(.32,.12),(.25,.08))
 
 
-def panels(seed):
+def panels(seed, rates_grid=OFF):
     rng = random.Random(seed)
     for p in GRID:
-        for rates in OFF:
+        for rates in rates_grid:
             for _ in range(6):
                 batch = [task(rng,p) for _ in range(52)]
                 bags = []
