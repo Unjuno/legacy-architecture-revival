@@ -1,3 +1,5 @@
+**[R689](results/r689/README.md) · Partial compilation** — Caching 16 levels cut warm acquisition time by 31–32× versus online decisions at width 20. Including setup, depth 14 cost least at 10,000 projected uses. Online won at 100.
+
 **[R685–688](results/r685/README.md) · Query depth and storage** — For five relevant slots among 14, one persistently wrong complement pair requires 16 queries. The counting bound of 15 misses a third-question obstruction. At width 20 the optimal 19-query policies occupy about 1.87 MB as decision graphs.
 
 **[R681–684](results/r681/README.md) · Optimal query depth for a bounded grammar** — Six compiled policies recovered every five-of-sixteen voting rule in at most 17 distinct queries despite one permanently inverted complement pair. A counting bound rules out 16. The faster heap interpreter used more memory.
