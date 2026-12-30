@@ -1,3 +1,7 @@
+**[R784–787](results/r784/README.md) · Collision support** — Counting distinct marker pairs before emitting one bit identifies all 32768 rule supports in 15 probes. The threshold code matched unlabeled proposals on 384 synthetic FAUSTUS graph batches. Ordinary any-event observations cannot distinguish all supports.
+
+**[R783](results/r783/README.md) · Cold construction** — Calibrating on eight tasks raised first-deployment cost from 33.62 to 49.05 ms vs fixed compact. Estimated payback requires 28 deployments sharing the profile.
+
 **[R780–782](results/r780/README.md) · Construction routing** — Across 54 new batches the learned selector and a batch-length rule always agreed. Compiling the learned rule cut selection time by 76%, yet the simple rule remained cheaper. Even hindsight left only 1.38% savings on those batches.
 
 **[R777–779](results/r777/README.md) · Index costs on 1000 new tasks** — Offset decoding cut retained index allocations by 45%. The 5% time noninferiority gate remains uncertain. Keeping the capacity check avoided 90% of pair-index calls on infeasible cases.
