@@ -30,7 +30,7 @@ def fit(seed):
         X.extend(z)
         Y.extend(ks)
     ready = clock()
-    model = MLPRegressor((16,),activation='tanh',random_state=seed,
+    model = MLPRegressor(hidden_layer_sizes=(16,),activation='tanh',random_state=seed,
                          learning_rate_init=.01,max_iter=150).fit(X,Y)
     return model,[seed,ready-start,clock()-ready,model.n_iter_]
 
