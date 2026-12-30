@@ -16,7 +16,7 @@ def run(root):
     with (root/'runs.jsonl').open('x') as f:
         for s in range(879001,879065):
             p,offline,first,data = panel(s,48)
-                meta['training'].append([s,offline])
+            meta['training'].append([s,offline])
             for rate in rng.sample(rates,3):
                 jobs = dataset(s,rate,first,data)
                 order = rng.sample(arms,5)
