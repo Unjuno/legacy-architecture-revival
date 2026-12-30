@@ -1,5 +1,5 @@
 """Matched compiled probe paths."""
-from r886 import (Path,sys,json,random,clock,subprocess,np,sklearn,
+from r885 import (Path,sys,json,random,clock,subprocess,np,sklearn,
                   posterior,acquire,combinations,compile_bank,evaluate,
                   inputs,fit,rates,route)
 from experiments.faustus_minimal.probe_cache import compile_probes,infer
