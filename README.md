@@ -1,3 +1,5 @@
+**[R875–876](results/r875/README.md) · Re-entry after churn** — Immediate recompilation saved 23.4% after sustained recovery but added 54.4% under alternation. A generated decision table missed the 5% savings target against waiting three steps.
+
 **[R872–874](results/r872/README.md) · Clustered updates** — Spacing fixed all first-route errors in a circular cluster census but missed deliberately excluded positions. Counting while patching saved 9.77% vs a separate scan on fresh ordinary panels.
 
 **[R869–871](results/r869/README.md) · Changing requests** — Patching saved 34.0% vs direct at four edits per revision but took 71.6% longer at 64. Monitoring cut time by 27.7% vs one-shot routing when churn rose.
