@@ -1,3 +1,5 @@
+**[R824–826](results/r824/README.md) · Bounded source caching** — Learned admission missed the 5% speed gate. A 48-mask FIFO retained latency within 5% of unrestricted caching but reduced mean traced peak by only 1.1%.
+
 **[R820–823](results/r820/README.md) · Reusable inverse relations** — Caching reachable sources on static graphs saved 43.1% with fourfold target reuse and unique full questions. With distinct targets in a paired stress test it cost 23.5% more.
 
 **[R817–819](results/r817/README.md) · Compiled adjacency columns** — Allocating lists only for occupied buckets cut cold time 7.9% and mean six-probe Python allocation peak 21.5% under fixed routing at 96 nodes. The 5% timing gate remained uncertain on 48/80 nodes.
