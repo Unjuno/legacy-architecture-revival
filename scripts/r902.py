@@ -48,10 +48,10 @@ def panels(seed,family):
         yield i,q,[(sample(rng,family,12),task(rng,12,48)[0]) for _ in range(16)]
 
 
-def dictionary(cache):
+def dictionary(cache,emission=prob):
     keys = {row:i for i,row in enumerate(cache)}
     valid = np.array([[k in v[0] for k in range(1,7)] for v in cache.values()])
-    mass = valid[:,:,None]*prob.T
+    mass = valid[:,:,None]*emission.T
     factors = mass.sum(1)
     return keys,factors,mass.cumsum(1)[:,:5,:]/factors[:,None,:]
 
