@@ -1,3 +1,5 @@
+**[R804–806](results/r804/README.md) · Skewed graphs** — Adding an origin degree bit to a latency table saved 7.0% for homogeneous starts. Routing on that bit alone made mixed-start workloads 1.43× slower under an equivalent reordering.
+
 **[R802–803](results/r802/README.md) · Choosing traversal direction** — Learned tables missed both timing gates. With additional calibration, mean execution was 110.3 µs versus 112.0 µs for a revised hand rule. The interval allows a slowdown.
 
 **[R800–801](results/r800/README.md) · Reverse marker queries** — One Boolean probe including incoming index construction took 88 vs 139 µs on average. Sparse graphs favored unindexed forward traversal. With grouped indexes supplied, forward won at 24 probes.
