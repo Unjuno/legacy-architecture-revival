@@ -9,7 +9,7 @@ def prepare():
     return [tuple(i for i,c in enumerate(cuts) if c>>p&1) for p in range(len(pairs))]
 
 
-def solve(ids, support, rare, *, first_only=False):
+def solve(ids, support, rare, *, first_only=False, suffix=None):
     needed = sorted([index[p] for p in combinations(ids,2)],key=lambda p:len(support[p]))
     unresolved = sum(1<<p for p in needed)
     initial = sum(1<<i for i in ids)
@@ -19,6 +19,8 @@ def solve(ids, support, rare, *, first_only=False):
             return []
         if slots==0:
             return None
+        if suffix is not None and slots <= suffix[0]:
+            return suffix[1](left,slots,needed)
         limit = 1<<(slots-1)
         pool = support[next(p for p in needed if left>>p&1)] if rare else all_ids
         choices = {}
