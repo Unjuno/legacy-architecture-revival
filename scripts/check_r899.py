@@ -26,12 +26,12 @@ def test():
         np.testing.assert_allclose(probability(z,p,[2,3]),w[:2]/w[2])
 
 
-def audit(root):
+def integrate(root,arms,study,counts):
     test()
     rows = records(root,'runs')
     total = np.zeros((5,8))
     realized = np.zeros((5,7),int)
-    for seed in range(898001,898025):
+    for seed in range(study*1000+1,study*1000+25):
         for p,i,q,jobs in panels(seed):
             r = next(rows)
             assert (r['seed'],r['rate'],r['i'])==(seed,p,i)
@@ -66,8 +66,13 @@ def audit(root):
                         total[idx,2+a] += positive*(1-h)+(size-positive)*h
                         realized[idx,1+a] += size-positive if degrees[v]>=ks[v] else positive
     assert next(rows,None) is None
-    assert realized.tolist()==json.loads((root/'summary.json').read_text())['counts']
+    assert realized.tolist()==counts
     assert np.all(total[:,2:]>=total[:,1,None]-1e-7)
+    return total
+
+
+def audit(root):
+    total = integrate(root,arms,898,json.loads((root/'summary.json').read_text())['counts'])
     pooled = total.sum(0)
     ratio = pooled[1]/pooled[2+arms.index('small_fixed')]
     return dict(rates=rates,columns=['queries','bayes',*arms],expected=total.tolist(),

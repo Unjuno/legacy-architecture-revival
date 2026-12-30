@@ -1,3 +1,5 @@
+**[R900–901](results/r900/README.md) · Removing prior fitting** — On the shared-cutoff mixture, a fixed .5 copy probability matched the local accuracy and latency requirements vs fitting 128 tasks. The known family and online probe inference remain necessary to this implementation.
+
 **[R898–899](results/r898/README.md) · Small-data repair** — At 128 training tasks, logical repair fixed 3,609 signed-model errors but only 20 categorical errors. The small categorical model missed a conclusive quality verdict.
 
 **[R896–897](results/r896/README.md) · Partial repair** — Overriding only entailed bits fixed 1,928 and 1,594 signed-model errors without regressions. The eightfold training reduction remained uncertain at a 0.10 pp margin.
