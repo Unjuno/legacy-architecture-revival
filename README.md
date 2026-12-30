@@ -1,3 +1,5 @@
+**[R869–871](results/r869/README.md) · Changing requests** — Patching saved 34.0% vs direct at four edits per revision but took 71.6% longer at 64. Monitoring cut time by 27.7% vs one-shot routing when churn rose.
+
 **[R866–868](results/r866/README.md) · Recurring query banks** — Compiling output positions for 175 requests across 16 graphs gave 2.71× speed including shared rule acquisition. Reacquiring rules for every graph cut the ratio to 1.33×.
 
 **[R864–865](results/r864/README.md) · Evidence budgets** — Probing every unresolved type returned exact answers with 0.90 Boolean reads per task. When all cutoffs were accessible together, eager packed retrieval was faster locally.

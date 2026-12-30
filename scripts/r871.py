@@ -1,4 +1,4 @@
-"""One-shot route by estimated edit density, fixed and shifting workloads."""
+"""Monitor active banks and switch permanently after a high sample."""
 from itertools import permutations
 from r869 import Path,sys,json,random,clock,subprocess,panel,stream,adjacency,compile_bank,patch_bank,evaluate,posterior
 

@@ -3,11 +3,11 @@ from r870 import permutations,Path,sys,json,arms,patterns,panel,stream
 from check_r869 import np,gzip,median,reference
 
 
-def audit(root):
+def replay(root,first_seed,arms,monitor=False):
     samples = {m:[] for m in patterns}
     path = root/'runs.jsonl'
     with (path.open() if path.exists() else gzip.open(root/'runs.jsonl.gz','rt')) as file:
-        for s in range(870001,870065):
+        for s in range(first_seed,first_seed+64):
             p,_,first,data = panel(s)
             z = data[0][0][1]
             opts = [[k for k in range(1,7) if all(not v or (d>=k)==(v==1)
@@ -22,17 +22,27 @@ def audit(root):
                 banks = stream(s,first,patterns[m])
                 assert [sum(u!=v for u,v in zip(a,b)) for a,b in zip(banks,banks[1:])]==patterns[m]
                 use = sum(u!=v for u,v in zip(first[:16],banks[1][:16]))<=2
+                stop = next((j for j in range(1,16) if sum(u!=v for u,v in
+                             zip(banks[j-1][:16],banks[j][:16]))>2),16)
                 expected = [reference(ks,x,q) for (_,x),q in zip(data,banks,strict=True)]
                 assert sorted(map(tuple,r['trials']))==sorted(permutations(arms))
                 for t in r['trials']:
                     for a,(ns,c,y) in t.items():
                         assert ns>0 and y==expected
-                        assert c==(('patch' if use else 'adj') if a=='route' else a)
+                        if monitor:
+                            assert c==dict(adj=0,route=16*use,monitor=stop if use else 0)[a]
+                        else:
+                            assert c==(('patch' if use else 'adj') if a=='route' else a)
                 times = [np.median([t[a][0] for t in r['trials']]) for a in arms]
-                samples[m].append(times+[min(times[:2]),int(use)])
+                samples[m].append(times+([stop if use else 0] if monitor else [min(times[:2]),int(use)]))
             assert seen==set(patterns)
         assert not file.read()
     samples['mix'] = (np.array(samples['low'])+samples['high'])/2
+    return samples
+
+
+def audit(root):
+    samples = replay(root,870001,arms)
     ids = np.random.default_rng(870).integers(64,size=(10000,64))
     out = {}
     for m,v in samples.items():
