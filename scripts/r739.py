@@ -25,14 +25,17 @@ def diverse(seed,n,method,truth,prefix,ratio):
     return bags
 
 
-def run(seed):
-    training = json.loads(Path(f'results/r737/{seed-200}.json').read_text())['training']
+def run(seed,fit=None,jobs=None):
+    if fit is None:
+        fit = seed-200
+    training = json.loads(Path(f'results/r737/{fit}.json').read_text())['training']
     ratio = (np.array(training['chosen'])+1)/(np.array(training['offered'])+1)
     arms = {}
-    jobs = [(name,n) for name in ARMS for n in N]
+    if jobs is None:
+        jobs = [(name,n) for name in ARMS for n in N]
     for r in range(3):
         for j in range(len(jobs)):
-            name,n = jobs[(seed+j+4*r)%len(jobs)]
+            name,n = jobs[(seed+j+max(1,len(jobs)//3)*r)%len(jobs)]
             method = name.split('_')[0]
             sampler = diverse if name.endswith('_div') else propose
             start = now()
