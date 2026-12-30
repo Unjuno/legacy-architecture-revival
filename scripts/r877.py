@@ -26,6 +26,14 @@ def execute(a,ks,jobs,tables,initial):
             if bank is not None:
                 bank = patch(bank,old,q)
                 low = bank is not None
+            elif a=='bounded':
+                hits = 0
+                for i in schedule['spaced'][0]:
+                    if old[i]!=q[i]:
+                        hits += 1
+                        if hits==3:
+                            break
+                low = hits<3
             else:
                 low = a!='retire' and sum(old[i]!=q[i] for i in schedule['spaced'][0])<=2
             if a=='count' and j>1 and prev:
@@ -40,7 +48,7 @@ def execute(a,ks,jobs,tables,initial):
                 (a in ('proxy','cost') and tables[a][history]) or
                 (a=='five' and streak>=5) or
                 (a=='guard' and streak>=5 and len(jobs)-j>=4) or
-                (a=='frozen' and tables[a][history] and len(jobs)-j>=4)):
+                (a in ('frozen','bounded') and tables[a][history] and len(jobs)-j>=4)):
                 bank = compile_bank(q)
         old = q
         if bank is None:
