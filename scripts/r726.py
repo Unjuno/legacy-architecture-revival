@@ -9,13 +9,13 @@ PATHS = {'Ref':'I','Constraint':'IS','Elaboration':'ISC','View':'IVc','Filler':'
 RULES = [compile_rule(i) for i in range(15)]
 
 
-def graph(shapes):
+def graph(shapes, destinations=None):
     edges,origins = {},{}
     for i,s in enumerate(shapes):
         path = PATHS[SHAPES[s]]
         origins[i] = (i,0)
         for j,label in enumerate(path):
-            target = 'hub' if j+1==len(path) else (i,j+1)
+            target = ('hub' if destinations is None else destinations[i]) if j+1==len(path) else (i,j+1)
             edges[i,j] = [(label.upper(),label.islower(),target)]
     return propagate(edges,origins)
 
