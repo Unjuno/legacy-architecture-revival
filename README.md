@@ -1,3 +1,5 @@
+**[R831–832](results/r831/README.md) · Concentrated destinations** — At 75% redirection, incremental tuples took 1.56× the build time of append-then-freeze. A hybrid limited short-prefix copying and reduced mean traced peak by 39.7% vs lists at comparable aggregate session time.
+
 **[R827–830](results/r827/README.md) · Reverse index memory** — Byte buckets cut traced peak 42.4% on 96-node sessions and end RSS 30.9% with 256 live plans. Tuple buckets cut traced peak 46.1% at 384 vertices. Single-plan RSS changed little.
 
 **[R824–826](results/r824/README.md) · Bounded source caching** — Learned admission missed the 5% speed gate. A 48-mask FIFO retained latency within 5% of unrestricted caching but reduced mean traced peak by only 1.1%.

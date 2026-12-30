@@ -84,7 +84,7 @@ def read_columns(origins, queries, rules, states, previous, dense):
 
 
 def immutable_columns(graph, layout):
-    """Append singleton IDs in input order. Intended for short buckets only."""
+    """Preserve input order. Prefer hybrid or freeze for long buckets."""
     if layout=="freeze":
         channels,previous = compile_columns(graph,True,lazy=True)
         for group in channels:
@@ -93,7 +93,7 @@ def immutable_columns(graph, layout):
                     if neighbors:
                         column[v] = tuple(neighbors)
         return channels,previous
-    if layout not in ('tuple','bytes'):
+    if layout not in ('tuple','bytes','hybrid'):
         raise ValueError('unknown immutable layout')
     packed = layout=='bytes'
     if packed and len(graph)>256:
@@ -106,6 +106,25 @@ def immutable_columns(graph, layout):
         if link not in group:
             group[link] = [empty]*len(graph)
         previous.setdefault(dst,[]).append((group[link],src))
+    if layout=='hybrid':
+        large = []
+        for u,edges in graph.items():
+            item = (u,)
+            for link,inv,v in edges:
+                column = channels[inv].get(link)
+                if column is None:
+                    continue
+                neighbors = column[v]
+                if len(neighbors)<8:
+                    column[v] = neighbors+item
+                else:
+                    if len(neighbors)==8:
+                        neighbors = column[v] = list(neighbors)
+                        large.append((column,v))
+                    neighbors.append(u)
+        for column,v in large:
+            column[v] = tuple(column[v])
+        return channels,previous
     for u,edges in graph.items():
         item = bytes((u,)) if packed else (u,)
         for link,inv,v in edges:
