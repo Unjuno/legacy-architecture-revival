@@ -85,6 +85,14 @@ def read_columns(origins, queries, rules, states, previous, dense):
 
 def immutable_columns(graph, layout):
     """Append singleton IDs in input order. Intended for short buckets only."""
+    if layout=="freeze":
+        channels,previous = compile_columns(graph,True,lazy=True)
+        for group in channels:
+            for column in group.values():
+                for v,neighbors in enumerate(column):
+                    if neighbors:
+                        column[v] = tuple(neighbors)
+        return channels,previous
     if layout not in ('tuple','bytes'):
         raise ValueError('unknown immutable layout')
     packed = layout=='bytes'
