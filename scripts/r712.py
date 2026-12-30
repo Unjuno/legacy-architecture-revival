@@ -35,9 +35,9 @@ def fit(seed,encode):
     z = np.vstack(zs)
     y = (np.arange(15)==np.array(labels)[:,None]).ravel()
     mid = now()
-    a = MLPRegressor((16,),random_state=seed,max_iter=60).fit(xs,ys)
+    a = MLPRegressor(hidden_layer_sizes=(16,),random_state=seed,max_iter=60).fit(xs,ys)
     split = now()
-    b = MLPClassifier((16,),random_state=seed,max_iter=60,batch_size=1024).fit(z,y)
+    b = MLPClassifier(hidden_layer_sizes=(16,),random_state=seed,max_iter=60,batch_size=1024).fit(z,y)
     end = now()
     models = [m.coefs_+m.intercepts_ for m in (a,b)]
     assert np.allclose(forward(xs,models[0]),a.predict(xs))
