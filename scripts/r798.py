@@ -7,7 +7,7 @@ modes = ['repeat','pair','shape','combined','selected']
 sizes = (1,3,6,24)
 
 
-def cases(seeds):
+def cases(seeds,degrees=(8,24)):
     labels = list(label_map(acquire()))
     assert len(labels)==6
     for seed in seeds:
@@ -17,7 +17,7 @@ def cases(seeds):
             targets = {label:rng.sample(range(32),4) for label in labels}
             queries = [(targets[label][i],label) for i in range(4)
                        for label in rng.sample(labels,6)]
-            for d in (8,24):
+            for d in degrees:
                 graph = {i:[] for i in range(32)}
                 for u,link,inv,v in tape(seed,j,d,32)[0]:
                     graph[u].append((link,inv,v))
