@@ -4,7 +4,7 @@ from r843 import Path,sys,json,np,random,context,arms
 from check_r839 import target,answer,triples
 
 
-def verify(row):
+def verify(row,arms=arms):
     x,hidden,q = row['task']
     hits,weights = [],[]
     for i in range(8):
@@ -49,22 +49,22 @@ def verify(row):
                 reads += 1
             assert count==reads
             cost += weights[i]*reads
-        assert cost>=oracle and (a!='exact' or cost==oracle)
+        assert cost>=oracle and (a not in ('exact','backward') or cost==oracle)
         result.append(cost/sum(weights))
     return result
 
 
-def check(root):
+def check(root,arms=arms,first=84301):
     rows = list(map(json.loads,(root/'runs.jsonl').read_text().splitlines()))
     assert len(rows)==2560
     values = []
-    for seed in range(84301,84306):
+    for seed in range(first,first+5):
         rng = random.Random(str(seed)+'test')
         for _ in range(512):
             r = rows[len(values)]
             assert r['seed']==seed and r['task']==json.loads(json.dumps(context(rng,5)))
-            values.append(verify(r))
-    x = np.array(values).reshape(5,512,5)
+            values.append(verify(r,arms))
+    x = np.array(values).reshape(5,512,len(arms))
     means = x.mean(1)
     boot = means[np.random.default_rng(843).integers(5,size=(10000,5))].mean(1)
     out = {}

@@ -1,3 +1,5 @@
+**[R843–844](results/r843/README.md) · Three missing facts** — Direct policy generation saved 2.74% of reads versus greedy. A backward solver reached the exact minimum and cut mean construction time 51.45% versus generated-root assistance on fresh tasks.
+
 **[R842](results/r842/README.md) · Selective evidence** — Exact single-query answers needed 0.099 reads on average under the synthetic mixture. Gating saved 69.1% with in-memory SQLite. Dictionary savings remained uncertain.
 
 **[R841](results/r841/README.md) · Cross-size rule generation** — With one pair hidden, majority plus fitted rules reached the 97.884% hit ceiling under a two-density prior. Neural edge proposals matched every vote at higher cost.
