@@ -1,3 +1,5 @@
+**[R780–782](results/r780/README.md) · Construction routing** — Across 54 new batches the learned selector and a batch-length rule always agreed. Compiling the learned rule cut selection time by 76%, yet the simple rule remained cheaper. Even hindsight left only 1.38% savings on those batches.
+
 **[R777–779](results/r777/README.md) · Index costs on 1000 new tasks** — Offset decoding cut retained index allocations by 45%. The 5% time noninferiority gate remains uncertain. Keeping the capacity check avoided 90% of pair-index calls on infeasible cases.
 
 **[R774–776](results/r774/README.md) · Completion labels and exact search** — Learning all valid final probes gained 3 points over a single label (uncertain). Exact bit-set intersection solved all 600 supplied-prefix cases. Inside full search it cut mean build time by 13.8%. A larger pair index showed additional exploratory savings.

@@ -1,0 +1,29 @@
+{
+  "total_ms": [
+    31.01126,
+    7.547819
+  ],
+  "median_ns": [
+    274798.0,
+    72798.0
+  ],
+  "stages": {
+    "length": 18,
+    "mix": 0,
+    "aggregate": 76,
+    "fallback": 0
+  },
+  "ratio": 0.24338962686456467,
+  "ci": [
+    0.2393317530542069,
+    0.2475943254750792
+  ],
+  "random": {
+    "aggregate": 893,
+    "length": 99,
+    "mix": 8
+  },
+  "compile_ns": 1738683,
+  "break_even": 7,
+  "status": "PASS"
+}
