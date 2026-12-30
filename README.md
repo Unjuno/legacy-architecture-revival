@@ -1,3 +1,5 @@
+**[R733–734](results/r733/README.md) · Construction budgets** — Optimizing final recovery gained 1.76 points over greedy at equal candidate counts. Under the optimized greedy time cap it lost 0.54 points on average.
+
 **[R731–732](results/r731/README.md) · Feedback rounds** — At matched mean noise, two rounds trailed five by just 0.038 points on average under asymmetry. Local acquisition was only 1.5% faster. Individual error settings reversed the ranking.
 
 **[R729–730](results/r729/README.md) · Feedback under noise** — At eight labels, adaptive probing gained 2.39 points over fixed greedy selection. The two-point gate remains uncertain. Exact grid analysis found gains concentrated under asymmetric errors.
