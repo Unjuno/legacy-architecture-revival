@@ -59,7 +59,7 @@ def verify(nodes,masks,mode,grid=SHIFT):
 def check(root):
     raw = json.loads((root/'policies.json').read_text())
     policies = raw['policies']
-    details = [verify(*policy,i) for i,policy in enumerate(policies)]
+    details = [list(verify(*policy,i)) for i,policy in enumerate(policies)]
     hits = []
     for seed in range(72901,72906):
         data = json.loads((root/f'{seed}.json').read_text())
