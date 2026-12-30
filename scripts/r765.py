@@ -3,9 +3,10 @@ from r764 import dp, counts, sizes, masks, full, split, value, cache, sys, json,
 from check_r755 import keys, execute
 
 
-def run(target):
+def run(target, canonical=None):
     start = perf_counter()
     states = [0,0]
+    failed = set()
 
     def bound(a,b,d,spine):
         if spine and d>3:
@@ -14,6 +15,10 @@ def run(target):
 
     @cache
     def solve(a,b,d,budget,spine):
+        if canonical and spine:
+            key = (canonical(a,b),d,budget)
+            if key in failed:
+                return None
         states[spine] += 1
         if states[0]>1000000 or states[1]>500000:
             raise TimeoutError
@@ -41,6 +46,8 @@ def run(target):
                 if no is not None:
                     return [i,no,yes]
                 break
+        if canonical and spine:
+            failed.add(key)
         return None
 
     try:
