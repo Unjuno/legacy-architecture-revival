@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/workspace/legacy-architecture-revival/scripts/r852.py", line 115, in <module>
+    run(Path(sys.argv[1]))
+  File "/workspace/legacy-architecture-revival/scripts/r852.py", line 86, in run
+    model,stats = fit(seed)
+                  ^^^^^^^^^
+  File "/workspace/legacy-architecture-revival/scripts/r852.py", line 34, in fit
+    learning_rate_init=.01,max_iter=150).fit(X,Y)
+                                         ^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/sklearn/base.py", line 1329, in wrapper
+    estimator._validate_params()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/sklearn/base.py", line 492, in _validate_params
+    validate_parameter_constraints(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/sklearn/utils/_param_validation.py", line 98, in validate_parameter_constraints
+    raise InvalidParameterError(
+sklearn.utils._param_validation.InvalidParameterError: The 'loss' parameter of MLPRegressor must be a str among {'poisson', 'squared_error'}. Got (16,) instead.

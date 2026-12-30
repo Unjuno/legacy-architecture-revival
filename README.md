@@ -1,3 +1,5 @@
+**[R852–853](results/r852/README.md) · Learned thresholds** — Byte lanes saved 18.7% with learned rules held fixed. A classical interval median matched the learned conditional accuracy optimum with lower construction cost under a uniform prior.
+
 **[R849–851](results/r849/README.md) · Batch crossover** — With 48 hidden edges, converting to byte-lane masks cost 42.2% more than a fused list loop for five queries but saved 22.3% for 175 queries including conversion.
 
 **[R846–848](results/r846/README.md) · Online evidence** — At eight missing facts, short-circuit evaluation saved 18% against scalar SQL reads. A trace-free bulk comparison reduced the estimated advantage to 7.2%, uncertain against the 10% target.
