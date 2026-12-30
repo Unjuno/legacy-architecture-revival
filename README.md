@@ -1,3 +1,5 @@
+**[R725–726](results/r725/README.md) · Hidden collision errors** — With 32 markers at one concept, integration and random rules both matched firing 99.6% of the time. Exact evidence agreement was 45.3% versus 6.6%.
+
 **[R723–724](results/r723/README.md) · Error direction** — Directional features gained only 0.30 points on asymmetric noise. Cached full inference preserved 30,000 choices but missed the 10% speed target in four of five runs.
 
 **[R721–722](results/r721/README.md) · Shifted error rates** — Ridge beat a matched neural estimator by 0.75 points but lost 1.40 points to integration on 60,000 independent confirmation queries, failing the one-point tolerance.
