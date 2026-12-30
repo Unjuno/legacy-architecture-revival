@@ -13,12 +13,12 @@ def frozen():
     return table
 
 
-def stream(aligned=True):
+def stream(aligned=True,first=81101,vertices=(32,96)):
     def grouped(v):
-        for seed,rows in groupby(mixed(81101,v),key=lambda x:x[0][0]):
+        for seed,rows in groupby(mixed(first,v),key=lambda x:x[0][0]):
             yield seed,[(key+(v,),g,o,q) for key,g,o,q in rows]
 
-    for (seed,a),(other,b) in zip(grouped(32),grouped(96),strict=True):
+    for (seed,a),(other,b) in zip(grouped(vertices[0]),grouped(vertices[1]),strict=True):
         assert seed==other
         for small,large in zip(a,b,strict=True):
             assert small[0][:-1]==large[0][:-1]
