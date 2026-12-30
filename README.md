@@ -1,3 +1,5 @@
+**[R717–718](results/r717/README.md) · Structure-aware calibration** — Preserving marker multiplicities gained 2.13 points over counts alone but missed the accuracy gate versus integration. An exact ambiguity became a tie at runtime precision.
+
 **[R715–716](results/r715/README.md) · Limits of count compression** — Histogram calibration cut episode time by 38.7% but lost 3.80 points of rule recovery. Two exact examples show how count totals can erase population identity.
 
 **[R713–714](results/r713/README.md) · Predictive evidence** — Supplying posterior probabilities improved neural rule recovery by 2.51 points. Analytic ranking still recovered 123 more rules and was faster in all five fits.
