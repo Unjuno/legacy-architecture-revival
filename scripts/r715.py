@@ -10,7 +10,7 @@ def hist(rows):
     return np.bincount([sum(y for _,y in row) for row in rows],minlength=9)
 
 
-def train(seed,encode,summary=hist):
+def training_rows(seed,encode,summary):
     rng = random.Random(seed+100000)
     x,y = [],[]
     start = now()
@@ -19,6 +19,11 @@ def train(seed,encode,summary=hist):
         rows = [noisy(task(rng,p)[1],r) for _ in range(32)]
         x.append(summary(rows))
         y.append(mixture(encode(rows))[:10])
+    return x,y,start
+
+
+def train(seed,encode,summary=hist):
+    x,y,start = training_rows(seed,encode,summary)
     mid = now()
     reg = Ridge(alpha=1).fit(x,y)
     model = [reg.coef_,reg.intercept_,np.mean(y,axis=0)]
@@ -30,6 +35,11 @@ def train(seed,encode,summary=hist):
 def execute(obs,orders,bags,encode,model,m,summary=hist):
     if m==0:
         x = mixture(encode(obs[:32]))[:10]
+    elif m==3:
+        mean,scale,w,v,b,d = model
+        h = np.maximum(0,((summary(obs[:32])-mean)/scale)@w+b)
+        x = np.maximum(h@v+d,1e-8)
+        x /= x.sum()
     elif m==1:
         x = np.maximum(model[0]@summary(obs[:32])+model[1],1e-8)
         x /= x.sum()

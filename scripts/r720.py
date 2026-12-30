@@ -3,9 +3,7 @@ from r719 import (encoders, np, now, panels, TEST, noisy, execute, save, json,
                   Path, sys, SELF, OTHER)
 
 
-def run(seed):
-    raw = json.loads(Path(f'results/r719/{seed}.json').read_text())
-    model = [np.array(a) for a in raw['model']]
+def fused_encoders():
     index,offsets,match,setup,encode,_,original = encoders()
     start = now()
     packed = np.empty((len(match),17),dtype=np.uint8)
@@ -24,6 +22,13 @@ def run(seed):
                                np.bincount(block[:,16],minlength=40),
                                np.bincount(best,minlength=81)))
 
+    return setup,encode,original,fused
+
+
+def run(seed):
+    raw = json.loads(Path(f'results/r719/{seed}.json').read_text())
+    model = [np.array(a) for a in raw['model']]
+    setup,encode,original,fused = fused_encoders()
     times = []
     arms = [(None,0,original),(model,1,original),(model,1,fused)]
     for i,((batch,rates,bags),(archive,_)) in enumerate(zip(panels(seed,TEST),raw['data'],strict=True)):
