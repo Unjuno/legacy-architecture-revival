@@ -1,3 +1,5 @@
+**[R699–701](results/r699/README.md) · Switching collision scorers** — Across two synthetic regimes, 32 independent controls gave 0.79–1.43% routing error. Repeating eight controls four times gave 8.20–20.87%. The original downstream gain criterion remains uncertain.
+
 **[R696–698](results/r696/README.md) · Asymmetric collision errors** — With frequent false alarms, fitted likelihood recovered 1,634 of 2,500 rules versus 1,611 learned and 1,344 by matches. Eight-bit observation masks preserved all rankings and accelerated rule construction 4.74–4.93× against the same floating-point scorer.
 
 **[R694–695](results/r694/README.md) · Learned collision proposals** — With one check, observed matches recovered 2,130 of 2,500 synthetic rules versus 2,059 learned. Removing the learned firing-frequency preference reproduced every match shortlist.
