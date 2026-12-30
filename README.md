@@ -1,3 +1,5 @@
+**[R839–840](results/r839/README.md) · Missing collision evidence** — With one pair hidden, direct generation reached 93.98% hit accuracy versus 95.76% for majority plus fitted rules. Under orbit holdout every exact training match on the nine visible bits implied the wrong missing bit.
+
 **[R838](results/r838/README.md) · Repeated updates** — Including initial build and retirement, 8 synthetic revisions of 32 edges each ran 4.18× faster with snapshot patches than lazy rebuilds. One revision reached only 1.78×.
 
 **[R835–837](results/r835/README.md) · Graph revisions** — With a live parent, 32 edge replacements and first answers were 5.18× faster with patching than rebuilding (1.56× speedup including initial setup). Overlap RSS fell only 4.15%. All 48 targeted reversals passed.

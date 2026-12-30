@@ -1,0 +1,12 @@
+{
+  "support_mass": 0.5416666666666645,
+  "conditional": 0.2583333333333317,
+  "global": 0.5416666666666625,
+  "supported": 772,
+  "supported_agree": 619,
+  "supported_correct": 153,
+  "absent": 663,
+  "absent_agree": 337,
+  "absent_correct": 324,
+  "status": "PASS"
+}
