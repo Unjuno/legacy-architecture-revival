@@ -1,3 +1,5 @@
+**[R841](results/r841/README.md) · Cross-size rule generation** — With one pair hidden, majority plus fitted rules reached the 97.884% hit ceiling under a two-density prior. Neural edge proposals matched every vote at higher cost.
+
 **[R839–840](results/r839/README.md) · Missing collision evidence** — With one pair hidden, direct generation reached 93.98% hit accuracy versus 95.76% for majority plus fitted rules. Under orbit holdout every exact training match on the nine visible bits implied the wrong missing bit.
 
 **[R838](results/r838/README.md) · Repeated updates** — Including initial build and retirement, 8 synthetic revisions of 32 edges each ran 4.18× faster with snapshot patches than lazy rebuilds. One revision reached only 1.78×.
