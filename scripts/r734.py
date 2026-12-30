@@ -23,7 +23,7 @@ def run():
         arms = {}
         for j in range(3):
             for i in range(5):
-                n = 1<<((i+j+seed)%5)
+                n = (1,4,8,16,32)[(i+j+seed)%5]
                 start = now()
                 pos,prefix = prepare()
                 choices,indices = search(pos,prefix,seed,n)
