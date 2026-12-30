@@ -9,9 +9,11 @@ from r753 import masks, keys
 from check_r755 import hits
 from r766 import maps
 
+static_start = now()
 pairs = list(combinations(range(35), 2))
 index = {p:i for i,p in enumerate(pairs)}
 cuts = [sum(1 << i for i,(a,b) in enumerate(pairs) if (m>>a ^ m>>b)&1) for m in masks]
+static_ns = now()-static_start
 all_ids = list(range(126))
 methods = ['exact','full','random4','random16','direct','assist']
 
@@ -80,8 +82,15 @@ def compile_panel(ids,panel):
     return table
 
 
-def build(ids, method, seed, weights=None):
+def build(ids, method, seed, weights=None, fallback=None):
     start = now()
+    if method == 'rare':
+        panel = fallback(ids)
+        mid = now()
+        table = compile_panel(ids,panel)
+        end = now()
+        return dict(proposal=panel,panel=panel,first=table is not None,table=table,
+                    ns=[0,mid-start,end-mid,0])
     if method in ('assist','direct'):
         scores = weights[features(ids)].sum(axis=0)
         pool = (-scores).argsort(kind='stable')[:16].tolist()
@@ -97,7 +106,7 @@ def build(ids, method, seed, weights=None):
     proposal = panel
     checked = now()
     if not first and method!='exact':
-        panel = greedy(ids,all_ids,True)
+        panel = fallback(ids) if fallback else greedy(ids,all_ids,True)
         table = compile_panel(ids,panel)
     end = now()
     return dict(proposal=proposal,panel=panel,first=first,table=table,
