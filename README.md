@@ -1,3 +1,5 @@
+**[R712](results/r712/README.md) · Learned rule selection** — With cached features and identical execution, direct decoding lost 2.86 points of exact recovery and took 8.9% longer than classical integration on 15,000 synthetic queries.
+
 **[R710–711](results/r710/README.md) · Off-grid noise** — Selecting one regime missed the speed target. Caching finite features accelerated the same classical averaging pipeline 4.70–5.15× including setup over 150 episodes, preserving all 15,000 choices.
 
 **[R709](results/r709/README.md) · Unknown error rates** — Joint inference raised first-choice recovery from 46.30% to 50.44% across 25,000 synthetic tasks. Most gains came from asymmetric errors.
