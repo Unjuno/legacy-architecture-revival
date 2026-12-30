@@ -43,8 +43,8 @@ def stream():
     return cases(range(80201,80217),degrees)
 
 
-def measure(root):
-    rng = random.Random(802)
+def measure(root,fit=fit,stream=stream,execute=execute,arms=arms,seed=802):
+    rng = random.Random(seed)
     fit_ns = []
     for _ in range(5):
         start = now()
