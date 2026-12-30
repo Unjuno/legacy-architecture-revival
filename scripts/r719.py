@@ -4,9 +4,7 @@ import json
 from r715 import (build,now,np,train,execute,hist,panels,TEST,noisy,Path,save,sys)
 
 
-def run(seed):
-    old = json.loads(Path(f'results/r717/{seed+200}.json').read_text())
-    base = [np.array(a) for a in old['model']]
+def encoders():
     start = now()
     index,table = build()
     mid = now()
@@ -32,6 +30,13 @@ def run(seed):
         bins = 9*counts[:,SELF].max(1)+counts[:,OTHER].max(1)
         return np.concatenate((joint(rows),np.bincount(bins,minlength=81)))
 
+    return index, offsets, match, setup, encode, joint, augmented
+
+
+def run(seed):
+    old = json.loads(Path(f'results/r717/{seed+200}.json').read_text())
+    base = [np.array(a) for a in old['model']]
+    _,_,_,setup,encode,joint,augmented = encoders()
     model,cost = train(seed,encode,augmented)
     arms = [(None,0,hist),(base,1,joint),(model,1,augmented)]
     data = []
