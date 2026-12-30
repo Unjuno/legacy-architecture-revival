@@ -6,6 +6,11 @@
 #include <vector>
 using Mask = std::uint64_t;
 int size_of(Mask x) { return __builtin_popcountll(x); }
+#ifdef LAST_BIT
+constexpr int terminal = 2;
+#else
+constexpr int terminal = 1;
+#endif
 std::array<Mask,126> masks;
 std::array<int,5> selected;
 std::vector<int> ids;
@@ -21,8 +26,8 @@ bool separate(const Mask *cells,int n,int depth,int start) {
     Mask active=0;
     for (int i=0;i<n;i++) {
         int count=size_of(cells[i]);
-        if(count>(1<<depth)) return false;
-        needed+=count-1+std::max(0,count-depth-1);
+        if(count>(terminal<<depth)) return false;
+        needed+=count-terminal+std::max(0,count-terminal*(depth+1));
         active|=cells[i];
     }
     int top[5]={};
@@ -39,8 +44,8 @@ bool separate(const Mask *cells,int n,int depth,int start) {
         for(int i=0;i<n;i++){
             Mask a=cells[i]&masks[ids[j]], b=cells[i]^a;
             if(a && b) changed=true;
-            if(a&(a-1)) next[used++]=a;
-            if(b&(b-1)) next[used++]=b;
+            if(size_of(a)>terminal) next[used++]=a;
+            if(size_of(b)>terminal) next[used++]=b;
         }
         if(changed && separate(next,used,depth-1,j+1)){
             selected[depth-1]=ids[j];
@@ -64,8 +69,8 @@ int main(){
         std::sort(ids.begin(),ids.end(),[cell](int i,int j){
             return size_of(masks[i]&cell)>size_of(masks[j]&cell);
         });
-        if(separate(&cell,size_of(cell)>1,5,0)){
-            for(int i:selected) std::cout<<i<<" ";
+        if(separate(&cell,size_of(cell)>terminal,6-terminal,0)){
+            for(int i=0;i<6-terminal;i++) std::cout<<selected[i]<<" ";
             std::cout<<"\n";
         } else std::cout<<"-\n";
     }
