@@ -1,4 +1,5 @@
 """Recompute local marginal masses by summing over six latent values."""
+import gzip
 from math import prod
 from r854 import inputs,arms,combinations,json,np,sys,Path
 
@@ -56,7 +57,8 @@ def audit(root):
     meta = json.loads((root/'meta.json').read_text())
     est = {s:e for s,e,*_ in meta['training']}
     data = {.8:[],0:[]}
-    with (root/'runs.jsonl').open() as f:
+    path = root/'runs.jsonl'
+    with (path.open() if path.exists() else gzip.open(root/'runs.jsonl.gz','rt')) as f:
         for r,t in zip(map(json.loads,f),inputs(),strict=True):
             data[t[1]].append(verify(r,t,est[t[0]]))
     ids = np.random.default_rng(854).integers(5,size=(10000,5))

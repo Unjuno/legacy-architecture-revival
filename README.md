@@ -1,3 +1,5 @@
+**[R854–855](results/r854/README.md) · Correlated thresholds** — Fitted probability rules reached 99.51% versus 99.35% for pooled neural generation on repeated queries. With dependence hidden, averaging two priors stayed within the 0.25 pp tolerance in both regimes.
+
 **[R852–853](results/r852/README.md) · Learned thresholds** — Byte lanes saved 18.7% with learned rules held fixed. A classical interval median matched the learned conditional accuracy optimum with lower construction cost under a uniform prior.
 
 **[R849–851](results/r849/README.md) · Batch crossover** — With 48 hidden edges, converting to byte-lane masks cost 42.2% more than a fused list loop for five queries but saved 22.3% for 175 queries including conversion.
