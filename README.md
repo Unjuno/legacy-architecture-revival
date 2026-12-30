@@ -1,3 +1,5 @@
+**[R898–899](results/r898/README.md) · Small-data repair** — At 128 training tasks, logical repair fixed 3,609 signed-model errors but only 20 categorical errors. The small categorical model missed a conclusive quality verdict.
+
 **[R896–897](results/r896/README.md) · Partial repair** — Overriding only entailed bits fixed 1,928 and 1,594 signed-model errors without regressions. The eightfold training reduction remained uncertain at a 0.10 pp margin.
 
 **[R894–895](results/r894/README.md) · Reuse and consistency** — Clipping cost 1.77% extra after 128 uses. It preserves correct monotone answers under noiseless support, but arbitrary Boolean rows admit a counterexample.
