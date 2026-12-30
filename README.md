@@ -1,3 +1,5 @@
+**[R860–863](results/r860/README.md) · Decision-sensitive queries** — Screening saved 52.4% of disagreement detection time. Only 0.22% of repeated queries disagreed in replication. Realized accuracy gain on those cases remained uncertain (+8.19 pp, interval −0.63 to +16.80).
+
 **[R858–859](results/r858/README.md) · Unequal groups** — Two populations agree exactly through three labels per task. Full seven-label counts identified both in 128/128 panels, yet swapping priors raised conditional error by only 0.009–0.011 pp.
 
 **[R856–857](results/r856/README.md) · Hidden groups** — Fitted two-center inference reached 98.84% versus 98.23% for direct neural generation. With pair agreement matched, triple agreement selected the correct family in 192/192 synthetic training panels.
