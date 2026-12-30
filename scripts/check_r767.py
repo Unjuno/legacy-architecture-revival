@@ -66,6 +66,7 @@ def possible(a,b,d,price,main):
         raise TimeoutError
     memo[key] = False
     rem = price-len(a)
+    options = []
     for h in queries:
         u,v = a-h,(b-h)|(a&h)
         m = abstract(*zip(profile(u),profile(v)),d-1) if main else free(len(u),len(v),d-1)
@@ -75,15 +76,23 @@ def possible(a,b,d,price,main):
         n = free(len(w),len(t),d-1)
         if m+n > rem:
             continue
+        options.append((m+n,max(len(u)+len(v),len(w)+len(t)),m,n,u,v,w,t))
+    if ordered:
+        options.sort(key=lambda option: option[:2])
+    for _,_,m,n,u,v,w,t in options:
         for allowance in range(n,rem-m+1):
-            if (possible(w,t,d-1,allowance,False) and
-                    possible(u,v,d-1,rem-allowance,main and d>4)):
+            if not possible(w,t,d-1,allowance,False):
+                continue
+            if possible(u,v,d-1,rem-allowance,main and d>4):
                 memo[key] = True
                 return True
+            if ordered:
+                break
     return False
 
 
 if __name__ == '__main__':
+    ordered = '--ordered' in sys.argv
     start = perf_counter()
     certify()
     check(Path('results'))

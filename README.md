@@ -1,3 +1,5 @@
+**[R762–768](results/r762/README.md) · Unrestricted probe choice** — Independent exhaustive checks rule out a clean average below 7.00 questions even when all probes can change, for uniform recovery of the 35 synthetic rules with one arbitrary error allowed and worst depth 16. The R761 tree is optimal under these assumptions.
+
 **[R758–761](results/r758/README.md) · Clean cost at robust depth 16** — With the first 13 all-negative probes fixed as a multiset, 7.00 clean questions on average is optimal. Learned ordering produced more valid candidates but lost to simple swaps after selection.
 
 **[R753–757](results/r753/README.md) · Exact one-error limit** — With one arbitrary wrong answer, the 35-rule task requires exactly 16 adaptive probes in the worst case. A 17-probe greedy tree uses fewer questions on average when answers are clean.
