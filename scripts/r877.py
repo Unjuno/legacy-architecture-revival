@@ -37,7 +37,10 @@ def execute(a,ks,jobs,tables,initial):
             if bank is None and low and (
                 (a=='wait' and streak>=3) or
                 (a=='count' and tables[a][33*ll+lh]) or
-                (a in ('proxy','cost') and tables[a][history])):
+                (a in ('proxy','cost') and tables[a][history]) or
+                (a=='five' and streak>=5) or
+                (a=='guard' and streak>=5 and len(jobs)-j>=4) or
+                (a=='frozen' and tables[a][history] and len(jobs)-j>=4)):
                 bank = compile_bank(q)
         old = q
         if bank is None:
