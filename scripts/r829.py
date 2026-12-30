@@ -37,9 +37,10 @@ def memory():
     return dict(rss_kib=int(rss.split()[1]),hwm_kib=int(hwm.split()[1]))
 
 
-def child(seed,arm,*,arms=arms,fixture=fixture,checkpoints=(1,64,256)):
+def child(seed,arm,*,arms=arms,fixture=fixture,checkpoints=(1,64,256),retain=False):
     assert arm in arms and 'numpy' not in sys.modules
     plans,answers = [],[]
+    originals = []
     table = acquire()
     names = labels(table)
     gc.collect()
@@ -49,10 +50,13 @@ def child(seed,arm,*,arms=arms,fixture=fixture,checkpoints=(1,64,256)):
         run = compile_sources(g,table,lazy=True,layout=None if arm=='list' else arm)
         plans.append(run)
         answers.append(run(o,q))
+        if retain:
+            originals.append(g)
         del g,o,q,run
         if len(plans) in checkpoints:
             gc.collect()
             samples[len(plans)] = memory()
+    assert len(originals)==(max(checkpoints) if retain else 0)
     return dict(seed=seed,arm=arm,samples=samples,answers=answers)
 
 
