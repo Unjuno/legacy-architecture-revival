@@ -10,12 +10,14 @@ from check_r717 import bins
 from r721 import SHIFT
 
 
-def audit(batch,rates,bags,out,hits,w,b,neural=None):
+def audit(batch,rates,bags,out,hits,w,b,neural=None,extra=None):
     _,ref = replay(batch,0,rates)
     obs = [noisy(rows,rates) for _,rows,_ in batch]
     _,base = bins(obs,True)
     x = np.maximum(w[:,base].sum(1)+b,1e-8)
     zs = [x/x.sum()]
+    if extra is not None:
+        zs.append(extra(obs,base))
     if neural is not None:
         mean,scale,h,v2,c,d = neural
         z2 = np.maximum(np.maximum(0,((np.bincount(base,minlength=130)-mean)/scale)@h+c)@v2+d,1e-8)
