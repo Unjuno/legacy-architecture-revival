@@ -1,0 +1,89 @@
+{
+  "0.2": {
+    "best": "retire",
+    "retire": {
+      "returns": 0,
+      "graphs": 0,
+      "short": 0
+    },
+    "wait": {
+      "returns": 40,
+      "graphs": 55,
+      "short": 38
+    },
+    "count": {
+      "returns": 79,
+      "graphs": 105,
+      "short": 78
+    },
+    "proxy": {
+      "returns": 13,
+      "graphs": 14,
+      "short": 13
+    },
+    "cost": {
+      "returns": 84,
+      "graphs": 107,
+      "short": 84
+    }
+  },
+  "0.6": {
+    "best": "retire",
+    "retire": {
+      "returns": 0,
+      "graphs": 0,
+      "short": 0
+    },
+    "wait": {
+      "returns": 172,
+      "graphs": 400,
+      "short": 137
+    },
+    "count": {
+      "returns": 137,
+      "graphs": 349,
+      "short": 103
+    },
+    "proxy": {
+      "returns": 116,
+      "graphs": 280,
+      "short": 90
+    },
+    "cost": {
+      "returns": 219,
+      "graphs": 514,
+      "short": 170
+    }
+  },
+  "0.9": {
+    "best": "cost",
+    "retire": {
+      "returns": 0,
+      "graphs": 0,
+      "short": 0
+    },
+    "wait": {
+      "returns": 166,
+      "graphs": 1295,
+      "short": 53
+    },
+    "count": {
+      "returns": 199,
+      "graphs": 1570,
+      "short": 69
+    },
+    "proxy": {
+      "returns": 174,
+      "graphs": 1319,
+      "short": 66
+    },
+    "cost": {
+      "returns": 196,
+      "graphs": 1541,
+      "short": 66
+    }
+  },
+  "rate_gain": 0.027989331163976505,
+  "panel_gain": 0.08900777963488415,
+  "status": "FAIL"
+}

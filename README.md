@@ -1,3 +1,5 @@
+**[R877–878](results/r877/README.md) · Rebuilding query banks** — Cost-trained decisions took 3.48% longer than permanent retirement across three regimes. Free selection by true persistence saved only 2.80% on the recorded panels.
+
 **[R875–876](results/r875/README.md) · Re-entry after churn** — Immediate recompilation saved 23.4% after sustained recovery but added 54.4% under alternation. A generated decision table missed the 5% savings target against waiting three steps.
 
 **[R872–874](results/r872/README.md) · Clustered updates** — Spacing fixed all first-route errors in a circular cluster census but missed deliberately excluded positions. Counting while patching saved 9.77% vs a separate scan on fresh ordinary panels.
