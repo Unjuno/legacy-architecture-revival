@@ -37,3 +37,23 @@ def short_loop(x,queries,rules):
                     out |= 1<<j
                     break
     return out
+
+
+def fused(x,blob,queries,rules):
+    """Hidden BLOB has zero at every visible position."""
+    out = 0
+    for j,t in enumerate(queries):
+        cross,rest = rules[t]
+        for i in cross:
+            if x[i] or blob[i]:
+                out |= 1<<j
+                break
+        else:
+            count = 0
+            for i in rest:
+                if x[i] or blob[i]:
+                    count += 1
+                    if count==2:
+                        out |= 1<<j
+                        break
+    return out
