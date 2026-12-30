@@ -26,6 +26,8 @@ def execute(a,ks,jobs,tables,initial):
             if bank is not None:
                 bank = patch(bank,old,q)
                 low = bank is not None
+            elif a in ('given','given_wait'):
+                low = tables['flags'][j]
             elif a=='bounded':
                 hits = 0
                 for i in schedule['spaced'][0]:
@@ -43,12 +45,12 @@ def execute(a,ks,jobs,tables,initial):
             history = ((history<<1)|low)&255
             streak = streak+1 if low else 0
             if bank is None and low and (
-                (a=='wait' and streak>=3) or
+                (a in ('wait','given_wait') and streak>=3) or
                 (a=='count' and tables[a][33*ll+lh]) or
                 (a in ('proxy','cost') and tables[a][history]) or
                 (a=='five' and streak>=5) or
                 (a=='guard' and streak>=5 and len(jobs)-j>=4) or
-                (a in ('frozen','bounded') and tables[a][history] and len(jobs)-j>=4)):
+                (a in ('frozen','bounded','given') and tables[a][history] and len(jobs)-j>=4)):
                 bank = compile_bank(q)
         old = q
         if bank is None:
