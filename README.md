@@ -1,3 +1,5 @@
+**[R794–797](results/r794/README.md) · Output contracts** — Direct projected events saved 23.3% vs dictionary streaming. Sharing marker entries saved 16.5% for full labeled output but did not improve the existing Boolean query. Its compiled transitions matched the supplied regex exactly.
+
 **[R791–793](results/r791/README.md) · Direct collision output** — On synthetic FAUSTUS graphs, a local one-bit sensor and direct unlabeled output reduced mean full time from 14.70 to 9.83 ms. Direct projection accounted for most of the gain. Threshold bits alone cannot recover labels.
 
 **[R788–790](results/r788/README.md) · Robust collision acquisition** — One wrong threshold answer requires exactly 31 adaptive or 45 fixed probes for unrestricted support. Feedback reduced local acquisition and compilation time by 29.2%. Full graph speedup remains uncertain.

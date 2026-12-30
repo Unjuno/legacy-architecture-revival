@@ -9,7 +9,7 @@ LABEL = 'Double Elaboration'
 arms = ('stock','dictionary','nested','regex','compiled')
 
 
-def compile_query(table,label):
+def query_plan(table,label):
     pairs = [(a,b) for a,b,labels in table if label in labels]
     if len(pairs)!=1 or pairs[0][0]!=pairs[0][1]:
         raise ValueError('requires one self-pair rule')
@@ -22,6 +22,14 @@ def compile_query(table,label):
         live = larger
     edges = {(s,*link):t for (s,link),t in TRANSITIONS.items() if t in live}
 
+    return edges,accepting
+
+
+def compile_query(table,label):
+    return traversal(*query_plan(table,label))
+
+
+def traversal(edges,accepting):
     def reaches(graph,origin,target):
         todo = [(origin,START)]
         visited = set()
