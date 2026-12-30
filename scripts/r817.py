@@ -31,8 +31,8 @@ def verify_index(g):
     assert set(g)==set(range(len(g)))
     assert all(type(inv) is bool and v in g for edges in g.values() for _,inv,v in edges)
     expected = filtered_incoming(g)
-    for dense in (True,False):
-        channels,_ = compile_columns(g,dense)
+    for dense,lazy in ((True,False),(False,False),(True,True)):
+        channels,_ = compile_columns(g,dense,lazy)
         actual = {}
         for inv,group in zip((False,True),channels):
             for link,column in group.items():

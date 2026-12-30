@@ -3,7 +3,7 @@ from r817 import (Path,sys,np,json,frozen,stream,execute,choose,arms,replay,
                   verify_index)
 
 
-def analyze(root,source,table,runner,chooser,methods,seed,controls,threshold):
+def analyze(root,source,table,runner,chooser,methods,seed,controls,threshold,*,memory=False):
     records = replay(root,table,source,runner,chooser,methods)
     keys = np.array([r[0] for r in records])
     x = np.array([r[1] for r in records])
@@ -13,13 +13,14 @@ def analyze(root,source,table,runner,chooser,methods,seed,controls,threshold):
     means = x.reshape(16,64,-1).mean(1)[ix].mean(1)
     indices = [methods.index(m) for m in controls]
     ratios = means[:,-1]/means[:,indices].min(1)
-    lo,hi = np.quantile(ratios,[.025,.975])
+    bounds = [.0125,.9875] if memory else [.025,.975]
+    lo,hi = np.quantile(ratios,bounds)
     allocation = list(map(json.loads,(root/'allocation.jsonl').read_text().splitlines()))
     for r,(key,g,_,_) in zip(allocation,source(),strict=True):
         assert r['key']==list(key) and all(r[m]>0 for m in methods)
         verify_index(g)
     a = np.array([[r[m] for m in methods] for r in allocation])
-    return dict(status='PASS' if hi<=threshold else 'FAIL' if lo>threshold else 'UNCERTAIN',
+    report = dict(status='PASS' if hi<=threshold else 'FAIL' if lo>threshold else 'UNCERTAIN',
                 ratio=x[:,-1].mean()/x[:,indices].mean(0).min(),ci=[lo,hi],
                 mean_us=dict(zip(methods,x.mean(0))),median_us=dict(zip(methods,np.median(x,0))),
                 range_us=dict(zip(methods,[[min(t),max(t)] for t in x.T])),
@@ -27,6 +28,20 @@ def analyze(root,source,table,runner,chooser,methods,seed,controls,threshold):
                            for k in np.unique(keys[:,-1])},
                 mean_peak_bytes=dict(zip(methods,a.mean(0))),
                 max_peak_bytes=dict(zip(methods,a.max(0).tolist())))
+
+    if memory:
+        assert len(indices)==1
+        m = a.reshape(16,16,-1).mean(1)[ix].mean(1)
+        low,high = np.quantile(m[:,-1]/m[:,indices[0]],bounds)
+        report['memory_ratio'] = a[:,-1].mean()/a[:,indices[0]].mean()
+        report['memory_ci'] = [low,high]
+        if low>1 or lo>threshold:
+            report['status'] = 'FAIL'
+        elif high<=1 and hi<=threshold:
+            report['status'] = 'PASS'
+        else:
+            report['status'] = 'UNCERTAIN'
+    return report
 
 
 if __name__=='__main__':

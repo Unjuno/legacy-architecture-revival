@@ -5,6 +5,7 @@ from check_r798 import independent_accepts,independent_collisions
 from experiments.faustus_minimal.boolean_queries import collision
 from experiments.faustus_minimal.reverse_queries import incoming,reverse
 from experiments.faustus_minimal.indexed_forward import outgoing,forward
+from experiments.faustus_minimal.column_queries import answer_columns
 
 def test_bits():
     for x in range(16):
@@ -25,6 +26,8 @@ def test_reuse():
                 assert truth(graph,origins,q)==expected
                 assert reverse(incoming(graph),origins,q,table)==expected
                 assert forward(outgoing(graph),origins,q,table)==expected
+                for dense,lazy in ((False,False),(True,False),(True,True)):
+                    assert answer_columns(graph,origins,q,table,dense,lazy)==expected
                 for run in runners:
                     assert run(graph,origins,q)==expected
                 for mode in modes:

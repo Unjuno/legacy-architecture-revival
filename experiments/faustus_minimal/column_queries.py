@@ -2,16 +2,27 @@
 from .boolean_queries import TRANSITIONS, ACCEPT, START, collision, label_map
 
 
-def compile_columns(graph, dense):
+def compile_columns(graph, dense, lazy=False):
     """Inputs use Boolean inverse flags and edges entirely inside the node set."""
+    if lazy and not dense:
+        raise ValueError("lazy columns require dense IDs")
     channels = ({}, {})
     previous = {}
     for (src, (link, inv)), dst in TRANSITIONS.items():
         group = channels[inv]
         if link not in group:
-            group[link] = [[] for _ in graph] if dense else {}
+            group[link] = [()] * len(graph) if lazy else ([[] for _ in graph] if dense else {})
         previous.setdefault(dst, []).append((group[link], src))
-    if dense:
+    if lazy:
+        for u, edges in graph.items():
+            for link, inv, v in edges:
+                column = channels[inv].get(link)
+                if column is not None:
+                    if column[v]:
+                        column[v].append(u)
+                    else:
+                        column[v] = [u]
+    elif dense:
         for u, edges in graph.items():
             for link, inv, v in edges:
                 column = channels[inv].get(link)
@@ -26,10 +37,10 @@ def compile_columns(graph, dense):
     return channels, previous
 
 
-def answer_columns(graph, origins, queries, table, dense):
+def answer_columns(graph, origins, queries, table, dense, lazy=False):
     rules = label_map(table)
     states = {name:s for s,names in ACCEPT.items() for name in names}
-    _, previous = compile_columns(graph, dense)
+    _, previous = compile_columns(graph, dense, lazy)
     markers = {}
     for i, node in enumerate(origins.values()):
         markers[node] = markers.get(node, 0) | (1 << i)
