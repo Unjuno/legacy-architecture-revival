@@ -1,3 +1,5 @@
+**[R864–865](results/r864/README.md) · Evidence budgets** — Probing every unresolved type returned exact answers with 0.90 Boolean reads per task. When all cutoffs were accessible together, eager packed retrieval was faster locally.
+
 **[R860–863](results/r860/README.md) · Decision-sensitive queries** — Screening saved 52.4% of disagreement detection time. Only 0.22% of repeated queries disagreed in replication. Realized accuracy gain on those cases remained uncertain (+8.19 pp, interval −0.63 to +16.80).
 
 **[R858–859](results/r858/README.md) · Unequal groups** — Two populations agree exactly through three labels per task. Full seven-label counts identified both in 128/128 panels, yet swapping priors raised conditional error by only 0.009–0.011 pp.
