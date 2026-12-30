@@ -1,3 +1,5 @@
+**[R904–905](results/r904/README.md) · Unknown dependence** — Fitting from sparse historical probes retained accuracy within 0.10 pp of known-rate inference in both mixtures. Fixed .5 passed on the broad mixture but was uncertain near independence.
+
 **[R902–903](results/r902/README.md) · Latent family shift** — The simple prior missed the accuracy margin on uniform pairs. With pair components included, fixed weights stayed within 0.10 pp of learned weights on fresh pair tasks.
 
 **[R900–901](results/r900/README.md) · Removing prior fitting** — On the shared-cutoff mixture, a fixed .5 copy probability matched the local accuracy and latency requirements vs fitting 128 tasks. The known family and online probe inference remain necessary to this implementation.
