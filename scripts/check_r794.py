@@ -8,7 +8,7 @@ def check(rows):
     report = analyze(rows,79401,arms,794,1,.05)
     lo,hi = report['total']['direct']['ci']
     report['status'] = 'PASS' if hi<=.85 else 'FAIL' if lo>.85 else 'UNCERTAIN'
-    report['vs_tuple'] = analyze(rows,79401,('tuple','direct'),794,1,.05)['total']['direct']
+    report['vs_tuple'] = analyze(rows,79401,('tuple','direct','stream','retained','batch'),794,1,.05)['total']['direct']
     report['peak'] = {}
     for arm in arms:
         x = np.array([r['peak'][arm] for r in rows])
