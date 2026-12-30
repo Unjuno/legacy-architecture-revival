@@ -1,3 +1,5 @@
+**[R887–888](results/r887/README.md) · Batch reversal** — At comparable accuracy, fitted collision inference took 27.5% less time than sequential MLP prediction but 10.5% more than vectorized batch prediction.
+
 **[R885–886](results/r885/README.md) · Prior mismatch** — Compiling 40 probe patterns preserved decisions and reduced mean task time from 114.97 to 63.61 µs. Switching saved only 5.26% vs equally compiled fitted inference.
 
 **[R884](results/r884/README.md) · Collision knowledge** — The fitted posterior stayed within 0.25 pp of a Boolean MLP on correlated tasks. When correlation disappeared, midpoint accuracy was highest among practical arms.
