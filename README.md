@@ -1,3 +1,5 @@
+**[R710–711](results/r710/README.md) · Off-grid noise** — Selecting one regime missed the speed target. Caching finite features accelerated the same classical averaging pipeline 4.70–5.15× including setup over 150 episodes, preserving all 15,000 choices.
+
 **[R709](results/r709/README.md) · Unknown error rates** — Joint inference raised first-choice recovery from 46.30% to 50.44% across 25,000 synthetic tasks. Most gains came from asymmetric errors.
 
 **[R707–708](results/r707/README.md) · Population priors** — Classical calibration gained 6.48 points over fixed ranking on 15,000 synthetic tasks. Byte encoding preserved every rank but cost more than float bitsets at 20 uses.
