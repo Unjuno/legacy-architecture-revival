@@ -1,3 +1,5 @@
+**[R892–893](results/r892/README.md) · Linear answers** — One-hot encoding added 0.337 pp at fixed data. Converting answers to evidence-consistent cutoffs fixed five queries but added 5.15% time.
+
 **[R891](results/r891/README.md) · Narrow neural controls** — Width eight stayed within 0.25 pp of fitted inference, with uncertain speed ordering. Width four missed the accuracy margin.
 
 **[R889–890](results/r889/README.md) · Matched batch optimization** — Batched posterior inference saved 18.48% vs vectorized neural inference. With the same finite input alphabet available to the MLP, savings fell to 3.94% on fresh panels.
