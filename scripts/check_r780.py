@@ -27,10 +27,10 @@ def feasibility(ids):
     return False
 
 
-def check(rows):
+def check(rows,source=workloads):
     model,_ = train()
     valid = Counter()
-    for r,(seed,mix,batch,_) in zip(rows,workloads(),strict=True):
+    for r,(seed,mix,batch,_) in zip(rows,source(),strict=True):
         assert (r['seed'],r['mix'],r['batch'])==(seed,mix,batch)
         for route in routes:
             assert choose(batch,route,model)==r['choices'][route]
@@ -46,12 +46,12 @@ def check(rows):
     return {str(k):v for k,v in valid.items()}
 
 
-def cost(r):
+def cost(r,selectors=routes):
     common = median(r['common_ns'])
     t = r['times_ns']
     scores = {m:common+median(map(sum,t[m])) for m in methods}
     scores['oracle'] = min(scores.values())
-    for route in routes:
+    for route in selectors:
         scores[route] = scores[r['choices'][route]]+median(t[route])
     return scores
 

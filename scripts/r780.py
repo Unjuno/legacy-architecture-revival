@@ -79,22 +79,24 @@ def workloads():
         yield seed,mix,batch,rng
 
 
-def run(root):
+def run(root, source=workloads, selectors=routes, compile_rule=None):
     model,stats = train()
+    if compile_rule:
+        rule = compile_rule(model,stats)
     with (root/'fit.json').open('x') as f:
         print(json.dumps(stats),file=f)
     with (root/'runs.jsonl').open('x') as f:
-        for seed,mix,batch,rng in workloads():
+        for seed,mix,batch,rng in source():
             choices,panels = {},{}
-            times = {m:[] for m in methods+routes}
+            times = {m:[] for m in methods+selectors}
             shared = []
             for _ in range(5):
                 start = now()
                 support = prepare()
                 shared.append(now()-start+static_ns)
-                for r in rng.sample(routes,len(routes)):
+                for r in rng.sample(selectors,len(selectors)):
                     start = now()
-                    m = choose(batch,r,model)
+                    m = rule(len(batch)) if r=='compiled' else choose(batch,r,model)
                     times[r].append(now()-start)
                     assert choices.setdefault(r,m)==m
                 for m in rng.sample(methods,len(methods)):
