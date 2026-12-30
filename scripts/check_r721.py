@@ -3,11 +3,37 @@ import json
 from itertools import combinations
 from check_r709 import replay, PAIRS
 from r710 import dense
-from r715 import TEST, panels, np, Path, sys, save, noisy, LOG, SELF
+from r715 import panels, np, Path, sys, save, noisy, LOG, SELF
 
 
 from check_r717 import bins
 from r721 import SHIFT
+
+
+def audit(batch,rates,bags,out,hits,w,b,neural=None):
+    _,ref = replay(batch,0,rates)
+    obs = [noisy(rows,rates) for _,rows,_ in batch]
+    _,base = bins(obs,True)
+    x = np.maximum(w[:,base].sum(1)+b,1e-8)
+    zs = [x/x.sum()]
+    if neural is not None:
+        mean,scale,h,v2,c,d = neural
+        z2 = np.maximum(np.maximum(0,((np.bincount(base,minlength=130)-mean)/scale)@h+c)@v2+d,1e-8)
+        zs.append(z2/z2.sum())
+    v = np.exp(dense(obs[32:])@LOG)
+    scores = [ref[2]]
+    for z in zs:
+        assert np.isclose(z.sum(),1)
+        prior = np.array([z[:5]/5 if i in SELF else z[5:]/10 for i in range(15)])
+        scores.append(np.log((v*prior).sum(2)))
+    for rows,(keys,fired) in zip(scores,out,strict=True):
+        assert len(keys)==len(fired)==20
+        for i,(key,seen,order) in enumerate(batch[32:]):
+            assert all(bag!=bags[i] for bag,_,_ in seen)
+            pick = max(order,key=rows[i].round(10).__getitem__)
+            pairs = set(combinations(bags[i],2))
+            assert pick==keys[i] and (PAIRS[pick] in pairs)==fired[i]
+            hits.append([int(key==pick),int((PAIRS[key] in pairs)==fired[i])])
 
 
 def check(root):
@@ -15,30 +41,12 @@ def check(root):
     hits,timings,setup,offline = [],[],[],[]
     for seed in range(first,first+5):
         raw = json.loads((root/f'{seed}.json').read_text())
-        old = json.loads(Path(f'results/r{(first-1)//100-2}/{seed-200}.json').read_text())
+        old = json.loads(Path(f'results/r719/{seed-200}.json').read_text())
         w,b,_ = [np.array(a) for a in old['model']]
-        mean,scale,h,v2,c,d = [np.array(a) for a in raw['model']]
+        neural = [np.array(a) for a in raw['model']]
         offline.append(raw['offline'])
         for (batch,rates,bags),(out,times) in zip(panels(seed,SHIFT),raw['data'],strict=True):
-            _,ref = replay(batch,0,rates)
-            obs = [noisy(rows,rates) for _,rows,_ in batch]
-            _,base = bins(obs,True)
-            x = np.maximum(w[:,base].sum(1)+b,1e-8)
-            z2 = np.maximum(np.maximum(0,((np.bincount(base,minlength=130)-mean)/scale)@h+c)@v2+d,1e-8)
-            v = np.exp(dense(obs[32:])@LOG)
-            scores = [ref[2]]
-            for z in (x/x.sum(),z2/z2.sum()):
-                assert np.isclose(z.sum(),1)
-                prior = np.array([z[:5]/5 if i in SELF else z[5:]/10 for i in range(15)])
-                scores.append(np.log((v*prior).sum(2)))
-            for rows,(keys,fired) in zip(scores,out,strict=True):
-                assert len(keys)==len(fired)==20
-                for i,(key,seen,order) in enumerate(batch[32:]):
-                    assert all(bag!=bags[i] for bag,_,_ in seen)
-                    pick = max(order,key=rows[i].round(10).__getitem__)
-                    pairs = set(combinations(bags[i],2))
-                    assert pick==keys[i] and (PAIRS[pick] in pairs)==fired[i]
-                    hits.append([int(key==pick),int((PAIRS[key] in pairs)==fired[i])])
+            audit(batch,rates,bags,out,hits,w,b,neural)
             timings.append(times)
             costs = raw['setup']
             setup.append([costs[0],sum(costs),sum(costs)])
