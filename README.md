@@ -1,3 +1,5 @@
+**[R772–773](results/r772/README.md) · Joint panel generation** — On 291 feasible tasks, sequential prediction solved 5 before fallback. A capacity filter raised this to 114, while greedy separation with the same filter solved 250. Rare-pair search remained cheapest in the timed comparison.
+
 **[R769–771](results/r769/README.md) · Construction cost on unseen vocabularies** — Rare-pair exact search cut mean panel build time from 283.77 to 90.68 µs on 300 new tasks. Most savings came from faster rejection. Learned shortlists and direct panels with fallback cost more than this classical control.
 
 **[R762–768](results/r762/README.md) · Unrestricted probe choice** — Independent exhaustive checks rule out a clean average below 7.00 questions even when all probes can change, for uniform recovery of the 35 synthetic rules with one arbitrary error allowed and worst depth 16. The R761 tree is optimal under these assumptions.
