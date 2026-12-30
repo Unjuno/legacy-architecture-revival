@@ -1,3 +1,5 @@
+**[R889–890](results/r889/README.md) · Matched batch optimization** — Batched posterior inference saved 18.48% vs vectorized neural inference. With the same finite input alphabet available to the MLP, savings fell to 3.94% on fresh panels.
+
 **[R887–888](results/r887/README.md) · Batch reversal** — At comparable accuracy, fitted collision inference took 27.5% less time than sequential MLP prediction but 10.5% more than vectorized batch prediction.
 
 **[R885–886](results/r885/README.md) · Prior mismatch** — Compiling 40 probe patterns preserved decisions and reduced mean task time from 114.97 to 63.61 µs. Switching saved only 5.26% vs equally compiled fitted inference.

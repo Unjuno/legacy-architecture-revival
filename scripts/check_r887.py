@@ -40,15 +40,15 @@ def audit(root,study=887,methods=arms):
             assert (r['seed'],r['rate'],r['i'])==(seed,rate,i)
             trials = r['trials']
             assert len(trials)==5 and all(set(t)==set(methods) for t in trials)
-            if study==888:
+            if study in (888,889,890):
                 assert all(ns>0 for t in trials for ns in t.values())
                 trials = [{a:[ns] for a,ns in t.items()} for t in trials]
             else:
                 assert all(0<u<v for t in trials for u,v in t.values())
             times.append(np.median([[t[a] for a in methods] for t in trials],axis=0))
             vals = r['outputs']
-            if study==888:
-                vals['sklearn'] = vals.pop('dense')
+            if study in (888,889,890):
+                vals['sklearn'] = vals.pop('dense' if study==888 else 'vector')
             assert all(len(vals[a])==16 for a in arms[:3])
             for j,job in enumerate(jobs):
                 counts.append(check(job,q,{a:v[j] for a,v in vals.items()},p))
