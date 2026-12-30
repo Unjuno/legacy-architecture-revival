@@ -1,3 +1,5 @@
+**[R690–691](results/r690/README.md) · Reuse and missing rules** — Filling decision prefixes on demand saved 9.6–23.2% against depth 14 across three 10,000-task runs. Diverse FAUSTUS probes repaired context-local omissions. Shared omissions persisted and could affect every dense batch.
+
 **[R689](results/r689/README.md) · Partial compilation** — Caching 16 levels cut warm acquisition time by 31–32× versus online decisions at width 20. Including setup, depth 14 cost least at 10,000 projected uses. Online won at 100.
 
 **[R685–688](results/r685/README.md) · Query depth and storage** — For five relevant slots among 14, one persistently wrong complement pair requires 16 queries. The counting bound of 15 misses a third-question obstruction. At width 20 the optimal 19-query policies occupy about 1.87 MB as decision graphs.
