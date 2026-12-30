@@ -1,3 +1,5 @@
+**[R894–895](results/r894/README.md) · Reuse and consistency** — Clipping cost 1.77% extra after 128 uses. It preserves correct monotone answers under noiseless support, but arbitrary Boolean rows admit a counterexample.
+
 **[R892–893](results/r892/README.md) · Linear answers** — One-hot encoding added 0.337 pp at fixed data. Converting answers to evidence-consistent cutoffs fixed five queries but added 5.15% time.
 
 **[R891](results/r891/README.md) · Narrow neural controls** — Width eight stayed within 0.25 pp of fitted inference, with uncertain speed ordering. Width four missed the accuracy margin.

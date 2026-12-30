@@ -1,0 +1,33 @@
+{
+  "monotone": {
+    "total": 8640,
+    "fix": 560,
+    "harm": 0,
+    "witness": null,
+    "status": "PASS"
+  },
+  "general": {
+    "total": 46080,
+    "fix": 4277,
+    "harm": 230,
+    "witness": {
+      "truth": 3,
+      "probes": [
+        1,
+        3,
+        4
+      ],
+      "row": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "degree": 2,
+      "cross": false,
+      "clip": 2
+    },
+    "status": "FAIL"
+  }
+}
