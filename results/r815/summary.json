@@ -1,0 +1,984 @@
+{
+  "status": "FAIL",
+  "ratio": 1.0033427166396516,
+  "ci": [
+    0.9957190601328516,
+    1.0130470238746372
+  ],
+  "mean_us": {
+    "selected": 191.7552138671872,
+    "cold_f": 209.23231542968733,
+    "filtered": 159.79987988281243,
+    "pooled": 142.62894091796858,
+    "scaled": 141.90673486328137,
+    "assisted": 144.28173583984363,
+    "direct": 142.38108886718777
+  },
+  "median_us": {
+    "selected": 142.61700000000002,
+    "cold_f": 191.404,
+    "filtered": 144.74,
+    "pooled": 132.32600000000002,
+    "scaled": 131.7355,
+    "assisted": 131.28949999999998,
+    "direct": 130.79399999999998
+  },
+  "range_us": {
+    "selected": [
+      25.177,
+      1231.107
+    ],
+    "cold_f": [
+      92.968,
+      727.91
+    ],
+    "filtered": [
+      76.714,
+      575.935
+    ],
+    "pooled": [
+      27.842,
+      731.065
+    ],
+    "scaled": [
+      27.471,
+      517.027
+    ],
+    "assisted": [
+      25.868,
+      575.455
+    ],
+    "direct": [
+      27.471,
+      912.826
+    ]
+  },
+  "48": {
+    "selected": 179.51795214843756,
+    "cold_f": 173.53360351562492,
+    "filtered": 133.10191601562502,
+    "pooled": 123.38139160156238,
+    "scaled": 123.56788769531238,
+    "assisted": 127.00298437500007,
+    "direct": 124.25328222656249
+  },
+  "80": {
+    "selected": 203.99247558593714,
+    "cold_f": 244.93102734374983,
+    "filtered": 186.49784375000007,
+    "pooled": 161.87649023437504,
+    "scaled": 160.24558203125025,
+    "assisted": 161.5604873046874,
+    "direct": 160.5088955078126
+  },
+  "hindsight_us": 136.2996806640625,
+  "projected_us": {
+    "pooled": 139.05684326171877,
+    "scaled": 138.6708291015625,
+    "assisted": 140.28727685546875,
+    "direct": 138.27274951171876
+  },
+  "changed": {
+    "pooled": 160,
+    "scaled": 64,
+    "assisted": 384
+  },
+  "slots": {
+    "48_14_3_1_1": {
+      "choices": {
+        "pooled": "selected",
+        "scaled": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 51.6999375,
+        "cold_f": 118.74406250000003,
+        "filtered": 89.4180625
+      },
+      "best": "selected"
+    },
+    "48_14_3_1_3": {
+      "choices": {
+        "pooled": "selected",
+        "scaled": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 73.140125,
+        "cold_f": 118.78665625,
+        "filtered": 101.09996875000002
+      },
+      "best": "selected"
+    },
+    "48_14_3_1_6": {
+      "choices": {
+        "pooled": "selected",
+        "scaled": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 87.113375,
+        "cold_f": 129.3365625,
+        "filtered": 111.78274999999995
+      },
+      "best": "selected"
+    },
+    "48_14_3_1_24": {
+      "choices": {
+        "pooled": "selected",
+        "scaled": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 97.8146875,
+        "cold_f": 138.10156250000003,
+        "filtered": 162.54821875
+      },
+      "best": "selected"
+    },
+    "48_14_3_2_1": {
+      "choices": {
+        "pooled": "selected",
+        "scaled": "selected",
+        "assisted": "selected",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 71.01456249999998,
+        "cold_f": 116.41565625,
+        "filtered": 90.93850000000002
+      },
+      "best": "selected"
+    },
+    "48_14_3_2_3": {
+      "choices": {
+        "pooled": "selected",
+        "scaled": "filtered",
+        "assisted": "selected",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 112.36624999999995,
+        "cold_f": 129.935375,
+        "filtered": 98.08375000000002
+      },
+      "best": "filtered"
+    },
+    "48_14_3_2_6": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "selected",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 134.26206249999998,
+        "cold_f": 151.0575,
+        "filtered": 106.88425000000001
+      },
+      "best": "filtered"
+    },
+    "48_14_3_2_24": {
+      "choices": {
+        "pooled": "selected",
+        "scaled": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 123.43318750000002,
+        "cold_f": 162.59665625,
+        "filtered": 175.61196875
+      },
+      "best": "selected"
+    },
+    "48_14_6_1_1": {
+      "choices": {
+        "pooled": "selected",
+        "scaled": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 70.55065625,
+        "cold_f": 122.10259375000003,
+        "filtered": 93.24840624999999
+      },
+      "best": "selected"
+    },
+    "48_14_6_1_3": {
+      "choices": {
+        "pooled": "selected",
+        "scaled": "filtered",
+        "assisted": "selected",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 107.19478124999999,
+        "cold_f": 137.79265625,
+        "filtered": 98.39537500000002
+      },
+      "best": "filtered"
+    },
+    "48_14_6_1_6": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "selected",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 125.64399999999999,
+        "cold_f": 149.20684375,
+        "filtered": 107.2048125
+      },
+      "best": "filtered"
+    },
+    "48_14_6_1_24": {
+      "choices": {
+        "pooled": "selected",
+        "scaled": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 143.98115625000003,
+        "cold_f": 164.74796875,
+        "filtered": 165.2054375
+      },
+      "best": "selected"
+    },
+    "48_14_6_5_1": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "selected",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 125.81484375000001,
+        "cold_f": 136.92784375,
+        "filtered": 86.4095
+      },
+      "best": "filtered"
+    },
+    "48_14_6_5_3": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 181.33287500000006,
+        "cold_f": 161.73074999999997,
+        "filtered": 90.9681875
+      },
+      "best": "filtered"
+    },
+    "48_14_6_5_6": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 218.0164375,
+        "cold_f": 194.65728125000007,
+        "filtered": 106.11759374999998
+      },
+      "best": "filtered"
+    },
+    "48_14_6_5_24": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 237.07762499999998,
+        "cold_f": 197.72828125,
+        "filtered": 152.61284375
+      },
+      "best": "filtered"
+    },
+    "48_18_3_1_1": {
+      "choices": {
+        "pooled": "selected",
+        "scaled": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 102.02240624999999,
+        "cold_f": 147.12718749999996,
+        "filtered": 114.95028125
+      },
+      "best": "selected"
+    },
+    "48_18_3_1_3": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 145.59268749999998,
+        "cold_f": 168.4388125,
+        "filtered": 122.15387499999997
+      },
+      "best": "filtered"
+    },
+    "48_18_3_1_6": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 183.36196875000002,
+        "cold_f": 175.25731249999998,
+        "filtered": 142.6405625
+      },
+      "best": "filtered"
+    },
+    "48_18_3_1_24": {
+      "choices": {
+        "pooled": "cold_f",
+        "scaled": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 184.96625,
+        "cold_f": 186.58925000000002,
+        "filtered": 243.227625
+      },
+      "best": "selected"
+    },
+    "48_18_3_2_1": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 129.59143750000004,
+        "cold_f": 155.46265624999998,
+        "filtered": 108.21312499999999
+      },
+      "best": "filtered"
+    },
+    "48_18_3_2_3": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 180.31009375000002,
+        "cold_f": 182.38396875000004,
+        "filtered": 122.95284375
+      },
+      "best": "filtered"
+    },
+    "48_18_3_2_6": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 231.75446874999997,
+        "cold_f": 199.47459375000003,
+        "filtered": 142.52849999999998
+      },
+      "best": "filtered"
+    },
+    "48_18_3_2_24": {
+      "choices": {
+        "pooled": "cold_f",
+        "scaled": "cold_f",
+        "assisted": "cold_f",
+        "direct": "cold_f"
+      },
+      "fixed_us": {
+        "selected": 235.43178124999997,
+        "cold_f": 195.2489375,
+        "filtered": 229.19090625
+      },
+      "best": "cold_f"
+    },
+    "48_18_6_1_1": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 140.81343750000002,
+        "cold_f": 162.15849999999998,
+        "filtered": 109.99578125000001
+      },
+      "best": "filtered"
+    },
+    "48_18_6_1_3": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 219.78318750000003,
+        "cold_f": 193.74006249999996,
+        "filtered": 128.68128124999996
+      },
+      "best": "filtered"
+    },
+    "48_18_6_1_6": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 275.10087500000003,
+        "cold_f": 224.1913125,
+        "filtered": 140.3768125
+      },
+      "best": "filtered"
+    },
+    "48_18_6_1_24": {
+      "choices": {
+        "pooled": "cold_f",
+        "scaled": "cold_f",
+        "assisted": "filtered",
+        "direct": "cold_f"
+      },
+      "fixed_us": {
+        "selected": 278.936375,
+        "cold_f": 219.35093749999996,
+        "filtered": 241.19853124999997
+      },
+      "best": "cold_f"
+    },
+    "48_18_6_5_1": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 236.80031250000008,
+        "cold_f": 189.95068750000002,
+        "filtered": 100.66440625000003
+      },
+      "best": "filtered"
+    },
+    "48_18_6_5_3": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 363.12546875,
+        "cold_f": 244.17431249999996,
+        "filtered": 117.868125
+      },
+      "best": "filtered"
+    },
+    "48_18_6_5_6": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 437.1480000000001,
+        "cold_f": 286.0323125,
+        "filtered": 134.21793749999998
+      },
+      "best": "filtered"
+    },
+    "48_18_6_5_24": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 439.37915625000005,
+        "cold_f": 293.62621875,
+        "filtered": 223.87109375000009
+      },
+      "best": "filtered"
+    },
+    "80_14_3_1_1": {
+      "choices": {
+        "pooled": "selected",
+        "scaled": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 53.371812500000004,
+        "cold_f": 168.40712500000004,
+        "filtered": 136.88956249999998
+      },
+      "best": "selected"
+    },
+    "80_14_3_1_3": {
+      "choices": {
+        "pooled": "selected",
+        "scaled": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 77.76409375,
+        "cold_f": 174.00675,
+        "filtered": 138.6974375
+      },
+      "best": "selected"
+    },
+    "80_14_3_1_6": {
+      "choices": {
+        "pooled": "selected",
+        "scaled": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 86.20274999999998,
+        "cold_f": 178.50193750000003,
+        "filtered": 149.87246875000002
+      },
+      "best": "selected"
+    },
+    "80_14_3_1_24": {
+      "choices": {
+        "pooled": "selected",
+        "scaled": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 92.55584375,
+        "cold_f": 199.56290625000003,
+        "filtered": 199.703625
+      },
+      "best": "selected"
+    },
+    "80_14_3_2_1": {
+      "choices": {
+        "pooled": "selected",
+        "scaled": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 66.97253124999999,
+        "cold_f": 167.6436875,
+        "filtered": 134.06568749999997
+      },
+      "best": "selected"
+    },
+    "80_14_3_2_3": {
+      "choices": {
+        "pooled": "selected",
+        "scaled": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 91.86503125,
+        "cold_f": 179.5831875,
+        "filtered": 149.75293750000006
+      },
+      "best": "selected"
+    },
+    "80_14_3_2_6": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 105.22071875000003,
+        "cold_f": 194.81784374999998,
+        "filtered": 150.62174999999996
+      },
+      "best": "selected"
+    },
+    "80_14_3_2_24": {
+      "choices": {
+        "pooled": "selected",
+        "scaled": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 110.24928125,
+        "cold_f": 215.37365625000004,
+        "filtered": 210.48306249999996
+      },
+      "best": "selected"
+    },
+    "80_14_6_1_1": {
+      "choices": {
+        "pooled": "selected",
+        "scaled": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 68.34493749999999,
+        "cold_f": 169.42903124999998,
+        "filtered": 135.75400000000002
+      },
+      "best": "selected"
+    },
+    "80_14_6_1_3": {
+      "choices": {
+        "pooled": "selected",
+        "scaled": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 94.66803124999998,
+        "cold_f": 194.48971874999995,
+        "filtered": 149.445
+      },
+      "best": "selected"
+    },
+    "80_14_6_1_6": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "selected",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 109.63400000000001,
+        "cold_f": 200.17887499999998,
+        "filtered": 155.28146875
+      },
+      "best": "selected"
+    },
+    "80_14_6_1_24": {
+      "choices": {
+        "pooled": "selected",
+        "scaled": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 113.62740625000002,
+        "cold_f": 205.45475000000002,
+        "filtered": 205.024
+      },
+      "best": "selected"
+    },
+    "80_14_6_5_1": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "selected",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 125.82784375000003,
+        "cold_f": 198.1113125,
+        "filtered": 127.29390624999999
+      },
+      "best": "selected"
+    },
+    "80_14_6_5_3": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 209.96234374999997,
+        "cold_f": 228.58946874999998,
+        "filtered": 140.3634375
+      },
+      "best": "filtered"
+    },
+    "80_14_6_5_6": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 237.42150000000007,
+        "cold_f": 240.25253124999998,
+        "filtered": 143.50009375
+      },
+      "best": "filtered"
+    },
+    "80_14_6_5_24": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "selected",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 240.60740624999997,
+        "cold_f": 252.47887499999996,
+        "filtered": 207.46274999999997
+      },
+      "best": "filtered"
+    },
+    "80_18_3_1_1": {
+      "choices": {
+        "pooled": "selected",
+        "scaled": "selected",
+        "assisted": "selected",
+        "direct": "selected"
+      },
+      "fixed_us": {
+        "selected": 112.87218750000001,
+        "cold_f": 219.23159375,
+        "filtered": 174.116
+      },
+      "best": "selected"
+    },
+    "80_18_3_1_3": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 178.06062500000004,
+        "cold_f": 253.08187499999997,
+        "filtered": 183.12346875
+      },
+      "best": "selected"
+    },
+    "80_18_3_1_6": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 234.91440625000004,
+        "cold_f": 278.23150000000004,
+        "filtered": 201.55325000000005
+      },
+      "best": "filtered"
+    },
+    "80_18_3_1_24": {
+      "choices": {
+        "pooled": "cold_f",
+        "scaled": "cold_f",
+        "assisted": "cold_f",
+        "direct": "cold_f"
+      },
+      "fixed_us": {
+        "selected": 231.46784375000004,
+        "cold_f": 263.83459375,
+        "filtered": 319.065625
+      },
+      "best": "selected"
+    },
+    "80_18_3_2_1": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "selected",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 153.336375,
+        "cold_f": 242.19484374999993,
+        "filtered": 168.32871874999998
+      },
+      "best": "selected"
+    },
+    "80_18_3_2_3": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 245.3964687499999,
+        "cold_f": 269.6973437500001,
+        "filtered": 186.6599375
+      },
+      "best": "filtered"
+    },
+    "80_18_3_2_6": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 308.02284375,
+        "cold_f": 309.31518750000004,
+        "filtered": 203.25821875
+      },
+      "best": "filtered"
+    },
+    "80_18_3_2_24": {
+      "choices": {
+        "pooled": "cold_f",
+        "scaled": "cold_f",
+        "assisted": "cold_f",
+        "direct": "cold_f"
+      },
+      "fixed_us": {
+        "selected": 311.8697812500001,
+        "cold_f": 294.69034375,
+        "filtered": 330.6611875
+      },
+      "best": "cold_f"
+    },
+    "80_18_6_1_1": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 149.7401875,
+        "cold_f": 241.31878125,
+        "filtered": 156.5571875
+      },
+      "best": "selected"
+    },
+    "80_18_6_1_3": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 219.54840625000003,
+        "cold_f": 262.18318750000003,
+        "filtered": 180.02034374999997
+      },
+      "best": "filtered"
+    },
+    "80_18_6_1_6": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 263.95687499999997,
+        "cold_f": 288.34453124999993,
+        "filtered": 195.36999999999998
+      },
+      "best": "filtered"
+    },
+    "80_18_6_1_24": {
+      "choices": {
+        "pooled": "cold_f",
+        "scaled": "cold_f",
+        "assisted": "filtered",
+        "direct": "cold_f"
+      },
+      "fixed_us": {
+        "selected": 283.85943749999996,
+        "cold_f": 272.05656250000004,
+        "filtered": 319.719625
+      },
+      "best": "cold_f"
+    },
+    "80_18_6_5_1": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 298.06968750000004,
+        "cold_f": 288.2325625,
+        "filtered": 171.7545625
+      },
+      "best": "filtered"
+    },
+    "80_18_6_5_3": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 473.33737499999995,
+        "cold_f": 357.86003125,
+        "filtered": 176.81409374999993
+      },
+      "best": "filtered"
+    },
+    "80_18_6_5_6": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 586.0657812499999,
+        "cold_f": 414.11625000000004,
+        "filtered": 191.84918750000003
+      },
+      "best": "filtered"
+    },
+    "80_18_6_5_24": {
+      "choices": {
+        "pooled": "filtered",
+        "scaled": "filtered",
+        "assisted": "filtered",
+        "direct": "filtered"
+      },
+      "fixed_us": {
+        "selected": 592.9454062499999,
+        "cold_f": 416.52203125000005,
+        "filtered": 274.86840624999996
+      },
+      "best": "filtered"
+    }
+  }
+}

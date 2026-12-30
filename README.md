@@ -1,3 +1,5 @@
+**[R814–816](results/r814/README.md) · Routing headroom** — At 48 and 80 nodes direct generation missed the 5% gate. Even hindsight selection over the same 64 slots and three fixed actions left only 1.98% projected savings over pooling on this timing matrix.
+
 **[R811–813](results/r811/README.md) · Scale and index pruning** — Frozen routing plus filtered reverse took 192.66 µs versus 226.89 µs for the best improved fixed arm on 96-node graphs. The 5% saving gate remains uncertain.
 
 **[R809–810](results/r809/README.md) · Unseen origin counts** — On mixed starts, cost interpolation took 104.98 µs versus 113.34 µs for fixed reverse. Direct action prediction missed both timing gates despite numerically verified fits.
