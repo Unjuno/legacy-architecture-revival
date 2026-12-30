@@ -61,4 +61,9 @@ if __name__=='__main__':
     root = Path(sys.argv[1])
     result = verify(root)
     print(result)
-    save(root/'report.json',result)
+    path = root/'report.json'
+    if path.exists():
+        old = json.loads(path.read_text())
+        assert all(old[k]==result[k] for k in ('count','bytes','status'))
+    else:
+        save(path,result)
