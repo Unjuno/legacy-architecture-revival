@@ -24,12 +24,12 @@ def fit():
     return {k:(yes+1)*2>=no+yes+2 for k,(no,yes) in cells.items()},cells
 
 
-def cases(first=82401):
-    for key,g,jobs in stream(first):
+def cases(first=82401,vertices=96):
+    for key,g,jobs in stream(first,vertices):
         if key[-1]!='native':
             continue
         rng = random.Random(key[0])
-        nodes = rng.sample(range(96),96)
+        nodes = rng.sample(range(vertices),96)
         labels = sorted(l for _,l in jobs[0][1])
         rng.shuffle(labels)
         for hot in (0,2,4,6):

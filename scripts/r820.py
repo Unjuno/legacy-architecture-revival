@@ -30,8 +30,8 @@ def relabel(g,seed):
     return thin,g,rich
 
 
-def stream(first=82001):
-    groups = groupby(mixed(first,96),key=lambda x:x[0][:2])
+def stream(first=82001,vertices=96):
+    groups = groupby(mixed(first,vertices),key=lambda x:x[0][:2])
     for (seed,d),items in groups:
         rows = list(items)
         g = rows[0][1]

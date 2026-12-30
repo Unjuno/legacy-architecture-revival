@@ -1,3 +1,5 @@
+**[R827–830](results/r827/README.md) · Reverse index memory** — Byte buckets cut traced peak 42.4% on 96-node sessions and end RSS 30.9% with 256 live plans. Tuple buckets cut traced peak 46.1% at 384 vertices. Single-plan RSS changed little.
+
 **[R824–826](results/r824/README.md) · Bounded source caching** — Learned admission missed the 5% speed gate. A 48-mask FIFO retained latency within 5% of unrestricted caching but reduced mean traced peak by only 1.1%.
 
 **[R820–823](results/r820/README.md) · Reusable inverse relations** — Caching reachable sources on static graphs saved 43.1% with fourfold target reuse and unique full questions. With distinct targets in a paired stress test it cost 23.5% more.
