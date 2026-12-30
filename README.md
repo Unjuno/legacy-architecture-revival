@@ -1,3 +1,5 @@
+**[R753–757](results/r753/README.md) · Exact one-error limit** — With one arbitrary wrong answer, the 35-rule task requires exactly 16 adaptive probes in the worst case. A 17-probe greedy tree uses fewer questions on average when answers are clean.
+
 **[R747–752](results/r747/README.md) · Exact acquisition limit** — Identifying one of 35 synthetic triple rules requires exactly nine noiseless probes in the worst case. Four rounds suffice. Allowing one arbitrary wrong answer raises the lower bound to eleven.
 
 **[R743–746](results/r743/README.md) · A two-round limit** — No two batches of four size-five probes can identify all 35 triple rules, even without noise. The inherited first batch limits uniform recovery to 31/35. Two separation checks agree across 89,937 first-batch orbits.
