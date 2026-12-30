@@ -5,17 +5,18 @@ import random
 arms = (*fixed,'learned','hand')
 
 
-def workloads(first):
+def workloads(first,vertices=32):
     for seed in range(first,first+16):
-        order = random.Random(seed).sample(range(32),32)
-        groups = (order[8:],order[:8])
-        for (_,j,d,n),g,_,queries in cases([seed],degrees):
+        order = random.Random(seed).sample(range(vertices),vertices)
+        hubs = vertices//4
+        groups = (order[hubs:],order[:hubs])
+        for (_,j,d,n),g,_,queries in cases([seed],degrees,vertices):
             if j or n!=2:
                 continue
             for i,u in enumerate(groups[0]):
-                g[groups[1][i%8]].extend(g[u][d//2:])
+                g[groups[1][i%hubs]].extend(g[u][d//2:])
                 del g[u][d//2:]
-            assert sum(map(len,g.values()))==32*d
+            assert sum(map(len,g.values()))==vertices*d
             for h,pool in enumerate(groups):
                 starts = random.Random(seed+1_000_000).sample(pool,8)
                 for t,targets in enumerate(groups):

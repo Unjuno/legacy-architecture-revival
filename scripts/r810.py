@@ -7,9 +7,9 @@ arms = (*fixed,'sum','single','average',*builders)
 tasks = [(d,n,b) for d in (14,18) for n in (3,6) for b in (1,n-1)]
 
 
-def stream():
+def stream(first=81001,vertices=32):
     pools = {}
-    for (seed,d,n,h,t),g,o,q in workloads(81001):
+    for (seed,d,n,h,t),g,o,q in workloads(first,vertices):
         if n!=8:
             continue
         if not h:

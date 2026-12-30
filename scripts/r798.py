@@ -7,19 +7,19 @@ modes = ['repeat','pair','shape','combined','selected']
 sizes = (1,3,6,24)
 
 
-def cases(seeds,degrees=(8,24)):
+def cases(seeds,degrees=(8,24),vertices=32):
     labels = list(label_map(acquire()))
     assert len(labels)==6
     for seed in seeds:
         for j in range(4):
             rng = random.Random(100*seed+j)
-            starts = rng.sample(range(32),8)
-            targets = {label:rng.sample(range(32),4) for label in labels}
+            starts = rng.sample(range(vertices),8)
+            targets = {label:rng.sample(range(vertices),4) for label in labels}
             queries = [(targets[label][i],label) for i in range(4)
                        for label in rng.sample(labels,6)]
             for d in degrees:
-                graph = {i:[] for i in range(32)}
-                for u,link,inv,v in tape(seed,j,d,32)[0]:
+                graph = {i:[] for i in range(vertices)}
+                for u,link,inv,v in tape(seed,j,d,vertices)[0]:
                     graph[u].append((link,inv,v))
                 for n in (2,8):
                     origins = dict(enumerate(starts[:n]))
