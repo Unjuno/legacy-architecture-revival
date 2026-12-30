@@ -1,3 +1,5 @@
+**[R685–688](results/r685/README.md) · Query depth and storage** — For five relevant slots among 14, one persistently wrong complement pair requires 16 queries. The counting bound of 15 misses a third-question obstruction. At width 20 the optimal 19-query policies occupy about 1.87 MB as decision graphs.
+
 **[R681–684](results/r681/README.md) · Optimal query depth for a bounded grammar** — Six compiled policies recovered every five-of-sixteen voting rule in at most 17 distinct queries despite one permanently inverted complement pair. A counting bound rules out 16. The faster heap interpreter used more memory.
 
 **[R677–680](results/r677/README.md) · Voting-rule construction** — At width 16, exact passive elimination recovered 375/384 rules versus 289 for a learned shortlist. With chosen queries and at most one wrong response, an ordered search recovered every five-slot rule in at most 29 calls. These access conditions differ.
