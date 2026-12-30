@@ -1,3 +1,5 @@
+**[R879](results/r879/README.md) · Remaining uses** — Skipping late rebuilds changed 20 of 192 panels. Waiting five with this guard took 2.00% longer than retirement.
+
 **[R877–878](results/r877/README.md) · Rebuilding query banks** — Cost-trained decisions took 3.48% longer than permanent retirement across three regimes. Free selection by true persistence saved only 2.80% on the recorded panels.
 
 **[R875–876](results/r875/README.md) · Re-entry after churn** — Immediate recompilation saved 23.4% after sustained recovery but added 54.4% under alternation. A generated decision table missed the 5% savings target against waiting three steps.
