@@ -1,3 +1,5 @@
+**[R807–808](results/r807/README.md) · Offline routing generation** — At eight origins the direct MLP table always chose reverse. Fixed reverse averaged 106.0 µs vs 112.1 µs through the table. Neural cost assistance matched linear interpolation in all 32 slots. All neural fits warned of nonconvergence.
+
 **[R804–806](results/r804/README.md) · Skewed graphs** — Adding an origin degree bit to a latency table saved 7.0% for homogeneous starts. Routing on that bit alone made mixed-start workloads 1.43× slower under an equivalent reordering.
 
 **[R802–803](results/r802/README.md) · Choosing traversal direction** — Learned tables missed both timing gates. With additional calibration, mean execution was 110.3 µs versus 112.0 µs for a revised hand rule. The interval allows a slowdown.

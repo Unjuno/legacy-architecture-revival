@@ -1,0 +1,37 @@
+[
+  {
+    "load_ns": 32374060,
+    "linear_ns": 198385,
+    "assisted_ns": 95794609,
+    "direct_ns": 90511659,
+    "validation_ns": 19029
+  },
+  {
+    "load_ns": 11754404,
+    "linear_ns": 77996,
+    "assisted_ns": 82095043,
+    "direct_ns": 111748087,
+    "validation_ns": 16945
+  },
+  {
+    "load_ns": 19502637,
+    "linear_ns": 81251,
+    "assisted_ns": 102115619,
+    "direct_ns": 122903019,
+    "validation_ns": 16184
+  },
+  {
+    "load_ns": 13763058,
+    "linear_ns": 105657,
+    "assisted_ns": 79712734,
+    "direct_ns": 101081934,
+    "validation_ns": 16584
+  },
+  {
+    "load_ns": 11107843,
+    "linear_ns": 74440,
+    "assisted_ns": 89989102,
+    "direct_ns": 100855658,
+    "validation_ns": 16274
+  }
+]
