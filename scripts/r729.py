@@ -9,14 +9,14 @@ BAGS = list(combinations_with_replacement(range(5),5))
 FIRST = [BAGS.index(bag) for bag in DESIGN]
 
 
-def build():
+def build(modes=(0,1,2)):
     start = now()
     truth = np.array([[bool(f(facts(bag))) for f in RULES] for bag in BAGS])
     rates = np.rint(20*np.array(RATES)).astype(np.int64)
     pos = np.where(truth[:,:,None],20-rates[:,0],rates[:,1])
     costs = [now()-start]
     policies = []
-    for mode in range(3):
+    for mode in modes:
         start = now()
         weights = np.ones((1,15,5),dtype=np.int64)
         nodes = []
@@ -31,7 +31,14 @@ def build():
                 mass = weights.sum(2)*20
                 scores = (np.where(truth,active[:,None],yes[:,None]).max(2)
                           +np.where(truth,(mass-active)[:,None],(mass-yes)[:,None]).max(2))
-                choice = (np.full(n,scores.sum(0).argmax()) if mode==1 else scores.argmax(1))
+                if isinstance(mode,tuple):
+                    observed = sum(mode[:next(i for i in range(len(mode))
+                                              if sum(mode[:i+1])>depth)])
+                    width = 1<<(depth-observed)
+                    grouped = scores.reshape(-1,width,len(BAGS)).sum(1)
+                    choice = np.repeat(grouped.argmax(1),width)
+                else:
+                    choice = np.full(n,scores.sum(0).argmax()) if mode==1 else scores.argmax(1)
             nodes.extend(choice.tolist())
             p = pos[choice]
             weights = np.stack([weights*(20-p),weights*p],axis=1).reshape(-1,15,5)

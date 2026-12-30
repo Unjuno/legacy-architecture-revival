@@ -9,7 +9,7 @@ ACTIVE = [set(combinations(b,2)) for b in BAGS]
 TRUTH = np.array([[k in a for k in PAIRS] for a in ACTIVE])
 
 
-def verify(nodes,masks,mode):
+def verify(nodes,masks,mode,grid=SHIFT):
     miss,alarm = np.rint(20*np.array(RATES)).astype(np.int64).T
     p = np.where(TRUTH[:,:,None],20-miss,alarm)
     mass = [np.ones((15,5),dtype=np.int64)]
@@ -25,6 +25,15 @@ def verify(nodes,masks,mode):
             mass.extend([a*(20-p[nodes[i]]),a*p[nodes[i]]])
         if d<4 or mode==0:
             assert used==[FIRST[d%4]]*len(used)
+        elif isinstance(mode,tuple):
+            start = 0
+            for length in mode:
+                if start+length>d:
+                    break
+                start += length
+            width = 2**(d-start)
+            for j in range(0,len(used),width):
+                assert used[j:j+width]==[sum(values[j:j+width]).argmax()]*width
         elif mode==1:
             assert used==[np.sum(values,0).argmax()]*len(used)
         else:
@@ -35,7 +44,7 @@ def verify(nodes,masks,mode):
     # Common integer denominator for uniform key prior and tie breaking.
     scale = lcm(*range(1,16))
     expected = []
-    for miss,alarm in SHIFT:
+    for miss,alarm in grid:
         pos = np.where(TRUTH,100-round(100*miss),round(100*alarm))
         paths = [np.ones(15,dtype=np.int64)]
         for i,bag in enumerate(nodes):
