@@ -1,3 +1,5 @@
+**[R882–883](results/r882/README.md) · Prior stability** — With the same history filter, the generated rule saved an estimated 0.22% vs waiting three steps in the shared-cost replication. Both studies missed the 5% target against this control.
+
 **[R880–881](results/r880/README.md) · Monitoring cost** — Monitoring added 4.25%. Supplying flags without charging preparation still left the frozen rule 0.05% slower than retirement on the mixture.
 
 **[R879](results/r879/README.md) · Remaining uses** — Skipping late rebuilds changed 20 of 192 panels. Waiting five with this guard took 2.00% longer than retirement.
