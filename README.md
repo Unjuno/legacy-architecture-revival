@@ -1,3 +1,5 @@
+**[R705–706](results/r705/README.md) · Abstention costs** — The learned policy declined 31,463 of 50,000 synthetic tasks and barely improved on simple verified-only scoring. Conditional fallback added 1,724 correct decisions and 1,151 errors. Both missed their utility targets.
+
 **[R702–704](results/r702/README.md) · Unknown regimes** — Detecting drift improved synthetic rule recovery by 2.74 points at 20% symmetric noise but rebuilding hurt at 45%. Just 47 tables covered 4,225 calibration outcomes and preserved every replayed choice.
 
 **[R699–701](results/r699/README.md) · Switching collision scorers** — Across two synthetic regimes, 32 independent controls gave 0.79–1.43% routing error. Repeating eight controls four times gave 8.20–20.87%. The original downstream gain criterion remains uncertain.
