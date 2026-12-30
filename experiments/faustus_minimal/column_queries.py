@@ -1,0 +1,67 @@
+"""Bind reverse DFA steps to adjacency columns. Dense requires IDs 0..N-1."""
+from .boolean_queries import TRANSITIONS, ACCEPT, START, collision, label_map
+
+
+def compile_columns(graph, dense):
+    """Inputs use Boolean inverse flags and edges entirely inside the node set."""
+    channels = ({}, {})
+    previous = {}
+    for (src, (link, inv)), dst in TRANSITIONS.items():
+        group = channels[inv]
+        if link not in group:
+            group[link] = [[] for _ in graph] if dense else {}
+        previous.setdefault(dst, []).append((group[link], src))
+    if dense:
+        for u, edges in graph.items():
+            for link, inv, v in edges:
+                column = channels[inv].get(link)
+                if column is not None:
+                    column[v].append(u)
+    else:
+        for u, edges in graph.items():
+            for link, inv, v in edges:
+                column = channels[inv].get(link)
+                if column is not None:
+                    column.setdefault(v, []).append(u)
+    return channels, previous
+
+
+def answer_columns(graph, origins, queries, table, dense):
+    rules = label_map(table)
+    states = {name:s for s,names in ACCEPT.items() for name in names}
+    _, previous = compile_columns(graph, dense)
+    markers = {}
+    for i, node in enumerate(origins.values()):
+        markers[node] = markers.get(node, 0) | (1 << i)
+
+    def search(target, shape):
+        todo = [(target, states[shape])]
+        seen = set(todo)
+        bits = 0
+        while todo:
+            node, state = todo.pop()
+            for column, src in previous[state]:
+                neighbors = column[node] if dense else column.get(node, ())
+                for u in neighbors:
+                    if src == START:
+                        bits |= markers.get(u, 0)
+                        if bits.bit_count() >= 2:
+                            return bits
+                    elif (u, src) not in seen:
+                        seen.add((u, src))
+                        todo.append((u, src))
+        return bits
+
+    cache = {}
+
+    def read(t, x):
+        if (t, x) not in cache:
+            cache[t, x] = search(t, x)
+        return cache[t, x]
+
+    result = []
+    for target, label in queries:
+        a, b = rules[label]
+        left = read(target, a)
+        result.append(bool(left) and collision(left, read(target, b)))
+    return result
