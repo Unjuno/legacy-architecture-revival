@@ -1,13 +1,16 @@
 """Inverse relations for immutable graphs with dense nonnegative node IDs."""
-from .column_queries import compile_columns, START, ACCEPT, label_map
+from .column_queries import compile_columns, immutable_columns, START, ACCEPT, label_map
 
 
-def compile_sources(graph, table, persistent=True, *, lazy=False, capacity=None, audit=None):
+def compile_sources(graph, table, persistent=True, *, lazy=False, capacity=None, audit=None, layout=None):
     if capacity is not None and (type(capacity) is not int or capacity<1):
         raise ValueError("positive integer mask capacity required")
     rules = label_map(table)
     states = {name:s for s,names in ACCEPT.items() for name in names}
-    _,previous = compile_columns(graph,True,lazy)
+    if layout is None:
+        _,previous = compile_columns(graph,True,lazy)
+    else:
+        _,previous = immutable_columns(graph,layout)
     cache = {}
 
     def sources(node,state):

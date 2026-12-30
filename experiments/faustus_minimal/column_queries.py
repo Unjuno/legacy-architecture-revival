@@ -81,3 +81,27 @@ def read_columns(origins, queries, rules, states, previous, dense):
         left = read(target, a)
         result.append(bool(left) and collision(left, read(target, b)))
     return result
+
+
+def immutable_columns(graph, layout):
+    """Append singleton IDs in input order. Intended for short buckets only."""
+    if layout not in ('tuple','bytes'):
+        raise ValueError('unknown immutable layout')
+    packed = layout=='bytes'
+    if packed and len(graph)>256:
+        raise ValueError('byte columns require at most 256 dense node IDs')
+    channels = ({}, {})
+    previous = {}
+    empty = b'' if packed else ()
+    for (src,(link,inv)),dst in TRANSITIONS.items():
+        group = channels[inv]
+        if link not in group:
+            group[link] = [empty]*len(graph)
+        previous.setdefault(dst,[]).append((group[link],src))
+    for u,edges in graph.items():
+        item = bytes((u,)) if packed else (u,)
+        for link,inv,v in edges:
+            column = channels[inv].get(link)
+            if column is not None:
+                column[v] += item
+    return channels,previous
