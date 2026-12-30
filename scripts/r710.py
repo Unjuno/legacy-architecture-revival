@@ -26,9 +26,13 @@ def panels(seed):
                 yield batch, rates, bags
 
 
-def execute(obs, orders, bags, mode):
+def dense(rows):
+    return np.array([features(x) for x in rows])
+
+
+def execute(obs, orders, bags, mode, encode=dense):
     log = LOG[:,:1] if mode == 0 else LOG
-    cal = np.exp(np.array([features(x) for x in obs[:32]]) @ log)
+    cal = np.exp(encode(obs[:32]) @ log)
     a,b = cal[:,SELF].mean(1),cal[:,OTHER].mean(1)
     mass = WEIGHTS*np.prod(b[...,None]+(a-b)[...,None]*NODES,axis=0)
     w = mass.sum(1)
@@ -38,7 +42,7 @@ def execute(obs, orders, bags, mode):
     if mode == 1:
         log,p = log[:,k:k+1],p[k:k+1]
     mid = now()
-    q = np.exp(np.array([features(x) for x in obs[32:]]) @ log)
+    q = np.exp(encode(obs[32:]) @ log)
     q[:,SELF] *= p/5
     q[:,OTHER] *= (1-p)/10
     scores = np.round(np.log(q @ w if mode==2 else q[:,:,0]),10)
