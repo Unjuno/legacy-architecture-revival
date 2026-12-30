@@ -3,14 +3,14 @@ from r817 import (Path,sys,np,json,frozen,stream,execute,choose,arms,replay,
                   verify_index)
 
 
-def analyze(root,source,table,runner,chooser,methods,seed,controls,threshold,*,memory=False):
+def analyze(root,source,table,runner,chooser,methods,seed,controls,threshold,*,memory=False,size_count=1):
     records = replay(root,table,source,runner,chooser,methods)
     keys = np.array([r[0] for r in records])
     x = np.array([r[1] for r in records])
-    assert x.shape==(1024,len(methods))
-    assert np.array_equal(keys[:,0],np.repeat(np.arange(seed*100+1,seed*100+17),64))
+    assert x.shape==(1024*size_count,len(methods))
+    assert np.array_equal(keys[:,0],np.repeat(np.arange(seed*100+1,seed*100+17),64*size_count))
     ix = np.random.default_rng(seed).integers(16,size=(10000,16))
-    means = x.reshape(16,64,-1).mean(1)[ix].mean(1)
+    means = x.reshape(16,64*size_count,-1).mean(1)[ix].mean(1)
     indices = [methods.index(m) for m in controls]
     ratios = means[:,-1]/means[:,indices].min(1)
     bounds = [.0125,.9875] if memory else [.025,.975]
@@ -31,7 +31,7 @@ def analyze(root,source,table,runner,chooser,methods,seed,controls,threshold,*,m
 
     if memory:
         assert len(indices)==1
-        m = a.reshape(16,16,-1).mean(1)[ix].mean(1)
+        m = a.reshape(16,16*size_count,-1).mean(1)[ix].mean(1)
         low,high = np.quantile(m[:,-1]/m[:,indices[0]],bounds)
         report['memory_ratio'] = a[:,-1].mean()/a[:,indices[0]].mean()
         report['memory_ci'] = [low,high]
