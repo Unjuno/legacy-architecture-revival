@@ -1,3 +1,5 @@
+**[R845](results/r845/README.md) · Eight missing facts** — Learned planning was 16.36× faster than exhaustive DP with 0.34% more reads. Classical influence achieved similar reads and built faster than learning (2.86 vs 3.83 ms).
+
 **[R843–844](results/r843/README.md) · Three missing facts** — Direct policy generation saved 2.74% of reads versus greedy. A backward solver reached the exact minimum and cut mean construction time 51.45% versus generated-root assistance on fresh tasks.
 
 **[R842](results/r842/README.md) · Selective evidence** — Exact single-query answers needed 0.099 reads on average under the synthetic mixture. Gating saved 69.1% with in-memory SQLite. Dictionary savings remained uncertain.
