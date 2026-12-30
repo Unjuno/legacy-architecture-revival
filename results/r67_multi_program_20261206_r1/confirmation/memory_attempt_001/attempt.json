@@ -1,0 +1,8 @@
+{
+  "study_id": "R67",
+  "attempt": 1,
+  "status": "MEMORY_MEASUREMENT_INVALID_FOR_ROUTE_COMPARISON",
+  "measurements": 18,
+  "failure": "The profiler imported PyTorch unconditionally, so student RSS included the teacher-only framework despite the rule-table runtime requiring no PyTorch. The data are preserved but will not be used for the registered route RSS comparison.",
+  "action": "Load PyTorch only on the teacher route, commit correction and archived measurement, then rerun all 18 route/seed/program workers using one consistent corrected profiler."
+}

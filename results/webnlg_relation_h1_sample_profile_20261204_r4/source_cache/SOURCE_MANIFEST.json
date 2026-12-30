@@ -1,0 +1,889 @@
+{
+  "acquisition": "git protocol v2; depth 1; blob:none filter; sparse checkout restricted to release_v3.0/en/train and release_v3.0/en/dev",
+  "files": [
+    {
+      "bytes": 22490,
+      "path": "release_v3.0/en/dev/1triples/Airport_allSolutions.xml",
+      "sha256": "e2858a5b153245fb392c186c1fe8e57b1ce8c708c1ee0411832b55cc3a3afbf8"
+    },
+    {
+      "bytes": 20524,
+      "path": "release_v3.0/en/dev/1triples/Artist_allSolutions.xml",
+      "sha256": "cea2773414a3680a37a937cb1602bb32ae68bbdb42103f7178c85b9637acd4b3"
+    },
+    {
+      "bytes": 5349,
+      "path": "release_v3.0/en/dev/1triples/Astronaut_allSolutions.xml",
+      "sha256": "42087bcd07954754776ab5028e6c5f6882619ed0c154dc40abe13970b3899e8d"
+    },
+    {
+      "bytes": 21121,
+      "path": "release_v3.0/en/dev/1triples/Athlete_allSolutions.xml",
+      "sha256": "35229d3ebfa105b40ffa76049bba34408cbfa61ba6393a1fccc81c76ba61b875"
+    },
+    {
+      "bytes": 16899,
+      "path": "release_v3.0/en/dev/1triples/Building_allSolutions.xml",
+      "sha256": "b850fbc303ada476e9f02ef8d37714b76f6def9de7ae600aaa0b2ff0b87e1d5d"
+    },
+    {
+      "bytes": 13747,
+      "path": "release_v3.0/en/dev/1triples/CelestialBody_allSolutions.xml",
+      "sha256": "2b698ca65e919bbe20fbc4f07b3d8c64f307ad0d9257ad066eda77b5ccfe3246"
+    },
+    {
+      "bytes": 18243,
+      "path": "release_v3.0/en/dev/1triples/City_allSolutions.xml",
+      "sha256": "4410060f3e3456524782cf9e6582111b81139189617b3c0088c3c1f3640b047d"
+    },
+    {
+      "bytes": 8105,
+      "path": "release_v3.0/en/dev/1triples/ComicsCharacter_allSolutions.xml",
+      "sha256": "e11fbcb97aa8b0b17e6ceed84405b9cbcd44b58dadeaec61f588d76a3e0fddf3"
+    },
+    {
+      "bytes": 8393,
+      "path": "release_v3.0/en/dev/1triples/Company_allSolutions.xml",
+      "sha256": "7c703203722efb211403daee638228415933b10e11e1b79029ac055ff2f6abe4"
+    },
+    {
+      "bytes": 18117,
+      "path": "release_v3.0/en/dev/1triples/Food_allSolutions.xml",
+      "sha256": "8bb4d78700523fb9e93a44d80fd07e9e85395cff46b790419aad0631da3b0bc6"
+    },
+    {
+      "bytes": 22634,
+      "path": "release_v3.0/en/dev/1triples/MeanOfTransportation_allSolutions.xml",
+      "sha256": "2b386265e42a62542eb33a74bd5ae367943136c1e694f7659948bcca961f5887"
+    },
+    {
+      "bytes": 4935,
+      "path": "release_v3.0/en/dev/1triples/Monument_allSolutions.xml",
+      "sha256": "2f856524bf9616bbca18fa617fada56dc271863854535ffe400311f3e61ad8f9"
+    },
+    {
+      "bytes": 22720,
+      "path": "release_v3.0/en/dev/1triples/Politician_allSolutions.xml",
+      "sha256": "2f7bd7ff166ff36b7298d94f009fbe20a176bb67c4694be546aad421b676e0c4"
+    },
+    {
+      "bytes": 18190,
+      "path": "release_v3.0/en/dev/1triples/SportsTeam_allSolutions.xml",
+      "sha256": "8b4c2e9d35c2961be3f7172b2ce1ad0893f8240fd9fc109f0df9f900fb52ec40"
+    },
+    {
+      "bytes": 5727,
+      "path": "release_v3.0/en/dev/1triples/University_allSolutions.xml",
+      "sha256": "163856d459b3e2531684373ffd8bdb3ad3422626f0940a2c027dffa33464d85c"
+    },
+    {
+      "bytes": 17628,
+      "path": "release_v3.0/en/dev/1triples/WrittenWork_allSolutions.xml",
+      "sha256": "d76143bf2466873694583e6523871eb98462e1d769fad87857c4204d0a13bbfb"
+    },
+    {
+      "bytes": 24131,
+      "path": "release_v3.0/en/dev/2triples/Airport.xml",
+      "sha256": "86f23e029ade91a75742e22c3a3f61a6e626d1fa7ef291eb56bf7cb97e77145b"
+    },
+    {
+      "bytes": 27385,
+      "path": "release_v3.0/en/dev/2triples/Artist.xml",
+      "sha256": "64e06c8e305636c784fb4b41d4b3e59053ae37cee1fa521a060d5cb7cc9f3008"
+    },
+    {
+      "bytes": 4866,
+      "path": "release_v3.0/en/dev/2triples/Astronaut.xml",
+      "sha256": "0b5a214d2252340081b1614e194f517dc9277d8f45cd6d89dff22650feaf2d43"
+    },
+    {
+      "bytes": 20611,
+      "path": "release_v3.0/en/dev/2triples/Athlete.xml",
+      "sha256": "0cd42ce3f77e3f25f633bb2f6efc0015e2aec3a6bd46cf2d60118611937e7b75"
+    },
+    {
+      "bytes": 20823,
+      "path": "release_v3.0/en/dev/2triples/Building.xml",
+      "sha256": "824fb6f183de00ad30f4b3e0759d7b42fac13da43fdf901ea3d0ca1201653e68"
+    },
+    {
+      "bytes": 19077,
+      "path": "release_v3.0/en/dev/2triples/CelestialBody.xml",
+      "sha256": "9a03dd3478c21d94cda393ec956fae44166a215fca24e8746ec2ff3542198db6"
+    },
+    {
+      "bytes": 26395,
+      "path": "release_v3.0/en/dev/2triples/City.xml",
+      "sha256": "bb403d9d0d69879a55d411fbbc05d6608ea875731fbc3716c21a80ef94894ef4"
+    },
+    {
+      "bytes": 8933,
+      "path": "release_v3.0/en/dev/2triples/ComicsCharacter.xml",
+      "sha256": "95c79b3e8c50e1c39414fa8715e6e738e42a137ce587fc9cfb2a6c8f486a3a7f"
+    },
+    {
+      "bytes": 9176,
+      "path": "release_v3.0/en/dev/2triples/Company.xml",
+      "sha256": "5305a13deb1587f3d44e0ae084ce9672429e9386cef4dda903c1694767fe8e66"
+    },
+    {
+      "bytes": 28595,
+      "path": "release_v3.0/en/dev/2triples/Food.xml",
+      "sha256": "027c7d1f8d272d7326f6e9ddb6e9bfba757c5423a7374a026de77c19c36d85c8"
+    },
+    {
+      "bytes": 28720,
+      "path": "release_v3.0/en/dev/2triples/MeanOfTransportation.xml",
+      "sha256": "c8d0b1bf7a8f782a92add500ccbd991335fa8153ce6222441bee0a78bfb79f52"
+    },
+    {
+      "bytes": 3850,
+      "path": "release_v3.0/en/dev/2triples/Monument.xml",
+      "sha256": "758860bd52b06a811c14074c8c21992ae3d7344d5a5e4890d2a5d41c279959f3"
+    },
+    {
+      "bytes": 30330,
+      "path": "release_v3.0/en/dev/2triples/Politician.xml",
+      "sha256": "21a418e7cafd0d92ac7fce98afb025aa41e8f62146198ff8cad55c91f6339333"
+    },
+    {
+      "bytes": 20017,
+      "path": "release_v3.0/en/dev/2triples/SportsTeam.xml",
+      "sha256": "6688414833f4633717c57db77dced1f167265917054a0bfb99c5701d31716d86"
+    },
+    {
+      "bytes": 6021,
+      "path": "release_v3.0/en/dev/2triples/University.xml",
+      "sha256": "f4675c96955fafc21676a9c7174513675f14c75a76b1dd2c17706cd38a3270f6"
+    },
+    {
+      "bytes": 25486,
+      "path": "release_v3.0/en/dev/2triples/WrittenWork.xml",
+      "sha256": "1f25eab619242e57de2ac30f33e5e37218341a90496ae7eea689d8a20242e28f"
+    },
+    {
+      "bytes": 32803,
+      "path": "release_v3.0/en/dev/3triples/Airport.xml",
+      "sha256": "c5777ae68db468f9ec8b97c44cb712030675ccaabdfdd6d45e05e095ce9336fc"
+    },
+    {
+      "bytes": 38154,
+      "path": "release_v3.0/en/dev/3triples/Artist.xml",
+      "sha256": "51d47e339cffdbadc56c0f541f4363c982e7ebadfa9c046835981f23e5948589"
+    },
+    {
+      "bytes": 8720,
+      "path": "release_v3.0/en/dev/3triples/Astronaut.xml",
+      "sha256": "2d90ce6920da97d9ee282411e217c79bf5ccb9f9a8a855075f2c934a0988e97a"
+    },
+    {
+      "bytes": 31064,
+      "path": "release_v3.0/en/dev/3triples/Athlete.xml",
+      "sha256": "959489896e5b5b6d55eee033094d9c9842219cbaf82810c8755ebde687e78a2f"
+    },
+    {
+      "bytes": 32547,
+      "path": "release_v3.0/en/dev/3triples/Building.xml",
+      "sha256": "e7fa6e4634b38e5896036187142fb3288fdaa0360a7ecf61ae24ac7e64a9f9c5"
+    },
+    {
+      "bytes": 27524,
+      "path": "release_v3.0/en/dev/3triples/CelestialBody.xml",
+      "sha256": "dd9e7718c3173d40bbe48ba239d443aa5bf8737e222c322fb9923ffb0320922f"
+    },
+    {
+      "bytes": 38167,
+      "path": "release_v3.0/en/dev/3triples/City.xml",
+      "sha256": "436e893cc25b45c1bceebd92e2ad6a85355cc38579600c8119b65f05f6121d07"
+    },
+    {
+      "bytes": 9212,
+      "path": "release_v3.0/en/dev/3triples/ComicsCharacter.xml",
+      "sha256": "79c1b943b424dfee26efd2b6b55fd7536e9cd3fca8ce21ce0d71aa6a33cd3abc"
+    },
+    {
+      "bytes": 11817,
+      "path": "release_v3.0/en/dev/3triples/Company.xml",
+      "sha256": "7ae28cb4bc95973234f14f8a1a25d0788572437f2c3419b5ab7c5592950f5b04"
+    },
+    {
+      "bytes": 41203,
+      "path": "release_v3.0/en/dev/3triples/Food.xml",
+      "sha256": "cdc7e5a685b0ccd5ddaab48282d33939c568dd0d8087ef99aba5bc6693170116"
+    },
+    {
+      "bytes": 34081,
+      "path": "release_v3.0/en/dev/3triples/MeanOfTransportation.xml",
+      "sha256": "580a993db027c0fd7bb05dd11119e66878d81968bc0fe513a9c6d36a5c9aff1e"
+    },
+    {
+      "bytes": 5943,
+      "path": "release_v3.0/en/dev/3triples/Monument.xml",
+      "sha256": "86166e3ea236e69ed689531ef316e866b4d7ba2e5323958be51cdec7ec38ed0e"
+    },
+    {
+      "bytes": 38843,
+      "path": "release_v3.0/en/dev/3triples/Politician.xml",
+      "sha256": "161a42ab5eb09021fe9d06917db8f08f8b552fe1bc88c6e9170497879f8eb39b"
+    },
+    {
+      "bytes": 27334,
+      "path": "release_v3.0/en/dev/3triples/SportsTeam.xml",
+      "sha256": "e0d47efded7acb8e55577ef6a32393aeafd98f4db63303c3c0706525bdd4b86f"
+    },
+    {
+      "bytes": 9946,
+      "path": "release_v3.0/en/dev/3triples/University.xml",
+      "sha256": "b11ff56851951eb461358ad006eabfca5dc693f7ac9e22ea07ad242a7dd5cefc"
+    },
+    {
+      "bytes": 40684,
+      "path": "release_v3.0/en/dev/3triples/WrittenWork.xml",
+      "sha256": "aeedccd43f39ef8fb5a0e7eeb19ca1853ce45471bb5fbf115d9ba79863e31839"
+    },
+    {
+      "bytes": 41723,
+      "path": "release_v3.0/en/dev/4triples/Airport.xml",
+      "sha256": "b23122eedc05bc9b50c78800da4553c654846b1dbb68eff9cd0f443ac23e3c80"
+    },
+    {
+      "bytes": 48049,
+      "path": "release_v3.0/en/dev/4triples/Artist.xml",
+      "sha256": "3aca3ce8c65f940f14a90f003d5fb2a3de1787b7e5d1b2e88d4b63b48638b96e"
+    },
+    {
+      "bytes": 11998,
+      "path": "release_v3.0/en/dev/4triples/Astronaut.xml",
+      "sha256": "3bc1ea2dcc13d68823bf332cbb1522ab4bf6c28d2d225b4f35809d633b39e2e2"
+    },
+    {
+      "bytes": 28737,
+      "path": "release_v3.0/en/dev/4triples/Athlete.xml",
+      "sha256": "83d3de6f614d55a52507de3a6ba0980f8095dfeb41fa5a23b930615220bdf8c1"
+    },
+    {
+      "bytes": 37474,
+      "path": "release_v3.0/en/dev/4triples/Building.xml",
+      "sha256": "4560a3d4fb01f8afe819bcb7f12ebc8441c5e6f9c837c0624bbbadb9d9ed4831"
+    },
+    {
+      "bytes": 25973,
+      "path": "release_v3.0/en/dev/4triples/CelestialBody.xml",
+      "sha256": "f91335030861311f1b7344982c936966b7b10fa0e9c3e1739f058d559a0e57c4"
+    },
+    {
+      "bytes": 42753,
+      "path": "release_v3.0/en/dev/4triples/City.xml",
+      "sha256": "9371b496dc7b6905436b5c3304906ad9347cca9be552aa398b472a820a73d65b"
+    },
+    {
+      "bytes": 7149,
+      "path": "release_v3.0/en/dev/4triples/ComicsCharacter.xml",
+      "sha256": "46456fd123dcb526b85865ffd05d8e422345b8eab540ddd3aa15ee0675668c0a"
+    },
+    {
+      "bytes": 11286,
+      "path": "release_v3.0/en/dev/4triples/Company.xml",
+      "sha256": "c27bce46895282df9724000e7963050a80c2a2e9d306228c053c10dc3b119df8"
+    },
+    {
+      "bytes": 59275,
+      "path": "release_v3.0/en/dev/4triples/Food.xml",
+      "sha256": "ba3cf532e2aad920af7aa3b524e6f5adfcba7922ab6ab2c9fcc7f448f471e793"
+    },
+    {
+      "bytes": 47845,
+      "path": "release_v3.0/en/dev/4triples/MeanOfTransportation.xml",
+      "sha256": "ced9a49073ac5e8df00939a332bbed737a44de83272d1d741959c16cace92592"
+    },
+    {
+      "bytes": 10063,
+      "path": "release_v3.0/en/dev/4triples/Monument.xml",
+      "sha256": "b8669727225572db202d58f9ecda21e7779edf181d90155c1b0ef57461a6cc89"
+    },
+    {
+      "bytes": 45511,
+      "path": "release_v3.0/en/dev/4triples/Politician.xml",
+      "sha256": "ccdbd69c613e124f791cf2ce731345110b1d0f998bc732a42000a849fb18f8d7"
+    },
+    {
+      "bytes": 26154,
+      "path": "release_v3.0/en/dev/4triples/SportsTeam.xml",
+      "sha256": "0de45cf5ce4b56b27b85899920125e207f32f8bb61bf6521f25ee1c449ab2426"
+    },
+    {
+      "bytes": 14887,
+      "path": "release_v3.0/en/dev/4triples/University.xml",
+      "sha256": "cb393abb54e838d3bfd294fe395c6e9a8f41e5ae254ad8f2dcd84e2e0b04b6c6"
+    },
+    {
+      "bytes": 31631,
+      "path": "release_v3.0/en/dev/4triples/WrittenWork.xml",
+      "sha256": "3dba7ab38e27a1b6c82015e8f71e335d5b7d4de4ec5adc069b8ff750bbb80298"
+    },
+    {
+      "bytes": 53541,
+      "path": "release_v3.0/en/dev/5triples/Airport.xml",
+      "sha256": "577be41bf0df7c0c927d22342b12449d3cbdcf8d46c233a6757635236b2232e2"
+    },
+    {
+      "bytes": 55394,
+      "path": "release_v3.0/en/dev/5triples/Artist.xml",
+      "sha256": "018cc35f5514325cd063858d8a920ae252b5785c822f46007ed29531cd4c8168"
+    },
+    {
+      "bytes": 17240,
+      "path": "release_v3.0/en/dev/5triples/Astronaut.xml",
+      "sha256": "7416b7b9d191ece9eea17f5c7e384d38a7b34e2be992bedf64e3ca27d978b79b"
+    },
+    {
+      "bytes": 15638,
+      "path": "release_v3.0/en/dev/5triples/Athlete.xml",
+      "sha256": "a61e236f0e1a6a8df00ee2cb6588b61d59d8cd1fb84611509fc5ec22251f7c53"
+    },
+    {
+      "bytes": 33671,
+      "path": "release_v3.0/en/dev/5triples/Building.xml",
+      "sha256": "f44430f64cfd1c9274944df6ab92f31dcc051f6d6ab09bdab283a4696a51b3b6"
+    },
+    {
+      "bytes": 29425,
+      "path": "release_v3.0/en/dev/5triples/CelestialBody.xml",
+      "sha256": "0dda554c6265676e167361770d51debd11241b3e8f16d18748090727bcc9bbc0"
+    },
+    {
+      "bytes": 50856,
+      "path": "release_v3.0/en/dev/5triples/City.xml",
+      "sha256": "62406790c6b9fc136b0933bc60abdab84c84ad02fb853b268e1a6dc60ca1f53b"
+    },
+    {
+      "bytes": 3434,
+      "path": "release_v3.0/en/dev/5triples/ComicsCharacter.xml",
+      "sha256": "ee5251bfa01b79fe9d89ba6320b7a96c166f81762d0785ce56d16216c416ea25"
+    },
+    {
+      "bytes": 7806,
+      "path": "release_v3.0/en/dev/5triples/Company.xml",
+      "sha256": "002972904affdddd414437c4ba1238be454f55b19a70a738b143a5f58b541c1c"
+    },
+    {
+      "bytes": 42642,
+      "path": "release_v3.0/en/dev/5triples/Food.xml",
+      "sha256": "dd2f313173a1a1e3944044f8769714554542de10362e5b0fbabb3392a1f9c92b"
+    },
+    {
+      "bytes": 33207,
+      "path": "release_v3.0/en/dev/5triples/MeanOfTransportation.xml",
+      "sha256": "4c14b2077dcd3888bef999b651e0232afb078f561d939dbf824e7007193094d8"
+    },
+    {
+      "bytes": 10856,
+      "path": "release_v3.0/en/dev/5triples/Monument.xml",
+      "sha256": "49544f166c6514865f5ee6b377579a0260363534c35fbf306941ff022d8b73c7"
+    },
+    {
+      "bytes": 35521,
+      "path": "release_v3.0/en/dev/5triples/Politician.xml",
+      "sha256": "3f1caab6c0e299956abc91317a5271618efb155f9396b0ce304543d091654a2a"
+    },
+    {
+      "bytes": 10164,
+      "path": "release_v3.0/en/dev/5triples/SportsTeam.xml",
+      "sha256": "c64b8ad1f6a6565c9ab89060a2685b8c2dce6483b99e48af9eed52b4b2dca1dd"
+    },
+    {
+      "bytes": 14688,
+      "path": "release_v3.0/en/dev/5triples/University.xml",
+      "sha256": "0dafafffa7ea229211d25ea99e4d7a44df80d6c5ab6f95f891e44fb24cda56e1"
+    },
+    {
+      "bytes": 20373,
+      "path": "release_v3.0/en/dev/5triples/WrittenWork.xml",
+      "sha256": "04e081ddfccbf0eae2c8a26b9866fb3a6a2aa63ffa0970bc5dae02f1d19c6db8"
+    },
+    {
+      "bytes": 19066,
+      "path": "release_v3.0/en/dev/6triples/Astronaut.xml",
+      "sha256": "2f7e817dd30c48c34d90320852e7ab36658babceebc5b25ff5bd5d65c7069b9b"
+    },
+    {
+      "bytes": 3318,
+      "path": "release_v3.0/en/dev/6triples/Company.xml",
+      "sha256": "bc8cabf48d5710b826bd0be62169ee4861292d76ab87d268cac578337c052126"
+    },
+    {
+      "bytes": 9545,
+      "path": "release_v3.0/en/dev/6triples/Monument.xml",
+      "sha256": "7f78a256768a3cbc882da9f9e6ae383688704c264a4d7d8088ea3be7d87dab6c"
+    },
+    {
+      "bytes": 20253,
+      "path": "release_v3.0/en/dev/6triples/University.xml",
+      "sha256": "6798f09ece36cd5efb2d552695f25c6c356ca72987d5216e28535fa342a685fb"
+    },
+    {
+      "bytes": 21874,
+      "path": "release_v3.0/en/dev/7triples/Astronaut.xml",
+      "sha256": "81a529f506c681c89d01df5c843a42039d93f0feaf2df150919b9659711df10e"
+    },
+    {
+      "bytes": 1999,
+      "path": "release_v3.0/en/dev/7triples/Company.xml",
+      "sha256": "3eedb390be392d558de2ef717435f38b3741eab07eb51b639783523a44c7f94a"
+    },
+    {
+      "bytes": 5062,
+      "path": "release_v3.0/en/dev/7triples/Monument.xml",
+      "sha256": "14d1813735cf54c014cf26f726b9338b649ebd214d5f97178a0237e6540f6afb"
+    },
+    {
+      "bytes": 19216,
+      "path": "release_v3.0/en/dev/7triples/University.xml",
+      "sha256": "42a5e78b8a2c6cc84884efb4d28ec3d98cd461a8df900a4408a64138c0baefbd"
+    },
+    {
+      "bytes": 188904,
+      "path": "release_v3.0/en/train/1triples/Airport_allSolutions.xml",
+      "sha256": "8492281d1abf7006a5a3f10f3bfe3451049e7917755e449bc1b69341f7f757ae"
+    },
+    {
+      "bytes": 167823,
+      "path": "release_v3.0/en/train/1triples/Artist_allSolutions.xml",
+      "sha256": "1586d97d8816c19ce923c4865a1afc66198c672a1ee5f84ff10abfb71dd7031b"
+    },
+    {
+      "bytes": 50580,
+      "path": "release_v3.0/en/train/1triples/Astronaut_allSolutions.xml",
+      "sha256": "52896c6c368fbc500efc84829f462122a0ed7184b9287273cd8e83360a0ea6d4"
+    },
+    {
+      "bytes": 173998,
+      "path": "release_v3.0/en/train/1triples/Athlete_allSolutions.xml",
+      "sha256": "ca016b57e1fc7761fca52886cd75f9ac70658d6287ca028d37bb428b269bcb6c"
+    },
+    {
+      "bytes": 139120,
+      "path": "release_v3.0/en/train/1triples/Building_allSolutions.xml",
+      "sha256": "f61607510be9cf08264cfba1aa8694a4bbd4d45c0d52fb01cb001834dabc4d18"
+    },
+    {
+      "bytes": 109646,
+      "path": "release_v3.0/en/train/1triples/CelestialBody_allSolutions.xml",
+      "sha256": "aad294130e43edf206bac9260b4c4bc56c38b2391562b19e567de470e03799c5"
+    },
+    {
+      "bytes": 152029,
+      "path": "release_v3.0/en/train/1triples/City_allSolutions.xml",
+      "sha256": "ee3569b5e5b74892de83d1df9c7369470e1b0b058952c3382965f6a25667a95d"
+    },
+    {
+      "bytes": 61658,
+      "path": "release_v3.0/en/train/1triples/ComicsCharacter_allSolutions.xml",
+      "sha256": "351c0bbb436c328e37887ed04cf1d272ddfcd530c035099db3a0c015e0fa51b8"
+    },
+    {
+      "bytes": 53898,
+      "path": "release_v3.0/en/train/1triples/Company_allSolutions.xml",
+      "sha256": "6593d6084212d294a9ab34aaaacfcb2ed8817bb479e883e29989a54bff810060"
+    },
+    {
+      "bytes": 154588,
+      "path": "release_v3.0/en/train/1triples/Food_allSolutions.xml",
+      "sha256": "9a11a0b3b76e39b01c1b28a3ea0b144bde46449c7fc7d4dd370a42dbf0f9f1dd"
+    },
+    {
+      "bytes": 182661,
+      "path": "release_v3.0/en/train/1triples/MeanOfTransportation_allSolutions.xml",
+      "sha256": "d56a93d518a252640b37faa0a7cccb2117fb42444c937153deb7add71a1dc9d2"
+    },
+    {
+      "bytes": 30612,
+      "path": "release_v3.0/en/train/1triples/Monument_allSolutions.xml",
+      "sha256": "6f02981840169fffaa8d94716b1d6a7e1b2317dca139dd0aa2aa643b516e4e17"
+    },
+    {
+      "bytes": 179037,
+      "path": "release_v3.0/en/train/1triples/Politician_allSolutions.xml",
+      "sha256": "49dd46eae6dceca03d5481ff0796b8a432428abc604d0f0861a6f129bac5d3fa"
+    },
+    {
+      "bytes": 144834,
+      "path": "release_v3.0/en/train/1triples/SportsTeam_allSolutions.xml",
+      "sha256": "5198405576f476b96a3dc1045012305921e56e931ef451c495bbc77ab6c6ed46"
+    },
+    {
+      "bytes": 42488,
+      "path": "release_v3.0/en/train/1triples/University_allSolutions.xml",
+      "sha256": "1ed28e51c848aae790b075277af00cfcd2aebe1985b46b3005fcf6a6a9add356"
+    },
+    {
+      "bytes": 133960,
+      "path": "release_v3.0/en/train/1triples/WrittenWork_allSolutions.xml",
+      "sha256": "87db4cd2480cb706758c267daed65823b0fbc7cea7943ec5ffb5cfaa1a957eb0"
+    },
+    {
+      "bytes": 196730,
+      "path": "release_v3.0/en/train/2triples/Airport.xml",
+      "sha256": "648bd24aa63dfd99f506a934c36848973207f4697c5a97e8e2dbefa34d0906a8"
+    },
+    {
+      "bytes": 206562,
+      "path": "release_v3.0/en/train/2triples/Artist.xml",
+      "sha256": "6b651fad312fb649131c4524ae6ebc0b2696e004eca2f3a1d169a82d0937e046"
+    },
+    {
+      "bytes": 45384,
+      "path": "release_v3.0/en/train/2triples/Astronaut.xml",
+      "sha256": "f8e53fc46dfdeeef817d46e6735d857498552db8d9febb8b9b47e4de53ea5c5e"
+    },
+    {
+      "bytes": 165213,
+      "path": "release_v3.0/en/train/2triples/Athlete.xml",
+      "sha256": "c1fa230984aa65d0acd794206e5f7b47d94a3aeb159f999f91706e4a75d822e6"
+    },
+    {
+      "bytes": 166540,
+      "path": "release_v3.0/en/train/2triples/Building.xml",
+      "sha256": "0a5494f642a36a4d99ee15828ff778f551d0a2ae2d18f0f6a7db59e212f1776a"
+    },
+    {
+      "bytes": 152507,
+      "path": "release_v3.0/en/train/2triples/CelestialBody.xml",
+      "sha256": "f80cf00e731d19d03a3bedb5fcf3927e5a92fdb94f94bfc34c05c3f09a41623f"
+    },
+    {
+      "bytes": 196527,
+      "path": "release_v3.0/en/train/2triples/City.xml",
+      "sha256": "23633ff7c37b97b641948632571dd738fde20d803a96782433b71c189c1e4093"
+    },
+    {
+      "bytes": 73179,
+      "path": "release_v3.0/en/train/2triples/ComicsCharacter.xml",
+      "sha256": "eb281e42193a80de09977ff41ef3227c701e7dfe52c1b297bc21bdb9f1caee36"
+    },
+    {
+      "bytes": 64854,
+      "path": "release_v3.0/en/train/2triples/Company.xml",
+      "sha256": "e1f3044d6512dc9f59f8ca2d3a3bfd1243b838bd937e1683bf12101f65b3845c"
+    },
+    {
+      "bytes": 230816,
+      "path": "release_v3.0/en/train/2triples/Food.xml",
+      "sha256": "1bbdf7556e8996a34a50a4b7f4944182499e5afa1214e801e48ea4b88fae2c78"
+    },
+    {
+      "bytes": 206105,
+      "path": "release_v3.0/en/train/2triples/MeanOfTransportation.xml",
+      "sha256": "cf5b6fe18989025d1ce37ac173161a5a0fe57a53b99250593372d1566d85fa76"
+    },
+    {
+      "bytes": 33671,
+      "path": "release_v3.0/en/train/2triples/Monument.xml",
+      "sha256": "4415f03e918fc18497c2b3f7cd11fb7c50ea5f34f7add08f91dcd2d1fff17e0e"
+    },
+    {
+      "bytes": 230431,
+      "path": "release_v3.0/en/train/2triples/Politician.xml",
+      "sha256": "9a7da88b4266b67a7c9ef5a7b6864337da35de4ffd4312fa45d32513cf9b8200"
+    },
+    {
+      "bytes": 159082,
+      "path": "release_v3.0/en/train/2triples/SportsTeam.xml",
+      "sha256": "2dcd340a7fa460073ea9dccf160e5b418518bee87af2528acbbd919531bd6530"
+    },
+    {
+      "bytes": 38788,
+      "path": "release_v3.0/en/train/2triples/University.xml",
+      "sha256": "20ff32dc66c1fe25c1c7028819d94b159bebceb6636644b36eb12671283d5002"
+    },
+    {
+      "bytes": 199361,
+      "path": "release_v3.0/en/train/2triples/WrittenWork.xml",
+      "sha256": "19755aa300a1709c5acda8fbe119c8e9b42d69333534710b2ea2d14afe51fc00"
+    },
+    {
+      "bytes": 261199,
+      "path": "release_v3.0/en/train/3triples/Airport.xml",
+      "sha256": "0576601358272de0f4e26b3f0771675fed1220d6638f2b4547265f091dbdf593"
+    },
+    {
+      "bytes": 305875,
+      "path": "release_v3.0/en/train/3triples/Artist.xml",
+      "sha256": "7a2ba5607f024979d894b6bcde33fc390739b925a999e5bda292d8b51e79157d"
+    },
+    {
+      "bytes": 69963,
+      "path": "release_v3.0/en/train/3triples/Astronaut.xml",
+      "sha256": "2d7018a654daf2602e7ff2e3b0395ccd2b5eae87d5820fd7686e040812f8e13e"
+    },
+    {
+      "bytes": 252435,
+      "path": "release_v3.0/en/train/3triples/Athlete.xml",
+      "sha256": "1777d1e9e4d903d36404ec6a6ca369b1a0ae727c29daa125f5cb9e73353e0d92"
+    },
+    {
+      "bytes": 252149,
+      "path": "release_v3.0/en/train/3triples/Building.xml",
+      "sha256": "b0687dccee90adae2a4c5ab318f3e2df8645856d4d8719240adba5a3b0bab616"
+    },
+    {
+      "bytes": 190366,
+      "path": "release_v3.0/en/train/3triples/CelestialBody.xml",
+      "sha256": "e7bdc00a3a05d23fe79afedd7959cd5adc41576a00568b7eeba5dc46d0922632"
+    },
+    {
+      "bytes": 306060,
+      "path": "release_v3.0/en/train/3triples/City.xml",
+      "sha256": "7b6d40f4943581965a46d311544243067d3f5caa769627fe22dde5ecc58a85b1"
+    },
+    {
+      "bytes": 76357,
+      "path": "release_v3.0/en/train/3triples/ComicsCharacter.xml",
+      "sha256": "5b87e43c61bcaf6a8705b08eb64200c1aca41af5f193b0534f0c4f399a0c8d29"
+    },
+    {
+      "bytes": 81679,
+      "path": "release_v3.0/en/train/3triples/Company.xml",
+      "sha256": "236d8ca26befd0f900ba7700d30cf886feb780d8059ca0660e74fed365f6151b"
+    },
+    {
+      "bytes": 333367,
+      "path": "release_v3.0/en/train/3triples/Food.xml",
+      "sha256": "d90c6074e4d47a7540082c6a4b1bd193c2b290c46c4316ba1c89916cb5fadd3f"
+    },
+    {
+      "bytes": 284846,
+      "path": "release_v3.0/en/train/3triples/MeanOfTransportation.xml",
+      "sha256": "2f274c7c6d04a7d454caae1965cedd32ec602c66cfd6fbf6193af7b952f7b718"
+    },
+    {
+      "bytes": 50385,
+      "path": "release_v3.0/en/train/3triples/Monument.xml",
+      "sha256": "3a61b245f7c17cdcef8b32a47e5e4b59991075275cae3b373513e76e13d24eed"
+    },
+    {
+      "bytes": 322667,
+      "path": "release_v3.0/en/train/3triples/Politician.xml",
+      "sha256": "fdb6d112f87a672e50cf1bbb4ea3006e14da31719b9a9dd0e4a4a6d59d97de09"
+    },
+    {
+      "bytes": 205074,
+      "path": "release_v3.0/en/train/3triples/SportsTeam.xml",
+      "sha256": "87431ce00cdf59dfba2723703c60c162a8423526e0481c18395861ed735cb3a0"
+    },
+    {
+      "bytes": 72234,
+      "path": "release_v3.0/en/train/3triples/University.xml",
+      "sha256": "53e2a34094331a4ec1cdd71fb9320aaae52becd852a3ec371b67a9d7c74eb140"
+    },
+    {
+      "bytes": 320605,
+      "path": "release_v3.0/en/train/3triples/WrittenWork.xml",
+      "sha256": "c15403ff083b62395453fc7641b8d0fc8058011bc5f4c6ae1a6c62160a5057e1"
+    },
+    {
+      "bytes": 355616,
+      "path": "release_v3.0/en/train/4triples/Airport.xml",
+      "sha256": "06093b7d5c7fb5c2d35cd0e3bcb34b74d8d4c7596763f3b5845a5c7ada9392e2"
+    },
+    {
+      "bytes": 373240,
+      "path": "release_v3.0/en/train/4triples/Artist.xml",
+      "sha256": "44e2d70d97d953fe3a6c3815c9fa012926be113f17f9d77adf32131557aa78ff"
+    },
+    {
+      "bytes": 91436,
+      "path": "release_v3.0/en/train/4triples/Astronaut.xml",
+      "sha256": "d09913cd278994ca4eec022b336278a185bab892a7ebdde5bb60af00482bb058"
+    },
+    {
+      "bytes": 211859,
+      "path": "release_v3.0/en/train/4triples/Athlete.xml",
+      "sha256": "7396df6a005de509c095334ae6fe5a1a801c7f1e16a30f7b1696e0eebe5d22de"
+    },
+    {
+      "bytes": 317235,
+      "path": "release_v3.0/en/train/4triples/Building.xml",
+      "sha256": "0eebf52adc5605fd93bc701724a84ea423bf139734cdf46ad7e4c4be5725eb5b"
+    },
+    {
+      "bytes": 232822,
+      "path": "release_v3.0/en/train/4triples/CelestialBody.xml",
+      "sha256": "1ddda340b2e0a0aa1b2a3184dd8e2309f2e209d170c64fa4841ef63effaa0024"
+    },
+    {
+      "bytes": 366833,
+      "path": "release_v3.0/en/train/4triples/City.xml",
+      "sha256": "99b7faaf389c59c4da971046bf70023dc795c149eaf9302ff17ace8e8c467a09"
+    },
+    {
+      "bytes": 50234,
+      "path": "release_v3.0/en/train/4triples/ComicsCharacter.xml",
+      "sha256": "cdce2a6f1ea3d1a9b5a30f9b3025ce7d99089c174fb089f2f336e346b66776ec"
+    },
+    {
+      "bytes": 76205,
+      "path": "release_v3.0/en/train/4triples/Company.xml",
+      "sha256": "83b3524a1f128474cb4d9530bcb77d733e44bd24e8aeb457e694ba6a4f2dde8f"
+    },
+    {
+      "bytes": 431248,
+      "path": "release_v3.0/en/train/4triples/Food.xml",
+      "sha256": "6671d3722e7bf7f45ecd0bc3bb33b74cd23987f8581fa56a26ab5e1972deb5d7"
+    },
+    {
+      "bytes": 376171,
+      "path": "release_v3.0/en/train/4triples/MeanOfTransportation.xml",
+      "sha256": "7d0b94881ab79ef16df2e9860d27fc5d14342b2b522f6758b4b1444de2afcc03"
+    },
+    {
+      "bytes": 74788,
+      "path": "release_v3.0/en/train/4triples/Monument.xml",
+      "sha256": "050e9b0851cbf509a910fda67f8b0e99309db071b5a28ab0aac6965c408a5884"
+    },
+    {
+      "bytes": 377691,
+      "path": "release_v3.0/en/train/4triples/Politician.xml",
+      "sha256": "32feabff2e5a3714d7747942bc69a6e0598befd22b1f6982f73e4ded0782fe4d"
+    },
+    {
+      "bytes": 210371,
+      "path": "release_v3.0/en/train/4triples/SportsTeam.xml",
+      "sha256": "989f0db152fc11b372c12e60a477ab655f0b84168474c2002113fd0b6d540cc3"
+    },
+    {
+      "bytes": 115088,
+      "path": "release_v3.0/en/train/4triples/University.xml",
+      "sha256": "fa347d4de181d0fdb65ea1d23b0627d2ebb422946bd1cc712bf00a1df703f6d5"
+    },
+    {
+      "bytes": 280165,
+      "path": "release_v3.0/en/train/4triples/WrittenWork.xml",
+      "sha256": "195351b2f6441dd3a2be525c6e5e8604ca63d3ace88bfb56cd19e3e86caeb1e3"
+    },
+    {
+      "bytes": 393542,
+      "path": "release_v3.0/en/train/5triples/Airport.xml",
+      "sha256": "4cdf70d71e6d91758b362833e30ed1df6624bffaa5d5879e5d46975b3a18a8be"
+    },
+    {
+      "bytes": 445935,
+      "path": "release_v3.0/en/train/5triples/Artist.xml",
+      "sha256": "0e99e52cad840bba69c8522aaf285818a27445ecefbdbc0fba2fea5966855808"
+    },
+    {
+      "bytes": 127272,
+      "path": "release_v3.0/en/train/5triples/Astronaut.xml",
+      "sha256": "30bca22bfbe0dcd868c9b01da5fc9efef12cef003ce2ec2529a17542ea92aa87"
+    },
+    {
+      "bytes": 120418,
+      "path": "release_v3.0/en/train/5triples/Athlete.xml",
+      "sha256": "24278d7136d14fb9cb33d805ce3d842e557db8ae030dcf217096cd63ac3eb501"
+    },
+    {
+      "bytes": 262222,
+      "path": "release_v3.0/en/train/5triples/Building.xml",
+      "sha256": "1d5e7ceb72a6f23f56998f5d9b61a7c503211d0cd83806856a607c2f97cfa43a"
+    },
+    {
+      "bytes": 230674,
+      "path": "release_v3.0/en/train/5triples/CelestialBody.xml",
+      "sha256": "8ca6acf6fe13c7ba54e7a5c9178345bec37d9f14bc93540f7ea2ccf64bdf07be"
+    },
+    {
+      "bytes": 428466,
+      "path": "release_v3.0/en/train/5triples/City.xml",
+      "sha256": "089c9b0c3a9784be691b1488e24b310044f891a14495738f49ee724366fc500e"
+    },
+    {
+      "bytes": 17674,
+      "path": "release_v3.0/en/train/5triples/ComicsCharacter.xml",
+      "sha256": "b06345e2230eedbf98131f0c777dd4cc92fbed6f980750e9e620a8025d56449d"
+    },
+    {
+      "bytes": 52734,
+      "path": "release_v3.0/en/train/5triples/Company.xml",
+      "sha256": "18ea8ec15b4eb8cf3c06c51ea9a9dc6a19fd2235969c0af7b99612b6f8516473"
+    },
+    {
+      "bytes": 350058,
+      "path": "release_v3.0/en/train/5triples/Food.xml",
+      "sha256": "a2390b7b811e382708e88a49ba1fada2ce000f35960448c6be02c6f4389e13fa"
+    },
+    {
+      "bytes": 278266,
+      "path": "release_v3.0/en/train/5triples/MeanOfTransportation.xml",
+      "sha256": "132ee93c0ea8c15c23165575ccad039e04abea4da6b460d9294daca31671dfc5"
+    },
+    {
+      "bytes": 81524,
+      "path": "release_v3.0/en/train/5triples/Monument.xml",
+      "sha256": "d0b9b65afed48935c627fcade3e433ca1a8591ea6c6277b1a4821101c557002d"
+    },
+    {
+      "bytes": 269523,
+      "path": "release_v3.0/en/train/5triples/Politician.xml",
+      "sha256": "d09b5866ac34917f8febbeed710ed539a366c58b4c9acce7c9b7d65f574fe1e0"
+    },
+    {
+      "bytes": 73475,
+      "path": "release_v3.0/en/train/5triples/SportsTeam.xml",
+      "sha256": "d67b06050cc7b41a012b9fe632e4320033b073f22a5643f45ec727727fdc50f2"
+    },
+    {
+      "bytes": 118788,
+      "path": "release_v3.0/en/train/5triples/University.xml",
+      "sha256": "9c0137d214101e42575a7dec7a941d5f188d6b7a694b53f6916d2bb6a8931d5c"
+    },
+    {
+      "bytes": 165670,
+      "path": "release_v3.0/en/train/5triples/WrittenWork.xml",
+      "sha256": "2235315dc0b61b1f61da48db8273345d297973a3cf2939eb1f789832cbf28cd9"
+    },
+    {
+      "bytes": 147715,
+      "path": "release_v3.0/en/train/6triples/Astronaut.xml",
+      "sha256": "2a365d6dca51e338542d8c1a7afd854d3024822045cb53ac1351333a12fe0df5"
+    },
+    {
+      "bytes": 29737,
+      "path": "release_v3.0/en/train/6triples/Company.xml",
+      "sha256": "c34185863cafc8ec7805507f5b6f583cd0434d059c7c9ac9c343268dfe6aa920"
+    },
+    {
+      "bytes": 75009,
+      "path": "release_v3.0/en/train/6triples/Monument.xml",
+      "sha256": "2770e540705d4466fa115684ed652a1fd3eddb50409280167964a555b1f26d75"
+    },
+    {
+      "bytes": 144649,
+      "path": "release_v3.0/en/train/6triples/University.xml",
+      "sha256": "c2a52acf0bbc0ea11c9f1946878012cbf19568dca8c9faff3d0d648a84ad8f9d"
+    },
+    {
+      "bytes": 171885,
+      "path": "release_v3.0/en/train/7triples/Astronaut.xml",
+      "sha256": "27bc4d48f4a38452acb52aeba02d5b72f844302fb8047ce2017a8ced0b3df44a"
+    },
+    {
+      "bytes": 17353,
+      "path": "release_v3.0/en/train/7triples/Company.xml",
+      "sha256": "59288c072ec99d65e0e06f409f82eaafc1416eebb6c61041f6ed3d48528e21ff"
+    },
+    {
+      "bytes": 63418,
+      "path": "release_v3.0/en/train/7triples/Monument.xml",
+      "sha256": "cc728ee1f14e8ee50f742e421fdfdc3a5e3c5acc694b3a703091bd6d70fd2c03"
+    },
+    {
+      "bytes": 157104,
+      "path": "release_v3.0/en/train/7triples/University.xml",
+      "sha256": "eb602424a819f6499c59f741351864f7d7b58a253ed6ad73a102e9034d00270e"
+    }
+  ],
+  "license": "CC BY-NC-SA 4.0",
+  "revision": "587fa698bec705efbefe72a235a6019c2b9b8b6c",
+  "test_payloads": "NOT_FETCHED",
+  "upstream": "https://gitlab.com/shimorina/webnlg-dataset.git"
+}

@@ -1,0 +1,161 @@
+{
+  "bin_definition": {
+    "0_to_1": "0 < x < 1",
+    "10_to_100": "10 < x <= 100",
+    "1_to_10": "1 < x <= 10",
+    "eq_0": "x = 0",
+    "eq_1": "x = 1",
+    "gt_100": "x > 100",
+    "lt_0": "x < 0",
+    "non_numeric_or_nonfinite": "not finite numeric scalar"
+  },
+  "coarse_range_explanation_supported": false,
+  "command": "python scripts/audit_quite_answer_range_bins.py --output results/quite_answer_range_diagnostic_20261205_r1/profile.json",
+  "execution_date": "2026-12-05",
+  "groups": {
+    "ALARM": {
+      "0_to_1": 18,
+      "10_to_100": 0,
+      "1_to_10": 0,
+      "eq_0": 0,
+      "eq_1": 0,
+      "gt_100": 0,
+      "lt_0": 0,
+      "non_numeric_or_nonfinite": 0,
+      "subnetworks": 1,
+      "total": 18
+    },
+    "ASIA": {
+      "0_to_1": 6,
+      "10_to_100": 0,
+      "1_to_10": 0,
+      "eq_0": 1,
+      "eq_1": 1,
+      "gt_100": 0,
+      "lt_0": 0,
+      "non_numeric_or_nonfinite": 0,
+      "subnetworks": 1,
+      "total": 8
+    },
+    "CHILD": {
+      "0_to_1": 34,
+      "10_to_100": 0,
+      "1_to_10": 0,
+      "eq_0": 1,
+      "eq_1": 0,
+      "gt_100": 0,
+      "lt_0": 1,
+      "non_numeric_or_nonfinite": 0,
+      "subnetworks": 2,
+      "total": 36
+    },
+    "HAILFINDER": {
+      "0_to_1": 55,
+      "10_to_100": 0,
+      "1_to_10": 0,
+      "eq_0": 4,
+      "eq_1": 1,
+      "gt_100": 0,
+      "lt_0": 2,
+      "non_numeric_or_nonfinite": 0,
+      "subnetworks": 3,
+      "total": 62
+    },
+    "INSURANCE": {
+      "0_to_1": 60,
+      "10_to_100": 0,
+      "1_to_10": 0,
+      "eq_0": 6,
+      "eq_1": 3,
+      "gt_100": 0,
+      "lt_0": 2,
+      "non_numeric_or_nonfinite": 0,
+      "subnetworks": 3,
+      "total": 71
+    },
+    "MUNIN": {
+      "0_to_1": 9,
+      "10_to_100": 0,
+      "1_to_10": 0,
+      "eq_0": 4,
+      "eq_1": 4,
+      "gt_100": 0,
+      "lt_0": 3,
+      "non_numeric_or_nonfinite": 0,
+      "subnetworks": 1,
+      "total": 20
+    },
+    "SACHS": {
+      "0_to_1": 8,
+      "10_to_100": 0,
+      "1_to_10": 0,
+      "eq_0": 1,
+      "eq_1": 1,
+      "gt_100": 0,
+      "lt_0": 0,
+      "non_numeric_or_nonfinite": 0,
+      "subnetworks": 1,
+      "total": 10
+    },
+    "WATER": {
+      "0_to_1": 1,
+      "10_to_100": 0,
+      "1_to_10": 0,
+      "eq_0": 7,
+      "eq_1": 3,
+      "gt_100": 0,
+      "lt_0": 2,
+      "non_numeric_or_nonfinite": 0,
+      "subnetworks": 1,
+      "total": 13
+    }
+  },
+  "json_payload_requests": 13,
+  "metadata_git_blob_sha1": "0d568d0e7d92151994e374c2ffc55a6e6d3de55d",
+  "metadata_sha256": "19f9c3d23620f803f59d425f89f86c7a6875e84a8d1cf2a19831739b7f6d9818",
+  "models_fit_or_predictions_made": false,
+  "official_validation_or_test_payloads_requested": false,
+  "partitions": {
+    "fit": {
+      "0_to_1": 182,
+      "10_to_100": 0,
+      "1_to_10": 0,
+      "eq_0": 16,
+      "eq_1": 9,
+      "gt_100": 0,
+      "json_sha256": "5da37e0cd608b53e3b2c9db140a9152e421826e523603421ab2457cc834705ab",
+      "lt_0": 8,
+      "non_numeric_or_nonfinite": 0,
+      "total": 215
+    },
+    "validation": {
+      "0_to_1": 9,
+      "10_to_100": 0,
+      "1_to_10": 0,
+      "eq_0": 8,
+      "eq_1": 4,
+      "gt_100": 0,
+      "json_sha256": "94909e119ff58d0f7c5f66d77940d4ddfafb84226be8be42ee86f71be6d08dbb",
+      "lt_0": 2,
+      "non_numeric_or_nonfinite": 0,
+      "total": 23
+    }
+  },
+  "plan_sha256": "426355209354860eec8b0061041443c5a330c524e4e55387bffca3846f565add",
+  "problog_payloads_requested": false,
+  "protocol_commit": "4bdb134",
+  "r51_out_of_range_count_reference": 10,
+  "retained_exact_answer_values": false,
+  "retained_ids_or_text": false,
+  "run": "R52 QUITE train-only answer range bins",
+  "runner_sha256": "78be93f91bb7da5af4d18ce4c27d6d2528558cdd1494ee365e46a170d2b16c0e",
+  "runtime": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "selected_subnetworks": 13,
+  "source_commit": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+  "status": "PERCENT_SCALE_PATTERN_UNSUPPORTED",
+  "total_answers": 238,
+  "unapproved_group_payloads_requested": false
+}

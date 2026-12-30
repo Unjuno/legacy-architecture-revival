@@ -1,0 +1,69 @@
+{
+  "registered_commit": "a1d1223e37bde49db452e67b06ec1578cf7f4013",
+  "runner_sha256": "418299c52883db0b05bace3dd3dc71e74ff0fa50ad0c9f78881f61932b60df3c",
+  "protocol_sha256": "1babdcaf4d43637b79c14b46868256fcad1a7f34873bf2b856eb3f5f613141af",
+  "dataset_sha256": "1f28ca7ebb189f192e3fb53d9f2dc758bbe25e4b7dc6b25c49db0f868d862bfd",
+  "train_dev_result_sha256": "84642dd45bbeb2ffe5cdb529b72635dc0d7d7e8694fd645e14f612e30f242155",
+  "development_gate_sha256": "96ad2ea7123429bc24c34852a4f5774d26af1742cf26a6b13225e991b0cc906c",
+  "independent_audit_sha256": "674c39883650f4b0167ea4f87a0ec50608a770196602e1fd9b3a7df4daad190a",
+  "training_fit_diagnostic_sha256": "ca8df68dd91bc73e05100f387bfabea30b575934327855fa94d7dcaa0c034c14",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "visible_cpu_count": 5,
+    "numpy": "2.3.5",
+    "scikit_learn": "1.8.0",
+    "threadpool_info_during_limit": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libgomp",
+        "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+        "version": null
+      }
+    ]
+  },
+  "catalog": {
+    "structures": 56014,
+    "bytes": 28623154,
+    "build_seconds": 0.6181242410020786,
+    "outcome_table_build_seconds": 1.7093196290006745
+  },
+  "model_fits": {
+    "17": 6.595048228999076,
+    "23": 6.6750885890032805,
+    "41": 7.254458450999664
+  },
+  "phase_wall_seconds": 24.31927105399882,
+  "process_cpu_seconds": 24.258304000000003,
+  "peak_rss_kib_process": 292384,
+  "model_files_bytes": {
+    "17": 2274023,
+    "23": 2274023,
+    "41": 2274023
+  },
+  "test_scoring": "NOT_RUN; development gate false",
+  "energy": "NOT_MEASURED"
+}

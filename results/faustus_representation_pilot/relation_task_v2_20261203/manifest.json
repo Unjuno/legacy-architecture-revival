@@ -1,0 +1,38 @@
+{
+  "status": "SYNTHETIC_H1_SCREEN",
+  "protocol": "research/R1_SYNTHETIC_RELATION_TASK_PLAN.md v2",
+  "preregistration_commit": "82dd595361cb70c3a10cabc1108f0f8d71308720",
+  "seeds": [
+    111,
+    222,
+    333
+  ],
+  "base_graphs": 810,
+  "paired_predictions": 1620,
+  "classes": {
+    "positive": 270,
+    "N1_near_miss": 270,
+    "N2_disjoint": 270
+  },
+  "per_seed_class_shape_count": 10,
+  "development_fixtures_checked": 27,
+  "degradation": {
+    "drop_probability": 0.25,
+    "relabel_probability_survivors": 0.15,
+    "spurious_edges": 2
+  },
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 27182818,
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "processor": "",
+  "script_sha256": "ed4551d13d577c7ee15a49b0ca021b4a7b6b4e2ced8549ca6bea41123d627752",
+  "limits": [
+    "project-authored synthetic graph inputs",
+    "no language parsing or learned extractor",
+    "partial Figure-8/Table-3 mechanism only",
+    "no H2/H3 test",
+    "timings and power not measured"
+  ]
+}

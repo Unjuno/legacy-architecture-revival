@@ -1,0 +1,80 @@
+{
+  "archive_dir": "/workspace/legacy-architecture-revival/results/controlled_property_h2_runner_mechanics_20261208_r1/attempt002",
+  "cases": {
+    "confirmation_gate_precedes_world_read": {
+      "error_tail": "cripts/run_controlled_property_h2.py\", line 245, in main\n    dev_manifest, authorization = authorize_confirmation(args)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/legacy-architecture-revival/scripts/run_controlled_property_h2.py\", line 210, in authorize_confirmation\n    raise ValueError(\"confirmation requires registered mode, development manifest, and authorization\")\nValueError: confirmation requires registered mode, development manifest, and authorization\n",
+      "exit_code": 1,
+      "pass": true
+    },
+    "h2_runner_completed": {
+      "pass": true,
+      "runner_status": "PASS_MECHANICS_ONLY",
+      "runner_stderr": "\nFetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]\nFetching 7 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 7/7 [00:00<00:00, 2806.09it/s]\n"
+    },
+    "independent_extraction_scope_replay": {
+      "errors": {},
+      "pass": true,
+      "status": "PASS"
+    },
+    "independent_full_path_timing_replay": {
+      "errors": {},
+      "pass": true,
+      "status": "PASS"
+    },
+    "independent_prediction_replay": {
+      "errors": {},
+      "pass": false,
+      "status": "PASS"
+    }
+  },
+  "environment": {
+    "device": "cpu",
+    "peak_rss_kib": 770912,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "precision": "float32",
+    "python": "3.12.14",
+    "threads": 1,
+    "torch": "2.6.0+cpu"
+  },
+  "extraction_quality_descriptive_only": {
+    "C": {
+      "false_negative": 120,
+      "false_positive": 0,
+      "gold_triples": 120,
+      "graph_exact_world_fraction": 0.0,
+      "graph_exact_worlds": 0,
+      "micro_f1": 0.0,
+      "micro_precision": 0.0,
+      "micro_recall": 0.0,
+      "mode": "graph",
+      "parse_errors": 5,
+      "parsed_triples": 0,
+      "scoped_world_count": 5,
+      "true_positive": 0
+    }
+  },
+  "model": {
+    "model_id": "google/flan-t5-small",
+    "revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+    "weight_sha256": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749"
+  },
+  "prediction_quality_descriptive_only": {
+    "C": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 105
+    },
+    "D": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 105
+    }
+  },
+  "runner_output_hashes": {
+    "extractions.jsonl": "abcdf29b1df164299b12568c6586bf869d13cd17b4a01aeca1b794b9a0314848",
+    "predictions.jsonl": "d70707eace45cfc83f962b69d8503527731d6fbf5c8e315c00fbd76480a57ef1",
+    "timing_records.jsonl": "a0815551475d2bdfe14da42b6a30720b649809ba8f398b04b9fbaaf2233c0077"
+  },
+  "scope": "one generated seed-11 development H2 mechanics group; real pinned FLAN outputs on five selected synthetic worlds; no registered run or H2 adjudication",
+  "status": "FAIL_MECHANICS"
+}

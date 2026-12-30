@@ -1,0 +1,47 @@
+[
+  {
+    "key": 359010070,
+    "exact": false,
+    "excess_cost": 0
+  },
+  {
+    "key": 359010095,
+    "exact": false,
+    "excess_cost": 0
+  },
+  {
+    "key": 359010207,
+    "exact": true,
+    "excess_cost": 0
+  },
+  {
+    "key": 359020030,
+    "exact": false,
+    "excess_cost": 2303
+  },
+  {
+    "key": 359020037,
+    "exact": true,
+    "excess_cost": 0
+  },
+  {
+    "key": 359020080,
+    "exact": false,
+    "excess_cost": 2091
+  },
+  {
+    "key": 359020188,
+    "exact": false,
+    "excess_cost": 0
+  },
+  {
+    "key": 359020194,
+    "exact": true,
+    "excess_cost": 0
+  },
+  {
+    "key": 359030208,
+    "exact": false,
+    "excess_cost": 477
+  }
+]

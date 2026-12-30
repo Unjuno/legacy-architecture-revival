@@ -1,0 +1,15 @@
+{
+  "study_id": "R69",
+  "attempt": 1,
+  "stage": "development",
+  "program_seed": 6713,
+  "query_count": 8,
+  "command": "python experiments/r69_query_density/generate_data.py --stage development --program-seed 6713 --query-count 8 --output results/r69_query_density_20261206_r1/development/program_6713_q8",
+  "status": "FAILED_BEFORE_DATA_GENERATION",
+  "error": "ModuleNotFoundError: No module named 'experiments'",
+  "cause": "Executing a script by path placed its containing directory on sys.path but not the repository root; the import of the existing R65 v3 generator failed.",
+  "data_emitted": false,
+  "audit_run": false,
+  "source_freeze_commit": "3e8eecc",
+  "remedy": "Insert the repository root into sys.path before importing experiments.r65_neural_to_rule.generate_data_v3, update the source manifest, and commit before retrying."
+}

@@ -1,0 +1,37 @@
+{
+  "bootstrap": {
+    "cluster_unit": "world",
+    "draw_sha256": "80bd65abb5ddca2a4cea458dc08b0f833ed9cc8e73ee3cfab3801a7bcffb4b0b",
+    "paired_difference_percentile_95_ci": [
+      -0.4,
+      0.8
+    ],
+    "pcg64_seed": 910007,
+    "query_rows_resampled_independently": false,
+    "reference_matches_vectorized_all_draws": true,
+    "replicates": 10000,
+    "resampling_order": "sample seeds with replacement, then worlds within each sampled seed occurrence"
+  },
+  "point_estimates": {
+    "A_equal_seed_mean": 0.25,
+    "A_per_seed": [
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "B_equal_seed_mean": 0.75,
+    "B_equal_world_mean_diagnostic_only": 0.5,
+    "B_per_seed": [
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75
+    ],
+    "paired_B_minus_A_equal_seed_mean": 0.5
+  },
+  "scope": "synthetic five-seed paired fixture; unequal query counts per world; no registered data or model output",
+  "status": "PASS_MECHANICS_ONLY"
+}

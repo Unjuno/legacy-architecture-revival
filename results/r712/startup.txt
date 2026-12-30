@@ -1,0 +1,1 @@
+sklearn.utils._param_validation.InvalidParameterError: The 'loss' parameter of MLPRegressor must be a str among {'poisson', 'squared_error'}. Got (16,) instead.

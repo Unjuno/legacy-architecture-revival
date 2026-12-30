@@ -1,0 +1,18 @@
+{
+  "corpus_git_blob_sha1": "cec20b3e72b39cc6de186126950a721550cc7ee3",
+  "corpus_text_record_count": 378,
+  "exact_match_example_count": 0,
+  "examples": [],
+  "issue_comment_count": 0,
+  "issue_created_at": "2022-05-28T19:14:06Z",
+  "issue_number": 2,
+  "issue_state": "open",
+  "issue_updated_at": "2022-05-28T19:14:06Z",
+  "observed_at_utc": "2026-12-07T08:51:19.485206+00:00",
+  "parsed_issue_example_count": 0,
+  "protocol": "R89 post-access containment; initial parser attempt 001",
+  "punctuation_match_example_count": 0,
+  "raw_text_written": false,
+  "unmatched_example_count": 0,
+  "unparsed_nonempty_code_block_count": 0
+}

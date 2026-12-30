@@ -1,0 +1,8 @@
+python==3.12.14
+torch==2.6.0+cpu
+transformers==4.46.3
+huggingface_hub==0.36.2
+safetensors==0.8.0
+tokenizers==0.20.3
+numpy==2.3.5
+scikit-learn==1.8.0

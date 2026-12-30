@@ -1,0 +1,213 @@
+{
+  "session": "UNCERTAIN",
+  "cost": "UNCERTAIN",
+  "blocks": [
+    {
+      "seed": 42501,
+      "arms": {
+        "L": {
+          "exact_requests": 20000,
+          "session_ns": 149360991,
+          "cpu_ns": 149360991,
+          "extra_units": 0.0,
+          "relative": 0.0,
+          "cost_ns": 149360991.0,
+          "resize_ns": 801404,
+          "online_ns": 148756581
+        },
+        "T": {
+          "exact_requests": 0,
+          "session_ns": 7489769,
+          "cpu_ns": 107536809,
+          "extra_units": 627.065608607667,
+          "relative": 0.0011246226873131827,
+          "cost_ns": 157702057.68861336,
+          "resize_ns": 83,
+          "online_ns": 7440803
+        },
+        "H": {
+          "exact_requests": 1702,
+          "session_ns": 25251883,
+          "cpu_ns": 125298923,
+          "extra_units": 360.51278619520133,
+          "relative": 0.0009354734275608687,
+          "cost_ns": 154139945.8956161,
+          "resize_ns": 722778,
+          "online_ns": 23917789
+        },
+        "M": {
+          "exact_requests": 1692,
+          "session_ns": 20739814,
+          "cpu_ns": 120786854,
+          "extra_units": 593.3781551171041,
+          "relative": 0.0010182071313456823,
+          "cost_ns": 168257106.40936834,
+          "resize_ns": 768307,
+          "online_ns": 19971304
+        },
+        "C": {
+          "exact_requests": 1702,
+          "session_ns": 21404663,
+          "cpu_ns": 121451703,
+          "extra_units": 360.51278619520133,
+          "relative": 0.0009354734275608687,
+          "cost_ns": 150292725.8956161,
+          "resize_ns": 55993,
+          "online_ns": 21266497
+        },
+        "O": {
+          "exact_requests": 1702,
+          "session_ns": 8010816,
+          "cpu_ns": 108057856,
+          "extra_units": 360.51278619520133,
+          "relative": 0.0009354734275608687,
+          "cost_ns": 136898878.8956161,
+          "resize_ns": 39192,
+          "online_ns": 7913393
+        }
+      },
+      "session_saving": 0.15235378684433154,
+      "cost_saving": -0.006238140824976979,
+      "session_pass": true,
+      "cost_pass": false
+    },
+    {
+      "seed": 42502,
+      "arms": {
+        "L": {
+          "exact_requests": 20000,
+          "session_ns": 145440168,
+          "cpu_ns": 145440168,
+          "extra_units": 0.0,
+          "relative": 0.0,
+          "cost_ns": 145440168.0,
+          "resize_ns": 610466,
+          "online_ns": 144835638
+        },
+        "T": {
+          "exact_requests": 0,
+          "session_ns": 7019598,
+          "cpu_ns": 109490214,
+          "extra_units": 618.4828068380727,
+          "relative": 0.001094854484154,
+          "cost_ns": 158968838.54704583,
+          "resize_ns": 81,
+          "online_ns": 6912628
+        },
+        "H": {
+          "exact_requests": 1644,
+          "session_ns": 21983762,
+          "cpu_ns": 124454378,
+          "extra_units": 361.48646164780024,
+          "relative": 0.0009119333226375761,
+          "cost_ns": 153373294.93182403,
+          "resize_ns": 747448,
+          "online_ns": 20698087
+        },
+        "M": {
+          "exact_requests": 1736,
+          "session_ns": 19612363,
+          "cpu_ns": 122082979,
+          "extra_units": 584.3987094545442,
+          "relative": 0.0009877725995210234,
+          "cost_ns": 168834875.75636354,
+          "resize_ns": 774013,
+          "online_ns": 18723431
+        },
+        "C": {
+          "exact_requests": 1644,
+          "session_ns": 21095141,
+          "cpu_ns": 123565757,
+          "extra_units": 361.48646164780024,
+          "relative": 0.0009119333226375761,
+          "cost_ns": 152484673.93182403,
+          "resize_ns": 29876,
+          "online_ns": 20964439
+        },
+        "O": {
+          "exact_requests": 1644,
+          "session_ns": 6813164,
+          "cpu_ns": 109283780,
+          "extra_units": 361.48646164780024,
+          "relative": 0.0009119333226375761,
+          "cost_ns": 138202696.93182403,
+          "resize_ns": 27515,
+          "online_ns": 6675585
+        }
+      },
+      "session_saving": 0.04042169852457467,
+      "cost_saving": -0.04843576591457199,
+      "session_pass": false,
+      "cost_pass": false
+    },
+    {
+      "seed": 42503,
+      "arms": {
+        "L": {
+          "exact_requests": 20000,
+          "session_ns": 146000774,
+          "cpu_ns": 146000774,
+          "extra_units": 0.0,
+          "relative": 0.0,
+          "cost_ns": 146000774.0,
+          "resize_ns": 714649,
+          "online_ns": 143997930
+        },
+        "T": {
+          "exact_requests": 0,
+          "session_ns": 8874715,
+          "cpu_ns": 93387605,
+          "extra_units": 635.9403766312234,
+          "relative": 0.0011294298123825555,
+          "cost_ns": 144262835.13049787,
+          "resize_ns": 82,
+          "online_ns": 8732253
+        },
+        "H": {
+          "exact_requests": 1762,
+          "session_ns": 23718430,
+          "cpu_ns": 108231320,
+          "extra_units": 370.4732176149604,
+          "relative": 0.0009406539846549366,
+          "cost_ns": 137869177.40919682,
+          "resize_ns": 667551,
+          "online_ns": 22926292
+        },
+        "M": {
+          "exact_requests": 1642,
+          "session_ns": 19456265,
+          "cpu_ns": 103969155,
+          "extra_units": 600.1414137400594,
+          "relative": 0.0010148667989894184,
+          "cost_ns": 151980468.09920475,
+          "resize_ns": 648086,
+          "online_ns": 18683542
+        },
+        "C": {
+          "exact_requests": 1762,
+          "session_ns": 21706965,
+          "cpu_ns": 106219855,
+          "extra_units": 370.4732176149604,
+          "relative": 0.0009406539846549366,
+          "cost_ns": 135857712.40919682,
+          "resize_ns": 27663,
+          "online_ns": 21636518
+        },
+        "O": {
+          "exact_requests": 1762,
+          "session_ns": 7091420,
+          "cpu_ns": 91604310,
+          "extra_units": 370.4732176149604,
+          "relative": 0.0009406539846549366,
+          "cost_ns": 121242167.40919682,
+          "resize_ns": 24027,
+          "online_ns": 6935823
+        }
+      },
+      "session_saving": 0.08480599263947908,
+      "cost_saving": 0.058262564392956184,
+      "session_pass": false,
+      "cost_pass": true
+    }
+  ]
+}

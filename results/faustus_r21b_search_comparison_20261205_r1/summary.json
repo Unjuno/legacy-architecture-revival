@@ -1,0 +1,22 @@
+{
+  "instances": 60,
+  "exact_output_pass": true,
+  "q_over_m_mean": 1.03055226441047,
+  "q_over_m_ci95": [
+    1.023796084404577,
+    1.0375743973284053
+  ],
+  "M_full_route_ns_p50_p95": [
+    93783420.0,
+    2270096056.0
+  ],
+  "Q_full_route_ns_p50_p95": [
+    89562292.0,
+    1972012623.5
+  ],
+  "M_throughput_per_second_from_p50": 10.662865568348861,
+  "Q_throughput_per_second_from_p50": 11.165413229933865,
+  "seed_clusters": 10,
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 20261205
+}

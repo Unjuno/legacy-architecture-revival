@@ -1,0 +1,57 @@
+{
+  "code_lock": {
+    "experiments/r85_gnn_adequacy/README.md": "c99e4c9fcecb5176603f677af5034bf6c9e3f201bd398ee4943c8e5b69368c2e",
+    "experiments/r85_gnn_adequacy/audit_data.py": "1968de13095d7816d029bded296f4f86763597f0bf1f31a1ef734944d1286ce7",
+    "experiments/r85_gnn_adequacy/common.py": "b8dc5322dc6f519ce558fd99935cc5bc8a80808c2d7b01b2a13b3508a0509c9f",
+    "experiments/r85_gnn_adequacy/environment.json": "8206864b2fd2cf79178efb34c469e57eb9b1bd57a21ea807866b1201a2e60ca1",
+    "experiments/r85_gnn_adequacy/evaluate_dev.py": "aacddc5a366c50ece49a7073b83e2ac109162b6142fbbc52bf11f1c635178938",
+    "experiments/r85_gnn_adequacy/generate_fit_dev.py": "48c1157ca38f7d399fa1eb969e44dca7a78948f9e9a84a00a666fea39d55cda8",
+    "experiments/r85_gnn_adequacy/generator_fixture.py": "93445ed007a8e769a9d91cf20610de8c21950cea81b903b53ea1e42c70d8bca8",
+    "experiments/r85_gnn_adequacy/mechanics_fixture.py": "791edf47e82465b5474414f1197a3a4b3b4133693e5eafd8d20e64cbe5fd94e2",
+    "experiments/r85_gnn_adequacy/model.py": "8bfb5864aed286e880e5e589edd2cbe14eded0b95b117159c26a863a2f247b56",
+    "experiments/r85_gnn_adequacy/train.py": "1e8fed8aeb357afe69432d20a42eac61f496f8f69820502139b7dc0a1445d26f",
+    "experiments/r85_gnn_adequacy/verify_dev.py": "0a6a49052ec7755e67e1c2a21098875dc8975610a67d25be19ad4c192ca15907",
+    "research/R85_GRAPH_EQUIVARIANT_ADEQUACY_PLAN.md": "57b894687b4cb09ebdace4d8ae8ade347c4543878939a75a660a8bf8fbe7a5ca"
+  },
+  "code_lock_path": "experiments/r85_gnn_adequacy/code_lock.json",
+  "code_lock_sha256": "1b4042e6ab581858c3f8242ade69eab19b94958d252bb16638ccd91b1181c823",
+  "confirmation_generation_supported": false,
+  "dev_cluster_seeds": [
+    185111,
+    185113,
+    185117,
+    185119,
+    185129
+  ],
+  "files": {
+    "dev.jsonl": {
+      "bytes": 8493667,
+      "sha256": "61fba2319c26fa0925e7c4bd470c0f68b1350527ebfc34483051614d6960339d"
+    },
+    "fit.jsonl": {
+      "bytes": 8494637,
+      "sha256": "aaac8fa19ef005ccab17837768f28bf2ebbcf3929b7630744eb04706a1da493c"
+    }
+  },
+  "fit_cluster_seeds": [
+    185011,
+    185013,
+    185017,
+    185019,
+    185029
+  ],
+  "generator_path": "experiments/r85_gnn_adequacy/generate_fit_dev.py",
+  "generator_sha256": "48c1157ca38f7d399fa1eb969e44dca7a78948f9e9a84a00a666fea39d55cda8",
+  "license": "CC0-1.0",
+  "networkx": "3.7",
+  "protocol_path": "research/R85_GRAPH_EQUIVARIANT_ADEQUACY_PLAN.md",
+  "protocol_sha256": "57b894687b4cb09ebdace4d8ae8ade347c4543878939a75a660a8bf8fbe7a5ca",
+  "python": "3.12.14",
+  "queries_per_theory": 32,
+  "r84_training_data_or_predictions_read": false,
+  "source_commit": "65d63c1a113aa12d49ea7389340ed858b041d589",
+  "status": "GENERATED_UNVERIFIED",
+  "study": "R85 graph-equivariant comparator adequacy fit/dev only",
+  "theories_per_cluster": 200,
+  "theories_per_split": 1000
+}

@@ -1,0 +1,20 @@
+{
+  "status": "PASS_FROZEN_CODE_LOCAL_REPLAY",
+  "committed_runner_commit": "6ae407c83dd85782a159518edcebb7d277342201",
+  "source_commit": "d3847c4009874017b39680d942755ebfcd0f6965",
+  "test_fetched": false,
+  "test_accessed": false,
+  "prediction_file_byte_identical": true,
+  "split_and_count_aggregates_match": true,
+  "fit_records_match": true,
+  "dev_metrics_match": true,
+  "paired_bootstrap_matches": true,
+  "all_ten_heads_converged": true,
+  "independent_metric_replay": "PASS_INDEPENDENT_DEVELOPMENT_REPLAY, 16/16",
+  "frozen_replay_comparator": "PASS_FROZEN_CODE_LOCAL_REPLAY, 7/7; after comparator normalization of renamed metadata key",
+  "initial_comparator_invocation": "FAIL_ONLY_DUE_TO_AGGREGATE_METADATA_KEY_RENAME; preserved and corrected; no model output mismatch",
+  "seconds_total": 181.6701042249988,
+  "peak_rss_kib": 758044,
+  "row_level_artifacts_committed": false,
+  "interpretation": "Local reproducibility only. The WHiC run does not test H1 because execution mechanisms differ across A/B/C."
+}

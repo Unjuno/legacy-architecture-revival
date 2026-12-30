@@ -1,0 +1,28 @@
+{
+  "registered_runner_commit": "7692b5615631c8256cbe2028eb4da1ae487e31b7",
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "AUDIT_ERROR",
+      "error": "TypeError: string indices must be integers, not 'str'",
+      "cause": "Verifier analysis helper received the worker summary mapping but treated each method's value as the raw row list.",
+      "effect_on_run": "None; test outputs and timings had already been generated and remained unchanged."
+    },
+    {
+      "attempt": 2,
+      "verifier_commit": "7692b5615631c8256cbe2028eb4da1ae487e31b7",
+      "result": "AUDIT_FAIL",
+      "errors": ["marker: parser-time mismatch", "bfs: parser-time mismatch", "rgcn: parser-time mismatch"],
+      "cause": "The verifier compared separately measured wall-clock parser durations for exact equality; these timings are expected to vary between processes.",
+      "other_checks": "Independent predictions and frozen decision analysis recomputed consistently.",
+      "effect_on_run": "None; test outputs, timing records, method selection and decision criteria remained unchanged."
+    },
+    {
+      "attempt": 3,
+      "verifier_commit": "e8a83dcd706651f92d449b66003813ac750b1387",
+      "result": "AUDIT_PASS",
+      "errors": [],
+      "checks": ["independent predictions for all methods", "frozen bootstrap analysis", "complete-path timing decomposition", "parser amortization arithmetic", "run archive checksums"]
+    }
+  ]
+}

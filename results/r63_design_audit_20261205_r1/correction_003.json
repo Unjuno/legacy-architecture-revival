@@ -1,0 +1,87 @@
+{
+  "correction": "The prior schema_fixture_002 report is INVALID for orientation and observed-fact coverage. It counted by loop state and included an incorrect per-cell count. This replacement tags every fact with its role and orientation before aggregation.",
+  "result": {
+    "bad_cells": [],
+    "cells": 48,
+    "data_generated": false,
+    "matched_true_unknown_cells": 48,
+    "observed_fact_counts_by_role": {
+      "assigned_to": {
+        "alternative_path1": 12,
+        "alternative_path2": 12,
+        "background": 48,
+        "path1": 12,
+        "path2": 12
+      },
+      "contains": {
+        "alternative_path1": 12,
+        "alternative_path2": 12,
+        "background": 48,
+        "path1": 12,
+        "path2": 12
+      },
+      "derived_from": {
+        "alternative_path1": 12,
+        "alternative_path2": 12,
+        "background": 48,
+        "path1": 12,
+        "path2": 12
+      },
+      "precedes": {
+        "alternative_path1": 12,
+        "alternative_path2": 12,
+        "background": 48,
+        "path1": 12,
+        "path2": 12
+      }
+    },
+    "observed_fact_orientation_counts": {
+      "assigned_to": {
+        "forward": 48,
+        "reverse": 48
+      },
+      "contains": {
+        "forward": 48,
+        "reverse": 48
+      },
+      "derived_from": {
+        "forward": 48,
+        "reverse": 48
+      },
+      "precedes": {
+        "forward": 48,
+        "reverse": 48
+      }
+    },
+    "schema_count": 24,
+    "status": "PASS_TAGGED_SCHEMA_FIXTURE",
+    "theoretical_schema_slots": {
+      "assigned_to": {
+        "body1": 6,
+        "body2": 6,
+        "head": 6,
+        "unused": 6
+      },
+      "contains": {
+        "body1": 6,
+        "body2": 6,
+        "head": 6,
+        "unused": 6
+      },
+      "derived_from": {
+        "body1": 6,
+        "body2": 6,
+        "head": 6,
+        "unused": 6
+      },
+      "precedes": {
+        "body1": 6,
+        "body2": 6,
+        "head": 6,
+        "unused": 6
+      }
+    }
+  },
+  "scope": "In-memory mechanics fixture only; no generated dataset and no semantic reviewer approval.",
+  "script_sha256": "556b02e1b70ac8db861101e20bc663e642a91bdbd7c7ede80955f40abab0b0f1"
+}

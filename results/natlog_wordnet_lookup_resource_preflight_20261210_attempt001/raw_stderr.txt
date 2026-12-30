@@ -1,0 +1,20 @@
+/tmp/legacy-wn30-venv/lib/python3.12/site-packages/nltk/corpus/reader/wordnet.py:1185: UserWarning: The multilingual functions are not available with this Wordnet version
+  warnings.warn(
+Traceback (most recent call last):
+  File "/workspace/legacy-architecture-revival/experiments/natlog_h1/run_wordnet_lookup_resource_preflight.py", line 117, in <module>
+    main()
+  File "/workspace/legacy-architecture-revival/experiments/natlog_h1/run_wordnet_lookup_resource_preflight.py", line 68, in main
+    wn = WordNetCorpusReader(str(DB), None)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/legacy-wn30-venv/lib/python3.12/site-packages/nltk/corpus/reader/wordnet.py", line 1201, in __init__
+    with self.open("lexnames") as fp:
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/legacy-wn30-venv/lib/python3.12/site-packages/nltk/corpus/reader/api.py", line 231, in open
+    stream = self._root.join(file).open(encoding)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/legacy-wn30-venv/lib/python3.12/site-packages/nltk/data.py", line 333, in join
+    return FileSystemPathPointer(_path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/legacy-wn30-venv/lib/python3.12/site-packages/nltk/data.py", line 311, in __init__
+    raise OSError("No such file or directory: %r" % _path)
+OSError: No such file or directory: '/tmp/legacy-wn30/dict/lexnames'

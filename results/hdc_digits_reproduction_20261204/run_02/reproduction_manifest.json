@@ -1,0 +1,17 @@
+{
+  "status": "REPRODUCED",
+  "run": "R0 HDC digits exact reproduction",
+  "source_data": "sklearn.datasets.load_digits bundled dataset; no network retrieval",
+  "historical_archive": "results/hdc_digits_pilot/",
+  "protocol": "research/R0_HDC_REPRODUCTION_PLAN_20261204.md",
+  "run_commit": "5a58954",
+  "runner": "experiments/hdc_digits/hdc_revival.py",
+  "runner_sha256": "24bc8159217db8d497b4de483f58275b0584d00c3dd22d9b244c503a3a8d1315",
+  "seed_set": [11, 22, 33],
+  "split": {"test_size": 0.25, "random_state": 2026, "train_examples": 1347, "test_examples": 450},
+  "runtime": {"python": "3.12.14", "torch": "2.10.0+cpu", "numpy": "2.3.5", "scikit_learn": "1.8.0", "scipy": "1.17.0", "threadpoolctl": "3.6.0"},
+  "hardware": {"cpu": "AMD EPYC 9V74 80-Core Processor", "exposed_cpu_count": 5, "threads_used": 1, "clock_pinned": false, "device": "CPU"},
+  "command": "PYTHONPATH=/tmp/lar-torch python results/hdc_digits_reproduction_20261204/run_02/launch.py",
+  "measurement": "Python subprocess monotonic wall time and Linux resource ru_maxrss; see measurement.json",
+  "limitations": ["Python minor version differs from archived run", "CPU clock not pinned", "timing comparisons are descriptive", "not a fresh split or confirmatory experiment"]
+}

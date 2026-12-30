@@ -1,0 +1,914 @@
+[
+  {
+    "disjoint": [],
+    "event": "event",
+    "facts": [
+      [
+        "event",
+        "I",
+        "Frame"
+      ],
+      [
+        "Frame",
+        "S",
+        "patient"
+      ],
+      [
+        "patient",
+        "C",
+        "Good"
+      ],
+      [
+        "patient",
+        "F",
+        "filler"
+      ],
+      [
+        "filler",
+        "I",
+        "Good"
+      ],
+      [
+        "Repair1",
+        "D",
+        "Good"
+      ],
+      [
+        "Good",
+        "V",
+        "Repair1"
+      ]
+    ],
+    "filler": "filler",
+    "name": "no_violation_with_view",
+    "parents": {
+      "Good": [],
+      "Repair1": [
+        "Good"
+      ]
+    }
+  },
+  {
+    "disjoint": [
+      [
+        "Bad",
+        "Good"
+      ]
+    ],
+    "event": "event",
+    "facts": [
+      [
+        "event",
+        "I",
+        "Frame"
+      ],
+      [
+        "Frame",
+        "S",
+        "patient"
+      ],
+      [
+        "patient",
+        "C",
+        "Good"
+      ],
+      [
+        "patient",
+        "F",
+        "filler"
+      ],
+      [
+        "filler",
+        "I",
+        "Bad"
+      ],
+      [
+        "Repair1",
+        "D",
+        "Good"
+      ],
+      [
+        "Bad",
+        "V",
+        "Repair1"
+      ]
+    ],
+    "filler": "filler",
+    "name": "one_repair",
+    "parents": {
+      "Bad": [],
+      "Good": [],
+      "Repair1": [
+        "Good"
+      ]
+    }
+  },
+  {
+    "disjoint": [
+      [
+        "Bad",
+        "Good"
+      ],
+      [
+        "Bad",
+        "OtherExpected"
+      ]
+    ],
+    "event": "event",
+    "facts": [
+      [
+        "event",
+        "I",
+        "Frame"
+      ],
+      [
+        "Frame",
+        "S",
+        "patient"
+      ],
+      [
+        "patient",
+        "C",
+        "Good"
+      ],
+      [
+        "patient",
+        "F",
+        "filler"
+      ],
+      [
+        "filler",
+        "I",
+        "Bad"
+      ],
+      [
+        "patient",
+        "C",
+        "OtherExpected"
+      ],
+      [
+        "OtherTarget",
+        "D",
+        "OtherExpected"
+      ],
+      [
+        "Bad",
+        "V",
+        "OtherTarget"
+      ]
+    ],
+    "filler": "filler",
+    "name": "no_repair_path_valid_alternate_c",
+    "parents": {
+      "Bad": [],
+      "Good": [],
+      "OtherExpected": [],
+      "OtherTarget": [
+        "OtherExpected"
+      ]
+    }
+  },
+  {
+    "disjoint": [
+      [
+        "Bad",
+        "Good"
+      ],
+      [
+        "Bad",
+        "OtherExpected"
+      ]
+    ],
+    "event": "event",
+    "facts": [
+      [
+        "event",
+        "I",
+        "Frame"
+      ],
+      [
+        "Frame",
+        "S",
+        "patient"
+      ],
+      [
+        "patient",
+        "C",
+        "Good"
+      ],
+      [
+        "patient",
+        "F",
+        "filler"
+      ],
+      [
+        "filler",
+        "I",
+        "Bad"
+      ],
+      [
+        "Both",
+        "D",
+        "Good"
+      ],
+      [
+        "Both",
+        "D",
+        "OtherExpected"
+      ],
+      [
+        "Bad",
+        "V",
+        "Both"
+      ],
+      [
+        "patient",
+        "C",
+        "OtherExpected"
+      ],
+      [
+        "OtherTarget",
+        "D",
+        "OtherExpected"
+      ],
+      [
+        "Bad",
+        "V",
+        "OtherTarget"
+      ]
+    ],
+    "filler": "filler",
+    "name": "repair_plus_nonrepair",
+    "parents": {
+      "Bad": [],
+      "Both": [
+        "Good",
+        "OtherExpected"
+      ],
+      "Good": [],
+      "OtherExpected": [],
+      "OtherTarget": [
+        "OtherExpected"
+      ]
+    }
+  },
+  {
+    "disjoint": [
+      [
+        "Bad",
+        "Good"
+      ]
+    ],
+    "event": "event",
+    "facts": [
+      [
+        "event",
+        "I",
+        "Frame"
+      ],
+      [
+        "Frame",
+        "S",
+        "patient"
+      ],
+      [
+        "patient",
+        "C",
+        "Good"
+      ],
+      [
+        "patient",
+        "F",
+        "filler"
+      ],
+      [
+        "filler",
+        "I",
+        "Bad"
+      ],
+      [
+        "Repair1",
+        "D",
+        "Good"
+      ],
+      [
+        "Bad",
+        "V",
+        "Repair1"
+      ],
+      [
+        "Repair2",
+        "D",
+        "Repair1"
+      ],
+      [
+        "Repair1",
+        "D",
+        "Good"
+      ],
+      [
+        "Bad",
+        "V",
+        "Repair2"
+      ]
+    ],
+    "filler": "filler",
+    "name": "specificity_chain",
+    "parents": {
+      "Bad": [],
+      "Good": [],
+      "Repair1": [
+        "Good"
+      ],
+      "Repair2": [
+        "Repair1"
+      ]
+    }
+  },
+  {
+    "disjoint": [
+      [
+        "Bad",
+        "Good"
+      ]
+    ],
+    "event": "event",
+    "facts": [
+      [
+        "event",
+        "I",
+        "Frame"
+      ],
+      [
+        "Frame",
+        "S",
+        "patient"
+      ],
+      [
+        "patient",
+        "C",
+        "Good"
+      ],
+      [
+        "patient",
+        "F",
+        "filler"
+      ],
+      [
+        "filler",
+        "I",
+        "Bad"
+      ],
+      [
+        "A",
+        "D",
+        "Good"
+      ],
+      [
+        "Bad",
+        "V",
+        "A"
+      ],
+      [
+        "B",
+        "D",
+        "Good"
+      ],
+      [
+        "Bad",
+        "V",
+        "B"
+      ]
+    ],
+    "filler": "filler",
+    "name": "incomparable_tie",
+    "parents": {
+      "A": [
+        "Good"
+      ],
+      "B": [
+        "Good"
+      ],
+      "Bad": [],
+      "Good": []
+    }
+  },
+  {
+    "disjoint": [
+      [
+        "Bad",
+        "Good"
+      ]
+    ],
+    "event": "event",
+    "facts": [
+      [
+        "event",
+        "I",
+        "Frame"
+      ],
+      [
+        "Frame",
+        "S",
+        "patient"
+      ],
+      [
+        "patient",
+        "C",
+        "Good"
+      ],
+      [
+        "patient",
+        "F",
+        "filler"
+      ],
+      [
+        "filler",
+        "I",
+        "Bad"
+      ],
+      [
+        "Bad",
+        "V",
+        "Good"
+      ]
+    ],
+    "filler": "filler",
+    "name": "d_star_depth_0",
+    "parents": {
+      "Bad": [],
+      "Good": []
+    }
+  },
+  {
+    "disjoint": [
+      [
+        "Bad",
+        "Good"
+      ]
+    ],
+    "event": "event",
+    "facts": [
+      [
+        "event",
+        "I",
+        "Frame"
+      ],
+      [
+        "Frame",
+        "S",
+        "patient"
+      ],
+      [
+        "patient",
+        "C",
+        "Good"
+      ],
+      [
+        "patient",
+        "F",
+        "filler"
+      ],
+      [
+        "filler",
+        "I",
+        "BadLeaf"
+      ],
+      [
+        "BadLeaf",
+        "D",
+        "Bad"
+      ],
+      [
+        "BadLeaf",
+        "V",
+        "Good"
+      ]
+    ],
+    "filler": "filler",
+    "name": "d_star_depth_1",
+    "parents": {
+      "Bad": [],
+      "BadLeaf": [
+        "Bad"
+      ],
+      "Good": []
+    }
+  },
+  {
+    "disjoint": [
+      [
+        "Bad",
+        "Good"
+      ]
+    ],
+    "event": "event",
+    "facts": [
+      [
+        "event",
+        "I",
+        "Frame"
+      ],
+      [
+        "Frame",
+        "S",
+        "patient"
+      ],
+      [
+        "patient",
+        "C",
+        "Good"
+      ],
+      [
+        "patient",
+        "F",
+        "filler"
+      ],
+      [
+        "filler",
+        "I",
+        "BadLeaf"
+      ],
+      [
+        "BadLeaf",
+        "D",
+        "BadDepth1"
+      ],
+      [
+        "BadDepth1",
+        "D",
+        "Bad"
+      ],
+      [
+        "BadLeaf",
+        "V",
+        "Good"
+      ]
+    ],
+    "filler": "filler",
+    "name": "d_star_depth_2",
+    "parents": {
+      "Bad": [],
+      "BadDepth1": [
+        "Bad"
+      ],
+      "BadLeaf": [
+        "BadDepth1"
+      ],
+      "Good": []
+    }
+  },
+  {
+    "disjoint": [
+      [
+        "Bad",
+        "Good"
+      ]
+    ],
+    "event": "event",
+    "facts": [
+      [
+        "event",
+        "I",
+        "Frame"
+      ],
+      [
+        "Frame",
+        "S",
+        "patient"
+      ],
+      [
+        "patient",
+        "C",
+        "Good"
+      ],
+      [
+        "patient",
+        "F",
+        "filler"
+      ],
+      [
+        "filler",
+        "I",
+        "BadLeaf"
+      ],
+      [
+        "BadLeaf",
+        "D",
+        "BadDepth2"
+      ],
+      [
+        "BadDepth2",
+        "D",
+        "BadDepth1"
+      ],
+      [
+        "BadDepth1",
+        "D",
+        "Bad"
+      ],
+      [
+        "Bad",
+        "D",
+        "BadLoop"
+      ],
+      [
+        "BadLoop",
+        "D",
+        "Bad"
+      ],
+      [
+        "Bad",
+        "F",
+        "DeadEnd"
+      ],
+      [
+        "BadLeaf",
+        "V",
+        "Good"
+      ]
+    ],
+    "filler": "filler",
+    "name": "d_star_depth_3_cycle_and_deadend",
+    "parents": {
+      "Bad": [],
+      "BadDepth1": [
+        "Bad"
+      ],
+      "BadDepth2": [
+        "BadDepth1"
+      ],
+      "BadLeaf": [
+        "BadDepth2"
+      ],
+      "Good": []
+    }
+  },
+  {
+    "disjoint": [
+      [
+        "Bad",
+        "Good"
+      ]
+    ],
+    "event": "event",
+    "facts": [
+      [
+        "event",
+        "I",
+        "Frame"
+      ],
+      [
+        "Frame",
+        "S",
+        "patient"
+      ],
+      [
+        "patient",
+        "C",
+        "Good"
+      ],
+      [
+        "patient",
+        "F",
+        "filler"
+      ],
+      [
+        "filler",
+        "I",
+        "Bad"
+      ],
+      [
+        "Repair1",
+        "D",
+        "Good"
+      ],
+      [
+        "Repair1",
+        "V",
+        "Bad"
+      ]
+    ],
+    "filler": "filler",
+    "name": "wrong_direction_v",
+    "parents": {
+      "Bad": [],
+      "Good": [],
+      "Repair1": [
+        "Good"
+      ]
+    }
+  },
+  {
+    "disjoint": [
+      [
+        "Bad",
+        "Good"
+      ]
+    ],
+    "event": "event",
+    "facts": [
+      [
+        "event",
+        "I",
+        "Frame"
+      ],
+      [
+        "Frame",
+        "S",
+        "patient"
+      ],
+      [
+        "patient",
+        "C",
+        "Good"
+      ],
+      [
+        "patient",
+        "F",
+        "filler"
+      ],
+      [
+        "filler",
+        "I",
+        "BadLeaf"
+      ],
+      [
+        "BadLeaf",
+        "D",
+        "BadDepth1"
+      ],
+      [
+        "BadDepth1",
+        "D",
+        "Bad"
+      ],
+      [
+        "BadLeaf",
+        "V",
+        "Good"
+      ]
+    ],
+    "filler": "filler",
+    "name": "inherited_disjoint_bad_leaf",
+    "parents": {
+      "Bad": [],
+      "BadDepth1": [
+        "Bad"
+      ],
+      "BadLeaf": [
+        "BadDepth1"
+      ],
+      "Good": []
+    }
+  },
+  {
+    "disjoint": [
+      [
+        "Bad",
+        "Good"
+      ]
+    ],
+    "event": "event",
+    "facts": [
+      [
+        "event",
+        "I",
+        "Frame"
+      ],
+      [
+        "Frame",
+        "S",
+        "patient"
+      ],
+      [
+        "patient",
+        "C",
+        "Good"
+      ],
+      [
+        "patient",
+        "F",
+        "filler"
+      ],
+      [
+        "filler",
+        "I",
+        "Bad"
+      ],
+      [
+        "Repair1",
+        "D",
+        "Good"
+      ],
+      [
+        "Bad",
+        "V",
+        "Repair1"
+      ]
+    ],
+    "filler": "filler",
+    "name": "gold_metadata_poisoned_no_runtime_leak",
+    "parents": {}
+  },
+  {
+    "disjoint": [
+      [
+        "Bad",
+        "Good"
+      ]
+    ],
+    "event": "event",
+    "facts": [
+      [
+        "event",
+        "I",
+        "Frame"
+      ],
+      [
+        "Frame",
+        "S",
+        "patient"
+      ],
+      [
+        "patient",
+        "C",
+        "Good"
+      ],
+      [
+        "filler",
+        "I",
+        "Bad"
+      ],
+      [
+        "Repair1",
+        "D",
+        "Good"
+      ],
+      [
+        "Bad",
+        "V",
+        "Repair1"
+      ]
+    ],
+    "filler": "filler",
+    "name": "missing_role_assignment_indeterminate",
+    "parents": {
+      "Bad": [],
+      "Good": [],
+      "Repair1": [
+        "Good"
+      ]
+    }
+  },
+  {
+    "disjoint": [
+      [
+        "Bad",
+        "Good"
+      ]
+    ],
+    "event": "event",
+    "facts": [
+      [
+        "event",
+        "I",
+        "Frame"
+      ],
+      [
+        "Frame",
+        "S",
+        "patient"
+      ],
+      [
+        "patient",
+        "C",
+        "Good"
+      ],
+      [
+        "patient",
+        "F",
+        "filler"
+      ],
+      [
+        "Repair1",
+        "D",
+        "Good"
+      ],
+      [
+        "Bad",
+        "V",
+        "Repair1"
+      ]
+    ],
+    "filler": "filler",
+    "name": "missing_actual_type_indeterminate",
+    "parents": {
+      "Bad": [],
+      "Good": [],
+      "Repair1": [
+        "Good"
+      ]
+    }
+  }
+]

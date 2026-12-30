@@ -1,0 +1,22 @@
+{
+  "access_boundary": "Only the eleven registered hand-authored sentences and the MIT spaCy parser model were used; no corpus, WordNet database, external model API, or paid resource accessed",
+  "cpu_affinity_count": 5,
+  "cpu_count": 5,
+  "measurement_scope": "one process loaded en_core_web_sm and ran 11 synthetic sentences through tokenization, parsing, exact surface target lookup, raw dependency retention, dobj-to-obj normalization, polarity adapter and JSON serialization; excludes alignment, lexical lookup, composition and answer decoding",
+  "model": {
+    "name": "en_core_web_sm",
+    "version": "3.8.0",
+    "license": "MIT",
+    "wheel_sha256": "1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85"
+  },
+  "python": "3.12.14",
+  "requirements_lock": "requirements.lock",
+  "spacy_version": "3.8.0",
+  "status": "PREDECLARED_EXPLORATORY_SYNTHETIC_PARSER_ADAPTER_COMPATIBILITY",
+  "time_file": "time.json",
+  "plan": "../../research/NATLOG_PARSER_SYNTHETIC_VALIDATION_PLAN_20261210.md",
+  "plan_amendments": [
+    "../../research/NATLOG_PARSER_SYNTHETIC_VALIDATION_AMENDMENT_001_20261210.md",
+    "../../research/NATLOG_PARSER_LABEL_NORMALIZATION_AMENDMENT_001_20261210.md"
+  ]
+}

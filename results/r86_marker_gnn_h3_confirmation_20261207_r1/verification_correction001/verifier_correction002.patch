@@ -1,0 +1,19 @@
+--- /workspace/legacy-architecture-revival/experiments/r86_marker_gnn_h3/verify_h3.py	2026-12-07 04:53:41.842400657 +0000
++++ /workspace/legacy-architecture-revival/experiments/r86_marker_gnn_h3/verify_h3_corrected002.py	2026-12-07 05:53:43.019221556 +0000
+@@ -117,7 +117,7 @@
+     if ans['prediction']!=expected:raise ValueError(f'independent prediction replay mismatch {route}/{seed}/{key}')
+     pred[key]=int(ans['prediction'])
+   if len(pred)!=256000:raise ValueError('Q256 prediction total mismatch')
+-  reference[(route,seed)]=pred;reference_files[(route,str(seed))]={'prediction_sha256':r['output_sha256'],'timings_sha256':r['timings_sha256']}
++  reference[(route,seed)]=pred;reference_files[f'{route}_seed{seed if seed is not None else "none"}']={'route':route,'seed':seed,'prediction_sha256':r['output_sha256'],'timings_sha256':r['timings_sha256']}
+  # Check all repeated and lower-Q outputs against the independently replayed Q256 outputs.
+  route_consistency=0
+  for r in timing['runs']:
+@@ -177,6 +177,7 @@
+  if marker_acc==1.0 and quality_pass and speed_pass and memory_pass and rss_crosscheck:decision='H3_PASS_NARROW_SYNTHETIC_TASK'
+  elif marker_acc<1.0 or speed_fail or any(quality_ci[str(s)][1]<-.01 for s in SEEDS) or (memory_measured and not memory_pass):decision='H3_FAIL'
+  else:decision='H3_UNCERTAIN'
++ strata={str(k):v for k,v in strata.items()}
+  report={'status':'PASS_R86_INDEPENDENT_REPLAY_AND_BOOTSTRAP','H3_decision':decision,'marker_accuracy':marker_acc,'GNN_accuracy_by_seed':seed_acc,'stratum_accuracy':strata,'marker_exact':marker_acc==1.0,'paired_marker_minus_gnn_95_ci':quality_ci,'quality_gate_pass':quality_pass,'speed_gnn_over_marker':speed,'speed_gate_pass_Q256':speed_pass,'peak_rss_vmhwm_kib_Q256':rss,'memory_measurements_crosschecked':rss_crosscheck,'memory_gate_pass':memory_pass,'marker_learned_parameters':0,'GNN_parameter_count':87169,'GNN_parameter_bytes':348676,'checkpoint_bytes':{str(s):checkpoints[s].stat().st_size for s in SEEDS},'operation_counts':{'marker_edge_initialization_visits':marker_edge_initialization_visits,'marker_bitset_closure_or_operations_including_edge_init':marker_closure_or_ops,'marker_fact_membership_checks':marker_fact_membership_checks,'GNN_dense_multiply_adds_per_query':1616448,'GNN_total_multiply_adds_per_seed_at_Q256':1616448*256000},'bootstrap':{'replicates':BOOT,'seed':BOOT_SEED,'unit':'theories resampled with replacement within each of five fixed 200-theory generator clusters'},'prediction_replay_rows':{'marker':256000,'gnn_per_seed':256000},'repeat_subset_consistency_rows':route_consistency,'reference_artifacts':reference_files,'inputs_sha256':sha(a.archive/'confirm_inputs.jsonl'),'gold_sha256':sha(a.archive/'confirm_gold.jsonl'),'benchmark_report_sha256':sha(a.benchmark/'benchmark_report.json'),'code_lock_sha256':sha(a.code_lock),'limitations':'One synthetic graph family and virtualized CPU. H1/H2 and historical cause NOT_TESTED. R85 dev stays closed.'}
+  a.report.write_text(json.dumps(report,indent=2,sort_keys=True)+'\n');print(json.dumps({k:v for k,v in report.items() if k not in ('stratum_accuracy','reference_artifacts','speed_gnn_over_marker')},indent=2))
+ if __name__=='__main__':main()

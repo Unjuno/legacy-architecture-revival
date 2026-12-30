@@ -1,0 +1,218 @@
+{
+  "corpus_git_blob_sha1": "cec20b3e72b39cc6de186126950a721550cc7ee3",
+  "corpus_text_record_count": 378,
+  "decision": "QUARANTINE_MATCHED_ROWS_AND_COMPONENTS_FROM_ALL_FUTURE_USE",
+  "exact_match_example_count": 18,
+  "examples": [
+    {
+      "category": "Missing AM-NEG for many sentences",
+      "issue_example_sha256": "9ccb041f3f9238320adda1828b3bb2e026ac39bc0abed852dcf1ba4df4806274",
+      "match_mode": "strict_normalized",
+      "matched_component_keys": [
+        8997681
+      ],
+      "matched_corpus_text_sha256": [
+        "9ccb041f3f9238320adda1828b3bb2e026ac39bc0abed852dcf1ba4df4806274"
+      ]
+    },
+    {
+      "category": "Annotate for \"punct\"",
+      "issue_example_sha256": "7406767f7275ff93eb87794dbaa1e94535890340e4dd6772d41bbe2c0ece1d5c",
+      "match_mode": "strict_normalized",
+      "matched_component_keys": [
+        9075725
+      ],
+      "matched_corpus_text_sha256": [
+        "7406767f7275ff93eb87794dbaa1e94535890340e4dd6772d41bbe2c0ece1d5c"
+      ]
+    },
+    {
+      "category": "Annotate for \"punct\"",
+      "issue_example_sha256": "857645800944f35fa052f9284b6b4c235d2e48ee4c79f8eaffafef2609107d87",
+      "match_mode": "strict_normalized",
+      "matched_component_keys": [
+        9014758
+      ],
+      "matched_corpus_text_sha256": [
+        "857645800944f35fa052f9284b6b4c235d2e48ee4c79f8eaffafef2609107d87"
+      ]
+    },
+    {
+      "category": "Annotate for \"punct\"",
+      "issue_example_sha256": "344c92c031c41260cd0c209b741de866b0204da3a50facc879adc492936acd0e",
+      "match_mode": "strict_normalized",
+      "matched_component_keys": [
+        6535182
+      ],
+      "matched_corpus_text_sha256": [
+        "344c92c031c41260cd0c209b741de866b0204da3a50facc879adc492936acd0e"
+      ]
+    },
+    {
+      "category": "Annotate for \"punct\"",
+      "issue_example_sha256": "7508ce1c5e293b6daa31a878f480213b537be648d9a8d9e4cbabb28ef9d3d32d",
+      "match_mode": "strict_normalized",
+      "matched_component_keys": [
+        5159877
+      ],
+      "matched_corpus_text_sha256": [
+        "7508ce1c5e293b6daa31a878f480213b537be648d9a8d9e4cbabb28ef9d3d32d"
+      ]
+    },
+    {
+      "category": "Annotate for \"punct\"",
+      "issue_example_sha256": "5760bf0df8b2598c756384d4b4353863e6ddf398b82f3b260b6a104c4b103a2f",
+      "match_mode": "strict_normalized",
+      "matched_component_keys": [
+        1549403
+      ],
+      "matched_corpus_text_sha256": [
+        "5760bf0df8b2598c756384d4b4353863e6ddf398b82f3b260b6a104c4b103a2f"
+      ]
+    },
+    {
+      "category": "Annotate for \"punct\"",
+      "issue_example_sha256": "91a82aef064e9307c0afecefb497a18489f2b7aca167075fe8aa8a8d1402dce6",
+      "match_mode": "strict_normalized",
+      "matched_component_keys": [
+        4332920
+      ],
+      "matched_corpus_text_sha256": [
+        "91a82aef064e9307c0afecefb497a18489f2b7aca167075fe8aa8a8d1402dce6"
+      ]
+    },
+    {
+      "category": "Wrong dependency",
+      "issue_example_sha256": "bf7609c85f4d056c48b1fa3bc5a70a7144296ddfec655c8b5d07f5cc157b49f3",
+      "match_mode": "strict_normalized",
+      "matched_component_keys": [
+        1574389
+      ],
+      "matched_corpus_text_sha256": [
+        "bf7609c85f4d056c48b1fa3bc5a70a7144296ddfec655c8b5d07f5cc157b49f3"
+      ]
+    },
+    {
+      "category": "Wrong dependency",
+      "issue_example_sha256": "9463676403c331bacf6c5bb5e5d5499de3c6f2bd99db4c43629fabe34b1b7792",
+      "match_mode": "strict_normalized",
+      "matched_component_keys": [
+        8956705
+      ],
+      "matched_corpus_text_sha256": [
+        "9463676403c331bacf6c5bb5e5d5499de3c6f2bd99db4c43629fabe34b1b7792"
+      ]
+    },
+    {
+      "category": "Wrong dependency",
+      "issue_example_sha256": "88f28f38ebced984c505bcc6931c36f0a6f764447e96776ad04b10ac6476c1b2",
+      "match_mode": "strict_normalized",
+      "matched_component_keys": [
+        1541980
+      ],
+      "matched_corpus_text_sha256": [
+        "88f28f38ebced984c505bcc6931c36f0a6f764447e96776ad04b10ac6476c1b2"
+      ]
+    },
+    {
+      "category": "Wrong dependency",
+      "issue_example_sha256": "f9714898a8bde8491ffe7569a2185a73af7b50d72ade6fe93fd15d23c644661b",
+      "match_mode": "strict_normalized",
+      "matched_component_keys": [
+        3681112
+      ],
+      "matched_corpus_text_sha256": [
+        "f9714898a8bde8491ffe7569a2185a73af7b50d72ade6fe93fd15d23c644661b"
+      ]
+    },
+    {
+      "category": "Wrong dependency",
+      "issue_example_sha256": "ddfcd7f095148496cd1f93c3342101be6349e71b533fb973e1a8cdd64d113931",
+      "match_mode": "strict_normalized",
+      "matched_component_keys": [
+        9064663
+      ],
+      "matched_corpus_text_sha256": [
+        "ddfcd7f095148496cd1f93c3342101be6349e71b533fb973e1a8cdd64d113931"
+      ]
+    },
+    {
+      "category": "Wrong dependency",
+      "issue_example_sha256": "73fd3e4bcc82e8cea2b15e85cf8d58ab2b6650befcac474fe3105b22d7feb03a",
+      "match_mode": "strict_normalized",
+      "matched_component_keys": [
+        9000571
+      ],
+      "matched_corpus_text_sha256": [
+        "73fd3e4bcc82e8cea2b15e85cf8d58ab2b6650befcac474fe3105b22d7feb03a"
+      ]
+    },
+    {
+      "category": "Text in SRL, for example:",
+      "issue_example_sha256": "3c1688c883078a08819cddf07e4f362f979769195c829d1201665a9230fa938d",
+      "match_mode": "strict_normalized",
+      "matched_component_keys": [
+        9067380
+      ],
+      "matched_corpus_text_sha256": [
+        "3c1688c883078a08819cddf07e4f362f979769195c829d1201665a9230fa938d"
+      ]
+    },
+    {
+      "category": "Missing column, for example:",
+      "issue_example_sha256": "0c0b66cc11641f8f9d4a2a6ead5933d587b142740bb4b4fce46ba1aa4e3903d9",
+      "match_mode": "strict_normalized",
+      "matched_component_keys": [
+        5161449
+      ],
+      "matched_corpus_text_sha256": [
+        "0c0b66cc11641f8f9d4a2a6ead5933d587b142740bb4b4fce46ba1aa4e3903d9"
+      ]
+    },
+    {
+      "category": "Incorrect translation, for example:",
+      "issue_example_sha256": "052616a3294482b3a202f98580836508d4084be820bb01c889bbcce09f54c8bd",
+      "match_mode": "strict_normalized",
+      "matched_component_keys": [
+        6535180
+      ],
+      "matched_corpus_text_sha256": [
+        "052616a3294482b3a202f98580836508d4084be820bb01c889bbcce09f54c8bd"
+      ]
+    },
+    {
+      "category": "Spelling errors",
+      "issue_example_sha256": "07af964d5ca7a6a7d9c353752fbe4aefe4c0514d041105cd0b66d7b7b65f4a2a",
+      "match_mode": "strict_normalized",
+      "matched_component_keys": [],
+      "matched_corpus_text_sha256": [
+        "07af964d5ca7a6a7d9c353752fbe4aefe4c0514d041105cd0b66d7b7b65f4a2a"
+      ]
+    },
+    {
+      "category": "Missing roles in the sentence, for example:",
+      "issue_example_sha256": "6185a6c5bdf43572f8928161fa4441cb967779b53b19c855c27db55800dd076b",
+      "match_mode": "strict_normalized",
+      "matched_component_keys": [
+        8953642
+      ],
+      "matched_corpus_text_sha256": [
+        "6185a6c5bdf43572f8928161fa4441cb967779b53b19c855c27db55800dd076b"
+      ]
+    }
+  ],
+  "issue_comment_count": 0,
+  "issue_created_at": "2022-05-28T19:14:06Z",
+  "issue_number": 2,
+  "issue_state": "open",
+  "issue_updated_at": "2022-05-28T19:14:06Z",
+  "observed_at_utc": "2026-12-07T08:57:51.960867+00:00",
+  "parsed_issue_example_count": 18,
+  "protocol": "R89 post-access containment; exact/punctuation match only; raw issue/corpus text and labels excluded",
+  "punctuation_match_example_count": 0,
+  "raw_text_written": false,
+  "unmatched_example_count": 0,
+  "unparsed_nonempty_code_block_count": 0,
+  "verified_subset_match_count": 17,
+  "verified_subset_quarantine_component_count": 17
+}

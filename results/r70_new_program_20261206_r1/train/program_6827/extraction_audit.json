@@ -1,0 +1,10 @@
+{
+  "config_sha256": "0117ca9dc7916e50690fceac7f86d756978453458a70f094193b48766e84d0a1",
+  "errors": [],
+  "extraction_sha256": "4ac8f17b1447ba044a7350328604b078f2593b93058d34db389b5306bd0fda9e",
+  "oracle_sha256": "a23343018465cdc08f82e6a9c0193944c5cc6e6368eb183fd9947423a80d6280",
+  "program_seed": 6827,
+  "status": "PASS",
+  "study_id": "R70",
+  "teacher_training_sha256": "ba33296c7b84153536f6cabe97ec05d77ec62ac1f5b738660aa4eaff28a44321"
+}

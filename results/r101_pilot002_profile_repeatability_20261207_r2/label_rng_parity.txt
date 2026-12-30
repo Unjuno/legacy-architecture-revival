@@ -1,0 +1,2 @@
+PASS: label RNG replay matched 9 sequential in-memory graph fixtures
+Command: PYTHONPATH=. python scripts/test_r101_teacher_pilot002_label_rng.py

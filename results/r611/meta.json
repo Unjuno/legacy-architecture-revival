@@ -1,0 +1,20 @@
+{
+  "revision": "ad13cdf02c44d727ac7bc8d4007c7cf81f370aa2",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "archive": "658b1ba191f5f98c2e9bae3e25c186013158f30ef779f191d2a44e5d25046dc8",
+  "cpu": [
+    0
+  ],
+  "hardware": "model name\t: INTEL(R) XEON(R) PLATINUM 8573C\ncpu MHz\t\t: 2300.000",
+  "extract_parse_ns": [
+    622294320,
+    756861044
+  ],
+  "parent_kib": [
+    163376,
+    162332,
+    163204
+  ]
+}

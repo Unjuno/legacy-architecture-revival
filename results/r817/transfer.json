@@ -1,0 +1,22 @@
+{
+  "r818": {
+    "changed": {
+      "workloads": 576,
+      "mean_saved_us": 31.493114583333334
+    },
+    "unchanged": {
+      "workloads": 448,
+      "mean_saved_us": -1.5179151785714287
+    }
+  },
+  "r819": {
+    "changed": {
+      "workloads": 1152,
+      "mean_saved_us": 13.996950520833334
+    },
+    "unchanged": {
+      "workloads": 896,
+      "mean_saved_us": 0.7158872767857143
+    }
+  }
+}

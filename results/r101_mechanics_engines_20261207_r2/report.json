@@ -1,0 +1,387 @@
+{
+  "bfs_sha256": "dba7873807dc9f12706793b441ab50c832caa8f424e7a4cc9190f66c3b9d8027",
+  "errors": [],
+  "fixture_summary": {
+    "all_ground_queries": 685,
+    "explicit_queries": 17,
+    "fixture_errors": [],
+    "fixtures": 5
+  },
+  "fixtures": [
+    {
+      "C_counters": {
+        "candidate_facts": 8,
+        "duplicate_input_rows": 0,
+        "duplicates_suppressed": 4,
+        "max_worklist_size": 5,
+        "new_facts": 4,
+        "rule_pair_joins_examined": 8,
+        "unique_input_facts": 5
+      },
+      "C_fact_count": 9,
+      "O_counters": {
+        "candidate_facts": 14,
+        "duplicates_suppressed": 10,
+        "rounds_including_final_empty_round": 5,
+        "rule_pair_joins_examined": 14
+      },
+      "O_fact_count": 9,
+      "all_ground_G_errors": [],
+      "all_ground_query_count": 216,
+      "errors": [],
+      "expected_fact_count": 9,
+      "explicit_queries": [
+        {
+          "C": true,
+          "G": true,
+          "G_states_expanded": 30,
+          "O": true,
+          "expected": true,
+          "goal": [
+            "R5",
+            "0",
+            "5"
+          ]
+        },
+        {
+          "C": true,
+          "G": true,
+          "G_states_expanded": 23,
+          "O": true,
+          "expected": true,
+          "goal": [
+            "R4",
+            "0",
+            "4"
+          ]
+        },
+        {
+          "C": false,
+          "G": false,
+          "G_states_expanded": 21,
+          "O": false,
+          "expected": false,
+          "goal": [
+            "R5",
+            "0",
+            "4"
+          ]
+        },
+        {
+          "C": false,
+          "G": false,
+          "G_states_expanded": 28,
+          "O": false,
+          "expected": false,
+          "goal": [
+            "R5",
+            "1",
+            "5"
+          ]
+        }
+      ],
+      "fixture_id": "L",
+      "literal_fact_count": 9,
+      "literal_rounds_including_empty": 5,
+      "status": "PASS"
+    },
+    {
+      "C_counters": {
+        "candidate_facts": 8,
+        "duplicate_input_rows": 2,
+        "duplicates_suppressed": 4,
+        "max_worklist_size": 5,
+        "new_facts": 4,
+        "rule_pair_joins_examined": 8,
+        "unique_input_facts": 5
+      },
+      "C_fact_count": 9,
+      "O_counters": {
+        "candidate_facts": 14,
+        "duplicates_suppressed": 10,
+        "rounds_including_final_empty_round": 5,
+        "rule_pair_joins_examined": 14
+      },
+      "O_fact_count": 9,
+      "all_ground_G_errors": [],
+      "all_ground_query_count": 216,
+      "errors": [],
+      "expected_fact_count": 9,
+      "explicit_queries": [
+        {
+          "C": true,
+          "G": true,
+          "G_states_expanded": 30,
+          "O": true,
+          "expected": true,
+          "goal": [
+            "R5",
+            "0",
+            "5"
+          ]
+        },
+        {
+          "C": false,
+          "G": false,
+          "G_states_expanded": 21,
+          "O": false,
+          "expected": false,
+          "goal": [
+            "R5",
+            "0",
+            "4"
+          ]
+        }
+      ],
+      "fixture_id": "L_duplicate",
+      "literal_fact_count": 9,
+      "literal_rounds_including_empty": 5,
+      "status": "PASS"
+    },
+    {
+      "C_counters": {
+        "candidate_facts": 4,
+        "duplicate_input_rows": 0,
+        "duplicates_suppressed": 2,
+        "max_worklist_size": 3,
+        "new_facts": 2,
+        "rule_pair_joins_examined": 4,
+        "unique_input_facts": 2
+      },
+      "C_fact_count": 4,
+      "O_counters": {
+        "candidate_facts": 5,
+        "duplicates_suppressed": 3,
+        "rounds_including_final_empty_round": 3,
+        "rule_pair_joins_examined": 5
+      },
+      "O_fact_count": 4,
+      "all_ground_G_errors": [],
+      "all_ground_query_count": 24,
+      "errors": [],
+      "expected_fact_count": 4,
+      "explicit_queries": [
+        {
+          "C": true,
+          "G": true,
+          "G_states_expanded": 5,
+          "O": true,
+          "expected": true,
+          "goal": [
+            "R2",
+            "a",
+            "a"
+          ]
+        },
+        {
+          "C": true,
+          "G": true,
+          "G_states_expanded": 8,
+          "O": true,
+          "expected": true,
+          "goal": [
+            "R3",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "C": false,
+          "G": false,
+          "G_states_expanded": 6,
+          "O": false,
+          "expected": false,
+          "goal": [
+            "R4",
+            "a",
+            "b"
+          ]
+        }
+      ],
+      "fixture_id": "L_cycle",
+      "literal_fact_count": 4,
+      "literal_rounds_including_empty": 3,
+      "status": "PASS"
+    },
+    {
+      "C_counters": {
+        "candidate_facts": 8,
+        "duplicate_input_rows": 0,
+        "duplicates_suppressed": 6,
+        "max_worklist_size": 6,
+        "new_facts": 2,
+        "rule_pair_joins_examined": 8,
+        "unique_input_facts": 6
+      },
+      "C_fact_count": 8,
+      "O_counters": {
+        "candidate_facts": 10,
+        "duplicates_suppressed": 3,
+        "rounds_including_final_empty_round": 3,
+        "rule_pair_joins_examined": 10
+      },
+      "O_fact_count": 8,
+      "all_ground_G_errors": [],
+      "all_ground_query_count": 175,
+      "errors": [],
+      "expected_fact_count": 8,
+      "explicit_queries": [
+        {
+          "C": true,
+          "G": true,
+          "G_states_expanded": 16,
+          "O": true,
+          "expected": true,
+          "goal": [
+            "X",
+            "s",
+            "m"
+          ]
+        },
+        {
+          "C": true,
+          "G": true,
+          "G_states_expanded": 27,
+          "O": true,
+          "expected": true,
+          "goal": [
+            "Y",
+            "s",
+            "t"
+          ]
+        },
+        {
+          "C": false,
+          "G": false,
+          "G_states_expanded": 11,
+          "O": false,
+          "expected": false,
+          "goal": [
+            "Y",
+            "s",
+            "m"
+          ]
+        },
+        {
+          "C": false,
+          "G": false,
+          "G_states_expanded": 15,
+          "O": false,
+          "expected": false,
+          "goal": [
+            "X",
+            "s",
+            "t"
+          ]
+        }
+      ],
+      "fixture_id": "B_branching",
+      "literal_fact_count": 8,
+      "literal_rounds_including_empty": 3,
+      "status": "PASS"
+    },
+    {
+      "C_counters": {
+        "candidate_facts": 0,
+        "duplicate_input_rows": 0,
+        "duplicates_suppressed": 0,
+        "max_worklist_size": 2,
+        "new_facts": 0,
+        "rule_pair_joins_examined": 0,
+        "unique_input_facts": 2
+      },
+      "C_fact_count": 2,
+      "O_counters": {
+        "candidate_facts": 0,
+        "duplicates_suppressed": 0,
+        "rounds_including_final_empty_round": 1,
+        "rule_pair_joins_examined": 0
+      },
+      "O_fact_count": 2,
+      "all_ground_G_errors": [],
+      "all_ground_query_count": 54,
+      "errors": [],
+      "expected_fact_count": 2,
+      "explicit_queries": [
+        {
+          "C": false,
+          "G": false,
+          "G_states_expanded": 4,
+          "O": false,
+          "expected": false,
+          "goal": [
+            "R2",
+            "p",
+            "r"
+          ]
+        },
+        {
+          "C": false,
+          "G": false,
+          "G_states_expanded": 8,
+          "O": false,
+          "expected": false,
+          "goal": [
+            "R3",
+            "p",
+            "r"
+          ]
+        },
+        {
+          "C": false,
+          "G": false,
+          "G_states_expanded": 8,
+          "O": false,
+          "expected": false,
+          "goal": [
+            "R4",
+            "p",
+            "r"
+          ]
+        },
+        {
+          "C": false,
+          "G": false,
+          "G_states_expanded": 8,
+          "O": false,
+          "expected": false,
+          "goal": [
+            "R5",
+            "p",
+            "r"
+          ]
+        }
+      ],
+      "fixture_id": "N_no_rule",
+      "literal_fact_count": 2,
+      "literal_rounds_including_empty": 1,
+      "status": "PASS"
+    }
+  ],
+  "literal_reference_sha256": "c84e7be0fceeaf9f0f91f0363494539e0a65aadc61e2b01dd9fed7e97c3f5acd",
+  "oracle_sha256": "9ef81775edb1689d67d800df76a7b266c20ed1db33fd17d8e7e0187242391196",
+  "preregistration_sha256": "36cedeaec187576ef20b92183775c0a76f0bedfe397fc61d0a06e10b23c4f16b",
+  "routes": {
+    "C": "incremental forward worklist with relation/endpoint indexes",
+    "G": "goal-directed BFS over canonical pending ground-goal sets",
+    "O": "bottom-up all-pairs-per-round relational joins",
+    "reference": "separate literal all-entity-triples round enumerator from audit_r101_mechanics_contract.py"
+  },
+  "scope": "data-free mechanics only; no benchmark data, model, or performance comparison",
+  "script_sha256": "cca64c6eb48ce6badacc516c9ee736fad7673ecd2536f40f55a0df184793b383",
+  "status": "PASS_MECHANICS_FIXTURES_AND_TINY_DOMAIN",
+  "study_id": "R101_MECHANICS_CGO_VERIFICATION_V2",
+  "tiny_domain": {
+    "acyclic_rule_tables_enumerated": 88,
+    "all_ground_queries_checked": 4325376,
+    "entity_count": 2,
+    "errors": [],
+    "input_fact_subsets_per_rule_table": 4096,
+    "monotonicity_pairs_checked": 2162688,
+    "relation_count": 3,
+    "rule_table_candidate_count_before_acyclic_filter": 262144,
+    "rule_table_input_graph_cases": 360448,
+    "status": "PASS"
+  },
+  "worklist_sha256": "cdfa81e60eeb2552a3e955b4927c2addd442644d0418522086859a34c49229b1"
+}

@@ -1,0 +1,90 @@
+{
+  "status": "SHAPE_ONLY_TRAINING_STEP_PREFLIGHT_NOT_R107_TRAINING",
+  "created_graph_records": 0,
+  "created_labels": 0,
+  "created_checkpoints": 0,
+  "semantic_training_examples": 0,
+  "measurement": {
+    "device": "CPU",
+    "torch_version": "2.6.0+cpu",
+    "threads": 1,
+    "timer": "perf_counter_ns",
+    "optimizer": "AdamW(lr=3e-4, weight_decay=1e-4)",
+    "loss": "binary_cross_entropy_with_logits with alternating 0/1 target pattern",
+    "memory_maxrss_kib": 322416
+  },
+  "host": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "visible_cpus": 5
+  },
+  "shape_constants": {
+    "nodes": 80,
+    "relations": 12,
+    "width": 64,
+    "layers": 8,
+    "features": 4,
+    "batch_graphs": 4,
+    "queries_per_graph": 1056,
+    "densities": {
+      "sparse": 160,
+      "dense": 640
+    }
+  },
+  "cells": [
+    {
+      "density_shape": "sparse",
+      "primitive_fact_count_shape_only": 160,
+      "batch_graphs": 4,
+      "query_rows_per_graph": 1056,
+      "warmups": 2,
+      "repeats": 7,
+      "median_batch_step_ms": 38.205193,
+      "median_ms_per_graph": 9.55129825,
+      "samples_ns": [
+        38205193,
+        43452589,
+        38765791,
+        40129136,
+        36757371,
+        35642443,
+        37083274
+      ]
+    },
+    {
+      "density_shape": "dense",
+      "primitive_fact_count_shape_only": 640,
+      "batch_graphs": 4,
+      "query_rows_per_graph": 1056,
+      "warmups": 2,
+      "repeats": 7,
+      "median_batch_step_ms": 46.875312,
+      "median_ms_per_graph": 11.718828,
+      "samples_ns": [
+        45253135,
+        46446122,
+        45509654,
+        48311507,
+        48024863,
+        46875312,
+        47843829
+      ]
+    }
+  ],
+  "shape_edge_invariants": {
+    "self_loops": 0,
+    "duplicate_batch_relation_arcs": 0,
+    "primitive_facts_per_graph": [
+      160,
+      640
+    ],
+    "forward_inverse_occurrences_per_fact": 2
+  },
+  "limitations": [
+    "Indices represent unique non-self directed labeled facts with explicit forward/inverse channels, but have regular, unrealistic degree patterns and are not R107 graph records.",
+    "The alternating target is not a task label and no model quality is assessed.",
+    "This measures one forward/backward/optimizer step at batch four; it does not include data loading, validation, checkpoint selection, Python training loop overhead, or a full 50-epoch run.",
+    "Multiplying this step time by the registered graph/epoch count is only a rough projection because batches, sampled fit-row counts, and parameter states vary."
+  ]
+}

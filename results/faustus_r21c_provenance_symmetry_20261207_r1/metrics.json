@@ -1,0 +1,4922 @@
+[
+  {
+    "seed": 2101,
+    "nodes": 200,
+    "degree": 2,
+    "path": "inputs/s2101_n200_d2.json",
+    "input_sha256": "f10ced3a5ef59096a546cc364c5c294f2f7f0bff6749feee4d060aac6f2f41d5",
+    "accepted_M0": 269,
+    "accepted_hash_M0": "544bf3f3f56d0ea36aac8721a2cba6367ea26d61fdab396ca84baa7b80581892",
+    "descriptor_M0": 156,
+    "descriptor_hash_M0": "1d27fdee6792b6f935411cd1b0b0e64f21f2223250e837e4930133585fb0e618",
+    "M0_stats": {
+      "state_expansions": 436,
+      "edge_transition_attempts": 1197
+    },
+    "M0_components_ns": [
+      201164,
+      340404,
+      1332853
+    ],
+    "M0_reps_ns": [
+      1815802,
+      1811456,
+      1779988,
+      1744234,
+      2074632,
+      1757553,
+      1945257,
+      1889894,
+      1840138,
+      2494026
+    ],
+    "accepted_Mpath": 269,
+    "accepted_hash_Mpath": "544bf3f3f56d0ea36aac8721a2cba6367ea26d61fdab396ca84baa7b80581892",
+    "descriptor_Mpath": 156,
+    "descriptor_hash_Mpath": "1d27fdee6792b6f935411cd1b0b0e64f21f2223250e837e4930133585fb0e618",
+    "Mpath_stats": {
+      "state_expansions": 436,
+      "edge_transition_attempts": 1197
+    },
+    "Mpath_components_ns": [
+      121864,
+      324250,
+      1369508
+    ],
+    "Mpath_reps_ns": [
+      1837855,
+      1790584,
+      1754059,
+      1716332,
+      1716101,
+      1827560,
+      1943575,
+      1789301,
+      1721440,
+      1704634
+    ],
+    "accepted_Q0": 269,
+    "accepted_hash_Q0": "544bf3f3f56d0ea36aac8721a2cba6367ea26d61fdab396ca84baa7b80581892",
+    "descriptor_Q0": 156,
+    "descriptor_hash_Q0": "1d27fdee6792b6f935411cd1b0b0e64f21f2223250e837e4930133585fb0e618",
+    "Q0_stats": {
+      "state_expansions": 1624,
+      "edge_transition_attempts": 3818
+    },
+    "Q0_components_ns": [
+      100742,
+      859187,
+      1134302
+    ],
+    "Q0_reps_ns": [
+      3638984,
+      2272120,
+      2247163,
+      2232210,
+      2326883,
+      2261104,
+      2466023,
+      2354845,
+      2139020,
+      2276938
+    ]
+  },
+  {
+    "seed": 2101,
+    "nodes": 200,
+    "degree": 8,
+    "path": "inputs/s2101_n200_d8.json",
+    "input_sha256": "337f2d080cad982986a183b6327aa33bc5123550183a2054d0ce1e63a6b7cb9e",
+    "accepted_M0": 12321,
+    "accepted_hash_M0": "194962b6b4f36adf64144a835b5b31d706e46c713ba315b113d8f99f1cf12321",
+    "descriptor_M0": 672,
+    "descriptor_hash_M0": "b4fe41896edbbfb4faef2e1e5034f3854d9c12565e4c6cae50a9b2fbb2dc7506",
+    "M0_stats": {
+      "state_expansions": 16852,
+      "edge_transition_attempts": 147715
+    },
+    "M0_components_ns": [
+      341165,
+      33768636,
+      35278115
+    ],
+    "M0_reps_ns": [
+      57501149,
+      98103875,
+      59692789,
+      60138383,
+      62000403,
+      57109398,
+      57911660,
+      56934214,
+      63503142,
+      63830086
+    ],
+    "accepted_Mpath": 12321,
+    "accepted_hash_Mpath": "194962b6b4f36adf64144a835b5b31d706e46c713ba315b113d8f99f1cf12321",
+    "descriptor_Mpath": 672,
+    "descriptor_hash_Mpath": "b4fe41896edbbfb4faef2e1e5034f3854d9c12565e4c6cae50a9b2fbb2dc7506",
+    "Mpath_stats": {
+      "state_expansions": 16852,
+      "edge_transition_attempts": 147715
+    },
+    "Mpath_components_ns": [
+      317800,
+      37310414,
+      31767245
+    ],
+    "Mpath_reps_ns": [
+      61605456,
+      73656924,
+      63957699,
+      64818589,
+      72815473,
+      67990157,
+      66230771,
+      60246025,
+      57885050,
+      60021415
+    ],
+    "accepted_Q0": 12321,
+    "accepted_hash_Q0": "194962b6b4f36adf64144a835b5b31d706e46c713ba315b113d8f99f1cf12321",
+    "descriptor_Q0": 672,
+    "descriptor_hash_Q0": "b4fe41896edbbfb4faef2e1e5034f3854d9c12565e4c6cae50a9b2fbb2dc7506",
+    "Q0_stats": {
+      "state_expansions": 42379,
+      "edge_transition_attempts": 263527
+    },
+    "Q0_components_ns": [
+      416990,
+      31646813,
+      33295242
+    ],
+    "Q0_reps_ns": [
+      74485233,
+      63440597,
+      65947754,
+      79905698,
+      74218501,
+      64834312,
+      74328297,
+      63950517,
+      63875765,
+      63038000
+    ]
+  },
+  {
+    "seed": 2101,
+    "nodes": 200,
+    "degree": 32,
+    "path": "inputs/s2101_n200_d32.json",
+    "input_sha256": "eefc715835294c694dcd0b632a67aab5ff3f6eeec6b24301122f583a2fdda2b4",
+    "accepted_M0": 39269,
+    "accepted_hash_M0": "670a921e0790385f24cbdcd18baaf2aee88bf8329a22de5dc0deffb267a1d582",
+    "descriptor_M0": 1189,
+    "descriptor_hash_M0": "64c24732e1d5ffae7bce6ad3916b4ae096e6da831b5db9aa1d696b301bf21f40",
+    "M0_stats": {
+      "state_expansions": 48036,
+      "edge_transition_attempts": 1571673
+    },
+    "M0_components_ns": [
+      1603741,
+      251270749,
+      102847378
+    ],
+    "M0_reps_ns": [
+      344317419,
+      354180802,
+      362132728,
+      354734527,
+      343809552,
+      354451826,
+      349339086,
+      360497844,
+      340509414,
+      352758569
+    ],
+    "accepted_Mpath": 39269,
+    "accepted_hash_Mpath": "670a921e0790385f24cbdcd18baaf2aee88bf8329a22de5dc0deffb267a1d582",
+    "descriptor_Mpath": 1189,
+    "descriptor_hash_Mpath": "64c24732e1d5ffae7bce6ad3916b4ae096e6da831b5db9aa1d696b301bf21f40",
+    "Mpath_stats": {
+      "state_expansions": 48036,
+      "edge_transition_attempts": 1571673
+    },
+    "Mpath_components_ns": [
+      2097187,
+      297872733,
+      102990684
+    ],
+    "Mpath_reps_ns": [
+      414134696,
+      412411568,
+      404940644,
+      392006064,
+      384488498,
+      404866457,
+      429475509,
+      394972608,
+      443783317,
+      395523200
+    ],
+    "accepted_Q0": 39269,
+    "accepted_hash_Q0": "670a921e0790385f24cbdcd18baaf2aee88bf8329a22de5dc0deffb267a1d582",
+    "descriptor_Q0": 1189,
+    "descriptor_hash_Q0": "64c24732e1d5ffae7bce6ad3916b4ae096e6da831b5db9aa1d696b301bf21f40",
+    "Q0_stats": {
+      "state_expansions": 135243,
+      "edge_transition_attempts": 3140147
+    },
+    "Q0_components_ns": [
+      1983625,
+      262192810,
+      98171789
+    ],
+    "Q0_reps_ns": [
+      392833743,
+      391726992,
+      385391046,
+      387999294,
+      382244767,
+      391096525,
+      569743104,
+      379472676,
+      481942894,
+      404936183
+    ]
+  },
+  {
+    "seed": 2101,
+    "nodes": 800,
+    "degree": 2,
+    "path": "inputs/s2101_n800_d2.json",
+    "input_sha256": "9a9d63b38f19913341a63cd73765cf0709efe5cbec28be2e32afcb2ad768ad53",
+    "accepted_M0": 278,
+    "accepted_hash_M0": "b73c52ef927145adde1453ca963abe32cea399ec7c049fc4387477b451bc1a3e",
+    "descriptor_M0": 143,
+    "descriptor_hash_M0": "f84f9936950400e8d8ef343841e2acedfd1e74b9f52a834f481a86c32357b0bf",
+    "M0_stats": {
+      "state_expansions": 428,
+      "edge_transition_attempts": 1075
+    },
+    "M0_components_ns": [
+      561919,
+      412773,
+      1339272
+    ],
+    "M0_reps_ns": [
+      2677533,
+      2677864,
+      2687538,
+      8453523,
+      5113431,
+      2831796,
+      3039840,
+      2781180,
+      2751885,
+      2693176
+    ],
+    "accepted_Mpath": 278,
+    "accepted_hash_Mpath": "b73c52ef927145adde1453ca963abe32cea399ec7c049fc4387477b451bc1a3e",
+    "descriptor_Mpath": 143,
+    "descriptor_hash_Mpath": "f84f9936950400e8d8ef343841e2acedfd1e74b9f52a834f481a86c32357b0bf",
+    "Mpath_stats": {
+      "state_expansions": 428,
+      "edge_transition_attempts": 1075
+    },
+    "Mpath_components_ns": [
+      604633,
+      505784,
+      1262146
+    ],
+    "Mpath_reps_ns": [
+      2985658,
+      2572504,
+      2605204,
+      2729160,
+      2869734,
+      3098288,
+      2667618,
+      2654379,
+      2666256,
+      2668439
+    ],
+    "accepted_Q0": 278,
+    "accepted_hash_Q0": "b73c52ef927145adde1453ca963abe32cea399ec7c049fc4387477b451bc1a3e",
+    "descriptor_Q0": 143,
+    "descriptor_hash_Q0": "f84f9936950400e8d8ef343841e2acedfd1e74b9f52a834f481a86c32357b0bf",
+    "Q0_stats": {
+      "state_expansions": 1733,
+      "edge_transition_attempts": 3766
+    },
+    "Q0_components_ns": [
+      458552,
+      909744,
+      1464090
+    ],
+    "Q0_reps_ns": [
+      3114332,
+      3048403,
+      3627667,
+      3008563,
+      3952097,
+      3177157,
+      3564712,
+      3196266,
+      3271730,
+      3219641
+    ]
+  },
+  {
+    "seed": 2101,
+    "nodes": 800,
+    "degree": 8,
+    "path": "inputs/s2101_n800_d8.json",
+    "input_sha256": "56eac0424fb5eedda7d3b1f72f20e074cd983d3a1a2ef75b87a27f3fab9879e4",
+    "accepted_M0": 18598,
+    "accepted_hash_M0": "eac0863b80c94afa3b0681994e6a53160f532f391da6e570fb741762d06e3934",
+    "descriptor_M0": 1694,
+    "descriptor_hash_M0": "082c49008b55b3847e5b840e4c9257720e1553ff815d87a66571f93945c79eac",
+    "M0_stats": {
+      "state_expansions": 26997,
+      "edge_transition_attempts": 222146
+    },
+    "M0_components_ns": [
+      2134964,
+      52334821,
+      54878331
+    ],
+    "M0_reps_ns": [
+      111550309,
+      116130114,
+      130009591,
+      96792706,
+      109510459,
+      97802602,
+      103967330,
+      98036725,
+      103841589,
+      96777583
+    ],
+    "accepted_Mpath": 18598,
+    "accepted_hash_Mpath": "eac0863b80c94afa3b0681994e6a53160f532f391da6e570fb741762d06e3934",
+    "descriptor_Mpath": 1694,
+    "descriptor_hash_Mpath": "082c49008b55b3847e5b840e4c9257720e1553ff815d87a66571f93945c79eac",
+    "Mpath_stats": {
+      "state_expansions": 26997,
+      "edge_transition_attempts": 222146
+    },
+    "Mpath_components_ns": [
+      2168665,
+      49632009,
+      65136560
+    ],
+    "Mpath_reps_ns": [
+      120852716,
+      120660315,
+      113967008,
+      110754317,
+      115445570,
+      110808067,
+      108794617,
+      114235302,
+      111424919,
+      112103594
+    ],
+    "accepted_Q0": 18598,
+    "accepted_hash_Q0": "eac0863b80c94afa3b0681994e6a53160f532f391da6e570fb741762d06e3934",
+    "descriptor_Q0": 1694,
+    "descriptor_hash_Q0": "082c49008b55b3847e5b840e4c9257720e1553ff815d87a66571f93945c79eac",
+    "Q0_stats": {
+      "state_expansions": 57097,
+      "edge_transition_attempts": 318185
+    },
+    "Q0_components_ns": [
+      9142805,
+      52374750,
+      58547602
+    ],
+    "Q0_reps_ns": [
+      117713355,
+      112729670,
+      105605439,
+      110846786,
+      101327023,
+      110221101,
+      100271118,
+      108779445,
+      107129104,
+      112457438
+    ]
+  },
+  {
+    "seed": 2101,
+    "nodes": 800,
+    "degree": 32,
+    "path": "inputs/s2101_n800_d32.json",
+    "input_sha256": "3d80447d048c53aec4490a990111706bf9545b187bdc5ae7546c7aaa81bfc9e9",
+    "accepted_M0": 157677,
+    "accepted_hash_M0": "d43f12d12dc7e017d2cefa6c12f8012531b38fc1026a306789d1450e2344d155",
+    "descriptor_M0": 4738,
+    "descriptor_hash_M0": "d4caf73d68bf9302a8595bb5ed38cec986099f1d5dd6ec9d88845bde90680295",
+    "M0_stats": {
+      "state_expansions": 190492,
+      "edge_transition_attempts": 6136213
+    },
+    "M0_components_ns": [
+      16740536,
+      1260794115,
+      499441872
+    ],
+    "M0_reps_ns": [
+      1928408858,
+      1916980949,
+      1808212452,
+      2049344272,
+      1716620609,
+      1874032632,
+      1906392462,
+      1734653575,
+      1821263855,
+      1871048947
+    ],
+    "accepted_Mpath": 157677,
+    "accepted_hash_Mpath": "d43f12d12dc7e017d2cefa6c12f8012531b38fc1026a306789d1450e2344d155",
+    "descriptor_Mpath": 4738,
+    "descriptor_hash_Mpath": "d4caf73d68bf9302a8595bb5ed38cec986099f1d5dd6ec9d88845bde90680295",
+    "Mpath_stats": {
+      "state_expansions": 190492,
+      "edge_transition_attempts": 6136213
+    },
+    "Mpath_components_ns": [
+      14374744,
+      1550888881,
+      530375608
+    ],
+    "Mpath_reps_ns": [
+      2831030653,
+      2262486582,
+      2707188177,
+      2362141701,
+      2344821790,
+      2463945815,
+      2168414866,
+      2395090732,
+      2285669094,
+      2346189024
+    ],
+    "accepted_Q0": 157677,
+    "accepted_hash_Q0": "d43f12d12dc7e017d2cefa6c12f8012531b38fc1026a306789d1450e2344d155",
+    "descriptor_Q0": 4738,
+    "descriptor_hash_Q0": "d4caf73d68bf9302a8595bb5ed38cec986099f1d5dd6ec9d88845bde90680295",
+    "Q0_stats": {
+      "state_expansions": 537895,
+      "edge_transition_attempts": 12248205
+    },
+    "Q0_components_ns": [
+      18002972,
+      1314315816,
+      438506795
+    ],
+    "Q0_reps_ns": [
+      2160398179,
+      1945785082,
+      2145773178,
+      2134039347,
+      1990588198,
+      2086379532,
+      1974878388,
+      1880568381,
+      1932699770,
+      1928303746
+    ]
+  },
+  {
+    "seed": 2203,
+    "nodes": 200,
+    "degree": 2,
+    "path": "inputs/s2203_n200_d2.json",
+    "input_sha256": "c1e472d84e243b3fc4fb1c2c43fb1fcf9230c1d090a2a9f987aa6f524f1ae2d1",
+    "accepted_M0": 318,
+    "accepted_hash_M0": "5f6df1510ba0773f466a0a5eff40149d8cc07b3d57bd387a57f79f178b8becf4",
+    "descriptor_M0": 115,
+    "descriptor_hash_M0": "e3ed789698511da61cc32b60d32e1e205894add4c8426ae7215ff876824fc0f5",
+    "M0_stats": {
+      "state_expansions": 515,
+      "edge_transition_attempts": 1428
+    },
+    "M0_components_ns": [
+      299032,
+      420735,
+      1256857
+    ],
+    "M0_reps_ns": [
+      1987390,
+      1819076,
+      1805045,
+      1945758,
+      1813649,
+      1838716,
+      2004927,
+      1804504,
+      1822281,
+      2107922
+    ],
+    "accepted_Mpath": 318,
+    "accepted_hash_Mpath": "5f6df1510ba0773f466a0a5eff40149d8cc07b3d57bd387a57f79f178b8becf4",
+    "descriptor_Mpath": 115,
+    "descriptor_hash_Mpath": "e3ed789698511da61cc32b60d32e1e205894add4c8426ae7215ff876824fc0f5",
+    "Mpath_stats": {
+      "state_expansions": 515,
+      "edge_transition_attempts": 1428
+    },
+    "Mpath_components_ns": [
+      105279,
+      494617,
+      1148615
+    ],
+    "Mpath_reps_ns": [
+      2015123,
+      1814710,
+      2025969,
+      1819206,
+      1840329,
+      1768851,
+      1906007,
+      1795932,
+      1819657,
+      1924456
+    ],
+    "accepted_Q0": 318,
+    "accepted_hash_Q0": "5f6df1510ba0773f466a0a5eff40149d8cc07b3d57bd387a57f79f178b8becf4",
+    "descriptor_Q0": 115,
+    "descriptor_hash_Q0": "e3ed789698511da61cc32b60d32e1e205894add4c8426ae7215ff876824fc0f5",
+    "Q0_stats": {
+      "state_expansions": 1786,
+      "edge_transition_attempts": 4131
+    },
+    "Q0_components_ns": [
+      104458,
+      891906,
+      1289817
+    ],
+    "Q0_reps_ns": [
+      2597082,
+      2366904,
+      2359803,
+      2589730,
+      2937686,
+      2360634,
+      2529129,
+      2316769,
+      2253122,
+      2249256
+    ]
+  },
+  {
+    "seed": 2203,
+    "nodes": 200,
+    "degree": 8,
+    "path": "inputs/s2203_n200_d8.json",
+    "input_sha256": "b0e5fe129116818406ee2b31bb5bde66c9f0b1be8de31be76e600a62dbdc1352",
+    "accepted_M0": 5634,
+    "accepted_hash_M0": "3320c2d6323b11fd07f909d8e244dac36932907fb24de572e245c9c4ab44d781",
+    "descriptor_M0": 623,
+    "descriptor_hash_M0": "671dc1883ad70a49d19b0309723ad2005183fba1a621953f226aa27ae374e830",
+    "M0_stats": {
+      "state_expansions": 8189,
+      "edge_transition_attempts": 71670
+    },
+    "M0_components_ns": [
+      378922,
+      13126359,
+      16528036
+    ],
+    "M0_reps_ns": [
+      39715025,
+      28463357,
+      35199287,
+      34362824,
+      29300360,
+      29057333,
+      28463196,
+      71447740,
+      33416484,
+      27559722
+    ],
+    "accepted_Mpath": 5634,
+    "accepted_hash_Mpath": "3320c2d6323b11fd07f909d8e244dac36932907fb24de572e245c9c4ab44d781",
+    "descriptor_Mpath": 623,
+    "descriptor_hash_Mpath": "671dc1883ad70a49d19b0309723ad2005183fba1a621953f226aa27ae374e830",
+    "Mpath_stats": {
+      "state_expansions": 8189,
+      "edge_transition_attempts": 71670
+    },
+    "Mpath_components_ns": [
+      371000,
+      12513404,
+      15294323
+    ],
+    "Mpath_reps_ns": [
+      28049962,
+      35477492,
+      30129492,
+      28650609,
+      29379469,
+      27623928,
+      33942099,
+      41013395,
+      28606963,
+      27337456
+    ],
+    "accepted_Q0": 5634,
+    "accepted_hash_Q0": "3320c2d6323b11fd07f909d8e244dac36932907fb24de572e245c9c4ab44d781",
+    "descriptor_Q0": 623,
+    "descriptor_hash_Q0": "671dc1883ad70a49d19b0309723ad2005183fba1a621953f226aa27ae374e830",
+    "Q0_stats": {
+      "state_expansions": 17284,
+      "edge_transition_attempts": 102120
+    },
+    "Q0_components_ns": [
+      336458,
+      12407104,
+      14658482
+    ],
+    "Q0_reps_ns": [
+      39052113,
+      31349995,
+      36810519,
+      30139627,
+      29756188,
+      34512149,
+      29693764,
+      52524767,
+      35314391,
+      29093608
+    ]
+  },
+  {
+    "seed": 2203,
+    "nodes": 200,
+    "degree": 32,
+    "path": "inputs/s2203_n200_d32.json",
+    "input_sha256": "1e5984a4084aba951aaf2eaab232e8fc24aa00229235683d8f26cb14ba855e4d",
+    "accepted_M0": 39228,
+    "accepted_hash_M0": "a37a968af825410eda79dfab38588262dd9d7e7a0b53b941f68ae573e403d3d8",
+    "descriptor_M0": 1185,
+    "descriptor_hash_M0": "e5eefa2fcd17b22b1bf73eda6ee94363aeec6a4b25e2d8f119dc74bf5d5edcdf",
+    "M0_stats": {
+      "state_expansions": 48014,
+      "edge_transition_attempts": 1573837
+    },
+    "M0_components_ns": [
+      1782671,
+      239032703,
+      101638563
+    ],
+    "M0_reps_ns": [
+      350133332,
+      373518440,
+      343646798,
+      332725628,
+      333315208,
+      342412774,
+      354987267,
+      350314763,
+      376258937,
+      353135131
+    ],
+    "accepted_Mpath": 39228,
+    "accepted_hash_Mpath": "a37a968af825410eda79dfab38588262dd9d7e7a0b53b941f68ae573e403d3d8",
+    "descriptor_Mpath": 1185,
+    "descriptor_hash_Mpath": "e5eefa2fcd17b22b1bf73eda6ee94363aeec6a4b25e2d8f119dc74bf5d5edcdf",
+    "Mpath_stats": {
+      "state_expansions": 48014,
+      "edge_transition_attempts": 1573837
+    },
+    "Mpath_components_ns": [
+      1856944,
+      264618815,
+      155390732
+    ],
+    "Mpath_reps_ns": [
+      381100078,
+      392986595,
+      388701556,
+      385744691,
+      438009926,
+      411777345,
+      452701667,
+      391012191,
+      454131146,
+      385644017
+    ],
+    "accepted_Q0": 39228,
+    "accepted_hash_Q0": "a37a968af825410eda79dfab38588262dd9d7e7a0b53b941f68ae573e403d3d8",
+    "descriptor_Q0": 1185,
+    "descriptor_hash_Q0": "e5eefa2fcd17b22b1bf73eda6ee94363aeec6a4b25e2d8f119dc74bf5d5edcdf",
+    "Q0_stats": {
+      "state_expansions": 135122,
+      "edge_transition_attempts": 3143317
+    },
+    "Q0_components_ns": [
+      2222215,
+      269838966,
+      101688297
+    ],
+    "Q0_reps_ns": [
+      389794866,
+      397327108,
+      376046907,
+      524686777,
+      387687304,
+      381511529,
+      418772849,
+      399058060,
+      444508426,
+      389354939
+    ]
+  },
+  {
+    "seed": 2203,
+    "nodes": 800,
+    "degree": 2,
+    "path": "inputs/s2203_n800_d2.json",
+    "input_sha256": "792efe9c6ef27a16af002539eaf2c3a245d469822683d73dad49dbc54b9063d3",
+    "accepted_M0": 219,
+    "accepted_hash_M0": "51d9548d298627b0887ddc6a015192c50fc5aadf2fc25d97f8fda9929e68755d",
+    "descriptor_M0": 111,
+    "descriptor_hash_M0": "e017531bc8d982dd8da9c48032e27e4428768d08f8571407e124022907c2197a",
+    "M0_stats": {
+      "state_expansions": 342,
+      "edge_transition_attempts": 862
+    },
+    "M0_components_ns": [
+      682781,
+      353003,
+      1109936
+    ],
+    "M0_reps_ns": [
+      2362397,
+      2164428,
+      2166361,
+      2148364,
+      2233162,
+      2146231,
+      2155835,
+      2264279,
+      2160883,
+      2151238
+    ],
+    "accepted_Mpath": 219,
+    "accepted_hash_Mpath": "51d9548d298627b0887ddc6a015192c50fc5aadf2fc25d97f8fda9929e68755d",
+    "descriptor_Mpath": 111,
+    "descriptor_hash_Mpath": "e017531bc8d982dd8da9c48032e27e4428768d08f8571407e124022907c2197a",
+    "Mpath_stats": {
+      "state_expansions": 342,
+      "edge_transition_attempts": 862
+    },
+    "Mpath_components_ns": [
+      547727,
+      310309,
+      1060701
+    ],
+    "Mpath_reps_ns": [
+      2197538,
+      2136526,
+      2272010,
+      7406253,
+      2213803,
+      2188535,
+      2162606,
+      2183587,
+      2205130,
+      2164438
+    ],
+    "accepted_Q0": 219,
+    "accepted_hash_Q0": "51d9548d298627b0887ddc6a015192c50fc5aadf2fc25d97f8fda9929e68755d",
+    "descriptor_Q0": 111,
+    "descriptor_hash_Q0": "e017531bc8d982dd8da9c48032e27e4428768d08f8571407e124022907c2197a",
+    "Q0_stats": {
+      "state_expansions": 1320,
+      "edge_transition_attempts": 2914
+    },
+    "Q0_components_ns": [
+      616591,
+      652375,
+      1126220
+    ],
+    "Q0_reps_ns": [
+      2618253,
+      2622390,
+      2843984,
+      2619135,
+      2704122,
+      2723673,
+      2590913,
+      2566405,
+      2597652,
+      2688209
+    ]
+  },
+  {
+    "seed": 2203,
+    "nodes": 800,
+    "degree": 8,
+    "path": "inputs/s2203_n800_d8.json",
+    "input_sha256": "30531c0ee7e88460fb2f200d3c21c69930db0b0b1fe40c18637c98b398a1e45a",
+    "accepted_M0": 23856,
+    "accepted_hash_M0": "ea1267a1318eeb622a6095681014e81cf1a7920f59de07c7ab09345ef6625ec1",
+    "descriptor_M0": 1967,
+    "descriptor_hash_M0": "92191311f659490dbb6a8a96f93306671573e4cee57d7b20568ecb2afd7c2953",
+    "M0_stats": {
+      "state_expansions": 33474,
+      "edge_transition_attempts": 274358
+    },
+    "M0_components_ns": [
+      2448327,
+      70694503,
+      64291974
+    ],
+    "M0_reps_ns": [
+      129711792,
+      128329442,
+      149545467,
+      165564654,
+      142386137,
+      122387788,
+      127503371,
+      128487717,
+      135130820,
+      125590764
+    ],
+    "accepted_Mpath": 23856,
+    "accepted_hash_Mpath": "ea1267a1318eeb622a6095681014e81cf1a7920f59de07c7ab09345ef6625ec1",
+    "descriptor_Mpath": 1967,
+    "descriptor_hash_Mpath": "92191311f659490dbb6a8a96f93306671573e4cee57d7b20568ecb2afd7c2953",
+    "Mpath_stats": {
+      "state_expansions": 33474,
+      "edge_transition_attempts": 274358
+    },
+    "Mpath_components_ns": [
+      2137687,
+      64535102,
+      68999963
+    ],
+    "Mpath_reps_ns": [
+      147651620,
+      151220425,
+      156005861,
+      145716776,
+      152227592,
+      136090849,
+      147111060,
+      145005090,
+      149800380,
+      144073042
+    ],
+    "accepted_Q0": 23856,
+    "accepted_hash_Q0": "ea1267a1318eeb622a6095681014e81cf1a7920f59de07c7ab09345ef6625ec1",
+    "descriptor_Q0": 1967,
+    "descriptor_hash_Q0": "92191311f659490dbb6a8a96f93306671573e4cee57d7b20568ecb2afd7c2953",
+    "Q0_stats": {
+      "state_expansions": 74761,
+      "edge_transition_attempts": 417288
+    },
+    "Q0_components_ns": [
+      1694188,
+      71132555,
+      65596123
+    ],
+    "Q0_reps_ns": [
+      194890623,
+      141112734,
+      136044993,
+      144144111,
+      141888185,
+      139754534,
+      145340867,
+      143100714,
+      134129277,
+      143131781
+    ]
+  },
+  {
+    "seed": 2203,
+    "nodes": 800,
+    "degree": 32,
+    "path": "inputs/s2203_n800_d32.json",
+    "input_sha256": "6e602f200c7a9b0480024fb13881ce64c595468f38bb0a0061517eced6050d97",
+    "accepted_M0": 155976,
+    "accepted_hash_M0": "541e317c8734d00d65cc2e94d1e1e4c92c3be5773e4c5440ad6dd821498cd5d8",
+    "descriptor_M0": 4736,
+    "descriptor_hash_M0": "b1b3e7a7a01c56a74174e0bdd9240f4b2703310b89017aed88606fe731470a8f",
+    "M0_stats": {
+      "state_expansions": 188804,
+      "edge_transition_attempts": 6073397
+    },
+    "M0_components_ns": [
+      17359273,
+      1198656587,
+      484534612
+    ],
+    "M0_reps_ns": [
+      2047225163,
+      2034859408,
+      2086245993,
+      1880564789,
+      1870528969,
+      1783502695,
+      1709160834,
+      1755708637,
+      1834237626,
+      2635792563
+    ],
+    "accepted_Mpath": 155976,
+    "accepted_hash_Mpath": "541e317c8734d00d65cc2e94d1e1e4c92c3be5773e4c5440ad6dd821498cd5d8",
+    "descriptor_Mpath": 4736,
+    "descriptor_hash_Mpath": "b1b3e7a7a01c56a74174e0bdd9240f4b2703310b89017aed88606fe731470a8f",
+    "Mpath_stats": {
+      "state_expansions": 188804,
+      "edge_transition_attempts": 6073397
+    },
+    "Mpath_components_ns": [
+      14208654,
+      1535159417,
+      530499884
+    ],
+    "Mpath_reps_ns": [
+      2372814645,
+      2538967054,
+      2372961167,
+      2400306239,
+      2338898673,
+      2172073260,
+      2123212226,
+      2464481446,
+      2431230529,
+      2439139099
+    ],
+    "accepted_Q0": 155976,
+    "accepted_hash_Q0": "541e317c8734d00d65cc2e94d1e1e4c92c3be5773e4c5440ad6dd821498cd5d8",
+    "descriptor_Q0": 4736,
+    "descriptor_hash_Q0": "b1b3e7a7a01c56a74174e0bdd9240f4b2703310b89017aed88606fe731470a8f",
+    "Q0_stats": {
+      "state_expansions": 535026,
+      "edge_transition_attempts": 12193869
+    },
+    "Q0_components_ns": [
+      18082892,
+      1357208711,
+      490159305
+    ],
+    "Q0_reps_ns": [
+      2074388755,
+      1947601873,
+      2202927923,
+      1877561953,
+      2098090748,
+      2198111485,
+      1937171941,
+      1867624827,
+      2076713777,
+      2193042520
+    ]
+  },
+  {
+    "seed": 2309,
+    "nodes": 200,
+    "degree": 2,
+    "path": "inputs/s2309_n200_d2.json",
+    "input_sha256": "116af42a36437bb369497a4cfd3cb325a7c56598473de1f1cfc990df39c62026",
+    "accepted_M0": 318,
+    "accepted_hash_M0": "057fb7a7e734b633517f5cebce9165f6f9d19a14595d6120fe758a98620750c3",
+    "descriptor_M0": 157,
+    "descriptor_hash_M0": "0700f4ef697431e98bc5b0930db40b69547821354a6335e8dd1f5cd20cc1b4b8",
+    "M0_stats": {
+      "state_expansions": 480,
+      "edge_transition_attempts": 1319
+    },
+    "M0_components_ns": [
+      380384,
+      450320,
+      1995804
+    ],
+    "M0_reps_ns": [
+      2252281,
+      3085830,
+      2651043,
+      1985498,
+      1925488,
+      1957696,
+      1997707,
+      1939419,
+      1913589,
+      1945488
+    ],
+    "accepted_Mpath": 318,
+    "accepted_hash_Mpath": "057fb7a7e734b633517f5cebce9165f6f9d19a14595d6120fe758a98620750c3",
+    "descriptor_Mpath": 157,
+    "descriptor_hash_Mpath": "0700f4ef697431e98bc5b0930db40b69547821354a6335e8dd1f5cd20cc1b4b8",
+    "Mpath_stats": {
+      "state_expansions": 480,
+      "edge_transition_attempts": 1319
+    },
+    "Mpath_components_ns": [
+      171088,
+      797965,
+      1966169
+    ],
+    "Mpath_reps_ns": [
+      3023876,
+      3094252,
+      2222116,
+      1958006,
+      1949294,
+      2029054,
+      1938006,
+      1903995,
+      1948031,
+      1919929
+    ],
+    "accepted_Q0": 318,
+    "accepted_hash_Q0": "057fb7a7e734b633517f5cebce9165f6f9d19a14595d6120fe758a98620750c3",
+    "descriptor_Q0": 157,
+    "descriptor_hash_Q0": "0700f4ef697431e98bc5b0930db40b69547821354a6335e8dd1f5cd20cc1b4b8",
+    "Q0_stats": {
+      "state_expansions": 1883,
+      "edge_transition_attempts": 4404
+    },
+    "Q0_components_ns": [
+      181074,
+      1449579,
+      1963195
+    ],
+    "Q0_reps_ns": [
+      2664273,
+      3979178,
+      3545453,
+      2550821,
+      2744164,
+      2561888,
+      2541247,
+      2457190,
+      2481618,
+      2456750
+    ]
+  },
+  {
+    "seed": 2309,
+    "nodes": 200,
+    "degree": 8,
+    "path": "inputs/s2309_n200_d8.json",
+    "input_sha256": "b32f3fda89f1583b01b529c145e95b2368b57a4fd7f6e56b31057569b73de28e",
+    "accepted_M0": 15793,
+    "accepted_hash_M0": "9f48d8cdc8cbd9d29e5ab3ad84f36086ff8af5e20a761bacc51a2629f6933a40",
+    "descriptor_M0": 789,
+    "descriptor_hash_M0": "0b80a92fcb3913cdaa27c6ba145af9df8cfb1eaef47cfa134fb9c27f8b63f96e",
+    "M0_stats": {
+      "state_expansions": 21240,
+      "edge_transition_attempts": 185718
+    },
+    "M0_components_ns": [
+      379333,
+      39104399,
+      41738385
+    ],
+    "M0_reps_ns": [
+      76951698,
+      72717351,
+      77699796,
+      73252248,
+      74560835,
+      72531299,
+      78434717,
+      90324406,
+      74415635,
+      74907529
+    ],
+    "accepted_Mpath": 15793,
+    "accepted_hash_Mpath": "9f48d8cdc8cbd9d29e5ab3ad84f36086ff8af5e20a761bacc51a2629f6933a40",
+    "descriptor_Mpath": 789,
+    "descriptor_hash_Mpath": "0b80a92fcb3913cdaa27c6ba145af9df8cfb1eaef47cfa134fb9c27f8b63f96e",
+    "Mpath_stats": {
+      "state_expansions": 21240,
+      "edge_transition_attempts": 185718
+    },
+    "Mpath_components_ns": [
+      405562,
+      39593787,
+      40431513
+    ],
+    "Mpath_reps_ns": [
+      89595448,
+      87516494,
+      88865312,
+      87891581,
+      88722346,
+      94439222,
+      82469301,
+      76523921,
+      84686471,
+      91263454
+    ],
+    "accepted_Q0": 15793,
+    "accepted_hash_Q0": "9f48d8cdc8cbd9d29e5ab3ad84f36086ff8af5e20a761bacc51a2629f6933a40",
+    "descriptor_Q0": 789,
+    "descriptor_hash_Q0": "0b80a92fcb3913cdaa27c6ba145af9df8cfb1eaef47cfa134fb9c27f8b63f96e",
+    "Q0_stats": {
+      "state_expansions": 55366,
+      "edge_transition_attempts": 346782
+    },
+    "Q0_components_ns": [
+      383349,
+      40907290,
+      39113502
+    ],
+    "Q0_reps_ns": [
+      84254095,
+      83436892,
+      82548960,
+      82926902,
+      83215227,
+      82253856,
+      101944188,
+      92659312,
+      91227511,
+      83368068
+    ]
+  },
+  {
+    "seed": 2309,
+    "nodes": 200,
+    "degree": 32,
+    "path": "inputs/s2309_n200_d32.json",
+    "input_sha256": "499eddf2858b4d85a4897a95373241a920853d27cfdb5ec57df51afc19ab16d2",
+    "accepted_M0": 39496,
+    "accepted_hash_M0": "a44e065479cd341f8ea2892244191fa9d32051902871e4f76cbf00a89e9326cc",
+    "descriptor_M0": 1191,
+    "descriptor_hash_M0": "95fbfe5ad49cac16ac6b667cd3686208fa7cd3a937652d7275dc218022ec1e35",
+    "M0_stats": {
+      "state_expansions": 48394,
+      "edge_transition_attempts": 1586823
+    },
+    "M0_components_ns": [
+      1717634,
+      223808375,
+      98890665
+    ],
+    "M0_reps_ns": [
+      375073133,
+      342921917,
+      336128817,
+      349908050,
+      333994075,
+      380916540,
+      341555448,
+      347237507,
+      347732355,
+      341162895
+    ],
+    "accepted_Mpath": 39496,
+    "accepted_hash_Mpath": "a44e065479cd341f8ea2892244191fa9d32051902871e4f76cbf00a89e9326cc",
+    "descriptor_Mpath": 1191,
+    "descriptor_hash_Mpath": "95fbfe5ad49cac16ac6b667cd3686208fa7cd3a937652d7275dc218022ec1e35",
+    "Mpath_stats": {
+      "state_expansions": 48394,
+      "edge_transition_attempts": 1586823
+    },
+    "Mpath_components_ns": [
+      2085590,
+      260286456,
+      113016282
+    ],
+    "Mpath_reps_ns": [
+      376508301,
+      434690836,
+      403172762,
+      429790523,
+      390365364,
+      385217342,
+      426595453,
+      426684377,
+      398013259,
+      399042599
+    ],
+    "accepted_Q0": 39496,
+    "accepted_hash_Q0": "a44e065479cd341f8ea2892244191fa9d32051902871e4f76cbf00a89e9326cc",
+    "descriptor_Q0": 1191,
+    "descriptor_hash_Q0": "95fbfe5ad49cac16ac6b667cd3686208fa7cd3a937652d7275dc218022ec1e35",
+    "Q0_stats": {
+      "state_expansions": 135222,
+      "edge_transition_attempts": 3138699
+    },
+    "Q0_components_ns": [
+      1976355,
+      262809979,
+      101973092
+    ],
+    "Q0_reps_ns": [
+      370728409,
+      367664902,
+      380869028,
+      371215526,
+      408204962,
+      375851373,
+      389680017,
+      410288682,
+      384077058,
+      392667811
+    ]
+  },
+  {
+    "seed": 2309,
+    "nodes": 800,
+    "degree": 2,
+    "path": "inputs/s2309_n800_d2.json",
+    "input_sha256": "6c3dc071e395bb8e0db27043a1ebf9b22ca84c1441aa08c02ac75d1b71156b2c",
+    "accepted_M0": 227,
+    "accepted_hash_M0": "c5f0d1a87799a5ef4f6a3a1ea6b4d91fdd87d85478db8576377af144c5e1624a",
+    "descriptor_M0": 126,
+    "descriptor_hash_M0": "e5be24c6b16c1cd8b49ba8e5710c89d4b64d2df7b95d77d0559c6e7dad9dc233",
+    "M0_stats": {
+      "state_expansions": 352,
+      "edge_transition_attempts": 887
+    },
+    "M0_components_ns": [
+      669141,
+      292362,
+      1186442
+    ],
+    "M0_reps_ns": [
+      7893150,
+      2570402,
+      2183198,
+      2228476,
+      2208696,
+      2221485,
+      2447316,
+      2235085,
+      2513546,
+      2843434
+    ],
+    "accepted_Mpath": 227,
+    "accepted_hash_Mpath": "c5f0d1a87799a5ef4f6a3a1ea6b4d91fdd87d85478db8576377af144c5e1624a",
+    "descriptor_Mpath": 126,
+    "descriptor_hash_Mpath": "e5be24c6b16c1cd8b49ba8e5710c89d4b64d2df7b95d77d0559c6e7dad9dc233",
+    "Mpath_stats": {
+      "state_expansions": 352,
+      "edge_transition_attempts": 887
+    },
+    "Mpath_components_ns": [
+      467926,
+      282537,
+      1114984
+    ],
+    "Mpath_reps_ns": [
+      2224660,
+      2318952,
+      2693068,
+      2195996,
+      2418974,
+      2369358,
+      2586597,
+      2475349,
+      2336559,
+      2706287
+    ],
+    "accepted_Q0": 227,
+    "accepted_hash_Q0": "c5f0d1a87799a5ef4f6a3a1ea6b4d91fdd87d85478db8576377af144c5e1624a",
+    "descriptor_Q0": 126,
+    "descriptor_hash_Q0": "e5be24c6b16c1cd8b49ba8e5710c89d4b64d2df7b95d77d0559c6e7dad9dc233",
+    "Q0_stats": {
+      "state_expansions": 1434,
+      "edge_transition_attempts": 3164
+    },
+    "Q0_components_ns": [
+      466905,
+      747309,
+      1093321
+    ],
+    "Q0_reps_ns": [
+      2887121,
+      2771586,
+      2711786,
+      2799828,
+      2817345,
+      3014142,
+      2801712,
+      2917606,
+      2891036,
+      2906179
+    ]
+  },
+  {
+    "seed": 2309,
+    "nodes": 800,
+    "degree": 8,
+    "path": "inputs/s2309_n800_d8.json",
+    "input_sha256": "4f445ec5d9187912a3bc631be3e3657660597ae6616e973befd6b44bb3c0eaab",
+    "accepted_M0": 14453,
+    "accepted_hash_M0": "8c1f1636dd3fbe35ef4dde3d25550add5afd4ccded44a9abb9d1a10de1512f2d",
+    "descriptor_M0": 1541,
+    "descriptor_hash_M0": "c98b27dc30ed8eb88736f1a89cfbc594827de2f7bf2164a614090f51aa56b6ab",
+    "M0_stats": {
+      "state_expansions": 19487,
+      "edge_transition_attempts": 160703
+    },
+    "M0_components_ns": [
+      2468438,
+      36836042,
+      40930596
+    ],
+    "M0_reps_ns": [
+      86925300,
+      84052652,
+      84197551,
+      77054931,
+      87064978,
+      77475483,
+      98371489,
+      126471751,
+      89520181,
+      96326706
+    ],
+    "accepted_Mpath": 14453,
+    "accepted_hash_Mpath": "8c1f1636dd3fbe35ef4dde3d25550add5afd4ccded44a9abb9d1a10de1512f2d",
+    "descriptor_Mpath": 1541,
+    "descriptor_hash_Mpath": "c98b27dc30ed8eb88736f1a89cfbc594827de2f7bf2164a614090f51aa56b6ab",
+    "Mpath_stats": {
+      "state_expansions": 19487,
+      "edge_transition_attempts": 160703
+    },
+    "Mpath_components_ns": [
+      2106632,
+      31220582,
+      47845008
+    ],
+    "Mpath_reps_ns": [
+      86694321,
+      84824998,
+      82450552,
+      84317392,
+      84470253,
+      89958964,
+      141131394,
+      100866602,
+      123793910,
+      85565780
+    ],
+    "accepted_Q0": 14453,
+    "accepted_hash_Q0": "8c1f1636dd3fbe35ef4dde3d25550add5afd4ccded44a9abb9d1a10de1512f2d",
+    "descriptor_Q0": 1541,
+    "descriptor_hash_Q0": "c98b27dc30ed8eb88736f1a89cfbc594827de2f7bf2164a614090f51aa56b6ab",
+    "Q0_stats": {
+      "state_expansions": 40646,
+      "edge_transition_attempts": 216872
+    },
+    "Q0_components_ns": [
+      2088515,
+      32114141,
+      39976666
+    ],
+    "Q0_reps_ns": [
+      80763214,
+      76722471,
+      84826681,
+      86595930,
+      84916027,
+      85248640,
+      120339766,
+      177883612,
+      175440937,
+      93108503
+    ]
+  },
+  {
+    "seed": 2309,
+    "nodes": 800,
+    "degree": 32,
+    "path": "inputs/s2309_n800_d32.json",
+    "input_sha256": "9ed941b77190f01189895b9517f2bb2c731f586cb07ab6e25601080cdff918d2",
+    "accepted_M0": 157993,
+    "accepted_hash_M0": "ef63d09dc5bce6a3796366779e5296af5418faf91e59a75cddc00abf67fb2fe8",
+    "descriptor_M0": 4755,
+    "descriptor_hash_M0": "3966da60dc2a289be71bc27f56de42dd4737f06afbd571b53679f22e8117d886",
+    "M0_stats": {
+      "state_expansions": 190890,
+      "edge_transition_attempts": 6145863
+    },
+    "M0_components_ns": [
+      18295562,
+      1441342120,
+      575130824
+    ],
+    "M0_reps_ns": [
+      1766610562,
+      1776094039,
+      1915644403,
+      1981082569,
+      2019146391,
+      2027133508,
+      1638844721,
+      1942063219,
+      1771684197,
+      1775761951
+    ],
+    "accepted_Mpath": 157993,
+    "accepted_hash_Mpath": "ef63d09dc5bce6a3796366779e5296af5418faf91e59a75cddc00abf67fb2fe8",
+    "descriptor_Mpath": 4755,
+    "descriptor_hash_Mpath": "3966da60dc2a289be71bc27f56de42dd4737f06afbd571b53679f22e8117d886",
+    "Mpath_stats": {
+      "state_expansions": 190890,
+      "edge_transition_attempts": 6145863
+    },
+    "Mpath_components_ns": [
+      15550299,
+      1652063559,
+      549043328
+    ],
+    "Mpath_reps_ns": [
+      2505061309,
+      2091406713,
+      2493835483,
+      2652207867,
+      2725318151,
+      2368632191,
+      2302903034,
+      2280673057,
+      2218477804,
+      2118040026
+    ],
+    "accepted_Q0": 157993,
+    "accepted_hash_Q0": "ef63d09dc5bce6a3796366779e5296af5418faf91e59a75cddc00abf67fb2fe8",
+    "descriptor_Q0": 4755,
+    "descriptor_hash_Q0": "3966da60dc2a289be71bc27f56de42dd4737f06afbd571b53679f22e8117d886",
+    "Q0_stats": {
+      "state_expansions": 538135,
+      "edge_transition_attempts": 12239133
+    },
+    "Q0_components_ns": [
+      19593236,
+      1356652230,
+      463509063
+    ],
+    "Q0_reps_ns": [
+      2120238951,
+      1998307513,
+      1979411445,
+      2056471612,
+      2764944369,
+      2072417892,
+      1916367240,
+      2008806276,
+      1987107764,
+      1968144532
+    ]
+  },
+  {
+    "seed": 2411,
+    "nodes": 200,
+    "degree": 2,
+    "path": "inputs/s2411_n200_d2.json",
+    "input_sha256": "2aa4b98034d2fdd06ace526530fc092412779ab913bb118a26263524f1caac95",
+    "accepted_M0": 272,
+    "accepted_hash_M0": "56bf6162f0d9c791e1fd5cc967d6ec1ade153ba92dc86781735b5b05e617d0a7",
+    "descriptor_M0": 128,
+    "descriptor_hash_M0": "6bbabb6da90824931ab97f45d56b269a4881734976f29297db9085d5c81ec95c",
+    "M0_stats": {
+      "state_expansions": 423,
+      "edge_transition_attempts": 1199
+    },
+    "M0_components_ns": [
+      223437,
+      338070,
+      1167963
+    ],
+    "M0_reps_ns": [
+      1674949,
+      1635730,
+      1690853,
+      1651233,
+      1672636,
+      1639486,
+      1638414,
+      1662781,
+      1641569,
+      1684814
+    ],
+    "accepted_Mpath": 272,
+    "accepted_hash_Mpath": "56bf6162f0d9c791e1fd5cc967d6ec1ade153ba92dc86781735b5b05e617d0a7",
+    "descriptor_Mpath": 128,
+    "descriptor_hash_Mpath": "6bbabb6da90824931ab97f45d56b269a4881734976f29297db9085d5c81ec95c",
+    "Mpath_stats": {
+      "state_expansions": 423,
+      "edge_transition_attempts": 1199
+    },
+    "Mpath_components_ns": [
+      103676,
+      394456,
+      1074953
+    ],
+    "Mpath_reps_ns": [
+      1663852,
+      1644063,
+      1656261,
+      1642451,
+      1614197,
+      1674389,
+      1648109,
+      1664513,
+      1665605,
+      1627518
+    ],
+    "accepted_Q0": 272,
+    "accepted_hash_Q0": "56bf6162f0d9c791e1fd5cc967d6ec1ade153ba92dc86781735b5b05e617d0a7",
+    "descriptor_Q0": 128,
+    "descriptor_hash_Q0": "6bbabb6da90824931ab97f45d56b269a4881734976f29297db9085d5c81ec95c",
+    "Q0_stats": {
+      "state_expansions": 1514,
+      "edge_transition_attempts": 3594
+    },
+    "Q0_components_ns": [
+      101744,
+      756523,
+      1080632
+    ],
+    "Q0_reps_ns": [
+      2096235,
+      2093331,
+      2071318,
+      2072850,
+      2060852,
+      2069134,
+      2076186,
+      2076826,
+      2057587,
+      2059721
+    ]
+  },
+  {
+    "seed": 2411,
+    "nodes": 200,
+    "degree": 8,
+    "path": "inputs/s2411_n200_d8.json",
+    "input_sha256": "1885ee9506d75bca931cfaa8e5fa6f8eb3cdf59e6446dcd5291c93417498d451",
+    "accepted_M0": 11556,
+    "accepted_hash_M0": "94c44954ce9beae64203a9922da4c478fc7584de7c214eed11ceb86b07c02eae",
+    "descriptor_M0": 691,
+    "descriptor_hash_M0": "0fba80751b5d954d20d5da63c6e4c27e069f7a239bf6fd95532510faf28de1f9",
+    "M0_stats": {
+      "state_expansions": 16127,
+      "edge_transition_attempts": 141202
+    },
+    "M0_components_ns": [
+      354736,
+      32024702,
+      28274017
+    ],
+    "M0_reps_ns": [
+      53043072,
+      62214150,
+      53611760,
+      55672983,
+      55175051,
+      54979755,
+      66656089,
+      100813459,
+      55923371,
+      56010312
+    ],
+    "accepted_Mpath": 11556,
+    "accepted_hash_Mpath": "94c44954ce9beae64203a9922da4c478fc7584de7c214eed11ceb86b07c02eae",
+    "descriptor_Mpath": 691,
+    "descriptor_hash_Mpath": "0fba80751b5d954d20d5da63c6e4c27e069f7a239bf6fd95532510faf28de1f9",
+    "Mpath_stats": {
+      "state_expansions": 16127,
+      "edge_transition_attempts": 141202
+    },
+    "Mpath_components_ns": [
+      334815,
+      23433447,
+      28501831
+    ],
+    "Mpath_reps_ns": [
+      56110204,
+      58806845,
+      64786785,
+      64548426,
+      57383356,
+      58600544,
+      59283796,
+      69392861,
+      71410458,
+      57729388
+    ],
+    "accepted_Q0": 11556,
+    "accepted_hash_Q0": "94c44954ce9beae64203a9922da4c478fc7584de7c214eed11ceb86b07c02eae",
+    "descriptor_Q0": 691,
+    "descriptor_hash_Q0": "0fba80751b5d954d20d5da63c6e4c27e069f7a239bf6fd95532510faf28de1f9",
+    "Q0_stats": {
+      "state_expansions": 40397,
+      "edge_transition_attempts": 253769
+    },
+    "Q0_components_ns": [
+      335076,
+      29370894,
+      27841453
+    ],
+    "Q0_reps_ns": [
+      66109793,
+      60313900,
+      62811423,
+      61648056,
+      59851733,
+      68221122,
+      68440793,
+      60000377,
+      65258888,
+      70294113
+    ]
+  },
+  {
+    "seed": 2411,
+    "nodes": 200,
+    "degree": 32,
+    "path": "inputs/s2411_n200_d32.json",
+    "input_sha256": "5484d66ba024268ad806da56e02b9f2e2a7c547cce4d00bb2c3796ea0cedd638",
+    "accepted_M0": 39420,
+    "accepted_hash_M0": "fa501038c04f195207b95eeb8687f9c1418ddb5460b64281b5767e5a71c5413e",
+    "descriptor_M0": 1192,
+    "descriptor_hash_M0": "9b27cabd4842f33345de9e6697070d68689e08ffc456cd16ec5420d998e23aee",
+    "M0_stats": {
+      "state_expansions": 48311,
+      "edge_transition_attempts": 1579517
+    },
+    "M0_components_ns": [
+      8575119,
+      270258452,
+      111175057
+    ],
+    "M0_reps_ns": [
+      469541562,
+      419902341,
+      370432516,
+      525333965,
+      363233806,
+      370152373,
+      438270751,
+      382194976,
+      348457076,
+      364475096
+    ],
+    "accepted_Mpath": 39420,
+    "accepted_hash_Mpath": "fa501038c04f195207b95eeb8687f9c1418ddb5460b64281b5767e5a71c5413e",
+    "descriptor_Mpath": 1192,
+    "descriptor_hash_Mpath": "9b27cabd4842f33345de9e6697070d68689e08ffc456cd16ec5420d998e23aee",
+    "Mpath_stats": {
+      "state_expansions": 48311,
+      "edge_transition_attempts": 1579517
+    },
+    "Mpath_components_ns": [
+      2430310,
+      326987569,
+      215227458
+    ],
+    "Mpath_reps_ns": [
+      451001704,
+      438826779,
+      458413307,
+      496466698,
+      465286701,
+      447715152,
+      540932385,
+      419485525,
+      402427378,
+      420736676
+    ],
+    "accepted_Q0": 39420,
+    "accepted_hash_Q0": "fa501038c04f195207b95eeb8687f9c1418ddb5460b64281b5767e5a71c5413e",
+    "descriptor_Q0": 1192,
+    "descriptor_hash_Q0": "9b27cabd4842f33345de9e6697070d68689e08ffc456cd16ec5420d998e23aee",
+    "Q0_stats": {
+      "state_expansions": 135737,
+      "edge_transition_attempts": 3149075
+    },
+    "Q0_components_ns": [
+      2165511,
+      427454075,
+      105206193
+    ],
+    "Q0_reps_ns": [
+      457873070,
+      395558529,
+      398945334,
+      476675174,
+      446306701,
+      421815227,
+      442106999,
+      420422943,
+      395780030,
+      396668320
+    ]
+  },
+  {
+    "seed": 2411,
+    "nodes": 800,
+    "degree": 2,
+    "path": "inputs/s2411_n800_d2.json",
+    "input_sha256": "fab2bf37848981a037459243ab403f889ae7562c29f05e094f87a3b5b1157122",
+    "accepted_M0": 203,
+    "accepted_hash_M0": "e9f8f8212755c9394969ca1a400f126691fd9a269ce6920b2c0779ee7a92da2f",
+    "descriptor_M0": 110,
+    "descriptor_hash_M0": "ad068a58c1965947d46e449e3576381efa6dfc0db5ba47e9dd5b1bbe5bfb7d58",
+    "M0_stats": {
+      "state_expansions": 335,
+      "edge_transition_attempts": 848
+    },
+    "M0_components_ns": [
+      747238,
+      330258,
+      1195435
+    ],
+    "M0_reps_ns": [
+      9098129,
+      2175515,
+      2207353,
+      2592194,
+      2227744,
+      4490931,
+      2148294,
+      2298871,
+      2258430,
+      2311801
+    ],
+    "accepted_Mpath": 203,
+    "accepted_hash_Mpath": "e9f8f8212755c9394969ca1a400f126691fd9a269ce6920b2c0779ee7a92da2f",
+    "descriptor_Mpath": 110,
+    "descriptor_hash_Mpath": "ad068a58c1965947d46e449e3576381efa6dfc0db5ba47e9dd5b1bbe5bfb7d58",
+    "Mpath_stats": {
+      "state_expansions": 335,
+      "edge_transition_attempts": 848
+    },
+    "Mpath_components_ns": [
+      591022,
+      396528,
+      1082244
+    ],
+    "Mpath_reps_ns": [
+      2255256,
+      2385352,
+      2232922,
+      2256046,
+      5978567,
+      2225281,
+      2153111,
+      2251069,
+      2489279,
+      2195855
+    ],
+    "accepted_Q0": 203,
+    "accepted_hash_Q0": "e9f8f8212755c9394969ca1a400f126691fd9a269ce6920b2c0779ee7a92da2f",
+    "descriptor_Q0": 110,
+    "descriptor_hash_Q0": "ad068a58c1965947d46e449e3576381efa6dfc0db5ba47e9dd5b1bbe5bfb7d58",
+    "Q0_stats": {
+      "state_expansions": 1265,
+      "edge_transition_attempts": 2846
+    },
+    "Q0_components_ns": [
+      582229,
+      663492,
+      989274
+    ],
+    "Q0_reps_ns": [
+      3009945,
+      2541127,
+      2659386,
+      3071328,
+      15073045,
+      2860369,
+      2550841,
+      2679295,
+      2518142,
+      2524832
+    ]
+  },
+  {
+    "seed": 2411,
+    "nodes": 800,
+    "degree": 8,
+    "path": "inputs/s2411_n800_d8.json",
+    "input_sha256": "4d72c17a47d6177fe1d39f68b0a99a6cdda903d2613c742396b432c10bf6ad0b",
+    "accepted_M0": 32018,
+    "accepted_hash_M0": "e66abb216be153bfe0d74cd720829e89b8c072748fb9ec1537b80827133c638d",
+    "descriptor_M0": 1968,
+    "descriptor_hash_M0": "9684daea1a6b2a0d74fd7168c1bb561eeabbb28094cd81d35cb13d9238ae9a20",
+    "M0_stats": {
+      "state_expansions": 44613,
+      "edge_transition_attempts": 366918
+    },
+    "M0_components_ns": [
+      2583661,
+      84709906,
+      87394720
+    ],
+    "M0_reps_ns": [
+      182428684,
+      183729158,
+      167029482,
+      165964645,
+      180910763,
+      178031425,
+      194092442,
+      192678672,
+      174977486,
+      177054042
+    ],
+    "accepted_Mpath": 32018,
+    "accepted_hash_Mpath": "e66abb216be153bfe0d74cd720829e89b8c072748fb9ec1537b80827133c638d",
+    "descriptor_Mpath": 1968,
+    "descriptor_hash_Mpath": "9684daea1a6b2a0d74fd7168c1bb561eeabbb28094cd81d35cb13d9238ae9a20",
+    "Mpath_stats": {
+      "state_expansions": 44613,
+      "edge_transition_attempts": 366918
+    },
+    "Mpath_components_ns": [
+      2144408,
+      88030560,
+      95251994
+    ],
+    "Mpath_reps_ns": [
+      195407061,
+      199350866,
+      210324055,
+      194861268,
+      199582996,
+      206380290,
+      224154845,
+      192244952,
+      190727029,
+      192739599
+    ],
+    "accepted_Q0": 32018,
+    "accepted_hash_Q0": "e66abb216be153bfe0d74cd720829e89b8c072748fb9ec1537b80827133c638d",
+    "descriptor_Q0": 1968,
+    "descriptor_hash_Q0": "9684daea1a6b2a0d74fd7168c1bb561eeabbb28094cd81d35cb13d9238ae9a20",
+    "Q0_stats": {
+      "state_expansions": 101766,
+      "edge_transition_attempts": 575204
+    },
+    "Q0_components_ns": [
+      1784134,
+      88168709,
+      91075888
+    ],
+    "Q0_reps_ns": [
+      198159297,
+      186958594,
+      208566311,
+      205015799,
+      190254451,
+      186903551,
+      239622498,
+      210754713,
+      185148936,
+      184640428
+    ]
+  },
+  {
+    "seed": 2411,
+    "nodes": 800,
+    "degree": 32,
+    "path": "inputs/s2411_n800_d32.json",
+    "input_sha256": "251851cc8128acd99425640f018a8f1765b4ad06c3144c5b7658f873e11b0c3b",
+    "accepted_M0": 157705,
+    "accepted_hash_M0": "1f39bf6397990e83351bffaadd836e4783a7a4022617c83b18cd7cc0947acd37",
+    "descriptor_M0": 4743,
+    "descriptor_hash_M0": "5c3c4f6ab3667ab9ec0d034418bc14c36ffc2c3351af7cd807cbbeb7a5af3d8b",
+    "M0_stats": {
+      "state_expansions": 190740,
+      "edge_transition_attempts": 6143800
+    },
+    "M0_components_ns": [
+      16666979,
+      1140479173,
+      509065431
+    ],
+    "M0_reps_ns": [
+      1912742061,
+      1892128181,
+      1645588723,
+      1724812475,
+      1859667770,
+      1840031306,
+      2002820389,
+      1860460595,
+      1847523081,
+      1797716281
+    ],
+    "accepted_Mpath": 157705,
+    "accepted_hash_Mpath": "1f39bf6397990e83351bffaadd836e4783a7a4022617c83b18cd7cc0947acd37",
+    "descriptor_Mpath": 4743,
+    "descriptor_hash_Mpath": "5c3c4f6ab3667ab9ec0d034418bc14c36ffc2c3351af7cd807cbbeb7a5af3d8b",
+    "Mpath_stats": {
+      "state_expansions": 190740,
+      "edge_transition_attempts": 6143800
+    },
+    "Mpath_components_ns": [
+      14822062,
+      1660120852,
+      542342560
+    ],
+    "Mpath_reps_ns": [
+      2771324140,
+      2187824259,
+      2548925903,
+      2270627264,
+      2352472628,
+      2543577884,
+      2384031198,
+      2284486413,
+      2298590886,
+      2303658200
+    ],
+    "accepted_Q0": 157705,
+    "accepted_hash_Q0": "1f39bf6397990e83351bffaadd836e4783a7a4022617c83b18cd7cc0947acd37",
+    "descriptor_Q0": 4743,
+    "descriptor_hash_Q0": "5c3c4f6ab3667ab9ec0d034418bc14c36ffc2c3351af7cd807cbbeb7a5af3d8b",
+    "Q0_stats": {
+      "state_expansions": 537823,
+      "edge_transition_attempts": 12243708
+    },
+    "Q0_components_ns": [
+      16909724,
+      1405183516,
+      478481908
+    ],
+    "Q0_reps_ns": [
+      2050255841,
+      2167843305,
+      2013594461,
+      1956457675,
+      2123022269,
+      2008726277,
+      2442028504,
+      1924268145,
+      1960444553,
+      2031241470
+    ]
+  },
+  {
+    "seed": 2503,
+    "nodes": 200,
+    "degree": 2,
+    "path": "inputs/s2503_n200_d2.json",
+    "input_sha256": "24aca3d362cf26d8cdfe3fbac545090f6c35a3c4a1a7cd222b440b18631b7562",
+    "accepted_M0": 242,
+    "accepted_hash_M0": "815507e1f278c1f07c339ced1d67c9fbc32d77c5d3182abfa6495498f09e881f",
+    "descriptor_M0": 115,
+    "descriptor_hash_M0": "67c1c77ebee95cf38aa8e6ea51748637fcde81012148e5d2902b1dc64c1f7e4f",
+    "M0_stats": {
+      "state_expansions": 377,
+      "edge_transition_attempts": 1052
+    },
+    "M0_components_ns": [
+      290849,
+      951356,
+      1625134
+    ],
+    "M0_reps_ns": [
+      1813168,
+      1531733,
+      1572214,
+      2188254,
+      1671294,
+      1780529,
+      2015454,
+      2091038,
+      2117347,
+      2305362
+    ],
+    "accepted_Mpath": 242,
+    "accepted_hash_Mpath": "815507e1f278c1f07c339ced1d67c9fbc32d77c5d3182abfa6495498f09e881f",
+    "descriptor_Mpath": 115,
+    "descriptor_hash_Mpath": "67c1c77ebee95cf38aa8e6ea51748637fcde81012148e5d2902b1dc64c1f7e4f",
+    "Mpath_stats": {
+      "state_expansions": 377,
+      "edge_transition_attempts": 1052
+    },
+    "Mpath_components_ns": [
+      106591,
+      613336,
+      1278360
+    ],
+    "Mpath_reps_ns": [
+      1569750,
+      1497551,
+      1979679,
+      1858817,
+      1820189,
+      2083796,
+      2350289,
+      1785446,
+      2444542,
+      2524242
+    ],
+    "accepted_Q0": 242,
+    "accepted_hash_Q0": "815507e1f278c1f07c339ced1d67c9fbc32d77c5d3182abfa6495498f09e881f",
+    "descriptor_Q0": 115,
+    "descriptor_hash_Q0": "67c1c77ebee95cf38aa8e6ea51748637fcde81012148e5d2902b1dc64c1f7e4f",
+    "Q0_stats": {
+      "state_expansions": 1433,
+      "edge_transition_attempts": 3382
+    },
+    "Q0_components_ns": [
+      119941,
+      965568,
+      1171939
+    ],
+    "Q0_reps_ns": [
+      2053381,
+      1957436,
+      1932137,
+      3449308,
+      2766968,
+      2511653,
+      2818656,
+      2534598,
+      2981923,
+      3463741
+    ]
+  },
+  {
+    "seed": 2503,
+    "nodes": 200,
+    "degree": 8,
+    "path": "inputs/s2503_n200_d8.json",
+    "input_sha256": "2cb07f0a8d5050adb92d2c5ef9dc82edd8e4ccee5065c96c136af216715511a9",
+    "accepted_M0": 10752,
+    "accepted_hash_M0": "568ee1a161dcaefe5436e57a90399a1b7968cda732a2638945e4e7cc42dc03b2",
+    "descriptor_M0": 741,
+    "descriptor_hash_M0": "c593b35ab00854550743f8ea82aa219c23910dd608efc0fe090bacc52cb06b11",
+    "M0_stats": {
+      "state_expansions": 14740,
+      "edge_transition_attempts": 130001
+    },
+    "M0_components_ns": [
+      754029,
+      35991398,
+      31868132
+    ],
+    "M0_reps_ns": [
+      72489482,
+      62844698,
+      51901222,
+      52895895,
+      57119022,
+      57467157,
+      52286885,
+      51333775,
+      50224129,
+      50073714
+    ],
+    "accepted_Mpath": 10752,
+    "accepted_hash_Mpath": "568ee1a161dcaefe5436e57a90399a1b7968cda732a2638945e4e7cc42dc03b2",
+    "descriptor_Mpath": 741,
+    "descriptor_hash_Mpath": "c593b35ab00854550743f8ea82aa219c23910dd608efc0fe090bacc52cb06b11",
+    "Mpath_stats": {
+      "state_expansions": 14740,
+      "edge_transition_attempts": 130001
+    },
+    "Mpath_components_ns": [
+      340444,
+      24272563,
+      40167184
+    ],
+    "Mpath_reps_ns": [
+      109920234,
+      56700710,
+      64364693,
+      62003657,
+      58210319,
+      67289869,
+      51811367,
+      62575031,
+      52159843,
+      51812438
+    ],
+    "accepted_Q0": 10752,
+    "accepted_hash_Q0": "568ee1a161dcaefe5436e57a90399a1b7968cda732a2638945e4e7cc42dc03b2",
+    "descriptor_Q0": 741,
+    "descriptor_hash_Q0": "c593b35ab00854550743f8ea82aa219c23910dd608efc0fe090bacc52cb06b11",
+    "Q0_stats": {
+      "state_expansions": 35709,
+      "edge_transition_attempts": 220503
+    },
+    "Q0_components_ns": [
+      381176,
+      29502009,
+      31199893
+    ],
+    "Q0_reps_ns": [
+      87590224,
+      69517523,
+      58161226,
+      57027533,
+      58027023,
+      72094535,
+      62410221,
+      54382309,
+      53917318,
+      60456401
+    ]
+  },
+  {
+    "seed": 2503,
+    "nodes": 200,
+    "degree": 32,
+    "path": "inputs/s2503_n200_d32.json",
+    "input_sha256": "269fa473c213cd85c26bcda59c169d8edd56a9969d2ec378b7addee4f1b3dabd",
+    "accepted_M0": 39701,
+    "accepted_hash_M0": "bdff05d31d5e83e8ade082cb136be17570129d694085bd8bb425e82e8b86905d",
+    "descriptor_M0": 1194,
+    "descriptor_hash_M0": "5aaafdb25a05220de66a617bfd9150c550712257f15ba371ee557021d480e3d3",
+    "M0_stats": {
+      "state_expansions": 48565,
+      "edge_transition_attempts": 1589529
+    },
+    "M0_components_ns": [
+      7675660,
+      217869520,
+      96581852
+    ],
+    "M0_reps_ns": [
+      353446776,
+      366180920,
+      345926145,
+      431501148,
+      375535556,
+      390677011,
+      417812997,
+      375422456,
+      367732714,
+      382238268
+    ],
+    "accepted_Mpath": 39701,
+    "accepted_hash_Mpath": "bdff05d31d5e83e8ade082cb136be17570129d694085bd8bb425e82e8b86905d",
+    "descriptor_Mpath": 1194,
+    "descriptor_hash_Mpath": "5aaafdb25a05220de66a617bfd9150c550712257f15ba371ee557021d480e3d3",
+    "Mpath_stats": {
+      "state_expansions": 48565,
+      "edge_transition_attempts": 1589529
+    },
+    "Mpath_components_ns": [
+      2075685,
+      298688540,
+      103736965
+    ],
+    "Mpath_reps_ns": [
+      385183660,
+      404034561,
+      501163671,
+      428673387,
+      436164720,
+      438523437,
+      441298481,
+      406076233,
+      432126402,
+      432685316
+    ],
+    "accepted_Q0": 39701,
+    "accepted_hash_Q0": "bdff05d31d5e83e8ade082cb136be17570129d694085bd8bb425e82e8b86905d",
+    "descriptor_Q0": 1194,
+    "descriptor_hash_Q0": "5aaafdb25a05220de66a617bfd9150c550712257f15ba371ee557021d480e3d3",
+    "Q0_stats": {
+      "state_expansions": 136278,
+      "edge_transition_attempts": 3160925
+    },
+    "Q0_components_ns": [
+      1974361,
+      262583580,
+      98831680
+    ],
+    "Q0_reps_ns": [
+      421762755,
+      463862212,
+      398647647,
+      415053770,
+      454785197,
+      440085200,
+      415775421,
+      412499684,
+      417164438,
+      422919969
+    ]
+  },
+  {
+    "seed": 2503,
+    "nodes": 800,
+    "degree": 2,
+    "path": "inputs/s2503_n800_d2.json",
+    "input_sha256": "77bee11ff47ed825e54764507afc867ed14a9cbde25b8f46febf9b640fc40e99",
+    "accepted_M0": 203,
+    "accepted_hash_M0": "a4a7fd52364e805f65237afc1bcaa0eaeac7702c3de7a9024a76a904440e02c1",
+    "descriptor_M0": 108,
+    "descriptor_hash_M0": "af0b5fc8b9f09dfe0443373cd236b0d7f19e1c178fb3a8654b4b6cd7d157209a",
+    "M0_stats": {
+      "state_expansions": 339,
+      "edge_transition_attempts": 862
+    },
+    "M0_components_ns": [
+      570231,
+      275756,
+      1043296
+    ],
+    "M0_reps_ns": [
+      2492944,
+      2273322,
+      2322988,
+      2266953,
+      2228355,
+      2340384,
+      2945348,
+      2384481,
+      2366733,
+      2149125
+    ],
+    "accepted_Mpath": 203,
+    "accepted_hash_Mpath": "a4a7fd52364e805f65237afc1bcaa0eaeac7702c3de7a9024a76a904440e02c1",
+    "descriptor_Mpath": 108,
+    "descriptor_hash_Mpath": "af0b5fc8b9f09dfe0443373cd236b0d7f19e1c178fb3a8654b4b6cd7d157209a",
+    "Mpath_stats": {
+      "state_expansions": 339,
+      "edge_transition_attempts": 862
+    },
+    "Mpath_components_ns": [
+      455488,
+      291740,
+      1094903
+    ],
+    "Mpath_reps_ns": [
+      2670823,
+      2218039,
+      8059980,
+      2579516,
+      2469980,
+      2434246,
+      2354305,
+      2232972,
+      2206762,
+      2369248
+    ],
+    "accepted_Q0": 203,
+    "accepted_hash_Q0": "a4a7fd52364e805f65237afc1bcaa0eaeac7702c3de7a9024a76a904440e02c1",
+    "descriptor_Q0": 108,
+    "descriptor_hash_Q0": "af0b5fc8b9f09dfe0443373cd236b0d7f19e1c178fb3a8654b4b6cd7d157209a",
+    "Q0_stats": {
+      "state_expansions": 1272,
+      "edge_transition_attempts": 2842
+    },
+    "Q0_components_ns": [
+      446124,
+      748921,
+      1013450
+    ],
+    "Q0_reps_ns": [
+      2684063,
+      2868722,
+      2825927,
+      2914621,
+      2776913,
+      2605715,
+      2766277,
+      2810314,
+      2646827,
+      2835151
+    ]
+  },
+  {
+    "seed": 2503,
+    "nodes": 800,
+    "degree": 8,
+    "path": "inputs/s2503_n800_d8.json",
+    "input_sha256": "c567a165f838f17ea826912672ee3f2b4e700bd45386fa6b70046434ed610065",
+    "accepted_M0": 26405,
+    "accepted_hash_M0": "2d45f5f8657678cdca1feb38582f11635a1ba4258e051eb32bc9ff540bc877e2",
+    "descriptor_M0": 1891,
+    "descriptor_hash_M0": "a66a5b6971aee2ecfeabd2a41e1ca414fa7ef9d7f9ed746bc508f620fb52845b",
+    "M0_stats": {
+      "state_expansions": 36871,
+      "edge_transition_attempts": 303519
+    },
+    "M0_components_ns": [
+      2847330,
+      76920433,
+      85024040
+    ],
+    "M0_reps_ns": [
+      149340121,
+      158290547,
+      157324658,
+      149572602,
+      155066618,
+      156086157,
+      164855976,
+      161964885,
+      146473802,
+      148332007
+    ],
+    "accepted_Mpath": 26405,
+    "accepted_hash_Mpath": "2d45f5f8657678cdca1feb38582f11635a1ba4258e051eb32bc9ff540bc877e2",
+    "descriptor_Mpath": 1891,
+    "descriptor_hash_Mpath": "a66a5b6971aee2ecfeabd2a41e1ca414fa7ef9d7f9ed746bc508f620fb52845b",
+    "Mpath_stats": {
+      "state_expansions": 36871,
+      "edge_transition_attempts": 303519
+    },
+    "Mpath_components_ns": [
+      2202316,
+      77460419,
+      81018772
+    ],
+    "Mpath_reps_ns": [
+      170605022,
+      185715894,
+      177539268,
+      165893286,
+      170272170,
+      169750311,
+      172735429,
+      172711868,
+      162799455,
+      157855779
+    ],
+    "accepted_Q0": 26405,
+    "accepted_hash_Q0": "2d45f5f8657678cdca1feb38582f11635a1ba4258e051eb32bc9ff540bc877e2",
+    "descriptor_Q0": 1891,
+    "descriptor_hash_Q0": "a66a5b6971aee2ecfeabd2a41e1ca414fa7ef9d7f9ed746bc508f620fb52845b",
+    "Q0_stats": {
+      "state_expansions": 81871,
+      "edge_transition_attempts": 458360
+    },
+    "Q0_components_ns": [
+      2341485,
+      79809136,
+      76112073
+    ],
+    "Q0_reps_ns": [
+      163052206,
+      162649879,
+      161940487,
+      164692974,
+      167494816,
+      167285259,
+      181698673,
+      175219240,
+      162693956,
+      157045575
+    ]
+  },
+  {
+    "seed": 2503,
+    "nodes": 800,
+    "degree": 32,
+    "path": "inputs/s2503_n800_d32.json",
+    "input_sha256": "28d1df9da5956775f5031a3328029478a713fc84890e938f10c06fcd3ebd7b14",
+    "accepted_M0": 157705,
+    "accepted_hash_M0": "1e3e82b90ca194f967939ee4984cbbcaba534aa65e1ee22baf4769e796c55c5a",
+    "descriptor_M0": 4742,
+    "descriptor_hash_M0": "173ddf75bca3e9afc5ba0beee721c99749f272d6b94b607c3a0b06f20de2b9da",
+    "M0_stats": {
+      "state_expansions": 190524,
+      "edge_transition_attempts": 6133433
+    },
+    "M0_components_ns": [
+      17559977,
+      1196150057,
+      528221206
+    ],
+    "M0_reps_ns": [
+      1998242370,
+      1873668000,
+      1750559878,
+      1926521612,
+      1702047108,
+      2273006301,
+      1733557109,
+      2040060061,
+      1915695361,
+      2107723047
+    ],
+    "accepted_Mpath": 157705,
+    "accepted_hash_Mpath": "1e3e82b90ca194f967939ee4984cbbcaba534aa65e1ee22baf4769e796c55c5a",
+    "descriptor_Mpath": 4742,
+    "descriptor_hash_Mpath": "173ddf75bca3e9afc5ba0beee721c99749f272d6b94b607c3a0b06f20de2b9da",
+    "Mpath_stats": {
+      "state_expansions": 190524,
+      "edge_transition_attempts": 6133433
+    },
+    "Mpath_components_ns": [
+      14854651,
+      1586284507,
+      571357644
+    ],
+    "Mpath_reps_ns": [
+      2452071952,
+      2218372713,
+      2250240528,
+      2310723272,
+      2357004366,
+      2313974152,
+      2551994550,
+      2295799506,
+      2592061200,
+      2606658397
+    ],
+    "accepted_Q0": 157705,
+    "accepted_hash_Q0": "1e3e82b90ca194f967939ee4984cbbcaba534aa65e1ee22baf4769e796c55c5a",
+    "descriptor_Q0": 4742,
+    "descriptor_hash_Q0": "173ddf75bca3e9afc5ba0beee721c99749f272d6b94b607c3a0b06f20de2b9da",
+    "Q0_stats": {
+      "state_expansions": 537367,
+      "edge_transition_attempts": 12222575
+    },
+    "Q0_components_ns": [
+      19619236,
+      1361695507,
+      467989183
+    ],
+    "Q0_reps_ns": [
+      2172529009,
+      1940831809,
+      2219866928,
+      1976103101,
+      1992246328,
+      2508371998,
+      2103900427,
+      1995221464,
+      1975759797,
+      2033268586
+    ]
+  },
+  {
+    "seed": 2609,
+    "nodes": 200,
+    "degree": 2,
+    "path": "inputs/s2609_n200_d2.json",
+    "input_sha256": "33c06207513eb989e0a8aa43ea6eeec297bed150028f1124d8d3b3d620755e89",
+    "accepted_M0": 281,
+    "accepted_hash_M0": "a2f3e20421fbc1f5652fa041ba23853dc9358f108048204bc0280e149d347c11",
+    "descriptor_M0": 124,
+    "descriptor_hash_M0": "2989e1077d705d04da5f2c3e5cfb9fdf6af393c1be974c10418e0e17a3f0e3f9",
+    "M0_stats": {
+      "state_expansions": 438,
+      "edge_transition_attempts": 1194
+    },
+    "M0_components_ns": [
+      244760,
+      592986,
+      1201835
+    ],
+    "M0_reps_ns": [
+      1699807,
+      1690623,
+      1842572,
+      1673497,
+      1666146,
+      1795421,
+      1731845,
+      1698865,
+      1755000,
+      1908202
+    ],
+    "accepted_Mpath": 281,
+    "accepted_hash_Mpath": "a2f3e20421fbc1f5652fa041ba23853dc9358f108048204bc0280e149d347c11",
+    "descriptor_Mpath": 124,
+    "descriptor_hash_Mpath": "2989e1077d705d04da5f2c3e5cfb9fdf6af393c1be974c10418e0e17a3f0e3f9",
+    "Mpath_stats": {
+      "state_expansions": 438,
+      "edge_transition_attempts": 1194
+    },
+    "Mpath_components_ns": [
+      112289,
+      425623,
+      1123687
+    ],
+    "Mpath_reps_ns": [
+      1838596,
+      1910125,
+      1843293,
+      1827820,
+      1999450,
+      1776863,
+      1947691,
+      1715140,
+      1907961,
+      1830064
+    ],
+    "accepted_Q0": 281,
+    "accepted_hash_Q0": "a2f3e20421fbc1f5652fa041ba23853dc9358f108048204bc0280e149d347c11",
+    "descriptor_Q0": 124,
+    "descriptor_hash_Q0": "2989e1077d705d04da5f2c3e5cfb9fdf6af393c1be974c10418e0e17a3f0e3f9",
+    "Q0_stats": {
+      "state_expansions": 1517,
+      "edge_transition_attempts": 3462
+    },
+    "Q0_components_ns": [
+      108975,
+      739376,
+      1202435
+    ],
+    "Q0_reps_ns": [
+      2258460,
+      2219161,
+      2472293,
+      2186712,
+      2257139,
+      2165791,
+      2125569,
+      2219702,
+      2255075,
+      2075504
+    ]
+  },
+  {
+    "seed": 2609,
+    "nodes": 200,
+    "degree": 8,
+    "path": "inputs/s2609_n200_d8.json",
+    "input_sha256": "c53943d6844bc9c1e074f89fa94f7e7d9aeadf9b9e606cec7e86294304dbd8da",
+    "accepted_M0": 8903,
+    "accepted_hash_M0": "cf5ec13a7cf709160c00b9e858386eb537b06ef35692ced284bc8c399e5dba3e",
+    "descriptor_M0": 736,
+    "descriptor_hash_M0": "c0bd5f2bca11c3d00738029cd04fdc025fa4ebb14bad1dbdbd93d32641d579c4",
+    "M0_stats": {
+      "state_expansions": 12191,
+      "edge_transition_attempts": 107284
+    },
+    "M0_components_ns": [
+      408106,
+      28035584,
+      32982164
+    ],
+    "M0_reps_ns": [
+      49367416,
+      52881693,
+      58467557,
+      53374496,
+      43471793,
+      50278411,
+      52961373,
+      53478126,
+      47020325,
+      78910165
+    ],
+    "accepted_Mpath": 8903,
+    "accepted_hash_Mpath": "cf5ec13a7cf709160c00b9e858386eb537b06ef35692ced284bc8c399e5dba3e",
+    "descriptor_Mpath": 736,
+    "descriptor_hash_Mpath": "c0bd5f2bca11c3d00738029cd04fdc025fa4ebb14bad1dbdbd93d32641d579c4",
+    "Mpath_stats": {
+      "state_expansions": 12191,
+      "edge_transition_attempts": 107284
+    },
+    "Mpath_components_ns": [
+      483250,
+      28369058,
+      28403570
+    ],
+    "Mpath_reps_ns": [
+      63985500,
+      51841412,
+      46522581,
+      45414697,
+      53343440,
+      51556672,
+      47472291,
+      48182280,
+      59447970,
+      46153226
+    ],
+    "accepted_Q0": 8903,
+    "accepted_hash_Q0": "cf5ec13a7cf709160c00b9e858386eb537b06ef35692ced284bc8c399e5dba3e",
+    "descriptor_Q0": 736,
+    "descriptor_hash_Q0": "c0bd5f2bca11c3d00738029cd04fdc025fa4ebb14bad1dbdbd93d32641d579c4",
+    "Q0_stats": {
+      "state_expansions": 28302,
+      "edge_transition_attempts": 170906
+    },
+    "Q0_components_ns": [
+      541728,
+      23617753,
+      26838547
+    ],
+    "Q0_reps_ns": [
+      48878828,
+      55045300,
+      48432604,
+      48208435,
+      47834701,
+      49920411,
+      48597984,
+      50532458,
+      49107146,
+      51080936
+    ]
+  },
+  {
+    "seed": 2609,
+    "nodes": 200,
+    "degree": 32,
+    "path": "inputs/s2609_n200_d32.json",
+    "input_sha256": "973d920a44c1ee4b50b938c7c701512755b39ba207c7f19c1d7186a341d71214",
+    "accepted_M0": 39463,
+    "accepted_hash_M0": "95302023fb3fda86f765b55fe8f0ed7428e28d4d9a6456ca3179d3956a01a687",
+    "descriptor_M0": 1189,
+    "descriptor_hash_M0": "5c0225faaaf32c11dc19712ee8c17bed8f83705bcb81e46e2519b5101fb94538",
+    "M0_stats": {
+      "state_expansions": 48403,
+      "edge_transition_attempts": 1585267
+    },
+    "M0_components_ns": [
+      1749201,
+      249580978,
+      106938405
+    ],
+    "M0_reps_ns": [
+      360479332,
+      364167240,
+      406667334,
+      378580960,
+      367430672,
+      391931570,
+      510435791,
+      348267367,
+      330322904,
+      331915485
+    ],
+    "accepted_Mpath": 39463,
+    "accepted_hash_Mpath": "95302023fb3fda86f765b55fe8f0ed7428e28d4d9a6456ca3179d3956a01a687",
+    "descriptor_Mpath": 1189,
+    "descriptor_hash_Mpath": "5c0225faaaf32c11dc19712ee8c17bed8f83705bcb81e46e2519b5101fb94538",
+    "Mpath_stats": {
+      "state_expansions": 48403,
+      "edge_transition_attempts": 1585267
+    },
+    "Mpath_components_ns": [
+      2160973,
+      276775919,
+      109575407
+    ],
+    "Mpath_reps_ns": [
+      449383637,
+      477120611,
+      427710916,
+      469426218,
+      454810888,
+      474585274,
+      408495457,
+      463472501,
+      379804226,
+      452888607
+    ],
+    "accepted_Q0": 39463,
+    "accepted_hash_Q0": "95302023fb3fda86f765b55fe8f0ed7428e28d4d9a6456ca3179d3956a01a687",
+    "descriptor_Q0": 1189,
+    "descriptor_hash_Q0": "5c0225faaaf32c11dc19712ee8c17bed8f83705bcb81e46e2519b5101fb94538",
+    "Q0_stats": {
+      "state_expansions": 134884,
+      "edge_transition_attempts": 3125295
+    },
+    "Q0_components_ns": [
+      1907860,
+      277077695,
+      99916934
+    ],
+    "Q0_reps_ns": [
+      474040312,
+      413842434,
+      416182740,
+      403674162,
+      434295580,
+      414410677,
+      441877037,
+      416706996,
+      364292765,
+      396326133
+    ]
+  },
+  {
+    "seed": 2609,
+    "nodes": 800,
+    "degree": 2,
+    "path": "inputs/s2609_n800_d2.json",
+    "input_sha256": "f7d406e7c4b9d4fd3e21965efc111d3a1b81d311e53b1e1fa360f3af03f0322c",
+    "accepted_M0": 213,
+    "accepted_hash_M0": "cebecbe2b792b44262dfa34f76c3ec3f007e1365659bfd02d8724d33603cb64a",
+    "descriptor_M0": 98,
+    "descriptor_hash_M0": "23dec5612179a76e9e91e9e05985f9abaa809e401d8aafc1fcf57b6cebb101aa",
+    "M0_stats": {
+      "state_expansions": 354,
+      "edge_transition_attempts": 897
+    },
+    "M0_components_ns": [
+      894921,
+      301386,
+      1490280
+    ],
+    "M0_reps_ns": [
+      3138419,
+      2439103,
+      3248435,
+      2257249,
+      2357260,
+      2601588,
+      2463360,
+      2289026,
+      2389558,
+      2337209
+    ],
+    "accepted_Mpath": 213,
+    "accepted_hash_Mpath": "cebecbe2b792b44262dfa34f76c3ec3f007e1365659bfd02d8724d33603cb64a",
+    "descriptor_Mpath": 98,
+    "descriptor_hash_Mpath": "23dec5612179a76e9e91e9e05985f9abaa809e401d8aafc1fcf57b6cebb101aa",
+    "Mpath_stats": {
+      "state_expansions": 354,
+      "edge_transition_attempts": 897
+    },
+    "Mpath_components_ns": [
+      628940,
+      347555,
+      1101954
+    ],
+    "Mpath_reps_ns": [
+      8121613,
+      2533896,
+      2303608,
+      2816563,
+      2557041,
+      2718464,
+      2253083,
+      2292562,
+      2260714,
+      2500936
+    ],
+    "accepted_Q0": 213,
+    "accepted_hash_Q0": "cebecbe2b792b44262dfa34f76c3ec3f007e1365659bfd02d8724d33603cb64a",
+    "descriptor_Q0": 98,
+    "descriptor_hash_Q0": "23dec5612179a76e9e91e9e05985f9abaa809e401d8aafc1fcf57b6cebb101aa",
+    "Q0_stats": {
+      "state_expansions": 1357,
+      "edge_transition_attempts": 3052
+    },
+    "Q0_components_ns": [
+      565184,
+      750143,
+      1000430
+    ],
+    "Q0_reps_ns": [
+      2810624,
+      2936904,
+      2643130,
+      2740768,
+      3339422,
+      2754669,
+      3096706,
+      2595440,
+      2637102,
+      3076585
+    ]
+  },
+  {
+    "seed": 2609,
+    "nodes": 800,
+    "degree": 8,
+    "path": "inputs/s2609_n800_d8.json",
+    "input_sha256": "097aad4542b12b2fc1ade690b096810c8942659ab225d9d9fe35873ba322b9a9",
+    "accepted_M0": 14436,
+    "accepted_hash_M0": "c061a9afd4ece49e11e6e9617008d63fbe2c6bc203b37e331a1d87285919bfd0",
+    "descriptor_M0": 1730,
+    "descriptor_hash_M0": "15689d9449a849b0eb2ea52a2f770d86366ae7fa922f0a440e3c49607700bd97",
+    "M0_stats": {
+      "state_expansions": 21114,
+      "edge_transition_attempts": 173801
+    },
+    "M0_components_ns": [
+      2457751,
+      48486283,
+      49771745
+    ],
+    "M0_reps_ns": [
+      88404279,
+      86291307,
+      77212800,
+      87977604,
+      81175894,
+      80937012,
+      92956149,
+      80588506,
+      79135593,
+      89350043
+    ],
+    "accepted_Mpath": 14436,
+    "accepted_hash_Mpath": "c061a9afd4ece49e11e6e9617008d63fbe2c6bc203b37e331a1d87285919bfd0",
+    "descriptor_Mpath": 1730,
+    "descriptor_hash_Mpath": "15689d9449a849b0eb2ea52a2f770d86366ae7fa922f0a440e3c49607700bd97",
+    "Mpath_stats": {
+      "state_expansions": 21114,
+      "edge_transition_attempts": 173801
+    },
+    "Mpath_components_ns": [
+      1927881,
+      40318812,
+      55627506
+    ],
+    "Mpath_reps_ns": [
+      95238918,
+      92345820,
+      89043143,
+      91052978,
+      86395636,
+      89333695,
+      89318587,
+      88759933,
+      98341340,
+      90909260
+    ],
+    "accepted_Q0": 14436,
+    "accepted_hash_Q0": "c061a9afd4ece49e11e6e9617008d63fbe2c6bc203b37e331a1d87285919bfd0",
+    "descriptor_Q0": 1730,
+    "descriptor_hash_Q0": "15689d9449a849b0eb2ea52a2f770d86366ae7fa922f0a440e3c49607700bd97",
+    "Q0_stats": {
+      "state_expansions": 43075,
+      "edge_transition_attempts": 236745
+    },
+    "Q0_components_ns": [
+      1679466,
+      37501416,
+      44876112
+    ],
+    "Q0_reps_ns": [
+      79838244,
+      83134492,
+      87540463,
+      79612974,
+      90474444,
+      87071175,
+      80542176,
+      88287781,
+      88103621,
+      80627906
+    ]
+  },
+  {
+    "seed": 2609,
+    "nodes": 800,
+    "degree": 32,
+    "path": "inputs/s2609_n800_d32.json",
+    "input_sha256": "d916029f3b984c462887274747b3763ce1f262f9db0105b9ef7ff4eee8131fa7",
+    "accepted_M0": 156279,
+    "accepted_hash_M0": "963334d5d7babf200380bbfbdebc3b57cfa427fbd25af0d29cd66a773c1178e8",
+    "descriptor_M0": 4724,
+    "descriptor_hash_M0": "21e418bbbc62190438780f278d12c453e07692ff31a2b09d46055ed9f58fe87e",
+    "M0_stats": {
+      "state_expansions": 189134,
+      "edge_transition_attempts": 6089186
+    },
+    "M0_components_ns": [
+      8767638,
+      1333179967,
+      517001069
+    ],
+    "M0_reps_ns": [
+      1770305663,
+      2175745595,
+      1731638606,
+      2022245485,
+      2160062954,
+      1802061794,
+      1681537589,
+      1935706866,
+      1756997730,
+      1814143938
+    ],
+    "accepted_Mpath": 156279,
+    "accepted_hash_Mpath": "963334d5d7babf200380bbfbdebc3b57cfa427fbd25af0d29cd66a773c1178e8",
+    "descriptor_Mpath": 4724,
+    "descriptor_hash_Mpath": "21e418bbbc62190438780f278d12c453e07692ff31a2b09d46055ed9f58fe87e",
+    "Mpath_stats": {
+      "state_expansions": 189134,
+      "edge_transition_attempts": 6089186
+    },
+    "Mpath_components_ns": [
+      15064874,
+      1782602052,
+      523404979
+    ],
+    "Mpath_reps_ns": [
+      2244422446,
+      2384297789,
+      2243717587,
+      2352048475,
+      2333013823,
+      2150274989,
+      2374685986,
+      2244182035,
+      2211871942,
+      2275752404
+    ],
+    "accepted_Q0": 156279,
+    "accepted_hash_Q0": "963334d5d7babf200380bbfbdebc3b57cfa427fbd25af0d29cd66a773c1178e8",
+    "descriptor_Q0": 4724,
+    "descriptor_hash_Q0": "21e418bbbc62190438780f278d12c453e07692ff31a2b09d46055ed9f58fe87e",
+    "Q0_stats": {
+      "state_expansions": 532757,
+      "edge_transition_attempts": 12121440
+    },
+    "Q0_components_ns": [
+      18597522,
+      1451443314,
+      457265128
+    ],
+    "Q0_reps_ns": [
+      2018158376,
+      1896619342,
+      1924490710,
+      2158337966,
+      2188217320,
+      2017149191,
+      1962688182,
+      2016578654,
+      2111881342,
+      1942129369
+    ]
+  },
+  {
+    "seed": 2711,
+    "nodes": 200,
+    "degree": 2,
+    "path": "inputs/s2711_n200_d2.json",
+    "input_sha256": "7de99cd922fae765ab58a1b5a12c06cdf54f0d5e52b1f139f93c916b107b9e55",
+    "accepted_M0": 414,
+    "accepted_hash_M0": "7137b3a830c4fb7e633cfeab5960b128ee1efd2817ddf15abcc5520ad0c01da2",
+    "descriptor_M0": 126,
+    "descriptor_hash_M0": "414299c28eaa1b31571e81449b814daef26260480274adeaacc41b5fc5b942c4",
+    "M0_stats": {
+      "state_expansions": 643,
+      "edge_transition_attempts": 1780
+    },
+    "M0_components_ns": [
+      289157,
+      555859,
+      1603562
+    ],
+    "M0_reps_ns": [
+      2095203,
+      2480065,
+      2192159,
+      2086631,
+      2085519,
+      2289397,
+      2118168,
+      2200863,
+      2210307,
+      2382468
+    ],
+    "accepted_Mpath": 414,
+    "accepted_hash_Mpath": "7137b3a830c4fb7e633cfeab5960b128ee1efd2817ddf15abcc5520ad0c01da2",
+    "descriptor_Mpath": 126,
+    "descriptor_hash_Mpath": "414299c28eaa1b31571e81449b814daef26260480274adeaacc41b5fc5b942c4",
+    "Mpath_stats": {
+      "state_expansions": 643,
+      "edge_transition_attempts": 1780
+    },
+    "Mpath_components_ns": [
+      110988,
+      604543,
+      1467737
+    ],
+    "Mpath_reps_ns": [
+      2229206,
+      2441136,
+      2098579,
+      2092620,
+      2093981,
+      2194193,
+      2289066,
+      2089355,
+      2417050,
+      2139851
+    ],
+    "accepted_Q0": 414,
+    "accepted_hash_Q0": "7137b3a830c4fb7e633cfeab5960b128ee1efd2817ddf15abcc5520ad0c01da2",
+    "descriptor_Q0": 126,
+    "descriptor_hash_Q0": "414299c28eaa1b31571e81449b814daef26260480274adeaacc41b5fc5b942c4",
+    "Q0_stats": {
+      "state_expansions": 2313,
+      "edge_transition_attempts": 5389
+    },
+    "Q0_components_ns": [
+      103667,
+      1165620,
+      1393604
+    ],
+    "Q0_reps_ns": [
+      2907741,
+      2814940,
+      2806157,
+      2717564,
+      2714619,
+      2691064,
+      3214693,
+      3138559,
+      2819207,
+      3017386
+    ]
+  },
+  {
+    "seed": 2711,
+    "nodes": 200,
+    "degree": 8,
+    "path": "inputs/s2711_n200_d8.json",
+    "input_sha256": "6cceacb4980d751d5f4a7c86f36dda82418def27912f1688ff03128cc8fa5260",
+    "accepted_M0": 17017,
+    "accepted_hash_M0": "8e7e8ed65e7050f345997d31dfb3dcd6d29d2dfaaa5e7ea81d2917faab2c07ff",
+    "descriptor_M0": 754,
+    "descriptor_hash_M0": "13b25d216ea5d12e80dcf1a58e8055b62dc65599ab2d632454984268e300b528",
+    "M0_stats": {
+      "state_expansions": 23207,
+      "edge_transition_attempts": 203924
+    },
+    "M0_components_ns": [
+      338741,
+      49310687,
+      42752025
+    ],
+    "M0_reps_ns": [
+      90497748,
+      93859754,
+      81467442,
+      81668977,
+      79613263,
+      81612972,
+      81792844,
+      84963231,
+      80869307,
+      83843327
+    ],
+    "accepted_Mpath": 17017,
+    "accepted_hash_Mpath": "8e7e8ed65e7050f345997d31dfb3dcd6d29d2dfaaa5e7ea81d2917faab2c07ff",
+    "descriptor_Mpath": 754,
+    "descriptor_hash_Mpath": "13b25d216ea5d12e80dcf1a58e8055b62dc65599ab2d632454984268e300b528",
+    "Mpath_stats": {
+      "state_expansions": 23207,
+      "edge_transition_attempts": 203924
+    },
+    "Mpath_components_ns": [
+      379473,
+      39543649,
+      42572392
+    ],
+    "Mpath_reps_ns": [
+      89048880,
+      87569696,
+      96082861,
+      112198816,
+      104181890,
+      99332889,
+      152889055,
+      102107032,
+      88361505,
+      88499524
+    ],
+    "accepted_Q0": 17017,
+    "accepted_hash_Q0": "8e7e8ed65e7050f345997d31dfb3dcd6d29d2dfaaa5e7ea81d2917faab2c07ff",
+    "descriptor_Q0": 754,
+    "descriptor_hash_Q0": "13b25d216ea5d12e80dcf1a58e8055b62dc65599ab2d632454984268e300b528",
+    "Q0_stats": {
+      "state_expansions": 64713,
+      "edge_transition_attempts": 419786
+    },
+    "Q0_components_ns": [
+      344740,
+      50590779,
+      43077635
+    ],
+    "Q0_reps_ns": [
+      93933876,
+      94614954,
+      94392439,
+      94832794,
+      94651890,
+      94727906,
+      94660513,
+      101056662,
+      94303055,
+      102144449
+    ]
+  },
+  {
+    "seed": 2711,
+    "nodes": 200,
+    "degree": 32,
+    "path": "inputs/s2711_n200_d32.json",
+    "input_sha256": "13e0ddb4f8668bc92ac006178bb7f08074d8f4a98862997aaac8f58d0f08e530",
+    "accepted_M0": 39405,
+    "accepted_hash_M0": "c4f3dbdbbfe02c410555170a0d0c31592235c26577a859940e2134b65b1392ca",
+    "descriptor_M0": 1188,
+    "descriptor_hash_M0": "2f0177b355033d44d06fad4ee564f92444789d740ce026943a7ca1d1d7196676",
+    "M0_stats": {
+      "state_expansions": 48231,
+      "edge_transition_attempts": 1579255
+    },
+    "M0_components_ns": [
+      8282569,
+      239485180,
+      112936184
+    ],
+    "M0_reps_ns": [
+      351388734,
+      377833459,
+      360809449,
+      398133970,
+      361981638,
+      346804176,
+      392268504,
+      527712909,
+      393427834,
+      368740008
+    ],
+    "accepted_Mpath": 39405,
+    "accepted_hash_Mpath": "c4f3dbdbbfe02c410555170a0d0c31592235c26577a859940e2134b65b1392ca",
+    "descriptor_Mpath": 1188,
+    "descriptor_hash_Mpath": "2f0177b355033d44d06fad4ee564f92444789d740ce026943a7ca1d1d7196676",
+    "Mpath_stats": {
+      "state_expansions": 48231,
+      "edge_transition_attempts": 1579255
+    },
+    "Mpath_components_ns": [
+      2011660,
+      287576679,
+      109694610
+    ],
+    "Mpath_reps_ns": [
+      416152150,
+      458576467,
+      454859235,
+      410606687,
+      442077876,
+      406952765,
+      450491726,
+      420556266,
+      423580452,
+      397021821
+    ],
+    "accepted_Q0": 39405,
+    "accepted_hash_Q0": "c4f3dbdbbfe02c410555170a0d0c31592235c26577a859940e2134b65b1392ca",
+    "descriptor_Q0": 1188,
+    "descriptor_hash_Q0": "2f0177b355033d44d06fad4ee564f92444789d740ce026943a7ca1d1d7196676",
+    "Q0_stats": {
+      "state_expansions": 134660,
+      "edge_transition_attempts": 3119035
+    },
+    "Q0_components_ns": [
+      1972622,
+      270807040,
+      133052758
+    ],
+    "Q0_reps_ns": [
+      396202258,
+      402186829,
+      401503562,
+      387520089,
+      399299816,
+      456530225,
+      421599161,
+      390692483,
+      396459923,
+      391052588
+    ]
+  },
+  {
+    "seed": 2711,
+    "nodes": 800,
+    "degree": 2,
+    "path": "inputs/s2711_n800_d2.json",
+    "input_sha256": "803802cb0fcc4fc22cc0e115e0e59cb4f5ffee541bc0ac8c4930b8deb00213f8",
+    "accepted_M0": 267,
+    "accepted_hash_M0": "0a0cd7a528c86e198948e8c68b08af1d7d04bb066b9bc290659223f05dcd3c80",
+    "descriptor_M0": 133,
+    "descriptor_hash_M0": "4ecbb12b8a36d006043c3a7ab88dcb5fc337a1ea1f21bb96868e0a63693a1f40",
+    "M0_stats": {
+      "state_expansions": 402,
+      "edge_transition_attempts": 1017
+    },
+    "M0_components_ns": [
+      593106,
+      343509,
+      1390189
+    ],
+    "M0_reps_ns": [
+      2680748,
+      2519986,
+      2401206,
+      2821801,
+      2487146,
+      2402477,
+      2641178,
+      2887300,
+      2598794,
+      2479394
+    ],
+    "accepted_Mpath": 267,
+    "accepted_hash_Mpath": "0a0cd7a528c86e198948e8c68b08af1d7d04bb066b9bc290659223f05dcd3c80",
+    "descriptor_Mpath": 133,
+    "descriptor_hash_Mpath": "4ecbb12b8a36d006043c3a7ab88dcb5fc337a1ea1f21bb96868e0a63693a1f40",
+    "Mpath_stats": {
+      "state_expansions": 402,
+      "edge_transition_attempts": 1017
+    },
+    "Mpath_components_ns": [
+      492213,
+      379804,
+      1207383
+    ],
+    "Mpath_reps_ns": [
+      2762952,
+      2529820,
+      11337798,
+      2579564,
+      2705285,
+      2766518,
+      2414096,
+      2925408,
+      2578723,
+      2649090
+    ],
+    "accepted_Q0": 267,
+    "accepted_hash_Q0": "0a0cd7a528c86e198948e8c68b08af1d7d04bb066b9bc290659223f05dcd3c80",
+    "descriptor_Q0": 133,
+    "descriptor_hash_Q0": "4ecbb12b8a36d006043c3a7ab88dcb5fc337a1ea1f21bb96868e0a63693a1f40",
+    "Q0_stats": {
+      "state_expansions": 1516,
+      "edge_transition_attempts": 3325
+    },
+    "Q0_components_ns": [
+      498553,
+      767749,
+      6819477
+    ],
+    "Q0_reps_ns": [
+      3178469,
+      3169716,
+      5823403,
+      3639595,
+      3331050,
+      3162565,
+      2909673,
+      3243558,
+      2891966,
+      3264999
+    ]
+  },
+  {
+    "seed": 2711,
+    "nodes": 800,
+    "degree": 8,
+    "path": "inputs/s2711_n800_d8.json",
+    "input_sha256": "243fa877ab2faa14df99a5f73c14d44d8e3eed8f76636f8519ccd0f6db3435de",
+    "accepted_M0": 35864,
+    "accepted_hash_M0": "2a9b920bd23636affd4d6ddc28bec0c6def5150ae20afd61731cc9701a9abdd1",
+    "descriptor_M0": 1881,
+    "descriptor_hash_M0": "2165cb418224247da51cb27b6e927c6591c075181b774b2b6d7f34d61e44aaac",
+    "M0_stats": {
+      "state_expansions": 49459,
+      "edge_transition_attempts": 406724
+    },
+    "M0_components_ns": [
+      2553886,
+      93966773,
+      98348348
+    ],
+    "M0_reps_ns": [
+      202737147,
+      205443514,
+      204163948,
+      205405089,
+      194631703,
+      219063212,
+      214405078,
+      193384128,
+      201117466,
+      198235154
+    ],
+    "accepted_Mpath": 35864,
+    "accepted_hash_Mpath": "2a9b920bd23636affd4d6ddc28bec0c6def5150ae20afd61731cc9701a9abdd1",
+    "descriptor_Mpath": 1881,
+    "descriptor_hash_Mpath": "2165cb418224247da51cb27b6e927c6591c075181b774b2b6d7f34d61e44aaac",
+    "Mpath_stats": {
+      "state_expansions": 49459,
+      "edge_transition_attempts": 406724
+    },
+    "Mpath_components_ns": [
+      2042064,
+      101119312,
+      107256438
+    ],
+    "Mpath_reps_ns": [
+      218313736,
+      220355269,
+      217909680,
+      224336425,
+      234396804,
+      241793181,
+      230295031,
+      221508053,
+      226672180,
+      216478399
+    ],
+    "accepted_Q0": 35864,
+    "accepted_hash_Q0": "2a9b920bd23636affd4d6ddc28bec0c6def5150ae20afd61731cc9701a9abdd1",
+    "descriptor_Q0": 1881,
+    "descriptor_hash_Q0": "2165cb418224247da51cb27b6e927c6591c075181b774b2b6d7f34d61e44aaac",
+    "Q0_stats": {
+      "state_expansions": 116924,
+      "edge_transition_attempts": 667800
+    },
+    "Q0_components_ns": [
+      9621638,
+      104705457,
+      101681711
+    ],
+    "Q0_reps_ns": [
+      208521891,
+      212685257,
+      209908930,
+      214824633,
+      214010813,
+      240767092,
+      214355594,
+      217663208,
+      215975710,
+      218301582
+    ]
+  },
+  {
+    "seed": 2711,
+    "nodes": 800,
+    "degree": 32,
+    "path": "inputs/s2711_n800_d32.json",
+    "input_sha256": "10e5bccd807b2af01568af58f2525355f69883dc9f432512332adf7ab8e6df6c",
+    "accepted_M0": 157983,
+    "accepted_hash_M0": "b29241cf0ccec9cda8b5510ecf7dbbede906f37670375cf6f8e963cceb5fc35a",
+    "descriptor_M0": 4748,
+    "descriptor_hash_M0": "c4c878a0e2c4c0f4bef9853a3b5b022f29bbeb0a9e842c63dbf4e9b80fccb78c",
+    "M0_stats": {
+      "state_expansions": 190850,
+      "edge_transition_attempts": 6140115
+    },
+    "M0_components_ns": [
+      18405671,
+      1151918111,
+      513780753
+    ],
+    "M0_reps_ns": [
+      1805771873,
+      2156763573,
+      1833580607,
+      1812511085,
+      1884460082,
+      1867970646,
+      1927243992,
+      1834124893,
+      1980789651,
+      1923512954
+    ],
+    "accepted_Mpath": 157983,
+    "accepted_hash_Mpath": "b29241cf0ccec9cda8b5510ecf7dbbede906f37670375cf6f8e963cceb5fc35a",
+    "descriptor_Mpath": 4748,
+    "descriptor_hash_Mpath": "c4c878a0e2c4c0f4bef9853a3b5b022f29bbeb0a9e842c63dbf4e9b80fccb78c",
+    "Mpath_stats": {
+      "state_expansions": 190850,
+      "edge_transition_attempts": 6140115
+    },
+    "Mpath_components_ns": [
+      17435046,
+      1903878705,
+      578831808
+    ],
+    "Mpath_reps_ns": [
+      2457105583,
+      2175118513,
+      2453224767,
+      2548750220,
+      2364577660,
+      2419550200,
+      2145514698,
+      2342101352,
+      2327239583,
+      2198292334
+    ],
+    "accepted_Q0": 157983,
+    "accepted_hash_Q0": "b29241cf0ccec9cda8b5510ecf7dbbede906f37670375cf6f8e963cceb5fc35a",
+    "descriptor_Q0": 4748,
+    "descriptor_hash_Q0": "c4c878a0e2c4c0f4bef9853a3b5b022f29bbeb0a9e842c63dbf4e9b80fccb78c",
+    "Q0_stats": {
+      "state_expansions": 539439,
+      "edge_transition_attempts": 12272427
+    },
+    "Q0_components_ns": [
+      18733685,
+      1518970722,
+      537293793
+    ],
+    "Q0_reps_ns": [
+      1998784934,
+      1968877361,
+      2630972626,
+      2458443809,
+      2147767993,
+      2400177200,
+      2160883472,
+      2064000253,
+      1991471736,
+      1991323343
+    ]
+  },
+  {
+    "seed": 2801,
+    "nodes": 200,
+    "degree": 2,
+    "path": "inputs/s2801_n200_d2.json",
+    "input_sha256": "f13ee60150721b5999ba974a0bd0b06d2d2264a1c6710ea71b19d01c1849d98c",
+    "accepted_M0": 285,
+    "accepted_hash_M0": "d54e97a0e95abbf83abd415851abd8448fb7d6887da50597d64fb2c6f1f1104c",
+    "descriptor_M0": 149,
+    "descriptor_hash_M0": "882048aac3661d76d853c110304276fb679e716b4815cc368e28d45d1fb3ed42",
+    "M0_stats": {
+      "state_expansions": 415,
+      "edge_transition_attempts": 1141
+    },
+    "M0_components_ns": [
+      234193,
+      409748,
+      1235375
+    ],
+    "M0_reps_ns": [
+      1772657,
+      1771725,
+      1763332,
+      1755791,
+      1762121,
+      1752997,
+      1751775,
+      1779617,
+      1766337,
+      1810073
+    ],
+    "accepted_Mpath": 285,
+    "accepted_hash_Mpath": "d54e97a0e95abbf83abd415851abd8448fb7d6887da50597d64fb2c6f1f1104c",
+    "descriptor_Mpath": 149,
+    "descriptor_hash_Mpath": "882048aac3661d76d853c110304276fb679e716b4815cc368e28d45d1fb3ed42",
+    "Mpath_stats": {
+      "state_expansions": 415,
+      "edge_transition_attempts": 1141
+    },
+    "Mpath_components_ns": [
+      102625,
+      393293,
+      1164868
+    ],
+    "Mpath_reps_ns": [
+      1766296,
+      1764424,
+      1775631,
+      1784584,
+      1762631,
+      1756402,
+      1772356,
+      1752937,
+      1779516,
+      1778125
+    ],
+    "accepted_Q0": 285,
+    "accepted_hash_Q0": "d54e97a0e95abbf83abd415851abd8448fb7d6887da50597d64fb2c6f1f1104c",
+    "descriptor_Q0": 149,
+    "descriptor_hash_Q0": "882048aac3661d76d853c110304276fb679e716b4815cc368e28d45d1fb3ed42",
+    "Q0_stats": {
+      "state_expansions": 1523,
+      "edge_transition_attempts": 3516
+    },
+    "Q0_components_ns": [
+      103697,
+      799307,
+      1142304
+    ],
+    "Q0_reps_ns": [
+      2193963,
+      2205489,
+      2183958,
+      2194193,
+      2174853,
+      2185540,
+      2192710,
+      2177548,
+      2174343,
+      2390118
+    ]
+  },
+  {
+    "seed": 2801,
+    "nodes": 200,
+    "degree": 8,
+    "path": "inputs/s2801_n200_d8.json",
+    "input_sha256": "8b36d0cd1b7a76dae965cb66b2339fc2ae26de0ea427a70be233b2a916feb84f",
+    "accepted_M0": 13814,
+    "accepted_hash_M0": "d7860abd68a1c9fc3f1bff184a1b54888b1b6efd1970eaa1dc83cdde58dadb90",
+    "descriptor_M0": 769,
+    "descriptor_hash_M0": "3b1096855a343420d6bab825e7f79092d68a4e75d92c8a6e81d97e91fd7ae959",
+    "M0_stats": {
+      "state_expansions": 18619,
+      "edge_transition_attempts": 164387
+    },
+    "M0_components_ns": [
+      371281,
+      28704850,
+      35718819
+    ],
+    "M0_reps_ns": [
+      64501676,
+      64447775,
+      69072928,
+      66583319,
+      66875961,
+      65031176,
+      66545502,
+      72004665,
+      73329024,
+      68853236
+    ],
+    "accepted_Mpath": 13814,
+    "accepted_hash_Mpath": "d7860abd68a1c9fc3f1bff184a1b54888b1b6efd1970eaa1dc83cdde58dadb90",
+    "descriptor_Mpath": 769,
+    "descriptor_hash_Mpath": "3b1096855a343420d6bab825e7f79092d68a4e75d92c8a6e81d97e91fd7ae959",
+    "Mpath_stats": {
+      "state_expansions": 18619,
+      "edge_transition_attempts": 164387
+    },
+    "Mpath_components_ns": [
+      320274,
+      31027676,
+      35038452
+    ],
+    "Mpath_reps_ns": [
+      69498491,
+      68162613,
+      67802200,
+      77325367,
+      79023191,
+      76910071,
+      75157243,
+      113206257,
+      69199018,
+      84346898
+    ],
+    "accepted_Q0": 13814,
+    "accepted_hash_Q0": "d7860abd68a1c9fc3f1bff184a1b54888b1b6efd1970eaa1dc83cdde58dadb90",
+    "descriptor_Q0": 769,
+    "descriptor_hash_Q0": "3b1096855a343420d6bab825e7f79092d68a4e75d92c8a6e81d97e91fd7ae959",
+    "Q0_stats": {
+      "state_expansions": 46871,
+      "edge_transition_attempts": 291831
+    },
+    "Q0_components_ns": [
+      351200,
+      47168286,
+      34781655
+    ],
+    "Q0_reps_ns": [
+      70966617,
+      80969679,
+      83073387,
+      71788048,
+      76180730,
+      73157345,
+      84295612,
+      82312418,
+      86256002,
+      72748999
+    ]
+  },
+  {
+    "seed": 2801,
+    "nodes": 200,
+    "degree": 32,
+    "path": "inputs/s2801_n200_d32.json",
+    "input_sha256": "ffc8ef34da846a56e7b94ed1aef020b1fff9229aab092f4dc738eaa449ed72b9",
+    "accepted_M0": 38946,
+    "accepted_hash_M0": "5c15c4b5fde1d22d4dd9a42c2b789d9e73476b0c98a7fcf3f2b89cf3ba88b0b8",
+    "descriptor_M0": 1187,
+    "descriptor_hash_M0": "2847efc3933e4ac4b1c372080321ddc64a30fdb18e3efc00ac6bdda5360b2c23",
+    "M0_stats": {
+      "state_expansions": 47833,
+      "edge_transition_attempts": 1566733
+    },
+    "M0_components_ns": [
+      1940239,
+      243158407,
+      100245413
+    ],
+    "M0_reps_ns": [
+      344725556,
+      344534052,
+      361687577,
+      350016226,
+      384636226,
+      402419216,
+      370192478,
+      373431184,
+      393625969,
+      379723581
+    ],
+    "accepted_Mpath": 38946,
+    "accepted_hash_Mpath": "5c15c4b5fde1d22d4dd9a42c2b789d9e73476b0c98a7fcf3f2b89cf3ba88b0b8",
+    "descriptor_Mpath": 1187,
+    "descriptor_hash_Mpath": "2847efc3933e4ac4b1c372080321ddc64a30fdb18e3efc00ac6bdda5360b2c23",
+    "Mpath_stats": {
+      "state_expansions": 47833,
+      "edge_transition_attempts": 1566733
+    },
+    "Mpath_components_ns": [
+      1762511,
+      273304872,
+      114398572
+    ],
+    "Mpath_reps_ns": [
+      405639676,
+      394670306,
+      388836107,
+      450280950,
+      448624640,
+      413731926,
+      419439725,
+      438849742,
+      489999300,
+      428463709
+    ],
+    "accepted_Q0": 38946,
+    "accepted_hash_Q0": "5c15c4b5fde1d22d4dd9a42c2b789d9e73476b0c98a7fcf3f2b89cf3ba88b0b8",
+    "descriptor_Q0": 1187,
+    "descriptor_hash_Q0": "2847efc3933e4ac4b1c372080321ddc64a30fdb18e3efc00ac6bdda5360b2c23",
+    "Q0_stats": {
+      "state_expansions": 133911,
+      "edge_transition_attempts": 3110563
+    },
+    "Q0_components_ns": [
+      1609781,
+      270403693,
+      101339485
+    ],
+    "Q0_reps_ns": [
+      406287806,
+      405302597,
+      372281643,
+      389940384,
+      400770767,
+      393596044,
+      396172343,
+      410476968,
+      429268785,
+      437544141
+    ]
+  },
+  {
+    "seed": 2801,
+    "nodes": 800,
+    "degree": 2,
+    "path": "inputs/s2801_n800_d2.json",
+    "input_sha256": "99d25dcff41db09a837795d32c851df67eb3457636362b64c5bf6e0a701d5e20",
+    "accepted_M0": 248,
+    "accepted_hash_M0": "5dcad43f7ab948654399eebcc524b977affb34621abfbdbe1c5e297f400d1947",
+    "descriptor_M0": 126,
+    "descriptor_hash_M0": "faa9f73751d46f2637a8a79eba8883ca1ee7f9fe57f5fe5867278e0549fb2d5f",
+    "M0_stats": {
+      "state_expansions": 391,
+      "edge_transition_attempts": 981
+    },
+    "M0_components_ns": [
+      661899,
+      330699,
+      1328506
+    ],
+    "M0_reps_ns": [
+      2320224,
+      2470401,
+      2305231,
+      3087653,
+      2371341,
+      2498653,
+      2290008,
+      2294555,
+      2363930,
+      2528288
+    ],
+    "accepted_Mpath": 248,
+    "accepted_hash_Mpath": "5dcad43f7ab948654399eebcc524b977affb34621abfbdbe1c5e297f400d1947",
+    "descriptor_Mpath": 126,
+    "descriptor_hash_Mpath": "faa9f73751d46f2637a8a79eba8883ca1ee7f9fe57f5fe5867278e0549fb2d5f",
+    "Mpath_stats": {
+      "state_expansions": 391,
+      "edge_transition_attempts": 981
+    },
+    "Mpath_components_ns": [
+      447215,
+      488087,
+      1124057
+    ],
+    "Mpath_reps_ns": [
+      2453435,
+      2394015,
+      2316207,
+      6375407,
+      2305682,
+      2337991,
+      2311841,
+      2291610,
+      2680358,
+      2394907
+    ],
+    "accepted_Q0": 248,
+    "accepted_hash_Q0": "5dcad43f7ab948654399eebcc524b977affb34621abfbdbe1c5e297f400d1947",
+    "descriptor_Q0": 126,
+    "descriptor_hash_Q0": "faa9f73751d46f2637a8a79eba8883ca1ee7f9fe57f5fe5867278e0549fb2d5f",
+    "Q0_stats": {
+      "state_expansions": 1489,
+      "edge_transition_attempts": 3242
+    },
+    "Q0_components_ns": [
+      472624,
+      748600,
+      1205090
+    ],
+    "Q0_reps_ns": [
+      2845036,
+      8547908,
+      2775621,
+      2741620,
+      2776492,
+      2777404,
+      2770123,
+      2754109,
+      2868552,
+      7298411
+    ]
+  },
+  {
+    "seed": 2801,
+    "nodes": 800,
+    "degree": 8,
+    "path": "inputs/s2801_n800_d8.json",
+    "input_sha256": "921b3fd0af6dcc6c0d2f4d155749110488e30ea5fb790f2a8cd2dc91dad319dc",
+    "accepted_M0": 16061,
+    "accepted_hash_M0": "e914aace874fd095c11f511a4a97d578fedf3d1043ad171be6302c06ed215c1e",
+    "descriptor_M0": 1826,
+    "descriptor_hash_M0": "0d07e522ea00b882efcbc306dc47a2e60d98b6dc359887d84aa76d1677ea3189",
+    "M0_stats": {
+      "state_expansions": 23333,
+      "edge_transition_attempts": 192266
+    },
+    "M0_components_ns": [
+      2010155,
+      48859389,
+      50858297
+    ],
+    "M0_reps_ns": [
+      109488680,
+      88098236,
+      99720124,
+      93006727,
+      94318348,
+      100202372,
+      100855128,
+      132371598,
+      117386988,
+      113448772
+    ],
+    "accepted_Mpath": 16061,
+    "accepted_hash_Mpath": "e914aace874fd095c11f511a4a97d578fedf3d1043ad171be6302c06ed215c1e",
+    "descriptor_Mpath": 1826,
+    "descriptor_hash_Mpath": "0d07e522ea00b882efcbc306dc47a2e60d98b6dc359887d84aa76d1677ea3189",
+    "Mpath_stats": {
+      "state_expansions": 23333,
+      "edge_transition_attempts": 192266
+    },
+    "Mpath_components_ns": [
+      1993480,
+      42880019,
+      59474397
+    ],
+    "Mpath_reps_ns": [
+      150957003,
+      101324206,
+      101870891,
+      98407622,
+      99535425,
+      102546541,
+      129079376,
+      120415381,
+      110509734,
+      110561172
+    ],
+    "accepted_Q0": 16061,
+    "accepted_hash_Q0": "e914aace874fd095c11f511a4a97d578fedf3d1043ad171be6302c06ed215c1e",
+    "descriptor_Q0": 1826,
+    "descriptor_hash_Q0": "0d07e522ea00b882efcbc306dc47a2e60d98b6dc359887d84aa76d1677ea3189",
+    "Q0_stats": {
+      "state_expansions": 47619,
+      "edge_transition_attempts": 261144
+    },
+    "Q0_components_ns": [
+      4223227,
+      38659777,
+      50332172
+    ],
+    "Q0_reps_ns": [
+      101984638,
+      105015664,
+      90794588,
+      101704560,
+      88460243,
+      92245067,
+      91676579,
+      98644309,
+      117084412,
+      102412449
+    ]
+  },
+  {
+    "seed": 2801,
+    "nodes": 800,
+    "degree": 32,
+    "path": "inputs/s2801_n800_d32.json",
+    "input_sha256": "596d71f8e57bbae8bb6c22782d02e5e5b34aa121c1820ce4d346476b869572ad",
+    "accepted_M0": 153450,
+    "accepted_hash_M0": "718f99a05943329c32d8e7e8ed8d884fd1e44f34d2ba4efc004df62957753dd6",
+    "descriptor_M0": 4736,
+    "descriptor_hash_M0": "60a0021b7a847d20b6a5df3fdcc6e3c88f8142e77c866bf0f41de5cca6510882",
+    "M0_stats": {
+      "state_expansions": 185554,
+      "edge_transition_attempts": 5972627
+    },
+    "M0_components_ns": [
+      9092958,
+      1288217856,
+      512470622
+    ],
+    "M0_reps_ns": [
+      2177064057,
+      1839628088,
+      1807417727,
+      1793756484,
+      1772802253,
+      2130806249,
+      2075888160,
+      1996997378,
+      1871745642,
+      1839571642
+    ],
+    "accepted_Mpath": 153450,
+    "accepted_hash_Mpath": "718f99a05943329c32d8e7e8ed8d884fd1e44f34d2ba4efc004df62957753dd6",
+    "descriptor_Mpath": 4736,
+    "descriptor_hash_Mpath": "60a0021b7a847d20b6a5df3fdcc6e3c88f8142e77c866bf0f41de5cca6510882",
+    "Mpath_stats": {
+      "state_expansions": 185554,
+      "edge_transition_attempts": 5972627
+    },
+    "Mpath_components_ns": [
+      17278300,
+      2004167832,
+      618535819
+    ],
+    "Mpath_reps_ns": [
+      2192810546,
+      2195594233,
+      2382729604,
+      2237830311,
+      2190605084,
+      2593975461,
+      2355525724,
+      2494371231,
+      2530666526,
+      2454105613
+    ],
+    "accepted_Q0": 153450,
+    "accepted_hash_Q0": "718f99a05943329c32d8e7e8ed8d884fd1e44f34d2ba4efc004df62957753dd6",
+    "descriptor_Q0": 4736,
+    "descriptor_hash_Q0": "60a0021b7a847d20b6a5df3fdcc6e3c88f8142e77c866bf0f41de5cca6510882",
+    "Q0_stats": {
+      "state_expansions": 523202,
+      "edge_transition_attempts": 11901338
+    },
+    "Q0_components_ns": [
+      29044587,
+      1796246202,
+      545829987
+    ],
+    "Q0_reps_ns": [
+      1939051239,
+      1784036931,
+      1951696784,
+      1988867192,
+      1930117155,
+      2150525975,
+      2163360342,
+      2029591311,
+      1987659280,
+      1837466287
+    ]
+  },
+  {
+    "seed": 2903,
+    "nodes": 200,
+    "degree": 2,
+    "path": "inputs/s2903_n200_d2.json",
+    "input_sha256": "63ec14afbf1251be5a5f2d579e4d664789eb1034e64a8fa84eca3dcbbbaec889",
+    "accepted_M0": 284,
+    "accepted_hash_M0": "f4e0a790568beebef1250944a84ee3697f9ee4aaf555e19170b704177c9b3e0f",
+    "descriptor_M0": 121,
+    "descriptor_hash_M0": "0721ff459bb04c917044f2dc8eabf4a4337db141360faf6b447d1e9e930859d4",
+    "M0_stats": {
+      "state_expansions": 428,
+      "edge_transition_attempts": 1194
+    },
+    "M0_components_ns": [
+      212551,
+      336347,
+      1160532
+    ],
+    "M0_reps_ns": [
+      1709491,
+      1710843,
+      1894771,
+      1819106,
+      1779747,
+      1669942,
+      1674178,
+      1704754,
+      1702671,
+      1661128
+    ],
+    "accepted_Mpath": 284,
+    "accepted_hash_Mpath": "f4e0a790568beebef1250944a84ee3697f9ee4aaf555e19170b704177c9b3e0f",
+    "descriptor_Mpath": 121,
+    "descriptor_hash_Mpath": "0721ff459bb04c917044f2dc8eabf4a4337db141360faf6b447d1e9e930859d4",
+    "Mpath_stats": {
+      "state_expansions": 428,
+      "edge_transition_attempts": 1194
+    },
+    "Mpath_components_ns": [
+      248375,
+      383058,
+      1097708
+    ],
+    "Mpath_reps_ns": [
+      1745516,
+      1975573,
+      1881050,
+      1700427,
+      1695991,
+      1659956,
+      1709792,
+      1777494,
+      1677693,
+      1646386
+    ],
+    "accepted_Q0": 284,
+    "accepted_hash_Q0": "f4e0a790568beebef1250944a84ee3697f9ee4aaf555e19170b704177c9b3e0f",
+    "descriptor_Q0": 121,
+    "descriptor_hash_Q0": "0721ff459bb04c917044f2dc8eabf4a4337db141360faf6b447d1e9e930859d4",
+    "Q0_stats": {
+      "state_expansions": 1618,
+      "edge_transition_attempts": 3803
+    },
+    "Q0_components_ns": [
+      102655,
+      814039,
+      1202916
+    ],
+    "Q0_reps_ns": [
+      2142135,
+      2196747,
+      2259232,
+      2274374,
+      2147102,
+      2126461,
+      2128484,
+      2137357,
+      2251590,
+      2132049
+    ]
+  },
+  {
+    "seed": 2903,
+    "nodes": 200,
+    "degree": 8,
+    "path": "inputs/s2903_n200_d8.json",
+    "input_sha256": "3f22a6e918d43a0bf72855b21c21855537b853879f4b90aed1e3760aaf9a808b",
+    "accepted_M0": 9784,
+    "accepted_hash_M0": "fd9f3756de827d4d25800defffd8a86437eb41045c78fe93baafe0bae66978b9",
+    "descriptor_M0": 685,
+    "descriptor_hash_M0": "70dcfa7e22cfcfda3d1f0dce925272f679515f3aa4f4b42faa85d443622d27e5",
+    "M0_stats": {
+      "state_expansions": 13653,
+      "edge_transition_attempts": 119881
+    },
+    "M0_components_ns": [
+      353674,
+      30349464,
+      26241581
+    ],
+    "M0_reps_ns": [
+      47623685,
+      48044781,
+      53229590,
+      49814513,
+      46057591,
+      52063109,
+      49056498,
+      47429512,
+      50067796,
+      48223812
+    ],
+    "accepted_Mpath": 9784,
+    "accepted_hash_Mpath": "fd9f3756de827d4d25800defffd8a86437eb41045c78fe93baafe0bae66978b9",
+    "descriptor_Mpath": 685,
+    "descriptor_hash_Mpath": "70dcfa7e22cfcfda3d1f0dce925272f679515f3aa4f4b42faa85d443622d27e5",
+    "Mpath_stats": {
+      "state_expansions": 13653,
+      "edge_transition_attempts": 119881
+    },
+    "Mpath_components_ns": [
+      383809,
+      21005986,
+      25872083
+    ],
+    "Mpath_reps_ns": [
+      47629584,
+      59904729,
+      55042787,
+      48491926,
+      50730115,
+      60206884,
+      52296732,
+      56717035,
+      64217960,
+      63592296
+    ],
+    "accepted_Q0": 9784,
+    "accepted_hash_Q0": "fd9f3756de827d4d25800defffd8a86437eb41045c78fe93baafe0bae66978b9",
+    "descriptor_Q0": 685,
+    "descriptor_hash_Q0": "70dcfa7e22cfcfda3d1f0dce925272f679515f3aa4f4b42faa85d443622d27e5",
+    "Q0_stats": {
+      "state_expansions": 32892,
+      "edge_transition_attempts": 203527
+    },
+    "Q0_components_ns": [
+      413905,
+      24640975,
+      24991443
+    ],
+    "Q0_reps_ns": [
+      58505074,
+      50689254,
+      52528762,
+      61912580,
+      59801943,
+      53199394,
+      52803806,
+      62055806,
+      72938537,
+      52183379
+    ]
+  },
+  {
+    "seed": 2903,
+    "nodes": 200,
+    "degree": 32,
+    "path": "inputs/s2903_n200_d32.json",
+    "input_sha256": "30b60b550d82df8d8a4b94afa64797703f87f2b5fc7e5c41aba6add3baea368b",
+    "accepted_M0": 39113,
+    "accepted_hash_M0": "2ee45a0e773798197cbd87cec72af763cdad6e899dc568b25621c7ca86244e38",
+    "descriptor_M0": 1192,
+    "descriptor_hash_M0": "b8d6735604e9c9c91c7ddec86bbc73cabdb0e789d656148284e95cb1c0af62d9",
+    "M0_stats": {
+      "state_expansions": 47935,
+      "edge_transition_attempts": 1569841
+    },
+    "M0_components_ns": [
+      1895472,
+      255446445,
+      115996749
+    ],
+    "M0_reps_ns": [
+      345155643,
+      344545089,
+      363314380,
+      361600462,
+      341466760,
+      392784425,
+      388530141,
+      361631313,
+      346168920,
+      370539396
+    ],
+    "accepted_Mpath": 39113,
+    "accepted_hash_Mpath": "2ee45a0e773798197cbd87cec72af763cdad6e899dc568b25621c7ca86244e38",
+    "descriptor_Mpath": 1192,
+    "descriptor_hash_Mpath": "b8d6735604e9c9c91c7ddec86bbc73cabdb0e789d656148284e95cb1c0af62d9",
+    "Mpath_stats": {
+      "state_expansions": 47935,
+      "edge_transition_attempts": 1569841
+    },
+    "Mpath_components_ns": [
+      2005378,
+      303625954,
+      124891860
+    ],
+    "Mpath_reps_ns": [
+      411930368,
+      400143897,
+      417124081,
+      407596983,
+      492751096,
+      424278902,
+      404442270,
+      436754321,
+      393085615,
+      395474423
+    ],
+    "accepted_Q0": 39113,
+    "accepted_hash_Q0": "2ee45a0e773798197cbd87cec72af763cdad6e899dc568b25621c7ca86244e38",
+    "descriptor_Q0": 1192,
+    "descriptor_hash_Q0": "b8d6735604e9c9c91c7ddec86bbc73cabdb0e789d656148284e95cb1c0af62d9",
+    "Q0_stats": {
+      "state_expansions": 134244,
+      "edge_transition_attempts": 3115497
+    },
+    "Q0_components_ns": [
+      1760669,
+      271143459,
+      113504747
+    ],
+    "Q0_reps_ns": [
+      376887594,
+      383253679,
+      386149992,
+      409678226,
+      453251030,
+      412643895,
+      410599517,
+      420059488,
+      381480720,
+      379468871
+    ]
+  },
+  {
+    "seed": 2903,
+    "nodes": 800,
+    "degree": 2,
+    "path": "inputs/s2903_n800_d2.json",
+    "input_sha256": "79a88da0d2eb8b1387563555a5f88d6437441cd0f3db4f5986b5206224e7d77f",
+    "accepted_M0": 232,
+    "accepted_hash_M0": "63a6f24b0379ba4e395ac2090df87f493696134e589f0ad121526865e2740636",
+    "descriptor_M0": 111,
+    "descriptor_hash_M0": "a0571121f394a569572d3e71b4899b4a55a945c4492031f94d88f18bed4bfff8",
+    "M0_stats": {
+      "state_expansions": 370,
+      "edge_transition_attempts": 927
+    },
+    "M0_components_ns": [
+      591333,
+      395056,
+      1422578
+    ],
+    "M0_reps_ns": [
+      7491073,
+      2204660,
+      2502619,
+      2211580,
+      2225571,
+      2161064,
+      2328116,
+      2298381,
+      2289137,
+      2304161
+    ],
+    "accepted_Mpath": 232,
+    "accepted_hash_Mpath": "63a6f24b0379ba4e395ac2090df87f493696134e589f0ad121526865e2740636",
+    "descriptor_Mpath": 111,
+    "descriptor_hash_Mpath": "a0571121f394a569572d3e71b4899b4a55a945c4492031f94d88f18bed4bfff8",
+    "Mpath_stats": {
+      "state_expansions": 370,
+      "edge_transition_attempts": 927
+    },
+    "Mpath_components_ns": [
+      454006,
+      309998,
+      1090927
+    ],
+    "Mpath_reps_ns": [
+      2219172,
+      2289588,
+      2217118,
+      2192932,
+      2175355,
+      2402988,
+      2367876,
+      2333654,
+      2210238,
+      2180023
+    ],
+    "accepted_Q0": 232,
+    "accepted_hash_Q0": "63a6f24b0379ba4e395ac2090df87f493696134e589f0ad121526865e2740636",
+    "descriptor_Q0": 111,
+    "descriptor_hash_Q0": "a0571121f394a569572d3e71b4899b4a55a945c4492031f94d88f18bed4bfff8",
+    "Q0_stats": {
+      "state_expansions": 1381,
+      "edge_transition_attempts": 3064
+    },
+    "Q0_components_ns": [
+      469279,
+      743743,
+      1183217
+    ],
+    "Q0_reps_ns": [
+      3686417,
+      2711646,
+      2789192,
+      2696712,
+      2807571,
+      2630523,
+      2606256,
+      2741029,
+      2617473,
+      2876604
+    ]
+  },
+  {
+    "seed": 2903,
+    "nodes": 800,
+    "degree": 8,
+    "path": "inputs/s2903_n800_d8.json",
+    "input_sha256": "83962e1a5ba7ae2ccfda2af2cdee91c693e684ed98f74af7ec85f90500466480",
+    "accepted_M0": 38942,
+    "accepted_hash_M0": "897258bb2a3ddeb0ec00ed4cd82473d0dd82f7380df163197f1f6be43e067536",
+    "descriptor_M0": 1880,
+    "descriptor_hash_M0": "c8e61d7ebb1048377830cf669061c4ceded57393d5500f2c017834ef4ad3e306",
+    "M0_stats": {
+      "state_expansions": 53271,
+      "edge_transition_attempts": 437831
+    },
+    "M0_components_ns": [
+      2210819,
+      101928938,
+      100730598
+    ],
+    "M0_reps_ns": [
+      229735537,
+      244704941,
+      216540557,
+      204903907,
+      219340623,
+      203051379,
+      201558813,
+      252033163,
+      208913463,
+      207315209
+    ],
+    "accepted_Mpath": 38942,
+    "accepted_hash_Mpath": "897258bb2a3ddeb0ec00ed4cd82473d0dd82f7380df163197f1f6be43e067536",
+    "descriptor_Mpath": 1880,
+    "descriptor_hash_Mpath": "c8e61d7ebb1048377830cf669061c4ceded57393d5500f2c017834ef4ad3e306",
+    "Mpath_stats": {
+      "state_expansions": 53271,
+      "edge_transition_attempts": 437831
+    },
+    "Mpath_components_ns": [
+      2152400,
+      108142972,
+      113143234
+    ],
+    "Mpath_reps_ns": [
+      271335806,
+      261222704,
+      231168352,
+      272684666,
+      241377325,
+      228032594,
+      239321977,
+      246628379,
+      241458925,
+      239764017
+    ],
+    "accepted_Q0": 38942,
+    "accepted_hash_Q0": "897258bb2a3ddeb0ec00ed4cd82473d0dd82f7380df163197f1f6be43e067536",
+    "descriptor_Q0": 1880,
+    "descriptor_hash_Q0": "c8e61d7ebb1048377830cf669061c4ceded57393d5500f2c017834ef4ad3e306",
+    "Q0_stats": {
+      "state_expansions": 129502,
+      "edge_transition_attempts": 744820
+    },
+    "Q0_components_ns": [
+      11541430,
+      117936353,
+      106458379
+    ],
+    "Q0_reps_ns": [
+      249676303,
+      252558068,
+      237169994,
+      220028673,
+      248008758,
+      250472857,
+      218670742,
+      232953427,
+      228647522,
+      228563115
+    ]
+  },
+  {
+    "seed": 2903,
+    "nodes": 800,
+    "degree": 32,
+    "path": "inputs/s2903_n800_d32.json",
+    "input_sha256": "b202d6000ac36ede7d261776e9851b14d4c28460884fbf31a1971f2c0c7c4923",
+    "accepted_M0": 157374,
+    "accepted_hash_M0": "bb64c2b592b56f875d5f39d35fc47c8faac14c7fb255bcab6f3c717f90f47cda",
+    "descriptor_M0": 4731,
+    "descriptor_hash_M0": "08e03eccdae2dfb56c53d7c49288b8798c6c69a772df7b407c87f172028135c6",
+    "M0_stats": {
+      "state_expansions": 190129,
+      "edge_transition_attempts": 6121357
+    },
+    "M0_components_ns": [
+      23480362,
+      1340486977,
+      518075142
+    ],
+    "M0_reps_ns": [
+      1882268119,
+      1995029970,
+      1949079848,
+      2042606595,
+      1818674874,
+      1932326434,
+      1907216534,
+      1784416452,
+      1750327487,
+      1820105676
+    ],
+    "accepted_Mpath": 157374,
+    "accepted_hash_Mpath": "bb64c2b592b56f875d5f39d35fc47c8faac14c7fb255bcab6f3c717f90f47cda",
+    "descriptor_Mpath": 4731,
+    "descriptor_hash_Mpath": "08e03eccdae2dfb56c53d7c49288b8798c6c69a772df7b407c87f172028135c6",
+    "Mpath_stats": {
+      "state_expansions": 190129,
+      "edge_transition_attempts": 6121357
+    },
+    "Mpath_components_ns": [
+      15687126,
+      2023333402,
+      564850538
+    ],
+    "Mpath_reps_ns": [
+      2733750692,
+      2281584331,
+      2603878205,
+      2628772201,
+      2310746147,
+      2660352095,
+      2266014022,
+      2317377054,
+      2222617037,
+      2140502373
+    ],
+    "accepted_Q0": 157374,
+    "accepted_hash_Q0": "bb64c2b592b56f875d5f39d35fc47c8faac14c7fb255bcab6f3c717f90f47cda",
+    "descriptor_Q0": 4731,
+    "descriptor_hash_Q0": "08e03eccdae2dfb56c53d7c49288b8798c6c69a772df7b407c87f172028135c6",
+    "Q0_stats": {
+      "state_expansions": 535601,
+      "edge_transition_attempts": 12177505
+    },
+    "Q0_components_ns": [
+      18104311,
+      1504377513,
+      533655787
+    ],
+    "Q0_reps_ns": [
+      2086591154,
+      2150131685,
+      2130178135,
+      1936521496,
+      2222226798,
+      2118331929,
+      2311400380,
+      1949132884,
+      1938949183,
+      2081337327
+    ]
+  },
+  {
+    "seed": 3001,
+    "nodes": 200,
+    "degree": 2,
+    "path": "inputs/s3001_n200_d2.json",
+    "input_sha256": "401e67cc720b4bbb1d0c55c3d3f9555de2d6fc7a3efa8f26a45a039aa823baf8",
+    "accepted_M0": 256,
+    "accepted_hash_M0": "3db3f598c05aacfabc95f4fa4ab775d1243180202e905ce79c416066ab211e06",
+    "descriptor_M0": 106,
+    "descriptor_hash_M0": "c2c191381b9e3ed8df561a859189d3a4a0620abbff853df83d9b3d1ab585bcbc",
+    "M0_stats": {
+      "state_expansions": 423,
+      "edge_transition_attempts": 1173
+    },
+    "M0_components_ns": [
+      237929,
+      359753,
+      1092620
+    ],
+    "M0_reps_ns": [
+      1595859,
+      2415788,
+      1662300,
+      1840369,
+      2199191,
+      1665224,
+      1586445,
+      1720147,
+      1551003,
+      1550932
+    ],
+    "accepted_Mpath": 256,
+    "accepted_hash_Mpath": "3db3f598c05aacfabc95f4fa4ab775d1243180202e905ce79c416066ab211e06",
+    "descriptor_Mpath": 106,
+    "descriptor_hash_Mpath": "c2c191381b9e3ed8df561a859189d3a4a0620abbff853df83d9b3d1ab585bcbc",
+    "Mpath_stats": {
+      "state_expansions": 423,
+      "edge_transition_attempts": 1173
+    },
+    "Mpath_components_ns": [
+      104768,
+      383889,
+      1150307
+    ],
+    "Mpath_reps_ns": [
+      1582911,
+      3765707,
+      3183117,
+      1859909,
+      1913249,
+      1571554,
+      1666427,
+      1611744,
+      1560286,
+      1538033
+    ],
+    "accepted_Q0": 256,
+    "accepted_hash_Q0": "3db3f598c05aacfabc95f4fa4ab775d1243180202e905ce79c416066ab211e06",
+    "descriptor_Q0": 106,
+    "descriptor_hash_Q0": "c2c191381b9e3ed8df561a859189d3a4a0620abbff853df83d9b3d1ab585bcbc",
+    "Q0_stats": {
+      "state_expansions": 1647,
+      "edge_transition_attempts": 3964
+    },
+    "Q0_components_ns": [
+      144248,
+      807209,
+      980821
+    ],
+    "Q0_reps_ns": [
+      2006620,
+      4190503,
+      4595890,
+      2320464,
+      2512784,
+      2450380,
+      2184459,
+      2057637,
+      2042695,
+      2041142
+    ]
+  },
+  {
+    "seed": 3001,
+    "nodes": 200,
+    "degree": 8,
+    "path": "inputs/s3001_n200_d8.json",
+    "input_sha256": "c05bcfbc468b08367caceee20dc39afe27ede310bad9e38292f853a7cf4976b5",
+    "accepted_M0": 13268,
+    "accepted_hash_M0": "20822ad078cb97768f6290a2aac2a8c99ddd9fe094615faecca93de862d111cb",
+    "descriptor_M0": 741,
+    "descriptor_hash_M0": "325e1c5bd5977ae03cfa8dee1f91b2bd9ebe774ea24d411ebc7a53597c38addf",
+    "M0_stats": {
+      "state_expansions": 18697,
+      "edge_transition_attempts": 163944
+    },
+    "M0_components_ns": [
+      567607,
+      31005170,
+      39229660
+    ],
+    "M0_reps_ns": [
+      76002849,
+      71373950,
+      64972474,
+      68559680,
+      104017494,
+      71615675,
+      64691689,
+      65337955,
+      72111252,
+      71731780
+    ],
+    "accepted_Mpath": 13268,
+    "accepted_hash_Mpath": "20822ad078cb97768f6290a2aac2a8c99ddd9fe094615faecca93de862d111cb",
+    "descriptor_Mpath": 741,
+    "descriptor_hash_Mpath": "325e1c5bd5977ae03cfa8dee1f91b2bd9ebe774ea24d411ebc7a53597c38addf",
+    "Mpath_stats": {
+      "state_expansions": 18697,
+      "edge_transition_attempts": 163944
+    },
+    "Mpath_components_ns": [
+      336077,
+      33311342,
+      35763205
+    ],
+    "Mpath_reps_ns": [
+      77029540,
+      71684649,
+      77444807,
+      77610787,
+      69804130,
+      84259007,
+      68863909,
+      146693208,
+      84887275,
+      83922218
+    ],
+    "accepted_Q0": 13268,
+    "accepted_hash_Q0": "20822ad078cb97768f6290a2aac2a8c99ddd9fe094615faecca93de862d111cb",
+    "descriptor_Q0": 741,
+    "descriptor_hash_Q0": "325e1c5bd5977ae03cfa8dee1f91b2bd9ebe774ea24d411ebc7a53597c38addf",
+    "Q0_stats": {
+      "state_expansions": 45154,
+      "edge_transition_attempts": 280143
+    },
+    "Q0_components_ns": [
+      348076,
+      35503683,
+      33610734
+    ],
+    "Q0_reps_ns": [
+      71728475,
+      70585559,
+      71711539,
+      68662536,
+      73421236,
+      84211985,
+      80131274,
+      70406308,
+      81373440,
+      74210263
+    ]
+  },
+  {
+    "seed": 3001,
+    "nodes": 200,
+    "degree": 32,
+    "path": "inputs/s3001_n200_d32.json",
+    "input_sha256": "87c30fc858790891f4972ff6f456f1983b751eac7ea88cb035113d3a22bfaa68",
+    "accepted_M0": 39254,
+    "accepted_hash_M0": "c4cdcf5cc02dc5db97883e2e2b98ed75df977596b8e877bc9b9588db0ad55f3c",
+    "descriptor_M0": 1188,
+    "descriptor_hash_M0": "700ef5680ff5d5a7ecbf58410660360d67e9b264749df1b686e47370f1e27d34",
+    "M0_stats": {
+      "state_expansions": 48095,
+      "edge_transition_attempts": 1574684
+    },
+    "M0_components_ns": [
+      1866629,
+      252314652,
+      112974970
+    ],
+    "M0_reps_ns": [
+      430665786,
+      385896003,
+      355321790,
+      394632090,
+      353163440,
+      332330371,
+      407646393,
+      373440931,
+      406891473,
+      352638307
+    ],
+    "accepted_Mpath": 39254,
+    "accepted_hash_Mpath": "c4cdcf5cc02dc5db97883e2e2b98ed75df977596b8e877bc9b9588db0ad55f3c",
+    "descriptor_Mpath": 1188,
+    "descriptor_hash_Mpath": "700ef5680ff5d5a7ecbf58410660360d67e9b264749df1b686e47370f1e27d34",
+    "Mpath_stats": {
+      "state_expansions": 48095,
+      "edge_transition_attempts": 1574684
+    },
+    "Mpath_components_ns": [
+      1866979,
+      320907201,
+      119811043
+    ],
+    "Mpath_reps_ns": [
+      473593318,
+      573202138,
+      437062919,
+      466061383,
+      420617445,
+      460647011,
+      530628850,
+      500317137,
+      412489657,
+      421776460
+    ],
+    "accepted_Q0": 39254,
+    "accepted_hash_Q0": "c4cdcf5cc02dc5db97883e2e2b98ed75df977596b8e877bc9b9588db0ad55f3c",
+    "descriptor_Q0": 1188,
+    "descriptor_hash_Q0": "700ef5680ff5d5a7ecbf58410660360d67e9b264749df1b686e47370f1e27d34",
+    "Q0_stats": {
+      "state_expansions": 135555,
+      "edge_transition_attempts": 3152922
+    },
+    "Q0_components_ns": [
+      1908842,
+      279712586,
+      104512942
+    ],
+    "Q0_reps_ns": [
+      435837034,
+      410334614,
+      402062070,
+      485135116,
+      461409638,
+      371521962,
+      442236747,
+      447990710,
+      424060760,
+      379790419
+    ]
+  },
+  {
+    "seed": 3001,
+    "nodes": 800,
+    "degree": 2,
+    "path": "inputs/s3001_n800_d2.json",
+    "input_sha256": "51a557391b338e529f1ba59a6c79eaf74acb6aad958618383883ec15bc8d7213",
+    "accepted_M0": 234,
+    "accepted_hash_M0": "4209ef33bf3026b3289dbb3e831de9820ea4e0c13e92ecffc68ff3125de8f37d",
+    "descriptor_M0": 114,
+    "descriptor_hash_M0": "2efdd1c3cde260da6abf3db854ff63b3d6975b0cb88a3d2800aa25ad4bd2088b",
+    "M0_stats": {
+      "state_expansions": 342,
+      "edge_transition_attempts": 851
+    },
+    "M0_components_ns": [
+      644193,
+      288245,
+      1147532
+    ],
+    "M0_reps_ns": [
+      2490491,
+      2195295,
+      2175396,
+      2190798,
+      2196246,
+      2193693,
+      2171269,
+      2322116,
+      2226802,
+      2263989
+    ],
+    "accepted_Mpath": 234,
+    "accepted_hash_Mpath": "4209ef33bf3026b3289dbb3e831de9820ea4e0c13e92ecffc68ff3125de8f37d",
+    "descriptor_Mpath": 114,
+    "descriptor_hash_Mpath": "2efdd1c3cde260da6abf3db854ff63b3d6975b0cb88a3d2800aa25ad4bd2088b",
+    "Mpath_stats": {
+      "state_expansions": 342,
+      "edge_transition_attempts": 851
+    },
+    "Mpath_components_ns": [
+      485292,
+      269266,
+      1106681
+    ],
+    "Mpath_reps_ns": [
+      2288245,
+      2161154,
+      2180823,
+      2155535,
+      2201745,
+      2173232,
+      2177719,
+      2215145,
+      2172591,
+      2202145
+    ],
+    "accepted_Q0": 234,
+    "accepted_hash_Q0": "4209ef33bf3026b3289dbb3e831de9820ea4e0c13e92ecffc68ff3125de8f37d",
+    "descriptor_Q0": 114,
+    "descriptor_hash_Q0": "2efdd1c3cde260da6abf3db854ff63b3d6975b0cb88a3d2800aa25ad4bd2088b",
+    "Q0_stats": {
+      "state_expansions": 1380,
+      "edge_transition_attempts": 2981
+    },
+    "Q0_components_ns": [
+      480055,
+      691914,
+      1077096
+    ],
+    "Q0_reps_ns": [
+      8285571,
+      2649000,
+      2599816,
+      2606886,
+      2591503,
+      2635149,
+      2631514,
+      2636461,
+      2609501,
+      2794390
+    ]
+  },
+  {
+    "seed": 3001,
+    "nodes": 800,
+    "degree": 8,
+    "path": "inputs/s3001_n800_d8.json",
+    "input_sha256": "d9cab7f56b286abede80d421c185b80fc146749d91b1c73532d5dcd6fee03494",
+    "accepted_M0": 36637,
+    "accepted_hash_M0": "740425b0507265b6f46266c42f528c75004e19c64825d7b0160fd47f7fe04635",
+    "descriptor_M0": 1920,
+    "descriptor_hash_M0": "f82169360f03c7ce3dd9f1de4198e8a36a593277327f57f39dc3f08a184e2d43",
+    "M0_stats": {
+      "state_expansions": 50238,
+      "edge_transition_attempts": 412423
+    },
+    "M0_components_ns": [
+      2341916,
+      94752503,
+      101793825
+    ],
+    "M0_reps_ns": [
+      322535685,
+      205177061,
+      215940676,
+      233421732,
+      224474893,
+      208337414,
+      215658678,
+      239822057,
+      237189802,
+      211582883
+    ],
+    "accepted_Mpath": 36637,
+    "accepted_hash_Mpath": "740425b0507265b6f46266c42f528c75004e19c64825d7b0160fd47f7fe04635",
+    "descriptor_Mpath": 1920,
+    "descriptor_hash_Mpath": "f82169360f03c7ce3dd9f1de4198e8a36a593277327f57f39dc3f08a184e2d43",
+    "Mpath_stats": {
+      "state_expansions": 50238,
+      "edge_transition_attempts": 412423
+    },
+    "Mpath_components_ns": [
+      2291410,
+      101732202,
+      114675537
+    ],
+    "Mpath_reps_ns": [
+      258742284,
+      236264675,
+      262352896,
+      245927137,
+      239711932,
+      286928491,
+      250517118,
+      250459120,
+      257673615,
+      274545176
+    ],
+    "accepted_Q0": 36637,
+    "accepted_hash_Q0": "740425b0507265b6f46266c42f528c75004e19c64825d7b0160fd47f7fe04635",
+    "descriptor_Q0": 1920,
+    "descriptor_hash_Q0": "f82169360f03c7ce3dd9f1de4198e8a36a593277327f57f39dc3f08a184e2d43",
+    "Q0_stats": {
+      "state_expansions": 116803,
+      "edge_transition_attempts": 659611
+    },
+    "Q0_components_ns": [
+      1921531,
+      106847938,
+      111113268
+    ],
+    "Q0_reps_ns": [
+      228187398,
+      235481878,
+      218271404,
+      259254371,
+      223731173,
+      214447770,
+      226300179,
+      225827814,
+      233466285,
+      260351569
+    ]
+  },
+  {
+    "seed": 3001,
+    "nodes": 800,
+    "degree": 32,
+    "path": "inputs/s3001_n800_d32.json",
+    "input_sha256": "786cac79df75f1ea77d143f84d6577be1f6c5a84c5f7c47c49ea71488758399d",
+    "accepted_M0": 158353,
+    "accepted_hash_M0": "8693100068566d8f0339d98c3ce68e1da232057667362689a0d83678fadd8091",
+    "descriptor_M0": 4758,
+    "descriptor_hash_M0": "1dbc38b922d45883e0f1866407612502cdc4ef800fb9561dbd9968a74dc6070c",
+    "M0_stats": {
+      "state_expansions": 191283,
+      "edge_transition_attempts": 6157835
+    },
+    "M0_components_ns": [
+      22294427,
+      1407188016,
+      501864899
+    ],
+    "M0_reps_ns": [
+      1906815448,
+      1682579265,
+      1737958270,
+      1837333687,
+      1811467352,
+      1919141176,
+      1750307096,
+      2018389757,
+      1835652158,
+      1837343141
+    ],
+    "accepted_Mpath": 158353,
+    "accepted_hash_Mpath": "8693100068566d8f0339d98c3ce68e1da232057667362689a0d83678fadd8091",
+    "descriptor_Mpath": 4758,
+    "descriptor_hash_Mpath": "1dbc38b922d45883e0f1866407612502cdc4ef800fb9561dbd9968a74dc6070c",
+    "Mpath_stats": {
+      "state_expansions": 191283,
+      "edge_transition_attempts": 6157835
+    },
+    "Mpath_components_ns": [
+      16895083,
+      1780892325,
+      538787615
+    ],
+    "Mpath_reps_ns": [
+      2448026520,
+      2422930378,
+      2381812507,
+      2509274564,
+      2441925526,
+      2319075112,
+      2651358256,
+      2562776379,
+      2401142190,
+      2348838420
+    ],
+    "accepted_Q0": 158353,
+    "accepted_hash_Q0": "8693100068566d8f0339d98c3ce68e1da232057667362689a0d83678fadd8091",
+    "descriptor_Q0": 4758,
+    "descriptor_hash_Q0": "1dbc38b922d45883e0f1866407612502cdc4ef800fb9561dbd9968a74dc6070c",
+    "Q0_stats": {
+      "state_expansions": 539968,
+      "edge_transition_attempts": 12285465
+    },
+    "Q0_components_ns": [
+      18723433,
+      1429085562,
+      471202404
+    ],
+    "Q0_reps_ns": [
+      2076657826,
+      2039286525,
+      2022682303,
+      2114378302,
+      2148260745,
+      2045347314,
+      2663096886,
+      2391111523,
+      2326095671,
+      1953098320
+    ]
+  }
+]

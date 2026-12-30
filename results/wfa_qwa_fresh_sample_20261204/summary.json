@@ -1,0 +1,89 @@
+{
+  "status": "FAIL",
+  "protocol": "research/R2_WFA_PROBABILITY_VALIDITY_PLAN.md",
+  "analytic_sqrt_hankel_rank": 3,
+  "sample_sizes": [
+    100,
+    500,
+    2000,
+    10000
+  ],
+  "seeds": [
+    41,
+    43,
+    47,
+    53,
+    59
+  ],
+  "by_sample_size": {
+    "100": {
+      "convergent": 0,
+      "total": 5,
+      "mean_l1_if_convergent": null
+    },
+    "500": {
+      "convergent": 0,
+      "total": 5,
+      "mean_l1_if_convergent": null
+    },
+    "2000": {
+      "convergent": 0,
+      "total": 5,
+      "mean_l1_if_convergent": null
+    },
+    "10000": {
+      "convergent": 0,
+      "total": 5,
+      "mean_l1_if_convergent": null
+    }
+  },
+  "mean_reduction_100_to_10000": null,
+  "relative_reduction": null,
+  "paired_seed_bootstrap_95_ci": null,
+  "mean_curve_nonincreasing": false,
+  "all_fits_convergent_nonnegative": false,
+  "per_seed_errors": {
+    "41": {
+      "100": null,
+      "500": null,
+      "2000": null,
+      "10000": null
+    },
+    "43": {
+      "100": null,
+      "500": null,
+      "2000": null,
+      "10000": null
+    },
+    "47": {
+      "100": null,
+      "500": null,
+      "2000": null,
+      "10000": null
+    },
+    "53": {
+      "100": null,
+      "500": null,
+      "2000": null,
+      "10000": null
+    },
+    "59": {
+      "100": null,
+      "500": null,
+      "2000": null,
+      "10000": null
+    }
+  },
+  "source_support_mass_length_0_to_8": 0.9987222677581441,
+  "wall_seconds": 0.26782976100003,
+  "peak_rss_kib": 44908,
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "exposed_cpu_count": 5,
+  "thread_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "cases": {
+    "bytewise_stream_matches_legacy_serialization": true,
+    "empty_child_file_preserved": true,
+    "large_file_streamed_with_bounded_python_memory": true,
+    "newline_delimited_row_count_exact": true,
+    "parent_child_rss_fields_are_consistent": true,
+    "unterminated_child_line_rejected": true
+  },
+  "environment": {
+    "backend": "Python buffered I/O + tracemalloc",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "precision": "byte-preserving file I/O",
+    "python": "3.12.14"
+  },
+  "large_fixture_actual_bytes": 12583176,
+  "large_fixture_peak_traced_python_bytes": 2106582,
+  "large_fixture_rows": 47128,
+  "large_fixture_sha256": "e0996536f4baea1a1232d4d0ccf0353367811e3a85db0b92abab3df4147ab88f",
+  "large_fixture_target_bytes": 12582912,
+  "rss_accounting": {
+    "child_peak_rss_kib": 0,
+    "child_system_cpu_ns": 0,
+    "child_user_cpu_ns": 0,
+    "conservative_parent_plus_child_peak_rss_kib": 15212,
+    "end_to_end_wall_ns": 15453,
+    "estimated_total_cpu_ns": 12319,
+    "parent_peak_rss_kib": 15212,
+    "parent_process_cpu_ns": 11828
+  },
+  "scope": "temporary synthetic JSONL fixtures only; no registered worlds, model assets or task scores",
+  "status": "PASS_MECHANICS_ONLY"
+}

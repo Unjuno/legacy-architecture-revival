@@ -1,0 +1,9 @@
+{
+  "clauses": 22,
+  "disjointness_pairs": 3,
+  "fixture_cases": 5,
+  "fixture_sha256": "0c681906b3a8fb22d662ce723c4962d39af979a9ac1732f821e6417b062456ad",
+  "scope": "structural schema only; no independent English-semantic review, model, corpus, or H1/H2/H3 result",
+  "status": "STRUCTURAL_CONSISTENCY_PASS",
+  "typed_edges": 23
+}

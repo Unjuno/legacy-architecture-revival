@@ -1,0 +1,2 @@
+experiments/faustus_minimal/dfa_reconstruction/r258.cpp:20:33: missed: couldn't vectorize loop
+experiments/faustus_minimal/dfa_reconstruction/r258.cpp:20:33: missed: not vectorized: unsupported control flow in loop.

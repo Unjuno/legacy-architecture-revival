@@ -1,0 +1,84 @@
+{
+  "rules": [
+    {
+      "body1": 0,
+      "body2": 0,
+      "head": 4
+    },
+    {
+      "body1": 0,
+      "body2": 1,
+      "head": 4
+    },
+    {
+      "body1": 0,
+      "body2": 2,
+      "head": 5
+    },
+    {
+      "body1": 0,
+      "body2": 3,
+      "head": 4
+    },
+    {
+      "body1": 1,
+      "body2": 0,
+      "head": 6
+    },
+    {
+      "body1": 1,
+      "body2": 1,
+      "head": 7
+    },
+    {
+      "body1": 1,
+      "body2": 2,
+      "head": 6
+    },
+    {
+      "body1": 1,
+      "body2": 3,
+      "head": 4
+    },
+    {
+      "body1": 2,
+      "body2": 0,
+      "head": 5
+    },
+    {
+      "body1": 2,
+      "body2": 1,
+      "head": 7
+    },
+    {
+      "body1": 2,
+      "body2": 2,
+      "head": 6
+    },
+    {
+      "body1": 2,
+      "body2": 3,
+      "head": 5
+    },
+    {
+      "body1": 3,
+      "body2": 0,
+      "head": 7
+    },
+    {
+      "body1": 3,
+      "body2": 1,
+      "head": 7
+    },
+    {
+      "body1": 3,
+      "body2": 2,
+      "head": 5
+    },
+    {
+      "body1": 3,
+      "body2": 3,
+      "head": 6
+    }
+  ]
+}

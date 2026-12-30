@@ -1,0 +1,1179 @@
+{
+  "bound_document_sha256": {
+    "amendment_001": "30937d3716b5882712796bb67694dafe47d82094260fc796d0bd3f8ee745ec1d",
+    "amendment_002": "cf3335a11c19921575f128a7f48f4f04074bdcbe0c4e7077d306e62008575f0e",
+    "amendment_003": "adcb01c4216ef9f6f47452efe0530b2114e1e32cc9f89058c8c3b045d841c5cf",
+    "amendment_004": "c36ed1d7042ae3ffc0bda54c8eebe15fc619d5a2afecc0ec1d47b02de142f08b",
+    "amendment_005": "04a28e8bbcc533c84628411cb17250d12c00d37b5d279a289706b0f51ac306f5",
+    "amendment_007": "c476e15e141ca25d1dcbd11691b846d4b4095ca9f3bfeb4b46c31d892ff5e9d1",
+    "amendment_008": "88c88aa2f2adcb6b7cdc7008bd6e3012dbf2d5701de247974a605cad25ccac2c",
+    "audit_spec": "74206d2a486231f276331e02d5bddc782d126787652e4b748225cacfa928b4ca",
+    "r75_plan": "4f1dfdf1b565b5260be84dccbc9f981b982c52339d89286a76237ad2bd98675c",
+    "source_crosswalk": "f04f993ce88dd28c3f3ea6b1c71d1d77b10dd233ad010c20748a9b8f952e9274"
+  },
+  "cross_split_trigger_overlap_adjudications": [
+    {
+      "adjudication": null,
+      "label": "C",
+      "phrase": "all",
+      "split_pair": [
+        "train",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "C",
+      "phrase": "all",
+      "split_pair": [
+        "train",
+        "validation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "C",
+      "phrase": "all",
+      "split_pair": [
+        "validation",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "C",
+      "phrase": "allowed",
+      "split_pair": [
+        "train",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "C",
+      "phrase": "allowed",
+      "split_pair": [
+        "train",
+        "validation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "C",
+      "phrase": "allowed",
+      "split_pair": [
+        "validation",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "C",
+      "phrase": "every",
+      "split_pair": [
+        "train",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "C",
+      "phrase": "every",
+      "split_pair": [
+        "train",
+        "validation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "C",
+      "phrase": "every",
+      "split_pair": [
+        "validation",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "C",
+      "phrase": "type",
+      "split_pair": [
+        "train",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "C",
+      "phrase": "type",
+      "split_pair": [
+        "train",
+        "validation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "C",
+      "phrase": "type",
+      "split_pair": [
+        "validation",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "C",
+      "phrase": "value",
+      "split_pair": [
+        "train",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "C",
+      "phrase": "value",
+      "split_pair": [
+        "train",
+        "validation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "C",
+      "phrase": "value",
+      "split_pair": [
+        "validation",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "D",
+      "phrase": "broader",
+      "split_pair": [
+        "train",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "D",
+      "phrase": "broader",
+      "split_pair": [
+        "train",
+        "validation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "D",
+      "phrase": "broader",
+      "split_pair": [
+        "validation",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "D",
+      "phrase": "class",
+      "split_pair": [
+        "train",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "D",
+      "phrase": "class",
+      "split_pair": [
+        "train",
+        "validation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "D",
+      "phrase": "class",
+      "split_pair": [
+        "validation",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "D",
+      "phrase": "hierarchy",
+      "split_pair": [
+        "train",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "D",
+      "phrase": "hierarchy",
+      "split_pair": [
+        "train",
+        "validation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "D",
+      "phrase": "hierarchy",
+      "split_pair": [
+        "validation",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "D",
+      "phrase": "subclass",
+      "split_pair": [
+        "train",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "D",
+      "phrase": "subclass",
+      "split_pair": [
+        "train",
+        "validation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "D",
+      "phrase": "subclass",
+      "split_pair": [
+        "validation",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "F",
+      "phrase": "actual",
+      "split_pair": [
+        "train",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "F",
+      "phrase": "actual",
+      "split_pair": [
+        "train",
+        "validation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "F",
+      "phrase": "actual",
+      "split_pair": [
+        "validation",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "F",
+      "phrase": "object",
+      "split_pair": [
+        "train",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "F",
+      "phrase": "object",
+      "split_pair": [
+        "train",
+        "validation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "F",
+      "phrase": "object",
+      "split_pair": [
+        "validation",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "F",
+      "phrase": "recorded",
+      "split_pair": [
+        "train",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "F",
+      "phrase": "recorded",
+      "split_pair": [
+        "train",
+        "validation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "F",
+      "phrase": "recorded",
+      "split_pair": [
+        "validation",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "F",
+      "phrase": "specific",
+      "split_pair": [
+        "train",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "F",
+      "phrase": "specific",
+      "split_pair": [
+        "train",
+        "validation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "F",
+      "phrase": "specific",
+      "split_pair": [
+        "validation",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "F",
+      "phrase": "value",
+      "split_pair": [
+        "train",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "F",
+      "phrase": "value",
+      "split_pair": [
+        "train",
+        "validation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "F",
+      "phrase": "value",
+      "split_pair": [
+        "validation",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "I",
+      "phrase": "class",
+      "split_pair": [
+        "train",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "I",
+      "phrase": "class",
+      "split_pair": [
+        "train",
+        "validation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "I",
+      "phrase": "class",
+      "split_pair": [
+        "validation",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "I",
+      "phrase": "individual",
+      "split_pair": [
+        "train",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "I",
+      "phrase": "individual",
+      "split_pair": [
+        "train",
+        "validation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "I",
+      "phrase": "individual",
+      "split_pair": [
+        "validation",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "I",
+      "phrase": "instance",
+      "split_pair": [
+        "train",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "I",
+      "phrase": "instance",
+      "split_pair": [
+        "train",
+        "validation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "I",
+      "phrase": "instance",
+      "split_pair": [
+        "validation",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "I",
+      "phrase": "member",
+      "split_pair": [
+        "train",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "I",
+      "phrase": "member",
+      "split_pair": [
+        "train",
+        "validation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "I",
+      "phrase": "member",
+      "split_pair": [
+        "validation",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "S",
+      "phrase": "class",
+      "split_pair": [
+        "train",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "S",
+      "phrase": "class",
+      "split_pair": [
+        "train",
+        "validation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "S",
+      "phrase": "class",
+      "split_pair": [
+        "validation",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "S",
+      "phrase": "frame",
+      "split_pair": [
+        "train",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "S",
+      "phrase": "frame",
+      "split_pair": [
+        "train",
+        "validation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "S",
+      "phrase": "frame",
+      "split_pair": [
+        "validation",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "S",
+      "phrase": "relation",
+      "split_pair": [
+        "train",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "S",
+      "phrase": "relation",
+      "split_pair": [
+        "train",
+        "validation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "S",
+      "phrase": "relation",
+      "split_pair": [
+        "validation",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "S",
+      "phrase": "slot",
+      "split_pair": [
+        "train",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "S",
+      "phrase": "slot",
+      "split_pair": [
+        "train",
+        "validation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    },
+    {
+      "adjudication": null,
+      "label": "S",
+      "phrase": "slot",
+      "split_pair": [
+        "validation",
+        "confirmation"
+      ],
+      "status": "NOT_ACCEPTED_OR_MISSING"
+    }
+  ],
+  "errors": [
+    "registry status is not FROZEN_BEFORE_DATA_GENERATION",
+    "source_hashes.amendment_007 does not match current registered document",
+    "source_hashes.amendment_008 does not match current registered document",
+    "L001/I: missing trigger_review object",
+    "L001/D: missing trigger_review object",
+    "L001/S: missing trigger_review object",
+    "L001/C: missing trigger_review object",
+    "L001/F: missing trigger_review object",
+    "L002/I: missing trigger_review object",
+    "L002/D: missing trigger_review object",
+    "L002/S: missing trigger_review object",
+    "L002/C: missing trigger_review object",
+    "L002/F: missing trigger_review object",
+    "L003/I: missing trigger_review object",
+    "L003/D: missing trigger_review object",
+    "L003/S: missing trigger_review object",
+    "L003/C: missing trigger_review object",
+    "L003/F: missing trigger_review object",
+    "L004/I: missing trigger_review object",
+    "L004/D: missing trigger_review object",
+    "L004/S: missing trigger_review object",
+    "L004/C: missing trigger_review object",
+    "L004/F: missing trigger_review object",
+    "L005/I: missing trigger_review object",
+    "L005/D: missing trigger_review object",
+    "L005/S: missing trigger_review object",
+    "L005/C: missing trigger_review object",
+    "L005/F: missing trigger_review object",
+    "L006/I: missing trigger_review object",
+    "L006/D: missing trigger_review object",
+    "L006/S: missing trigger_review object",
+    "L006/C: missing trigger_review object",
+    "L006/F: missing trigger_review object",
+    "L007/I: missing trigger_review object",
+    "L007/D: missing trigger_review object",
+    "L007/S: missing trigger_review object",
+    "L007/C: missing trigger_review object",
+    "L007/F: missing trigger_review object",
+    "L008/I: missing trigger_review object",
+    "L008/D: missing trigger_review object",
+    "L008/S: missing trigger_review object",
+    "L008/C: missing trigger_review object",
+    "L008/F: missing trigger_review object",
+    "L009/I: missing trigger_review object",
+    "L009/D: missing trigger_review object",
+    "L009/S: missing trigger_review object",
+    "L009/C: missing trigger_review object",
+    "L009/F: missing trigger_review object",
+    "L010/I: missing trigger_review object",
+    "L010/D: missing trigger_review object",
+    "L010/S: missing trigger_review object",
+    "L010/C: missing trigger_review object",
+    "L010/F: missing trigger_review object",
+    "L011/I: missing trigger_review object",
+    "L011/D: missing trigger_review object",
+    "L011/S: missing trigger_review object",
+    "L011/C: missing trigger_review object",
+    "L011/F: missing trigger_review object",
+    "L012/I: missing trigger_review object",
+    "L012/D: missing trigger_review object",
+    "L012/S: missing trigger_review object",
+    "L012/C: missing trigger_review object",
+    "L012/F: missing trigger_review object",
+    "L013/I: missing trigger_review object",
+    "L013/D: missing trigger_review object",
+    "L013/S: missing trigger_review object",
+    "L013/C: missing trigger_review object",
+    "L013/F: missing trigger_review object",
+    "L014/I: missing trigger_review object",
+    "L014/D: missing trigger_review object",
+    "L014/S: missing trigger_review object",
+    "L014/C: missing trigger_review object",
+    "L014/F: missing trigger_review object",
+    "L015/I: missing trigger_review object",
+    "L015/D: missing trigger_review object",
+    "L015/S: missing trigger_review object",
+    "L015/C: missing trigger_review object",
+    "L015/F: missing trigger_review object",
+    "L016/I: missing trigger_review object",
+    "L016/D: missing trigger_review object",
+    "L016/S: missing trigger_review object",
+    "L016/C: missing trigger_review object",
+    "L016/F: missing trigger_review object",
+    "L017/I: missing trigger_review object",
+    "L017/D: missing trigger_review object",
+    "L017/S: missing trigger_review object",
+    "L017/C: missing trigger_review object",
+    "L017/F: missing trigger_review object",
+    "L018/I: missing trigger_review object",
+    "L018/D: missing trigger_review object",
+    "L018/S: missing trigger_review object",
+    "L018/C: missing trigger_review object",
+    "L018/F: missing trigger_review object",
+    "L019/I: missing trigger_review object",
+    "L019/D: missing trigger_review object",
+    "L019/S: missing trigger_review object",
+    "L019/C: missing trigger_review object",
+    "L019/F: missing trigger_review object",
+    "L020/I: missing trigger_review object",
+    "L020/D: missing trigger_review object",
+    "L020/S: missing trigger_review object",
+    "L020/C: missing trigger_review object",
+    "L020/F: missing trigger_review object",
+    "L021/I: missing trigger_review object",
+    "L021/D: missing trigger_review object",
+    "L021/S: missing trigger_review object",
+    "L021/C: missing trigger_review object",
+    "L021/F: missing trigger_review object",
+    "L022/I: missing trigger_review object",
+    "L022/D: missing trigger_review object",
+    "L022/S: missing trigger_review object",
+    "L022/C: missing trigger_review object",
+    "L022/F: missing trigger_review object",
+    "L023/I: missing trigger_review object",
+    "L023/D: missing trigger_review object",
+    "L023/S: missing trigger_review object",
+    "L023/C: missing trigger_review object",
+    "L023/F: missing trigger_review object",
+    "L024/I: missing trigger_review object",
+    "L024/D: missing trigger_review object",
+    "L024/S: missing trigger_review object",
+    "L024/C: missing trigger_review object",
+    "L024/F: missing trigger_review object",
+    "L025/I: missing trigger_review object",
+    "L025/D: missing trigger_review object",
+    "L025/S: missing trigger_review object",
+    "L025/C: missing trigger_review object",
+    "L025/F: missing trigger_review object",
+    "L026/I: missing trigger_review object",
+    "L026/D: missing trigger_review object",
+    "L026/S: missing trigger_review object",
+    "L026/C: missing trigger_review object",
+    "L026/F: missing trigger_review object",
+    "L027/I: missing trigger_review object",
+    "L027/D: missing trigger_review object",
+    "L027/S: missing trigger_review object",
+    "L027/C: missing trigger_review object",
+    "L027/F: missing trigger_review object",
+    "L028/I: missing trigger_review object",
+    "L028/D: missing trigger_review object",
+    "L028/S: missing trigger_review object",
+    "L028/C: missing trigger_review object",
+    "L028/F: missing trigger_review object",
+    "trigger_overlap_adjudications must be a list, including an empty list when no overlaps exist",
+    "missing trigger overlap adjudication: ('C', 'all', ('train', 'confirmation'))",
+    "missing trigger overlap adjudication: ('C', 'all', ('train', 'validation'))",
+    "missing trigger overlap adjudication: ('C', 'all', ('validation', 'confirmation'))",
+    "missing trigger overlap adjudication: ('C', 'allowed', ('train', 'confirmation'))",
+    "missing trigger overlap adjudication: ('C', 'allowed', ('train', 'validation'))",
+    "missing trigger overlap adjudication: ('C', 'allowed', ('validation', 'confirmation'))",
+    "missing trigger overlap adjudication: ('C', 'every', ('train', 'confirmation'))",
+    "missing trigger overlap adjudication: ('C', 'every', ('train', 'validation'))",
+    "missing trigger overlap adjudication: ('C', 'every', ('validation', 'confirmation'))",
+    "missing trigger overlap adjudication: ('C', 'type', ('train', 'confirmation'))",
+    "missing trigger overlap adjudication: ('C', 'type', ('train', 'validation'))",
+    "missing trigger overlap adjudication: ('C', 'type', ('validation', 'confirmation'))",
+    "missing trigger overlap adjudication: ('C', 'value', ('train', 'confirmation'))",
+    "missing trigger overlap adjudication: ('C', 'value', ('train', 'validation'))",
+    "missing trigger overlap adjudication: ('C', 'value', ('validation', 'confirmation'))",
+    "missing trigger overlap adjudication: ('D', 'broader', ('train', 'confirmation'))",
+    "missing trigger overlap adjudication: ('D', 'broader', ('train', 'validation'))",
+    "missing trigger overlap adjudication: ('D', 'broader', ('validation', 'confirmation'))",
+    "missing trigger overlap adjudication: ('D', 'class', ('train', 'confirmation'))",
+    "missing trigger overlap adjudication: ('D', 'class', ('train', 'validation'))",
+    "missing trigger overlap adjudication: ('D', 'class', ('validation', 'confirmation'))",
+    "missing trigger overlap adjudication: ('D', 'hierarchy', ('train', 'confirmation'))",
+    "missing trigger overlap adjudication: ('D', 'hierarchy', ('train', 'validation'))",
+    "missing trigger overlap adjudication: ('D', 'hierarchy', ('validation', 'confirmation'))",
+    "missing trigger overlap adjudication: ('D', 'subclass', ('train', 'confirmation'))",
+    "missing trigger overlap adjudication: ('D', 'subclass', ('train', 'validation'))",
+    "missing trigger overlap adjudication: ('D', 'subclass', ('validation', 'confirmation'))",
+    "missing trigger overlap adjudication: ('F', 'actual', ('train', 'confirmation'))",
+    "missing trigger overlap adjudication: ('F', 'actual', ('train', 'validation'))",
+    "missing trigger overlap adjudication: ('F', 'actual', ('validation', 'confirmation'))",
+    "missing trigger overlap adjudication: ('F', 'object', ('train', 'confirmation'))",
+    "missing trigger overlap adjudication: ('F', 'object', ('train', 'validation'))",
+    "missing trigger overlap adjudication: ('F', 'object', ('validation', 'confirmation'))",
+    "missing trigger overlap adjudication: ('F', 'recorded', ('train', 'confirmation'))",
+    "missing trigger overlap adjudication: ('F', 'recorded', ('train', 'validation'))",
+    "missing trigger overlap adjudication: ('F', 'recorded', ('validation', 'confirmation'))",
+    "missing trigger overlap adjudication: ('F', 'specific', ('train', 'confirmation'))",
+    "missing trigger overlap adjudication: ('F', 'specific', ('train', 'validation'))",
+    "missing trigger overlap adjudication: ('F', 'specific', ('validation', 'confirmation'))",
+    "missing trigger overlap adjudication: ('F', 'value', ('train', 'confirmation'))",
+    "missing trigger overlap adjudication: ('F', 'value', ('train', 'validation'))",
+    "missing trigger overlap adjudication: ('F', 'value', ('validation', 'confirmation'))",
+    "missing trigger overlap adjudication: ('I', 'class', ('train', 'confirmation'))",
+    "missing trigger overlap adjudication: ('I', 'class', ('train', 'validation'))",
+    "missing trigger overlap adjudication: ('I', 'class', ('validation', 'confirmation'))",
+    "missing trigger overlap adjudication: ('I', 'individual', ('train', 'confirmation'))",
+    "missing trigger overlap adjudication: ('I', 'individual', ('train', 'validation'))",
+    "missing trigger overlap adjudication: ('I', 'individual', ('validation', 'confirmation'))",
+    "missing trigger overlap adjudication: ('I', 'instance', ('train', 'confirmation'))",
+    "missing trigger overlap adjudication: ('I', 'instance', ('train', 'validation'))",
+    "missing trigger overlap adjudication: ('I', 'instance', ('validation', 'confirmation'))",
+    "missing trigger overlap adjudication: ('I', 'member', ('train', 'confirmation'))",
+    "missing trigger overlap adjudication: ('I', 'member', ('train', 'validation'))",
+    "missing trigger overlap adjudication: ('I', 'member', ('validation', 'confirmation'))",
+    "missing trigger overlap adjudication: ('S', 'class', ('train', 'confirmation'))",
+    "missing trigger overlap adjudication: ('S', 'class', ('train', 'validation'))",
+    "missing trigger overlap adjudication: ('S', 'class', ('validation', 'confirmation'))",
+    "missing trigger overlap adjudication: ('S', 'frame', ('train', 'confirmation'))",
+    "missing trigger overlap adjudication: ('S', 'frame', ('train', 'validation'))",
+    "missing trigger overlap adjudication: ('S', 'frame', ('validation', 'confirmation'))",
+    "missing trigger overlap adjudication: ('S', 'relation', ('train', 'confirmation'))",
+    "missing trigger overlap adjudication: ('S', 'relation', ('train', 'validation'))",
+    "missing trigger overlap adjudication: ('S', 'relation', ('validation', 'confirmation'))",
+    "missing trigger overlap adjudication: ('S', 'slot', ('train', 'confirmation'))",
+    "missing trigger overlap adjudication: ('S', 'slot', ('train', 'validation'))",
+    "missing trigger overlap adjudication: ('S', 'slot', ('validation', 'confirmation'))"
+  ],
+  "label_exclusive_word_count": 142,
+  "limits": [
+    "String and metadata checks do not establish natural-language entailment.",
+    "A normalized-string similarity ratio of 0.90 is a conservative near-duplicate review trigger; it requires a human DISTINCT rationale, not automatic acceptance.",
+    "Lexical exclusivity is descriptive; human semantic review is required."
+  ],
+  "lineage_counts": {
+    "confirmation": 8,
+    "train": 12,
+    "validation": 8
+  },
+  "near_duplicate_pairs_at_0_90_descriptive_only": [],
+  "normalized_unique_templates": 140,
+  "prior_cue_overlap_count": 0,
+  "prior_cue_overlaps": [],
+  "registry_path": "experiments/faustus_r75/template_registry_candidate_v8_r7.json",
+  "registry_sha256": "3e9e1ddca1e0c41dbea473c2459bd5e96409d539ebe9f81420d7e041ca78dd50",
+  "review_errors": [
+    "L001/I: decision is not APPROVED",
+    "L001/D: decision is not APPROVED",
+    "L001/S: decision is not APPROVED",
+    "L001/C: decision is not APPROVED",
+    "L001/F: decision is not APPROVED",
+    "L002/I: decision is not APPROVED",
+    "L002/D: decision is not APPROVED",
+    "L002/S: decision is not APPROVED",
+    "L002/C: decision is not APPROVED",
+    "L002/F: decision is not APPROVED",
+    "L003/I: decision is not APPROVED",
+    "L003/D: decision is not APPROVED",
+    "L003/S: decision is not APPROVED",
+    "L003/C: decision is not APPROVED",
+    "L003/F: decision is not APPROVED",
+    "L004/I: decision is not APPROVED",
+    "L004/D: decision is not APPROVED",
+    "L004/S: decision is not APPROVED",
+    "L004/C: decision is not APPROVED",
+    "L004/F: decision is not APPROVED",
+    "L005/I: decision is not APPROVED",
+    "L005/D: decision is not APPROVED",
+    "L005/S: decision is not APPROVED",
+    "L005/C: decision is not APPROVED",
+    "L005/F: decision is not APPROVED",
+    "L006/I: decision is not APPROVED",
+    "L006/D: decision is not APPROVED",
+    "L006/S: decision is not APPROVED",
+    "L006/C: decision is not APPROVED",
+    "L006/F: decision is not APPROVED",
+    "L007/I: decision is not APPROVED",
+    "L007/D: decision is not APPROVED",
+    "L007/S: decision is not APPROVED",
+    "L007/C: decision is not APPROVED",
+    "L007/F: decision is not APPROVED",
+    "L008/I: decision is not APPROVED",
+    "L008/D: decision is not APPROVED",
+    "L008/S: decision is not APPROVED",
+    "L008/C: decision is not APPROVED",
+    "L008/F: decision is not APPROVED",
+    "L009/I: decision is not APPROVED",
+    "L009/D: decision is not APPROVED",
+    "L009/S: decision is not APPROVED",
+    "L009/C: decision is not APPROVED",
+    "L009/F: decision is not APPROVED",
+    "L010/I: decision is not APPROVED",
+    "L010/D: decision is not APPROVED",
+    "L010/S: decision is not APPROVED",
+    "L010/C: decision is not APPROVED",
+    "L010/F: decision is not APPROVED",
+    "L011/I: decision is not APPROVED",
+    "L011/D: decision is not APPROVED",
+    "L011/S: decision is not APPROVED",
+    "L011/C: decision is not APPROVED",
+    "L011/F: decision is not APPROVED",
+    "L012/I: decision is not APPROVED",
+    "L012/D: decision is not APPROVED",
+    "L012/S: decision is not APPROVED",
+    "L012/C: decision is not APPROVED",
+    "L012/F: decision is not APPROVED",
+    "L013/I: decision is not APPROVED",
+    "L013/D: decision is not APPROVED",
+    "L013/S: decision is not APPROVED",
+    "L013/C: decision is not APPROVED",
+    "L013/F: decision is not APPROVED",
+    "L014/I: decision is not APPROVED",
+    "L014/D: decision is not APPROVED",
+    "L014/S: decision is not APPROVED",
+    "L014/C: decision is not APPROVED",
+    "L014/F: decision is not APPROVED",
+    "L015/I: decision is not APPROVED",
+    "L015/D: decision is not APPROVED",
+    "L015/S: decision is not APPROVED",
+    "L015/C: decision is not APPROVED",
+    "L015/F: decision is not APPROVED",
+    "L016/I: decision is not APPROVED",
+    "L016/D: decision is not APPROVED",
+    "L016/S: decision is not APPROVED",
+    "L016/C: decision is not APPROVED",
+    "L016/F: decision is not APPROVED",
+    "L017/I: decision is not APPROVED",
+    "L017/D: decision is not APPROVED",
+    "L017/S: decision is not APPROVED",
+    "L017/C: decision is not APPROVED",
+    "L017/F: decision is not APPROVED",
+    "L018/I: decision is not APPROVED",
+    "L018/D: decision is not APPROVED",
+    "L018/S: decision is not APPROVED",
+    "L018/C: decision is not APPROVED",
+    "L018/F: decision is not APPROVED",
+    "L019/I: decision is not APPROVED",
+    "L019/D: decision is not APPROVED",
+    "L019/S: decision is not APPROVED",
+    "L019/C: decision is not APPROVED",
+    "L019/F: decision is not APPROVED",
+    "L020/I: decision is not APPROVED",
+    "L020/D: decision is not APPROVED",
+    "L020/S: decision is not APPROVED",
+    "L020/C: decision is not APPROVED",
+    "L020/F: decision is not APPROVED",
+    "L021/I: decision is not APPROVED",
+    "L021/D: decision is not APPROVED",
+    "L021/S: decision is not APPROVED",
+    "L021/C: decision is not APPROVED",
+    "L021/F: decision is not APPROVED",
+    "L022/I: decision is not APPROVED",
+    "L022/D: decision is not APPROVED",
+    "L022/S: decision is not APPROVED",
+    "L022/C: decision is not APPROVED",
+    "L022/F: decision is not APPROVED",
+    "L023/I: decision is not APPROVED",
+    "L023/D: decision is not APPROVED",
+    "L023/S: decision is not APPROVED",
+    "L023/C: decision is not APPROVED",
+    "L023/F: decision is not APPROVED",
+    "L024/I: decision is not APPROVED",
+    "L024/D: decision is not APPROVED",
+    "L024/S: decision is not APPROVED",
+    "L024/C: decision is not APPROVED",
+    "L024/F: decision is not APPROVED",
+    "L025/I: decision is not APPROVED",
+    "L025/D: decision is not APPROVED",
+    "L025/S: decision is not APPROVED",
+    "L025/C: decision is not APPROVED",
+    "L025/F: decision is not APPROVED",
+    "L026/I: decision is not APPROVED",
+    "L026/D: decision is not APPROVED",
+    "L026/S: decision is not APPROVED",
+    "L026/C: decision is not APPROVED",
+    "L026/F: decision is not APPROVED",
+    "L027/I: decision is not APPROVED",
+    "L027/D: decision is not APPROVED",
+    "L027/S: decision is not APPROVED",
+    "L027/C: decision is not APPROVED",
+    "L027/F: decision is not APPROVED",
+    "L028/I: decision is not APPROVED",
+    "L028/D: decision is not APPROVED",
+    "L028/S: decision is not APPROVED",
+    "L028/C: decision is not APPROVED",
+    "L028/F: decision is not APPROVED"
+  ],
+  "row_totals": {
+    "confirmation": {
+      "C": 1000,
+      "D": 1000,
+      "F": 1000,
+      "I": 1000,
+      "S": 1000
+    },
+    "train": {
+      "C": 2000,
+      "D": 2000,
+      "F": 2000,
+      "I": 2000,
+      "S": 2000
+    },
+    "validation": {
+      "C": 500,
+      "D": 500,
+      "F": 500,
+      "I": 500,
+      "S": 500
+    }
+  },
+  "scope": "registry metadata/review/overlap checks only; no corpus generation",
+  "status": "FAIL_DO_NOT_GENERATE",
+  "template_count": 140,
+  "trigger_inventories_by_split_and_label": {
+    "confirmation": {
+      "C": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "D": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "F": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "I": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "S": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ]
+    },
+    "train": {
+      "C": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "D": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "F": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "I": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "S": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ]
+    },
+    "validation": {
+      "C": [
+        "all",
+        "allowed",
+        "every",
+        "type",
+        "value"
+      ],
+      "D": [
+        "broader",
+        "class",
+        "hierarchy",
+        "subclass"
+      ],
+      "F": [
+        "actual",
+        "object",
+        "recorded",
+        "specific",
+        "value"
+      ],
+      "I": [
+        "class",
+        "individual",
+        "instance",
+        "member"
+      ],
+      "S": [
+        "class",
+        "frame",
+        "relation",
+        "slot"
+      ]
+    }
+  },
+  "validator_sha256": "c13c50e88ca4da5a0370bd35ea15b82b7627618541108c4d4c1859fe493ac962",
+  "warnings": []
+}

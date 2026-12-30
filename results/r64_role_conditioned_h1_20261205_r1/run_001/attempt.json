@@ -1,0 +1,8 @@
+{
+  "status": "PARTIAL_ARTIFACTS_LOST_ON_WORKSPACE_REPLACEMENT",
+  "prior_execution": "Offline representation extraction and model fitting had completed, then route aggregation failed before any predictions or metrics were written.",
+  "cause_of_no_recovery": "The partial model weights and data were uncommitted in the prior executor workspace. The replacement workspace did not contain those files; they are absent from the pushed PR branch.",
+  "scores_or_predictions": "NONE",
+  "reuse": "No prior model artifacts are used. Regenerate the fixed development set and refit all systems in run_002.",
+  "replacement_checkout_head": "619637bc03d9e922426e71742d938b417442ede9"
+}

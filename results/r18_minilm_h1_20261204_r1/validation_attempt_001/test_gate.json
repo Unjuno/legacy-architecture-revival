@@ -1,0 +1,19 @@
+{
+  "code_sha256": {
+    "generator": "e2e821480d6df0056b8328b3b300dbd8dc638022d6133b8669f9e2a0548af1c4",
+    "runner": "38457294e8f442a8f67a251fe45e11515192d8e11c8e88f6a80ebd62fa672f8f",
+    "verifier": "ec2a82c2fae99febf6ac67517994be1611a4177685f7c753129895ba091eb344"
+  },
+  "decision": "PASS_CANDIDATE_ADEQUACY",
+  "features_sha256": "c976cd240215ad288c3cff0b632ad070a22922950318f058fc662156cfbf7100",
+  "independent_audit": "PASS",
+  "metrics_sha256": "514ce8bcf3b7324837294ff91ae16ac6b6c36da8b3f0231229bd545dd46517ca",
+  "model_manifest_sha256": "ec578f13bc202a9697f53b5bbf3fbd34510a0f4b18b5f2290ef6f6ce2328aa86",
+  "predictions_sha256": "c8b70a2cb2af73e03a1fc554eb6397a90fbb62a9e5512c5f52d8b77db449c129",
+  "protocol": "R18 validation test-gate envelope",
+  "source_audit_path": "results/r18_minilm_h1_20261204_r1/validation_attempt_001/independent_audit.json",
+  "source_audit_sha256": "27d03c95bf5f49555c9908821b327ae4fff05ed72f567359b9e932c096ffdf68",
+  "split": "validation",
+  "template_manifest_sha256": "4dd98fd07e861da051758975e51fadbca195e9e8bbe04ebac70f7d8a7ca33a56",
+  "train_sha256": "ee160870d252597e21bc2a3358beed33e0a4855379956dc80276f208330ea035"
+}

@@ -1,0 +1,8 @@
+{
+  "study_id": "R68",
+  "attempt": 1,
+  "status": "MEMORY_RUNNER_OUTPUT_PATH_ABORTED_BEFORE_MEASUREMENT",
+  "registered_data_changed": false,
+  "failure": "The shell redirected to per-program memory JSONL files before creating the memory directory, so all three workers exited before profiling began.",
+  "action": "Create the output directory and rerun the unchanged 27 route/program/seed workers."
+}

@@ -1,0 +1,5552 @@
+[
+  {
+    "category": "Building",
+    "comment": "good",
+    "eid": "Id88",
+    "entities": [
+      "Ahmedabad",
+      "India"
+    ],
+    "entry_key": "Building:1:Id88",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "country"
+        ],
+        "object": "India",
+        "subject": "Ahmedabad",
+        "text": "[SUBJ]Ahmedabad[/SUBJ] is in [OBJ]India[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Ahmedabad",
+        "subject": "India",
+        "text": "[OBJ]Ahmedabad[/OBJ] is in [SUBJ]India[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Ahmedabad is in India.",
+    "triples": [
+      [
+        "Ahmedabad",
+        "country",
+        "India"
+      ]
+    ]
+  },
+  {
+    "category": "Building",
+    "comment": "good",
+    "eid": "Id88",
+    "entities": [
+      "Ahmedabad",
+      "India"
+    ],
+    "entry_key": "Building:1:Id88",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "country"
+        ],
+        "object": "India",
+        "subject": "Ahmedabad",
+        "text": "[SUBJ]Ahmedabad[/SUBJ] is located in [OBJ]India[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Ahmedabad",
+        "subject": "India",
+        "text": "[OBJ]Ahmedabad[/OBJ] is located in [SUBJ]India[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Ahmedabad is located in India.",
+    "triples": [
+      [
+        "Ahmedabad",
+        "country",
+        "India"
+      ]
+    ]
+  },
+  {
+    "category": "Building",
+    "comment": "good",
+    "eid": "Id99",
+    "entities": [
+      "Alan_B._Miller_Hall",
+      "Robert_A._M._Stern"
+    ],
+    "entry_key": "Building:1:Id99",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "architect"
+        ],
+        "object": "Robert_A._M._Stern",
+        "subject": "Alan_B._Miller_Hall",
+        "text": "[OBJ]Robert A.M. Stern[/OBJ] is the architect for [SUBJ]Alan B. Miller Hall[/SUBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Alan_B._Miller_Hall",
+        "subject": "Robert_A._M._Stern",
+        "text": "[SUBJ]Robert A.M. Stern[/SUBJ] is the architect for [OBJ]Alan B. Miller Hall[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Robert A.M. Stern is the architect for Alan B. Miller Hall.",
+    "triples": [
+      [
+        "Alan_B._Miller_Hall",
+        "architect",
+        "Robert_A._M._Stern"
+      ]
+    ]
+  },
+  {
+    "category": "Building",
+    "comment": "good",
+    "eid": "Id99",
+    "entities": [
+      "Alan_B._Miller_Hall",
+      "Robert_A._M._Stern"
+    ],
+    "entry_key": "Building:1:Id99",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "architect"
+        ],
+        "object": "Robert_A._M._Stern",
+        "subject": "Alan_B._Miller_Hall",
+        "text": "The architect of [SUBJ]Alan B Miller Hall[/SUBJ] is [OBJ]Robert A M Stern[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Alan_B._Miller_Hall",
+        "subject": "Robert_A._M._Stern",
+        "text": "The architect of [OBJ]Alan B Miller Hall[/OBJ] is [SUBJ]Robert A M Stern[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The architect of Alan B Miller Hall is Robert A M Stern.",
+    "triples": [
+      [
+        "Alan_B._Miller_Hall",
+        "architect",
+        "Robert_A._M._Stern"
+      ]
+    ]
+  },
+  {
+    "category": "Building",
+    "comment": "good",
+    "eid": "Id99",
+    "entities": [
+      "Alan_B._Miller_Hall",
+      "Robert_A._M._Stern"
+    ],
+    "entry_key": "Building:1:Id99",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [
+          "architect"
+        ],
+        "object": "Robert_A._M._Stern",
+        "subject": "Alan_B._Miller_Hall",
+        "text": "[SUBJ]Alan B. Miller Hall[/SUBJ] was designed by [OBJ]Robert A.M. Stern[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Alan_B._Miller_Hall",
+        "subject": "Robert_A._M._Stern",
+        "text": "[OBJ]Alan B. Miller Hall[/OBJ] was designed by [SUBJ]Robert A.M. Stern[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Alan B. Miller Hall was designed by Robert A.M. Stern.",
+    "triples": [
+      [
+        "Alan_B._Miller_Hall",
+        "architect",
+        "Robert_A._M._Stern"
+      ]
+    ]
+  },
+  {
+    "category": "MeanOfTransportation",
+    "comment": "good",
+    "eid": "Id151",
+    "entities": [
+      "American_Locomotive_Company",
+      "United_States"
+    ],
+    "entry_key": "MeanOfTransportation:1:Id151",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "country"
+        ],
+        "object": "United_States",
+        "subject": "American_Locomotive_Company",
+        "text": "The [SUBJ]American Locomotive Company[/SUBJ] is located in the [OBJ]United States[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "American_Locomotive_Company",
+        "subject": "United_States",
+        "text": "The [OBJ]American Locomotive Company[/OBJ] is located in the [SUBJ]United States[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The American Locomotive Company is located in the United States.",
+    "triples": [
+      [
+        "American_Locomotive_Company",
+        "country",
+        "United_States"
+      ]
+    ]
+  },
+  {
+    "category": "SportsTeam",
+    "comment": "good",
+    "eid": "Id155",
+    "entities": [
+      "AFC_Ajax",
+      "Frank_de_Boer"
+    ],
+    "entry_key": "SportsTeam:1:Id155",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Frank_de_Boer",
+        "subject": "AFC_Ajax",
+        "text": "[OBJ]Frank de Boer[/OBJ] played for [SUBJ]AFC Ajax[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "club"
+        ],
+        "object": "AFC_Ajax",
+        "subject": "Frank_de_Boer",
+        "text": "[SUBJ]Frank de Boer[/SUBJ] played for [OBJ]AFC Ajax[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Frank de Boer played for AFC Ajax.",
+    "triples": [
+      [
+        "Frank_de_Boer",
+        "club",
+        "AFC_Ajax"
+      ]
+    ]
+  },
+  {
+    "category": "SportsTeam",
+    "comment": "good",
+    "eid": "Id155",
+    "entities": [
+      "AFC_Ajax",
+      "Frank_de_Boer"
+    ],
+    "entry_key": "SportsTeam:1:Id155",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Frank_de_Boer",
+        "subject": "AFC_Ajax",
+        "text": "[OBJ]Frank de Boer[/OBJ] plays for [SUBJ]AFC Ajax[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "club"
+        ],
+        "object": "AFC_Ajax",
+        "subject": "Frank_de_Boer",
+        "text": "[SUBJ]Frank de Boer[/SUBJ] plays for [OBJ]AFC Ajax[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Frank de Boer plays for AFC Ajax.",
+    "triples": [
+      [
+        "Frank_de_Boer",
+        "club",
+        "AFC_Ajax"
+      ]
+    ]
+  },
+  {
+    "category": "Artist",
+    "comment": "good",
+    "eid": "Id224",
+    "entities": [
+      "Disco",
+      "Hip_hop_music"
+    ],
+    "entry_key": "Artist:1:Id224",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Hip_hop_music",
+        "subject": "Disco",
+        "text": "[OBJ]Hip hop music[/OBJ] has its origins in [SUBJ]Disco[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "stylisticOrigin"
+        ],
+        "object": "Disco",
+        "subject": "Hip_hop_music",
+        "text": "[SUBJ]Hip hop music[/SUBJ] has its origins in [OBJ]Disco[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Hip hop music has its origins in Disco.",
+    "triples": [
+      [
+        "Hip_hop_music",
+        "stylisticOrigin",
+        "Disco"
+      ]
+    ]
+  },
+  {
+    "category": "Artist",
+    "comment": "good",
+    "eid": "Id224",
+    "entities": [
+      "Disco",
+      "Hip_hop_music"
+    ],
+    "entry_key": "Artist:1:Id224",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Hip_hop_music",
+        "subject": "Disco",
+        "text": "The stylistic origin of [OBJ]hip hop music[/OBJ] is [SUBJ]disco[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "stylisticOrigin"
+        ],
+        "object": "Disco",
+        "subject": "Hip_hop_music",
+        "text": "The stylistic origin of [SUBJ]hip hop music[/SUBJ] is [OBJ]disco[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The stylistic origin of hip hop music is disco.",
+    "triples": [
+      [
+        "Hip_hop_music",
+        "stylisticOrigin",
+        "Disco"
+      ]
+    ]
+  },
+  {
+    "category": "City",
+    "comment": "good",
+    "eid": "Id142",
+    "entities": [
+      "Auburn,_Alabama",
+      "United_States"
+    ],
+    "entry_key": "City:1:Id142",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "country"
+        ],
+        "object": "United_States",
+        "subject": "Auburn,_Alabama",
+        "text": "[SUBJ]Auburn, Alabama[/SUBJ] is in the [OBJ]United States[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Auburn,_Alabama",
+        "subject": "United_States",
+        "text": "[OBJ]Auburn, Alabama[/OBJ] is in the [SUBJ]United States[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Auburn, Alabama is in the United States.",
+    "triples": [
+      [
+        "Auburn,_Alabama",
+        "country",
+        "United_States"
+      ]
+    ]
+  },
+  {
+    "category": "City",
+    "comment": "good",
+    "eid": "Id142",
+    "entities": [
+      "Auburn,_Alabama",
+      "United_States"
+    ],
+    "entry_key": "City:1:Id142",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "country"
+        ],
+        "object": "United_States",
+        "subject": "Auburn,_Alabama",
+        "text": "[SUBJ]Auburn Alabama[/SUBJ] is in the [OBJ]United States[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Auburn,_Alabama",
+        "subject": "United_States",
+        "text": "[OBJ]Auburn Alabama[/OBJ] is in the [SUBJ]United States[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Auburn Alabama is in the United States.",
+    "triples": [
+      [
+        "Auburn,_Alabama",
+        "country",
+        "United_States"
+      ]
+    ]
+  },
+  {
+    "category": "City",
+    "comment": "good",
+    "eid": "Id142",
+    "entities": [
+      "Auburn,_Alabama",
+      "United_States"
+    ],
+    "entry_key": "City:1:Id142",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [
+          "country"
+        ],
+        "object": "United_States",
+        "subject": "Auburn,_Alabama",
+        "text": "[SUBJ]Auburn, Alabama[/SUBJ] is located in the [OBJ]United States[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Auburn,_Alabama",
+        "subject": "United_States",
+        "text": "[OBJ]Auburn, Alabama[/OBJ] is located in the [SUBJ]United States[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Auburn, Alabama is located in the United States.",
+    "triples": [
+      [
+        "Auburn,_Alabama",
+        "country",
+        "United_States"
+      ]
+    ]
+  },
+  {
+    "category": "CelestialBody",
+    "comment": "good",
+    "eid": "Id157",
+    "entities": [
+      "James_Craig_Watson",
+      "Peritonitis"
+    ],
+    "entry_key": "CelestialBody:1:Id157",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "deathCause"
+        ],
+        "object": "Peritonitis",
+        "subject": "James_Craig_Watson",
+        "text": "[SUBJ]James Craig Watson[/SUBJ] died of [OBJ]peritonitis[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "James_Craig_Watson",
+        "subject": "Peritonitis",
+        "text": "[OBJ]James Craig Watson[/OBJ] died of [SUBJ]peritonitis[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "James Craig Watson died of peritonitis.",
+    "triples": [
+      [
+        "James_Craig_Watson",
+        "deathCause",
+        "Peritonitis"
+      ]
+    ]
+  },
+  {
+    "category": "CelestialBody",
+    "comment": "good",
+    "eid": "Id157",
+    "entities": [
+      "James_Craig_Watson",
+      "Peritonitis"
+    ],
+    "entry_key": "CelestialBody:1:Id157",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "deathCause"
+        ],
+        "object": "Peritonitis",
+        "subject": "James_Craig_Watson",
+        "text": "[SUBJ]James Craig Watson[/SUBJ] died from [OBJ]peritonitis[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "James_Craig_Watson",
+        "subject": "Peritonitis",
+        "text": "[OBJ]James Craig Watson[/OBJ] died from [SUBJ]peritonitis[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "James Craig Watson died from peritonitis.",
+    "triples": [
+      [
+        "James_Craig_Watson",
+        "deathCause",
+        "Peritonitis"
+      ]
+    ]
+  },
+  {
+    "category": "Airport",
+    "comment": "good",
+    "eid": "Id61",
+    "entities": [
+      "\"ORAA\"",
+      "Al_Asad_Airbase"
+    ],
+    "entry_key": "Airport:1:Id61",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Al_Asad_Airbase",
+        "subject": "\"ORAA\"",
+        "text": "[SUBJ]ORAA[/SUBJ] is the ICAO location identifier of [OBJ]Al Asad Airbase[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "icaoLocationIdentifier"
+        ],
+        "object": "\"ORAA\"",
+        "subject": "Al_Asad_Airbase",
+        "text": "[OBJ]ORAA[/OBJ] is the ICAO location identifier of [SUBJ]Al Asad Airbase[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "ORAA is the ICAO location identifier of Al Asad Airbase.",
+    "triples": [
+      [
+        "Al_Asad_Airbase",
+        "icaoLocationIdentifier",
+        "\"ORAA\""
+      ]
+    ]
+  },
+  {
+    "category": "Airport",
+    "comment": "good",
+    "eid": "Id61",
+    "entities": [
+      "\"ORAA\"",
+      "Al_Asad_Airbase"
+    ],
+    "entry_key": "Airport:1:Id61",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Al_Asad_Airbase",
+        "subject": "\"ORAA\"",
+        "text": "The ICAO Location Identifier of [OBJ]Al Asad Airbase[/OBJ] is [SUBJ]ORAA[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "icaoLocationIdentifier"
+        ],
+        "object": "\"ORAA\"",
+        "subject": "Al_Asad_Airbase",
+        "text": "The ICAO Location Identifier of [SUBJ]Al Asad Airbase[/SUBJ] is [OBJ]ORAA[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The ICAO Location Identifier of Al Asad Airbase is ORAA.",
+    "triples": [
+      [
+        "Al_Asad_Airbase",
+        "icaoLocationIdentifier",
+        "\"ORAA\""
+      ]
+    ]
+  },
+  {
+    "category": "Politician",
+    "comment": "good",
+    "eid": "Id14",
+    "entities": [
+      "Aaron_S._Daggett",
+      "Massachusetts"
+    ],
+    "entry_key": "Politician:1:Id14",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "deathPlace"
+        ],
+        "object": "Massachusetts",
+        "subject": "Aaron_S._Daggett",
+        "text": "[SUBJ]Aaron S. Daggett[/SUBJ] died in [OBJ]Massachusetts[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Aaron_S._Daggett",
+        "subject": "Massachusetts",
+        "text": "[OBJ]Aaron S. Daggett[/OBJ] died in [SUBJ]Massachusetts[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Aaron S. Daggett died in Massachusetts.",
+    "triples": [
+      [
+        "Aaron_S._Daggett",
+        "deathPlace",
+        "Massachusetts"
+      ]
+    ]
+  },
+  {
+    "category": "MeanOfTransportation",
+    "comment": "good",
+    "eid": "Id49",
+    "entities": [
+      "ALCO_RS-3",
+      "Montreal_Locomotive_Works"
+    ],
+    "entry_key": "MeanOfTransportation:1:Id49",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "builder"
+        ],
+        "object": "Montreal_Locomotive_Works",
+        "subject": "ALCO_RS-3",
+        "text": "[OBJ]Montreal Locomotive Works[/OBJ] is the builder of the [SUBJ]ALCO RS-3[/SUBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "ALCO_RS-3",
+        "subject": "Montreal_Locomotive_Works",
+        "text": "[SUBJ]Montreal Locomotive Works[/SUBJ] is the builder of the [OBJ]ALCO RS-3[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Montreal Locomotive Works is the builder of the ALCO RS-3.",
+    "triples": [
+      [
+        "ALCO_RS-3",
+        "builder",
+        "Montreal_Locomotive_Works"
+      ]
+    ]
+  },
+  {
+    "category": "MeanOfTransportation",
+    "comment": "good",
+    "eid": "Id49",
+    "entities": [
+      "ALCO_RS-3",
+      "Montreal_Locomotive_Works"
+    ],
+    "entry_key": "MeanOfTransportation:1:Id49",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "builder"
+        ],
+        "object": "Montreal_Locomotive_Works",
+        "subject": "ALCO_RS-3",
+        "text": "The [SUBJ]ALCO RS-3[/SUBJ] was built by the [OBJ]Montreal Locomotive Works[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "ALCO_RS-3",
+        "subject": "Montreal_Locomotive_Works",
+        "text": "The [OBJ]ALCO RS-3[/OBJ] was built by the [SUBJ]Montreal Locomotive Works[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The ALCO RS-3 was built by the Montreal Locomotive Works.",
+    "triples": [
+      [
+        "ALCO_RS-3",
+        "builder",
+        "Montreal_Locomotive_Works"
+      ]
+    ]
+  },
+  {
+    "category": "Building",
+    "comment": "good",
+    "eid": "Id62",
+    "entities": [
+      "Adare_Manor",
+      "George_Richard_Pain"
+    ],
+    "entry_key": "Building:1:Id62",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "architect"
+        ],
+        "object": "George_Richard_Pain",
+        "subject": "Adare_Manor",
+        "text": "The architect of [SUBJ]Adare Manor[/SUBJ] is [OBJ]George Richard Pain[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Adare_Manor",
+        "subject": "George_Richard_Pain",
+        "text": "The architect of [OBJ]Adare Manor[/OBJ] is [SUBJ]George Richard Pain[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The architect of Adare Manor is George Richard Pain.",
+    "triples": [
+      [
+        "Adare_Manor",
+        "architect",
+        "George_Richard_Pain"
+      ]
+    ]
+  },
+  {
+    "category": "Building",
+    "comment": "good",
+    "eid": "Id62",
+    "entities": [
+      "Adare_Manor",
+      "George_Richard_Pain"
+    ],
+    "entry_key": "Building:1:Id62",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [
+          "architect"
+        ],
+        "object": "George_Richard_Pain",
+        "subject": "Adare_Manor",
+        "text": "The architect of [SUBJ]Adare Manor[/SUBJ] was [OBJ]George Richard Pain[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Adare_Manor",
+        "subject": "George_Richard_Pain",
+        "text": "The architect of [OBJ]Adare Manor[/OBJ] was [SUBJ]George Richard Pain[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The architect of Adare Manor was George Richard Pain.",
+    "triples": [
+      [
+        "Adare_Manor",
+        "architect",
+        "George_Richard_Pain"
+      ]
+    ]
+  },
+  {
+    "category": "Building",
+    "comment": "good",
+    "eid": "Id15",
+    "entities": [
+      "11_Diagonal_Street",
+      "1200 (square metres)"
+    ],
+    "entry_key": "Building:1:Id15",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "floorArea"
+        ],
+        "object": "1200 (square metres)",
+        "subject": "11_Diagonal_Street",
+        "text": "[SUBJ]11 Diagonal Street[/SUBJ] has a floor area of [OBJ]1200 square metres[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "11_Diagonal_Street",
+        "subject": "1200 (square metres)",
+        "text": "[OBJ]11 Diagonal Street[/OBJ] has a floor area of [SUBJ]1200 square metres[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "11 Diagonal Street has a floor area of 1200 square metres.",
+    "triples": [
+      [
+        "11_Diagonal_Street",
+        "floorArea",
+        "1200 (square metres)"
+      ]
+    ]
+  },
+  {
+    "category": "Politician",
+    "comment": "good",
+    "eid": "Id105",
+    "entities": [
+      "Adolf_Schärf",
+      "Austria-Hungary"
+    ],
+    "entry_key": "Politician:1:Id105",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "birthPlace"
+        ],
+        "object": "Austria-Hungary",
+        "subject": "Adolf_Schärf",
+        "text": "[SUBJ]Adolf Schärf[/SUBJ] was born in [OBJ]Austria-Hungary[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Adolf_Schärf",
+        "subject": "Austria-Hungary",
+        "text": "[OBJ]Adolf Schärf[/OBJ] was born in [SUBJ]Austria-Hungary[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Adolf Schärf was born in Austria-Hungary.",
+    "triples": [
+      [
+        "Adolf_Schärf",
+        "birthPlace",
+        "Austria-Hungary"
+      ]
+    ]
+  },
+  {
+    "category": "Airport",
+    "comment": "good",
+    "eid": "Id127",
+    "entities": [
+      "Andrews_County_Airport",
+      "Texas"
+    ],
+    "entry_key": "Airport:1:Id127",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "location"
+        ],
+        "object": "Texas",
+        "subject": "Andrews_County_Airport",
+        "text": "[SUBJ]Andrews County Airport[/SUBJ] is located in [OBJ]Texas[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Andrews_County_Airport",
+        "subject": "Texas",
+        "text": "[OBJ]Andrews County Airport[/OBJ] is located in [SUBJ]Texas[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Andrews County Airport is located in Texas.",
+    "triples": [
+      [
+        "Andrews_County_Airport",
+        "location",
+        "Texas"
+      ]
+    ]
+  },
+  {
+    "category": "Food",
+    "comment": "good",
+    "eid": "Id240",
+    "entities": [
+      "Singapore",
+      "Standard_Chinese"
+    ],
+    "entry_key": "Food:1:Id240",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "language"
+        ],
+        "object": "Standard_Chinese",
+        "subject": "Singapore",
+        "text": "[OBJ]Standard Chinese[/OBJ] is a language spoken in [SUBJ]Singapore[/SUBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Singapore",
+        "subject": "Standard_Chinese",
+        "text": "[SUBJ]Standard Chinese[/SUBJ] is a language spoken in [OBJ]Singapore[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Standard Chinese is a language spoken in Singapore.",
+    "triples": [
+      [
+        "Singapore",
+        "language",
+        "Standard_Chinese"
+      ]
+    ]
+  },
+  {
+    "category": "Food",
+    "comment": "good",
+    "eid": "Id240",
+    "entities": [
+      "Singapore",
+      "Standard_Chinese"
+    ],
+    "entry_key": "Food:1:Id240",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "language"
+        ],
+        "object": "Standard_Chinese",
+        "subject": "Singapore",
+        "text": "[OBJ]Standard Chinese[/OBJ] is spoken in [SUBJ]Singapore[/SUBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Singapore",
+        "subject": "Standard_Chinese",
+        "text": "[SUBJ]Standard Chinese[/SUBJ] is spoken in [OBJ]Singapore[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Standard Chinese is spoken in Singapore.",
+    "triples": [
+      [
+        "Singapore",
+        "language",
+        "Standard_Chinese"
+      ]
+    ]
+  },
+  {
+    "category": "Politician",
+    "comment": "good",
+    "eid": "Id11",
+    "entities": [
+      "Aaron_S._Daggett",
+      "Second_Battle_of_Rappahannock_Station"
+    ],
+    "entry_key": "Politician:1:Id11",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "battle"
+        ],
+        "object": "Second_Battle_of_Rappahannock_Station",
+        "subject": "Aaron_S._Daggett",
+        "text": "One of the battles [SUBJ]Aaron S. Daggett[/SUBJ] fought in, was the [OBJ]Second Battle of Rappahannock Station[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Aaron_S._Daggett",
+        "subject": "Second_Battle_of_Rappahannock_Station",
+        "text": "One of the battles [OBJ]Aaron S. Daggett[/OBJ] fought in, was the [SUBJ]Second Battle of Rappahannock Station[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "One of the battles Aaron S. Daggett fought in, was the Second Battle of Rappahannock Station.",
+    "triples": [
+      [
+        "Aaron_S._Daggett",
+        "battle",
+        "Second_Battle_of_Rappahannock_Station"
+      ]
+    ]
+  },
+  {
+    "category": "Politician",
+    "comment": "good",
+    "eid": "Id11",
+    "entities": [
+      "Aaron_S._Daggett",
+      "Second_Battle_of_Rappahannock_Station"
+    ],
+    "entry_key": "Politician:1:Id11",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "battle"
+        ],
+        "object": "Second_Battle_of_Rappahannock_Station",
+        "subject": "Aaron_S._Daggett",
+        "text": "[SUBJ]Aaron S. Daggett[/SUBJ] fought in the [OBJ]Second Battle of Rappahannock Station[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Aaron_S._Daggett",
+        "subject": "Second_Battle_of_Rappahannock_Station",
+        "text": "[OBJ]Aaron S. Daggett[/OBJ] fought in the [SUBJ]Second Battle of Rappahannock Station[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Aaron S. Daggett fought in the Second Battle of Rappahannock Station.",
+    "triples": [
+      [
+        "Aaron_S._Daggett",
+        "battle",
+        "Second_Battle_of_Rappahannock_Station"
+      ]
+    ]
+  },
+  {
+    "category": "City",
+    "comment": "good",
+    "eid": "Id148",
+    "entities": [
+      "Auburn,_Washington",
+      "United_States"
+    ],
+    "entry_key": "City:1:Id148",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "isPartOf"
+        ],
+        "object": "United_States",
+        "subject": "Auburn,_Washington",
+        "text": "[SUBJ]Auburn, Washington[/SUBJ] is part of the [OBJ]United States[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Auburn,_Washington",
+        "subject": "United_States",
+        "text": "[OBJ]Auburn, Washington[/OBJ] is part of the [SUBJ]United States[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Auburn, Washington is part of the United States.",
+    "triples": [
+      [
+        "Auburn,_Washington",
+        "isPartOf",
+        "United_States"
+      ]
+    ]
+  },
+  {
+    "category": "SportsTeam",
+    "comment": "good",
+    "eid": "Id77",
+    "entities": [
+      "A.S._Roma",
+      "Luciano_Spalletti"
+    ],
+    "entry_key": "SportsTeam:1:Id77",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "manager"
+        ],
+        "object": "Luciano_Spalletti",
+        "subject": "A.S._Roma",
+        "text": "[OBJ]Luciano Spalletti[/OBJ] manages [SUBJ]A.S. Roma[/SUBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "A.S._Roma",
+        "subject": "Luciano_Spalletti",
+        "text": "[SUBJ]Luciano Spalletti[/SUBJ] manages [OBJ]A.S. Roma[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Luciano Spalletti manages A.S. Roma.",
+    "triples": [
+      [
+        "A.S._Roma",
+        "manager",
+        "Luciano_Spalletti"
+      ]
+    ]
+  },
+  {
+    "category": "SportsTeam",
+    "comment": "good",
+    "eid": "Id77",
+    "entities": [
+      "A.S._Roma",
+      "Luciano_Spalletti"
+    ],
+    "entry_key": "SportsTeam:1:Id77",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [
+          "manager"
+        ],
+        "object": "Luciano_Spalletti",
+        "subject": "A.S._Roma",
+        "text": "The manager of [SUBJ]A.S. Roma[/SUBJ] is [OBJ]Luciano Spalletti[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "A.S._Roma",
+        "subject": "Luciano_Spalletti",
+        "text": "The manager of [OBJ]A.S. Roma[/OBJ] is [SUBJ]Luciano Spalletti[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The manager of A.S. Roma is Luciano Spalletti.",
+    "triples": [
+      [
+        "A.S._Roma",
+        "manager",
+        "Luciano_Spalletti"
+      ]
+    ]
+  },
+  {
+    "category": "Company",
+    "comment": "good",
+    "eid": "Id5",
+    "entities": [
+      "211200000",
+      "AmeriGas"
+    ],
+    "entry_key": "Company:1:Id5",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "AmeriGas",
+        "subject": "211200000",
+        "text": "The net income of [OBJ]AmeriGas[/OBJ] is [SUBJ]211200000[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "netIncome"
+        ],
+        "object": "211200000",
+        "subject": "AmeriGas",
+        "text": "The net income of [SUBJ]AmeriGas[/SUBJ] is [OBJ]211200000[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The net income of AmeriGas is 211200000.",
+    "triples": [
+      [
+        "AmeriGas",
+        "netIncome",
+        "211200000"
+      ]
+    ]
+  },
+  {
+    "category": "Company",
+    "comment": "good",
+    "eid": "Id5",
+    "entities": [
+      "211200000",
+      "AmeriGas"
+    ],
+    "entry_key": "Company:1:Id5",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "AmeriGas",
+        "subject": "211200000",
+        "text": "[OBJ]AmeriGas[/OBJ] earns [SUBJ]211200000[/SUBJ] of net income."
+      },
+      {
+        "gold_relations": [
+          "netIncome"
+        ],
+        "object": "211200000",
+        "subject": "AmeriGas",
+        "text": "[SUBJ]AmeriGas[/SUBJ] earns [OBJ]211200000[/OBJ] of net income."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "AmeriGas earns 211200000 of net income.",
+    "triples": [
+      [
+        "AmeriGas",
+        "netIncome",
+        "211200000"
+      ]
+    ]
+  },
+  {
+    "category": "Company",
+    "comment": "good",
+    "eid": "Id5",
+    "entities": [
+      "211200000",
+      "AmeriGas"
+    ],
+    "entry_key": "Company:1:Id5",
+    "lid": "Id4",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "AmeriGas",
+        "subject": "211200000",
+        "text": "[OBJ]AmeriGas[/OBJ] has a net income of [SUBJ]211200000[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "netIncome"
+        ],
+        "object": "211200000",
+        "subject": "AmeriGas",
+        "text": "[SUBJ]AmeriGas[/SUBJ] has a net income of [OBJ]211200000[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "AmeriGas has a net income of 211200000.",
+    "triples": [
+      [
+        "AmeriGas",
+        "netIncome",
+        "211200000"
+      ]
+    ]
+  },
+  {
+    "category": "SportsTeam",
+    "comment": "good",
+    "eid": "Id15",
+    "entities": [
+      "\"Verona, Italy\"",
+      "A.C._Chievo_Verona"
+    ],
+    "entry_key": "SportsTeam:1:Id15",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "A.C._Chievo_Verona",
+        "subject": "\"Verona, Italy\"",
+        "text": "[SUBJ]Verona, Italy[/SUBJ] is the home to [OBJ]A.C. Chievo Verona[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "ground"
+        ],
+        "object": "\"Verona, Italy\"",
+        "subject": "A.C._Chievo_Verona",
+        "text": "[OBJ]Verona, Italy[/OBJ] is the home to [SUBJ]A.C. Chievo Verona[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Verona, Italy is the home to A.C. Chievo Verona.",
+    "triples": [
+      [
+        "A.C._Chievo_Verona",
+        "ground",
+        "\"Verona, Italy\""
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id165",
+    "entities": [
+      "Aleksandre_Guruli",
+      "FC_Karpaty_Lviv"
+    ],
+    "entry_key": "Athlete:1:Id165",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "club"
+        ],
+        "object": "FC_Karpaty_Lviv",
+        "subject": "Aleksandre_Guruli",
+        "text": "[SUBJ]Aleksandre Guruli[/SUBJ] played for [OBJ]FC Karpaty Lviv[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Aleksandre_Guruli",
+        "subject": "FC_Karpaty_Lviv",
+        "text": "[OBJ]Aleksandre Guruli[/OBJ] played for [SUBJ]FC Karpaty Lviv[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Aleksandre Guruli played for FC Karpaty Lviv.",
+    "triples": [
+      [
+        "Aleksandre_Guruli",
+        "club",
+        "FC_Karpaty_Lviv"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id165",
+    "entities": [
+      "Aleksandre_Guruli",
+      "FC_Karpaty_Lviv"
+    ],
+    "entry_key": "Athlete:1:Id165",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [
+          "club"
+        ],
+        "object": "FC_Karpaty_Lviv",
+        "subject": "Aleksandre_Guruli",
+        "text": "[SUBJ]Aleksandre Guruli[/SUBJ] plays for [OBJ]FC Karpaty Lviv[/OBJ] club."
+      },
+      {
+        "gold_relations": [],
+        "object": "Aleksandre_Guruli",
+        "subject": "FC_Karpaty_Lviv",
+        "text": "[OBJ]Aleksandre Guruli[/OBJ] plays for [SUBJ]FC Karpaty Lviv[/SUBJ] club."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Aleksandre Guruli plays for FC Karpaty Lviv club.",
+    "triples": [
+      [
+        "Aleksandre_Guruli",
+        "club",
+        "FC_Karpaty_Lviv"
+      ]
+    ]
+  },
+  {
+    "category": "ComicsCharacter",
+    "comment": "good",
+    "eid": "Id79",
+    "entities": [
+      "Inkpot_Award",
+      "John_Buscema"
+    ],
+    "entry_key": "ComicsCharacter:1:Id79",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "John_Buscema",
+        "subject": "Inkpot_Award",
+        "text": "[OBJ]John Buscema[/OBJ] won the [SUBJ]Inkpot Award[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "award"
+        ],
+        "object": "Inkpot_Award",
+        "subject": "John_Buscema",
+        "text": "[SUBJ]John Buscema[/SUBJ] won the [OBJ]Inkpot Award[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "John Buscema won the Inkpot Award.",
+    "triples": [
+      [
+        "John_Buscema",
+        "award",
+        "Inkpot_Award"
+      ]
+    ]
+  },
+  {
+    "category": "ComicsCharacter",
+    "comment": "good",
+    "eid": "Id79",
+    "entities": [
+      "Inkpot_Award",
+      "John_Buscema"
+    ],
+    "entry_key": "ComicsCharacter:1:Id79",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "John_Buscema",
+        "subject": "Inkpot_Award",
+        "text": "[OBJ]John Buscema[/OBJ] has won the [SUBJ]Inkpot Award[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "award"
+        ],
+        "object": "Inkpot_Award",
+        "subject": "John_Buscema",
+        "text": "[SUBJ]John Buscema[/SUBJ] has won the [OBJ]Inkpot Award[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "John Buscema has won the Inkpot Award.",
+    "triples": [
+      [
+        "John_Buscema",
+        "award",
+        "Inkpot_Award"
+      ]
+    ]
+  },
+  {
+    "category": "University",
+    "comment": "good",
+    "eid": "Id18",
+    "entities": [
+      "600",
+      "Accademia_di_Architettura_di_Mendrisio"
+    ],
+    "entry_key": "University:1:Id18",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Accademia_di_Architettura_di_Mendrisio",
+        "subject": "600",
+        "text": "There are [SUBJ]600[/SUBJ] students at the [OBJ]Accademia di Architettura di Mendrisio[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "numberOfStudents"
+        ],
+        "object": "600",
+        "subject": "Accademia_di_Architettura_di_Mendrisio",
+        "text": "There are [OBJ]600[/OBJ] students at the [SUBJ]Accademia di Architettura di Mendrisio[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "There are 600 students at the Accademia di Architettura di Mendrisio.",
+    "triples": [
+      [
+        "Accademia_di_Architettura_di_Mendrisio",
+        "numberOfStudents",
+        "600"
+      ]
+    ]
+  },
+  {
+    "category": "University",
+    "comment": "good",
+    "eid": "Id18",
+    "entities": [
+      "600",
+      "Accademia_di_Architettura_di_Mendrisio"
+    ],
+    "entry_key": "University:1:Id18",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Accademia_di_Architettura_di_Mendrisio",
+        "subject": "600",
+        "text": "The [OBJ]Accademia di Architettura di Mendrisio[/OBJ] has [SUBJ]600[/SUBJ] students."
+      },
+      {
+        "gold_relations": [
+          "numberOfStudents"
+        ],
+        "object": "600",
+        "subject": "Accademia_di_Architettura_di_Mendrisio",
+        "text": "The [SUBJ]Accademia di Architettura di Mendrisio[/SUBJ] has [OBJ]600[/OBJ] students."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The Accademia di Architettura di Mendrisio has 600 students.",
+    "triples": [
+      [
+        "Accademia_di_Architettura_di_Mendrisio",
+        "numberOfStudents",
+        "600"
+      ]
+    ]
+  },
+  {
+    "category": "University",
+    "comment": "good",
+    "eid": "Id18",
+    "entities": [
+      "600",
+      "Accademia_di_Architettura_di_Mendrisio"
+    ],
+    "entry_key": "University:1:Id18",
+    "lid": "Id4",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Accademia_di_Architettura_di_Mendrisio",
+        "subject": "600",
+        "text": "[OBJ]Accademia di Architettura di Mendrisio[/OBJ] has [SUBJ]600[/SUBJ] students enrolled."
+      },
+      {
+        "gold_relations": [
+          "numberOfStudents"
+        ],
+        "object": "600",
+        "subject": "Accademia_di_Architettura_di_Mendrisio",
+        "text": "[SUBJ]Accademia di Architettura di Mendrisio[/SUBJ] has [OBJ]600[/OBJ] students enrolled."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Accademia di Architettura di Mendrisio has 600 students enrolled.",
+    "triples": [
+      [
+        "Accademia_di_Architettura_di_Mendrisio",
+        "numberOfStudents",
+        "600"
+      ]
+    ]
+  },
+  {
+    "category": "University",
+    "comment": "good",
+    "eid": "Id18",
+    "entities": [
+      "600",
+      "Accademia_di_Architettura_di_Mendrisio"
+    ],
+    "entry_key": "University:1:Id18",
+    "lid": "Id5",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Accademia_di_Architettura_di_Mendrisio",
+        "subject": "600",
+        "text": "There are [SUBJ]600[/SUBJ] students attending the [OBJ]Accademia di Architettura di Mendrisio[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "numberOfStudents"
+        ],
+        "object": "600",
+        "subject": "Accademia_di_Architettura_di_Mendrisio",
+        "text": "There are [OBJ]600[/OBJ] students attending the [SUBJ]Accademia di Architettura di Mendrisio[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "There are 600 students attending the Accademia di Architettura di Mendrisio.",
+    "triples": [
+      [
+        "Accademia_di_Architettura_di_Mendrisio",
+        "numberOfStudents",
+        "600"
+      ]
+    ]
+  },
+  {
+    "category": "Building",
+    "comment": "good",
+    "eid": "Id163",
+    "entities": [
+      "Denmark",
+      "German_language"
+    ],
+    "entry_key": "Building:1:Id163",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "language"
+        ],
+        "object": "German_language",
+        "subject": "Denmark",
+        "text": "One of the languages used in [SUBJ]Denmark[/SUBJ] is the [OBJ]German language[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Denmark",
+        "subject": "German_language",
+        "text": "One of the languages used in [OBJ]Denmark[/OBJ] is the [SUBJ]German language[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "One of the languages used in Denmark is the German language.",
+    "triples": [
+      [
+        "Denmark",
+        "language",
+        "German_language"
+      ]
+    ]
+  },
+  {
+    "category": "University",
+    "comment": "good",
+    "eid": "Id2",
+    "entities": [
+      "1_Decembrie_1918_University",
+      "Romania"
+    ],
+    "entry_key": "University:1:Id2",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "country"
+        ],
+        "object": "Romania",
+        "subject": "1_Decembrie_1918_University",
+        "text": "The [SUBJ]1 Decembrie 1918 University[/SUBJ] is located in the country of [OBJ]Romania[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "1_Decembrie_1918_University",
+        "subject": "Romania",
+        "text": "The [OBJ]1 Decembrie 1918 University[/OBJ] is located in the country of [SUBJ]Romania[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The 1 Decembrie 1918 University is located in the country of Romania.",
+    "triples": [
+      [
+        "1_Decembrie_1918_University",
+        "country",
+        "Romania"
+      ]
+    ]
+  },
+  {
+    "category": "University",
+    "comment": "good",
+    "eid": "Id2",
+    "entities": [
+      "1_Decembrie_1918_University",
+      "Romania"
+    ],
+    "entry_key": "University:1:Id2",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "country"
+        ],
+        "object": "Romania",
+        "subject": "1_Decembrie_1918_University",
+        "text": "The [SUBJ]1 Decembrie 1918 University[/SUBJ] is located in [OBJ]Romania[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "1_Decembrie_1918_University",
+        "subject": "Romania",
+        "text": "The [OBJ]1 Decembrie 1918 University[/OBJ] is located in [SUBJ]Romania[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The 1 Decembrie 1918 University is located in Romania.",
+    "triples": [
+      [
+        "1_Decembrie_1918_University",
+        "country",
+        "Romania"
+      ]
+    ]
+  },
+  {
+    "category": "WrittenWork",
+    "comment": "good",
+    "eid": "Id123",
+    "entities": [
+      "Acta_Palaeontologica_Polonica",
+      "Paleobiology"
+    ],
+    "entry_key": "WrittenWork:1:Id123",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "academicDiscipline"
+        ],
+        "object": "Paleobiology",
+        "subject": "Acta_Palaeontologica_Polonica",
+        "text": "[OBJ]Paleobiology[/OBJ] is the academic discipline of [SUBJ]Acta Palaeontologica Polonica[/SUBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Acta_Palaeontologica_Polonica",
+        "subject": "Paleobiology",
+        "text": "[SUBJ]Paleobiology[/SUBJ] is the academic discipline of [OBJ]Acta Palaeontologica Polonica[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Paleobiology is the academic discipline of Acta Palaeontologica Polonica.",
+    "triples": [
+      [
+        "Acta_Palaeontologica_Polonica",
+        "academicDiscipline",
+        "Paleobiology"
+      ]
+    ]
+  },
+  {
+    "category": "Politician",
+    "comment": "good",
+    "eid": "Id260",
+    "entities": [
+      "Arabic",
+      "New_York"
+    ],
+    "entry_key": "Politician:1:Id260",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "New_York",
+        "subject": "Arabic",
+        "text": "One of the languages spoken in [OBJ]New York[/OBJ] is [SUBJ]Arabic[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "language"
+        ],
+        "object": "Arabic",
+        "subject": "New_York",
+        "text": "One of the languages spoken in [SUBJ]New York[/SUBJ] is [OBJ]Arabic[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "One of the languages spoken in New York is Arabic.",
+    "triples": [
+      [
+        "New_York",
+        "language",
+        "Arabic"
+      ]
+    ]
+  },
+  {
+    "category": "Politician",
+    "comment": "good",
+    "eid": "Id260",
+    "entities": [
+      "Arabic",
+      "New_York"
+    ],
+    "entry_key": "Politician:1:Id260",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "New_York",
+        "subject": "Arabic",
+        "text": "In [OBJ]New York[/OBJ], one of the many languages spoken is [SUBJ]Arabic[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "language"
+        ],
+        "object": "Arabic",
+        "subject": "New_York",
+        "text": "In [SUBJ]New York[/SUBJ], one of the many languages spoken is [OBJ]Arabic[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "In New York, one of the many languages spoken is Arabic.",
+    "triples": [
+      [
+        "New_York",
+        "language",
+        "Arabic"
+      ]
+    ]
+  },
+  {
+    "category": "Food",
+    "comment": "good",
+    "eid": "Id55",
+    "entities": [
+      "\"Squeezed\" or \"smashed\" fried chicken served with sambal",
+      "Ayam_penyet"
+    ],
+    "entry_key": "Food:1:Id55",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Ayam_penyet",
+        "subject": "\"Squeezed\" or \"smashed\" fried chicken served with sambal",
+        "text": "\"[SUBJ]Squeezed\" or \"smashed\" fried chicken served with sambal[/SUBJ] is a main ingredient in [OBJ]ayam penyet[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "mainIngredient"
+        ],
+        "object": "\"Squeezed\" or \"smashed\" fried chicken served with sambal",
+        "subject": "Ayam_penyet",
+        "text": "\"[OBJ]Squeezed\" or \"smashed\" fried chicken served with sambal[/OBJ] is a main ingredient in [SUBJ]ayam penyet[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "\"Squeezed\" or \"smashed\" fried chicken served with sambal is a main ingredient in ayam penyet.",
+    "triples": [
+      [
+        "Ayam_penyet",
+        "mainIngredient",
+        "\"Squeezed\" or \"smashed\" fried chicken served with sambal"
+      ]
+    ]
+  },
+  {
+    "category": "WrittenWork",
+    "comment": "good",
+    "eid": "Id185",
+    "entities": [
+      "Blaenau_Ffestiniog",
+      "John_Cowper_Powys"
+    ],
+    "entry_key": "WrittenWork:1:Id185",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "John_Cowper_Powys",
+        "subject": "Blaenau_Ffestiniog",
+        "text": "[OBJ]John Cowper Powys[/OBJ] died in [SUBJ]Blaenau Ffestiniog[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "deathPlace"
+        ],
+        "object": "Blaenau_Ffestiniog",
+        "subject": "John_Cowper_Powys",
+        "text": "[SUBJ]John Cowper Powys[/SUBJ] died in [OBJ]Blaenau Ffestiniog[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "John Cowper Powys died in Blaenau Ffestiniog.",
+    "triples": [
+      [
+        "John_Cowper_Powys",
+        "deathPlace",
+        "Blaenau_Ffestiniog"
+      ]
+    ]
+  },
+  {
+    "category": "WrittenWork",
+    "comment": "good",
+    "eid": "Id185",
+    "entities": [
+      "Blaenau_Ffestiniog",
+      "John_Cowper_Powys"
+    ],
+    "entry_key": "WrittenWork:1:Id185",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "John_Cowper_Powys",
+        "subject": "Blaenau_Ffestiniog",
+        "text": "[OBJ]John Cowper Powys[/OBJ] passed away in [SUBJ]Blaenau Ffestiniog[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "deathPlace"
+        ],
+        "object": "Blaenau_Ffestiniog",
+        "subject": "John_Cowper_Powys",
+        "text": "[SUBJ]John Cowper Powys[/SUBJ] passed away in [OBJ]Blaenau Ffestiniog[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "John Cowper Powys passed away in Blaenau Ffestiniog.",
+    "triples": [
+      [
+        "John_Cowper_Powys",
+        "deathPlace",
+        "Blaenau_Ffestiniog"
+      ]
+    ]
+  },
+  {
+    "category": "University",
+    "comment": "good",
+    "eid": "Id28",
+    "entities": [
+      "10000",
+      "Acharya_Institute_of_Technology"
+    ],
+    "entry_key": "University:1:Id28",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Acharya_Institute_of_Technology",
+        "subject": "10000",
+        "text": "The number of undergraduates attending the [OBJ]Acharya Institute of Technology[/OBJ] is roughly [SUBJ]10000[/SUBJ] students."
+      },
+      {
+        "gold_relations": [
+          "numberOfUndergraduateStudents"
+        ],
+        "object": "10000",
+        "subject": "Acharya_Institute_of_Technology",
+        "text": "The number of undergraduates attending the [SUBJ]Acharya Institute of Technology[/SUBJ] is roughly [OBJ]10000[/OBJ] students."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The number of undergraduates attending the Acharya Institute of Technology is roughly 10000 students.",
+    "triples": [
+      [
+        "Acharya_Institute_of_Technology",
+        "numberOfUndergraduateStudents",
+        "10000"
+      ]
+    ]
+  },
+  {
+    "category": "University",
+    "comment": "good",
+    "eid": "Id28",
+    "entities": [
+      "10000",
+      "Acharya_Institute_of_Technology"
+    ],
+    "entry_key": "University:1:Id28",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Acharya_Institute_of_Technology",
+        "subject": "10000",
+        "text": "There are around [SUBJ]10000[/SUBJ] undergraduate students at the [OBJ]Acharya Institute of Technology[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "numberOfUndergraduateStudents"
+        ],
+        "object": "10000",
+        "subject": "Acharya_Institute_of_Technology",
+        "text": "There are around [OBJ]10000[/OBJ] undergraduate students at the [SUBJ]Acharya Institute of Technology[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "There are around 10000 undergraduate students at the Acharya Institute of Technology.",
+    "triples": [
+      [
+        "Acharya_Institute_of_Technology",
+        "numberOfUndergraduateStudents",
+        "10000"
+      ]
+    ]
+  },
+  {
+    "category": "University",
+    "comment": "good",
+    "eid": "Id28",
+    "entities": [
+      "10000",
+      "Acharya_Institute_of_Technology"
+    ],
+    "entry_key": "University:1:Id28",
+    "lid": "Id4",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Acharya_Institute_of_Technology",
+        "subject": "10000",
+        "text": "The [OBJ]Acharya Institute of Technology[/OBJ] has [SUBJ]10000[/SUBJ] undergraduate students."
+      },
+      {
+        "gold_relations": [
+          "numberOfUndergraduateStudents"
+        ],
+        "object": "10000",
+        "subject": "Acharya_Institute_of_Technology",
+        "text": "The [SUBJ]Acharya Institute of Technology[/SUBJ] has [OBJ]10000[/OBJ] undergraduate students."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The Acharya Institute of Technology has 10000 undergraduate students.",
+    "triples": [
+      [
+        "Acharya_Institute_of_Technology",
+        "numberOfUndergraduateStudents",
+        "10000"
+      ]
+    ]
+  },
+  {
+    "category": "University",
+    "comment": "good",
+    "eid": "Id5",
+    "entities": [
+      "\"Breaz Valer Daniel\"",
+      "1_Decembrie_1918_University"
+    ],
+    "entry_key": "University:1:Id5",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "1_Decembrie_1918_University",
+        "subject": "\"Breaz Valer Daniel\"",
+        "text": "[SUBJ]Breaz Valer Daniel[/SUBJ] is rector of the [OBJ]1 Decembrie 1918 University[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "rector"
+        ],
+        "object": "\"Breaz Valer Daniel\"",
+        "subject": "1_Decembrie_1918_University",
+        "text": "[OBJ]Breaz Valer Daniel[/OBJ] is rector of the [SUBJ]1 Decembrie 1918 University[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Breaz Valer Daniel is rector of the 1 Decembrie 1918 University.",
+    "triples": [
+      [
+        "1_Decembrie_1918_University",
+        "rector",
+        "\"Breaz Valer Daniel\""
+      ]
+    ]
+  },
+  {
+    "category": "University",
+    "comment": "good",
+    "eid": "Id5",
+    "entities": [
+      "\"Breaz Valer Daniel\"",
+      "1_Decembrie_1918_University"
+    ],
+    "entry_key": "University:1:Id5",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "1_Decembrie_1918_University",
+        "subject": "\"Breaz Valer Daniel\"",
+        "text": "The rector of the [OBJ]1 Decembrie 1918 University[/OBJ] is [SUBJ]Breaz Valer Daniel[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "rector"
+        ],
+        "object": "\"Breaz Valer Daniel\"",
+        "subject": "1_Decembrie_1918_University",
+        "text": "The rector of the [SUBJ]1 Decembrie 1918 University[/SUBJ] is [OBJ]Breaz Valer Daniel[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The rector of the 1 Decembrie 1918 University is Breaz Valer Daniel.",
+    "triples": [
+      [
+        "1_Decembrie_1918_University",
+        "rector",
+        "\"Breaz Valer Daniel\""
+      ]
+    ]
+  },
+  {
+    "category": "Politician",
+    "comment": "good",
+    "eid": "Id59",
+    "entities": [
+      "Abner_W._Sibal",
+      "Ridgewood,_Queens"
+    ],
+    "entry_key": "Politician:1:Id59",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "birthPlace"
+        ],
+        "object": "Ridgewood,_Queens",
+        "subject": "Abner_W._Sibal",
+        "text": "[SUBJ]Abner W. Sibal[/SUBJ] was born in [OBJ]Ridgewood, Queens[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Abner_W._Sibal",
+        "subject": "Ridgewood,_Queens",
+        "text": "[OBJ]Abner W. Sibal[/OBJ] was born in [SUBJ]Ridgewood, Queens[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Abner W. Sibal was born in Ridgewood, Queens.",
+    "triples": [
+      [
+        "Abner_W._Sibal",
+        "birthPlace",
+        "Ridgewood,_Queens"
+      ]
+    ]
+  },
+  {
+    "category": "Building",
+    "comment": "good",
+    "eid": "Id229",
+    "entities": [
+      "Asian_Americans",
+      "United_States"
+    ],
+    "entry_key": "Building:1:Id229",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "United_States",
+        "subject": "Asian_Americans",
+        "text": "An ethnic group of the [OBJ]United States[/OBJ] is [SUBJ]Asian Americans[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "ethnicGroup"
+        ],
+        "object": "Asian_Americans",
+        "subject": "United_States",
+        "text": "An ethnic group of the [SUBJ]United States[/SUBJ] is [OBJ]Asian Americans[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "An ethnic group of the United States is Asian Americans.",
+    "triples": [
+      [
+        "United_States",
+        "ethnicGroup",
+        "Asian_Americans"
+      ]
+    ]
+  },
+  {
+    "category": "Building",
+    "comment": "good",
+    "eid": "Id229",
+    "entities": [
+      "Asian_Americans",
+      "United_States"
+    ],
+    "entry_key": "Building:1:Id229",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "United_States",
+        "subject": "Asian_Americans",
+        "text": "There is an ethnic group of [SUBJ]Asian Americans[/SUBJ] in the [OBJ]United States[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "ethnicGroup"
+        ],
+        "object": "Asian_Americans",
+        "subject": "United_States",
+        "text": "There is an ethnic group of [OBJ]Asian Americans[/OBJ] in the [SUBJ]United States[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "There is an ethnic group of Asian Americans in the United States.",
+    "triples": [
+      [
+        "United_States",
+        "ethnicGroup",
+        "Asian_Americans"
+      ]
+    ]
+  },
+  {
+    "category": "Food",
+    "comment": "good",
+    "eid": "Id125",
+    "entities": [
+      "Barny_Cakes",
+      "Sponge_cake"
+    ],
+    "entry_key": "Food:1:Id125",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "ingredient"
+        ],
+        "object": "Sponge_cake",
+        "subject": "Barny_Cakes",
+        "text": "[SUBJ]Barny cakes[/SUBJ] are made with [OBJ]sponge cake[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Barny_Cakes",
+        "subject": "Sponge_cake",
+        "text": "[OBJ]Barny cakes[/OBJ] are made with [SUBJ]sponge cake[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Barny cakes are made with sponge cake.",
+    "triples": [
+      [
+        "Barny_Cakes",
+        "ingredient",
+        "Sponge_cake"
+      ]
+    ]
+  },
+  {
+    "category": "Politician",
+    "comment": "good",
+    "eid": "Id220",
+    "entities": [
+      "Antonis_Samaras",
+      "Evangelos_Venizelos"
+    ],
+    "entry_key": "Politician:1:Id220",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "hasDeputy"
+        ],
+        "object": "Evangelos_Venizelos",
+        "subject": "Antonis_Samaras",
+        "text": "[SUBJ]Antonis Samaras[/SUBJ] has [OBJ]Evangelos Venizelos[/OBJ] for a Deputy."
+      },
+      {
+        "gold_relations": [],
+        "object": "Antonis_Samaras",
+        "subject": "Evangelos_Venizelos",
+        "text": "[OBJ]Antonis Samaras[/OBJ] has [SUBJ]Evangelos Venizelos[/SUBJ] for a Deputy."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Antonis Samaras has Evangelos Venizelos for a Deputy.",
+    "triples": [
+      [
+        "Antonis_Samaras",
+        "hasDeputy",
+        "Evangelos_Venizelos"
+      ]
+    ]
+  },
+  {
+    "category": "Politician",
+    "comment": "good",
+    "eid": "Id220",
+    "entities": [
+      "Antonis_Samaras",
+      "Evangelos_Venizelos"
+    ],
+    "entry_key": "Politician:1:Id220",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "hasDeputy"
+        ],
+        "object": "Evangelos_Venizelos",
+        "subject": "Antonis_Samaras",
+        "text": "[SUBJ]Antonis Samaras[/SUBJ] has the deputy [OBJ]Evangelos Venizelos[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Antonis_Samaras",
+        "subject": "Evangelos_Venizelos",
+        "text": "[OBJ]Antonis Samaras[/OBJ] has the deputy [SUBJ]Evangelos Venizelos[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Antonis Samaras has the deputy Evangelos Venizelos.",
+    "triples": [
+      [
+        "Antonis_Samaras",
+        "hasDeputy",
+        "Evangelos_Venizelos"
+      ]
+    ]
+  },
+  {
+    "category": "Politician",
+    "comment": "good",
+    "eid": "Id220",
+    "entities": [
+      "Antonis_Samaras",
+      "Evangelos_Venizelos"
+    ],
+    "entry_key": "Politician:1:Id220",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [
+          "hasDeputy"
+        ],
+        "object": "Evangelos_Venizelos",
+        "subject": "Antonis_Samaras",
+        "text": "[SUBJ]Antonis Samaras[/SUBJ]' deputy is [OBJ]Evangelos Venizelos[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Antonis_Samaras",
+        "subject": "Evangelos_Venizelos",
+        "text": "[OBJ]Antonis Samaras[/OBJ]' deputy is [SUBJ]Evangelos Venizelos[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Antonis Samaras' deputy is Evangelos Venizelos.",
+    "triples": [
+      [
+        "Antonis_Samaras",
+        "hasDeputy",
+        "Evangelos_Venizelos"
+      ]
+    ]
+  },
+  {
+    "category": "SportsTeam",
+    "comment": "good",
+    "eid": "Id209",
+    "entities": [
+      "Barrow_A.F.C.",
+      "National_League_North"
+    ],
+    "entry_key": "SportsTeam:1:Id209",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "National_League_North",
+        "subject": "Barrow_A.F.C.",
+        "text": "[SUBJ]Barrow A.F.C[/SUBJ]. team won the championship before in the [OBJ]National League North[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "champions"
+        ],
+        "object": "Barrow_A.F.C.",
+        "subject": "National_League_North",
+        "text": "[OBJ]Barrow A.F.C[/OBJ]. team won the championship before in the [SUBJ]National League North[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Barrow A.F.C. team won the championship before in the National League North.",
+    "triples": [
+      [
+        "National_League_North",
+        "champions",
+        "Barrow_A.F.C."
+      ]
+    ]
+  },
+  {
+    "category": "SportsTeam",
+    "comment": "good",
+    "eid": "Id209",
+    "entities": [
+      "Barrow_A.F.C.",
+      "National_League_North"
+    ],
+    "entry_key": "SportsTeam:1:Id209",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "National_League_North",
+        "subject": "Barrow_A.F.C.",
+        "text": "[SUBJ]Barrow A.F.C[/SUBJ]. are the [OBJ]National League North[/OBJ] Champions."
+      },
+      {
+        "gold_relations": [
+          "champions"
+        ],
+        "object": "Barrow_A.F.C.",
+        "subject": "National_League_North",
+        "text": "[OBJ]Barrow A.F.C[/OBJ]. are the [SUBJ]National League North[/SUBJ] Champions."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Barrow A.F.C. are the National League North Champions.",
+    "triples": [
+      [
+        "National_League_North",
+        "champions",
+        "Barrow_A.F.C."
+      ]
+    ]
+  },
+  {
+    "category": "City",
+    "comment": "good",
+    "eid": "Id95",
+    "entities": [
+      "524.5 (inhabitants per square kilometre)",
+      "Angola,_Indiana"
+    ],
+    "entry_key": "City:1:Id95",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Angola,_Indiana",
+        "subject": "524.5 (inhabitants per square kilometre)",
+        "text": "The population density of [OBJ]Angola, Indiana[/OBJ], is [SUBJ]524.5 (inhabitants per square kilometre[/SUBJ])."
+      },
+      {
+        "gold_relations": [
+          "populationDensity"
+        ],
+        "object": "524.5 (inhabitants per square kilometre)",
+        "subject": "Angola,_Indiana",
+        "text": "The population density of [SUBJ]Angola, Indiana[/SUBJ], is [OBJ]524.5 (inhabitants per square kilometre[/OBJ])."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The population density of Angola, Indiana, is 524.5 (inhabitants per square kilometre).",
+    "triples": [
+      [
+        "Angola,_Indiana",
+        "populationDensity",
+        "524.5 (inhabitants per square kilometre)"
+      ]
+    ]
+  },
+  {
+    "category": "City",
+    "comment": "good",
+    "eid": "Id95",
+    "entities": [
+      "524.5 (inhabitants per square kilometre)",
+      "Angola,_Indiana"
+    ],
+    "entry_key": "City:1:Id95",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Angola,_Indiana",
+        "subject": "524.5 (inhabitants per square kilometre)",
+        "text": "The population density in [OBJ]Angola, Indiana[/OBJ], is [SUBJ]524.5 (inhabitants per square kilometre[/SUBJ])."
+      },
+      {
+        "gold_relations": [
+          "populationDensity"
+        ],
+        "object": "524.5 (inhabitants per square kilometre)",
+        "subject": "Angola,_Indiana",
+        "text": "The population density in [SUBJ]Angola, Indiana[/SUBJ], is [OBJ]524.5 (inhabitants per square kilometre[/OBJ])."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The population density in Angola, Indiana, is 524.5 (inhabitants per square kilometre).",
+    "triples": [
+      [
+        "Angola,_Indiana",
+        "populationDensity",
+        "524.5 (inhabitants per square kilometre)"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id8",
+    "entities": [
+      "Aaron_Boogaard",
+      "Saskatchewan"
+    ],
+    "entry_key": "Athlete:1:Id8",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "birthPlace"
+        ],
+        "object": "Saskatchewan",
+        "subject": "Aaron_Boogaard",
+        "text": "[SUBJ]Aaron Boogaard[/SUBJ] was born in [OBJ]Saskatchewan[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Aaron_Boogaard",
+        "subject": "Saskatchewan",
+        "text": "[OBJ]Aaron Boogaard[/OBJ] was born in [SUBJ]Saskatchewan[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Aaron Boogaard was born in Saskatchewan.",
+    "triples": [
+      [
+        "Aaron_Boogaard",
+        "birthPlace",
+        "Saskatchewan"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id242",
+    "entities": [
+      "Elizabeth_II",
+      "Jamaica"
+    ],
+    "entry_key": "Athlete:1:Id242",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Jamaica",
+        "subject": "Elizabeth_II",
+        "text": "[SUBJ]Elizabeth II[/SUBJ] is the leader of [OBJ]Jamaica[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "leader"
+        ],
+        "object": "Elizabeth_II",
+        "subject": "Jamaica",
+        "text": "[OBJ]Elizabeth II[/OBJ] is the leader of [SUBJ]Jamaica[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Elizabeth II is the leader of Jamaica.",
+    "triples": [
+      [
+        "Jamaica",
+        "leader",
+        "Elizabeth_II"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id242",
+    "entities": [
+      "Elizabeth_II",
+      "Jamaica"
+    ],
+    "entry_key": "Athlete:1:Id242",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Jamaica",
+        "subject": "Elizabeth_II",
+        "text": "[SUBJ]Elizabeth II[/SUBJ] is the queen of [OBJ]Jamaica[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "leader"
+        ],
+        "object": "Elizabeth_II",
+        "subject": "Jamaica",
+        "text": "[OBJ]Elizabeth II[/OBJ] is the queen of [SUBJ]Jamaica[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Elizabeth II is the queen of Jamaica.",
+    "triples": [
+      [
+        "Jamaica",
+        "leader",
+        "Elizabeth_II"
+      ]
+    ]
+  },
+  {
+    "category": "Astronaut",
+    "comment": "good",
+    "eid": "Id34",
+    "entities": [
+      "\"1930-01-20\"",
+      "Buzz_Aldrin"
+    ],
+    "entry_key": "Astronaut:1:Id34",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Buzz_Aldrin",
+        "subject": "\"1930-01-20\"",
+        "text": "[OBJ]Buzz Aldrin[/OBJ] was born on [SUBJ]1930-01-20[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "birthDate"
+        ],
+        "object": "\"1930-01-20\"",
+        "subject": "Buzz_Aldrin",
+        "text": "[SUBJ]Buzz Aldrin[/SUBJ] was born on [OBJ]1930-01-20[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Buzz Aldrin was born on 1930-01-20.",
+    "triples": [
+      [
+        "Buzz_Aldrin",
+        "birthDate",
+        "\"1930-01-20\""
+      ]
+    ]
+  },
+  {
+    "category": "Food",
+    "comment": "good",
+    "eid": "Id230",
+    "entities": [
+      "Ilocano_people",
+      "Philippines"
+    ],
+    "entry_key": "Food:1:Id230",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Philippines",
+        "subject": "Ilocano_people",
+        "text": "[SUBJ]Ilocano people[/SUBJ] are an ethnic group from the [OBJ]Philippines[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "ethnicGroup"
+        ],
+        "object": "Ilocano_people",
+        "subject": "Philippines",
+        "text": "[OBJ]Ilocano people[/OBJ] are an ethnic group from the [SUBJ]Philippines[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Ilocano people are an ethnic group from the Philippines.",
+    "triples": [
+      [
+        "Philippines",
+        "ethnicGroup",
+        "Ilocano_people"
+      ]
+    ]
+  },
+  {
+    "category": "Food",
+    "comment": "good",
+    "eid": "Id230",
+    "entities": [
+      "Ilocano_people",
+      "Philippines"
+    ],
+    "entry_key": "Food:1:Id230",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Philippines",
+        "subject": "Ilocano_people",
+        "text": "The [SUBJ]Ilocano people[/SUBJ] are an ethnic group from the [OBJ]Philippines[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "ethnicGroup"
+        ],
+        "object": "Ilocano_people",
+        "subject": "Philippines",
+        "text": "The [OBJ]Ilocano people[/OBJ] are an ethnic group from the [SUBJ]Philippines[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The Ilocano people are an ethnic group from the Philippines.",
+    "triples": [
+      [
+        "Philippines",
+        "ethnicGroup",
+        "Ilocano_people"
+      ]
+    ]
+  },
+  {
+    "category": "Artist",
+    "comment": "good",
+    "eid": "Id181",
+    "entities": [
+      "Anders_Osborne",
+      "Rock_music"
+    ],
+    "entry_key": "Artist:1:Id181",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [
+          "genre"
+        ],
+        "object": "Rock_music",
+        "subject": "Anders_Osborne",
+        "text": "[SUBJ]Anders Osborne[/SUBJ] is an exponent of [OBJ]Rock music[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Anders_Osborne",
+        "subject": "Rock_music",
+        "text": "[OBJ]Anders Osborne[/OBJ] is an exponent of [SUBJ]Rock music[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Anders Osborne is an exponent of Rock music.",
+    "triples": [
+      [
+        "Anders_Osborne",
+        "genre",
+        "Rock_music"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id183",
+    "entities": [
+      "Alex_Plante",
+      "Canada"
+    ],
+    "entry_key": "Athlete:1:Id183",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "birthPlace"
+        ],
+        "object": "Canada",
+        "subject": "Alex_Plante",
+        "text": "[SUBJ]Alex Plante[/SUBJ] was born in [OBJ]Canada[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Alex_Plante",
+        "subject": "Canada",
+        "text": "[OBJ]Alex Plante[/OBJ] was born in [SUBJ]Canada[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Alex Plante was born in Canada.",
+    "triples": [
+      [
+        "Alex_Plante",
+        "birthPlace",
+        "Canada"
+      ]
+    ]
+  },
+  {
+    "category": "Artist",
+    "comment": "good",
+    "eid": "Id226",
+    "entities": [
+      "Guitar",
+      "Indie_rock"
+    ],
+    "entry_key": "Artist:1:Id226",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Indie_rock",
+        "subject": "Guitar",
+        "text": "The [SUBJ]guitar[/SUBJ] is played in [OBJ]indie rock[/OBJ] music."
+      },
+      {
+        "gold_relations": [
+          "instrument"
+        ],
+        "object": "Guitar",
+        "subject": "Indie_rock",
+        "text": "The [OBJ]guitar[/OBJ] is played in [SUBJ]indie rock[/SUBJ] music."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The guitar is played in indie rock music.",
+    "triples": [
+      [
+        "Indie_rock",
+        "instrument",
+        "Guitar"
+      ]
+    ]
+  },
+  {
+    "category": "Artist",
+    "comment": "good",
+    "eid": "Id226",
+    "entities": [
+      "Guitar",
+      "Indie_rock"
+    ],
+    "entry_key": "Artist:1:Id226",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Indie_rock",
+        "subject": "Guitar",
+        "text": "The [SUBJ]guitar[/SUBJ] is an instrument used in [OBJ]Indie rock[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "instrument"
+        ],
+        "object": "Guitar",
+        "subject": "Indie_rock",
+        "text": "The [OBJ]guitar[/OBJ] is an instrument used in [SUBJ]Indie rock[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The guitar is an instrument used in Indie rock.",
+    "triples": [
+      [
+        "Indie_rock",
+        "instrument",
+        "Guitar"
+      ]
+    ]
+  },
+  {
+    "category": "Airport",
+    "comment": "good",
+    "eid": "Id36",
+    "entities": [
+      "Adolfo_Suárez_Madrid–Barajas_Airport",
+      "ENAIRE"
+    ],
+    "entry_key": "Airport:1:Id36",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "operatingOrganisation"
+        ],
+        "object": "ENAIRE",
+        "subject": "Adolfo_Suárez_Madrid–Barajas_Airport",
+        "text": "The [SUBJ]Adolfo Suárez Madrid–Barajas Airport[/SUBJ] is operated by [OBJ]ENAIRE[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Adolfo_Suárez_Madrid–Barajas_Airport",
+        "subject": "ENAIRE",
+        "text": "The [OBJ]Adolfo Suárez Madrid–Barajas Airport[/OBJ] is operated by [SUBJ]ENAIRE[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The Adolfo Suárez Madrid–Barajas Airport is operated by ENAIRE.",
+    "triples": [
+      [
+        "Adolfo_Suárez_Madrid–Barajas_Airport",
+        "operatingOrganisation",
+        "ENAIRE"
+      ]
+    ]
+  },
+  {
+    "category": "MeanOfTransportation",
+    "comment": "good",
+    "eid": "Id287",
+    "entities": [
+      "United_States",
+      "Washington,_D.C."
+    ],
+    "entry_key": "MeanOfTransportation:1:Id287",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "capital"
+        ],
+        "object": "Washington,_D.C.",
+        "subject": "United_States",
+        "text": "[OBJ]Washington D.C[/OBJ]. is the capital city of the [SUBJ]United States[/SUBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "United_States",
+        "subject": "Washington,_D.C.",
+        "text": "[SUBJ]Washington D.C[/SUBJ]. is the capital city of the [OBJ]United States[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Washington D.C. is the capital city of the United States.",
+    "triples": [
+      [
+        "United_States",
+        "capital",
+        "Washington,_D.C."
+      ]
+    ]
+  },
+  {
+    "category": "MeanOfTransportation",
+    "comment": "good",
+    "eid": "Id287",
+    "entities": [
+      "United_States",
+      "Washington,_D.C."
+    ],
+    "entry_key": "MeanOfTransportation:1:Id287",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "capital"
+        ],
+        "object": "Washington,_D.C.",
+        "subject": "United_States",
+        "text": "The capital of the [SUBJ]United States[/SUBJ] is [OBJ]Washington, D.C[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "United_States",
+        "subject": "Washington,_D.C.",
+        "text": "The capital of the [OBJ]United States[/OBJ] is [SUBJ]Washington, D.C[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The capital of the United States is Washington, D.C.",
+    "triples": [
+      [
+        "United_States",
+        "capital",
+        "Washington,_D.C."
+      ]
+    ]
+  },
+  {
+    "category": "MeanOfTransportation",
+    "comment": "good",
+    "eid": "Id287",
+    "entities": [
+      "United_States",
+      "Washington,_D.C."
+    ],
+    "entry_key": "MeanOfTransportation:1:Id287",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [
+          "capital"
+        ],
+        "object": "Washington,_D.C.",
+        "subject": "United_States",
+        "text": "[OBJ]Washington D.C[/OBJ]. is the capital of the [SUBJ]United States[/SUBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "United_States",
+        "subject": "Washington,_D.C.",
+        "text": "[SUBJ]Washington D.C[/SUBJ]. is the capital of the [OBJ]United States[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Washington D.C. is the capital of the United States.",
+    "triples": [
+      [
+        "United_States",
+        "capital",
+        "Washington,_D.C."
+      ]
+    ]
+  },
+  {
+    "category": "Airport",
+    "comment": "good",
+    "eid": "Id110",
+    "entities": [
+      "Amsterdam_Airport_Schiphol",
+      "Haarlemmermeer"
+    ],
+    "entry_key": "Airport:1:Id110",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "location"
+        ],
+        "object": "Haarlemmermeer",
+        "subject": "Amsterdam_Airport_Schiphol",
+        "text": "The [SUBJ]Amsterdam Airport Schiphol[/SUBJ] is in [OBJ]Haarlemmermeer[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Amsterdam_Airport_Schiphol",
+        "subject": "Haarlemmermeer",
+        "text": "The [OBJ]Amsterdam Airport Schiphol[/OBJ] is in [SUBJ]Haarlemmermeer[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The Amsterdam Airport Schiphol is in Haarlemmermeer.",
+    "triples": [
+      [
+        "Amsterdam_Airport_Schiphol",
+        "location",
+        "Haarlemmermeer"
+      ]
+    ]
+  },
+  {
+    "category": "Airport",
+    "comment": "good",
+    "eid": "Id110",
+    "entities": [
+      "Amsterdam_Airport_Schiphol",
+      "Haarlemmermeer"
+    ],
+    "entry_key": "Airport:1:Id110",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [
+          "location"
+        ],
+        "object": "Haarlemmermeer",
+        "subject": "Amsterdam_Airport_Schiphol",
+        "text": "[SUBJ]Amsterdam Airport Schiphol[/SUBJ] is located in [OBJ]Haarlemmermeer[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Amsterdam_Airport_Schiphol",
+        "subject": "Haarlemmermeer",
+        "text": "[OBJ]Amsterdam Airport Schiphol[/OBJ] is located in [SUBJ]Haarlemmermeer[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Amsterdam Airport Schiphol is located in Haarlemmermeer.",
+    "triples": [
+      [
+        "Amsterdam_Airport_Schiphol",
+        "location",
+        "Haarlemmermeer"
+      ]
+    ]
+  },
+  {
+    "category": "Airport",
+    "comment": "good",
+    "eid": "Id207",
+    "entities": [
+      "Brazil",
+      "Curitiba"
+    ],
+    "entry_key": "Airport:1:Id207",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Curitiba",
+        "subject": "Brazil",
+        "text": "[OBJ]Curitiba[/OBJ] is located in [SUBJ]Brazil[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "country"
+        ],
+        "object": "Brazil",
+        "subject": "Curitiba",
+        "text": "[SUBJ]Curitiba[/SUBJ] is located in [OBJ]Brazil[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Curitiba is located in Brazil.",
+    "triples": [
+      [
+        "Curitiba",
+        "country",
+        "Brazil"
+      ]
+    ]
+  },
+  {
+    "category": "Airport",
+    "comment": "good",
+    "eid": "Id207",
+    "entities": [
+      "Brazil",
+      "Curitiba"
+    ],
+    "entry_key": "Airport:1:Id207",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Curitiba",
+        "subject": "Brazil",
+        "text": "[OBJ]Curitiba[/OBJ] is in [SUBJ]Brazil[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "country"
+        ],
+        "object": "Brazil",
+        "subject": "Curitiba",
+        "text": "[SUBJ]Curitiba[/SUBJ] is in [OBJ]Brazil[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Curitiba is in Brazil.",
+    "triples": [
+      [
+        "Curitiba",
+        "country",
+        "Brazil"
+      ]
+    ]
+  },
+  {
+    "category": "Politician",
+    "comment": "good",
+    "eid": "Id149",
+    "entities": [
+      "Albert_Jennings_Fountain",
+      "American_Indian_Wars"
+    ],
+    "entry_key": "Politician:1:Id149",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "battle"
+        ],
+        "object": "American_Indian_Wars",
+        "subject": "Albert_Jennings_Fountain",
+        "text": "[SUBJ]Albert Jennings Fountain[/SUBJ] fought in battles in the [OBJ]American Indian Wars[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Albert_Jennings_Fountain",
+        "subject": "American_Indian_Wars",
+        "text": "[OBJ]Albert Jennings Fountain[/OBJ] fought in battles in the [SUBJ]American Indian Wars[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Albert Jennings Fountain fought in battles in the American Indian Wars.",
+    "triples": [
+      [
+        "Albert_Jennings_Fountain",
+        "battle",
+        "American_Indian_Wars"
+      ]
+    ]
+  },
+  {
+    "category": "Politician",
+    "comment": "good",
+    "eid": "Id149",
+    "entities": [
+      "Albert_Jennings_Fountain",
+      "American_Indian_Wars"
+    ],
+    "entry_key": "Politician:1:Id149",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "battle"
+        ],
+        "object": "American_Indian_Wars",
+        "subject": "Albert_Jennings_Fountain",
+        "text": "[SUBJ]Albert Jennings Fountain[/SUBJ] battled in the [OBJ]American Indian Wars[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Albert_Jennings_Fountain",
+        "subject": "American_Indian_Wars",
+        "text": "[OBJ]Albert Jennings Fountain[/OBJ] battled in the [SUBJ]American Indian Wars[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Albert Jennings Fountain battled in the American Indian Wars.",
+    "triples": [
+      [
+        "Albert_Jennings_Fountain",
+        "battle",
+        "American_Indian_Wars"
+      ]
+    ]
+  },
+  {
+    "category": "Politician",
+    "comment": "good",
+    "eid": "Id149",
+    "entities": [
+      "Albert_Jennings_Fountain",
+      "American_Indian_Wars"
+    ],
+    "entry_key": "Politician:1:Id149",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [
+          "battle"
+        ],
+        "object": "American_Indian_Wars",
+        "subject": "Albert_Jennings_Fountain",
+        "text": "[SUBJ]Albert Jennings Fountain[/SUBJ] fought in the [OBJ]American Indian Wars[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Albert_Jennings_Fountain",
+        "subject": "American_Indian_Wars",
+        "text": "[OBJ]Albert Jennings Fountain[/OBJ] fought in the [SUBJ]American Indian Wars[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Albert Jennings Fountain fought in the American Indian Wars.",
+    "triples": [
+      [
+        "Albert_Jennings_Fountain",
+        "battle",
+        "American_Indian_Wars"
+      ]
+    ]
+  },
+  {
+    "category": "SportsTeam",
+    "comment": "good",
+    "eid": "Id200",
+    "entities": [
+      "Massimo_Drago",
+      "U.S._Castrovillari_Calcio"
+    ],
+    "entry_key": "SportsTeam:1:Id200",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "club"
+        ],
+        "object": "U.S._Castrovillari_Calcio",
+        "subject": "Massimo_Drago",
+        "text": "[SUBJ]Massimo Drago[/SUBJ] plays for [OBJ]U.S Castrovillari Calcio[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Massimo_Drago",
+        "subject": "U.S._Castrovillari_Calcio",
+        "text": "[OBJ]Massimo Drago[/OBJ] plays for [SUBJ]U.S Castrovillari Calcio[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Massimo Drago plays for U.S Castrovillari Calcio.",
+    "triples": [
+      [
+        "Massimo_Drago",
+        "club",
+        "U.S._Castrovillari_Calcio"
+      ]
+    ]
+  },
+  {
+    "category": "Building",
+    "comment": "good",
+    "eid": "Id132",
+    "entities": [
+      "\"80002709\"",
+      "Asser_Levy_Public_Baths"
+    ],
+    "entry_key": "Building:1:Id132",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Asser_Levy_Public_Baths",
+        "subject": "\"80002709\"",
+        "text": "[OBJ]Asser Levy Public Baths[/OBJ] has the reference number [SUBJ]80002709[/SUBJ] in the National Register of Historic Places."
+      },
+      {
+        "gold_relations": [
+          "NationalRegisterOfHistoricPlacesReferenceNumber"
+        ],
+        "object": "\"80002709\"",
+        "subject": "Asser_Levy_Public_Baths",
+        "text": "[SUBJ]Asser Levy Public Baths[/SUBJ] has the reference number [OBJ]80002709[/OBJ] in the National Register of Historic Places."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Asser Levy Public Baths has the reference number 80002709 in the National Register of Historic Places.",
+    "triples": [
+      [
+        "Asser_Levy_Public_Baths",
+        "NationalRegisterOfHistoricPlacesReferenceNumber",
+        "\"80002709\""
+      ]
+    ]
+  },
+  {
+    "category": "Building",
+    "comment": "good",
+    "eid": "Id132",
+    "entities": [
+      "\"80002709\"",
+      "Asser_Levy_Public_Baths"
+    ],
+    "entry_key": "Building:1:Id132",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Asser_Levy_Public_Baths",
+        "subject": "\"80002709\"",
+        "text": "The Reference Number in the National Register of Historic Places of [OBJ]Asser Levy Public Baths[/OBJ] is [SUBJ]80002709[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "NationalRegisterOfHistoricPlacesReferenceNumber"
+        ],
+        "object": "\"80002709\"",
+        "subject": "Asser_Levy_Public_Baths",
+        "text": "The Reference Number in the National Register of Historic Places of [SUBJ]Asser Levy Public Baths[/SUBJ] is [OBJ]80002709[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The Reference Number in the National Register of Historic Places of Asser Levy Public Baths is 80002709.",
+    "triples": [
+      [
+        "Asser_Levy_Public_Baths",
+        "NationalRegisterOfHistoricPlacesReferenceNumber",
+        "\"80002709\""
+      ]
+    ]
+  },
+  {
+    "category": "Building",
+    "comment": "good",
+    "eid": "Id132",
+    "entities": [
+      "\"80002709\"",
+      "Asser_Levy_Public_Baths"
+    ],
+    "entry_key": "Building:1:Id132",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Asser_Levy_Public_Baths",
+        "subject": "\"80002709\"",
+        "text": "[OBJ]Asser Levy Public Baths[/OBJ]' reference number is [SUBJ]80002709[/SUBJ] in the National Register of Historic Places."
+      },
+      {
+        "gold_relations": [
+          "NationalRegisterOfHistoricPlacesReferenceNumber"
+        ],
+        "object": "\"80002709\"",
+        "subject": "Asser_Levy_Public_Baths",
+        "text": "[SUBJ]Asser Levy Public Baths[/SUBJ]' reference number is [OBJ]80002709[/OBJ] in the National Register of Historic Places."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Asser Levy Public Baths' reference number is 80002709 in the National Register of Historic Places.",
+    "triples": [
+      [
+        "Asser_Levy_Public_Baths",
+        "NationalRegisterOfHistoricPlacesReferenceNumber",
+        "\"80002709\""
+      ]
+    ]
+  },
+  {
+    "category": "Artist",
+    "comment": "good",
+    "eid": "Id85",
+    "entities": [
+      "1956",
+      "Alan_Frew"
+    ],
+    "entry_key": "Artist:1:Id85",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Alan_Frew",
+        "subject": "1956",
+        "text": "[OBJ]Alan Frew[/OBJ] was born in [SUBJ]1956[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "birthYear"
+        ],
+        "object": "1956",
+        "subject": "Alan_Frew",
+        "text": "[SUBJ]Alan Frew[/SUBJ] was born in [OBJ]1956[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Alan Frew was born in 1956.",
+    "triples": [
+      [
+        "Alan_Frew",
+        "birthYear",
+        "1956"
+      ]
+    ]
+  },
+  {
+    "category": "Artist",
+    "comment": "good",
+    "eid": "Id230",
+    "entities": [
+      "Afrobeat",
+      "Jazz"
+    ],
+    "entry_key": "Artist:1:Id230",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Jazz",
+        "subject": "Afrobeat",
+        "text": "[SUBJ]Afrobeat[/SUBJ] is a fusion genre of [OBJ]Jazz[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "musicFusionGenre"
+        ],
+        "object": "Afrobeat",
+        "subject": "Jazz",
+        "text": "[OBJ]Afrobeat[/OBJ] is a fusion genre of [SUBJ]Jazz[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Afrobeat is a fusion genre of Jazz.",
+    "triples": [
+      [
+        "Jazz",
+        "musicFusionGenre",
+        "Afrobeat"
+      ]
+    ]
+  },
+  {
+    "category": "Artist",
+    "comment": "good",
+    "eid": "Id230",
+    "entities": [
+      "Afrobeat",
+      "Jazz"
+    ],
+    "entry_key": "Artist:1:Id230",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Jazz",
+        "subject": "Afrobeat",
+        "text": "The musical genre [SUBJ]Afrobeat[/SUBJ] is a fusion genre and contains elements of other genres such as [OBJ]Jazz[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "musicFusionGenre"
+        ],
+        "object": "Afrobeat",
+        "subject": "Jazz",
+        "text": "The musical genre [OBJ]Afrobeat[/OBJ] is a fusion genre and contains elements of other genres such as [SUBJ]Jazz[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The musical genre Afrobeat is a fusion genre and contains elements of other genres such as Jazz.",
+    "triples": [
+      [
+        "Jazz",
+        "musicFusionGenre",
+        "Afrobeat"
+      ]
+    ]
+  },
+  {
+    "category": "Artist",
+    "comment": "good",
+    "eid": "Id86",
+    "entities": [
+      "Alan_Frew",
+      "Alternative_rock"
+    ],
+    "entry_key": "Artist:1:Id86",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "genre"
+        ],
+        "object": "Alternative_rock",
+        "subject": "Alan_Frew",
+        "text": "[SUBJ]Alan Frew[/SUBJ] performs [OBJ]alternative rock[/OBJ] music."
+      },
+      {
+        "gold_relations": [],
+        "object": "Alan_Frew",
+        "subject": "Alternative_rock",
+        "text": "[OBJ]Alan Frew[/OBJ] performs [SUBJ]alternative rock[/SUBJ] music."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Alan Frew performs alternative rock music.",
+    "triples": [
+      [
+        "Alan_Frew",
+        "genre",
+        "Alternative_rock"
+      ]
+    ]
+  },
+  {
+    "category": "Artist",
+    "comment": "good",
+    "eid": "Id86",
+    "entities": [
+      "Alan_Frew",
+      "Alternative_rock"
+    ],
+    "entry_key": "Artist:1:Id86",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "genre"
+        ],
+        "object": "Alternative_rock",
+        "subject": "Alan_Frew",
+        "text": "[SUBJ]Alan Frew[/SUBJ] plays [OBJ]alternative rock[/OBJ] music."
+      },
+      {
+        "gold_relations": [],
+        "object": "Alan_Frew",
+        "subject": "Alternative_rock",
+        "text": "[OBJ]Alan Frew[/OBJ] plays [SUBJ]alternative rock[/SUBJ] music."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Alan Frew plays alternative rock music.",
+    "triples": [
+      [
+        "Alan_Frew",
+        "genre",
+        "Alternative_rock"
+      ]
+    ]
+  },
+  {
+    "category": "SportsTeam",
+    "comment": "good",
+    "eid": "Id103",
+    "entities": [
+      "2014–15_Topklasse",
+      "AFC_Ajax_(amateurs)"
+    ],
+    "entry_key": "SportsTeam:1:Id103",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "AFC_Ajax_(amateurs)",
+        "subject": "2014–15_Topklasse",
+        "text": "[OBJ]AFC Ajax (amateurs[/OBJ]) played in the [SUBJ]2014-15 Topklasse[/SUBJ] season."
+      },
+      {
+        "gold_relations": [
+          "season"
+        ],
+        "object": "2014–15_Topklasse",
+        "subject": "AFC_Ajax_(amateurs)",
+        "text": "[SUBJ]AFC Ajax (amateurs[/SUBJ]) played in the [OBJ]2014-15 Topklasse[/OBJ] season."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "AFC Ajax (amateurs) played in the 2014-15 Topklasse season.",
+    "triples": [
+      [
+        "AFC_Ajax_(amateurs)",
+        "season",
+        "2014–15_Topklasse"
+      ]
+    ]
+  },
+  {
+    "category": "ComicsCharacter",
+    "comment": "good",
+    "eid": "Id97",
+    "entities": [
+      "England",
+      "Tim_Brooke-Taylor"
+    ],
+    "entry_key": "ComicsCharacter:1:Id97",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Tim_Brooke-Taylor",
+        "subject": "England",
+        "text": "[OBJ]Tim Brooke-Taylor[/OBJ] was born in [SUBJ]England[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "birthPlace"
+        ],
+        "object": "England",
+        "subject": "Tim_Brooke-Taylor",
+        "text": "[SUBJ]Tim Brooke-Taylor[/SUBJ] was born in [OBJ]England[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Tim Brooke-Taylor was born in England.",
+    "triples": [
+      [
+        "Tim_Brooke-Taylor",
+        "birthPlace",
+        "England"
+      ]
+    ]
+  },
+  {
+    "category": "ComicsCharacter",
+    "comment": "good",
+    "eid": "Id97",
+    "entities": [
+      "England",
+      "Tim_Brooke-Taylor"
+    ],
+    "entry_key": "ComicsCharacter:1:Id97",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Tim_Brooke-Taylor",
+        "subject": "England",
+        "text": "[SUBJ]England[/SUBJ] is the birth place of [OBJ]Tim Brooke-Taylor[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "birthPlace"
+        ],
+        "object": "England",
+        "subject": "Tim_Brooke-Taylor",
+        "text": "[OBJ]England[/OBJ] is the birth place of [SUBJ]Tim Brooke-Taylor[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "England is the birth place of Tim Brooke-Taylor.",
+    "triples": [
+      [
+        "Tim_Brooke-Taylor",
+        "birthPlace",
+        "England"
+      ]
+    ]
+  },
+  {
+    "category": "Artist",
+    "comment": "good",
+    "eid": "Id200",
+    "entities": [
+      "Andrew_Rayel",
+      "Armin_van_Buuren"
+    ],
+    "entry_key": "Artist:1:Id200",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "associatedBand/associatedMusicalArtist"
+        ],
+        "object": "Armin_van_Buuren",
+        "subject": "Andrew_Rayel",
+        "text": "[SUBJ]Andrew Rayel[/SUBJ] is associated with the musical artist [OBJ]Armin van Buuren[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Andrew_Rayel",
+        "subject": "Armin_van_Buuren",
+        "text": "[OBJ]Andrew Rayel[/OBJ] is associated with the musical artist [SUBJ]Armin van Buuren[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Andrew Rayel is associated with the musical artist Armin van Buuren.",
+    "triples": [
+      [
+        "Andrew_Rayel",
+        "associatedBand/associatedMusicalArtist",
+        "Armin_van_Buuren"
+      ]
+    ]
+  },
+  {
+    "category": "Artist",
+    "comment": "good",
+    "eid": "Id200",
+    "entities": [
+      "Andrew_Rayel",
+      "Armin_van_Buuren"
+    ],
+    "entry_key": "Artist:1:Id200",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "associatedBand/associatedMusicalArtist"
+        ],
+        "object": "Armin_van_Buuren",
+        "subject": "Andrew_Rayel",
+        "text": "[SUBJ]Andrew Rayel[/SUBJ] is associated with [OBJ]Armin van Buuren[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Andrew_Rayel",
+        "subject": "Armin_van_Buuren",
+        "text": "[OBJ]Andrew Rayel[/OBJ] is associated with [SUBJ]Armin van Buuren[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Andrew Rayel is associated with Armin van Buuren.",
+    "triples": [
+      [
+        "Andrew_Rayel",
+        "associatedBand/associatedMusicalArtist",
+        "Armin_van_Buuren"
+      ]
+    ]
+  },
+  {
+    "category": "City",
+    "comment": "good",
+    "eid": "Id28",
+    "entities": [
+      "64.008",
+      "Albany,_Oregon"
+    ],
+    "entry_key": "City:1:Id28",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Albany,_Oregon",
+        "subject": "64.008",
+        "text": "[OBJ]Albany, Oregon[/OBJ] is [SUBJ]64,008[/SUBJ] above sea level."
+      },
+      {
+        "gold_relations": [
+          "elevationAboveTheSeaLevel"
+        ],
+        "object": "64.008",
+        "subject": "Albany,_Oregon",
+        "text": "[SUBJ]Albany, Oregon[/SUBJ] is [OBJ]64,008[/OBJ] above sea level."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Albany, Oregon is 64,008 above sea level.",
+    "triples": [
+      [
+        "Albany,_Oregon",
+        "elevationAboveTheSeaLevel",
+        "64.008"
+      ]
+    ]
+  },
+  {
+    "category": "City",
+    "comment": "good",
+    "eid": "Id28",
+    "entities": [
+      "64.008",
+      "Albany,_Oregon"
+    ],
+    "entry_key": "City:1:Id28",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Albany,_Oregon",
+        "subject": "64.008",
+        "text": "[OBJ]Albany, Oregon[/OBJ] is located at [SUBJ]64.008[/SUBJ] above sea level."
+      },
+      {
+        "gold_relations": [
+          "elevationAboveTheSeaLevel"
+        ],
+        "object": "64.008",
+        "subject": "Albany,_Oregon",
+        "text": "[SUBJ]Albany, Oregon[/SUBJ] is located at [OBJ]64.008[/OBJ] above sea level."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Albany, Oregon is located at 64.008 above sea level.",
+    "triples": [
+      [
+        "Albany,_Oregon",
+        "elevationAboveTheSeaLevel",
+        "64.008"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id22",
+    "entities": [
+      "Aaron_Hunt",
+      "SV_Werder_Bremen"
+    ],
+    "entry_key": "Athlete:1:Id22",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "youthclub"
+        ],
+        "object": "SV_Werder_Bremen",
+        "subject": "Aaron_Hunt",
+        "text": "[SUBJ]Aaron Hunt[/SUBJ] played for the [OBJ]SV Werder Bremen[/OBJ] youth team."
+      },
+      {
+        "gold_relations": [],
+        "object": "Aaron_Hunt",
+        "subject": "SV_Werder_Bremen",
+        "text": "[OBJ]Aaron Hunt[/OBJ] played for the [SUBJ]SV Werder Bremen[/SUBJ] youth team."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Aaron Hunt played for the SV Werder Bremen youth team.",
+    "triples": [
+      [
+        "Aaron_Hunt",
+        "youthclub",
+        "SV_Werder_Bremen"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id22",
+    "entities": [
+      "Aaron_Hunt",
+      "SV_Werder_Bremen"
+    ],
+    "entry_key": "Athlete:1:Id22",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [
+          "youthclub"
+        ],
+        "object": "SV_Werder_Bremen",
+        "subject": "Aaron_Hunt",
+        "text": "[SUBJ]Aaron Hunt[/SUBJ] belongs to the youth club [OBJ]SV Werder Bremen[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Aaron_Hunt",
+        "subject": "SV_Werder_Bremen",
+        "text": "[OBJ]Aaron Hunt[/OBJ] belongs to the youth club [SUBJ]SV Werder Bremen[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Aaron Hunt belongs to the youth club SV Werder Bremen.",
+    "triples": [
+      [
+        "Aaron_Hunt",
+        "youthclub",
+        "SV_Werder_Bremen"
+      ]
+    ]
+  },
+  {
+    "category": "Food",
+    "comment": "good",
+    "eid": "Id232",
+    "entities": [
+      "Philippines",
+      "Zamboangans"
+    ],
+    "entry_key": "Food:1:Id232",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "ethnicGroup"
+        ],
+        "object": "Zamboangans",
+        "subject": "Philippines",
+        "text": "[OBJ]Zamboangans[/OBJ] are a group in the [SUBJ]Philippines[/SUBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Philippines",
+        "subject": "Zamboangans",
+        "text": "[SUBJ]Zamboangans[/SUBJ] are a group in the [OBJ]Philippines[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Zamboangans are a group in the Philippines.",
+    "triples": [
+      [
+        "Philippines",
+        "ethnicGroup",
+        "Zamboangans"
+      ]
+    ]
+  },
+  {
+    "category": "Food",
+    "comment": "good",
+    "eid": "Id232",
+    "entities": [
+      "Philippines",
+      "Zamboangans"
+    ],
+    "entry_key": "Food:1:Id232",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "ethnicGroup"
+        ],
+        "object": "Zamboangans",
+        "subject": "Philippines",
+        "text": "One of the ethnic groups of the [SUBJ]Philippines[/SUBJ] is the [OBJ]Zamboangans[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Philippines",
+        "subject": "Zamboangans",
+        "text": "One of the ethnic groups of the [OBJ]Philippines[/OBJ] is the [SUBJ]Zamboangans[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "One of the ethnic groups of the Philippines is the Zamboangans.",
+    "triples": [
+      [
+        "Philippines",
+        "ethnicGroup",
+        "Zamboangans"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id45",
+    "entities": [
+      "1986",
+      "Adam_McQuaid"
+    ],
+    "entry_key": "Athlete:1:Id45",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Adam_McQuaid",
+        "subject": "1986",
+        "text": "[OBJ]Adam McQuaid[/OBJ] was born in [SUBJ]1986[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "birthYear"
+        ],
+        "object": "1986",
+        "subject": "Adam_McQuaid",
+        "text": "[SUBJ]Adam McQuaid[/SUBJ] was born in [OBJ]1986[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Adam McQuaid was born in 1986.",
+    "triples": [
+      [
+        "Adam_McQuaid",
+        "birthYear",
+        "1986"
+      ]
+    ]
+  },
+  {
+    "category": "Food",
+    "comment": "good",
+    "eid": "Id138",
+    "entities": [
+      "Beef_kway_teow",
+      "Indonesia"
+    ],
+    "entry_key": "Food:1:Id138",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "country"
+        ],
+        "object": "Indonesia",
+        "subject": "Beef_kway_teow",
+        "text": "[SUBJ]Beef kway teow[/SUBJ] is a dish in [OBJ]Indonesia[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Beef_kway_teow",
+        "subject": "Indonesia",
+        "text": "[OBJ]Beef kway teow[/OBJ] is a dish in [SUBJ]Indonesia[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Beef kway teow is a dish in Indonesia.",
+    "triples": [
+      [
+        "Beef_kway_teow",
+        "country",
+        "Indonesia"
+      ]
+    ]
+  },
+  {
+    "category": "Food",
+    "comment": "good",
+    "eid": "Id138",
+    "entities": [
+      "Beef_kway_teow",
+      "Indonesia"
+    ],
+    "entry_key": "Food:1:Id138",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "country"
+        ],
+        "object": "Indonesia",
+        "subject": "Beef_kway_teow",
+        "text": "[SUBJ]Beef kway teow[/SUBJ] comes from the country of [OBJ]Indonesia[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Beef_kway_teow",
+        "subject": "Indonesia",
+        "text": "[OBJ]Beef kway teow[/OBJ] comes from the country of [SUBJ]Indonesia[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Beef kway teow comes from the country of Indonesia.",
+    "triples": [
+      [
+        "Beef_kway_teow",
+        "country",
+        "Indonesia"
+      ]
+    ]
+  },
+  {
+    "category": "Food",
+    "comment": "good",
+    "eid": "Id138",
+    "entities": [
+      "Beef_kway_teow",
+      "Indonesia"
+    ],
+    "entry_key": "Food:1:Id138",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [
+          "country"
+        ],
+        "object": "Indonesia",
+        "subject": "Beef_kway_teow",
+        "text": "[SUBJ]Beef kway teow[/SUBJ] is a popular food of [OBJ]Indonesia[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Beef_kway_teow",
+        "subject": "Indonesia",
+        "text": "[OBJ]Beef kway teow[/OBJ] is a popular food of [SUBJ]Indonesia[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Beef kway teow is a popular food of Indonesia.",
+    "triples": [
+      [
+        "Beef_kway_teow",
+        "country",
+        "Indonesia"
+      ]
+    ]
+  },
+  {
+    "category": "Food",
+    "comment": "good",
+    "eid": "Id177",
+    "entities": [
+      "Apium",
+      "Celery"
+    ],
+    "entry_key": "Food:1:Id177",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Celery",
+        "subject": "Apium",
+        "text": "[OBJ]Celery[/OBJ] is a member of the genus [SUBJ]Apium[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "genus"
+        ],
+        "object": "Apium",
+        "subject": "Celery",
+        "text": "[SUBJ]Celery[/SUBJ] is a member of the genus [OBJ]Apium[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Celery is a member of the genus Apium.",
+    "triples": [
+      [
+        "Celery",
+        "genus",
+        "Apium"
+      ]
+    ]
+  },
+  {
+    "category": "Food",
+    "comment": "good",
+    "eid": "Id177",
+    "entities": [
+      "Apium",
+      "Celery"
+    ],
+    "entry_key": "Food:1:Id177",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Celery",
+        "subject": "Apium",
+        "text": "[OBJ]Celery[/OBJ] is of the [SUBJ]Apium[/SUBJ] genus."
+      },
+      {
+        "gold_relations": [
+          "genus"
+        ],
+        "object": "Apium",
+        "subject": "Celery",
+        "text": "[SUBJ]Celery[/SUBJ] is of the [OBJ]Apium[/OBJ] genus."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Celery is of the Apium genus.",
+    "triples": [
+      [
+        "Celery",
+        "genus",
+        "Apium"
+      ]
+    ]
+  },
+  {
+    "category": "Food",
+    "comment": "good",
+    "eid": "Id177",
+    "entities": [
+      "Apium",
+      "Celery"
+    ],
+    "entry_key": "Food:1:Id177",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Celery",
+        "subject": "Apium",
+        "text": "[OBJ]Celery[/OBJ] is from the genus [SUBJ]apium[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "genus"
+        ],
+        "object": "Apium",
+        "subject": "Celery",
+        "text": "[SUBJ]Celery[/SUBJ] is from the genus [OBJ]apium[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Celery is from the genus apium.",
+    "triples": [
+      [
+        "Celery",
+        "genus",
+        "Apium"
+      ]
+    ]
+  },
+  {
+    "category": "City",
+    "comment": "good",
+    "eid": "Id48",
+    "entities": [
+      "Alexandria,_Indiana",
+      "Madison_County,_Indiana"
+    ],
+    "entry_key": "City:1:Id48",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [
+          "isPartOf"
+        ],
+        "object": "Madison_County,_Indiana",
+        "subject": "Alexandria,_Indiana",
+        "text": "[SUBJ]Alexandria, Indiana[/SUBJ] is part of [OBJ]Madison County Indiana[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Alexandria,_Indiana",
+        "subject": "Madison_County,_Indiana",
+        "text": "[OBJ]Alexandria, Indiana[/OBJ] is part of [SUBJ]Madison County Indiana[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Alexandria, Indiana is part of Madison County Indiana.",
+    "triples": [
+      [
+        "Alexandria,_Indiana",
+        "isPartOf",
+        "Madison_County,_Indiana"
+      ]
+    ]
+  },
+  {
+    "category": "Food",
+    "comment": "good",
+    "eid": "Id90",
+    "entities": [
+      "Bakewell_pudding",
+      "Bakewell_tart"
+    ],
+    "entry_key": "Food:1:Id90",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "dishVariation"
+        ],
+        "object": "Bakewell_tart",
+        "subject": "Bakewell_pudding",
+        "text": "A variant of [SUBJ]bakewell pudding[/SUBJ] is [OBJ]bakewell tart[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Bakewell_pudding",
+        "subject": "Bakewell_tart",
+        "text": "A variant of [OBJ]bakewell pudding[/OBJ] is [SUBJ]bakewell tart[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "A variant of bakewell pudding is bakewell tart.",
+    "triples": [
+      [
+        "Bakewell_pudding",
+        "dishVariation",
+        "Bakewell_tart"
+      ]
+    ]
+  },
+  {
+    "category": "Food",
+    "comment": "good",
+    "eid": "Id90",
+    "entities": [
+      "Bakewell_pudding",
+      "Bakewell_tart"
+    ],
+    "entry_key": "Food:1:Id90",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "dishVariation"
+        ],
+        "object": "Bakewell_tart",
+        "subject": "Bakewell_pudding",
+        "text": "[OBJ]Bakewell tart[/OBJ] is a variation of [SUBJ]Bakewell pudding[/SUBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Bakewell_pudding",
+        "subject": "Bakewell_tart",
+        "text": "[SUBJ]Bakewell tart[/SUBJ] is a variation of [OBJ]Bakewell pudding[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Bakewell tart is a variation of Bakewell pudding.",
+    "triples": [
+      [
+        "Bakewell_pudding",
+        "dishVariation",
+        "Bakewell_tart"
+      ]
+    ]
+  },
+  {
+    "category": "Politician",
+    "comment": "good",
+    "eid": "Id163",
+    "entities": [
+      "Alberto_Teisaire",
+      "Mendoza,_Argentina"
+    ],
+    "entry_key": "Politician:1:Id163",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "birthPlace"
+        ],
+        "object": "Mendoza,_Argentina",
+        "subject": "Alberto_Teisaire",
+        "text": "[SUBJ]Alberto Teisaire[/SUBJ] was born in [OBJ]Mendoza, Argentina[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Alberto_Teisaire",
+        "subject": "Mendoza,_Argentina",
+        "text": "[OBJ]Alberto Teisaire[/OBJ] was born in [SUBJ]Mendoza, Argentina[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Alberto Teisaire was born in Mendoza, Argentina.",
+    "triples": [
+      [
+        "Alberto_Teisaire",
+        "birthPlace",
+        "Mendoza,_Argentina"
+      ]
+    ]
+  },
+  {
+    "category": "City",
+    "comment": "good",
+    "eid": "Id37",
+    "entities": [
+      "Albuquerque,_New_Mexico",
+      "Bernalillo_County,_New_Mexico"
+    ],
+    "entry_key": "City:1:Id37",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "isPartOf"
+        ],
+        "object": "Bernalillo_County,_New_Mexico",
+        "subject": "Albuquerque,_New_Mexico",
+        "text": "[SUBJ]Albuquerque, New Mexico[/SUBJ] is part of [OBJ]Bernalillo County, New Mexico[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Albuquerque,_New_Mexico",
+        "subject": "Bernalillo_County,_New_Mexico",
+        "text": "[OBJ]Albuquerque, New Mexico[/OBJ] is part of [SUBJ]Bernalillo County, New Mexico[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Albuquerque, New Mexico is part of Bernalillo County, New Mexico.",
+    "triples": [
+      [
+        "Albuquerque,_New_Mexico",
+        "isPartOf",
+        "Bernalillo_County,_New_Mexico"
+      ]
+    ]
+  },
+  {
+    "category": "WrittenWork",
+    "comment": "good",
+    "eid": "Id143",
+    "entities": [
+      "Above_the_Veil",
+      "Aenir"
+    ],
+    "entry_key": "WrittenWork:1:Id143",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Aenir",
+        "subject": "Above_the_Veil",
+        "text": "The novel [OBJ]Aenir[/OBJ] was followed by [SUBJ]Above the Veil[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "followedBy"
+        ],
+        "object": "Above_the_Veil",
+        "subject": "Aenir",
+        "text": "The novel [SUBJ]Aenir[/SUBJ] was followed by [OBJ]Above the Veil[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The novel Aenir was followed by Above the Veil.",
+    "triples": [
+      [
+        "Aenir",
+        "followedBy",
+        "Above_the_Veil"
+      ]
+    ]
+  },
+  {
+    "category": "WrittenWork",
+    "comment": "good",
+    "eid": "Id143",
+    "entities": [
+      "Above_the_Veil",
+      "Aenir"
+    ],
+    "entry_key": "WrittenWork:1:Id143",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Aenir",
+        "subject": "Above_the_Veil",
+        "text": "The book [OBJ]Aenir[/OBJ] was followed up by [SUBJ]Above the Veil[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "followedBy"
+        ],
+        "object": "Above_the_Veil",
+        "subject": "Aenir",
+        "text": "The book [SUBJ]Aenir[/SUBJ] was followed up by [OBJ]Above the Veil[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The book Aenir was followed up by Above the Veil.",
+    "triples": [
+      [
+        "Aenir",
+        "followedBy",
+        "Above_the_Veil"
+      ]
+    ]
+  },
+  {
+    "category": "WrittenWork",
+    "comment": "good",
+    "eid": "Id143",
+    "entities": [
+      "Above_the_Veil",
+      "Aenir"
+    ],
+    "entry_key": "WrittenWork:1:Id143",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Aenir",
+        "subject": "Above_the_Veil",
+        "text": "[SUBJ]Above the Veil[/SUBJ] followed the book [OBJ]Aenir[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "followedBy"
+        ],
+        "object": "Above_the_Veil",
+        "subject": "Aenir",
+        "text": "[OBJ]Above the Veil[/OBJ] followed the book [SUBJ]Aenir[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Above the Veil followed the book Aenir.",
+    "triples": [
+      [
+        "Aenir",
+        "followedBy",
+        "Above_the_Veil"
+      ]
+    ]
+  },
+  {
+    "category": "Food",
+    "comment": "good",
+    "eid": "Id60",
+    "entities": [
+      "Bacon_Explosion",
+      "United_States"
+    ],
+    "entry_key": "Food:1:Id60",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "country"
+        ],
+        "object": "United_States",
+        "subject": "Bacon_Explosion",
+        "text": "The country [SUBJ]Bacon Explosion[/SUBJ] comes from is the [OBJ]United States[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Bacon_Explosion",
+        "subject": "United_States",
+        "text": "The country [OBJ]Bacon Explosion[/OBJ] comes from is the [SUBJ]United States[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The country Bacon Explosion comes from is the United States.",
+    "triples": [
+      [
+        "Bacon_Explosion",
+        "country",
+        "United_States"
+      ]
+    ]
+  },
+  {
+    "category": "Food",
+    "comment": "good",
+    "eid": "Id60",
+    "entities": [
+      "Bacon_Explosion",
+      "United_States"
+    ],
+    "entry_key": "Food:1:Id60",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "country"
+        ],
+        "object": "United_States",
+        "subject": "Bacon_Explosion",
+        "text": "The [OBJ]United States[/OBJ] is the country of the [SUBJ]Bacon Explosion[/SUBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Bacon_Explosion",
+        "subject": "United_States",
+        "text": "The [SUBJ]United States[/SUBJ] is the country of the [OBJ]Bacon Explosion[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The United States is the country of the Bacon Explosion.",
+    "triples": [
+      [
+        "Bacon_Explosion",
+        "country",
+        "United_States"
+      ]
+    ]
+  },
+  {
+    "category": "Food",
+    "comment": "good",
+    "eid": "Id60",
+    "entities": [
+      "Bacon_Explosion",
+      "United_States"
+    ],
+    "entry_key": "Food:1:Id60",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [
+          "country"
+        ],
+        "object": "United_States",
+        "subject": "Bacon_Explosion",
+        "text": "[SUBJ]Bacon Explosion[/SUBJ] comes from the [OBJ]United States[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Bacon_Explosion",
+        "subject": "United_States",
+        "text": "[OBJ]Bacon Explosion[/OBJ] comes from the [SUBJ]United States[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Bacon Explosion comes from the United States.",
+    "triples": [
+      [
+        "Bacon_Explosion",
+        "country",
+        "United_States"
+      ]
+    ]
+  },
+  {
+    "category": "Airport",
+    "comment": "good",
+    "eid": "Id196",
+    "entities": [
+      "Atlantic_City_International_Airport",
+      "Port_Authority_of_New_York_and_New_Jersey"
+    ],
+    "entry_key": "Airport:1:Id196",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "operatingOrganisation"
+        ],
+        "object": "Port_Authority_of_New_York_and_New_Jersey",
+        "subject": "Atlantic_City_International_Airport",
+        "text": "The [SUBJ]Atlantic City International Airport[/SUBJ] is operated by the [OBJ]Port Authority of New York and New Jersey[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Atlantic_City_International_Airport",
+        "subject": "Port_Authority_of_New_York_and_New_Jersey",
+        "text": "The [OBJ]Atlantic City International Airport[/OBJ] is operated by the [SUBJ]Port Authority of New York and New Jersey[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The Atlantic City International Airport is operated by the Port Authority of New York and New Jersey.",
+    "triples": [
+      [
+        "Atlantic_City_International_Airport",
+        "operatingOrganisation",
+        "Port_Authority_of_New_York_and_New_Jersey"
+      ]
+    ]
+  },
+  {
+    "category": "Airport",
+    "comment": "good",
+    "eid": "Id196",
+    "entities": [
+      "Atlantic_City_International_Airport",
+      "Port_Authority_of_New_York_and_New_Jersey"
+    ],
+    "entry_key": "Airport:1:Id196",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "operatingOrganisation"
+        ],
+        "object": "Port_Authority_of_New_York_and_New_Jersey",
+        "subject": "Atlantic_City_International_Airport",
+        "text": "The [OBJ]Port Authority of New York and New Jersey[/OBJ] is the operating organisation of [SUBJ]Atlantic City International airport[/SUBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Atlantic_City_International_Airport",
+        "subject": "Port_Authority_of_New_York_and_New_Jersey",
+        "text": "The [SUBJ]Port Authority of New York and New Jersey[/SUBJ] is the operating organisation of [OBJ]Atlantic City International airport[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The Port Authority of New York and New Jersey is the operating organisation of Atlantic City International airport.",
+    "triples": [
+      [
+        "Atlantic_City_International_Airport",
+        "operatingOrganisation",
+        "Port_Authority_of_New_York_and_New_Jersey"
+      ]
+    ]
+  },
+  {
+    "category": "Airport",
+    "comment": "good",
+    "eid": "Id196",
+    "entities": [
+      "Atlantic_City_International_Airport",
+      "Port_Authority_of_New_York_and_New_Jersey"
+    ],
+    "entry_key": "Airport:1:Id196",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [
+          "operatingOrganisation"
+        ],
+        "object": "Port_Authority_of_New_York_and_New_Jersey",
+        "subject": "Atlantic_City_International_Airport",
+        "text": "[SUBJ]Atlantic City International Airport[/SUBJ] is operated by the [OBJ]Port Authority of New York and New Jersey[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Atlantic_City_International_Airport",
+        "subject": "Port_Authority_of_New_York_and_New_Jersey",
+        "text": "[OBJ]Atlantic City International Airport[/OBJ] is operated by the [SUBJ]Port Authority of New York and New Jersey[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Atlantic City International Airport is operated by the Port Authority of New York and New Jersey.",
+    "triples": [
+      [
+        "Atlantic_City_International_Airport",
+        "operatingOrganisation",
+        "Port_Authority_of_New_York_and_New_Jersey"
+      ]
+    ]
+  },
+  {
+    "category": "Airport",
+    "comment": "good",
+    "eid": "Id53",
+    "entities": [
+      "\"Kheria Air Force Station\"",
+      "Agra_Airport"
+    ],
+    "entry_key": "Airport:1:Id53",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Agra_Airport",
+        "subject": "\"Kheria Air Force Station\"",
+        "text": "[SUBJ]Kheria Air Force Station[/SUBJ] is the native name of [OBJ]Agra Airport[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "nativeName"
+        ],
+        "object": "\"Kheria Air Force Station\"",
+        "subject": "Agra_Airport",
+        "text": "[OBJ]Kheria Air Force Station[/OBJ] is the native name of [SUBJ]Agra Airport[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Kheria Air Force Station is the native name of Agra Airport.",
+    "triples": [
+      [
+        "Agra_Airport",
+        "nativeName",
+        "\"Kheria Air Force Station\""
+      ]
+    ]
+  },
+  {
+    "category": "Airport",
+    "comment": "good",
+    "eid": "Id53",
+    "entities": [
+      "\"Kheria Air Force Station\"",
+      "Agra_Airport"
+    ],
+    "entry_key": "Airport:1:Id53",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Agra_Airport",
+        "subject": "\"Kheria Air Force Station\"",
+        "text": "The native name of [OBJ]Agra Airport[/OBJ] is [SUBJ]Kheria Air Force Station[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "nativeName"
+        ],
+        "object": "\"Kheria Air Force Station\"",
+        "subject": "Agra_Airport",
+        "text": "The native name of [SUBJ]Agra Airport[/SUBJ] is [OBJ]Kheria Air Force Station[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The native name of Agra Airport is Kheria Air Force Station.",
+    "triples": [
+      [
+        "Agra_Airport",
+        "nativeName",
+        "\"Kheria Air Force Station\""
+      ]
+    ]
+  },
+  {
+    "category": "WrittenWork",
+    "comment": "good",
+    "eid": "Id139",
+    "entities": [
+      "Administrative_Science_Quarterly",
+      "SAGE_Publications"
+    ],
+    "entry_key": "WrittenWork:1:Id139",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "publisher"
+        ],
+        "object": "SAGE_Publications",
+        "subject": "Administrative_Science_Quarterly",
+        "text": "[OBJ]SAGE Publications[/OBJ] is the publisher of [SUBJ]Administrative Science Quarterly[/SUBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Administrative_Science_Quarterly",
+        "subject": "SAGE_Publications",
+        "text": "[SUBJ]SAGE Publications[/SUBJ] is the publisher of [OBJ]Administrative Science Quarterly[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "SAGE Publications is the publisher of Administrative Science Quarterly.",
+    "triples": [
+      [
+        "Administrative_Science_Quarterly",
+        "publisher",
+        "SAGE_Publications"
+      ]
+    ]
+  },
+  {
+    "category": "WrittenWork",
+    "comment": "good",
+    "eid": "Id139",
+    "entities": [
+      "Administrative_Science_Quarterly",
+      "SAGE_Publications"
+    ],
+    "entry_key": "WrittenWork:1:Id139",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "publisher"
+        ],
+        "object": "SAGE_Publications",
+        "subject": "Administrative_Science_Quarterly",
+        "text": "The [SUBJ]Administrative Science Quarterly[/SUBJ] is published by [OBJ]Sage Publications[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Administrative_Science_Quarterly",
+        "subject": "SAGE_Publications",
+        "text": "The [OBJ]Administrative Science Quarterly[/OBJ] is published by [SUBJ]Sage Publications[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The Administrative Science Quarterly is published by Sage Publications.",
+    "triples": [
+      [
+        "Administrative_Science_Quarterly",
+        "publisher",
+        "SAGE_Publications"
+      ]
+    ]
+  },
+  {
+    "category": "WrittenWork",
+    "comment": "good",
+    "eid": "Id139",
+    "entities": [
+      "Administrative_Science_Quarterly",
+      "SAGE_Publications"
+    ],
+    "entry_key": "WrittenWork:1:Id139",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [
+          "publisher"
+        ],
+        "object": "SAGE_Publications",
+        "subject": "Administrative_Science_Quarterly",
+        "text": "[SUBJ]Administrative Science Quarterly[/SUBJ] is published by [OBJ]SAGE Publications[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Administrative_Science_Quarterly",
+        "subject": "SAGE_Publications",
+        "text": "[OBJ]Administrative Science Quarterly[/OBJ] is published by [SUBJ]SAGE Publications[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Administrative Science Quarterly is published by SAGE Publications.",
+    "triples": [
+      [
+        "Administrative_Science_Quarterly",
+        "publisher",
+        "SAGE_Publications"
+      ]
+    ]
+  },
+  {
+    "category": "City",
+    "comment": "good",
+    "eid": "Id163",
+    "entities": [
+      "Benton_County,_Oregon",
+      "Corvallis,_Oregon"
+    ],
+    "entry_key": "City:1:Id163",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "largestCity"
+        ],
+        "object": "Corvallis,_Oregon",
+        "subject": "Benton_County,_Oregon",
+        "text": "The largest city in [SUBJ]Benton County, Oregon[/SUBJ], is [OBJ]Corvallis, Oregon[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Benton_County,_Oregon",
+        "subject": "Corvallis,_Oregon",
+        "text": "The largest city in [OBJ]Benton County, Oregon[/OBJ], is [SUBJ]Corvallis, Oregon[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The largest city in Benton County, Oregon, is Corvallis, Oregon.",
+    "triples": [
+      [
+        "Benton_County,_Oregon",
+        "largestCity",
+        "Corvallis,_Oregon"
+      ]
+    ]
+  },
+  {
+    "category": "MeanOfTransportation",
+    "comment": "good",
+    "eid": "Id16",
+    "entities": [
+      "A-Rosa_Luna",
+      "Germany"
+    ],
+    "entry_key": "MeanOfTransportation:1:Id16",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "builder"
+        ],
+        "object": "Germany",
+        "subject": "A-Rosa_Luna",
+        "text": "The [SUBJ]A-Rosa Luna[/SUBJ] was built in [OBJ]Germany[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "A-Rosa_Luna",
+        "subject": "Germany",
+        "text": "The [OBJ]A-Rosa Luna[/OBJ] was built in [SUBJ]Germany[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The A-Rosa Luna was built in Germany.",
+    "triples": [
+      [
+        "A-Rosa_Luna",
+        "builder",
+        "Germany"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id194",
+    "entities": [
+      "2011",
+      "Alex_Tyus"
+    ],
+    "entry_key": "Athlete:1:Id194",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Alex_Tyus",
+        "subject": "2011",
+        "text": "[OBJ]Alex Tyus[/OBJ] had been drafted in [SUBJ]2011[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "draftYear"
+        ],
+        "object": "2011",
+        "subject": "Alex_Tyus",
+        "text": "[SUBJ]Alex Tyus[/SUBJ] had been drafted in [OBJ]2011[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Alex Tyus had been drafted in 2011.",
+    "triples": [
+      [
+        "Alex_Tyus",
+        "draftYear",
+        "2011"
+      ]
+    ]
+  },
+  {
+    "category": "MeanOfTransportation",
+    "comment": "good",
+    "eid": "Id203",
+    "entities": [
+      "3.04 m",
+      "Atlas_II"
+    ],
+    "entry_key": "MeanOfTransportation:1:Id203",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Atlas_II",
+        "subject": "3.04 m",
+        "text": "The [OBJ]Atlas II[/OBJ] is [SUBJ]3.04 m[/SUBJ] in diameter."
+      },
+      {
+        "gold_relations": [
+          "diameter"
+        ],
+        "object": "3.04 m",
+        "subject": "Atlas_II",
+        "text": "The [SUBJ]Atlas II[/SUBJ] is [OBJ]3.04 m[/OBJ] in diameter."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The Atlas II is 3.04 m in diameter.",
+    "triples": [
+      [
+        "Atlas_II",
+        "diameter",
+        "3.04 m"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id149",
+    "entities": [
+      "Aleksandr_Prudnikov",
+      "FC_Kuban_Krasnodar"
+    ],
+    "entry_key": "Athlete:1:Id149",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "club"
+        ],
+        "object": "FC_Kuban_Krasnodar",
+        "subject": "Aleksandr_Prudnikov",
+        "text": "[SUBJ]Aleksandr Prudnikov[/SUBJ] plays for [OBJ]FC Kuban Krasnodar[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Aleksandr_Prudnikov",
+        "subject": "FC_Kuban_Krasnodar",
+        "text": "[OBJ]Aleksandr Prudnikov[/OBJ] plays for [SUBJ]FC Kuban Krasnodar[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Aleksandr Prudnikov plays for FC Kuban Krasnodar.",
+    "triples": [
+      [
+        "Aleksandr_Prudnikov",
+        "club",
+        "FC_Kuban_Krasnodar"
+      ]
+    ]
+  },
+  {
+    "category": "Athlete",
+    "comment": "good",
+    "eid": "Id149",
+    "entities": [
+      "Aleksandr_Prudnikov",
+      "FC_Kuban_Krasnodar"
+    ],
+    "entry_key": "Athlete:1:Id149",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "club"
+        ],
+        "object": "FC_Kuban_Krasnodar",
+        "subject": "Aleksandr_Prudnikov",
+        "text": "[SUBJ]Aleksandr Prudnikov[/SUBJ] plays for the [OBJ]FC Kuban Krasnodar[/OBJ] club."
+      },
+      {
+        "gold_relations": [],
+        "object": "Aleksandr_Prudnikov",
+        "subject": "FC_Kuban_Krasnodar",
+        "text": "[OBJ]Aleksandr Prudnikov[/OBJ] plays for the [SUBJ]FC Kuban Krasnodar[/SUBJ] club."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Aleksandr Prudnikov plays for the FC Kuban Krasnodar club.",
+    "triples": [
+      [
+        "Aleksandr_Prudnikov",
+        "club",
+        "FC_Kuban_Krasnodar"
+      ]
+    ]
+  },
+  {
+    "category": "Politician",
+    "comment": "good",
+    "eid": "Id144",
+    "entities": [
+      "1941",
+      "Albert_B._White"
+    ],
+    "entry_key": "Politician:1:Id144",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Albert_B._White",
+        "subject": "1941",
+        "text": "[OBJ]Albert B White[/OBJ] died in [SUBJ]1941[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "deathYear"
+        ],
+        "object": "1941",
+        "subject": "Albert_B._White",
+        "text": "[SUBJ]Albert B White[/SUBJ] died in [OBJ]1941[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Albert B White died in 1941.",
+    "triples": [
+      [
+        "Albert_B._White",
+        "deathYear",
+        "1941"
+      ]
+    ]
+  },
+  {
+    "category": "MeanOfTransportation",
+    "comment": "good",
+    "eid": "Id186",
+    "entities": [
+      "Ariane_5",
+      "Arianespace"
+    ],
+    "entry_key": "MeanOfTransportation:1:Id186",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "manufacturer"
+        ],
+        "object": "Arianespace",
+        "subject": "Ariane_5",
+        "text": "[OBJ]Arianespace[/OBJ] is the manufacturer of [SUBJ]Ariane 5[/SUBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Ariane_5",
+        "subject": "Arianespace",
+        "text": "[SUBJ]Arianespace[/SUBJ] is the manufacturer of [OBJ]Ariane 5[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Arianespace is the manufacturer of Ariane 5.",
+    "triples": [
+      [
+        "Ariane_5",
+        "manufacturer",
+        "Arianespace"
+      ]
+    ]
+  },
+  {
+    "category": "MeanOfTransportation",
+    "comment": "good",
+    "eid": "Id186",
+    "entities": [
+      "Ariane_5",
+      "Arianespace"
+    ],
+    "entry_key": "MeanOfTransportation:1:Id186",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "manufacturer"
+        ],
+        "object": "Arianespace",
+        "subject": "Ariane_5",
+        "text": "The [SUBJ]Ariane 5[/SUBJ] was manufactured by [OBJ]Arianespace[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Ariane_5",
+        "subject": "Arianespace",
+        "text": "The [OBJ]Ariane 5[/OBJ] was manufactured by [SUBJ]Arianespace[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The Ariane 5 was manufactured by Arianespace.",
+    "triples": [
+      [
+        "Ariane_5",
+        "manufacturer",
+        "Arianespace"
+      ]
+    ]
+  },
+  {
+    "category": "University",
+    "comment": "good",
+    "eid": "Id26",
+    "entities": [
+      "\"AIT\"",
+      "Acharya_Institute_of_Technology"
+    ],
+    "entry_key": "University:1:Id26",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Acharya_Institute_of_Technology",
+        "subject": "\"AIT\"",
+        "text": "[SUBJ]AIT[/SUBJ] is the nickname for the [OBJ]Acharya Institute of Technology[/OBJ]."
+      },
+      {
+        "gold_relations": [
+          "nickname"
+        ],
+        "object": "\"AIT\"",
+        "subject": "Acharya_Institute_of_Technology",
+        "text": "[OBJ]AIT[/OBJ] is the nickname for the [SUBJ]Acharya Institute of Technology[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "AIT is the nickname for the Acharya Institute of Technology.",
+    "triples": [
+      [
+        "Acharya_Institute_of_Technology",
+        "nickname",
+        "\"AIT\""
+      ]
+    ]
+  },
+  {
+    "category": "University",
+    "comment": "good",
+    "eid": "Id26",
+    "entities": [
+      "\"AIT\"",
+      "Acharya_Institute_of_Technology"
+    ],
+    "entry_key": "University:1:Id26",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Acharya_Institute_of_Technology",
+        "subject": "\"AIT\"",
+        "text": "The nickname of the [OBJ]Acharya Institute of Technology[/OBJ] is [SUBJ]AIT[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "nickname"
+        ],
+        "object": "\"AIT\"",
+        "subject": "Acharya_Institute_of_Technology",
+        "text": "The nickname of the [SUBJ]Acharya Institute of Technology[/SUBJ] is [OBJ]AIT[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The nickname of the Acharya Institute of Technology is AIT.",
+    "triples": [
+      [
+        "Acharya_Institute_of_Technology",
+        "nickname",
+        "\"AIT\""
+      ]
+    ]
+  },
+  {
+    "category": "University",
+    "comment": "good",
+    "eid": "Id26",
+    "entities": [
+      "\"AIT\"",
+      "Acharya_Institute_of_Technology"
+    ],
+    "entry_key": "University:1:Id26",
+    "lid": "Id3",
+    "pairs": [
+      {
+        "gold_relations": [],
+        "object": "Acharya_Institute_of_Technology",
+        "subject": "\"AIT\"",
+        "text": "[OBJ]Acharya Institute of Technology[/OBJ] is known as [SUBJ]AIT[/SUBJ]."
+      },
+      {
+        "gold_relations": [
+          "nickname"
+        ],
+        "object": "\"AIT\"",
+        "subject": "Acharya_Institute_of_Technology",
+        "text": "[SUBJ]Acharya Institute of Technology[/SUBJ] is known as [OBJ]AIT[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Acharya Institute of Technology is known as AIT.",
+    "triples": [
+      [
+        "Acharya_Institute_of_Technology",
+        "nickname",
+        "\"AIT\""
+      ]
+    ]
+  },
+  {
+    "category": "Building",
+    "comment": "good",
+    "eid": "Id158",
+    "entities": [
+      "Cleveland",
+      "Frank_G._Jackson"
+    ],
+    "entry_key": "Building:1:Id158",
+    "lid": "Id1",
+    "pairs": [
+      {
+        "gold_relations": [
+          "leader"
+        ],
+        "object": "Frank_G._Jackson",
+        "subject": "Cleveland",
+        "text": "[OBJ]Frank G Jackson[/OBJ] is a leader in [SUBJ]Cleveland[/SUBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Cleveland",
+        "subject": "Frank_G._Jackson",
+        "text": "[SUBJ]Frank G Jackson[/SUBJ] is a leader in [OBJ]Cleveland[/OBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "Frank G Jackson is a leader in Cleveland.",
+    "triples": [
+      [
+        "Cleveland",
+        "leader",
+        "Frank_G._Jackson"
+      ]
+    ]
+  },
+  {
+    "category": "Building",
+    "comment": "good",
+    "eid": "Id158",
+    "entities": [
+      "Cleveland",
+      "Frank_G._Jackson"
+    ],
+    "entry_key": "Building:1:Id158",
+    "lid": "Id2",
+    "pairs": [
+      {
+        "gold_relations": [
+          "leader"
+        ],
+        "object": "Frank_G._Jackson",
+        "subject": "Cleveland",
+        "text": "The leader in [SUBJ]Cleveland[/SUBJ] is [OBJ]Frank G Jackson[/OBJ]."
+      },
+      {
+        "gold_relations": [],
+        "object": "Cleveland",
+        "subject": "Frank_G._Jackson",
+        "text": "The leader in [OBJ]Cleveland[/OBJ] is [SUBJ]Frank G Jackson[/SUBJ]."
+      }
+    ],
+    "size": 1,
+    "split": "train",
+    "text": "The leader in Cleveland is Frank G Jackson.",
+    "triples": [
+      [
+        "Cleveland",
+        "leader",
+        "Frank_G._Jackson"
+      ]
+    ]
+  }
+]

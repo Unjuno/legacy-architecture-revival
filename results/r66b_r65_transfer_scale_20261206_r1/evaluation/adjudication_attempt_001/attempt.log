@@ -1,0 +1,1 @@
+Frozen adjudication command loaded the metrics, bootstrap, all audit JSON, memory measurements, and computed the internal result, then raised NameError because report-writing lines were outside main(). It created no adjudication report. No performance values are accepted until the adjudicator correction is committed and replayed.

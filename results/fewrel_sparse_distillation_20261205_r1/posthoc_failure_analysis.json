@@ -1,0 +1,5352 @@
+{
+  "aggregate_accuracy": {
+    "student_distilled": 0.3670840787119857,
+    "student_hard": 0.45098389982110915,
+    "teacher": 0.5021466905187836,
+    "teacher_serving": 0.4991055456171735
+  },
+  "archive_sha256": "0ca077c2ef96c82fe76fe52c41efe7b4fc6c6b441996e2f9e689b13cab8ed41e",
+  "class_metrics": {
+    "P1001": {
+      "n": 77,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.025974025974025976,
+        "correct": 2
+      },
+      "teacher": {
+        "accuracy": 0.2857142857142857,
+        "correct": 22
+      },
+      "teacher_serving": {
+        "accuracy": 0.2597402597402597,
+        "correct": 20
+      }
+    },
+    "P101": {
+      "n": 84,
+      "student_distilled": {
+        "accuracy": 0.13095238095238096,
+        "correct": 11
+      },
+      "student_hard": {
+        "accuracy": 0.17857142857142858,
+        "correct": 15
+      },
+      "teacher": {
+        "accuracy": 0.6785714285714286,
+        "correct": 57
+      },
+      "teacher_serving": {
+        "accuracy": 0.6785714285714286,
+        "correct": 57
+      }
+    },
+    "P102": {
+      "n": 89,
+      "student_distilled": {
+        "accuracy": 0.5056179775280899,
+        "correct": 45
+      },
+      "student_hard": {
+        "accuracy": 0.5617977528089888,
+        "correct": 50
+      },
+      "teacher": {
+        "accuracy": 0.6292134831460674,
+        "correct": 56
+      },
+      "teacher_serving": {
+        "accuracy": 0.6404494382022472,
+        "correct": 57
+      }
+    },
+    "P105": {
+      "n": 101,
+      "student_distilled": {
+        "accuracy": 0.9702970297029703,
+        "correct": 98
+      },
+      "student_hard": {
+        "accuracy": 0.9405940594059405,
+        "correct": 95
+      },
+      "teacher": {
+        "accuracy": 0.9702970297029703,
+        "correct": 98
+      },
+      "teacher_serving": {
+        "accuracy": 0.9801980198019802,
+        "correct": 99
+      }
+    },
+    "P106": {
+      "n": 70,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.4142857142857143,
+        "correct": 29
+      },
+      "teacher": {
+        "accuracy": 0.04285714285714286,
+        "correct": 3
+      },
+      "teacher_serving": {
+        "accuracy": 0.05714285714285714,
+        "correct": 4
+      }
+    },
+    "P118": {
+      "n": 100,
+      "student_distilled": {
+        "accuracy": 0.8,
+        "correct": 80
+      },
+      "student_hard": {
+        "accuracy": 0.84,
+        "correct": 84
+      },
+      "teacher": {
+        "accuracy": 0.74,
+        "correct": 74
+      },
+      "teacher_serving": {
+        "accuracy": 0.73,
+        "correct": 73
+      }
+    },
+    "P123": {
+      "n": 77,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.12987012987012986,
+        "correct": 10
+      },
+      "teacher": {
+        "accuracy": 0.16883116883116883,
+        "correct": 13
+      },
+      "teacher_serving": {
+        "accuracy": 0.14285714285714285,
+        "correct": 11
+      }
+    },
+    "P127": {
+      "n": 76,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "teacher": {
+        "accuracy": 0.02631578947368421,
+        "correct": 2
+      },
+      "teacher_serving": {
+        "accuracy": 0.013157894736842105,
+        "correct": 1
+      }
+    },
+    "P1303": {
+      "n": 91,
+      "student_distilled": {
+        "accuracy": 0.5274725274725275,
+        "correct": 48
+      },
+      "student_hard": {
+        "accuracy": 0.5494505494505495,
+        "correct": 50
+      },
+      "teacher": {
+        "accuracy": 0.8131868131868132,
+        "correct": 74
+      },
+      "teacher_serving": {
+        "accuracy": 0.8351648351648352,
+        "correct": 76
+      }
+    },
+    "P131": {
+      "n": 94,
+      "student_distilled": {
+        "accuracy": 0.22340425531914893,
+        "correct": 21
+      },
+      "student_hard": {
+        "accuracy": 0.2553191489361702,
+        "correct": 24
+      },
+      "teacher": {
+        "accuracy": 0.14893617021276595,
+        "correct": 14
+      },
+      "teacher_serving": {
+        "accuracy": 0.14893617021276595,
+        "correct": 14
+      }
+    },
+    "P1344": {
+      "n": 80,
+      "student_distilled": {
+        "accuracy": 0.6875,
+        "correct": 55
+      },
+      "student_hard": {
+        "accuracy": 0.7,
+        "correct": 56
+      },
+      "teacher": {
+        "accuracy": 0.6875,
+        "correct": 55
+      },
+      "teacher_serving": {
+        "accuracy": 0.6875,
+        "correct": 55
+      }
+    },
+    "P1346": {
+      "n": 94,
+      "student_distilled": {
+        "accuracy": 0.19148936170212766,
+        "correct": 18
+      },
+      "student_hard": {
+        "accuracy": 0.35106382978723405,
+        "correct": 33
+      },
+      "teacher": {
+        "accuracy": 0.5425531914893617,
+        "correct": 51
+      },
+      "teacher_serving": {
+        "accuracy": 0.5425531914893617,
+        "correct": 51
+      }
+    },
+    "P135": {
+      "n": 74,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "teacher": {
+        "accuracy": 0.6351351351351351,
+        "correct": 47
+      },
+      "teacher_serving": {
+        "accuracy": 0.6351351351351351,
+        "correct": 47
+      }
+    },
+    "P136": {
+      "n": 89,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.25842696629213485,
+        "correct": 23
+      },
+      "teacher": {
+        "accuracy": 0.14606741573033707,
+        "correct": 13
+      },
+      "teacher_serving": {
+        "accuracy": 0.1348314606741573,
+        "correct": 12
+      }
+    },
+    "P137": {
+      "n": 79,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.16455696202531644,
+        "correct": 13
+      },
+      "teacher": {
+        "accuracy": 0.3670886075949367,
+        "correct": 29
+      },
+      "teacher_serving": {
+        "accuracy": 0.3670886075949367,
+        "correct": 29
+      }
+    },
+    "P140": {
+      "n": 93,
+      "student_distilled": {
+        "accuracy": 0.6129032258064516,
+        "correct": 57
+      },
+      "student_hard": {
+        "accuracy": 0.6451612903225806,
+        "correct": 60
+      },
+      "teacher": {
+        "accuracy": 0.8602150537634409,
+        "correct": 80
+      },
+      "teacher_serving": {
+        "accuracy": 0.8709677419354839,
+        "correct": 81
+      }
+    },
+    "P1408": {
+      "n": 66,
+      "student_distilled": {
+        "accuracy": 0.3787878787878788,
+        "correct": 25
+      },
+      "student_hard": {
+        "accuracy": 0.3939393939393939,
+        "correct": 26
+      },
+      "teacher": {
+        "accuracy": 0.9393939393939394,
+        "correct": 62
+      },
+      "teacher_serving": {
+        "accuracy": 0.9242424242424242,
+        "correct": 61
+      }
+    },
+    "P1411": {
+      "n": 90,
+      "student_distilled": {
+        "accuracy": 0.9888888888888889,
+        "correct": 89
+      },
+      "student_hard": {
+        "accuracy": 0.9444444444444444,
+        "correct": 85
+      },
+      "teacher": {
+        "accuracy": 0.9888888888888889,
+        "correct": 89
+      },
+      "teacher_serving": {
+        "accuracy": 0.9888888888888889,
+        "correct": 89
+      }
+    },
+    "P1435": {
+      "n": 101,
+      "student_distilled": {
+        "accuracy": 0.8811881188118812,
+        "correct": 89
+      },
+      "student_hard": {
+        "accuracy": 0.8811881188118812,
+        "correct": 89
+      },
+      "teacher": {
+        "accuracy": 0.9306930693069307,
+        "correct": 94
+      },
+      "teacher_serving": {
+        "accuracy": 0.9306930693069307,
+        "correct": 94
+      }
+    },
+    "P150": {
+      "n": 79,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.5189873417721519,
+        "correct": 41
+      },
+      "teacher": {
+        "accuracy": 0.4430379746835443,
+        "correct": 35
+      },
+      "teacher_serving": {
+        "accuracy": 0.4177215189873418,
+        "correct": 33
+      }
+    },
+    "P156": {
+      "n": 85,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.011764705882352941,
+        "correct": 1
+      },
+      "teacher": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "teacher_serving": {
+        "accuracy": 0.0,
+        "correct": 0
+      }
+    },
+    "P159": {
+      "n": 99,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.31313131313131315,
+        "correct": 31
+      },
+      "teacher": {
+        "accuracy": 0.030303030303030304,
+        "correct": 3
+      },
+      "teacher_serving": {
+        "accuracy": 0.010101010101010102,
+        "correct": 1
+      }
+    },
+    "P17": {
+      "n": 65,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "teacher": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "teacher_serving": {
+        "accuracy": 0.0,
+        "correct": 0
+      }
+    },
+    "P175": {
+      "n": 95,
+      "student_distilled": {
+        "accuracy": 0.42105263157894735,
+        "correct": 40
+      },
+      "student_hard": {
+        "accuracy": 0.47368421052631576,
+        "correct": 45
+      },
+      "teacher": {
+        "accuracy": 0.5473684210526316,
+        "correct": 52
+      },
+      "teacher_serving": {
+        "accuracy": 0.5473684210526316,
+        "correct": 52
+      }
+    },
+    "P176": {
+      "n": 94,
+      "student_distilled": {
+        "accuracy": 0.1702127659574468,
+        "correct": 16
+      },
+      "student_hard": {
+        "accuracy": 0.20212765957446807,
+        "correct": 19
+      },
+      "teacher": {
+        "accuracy": 0.7553191489361702,
+        "correct": 71
+      },
+      "teacher_serving": {
+        "accuracy": 0.7446808510638298,
+        "correct": 70
+      }
+    },
+    "P178": {
+      "n": 68,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.014705882352941176,
+        "correct": 1
+      },
+      "teacher": {
+        "accuracy": 0.1323529411764706,
+        "correct": 9
+      },
+      "teacher_serving": {
+        "accuracy": 0.11764705882352941,
+        "correct": 8
+      }
+    },
+    "P1877": {
+      "n": 76,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.11842105263157894,
+        "correct": 9
+      },
+      "teacher": {
+        "accuracy": 0.23684210526315788,
+        "correct": 18
+      },
+      "teacher_serving": {
+        "accuracy": 0.21052631578947367,
+        "correct": 16
+      }
+    },
+    "P1923": {
+      "n": 96,
+      "student_distilled": {
+        "accuracy": 0.71875,
+        "correct": 69
+      },
+      "student_hard": {
+        "accuracy": 0.6770833333333334,
+        "correct": 65
+      },
+      "teacher": {
+        "accuracy": 0.7083333333333334,
+        "correct": 68
+      },
+      "teacher_serving": {
+        "accuracy": 0.7083333333333334,
+        "correct": 68
+      }
+    },
+    "P22": {
+      "n": 94,
+      "student_distilled": {
+        "accuracy": 0.8404255319148937,
+        "correct": 79
+      },
+      "student_hard": {
+        "accuracy": 0.851063829787234,
+        "correct": 80
+      },
+      "teacher": {
+        "accuracy": 0.6914893617021277,
+        "correct": 65
+      },
+      "teacher_serving": {
+        "accuracy": 0.7021276595744681,
+        "correct": 66
+      }
+    },
+    "P241": {
+      "n": 95,
+      "student_distilled": {
+        "accuracy": 0.9368421052631579,
+        "correct": 89
+      },
+      "student_hard": {
+        "accuracy": 0.8947368421052632,
+        "correct": 85
+      },
+      "teacher": {
+        "accuracy": 0.9263157894736842,
+        "correct": 88
+      },
+      "teacher_serving": {
+        "accuracy": 0.9052631578947369,
+        "correct": 86
+      }
+    },
+    "P264": {
+      "n": 93,
+      "student_distilled": {
+        "accuracy": 0.9139784946236559,
+        "correct": 85
+      },
+      "student_hard": {
+        "accuracy": 0.8924731182795699,
+        "correct": 83
+      },
+      "teacher": {
+        "accuracy": 0.8172043010752689,
+        "correct": 76
+      },
+      "teacher_serving": {
+        "accuracy": 0.8064516129032258,
+        "correct": 75
+      }
+    },
+    "P27": {
+      "n": 88,
+      "student_distilled": {
+        "accuracy": 0.03409090909090909,
+        "correct": 3
+      },
+      "student_hard": {
+        "accuracy": 0.19318181818181818,
+        "correct": 17
+      },
+      "teacher": {
+        "accuracy": 0.045454545454545456,
+        "correct": 4
+      },
+      "teacher_serving": {
+        "accuracy": 0.045454545454545456,
+        "correct": 4
+      }
+    },
+    "P276": {
+      "n": 96,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.15625,
+        "correct": 15
+      },
+      "teacher": {
+        "accuracy": 0.16666666666666666,
+        "correct": 16
+      },
+      "teacher_serving": {
+        "accuracy": 0.15625,
+        "correct": 15
+      }
+    },
+    "P306": {
+      "n": 96,
+      "student_distilled": {
+        "accuracy": 0.9270833333333334,
+        "correct": 89
+      },
+      "student_hard": {
+        "accuracy": 0.8854166666666666,
+        "correct": 85
+      },
+      "teacher": {
+        "accuracy": 0.9166666666666666,
+        "correct": 88
+      },
+      "teacher_serving": {
+        "accuracy": 0.9166666666666666,
+        "correct": 88
+      }
+    },
+    "P31": {
+      "n": 82,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "teacher": {
+        "accuracy": 0.024390243902439025,
+        "correct": 2
+      },
+      "teacher_serving": {
+        "accuracy": 0.012195121951219513,
+        "correct": 1
+      }
+    },
+    "P3373": {
+      "n": 72,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.08333333333333333,
+        "correct": 6
+      },
+      "teacher": {
+        "accuracy": 0.3333333333333333,
+        "correct": 24
+      },
+      "teacher_serving": {
+        "accuracy": 0.3194444444444444,
+        "correct": 23
+      }
+    },
+    "P3450": {
+      "n": 65,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "teacher": {
+        "accuracy": 0.12307692307692308,
+        "correct": 8
+      },
+      "teacher_serving": {
+        "accuracy": 0.12307692307692308,
+        "correct": 8
+      }
+    },
+    "P355": {
+      "n": 103,
+      "student_distilled": {
+        "accuracy": 0.4368932038834951,
+        "correct": 45
+      },
+      "student_hard": {
+        "accuracy": 0.5533980582524272,
+        "correct": 57
+      },
+      "teacher": {
+        "accuracy": 0.6116504854368932,
+        "correct": 63
+      },
+      "teacher_serving": {
+        "accuracy": 0.6310679611650486,
+        "correct": 65
+      }
+    },
+    "P39": {
+      "n": 90,
+      "student_distilled": {
+        "accuracy": 0.17777777777777778,
+        "correct": 16
+      },
+      "student_hard": {
+        "accuracy": 0.4111111111111111,
+        "correct": 37
+      },
+      "teacher": {
+        "accuracy": 0.2222222222222222,
+        "correct": 20
+      },
+      "teacher_serving": {
+        "accuracy": 0.2111111111111111,
+        "correct": 19
+      }
+    },
+    "P400": {
+      "n": 80,
+      "student_distilled": {
+        "accuracy": 0.6625,
+        "correct": 53
+      },
+      "student_hard": {
+        "accuracy": 0.5375,
+        "correct": 43
+      },
+      "teacher": {
+        "accuracy": 0.8,
+        "correct": 64
+      },
+      "teacher_serving": {
+        "accuracy": 0.8,
+        "correct": 64
+      }
+    },
+    "P403": {
+      "n": 89,
+      "student_distilled": {
+        "accuracy": 0.9438202247191011,
+        "correct": 84
+      },
+      "student_hard": {
+        "accuracy": 0.9101123595505618,
+        "correct": 81
+      },
+      "teacher": {
+        "accuracy": 0.8764044943820225,
+        "correct": 78
+      },
+      "teacher_serving": {
+        "accuracy": 0.898876404494382,
+        "correct": 80
+      }
+    },
+    "P407": {
+      "n": 86,
+      "student_distilled": {
+        "accuracy": 0.03488372093023256,
+        "correct": 3
+      },
+      "student_hard": {
+        "accuracy": 0.26744186046511625,
+        "correct": 23
+      },
+      "teacher": {
+        "accuracy": 0.47674418604651164,
+        "correct": 41
+      },
+      "teacher_serving": {
+        "accuracy": 0.47674418604651164,
+        "correct": 41
+      }
+    },
+    "P449": {
+      "n": 94,
+      "student_distilled": {
+        "accuracy": 0.5851063829787234,
+        "correct": 55
+      },
+      "student_hard": {
+        "accuracy": 0.6276595744680851,
+        "correct": 59
+      },
+      "teacher": {
+        "accuracy": 0.7978723404255319,
+        "correct": 75
+      },
+      "teacher_serving": {
+        "accuracy": 0.7872340425531915,
+        "correct": 74
+      }
+    },
+    "P4552": {
+      "n": 89,
+      "student_distilled": {
+        "accuracy": 0.9775280898876404,
+        "correct": 87
+      },
+      "student_hard": {
+        "accuracy": 0.9775280898876404,
+        "correct": 87
+      },
+      "teacher": {
+        "accuracy": 0.9550561797752809,
+        "correct": 85
+      },
+      "teacher_serving": {
+        "accuracy": 0.9550561797752809,
+        "correct": 85
+      }
+    },
+    "P460": {
+      "n": 100,
+      "student_distilled": {
+        "accuracy": 0.51,
+        "correct": 51
+      },
+      "student_hard": {
+        "accuracy": 0.56,
+        "correct": 56
+      },
+      "teacher": {
+        "accuracy": 0.57,
+        "correct": 57
+      },
+      "teacher_serving": {
+        "accuracy": 0.58,
+        "correct": 58
+      }
+    },
+    "P466": {
+      "n": 105,
+      "student_distilled": {
+        "accuracy": 0.8095238095238095,
+        "correct": 85
+      },
+      "student_hard": {
+        "accuracy": 0.780952380952381,
+        "correct": 82
+      },
+      "teacher": {
+        "accuracy": 0.7238095238095238,
+        "correct": 76
+      },
+      "teacher_serving": {
+        "accuracy": 0.7142857142857143,
+        "correct": 75
+      }
+    },
+    "P495": {
+      "n": 87,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.20689655172413793,
+        "correct": 18
+      },
+      "teacher": {
+        "accuracy": 0.011494252873563218,
+        "correct": 1
+      },
+      "teacher_serving": {
+        "accuracy": 0.011494252873563218,
+        "correct": 1
+      }
+    },
+    "P527": {
+      "n": 97,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.07216494845360824,
+        "correct": 7
+      },
+      "teacher": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "teacher_serving": {
+        "accuracy": 0.0,
+        "correct": 0
+      }
+    },
+    "P551": {
+      "n": 84,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.011904761904761904,
+        "correct": 1
+      },
+      "teacher": {
+        "accuracy": 0.08333333333333333,
+        "correct": 7
+      },
+      "teacher_serving": {
+        "accuracy": 0.07142857142857142,
+        "correct": 6
+      }
+    },
+    "P57": {
+      "n": 79,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.22784810126582278,
+        "correct": 18
+      },
+      "teacher": {
+        "accuracy": 0.31645569620253167,
+        "correct": 25
+      },
+      "teacher_serving": {
+        "accuracy": 0.31645569620253167,
+        "correct": 25
+      }
+    },
+    "P58": {
+      "n": 102,
+      "student_distilled": {
+        "accuracy": 0.7156862745098039,
+        "correct": 73
+      },
+      "student_hard": {
+        "accuracy": 0.6372549019607843,
+        "correct": 65
+      },
+      "teacher": {
+        "accuracy": 0.6176470588235294,
+        "correct": 63
+      },
+      "teacher_serving": {
+        "accuracy": 0.6176470588235294,
+        "correct": 63
+      }
+    },
+    "P6": {
+      "n": 79,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.22784810126582278,
+        "correct": 18
+      },
+      "teacher": {
+        "accuracy": 0.4936708860759494,
+        "correct": 39
+      },
+      "teacher_serving": {
+        "accuracy": 0.46835443037974683,
+        "correct": 37
+      }
+    },
+    "P674": {
+      "n": 115,
+      "student_distilled": {
+        "accuracy": 0.7478260869565218,
+        "correct": 86
+      },
+      "student_hard": {
+        "accuracy": 0.782608695652174,
+        "correct": 90
+      },
+      "teacher": {
+        "accuracy": 0.6608695652173913,
+        "correct": 76
+      },
+      "teacher_serving": {
+        "accuracy": 0.6434782608695652,
+        "correct": 74
+      }
+    },
+    "P706": {
+      "n": 70,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.02857142857142857,
+        "correct": 2
+      },
+      "teacher": {
+        "accuracy": 0.2,
+        "correct": 14
+      },
+      "teacher_serving": {
+        "accuracy": 0.18571428571428572,
+        "correct": 13
+      }
+    },
+    "P710": {
+      "n": 97,
+      "student_distilled": {
+        "accuracy": 0.30927835051546393,
+        "correct": 30
+      },
+      "student_hard": {
+        "accuracy": 0.5051546391752577,
+        "correct": 49
+      },
+      "teacher": {
+        "accuracy": 0.4536082474226804,
+        "correct": 44
+      },
+      "teacher_serving": {
+        "accuracy": 0.4639175257731959,
+        "correct": 45
+      }
+    },
+    "P740": {
+      "n": 94,
+      "student_distilled": {
+        "accuracy": 0.1702127659574468,
+        "correct": 16
+      },
+      "student_hard": {
+        "accuracy": 0.30851063829787234,
+        "correct": 29
+      },
+      "teacher": {
+        "accuracy": 0.44680851063829785,
+        "correct": 42
+      },
+      "teacher_serving": {
+        "accuracy": 0.425531914893617,
+        "correct": 40
+      }
+    },
+    "P750": {
+      "n": 87,
+      "student_distilled": {
+        "accuracy": 0.09195402298850575,
+        "correct": 8
+      },
+      "student_hard": {
+        "accuracy": 0.2988505747126437,
+        "correct": 26
+      },
+      "teacher": {
+        "accuracy": 0.41379310344827586,
+        "correct": 36
+      },
+      "teacher_serving": {
+        "accuracy": 0.42528735632183906,
+        "correct": 37
+      }
+    },
+    "P800": {
+      "n": 92,
+      "student_distilled": {
+        "accuracy": 0.010869565217391304,
+        "correct": 1
+      },
+      "student_hard": {
+        "accuracy": 0.7065217391304348,
+        "correct": 65
+      },
+      "teacher": {
+        "accuracy": 0.2608695652173913,
+        "correct": 24
+      },
+      "teacher_serving": {
+        "accuracy": 0.2608695652173913,
+        "correct": 24
+      }
+    },
+    "P84": {
+      "n": 95,
+      "student_distilled": {
+        "accuracy": 0.9157894736842105,
+        "correct": 87
+      },
+      "student_hard": {
+        "accuracy": 0.8842105263157894,
+        "correct": 84
+      },
+      "teacher": {
+        "accuracy": 0.8736842105263158,
+        "correct": 83
+      },
+      "teacher_serving": {
+        "accuracy": 0.8736842105263158,
+        "correct": 83
+      }
+    },
+    "P86": {
+      "n": 95,
+      "student_distilled": {
+        "accuracy": 0.17894736842105263,
+        "correct": 17
+      },
+      "student_hard": {
+        "accuracy": 0.3473684210526316,
+        "correct": 33
+      },
+      "teacher": {
+        "accuracy": 0.6842105263157895,
+        "correct": 65
+      },
+      "teacher_serving": {
+        "accuracy": 0.6736842105263158,
+        "correct": 64
+      }
+    },
+    "P931": {
+      "n": 89,
+      "student_distilled": {
+        "accuracy": 0.9550561797752809,
+        "correct": 85
+      },
+      "student_hard": {
+        "accuracy": 0.9550561797752809,
+        "correct": 85
+      },
+      "teacher": {
+        "accuracy": 0.9550561797752809,
+        "correct": 85
+      },
+      "teacher_serving": {
+        "accuracy": 0.9662921348314607,
+        "correct": 86
+      }
+    },
+    "P937": {
+      "n": 74,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "teacher": {
+        "accuracy": 0.1891891891891892,
+        "correct": 14
+      },
+      "teacher_serving": {
+        "accuracy": 0.20270270270270271,
+        "correct": 15
+      }
+    },
+    "P974": {
+      "n": 72,
+      "student_distilled": {
+        "accuracy": 0.0,
+        "correct": 0
+      },
+      "student_hard": {
+        "accuracy": 0.18055555555555555,
+        "correct": 13
+      },
+      "teacher": {
+        "accuracy": 0.19444444444444445,
+        "correct": 14
+      },
+      "teacher_serving": {
+        "accuracy": 0.19444444444444445,
+        "correct": 14
+      }
+    },
+    "P991": {
+      "n": 83,
+      "student_distilled": {
+        "accuracy": 0.7710843373493976,
+        "correct": 64
+      },
+      "student_hard": {
+        "accuracy": 0.7951807228915663,
+        "correct": 66
+      },
+      "teacher": {
+        "accuracy": 0.6746987951807228,
+        "correct": 56
+      },
+      "teacher_serving": {
+        "accuracy": 0.6867469879518072,
+        "correct": 57
+      }
+    }
+  },
+  "cold_benchmark_sha256": "c9754b3dca9ae12d0f8c728ae33e4666ce043eac10f54c53a05696c6648fb76a",
+  "dataset_sha256": "8e9e58a05d559be773cbe18a8d4a16ba17e6d397663f9f05a056f894a94b92c1",
+  "evaluation_n": 5590,
+  "interpretation": "Class/error summaries describe a previously viewed R25 held-out slice. The main runner teacher used mixed-context batches; teacher_serving uses the five identical cold evaluation-only batches (the actual registered serving path). This is post-hoc diagnosis only and does not alter R25 gates. Reserve fresh source IDs for any next run.",
+  "model_metadata_sha256": "47a54f41cb28b8d4fa8d73cf72632447e9009847a91a1bf14c04c77a6f60c526",
+  "off_diagonal_confusions": {
+    "student_distilled": {
+      "P1001": {
+        "P102": 9,
+        "P105": 3,
+        "P118": 1,
+        "P131": 1,
+        "P1435": 1,
+        "P1923": 2,
+        "P22": 1,
+        "P241": 11,
+        "P355": 14,
+        "P39": 6,
+        "P403": 5,
+        "P4552": 3,
+        "P460": 3,
+        "P466": 5,
+        "P58": 1,
+        "P674": 1,
+        "P710": 2,
+        "P991": 8
+      },
+      "P101": {
+        "P102": 1,
+        "P105": 2,
+        "P1303": 4,
+        "P131": 1,
+        "P140": 3,
+        "P159": 1,
+        "P176": 1,
+        "P1923": 1,
+        "P22": 9,
+        "P241": 14,
+        "P306": 6,
+        "P355": 16,
+        "P4552": 1,
+        "P460": 1,
+        "P466": 2,
+        "P58": 1,
+        "P674": 3,
+        "P84": 6
+      },
+      "P102": {
+        "P105": 2,
+        "P118": 1,
+        "P1303": 1,
+        "P1923": 1,
+        "P241": 7,
+        "P27": 1,
+        "P355": 1,
+        "P39": 1,
+        "P4552": 1,
+        "P466": 3,
+        "P991": 25
+      },
+      "P105": {
+        "P460": 1,
+        "P674": 2
+      },
+      "P106": {
+        "P102": 3,
+        "P105": 2,
+        "P118": 6,
+        "P1303": 11,
+        "P1344": 1,
+        "P140": 1,
+        "P1411": 1,
+        "P175": 1,
+        "P22": 5,
+        "P241": 13,
+        "P27": 4,
+        "P306": 1,
+        "P460": 5,
+        "P58": 9,
+        "P674": 5,
+        "P84": 1,
+        "P86": 1
+      },
+      "P118": {
+        "P1346": 1,
+        "P1435": 1,
+        "P1923": 5,
+        "P4552": 1,
+        "P466": 11,
+        "P674": 1
+      },
+      "P123": {
+        "P1435": 1,
+        "P175": 2,
+        "P1923": 1,
+        "P264": 1,
+        "P306": 3,
+        "P355": 4,
+        "P400": 15,
+        "P403": 1,
+        "P449": 5,
+        "P460": 1,
+        "P58": 10,
+        "P674": 33
+      },
+      "P127": {
+        "P105": 1,
+        "P118": 1,
+        "P137": 1,
+        "P1435": 3,
+        "P175": 1,
+        "P176": 3,
+        "P22": 4,
+        "P264": 1,
+        "P306": 4,
+        "P355": 22,
+        "P39": 1,
+        "P449": 2,
+        "P4552": 2,
+        "P460": 1,
+        "P466": 9,
+        "P674": 16,
+        "P84": 3,
+        "P931": 1
+      },
+      "P1303": {
+        "P118": 2,
+        "P1346": 1,
+        "P140": 2,
+        "P175": 1,
+        "P1923": 1,
+        "P22": 3,
+        "P241": 6,
+        "P264": 8,
+        "P306": 3,
+        "P355": 2,
+        "P4552": 1,
+        "P460": 1,
+        "P466": 2,
+        "P674": 7,
+        "P740": 1,
+        "P84": 2
+      },
+      "P131": {
+        "P102": 4,
+        "P105": 1,
+        "P118": 4,
+        "P1408": 1,
+        "P1435": 1,
+        "P159": 2,
+        "P1923": 1,
+        "P22": 4,
+        "P241": 2,
+        "P355": 1,
+        "P403": 6,
+        "P4552": 16,
+        "P460": 3,
+        "P466": 13,
+        "P674": 1,
+        "P84": 8,
+        "P931": 4,
+        "P991": 1
+      },
+      "P1344": {
+        "P1346": 1,
+        "P1923": 17,
+        "P22": 1,
+        "P466": 1,
+        "P710": 5
+      },
+      "P1346": {
+        "P118": 1,
+        "P140": 1,
+        "P1411": 18,
+        "P175": 1,
+        "P1923": 27,
+        "P22": 5,
+        "P306": 1,
+        "P355": 3,
+        "P460": 1,
+        "P466": 10,
+        "P674": 4,
+        "P710": 1,
+        "P84": 3
+      },
+      "P135": {
+        "P102": 1,
+        "P105": 2,
+        "P118": 1,
+        "P1303": 7,
+        "P140": 4,
+        "P176": 1,
+        "P22": 12,
+        "P241": 14,
+        "P306": 1,
+        "P403": 1,
+        "P4552": 1,
+        "P460": 3,
+        "P466": 6,
+        "P58": 1,
+        "P674": 11,
+        "P710": 1,
+        "P84": 6,
+        "P931": 1
+      },
+      "P136": {
+        "P105": 1,
+        "P118": 2,
+        "P1303": 6,
+        "P175": 7,
+        "P1923": 1,
+        "P22": 4,
+        "P241": 4,
+        "P264": 16,
+        "P306": 5,
+        "P355": 1,
+        "P400": 4,
+        "P403": 1,
+        "P449": 3,
+        "P4552": 1,
+        "P460": 1,
+        "P466": 1,
+        "P58": 12,
+        "P674": 9,
+        "P740": 8,
+        "P84": 2
+      },
+      "P137": {
+        "P105": 2,
+        "P118": 2,
+        "P131": 1,
+        "P1346": 1,
+        "P1435": 1,
+        "P176": 6,
+        "P22": 1,
+        "P241": 14,
+        "P306": 3,
+        "P355": 10,
+        "P403": 2,
+        "P4552": 4,
+        "P466": 15,
+        "P58": 4,
+        "P674": 4,
+        "P84": 5,
+        "P931": 4
+      },
+      "P140": {
+        "P102": 1,
+        "P105": 2,
+        "P118": 1,
+        "P131": 1,
+        "P22": 4,
+        "P241": 2,
+        "P306": 1,
+        "P355": 6,
+        "P39": 2,
+        "P403": 1,
+        "P4552": 1,
+        "P460": 5,
+        "P58": 1,
+        "P674": 6,
+        "P84": 1,
+        "P991": 1
+      },
+      "P1408": {
+        "P118": 2,
+        "P131": 1,
+        "P140": 1,
+        "P159": 3,
+        "P1923": 1,
+        "P22": 6,
+        "P264": 1,
+        "P306": 6,
+        "P355": 7,
+        "P403": 1,
+        "P449": 1,
+        "P4552": 1,
+        "P466": 7,
+        "P674": 1,
+        "P84": 1,
+        "P931": 1
+      },
+      "P1411": {
+        "P58": 1
+      },
+      "P1435": {
+        "P105": 3,
+        "P1923": 1,
+        "P22": 2,
+        "P241": 1,
+        "P355": 1,
+        "P460": 2,
+        "P466": 1,
+        "P84": 1
+      },
+      "P150": {
+        "P105": 4,
+        "P118": 2,
+        "P131": 38,
+        "P140": 1,
+        "P1923": 1,
+        "P22": 4,
+        "P306": 1,
+        "P403": 4,
+        "P4552": 16,
+        "P460": 3,
+        "P466": 1,
+        "P931": 3,
+        "P991": 1
+      },
+      "P156": {
+        "P102": 2,
+        "P105": 3,
+        "P118": 2,
+        "P1344": 2,
+        "P1346": 1,
+        "P1411": 1,
+        "P175": 6,
+        "P1923": 12,
+        "P22": 1,
+        "P241": 3,
+        "P264": 8,
+        "P306": 3,
+        "P355": 5,
+        "P39": 1,
+        "P4552": 2,
+        "P466": 2,
+        "P58": 9,
+        "P674": 7,
+        "P710": 1,
+        "P86": 1,
+        "P991": 13
+      },
+      "P159": {
+        "P102": 5,
+        "P105": 1,
+        "P118": 5,
+        "P131": 3,
+        "P1346": 1,
+        "P176": 2,
+        "P1923": 2,
+        "P22": 4,
+        "P241": 5,
+        "P264": 4,
+        "P306": 2,
+        "P355": 21,
+        "P39": 1,
+        "P4552": 1,
+        "P460": 1,
+        "P466": 21,
+        "P674": 9,
+        "P84": 6,
+        "P931": 5
+      },
+      "P17": {
+        "P102": 1,
+        "P118": 4,
+        "P131": 7,
+        "P1408": 1,
+        "P1435": 2,
+        "P159": 1,
+        "P22": 3,
+        "P241": 10,
+        "P264": 1,
+        "P306": 1,
+        "P355": 3,
+        "P39": 1,
+        "P403": 1,
+        "P4552": 8,
+        "P460": 4,
+        "P466": 5,
+        "P58": 1,
+        "P84": 4,
+        "P931": 7
+      },
+      "P175": {
+        "P1303": 1,
+        "P1923": 1,
+        "P264": 28,
+        "P355": 1,
+        "P460": 1,
+        "P466": 2,
+        "P58": 3,
+        "P674": 14,
+        "P710": 1,
+        "P86": 3
+      },
+      "P176": {
+        "P105": 5,
+        "P118": 2,
+        "P241": 5,
+        "P264": 2,
+        "P306": 15,
+        "P355": 4,
+        "P400": 1,
+        "P449": 2,
+        "P4552": 1,
+        "P466": 8,
+        "P58": 3,
+        "P674": 10,
+        "P710": 1,
+        "P84": 15,
+        "P931": 1,
+        "P991": 3
+      },
+      "P178": {
+        "P105": 1,
+        "P1303": 1,
+        "P264": 1,
+        "P306": 19,
+        "P355": 3,
+        "P400": 20,
+        "P449": 1,
+        "P4552": 1,
+        "P466": 2,
+        "P674": 15,
+        "P84": 3,
+        "P86": 1
+      },
+      "P1877": {
+        "P241": 1,
+        "P264": 1,
+        "P449": 2,
+        "P460": 1,
+        "P58": 46,
+        "P674": 25
+      },
+      "P1923": {
+        "P118": 17,
+        "P1344": 1,
+        "P22": 1,
+        "P241": 1,
+        "P466": 6,
+        "P674": 1
+      },
+      "P22": {
+        "P1923": 1,
+        "P306": 1,
+        "P355": 1,
+        "P403": 1,
+        "P460": 2,
+        "P58": 1,
+        "P674": 4,
+        "P84": 4
+      },
+      "P241": {
+        "P306": 1,
+        "P355": 1,
+        "P4552": 1,
+        "P466": 2,
+        "P931": 1
+      },
+      "P264": {
+        "P102": 1,
+        "P105": 1,
+        "P118": 2,
+        "P1303": 1,
+        "P175": 2,
+        "P241": 1
+      },
+      "P27": {
+        "P102": 4,
+        "P118": 10,
+        "P1303": 9,
+        "P1344": 8,
+        "P1346": 2,
+        "P140": 3,
+        "P159": 1,
+        "P175": 1,
+        "P1923": 4,
+        "P22": 9,
+        "P241": 12,
+        "P264": 1,
+        "P39": 2,
+        "P4552": 2,
+        "P460": 4,
+        "P466": 4,
+        "P674": 4,
+        "P991": 5
+      },
+      "P276": {
+        "P102": 1,
+        "P105": 1,
+        "P118": 1,
+        "P1303": 1,
+        "P131": 2,
+        "P1344": 4,
+        "P140": 2,
+        "P1435": 1,
+        "P159": 3,
+        "P1923": 23,
+        "P22": 3,
+        "P241": 2,
+        "P264": 1,
+        "P306": 2,
+        "P355": 3,
+        "P403": 1,
+        "P4552": 3,
+        "P460": 3,
+        "P466": 27,
+        "P58": 1,
+        "P674": 1,
+        "P710": 2,
+        "P84": 6,
+        "P931": 1,
+        "P991": 1
+      },
+      "P306": {
+        "P400": 2,
+        "P4552": 1,
+        "P460": 1,
+        "P466": 1,
+        "P674": 1,
+        "P84": 1
+      },
+      "P31": {
+        "P105": 6,
+        "P131": 2,
+        "P1346": 1,
+        "P1411": 3,
+        "P1435": 1,
+        "P175": 4,
+        "P1923": 1,
+        "P22": 1,
+        "P241": 2,
+        "P264": 5,
+        "P306": 5,
+        "P355": 6,
+        "P400": 4,
+        "P403": 3,
+        "P449": 2,
+        "P4552": 10,
+        "P460": 5,
+        "P466": 4,
+        "P58": 7,
+        "P674": 6,
+        "P710": 1,
+        "P750": 1,
+        "P84": 2
+      },
+      "P3373": {
+        "P105": 1,
+        "P1303": 1,
+        "P22": 65,
+        "P460": 1,
+        "P466": 1,
+        "P674": 3
+      },
+      "P3450": {
+        "P118": 21,
+        "P1346": 7,
+        "P1923": 33,
+        "P466": 4
+      },
+      "P355": {
+        "P102": 1,
+        "P105": 2,
+        "P118": 1,
+        "P1303": 1,
+        "P131": 2,
+        "P140": 1,
+        "P1408": 1,
+        "P1435": 3,
+        "P176": 1,
+        "P1923": 1,
+        "P22": 5,
+        "P241": 6,
+        "P264": 1,
+        "P306": 8,
+        "P4552": 1,
+        "P460": 3,
+        "P466": 5,
+        "P58": 2,
+        "P674": 3,
+        "P84": 4,
+        "P931": 4,
+        "P991": 2
+      },
+      "P39": {
+        "P102": 12,
+        "P105": 3,
+        "P118": 2,
+        "P140": 3,
+        "P22": 13,
+        "P241": 10,
+        "P355": 3,
+        "P4552": 2,
+        "P460": 1,
+        "P466": 2,
+        "P674": 2,
+        "P84": 3,
+        "P931": 2,
+        "P991": 16
+      },
+      "P400": {
+        "P1923": 1,
+        "P306": 16,
+        "P449": 1,
+        "P4552": 1,
+        "P58": 2,
+        "P674": 6
+      },
+      "P403": {
+        "P105": 1,
+        "P306": 1,
+        "P355": 1,
+        "P4552": 1,
+        "P460": 1
+      },
+      "P407": {
+        "P101": 1,
+        "P102": 1,
+        "P105": 2,
+        "P118": 3,
+        "P1303": 1,
+        "P131": 1,
+        "P140": 1,
+        "P175": 4,
+        "P1923": 1,
+        "P241": 2,
+        "P264": 7,
+        "P306": 3,
+        "P355": 1,
+        "P400": 1,
+        "P449": 1,
+        "P4552": 1,
+        "P460": 12,
+        "P58": 8,
+        "P674": 28,
+        "P710": 4
+      },
+      "P449": {
+        "P105": 2,
+        "P118": 1,
+        "P175": 3,
+        "P264": 2,
+        "P355": 1,
+        "P466": 1,
+        "P58": 5,
+        "P674": 23,
+        "P86": 1
+      },
+      "P4552": {
+        "P403": 2
+      },
+      "P460": {
+        "P105": 5,
+        "P118": 1,
+        "P1303": 1,
+        "P131": 3,
+        "P1344": 1,
+        "P140": 2,
+        "P1408": 1,
+        "P1411": 1,
+        "P176": 2,
+        "P22": 9,
+        "P241": 2,
+        "P306": 3,
+        "P355": 1,
+        "P400": 1,
+        "P403": 2,
+        "P466": 2,
+        "P58": 1,
+        "P674": 10,
+        "P84": 1
+      },
+      "P466": {
+        "P118": 3,
+        "P159": 1,
+        "P1923": 9,
+        "P306": 2,
+        "P355": 1,
+        "P4552": 1,
+        "P58": 1,
+        "P674": 1,
+        "P931": 1
+      },
+      "P495": {
+        "P105": 1,
+        "P1303": 4,
+        "P1411": 1,
+        "P159": 1,
+        "P175": 5,
+        "P22": 1,
+        "P241": 8,
+        "P264": 15,
+        "P355": 4,
+        "P400": 1,
+        "P403": 1,
+        "P449": 11,
+        "P460": 7,
+        "P466": 4,
+        "P58": 6,
+        "P674": 13,
+        "P740": 1,
+        "P750": 2,
+        "P84": 1
+      },
+      "P527": {
+        "P105": 3,
+        "P118": 3,
+        "P1303": 6,
+        "P131": 5,
+        "P1346": 1,
+        "P1411": 1,
+        "P1435": 1,
+        "P175": 3,
+        "P176": 1,
+        "P22": 10,
+        "P241": 1,
+        "P264": 8,
+        "P306": 4,
+        "P355": 6,
+        "P403": 4,
+        "P449": 9,
+        "P4552": 6,
+        "P466": 7,
+        "P674": 12,
+        "P710": 2,
+        "P740": 2,
+        "P750": 1,
+        "P931": 1
+      },
+      "P551": {
+        "P102": 5,
+        "P105": 2,
+        "P118": 4,
+        "P1303": 5,
+        "P159": 3,
+        "P22": 13,
+        "P241": 7,
+        "P264": 1,
+        "P27": 2,
+        "P306": 1,
+        "P355": 1,
+        "P39": 1,
+        "P4552": 2,
+        "P460": 5,
+        "P466": 13,
+        "P674": 5,
+        "P710": 1,
+        "P740": 1,
+        "P84": 8,
+        "P991": 4
+      },
+      "P57": {
+        "P1411": 2,
+        "P1923": 1,
+        "P58": 58,
+        "P674": 18
+      },
+      "P58": {
+        "P1411": 6,
+        "P306": 1,
+        "P460": 1,
+        "P674": 21
+      },
+      "P6": {
+        "P102": 13,
+        "P140": 1,
+        "P1411": 1,
+        "P22": 13,
+        "P241": 7,
+        "P355": 9,
+        "P39": 14,
+        "P460": 1,
+        "P466": 4,
+        "P674": 5,
+        "P84": 1,
+        "P991": 10
+      },
+      "P674": {
+        "P118": 1,
+        "P1303": 1,
+        "P1411": 1,
+        "P1923": 1,
+        "P22": 3,
+        "P241": 1,
+        "P400": 3,
+        "P403": 1,
+        "P449": 3,
+        "P4552": 1,
+        "P460": 4,
+        "P466": 3,
+        "P58": 6
+      },
+      "P706": {
+        "P105": 1,
+        "P131": 7,
+        "P22": 2,
+        "P241": 1,
+        "P355": 1,
+        "P403": 16,
+        "P4552": 29,
+        "P460": 2,
+        "P466": 8,
+        "P931": 2,
+        "P991": 1
+      },
+      "P710": {
+        "P118": 6,
+        "P1344": 4,
+        "P1346": 1,
+        "P1435": 1,
+        "P1923": 15,
+        "P22": 2,
+        "P241": 13,
+        "P306": 2,
+        "P355": 3,
+        "P403": 1,
+        "P4552": 2,
+        "P466": 13,
+        "P674": 1,
+        "P84": 3
+      },
+      "P740": {
+        "P105": 1,
+        "P118": 3,
+        "P1303": 8,
+        "P131": 1,
+        "P159": 3,
+        "P175": 1,
+        "P1923": 1,
+        "P22": 4,
+        "P241": 2,
+        "P264": 22,
+        "P306": 5,
+        "P355": 4,
+        "P403": 2,
+        "P4552": 1,
+        "P460": 3,
+        "P466": 11,
+        "P674": 2,
+        "P84": 2,
+        "P86": 1,
+        "P931": 1
+      },
+      "P750": {
+        "P1411": 1,
+        "P175": 1,
+        "P264": 5,
+        "P306": 1,
+        "P355": 2,
+        "P400": 3,
+        "P449": 3,
+        "P466": 1,
+        "P58": 36,
+        "P674": 26
+      },
+      "P800": {
+        "P1346": 1,
+        "P140": 2,
+        "P1411": 1,
+        "P175": 1,
+        "P22": 2,
+        "P264": 1,
+        "P306": 2,
+        "P460": 3,
+        "P58": 8,
+        "P674": 64,
+        "P84": 4,
+        "P86": 2
+      },
+      "P84": {
+        "P140": 1,
+        "P1435": 1,
+        "P22": 1,
+        "P355": 2,
+        "P403": 1,
+        "P4552": 1,
+        "P674": 1
+      },
+      "P86": {
+        "P118": 1,
+        "P1303": 1,
+        "P1411": 6,
+        "P175": 1,
+        "P1923": 1,
+        "P241": 1,
+        "P264": 2,
+        "P403": 1,
+        "P449": 2,
+        "P58": 21,
+        "P674": 40,
+        "P710": 1
+      },
+      "P931": {
+        "P1408": 1,
+        "P466": 2,
+        "P674": 1
+      },
+      "P937": {
+        "P102": 1,
+        "P118": 5,
+        "P1303": 3,
+        "P131": 2,
+        "P140": 2,
+        "P159": 3,
+        "P1923": 2,
+        "P22": 15,
+        "P241": 12,
+        "P306": 1,
+        "P355": 5,
+        "P39": 1,
+        "P403": 1,
+        "P460": 2,
+        "P466": 4,
+        "P674": 4,
+        "P84": 7,
+        "P86": 1,
+        "P991": 3
+      },
+      "P974": {
+        "P131": 1,
+        "P306": 1,
+        "P355": 1,
+        "P403": 67,
+        "P460": 1,
+        "P674": 1
+      },
+      "P991": {
+        "P102": 7,
+        "P1303": 1,
+        "P131": 1,
+        "P1346": 1,
+        "P1923": 1,
+        "P22": 3,
+        "P306": 1,
+        "P355": 1,
+        "P39": 2,
+        "P84": 1
+      }
+    },
+    "student_hard": {
+      "P1001": {
+        "P102": 2,
+        "P105": 2,
+        "P118": 2,
+        "P131": 2,
+        "P136": 1,
+        "P1435": 1,
+        "P150": 1,
+        "P1923": 1,
+        "P22": 4,
+        "P241": 5,
+        "P27": 3,
+        "P306": 1,
+        "P355": 17,
+        "P39": 4,
+        "P403": 8,
+        "P4552": 1,
+        "P460": 1,
+        "P466": 3,
+        "P495": 2,
+        "P58": 1,
+        "P674": 1,
+        "P710": 6,
+        "P991": 6
+      },
+      "P101": {
+        "P105": 1,
+        "P106": 5,
+        "P123": 1,
+        "P1303": 4,
+        "P131": 1,
+        "P159": 3,
+        "P176": 1,
+        "P1923": 1,
+        "P22": 5,
+        "P241": 7,
+        "P264": 1,
+        "P306": 5,
+        "P355": 18,
+        "P39": 2,
+        "P449": 1,
+        "P4552": 1,
+        "P460": 1,
+        "P466": 2,
+        "P58": 1,
+        "P674": 3,
+        "P740": 1,
+        "P84": 3,
+        "P991": 1
+      },
+      "P102": {
+        "P105": 1,
+        "P106": 3,
+        "P118": 1,
+        "P1303": 1,
+        "P22": 2,
+        "P241": 4,
+        "P39": 3,
+        "P403": 1,
+        "P4552": 1,
+        "P460": 1,
+        "P466": 3,
+        "P674": 1,
+        "P991": 17
+      },
+      "P105": {
+        "P403": 1,
+        "P460": 2,
+        "P674": 3
+      },
+      "P106": {
+        "P101": 1,
+        "P102": 4,
+        "P105": 2,
+        "P118": 3,
+        "P1303": 8,
+        "P1344": 1,
+        "P1411": 1,
+        "P22": 2,
+        "P241": 5,
+        "P306": 2,
+        "P3373": 1,
+        "P355": 1,
+        "P39": 1,
+        "P466": 1,
+        "P57": 1,
+        "P58": 3,
+        "P710": 2,
+        "P800": 1,
+        "P84": 1
+      },
+      "P118": {
+        "P1346": 1,
+        "P1435": 1,
+        "P159": 1,
+        "P1923": 4,
+        "P264": 1,
+        "P4552": 1,
+        "P466": 7
+      },
+      "P123": {
+        "P131": 1,
+        "P1411": 1,
+        "P175": 3,
+        "P22": 2,
+        "P264": 4,
+        "P306": 1,
+        "P355": 4,
+        "P400": 3,
+        "P403": 1,
+        "P449": 6,
+        "P460": 1,
+        "P58": 6,
+        "P674": 31,
+        "P710": 1,
+        "P750": 1,
+        "P86": 1
+      },
+      "P127": {
+        "P102": 1,
+        "P105": 1,
+        "P118": 1,
+        "P131": 4,
+        "P137": 3,
+        "P1435": 1,
+        "P176": 2,
+        "P22": 3,
+        "P264": 1,
+        "P276": 2,
+        "P306": 2,
+        "P355": 19,
+        "P39": 1,
+        "P403": 1,
+        "P449": 3,
+        "P4552": 2,
+        "P460": 1,
+        "P466": 6,
+        "P58": 3,
+        "P674": 11,
+        "P710": 2,
+        "P740": 3,
+        "P750": 1,
+        "P84": 2
+      },
+      "P1303": {
+        "P159": 2,
+        "P175": 2,
+        "P1923": 1,
+        "P22": 3,
+        "P241": 4,
+        "P264": 6,
+        "P306": 1,
+        "P355": 4,
+        "P449": 1,
+        "P460": 1,
+        "P466": 4,
+        "P674": 5,
+        "P710": 1,
+        "P740": 1,
+        "P800": 2,
+        "P84": 1,
+        "P931": 1,
+        "P991": 1
+      },
+      "P131": {
+        "P105": 1,
+        "P118": 4,
+        "P1408": 1,
+        "P1435": 1,
+        "P150": 9,
+        "P159": 8,
+        "P1923": 1,
+        "P22": 2,
+        "P276": 7,
+        "P355": 1,
+        "P403": 5,
+        "P4552": 13,
+        "P460": 1,
+        "P466": 4,
+        "P674": 2,
+        "P710": 1,
+        "P84": 5,
+        "P931": 3,
+        "P991": 1
+      },
+      "P1344": {
+        "P118": 1,
+        "P1346": 1,
+        "P159": 1,
+        "P1923": 14,
+        "P466": 1,
+        "P674": 1,
+        "P710": 5
+      },
+      "P1346": {
+        "P118": 3,
+        "P1303": 1,
+        "P131": 1,
+        "P1411": 15,
+        "P159": 1,
+        "P1923": 14,
+        "P22": 5,
+        "P276": 2,
+        "P306": 2,
+        "P355": 3,
+        "P4552": 1,
+        "P460": 2,
+        "P466": 7,
+        "P674": 2,
+        "P710": 2
+      },
+      "P135": {
+        "P102": 1,
+        "P105": 1,
+        "P118": 1,
+        "P1303": 4,
+        "P136": 2,
+        "P140": 2,
+        "P159": 2,
+        "P176": 1,
+        "P22": 10,
+        "P241": 12,
+        "P27": 2,
+        "P306": 3,
+        "P355": 1,
+        "P403": 3,
+        "P4552": 1,
+        "P460": 2,
+        "P466": 6,
+        "P527": 2,
+        "P58": 3,
+        "P674": 4,
+        "P710": 2,
+        "P800": 4,
+        "P84": 4,
+        "P931": 1
+      },
+      "P136": {
+        "P105": 1,
+        "P106": 1,
+        "P118": 1,
+        "P1303": 6,
+        "P156": 1,
+        "P175": 5,
+        "P178": 1,
+        "P1877": 1,
+        "P1923": 1,
+        "P22": 2,
+        "P241": 1,
+        "P264": 5,
+        "P306": 3,
+        "P355": 3,
+        "P400": 2,
+        "P403": 1,
+        "P449": 3,
+        "P460": 1,
+        "P466": 1,
+        "P527": 1,
+        "P57": 3,
+        "P58": 4,
+        "P674": 11,
+        "P710": 1,
+        "P740": 2,
+        "P800": 1,
+        "P84": 3
+      },
+      "P137": {
+        "P105": 2,
+        "P118": 2,
+        "P1346": 1,
+        "P175": 1,
+        "P176": 5,
+        "P22": 1,
+        "P241": 13,
+        "P276": 1,
+        "P306": 4,
+        "P355": 10,
+        "P403": 1,
+        "P449": 1,
+        "P4552": 3,
+        "P466": 8,
+        "P58": 4,
+        "P674": 5,
+        "P84": 2,
+        "P931": 2
+      },
+      "P140": {
+        "P102": 2,
+        "P105": 2,
+        "P123": 1,
+        "P131": 1,
+        "P159": 1,
+        "P22": 2,
+        "P27": 1,
+        "P306": 3,
+        "P355": 2,
+        "P39": 3,
+        "P403": 1,
+        "P460": 2,
+        "P466": 2,
+        "P58": 1,
+        "P674": 3,
+        "P710": 2,
+        "P740": 1,
+        "P84": 1,
+        "P931": 1,
+        "P991": 1
+      },
+      "P1408": {
+        "P118": 2,
+        "P159": 21,
+        "P22": 1,
+        "P264": 1,
+        "P306": 3,
+        "P355": 2,
+        "P4552": 1,
+        "P460": 2,
+        "P466": 2,
+        "P740": 4,
+        "P84": 1
+      },
+      "P1411": {
+        "P449": 1,
+        "P674": 4
+      },
+      "P1435": {
+        "P1923": 2,
+        "P22": 2,
+        "P355": 3,
+        "P460": 1,
+        "P674": 1,
+        "P84": 1,
+        "P931": 2
+      },
+      "P150": {
+        "P105": 2,
+        "P118": 2,
+        "P131": 12,
+        "P159": 1,
+        "P22": 3,
+        "P306": 2,
+        "P403": 4,
+        "P4552": 5,
+        "P460": 1,
+        "P466": 1,
+        "P710": 1,
+        "P931": 3,
+        "P991": 1
+      },
+      "P156": {
+        "P102": 2,
+        "P105": 1,
+        "P1344": 2,
+        "P1346": 5,
+        "P1411": 1,
+        "P175": 11,
+        "P1923": 7,
+        "P264": 5,
+        "P306": 3,
+        "P355": 8,
+        "P39": 2,
+        "P460": 1,
+        "P466": 1,
+        "P58": 2,
+        "P674": 13,
+        "P710": 5,
+        "P740": 1,
+        "P84": 1,
+        "P86": 1,
+        "P991": 12
+      },
+      "P159": {
+        "P102": 1,
+        "P105": 1,
+        "P118": 3,
+        "P131": 4,
+        "P176": 2,
+        "P1923": 1,
+        "P22": 2,
+        "P241": 1,
+        "P264": 4,
+        "P276": 10,
+        "P306": 1,
+        "P355": 13,
+        "P403": 1,
+        "P407": 1,
+        "P460": 4,
+        "P466": 6,
+        "P674": 2,
+        "P710": 3,
+        "P740": 1,
+        "P84": 3,
+        "P86": 1,
+        "P931": 3
+      },
+      "P17": {
+        "P102": 1,
+        "P118": 2,
+        "P131": 8,
+        "P1408": 1,
+        "P1435": 2,
+        "P150": 7,
+        "P159": 2,
+        "P241": 4,
+        "P27": 2,
+        "P276": 3,
+        "P355": 3,
+        "P4552": 6,
+        "P466": 1,
+        "P495": 6,
+        "P551": 1,
+        "P57": 1,
+        "P674": 1,
+        "P710": 1,
+        "P740": 3,
+        "P84": 3,
+        "P931": 7
+      },
+      "P175": {
+        "P105": 1,
+        "P1303": 2,
+        "P136": 1,
+        "P1923": 1,
+        "P264": 13,
+        "P449": 1,
+        "P466": 1,
+        "P58": 2,
+        "P674": 24,
+        "P710": 2,
+        "P800": 1,
+        "P86": 1
+      },
+      "P176": {
+        "P105": 3,
+        "P118": 1,
+        "P1303": 1,
+        "P1346": 1,
+        "P175": 1,
+        "P264": 2,
+        "P306": 10,
+        "P355": 7,
+        "P403": 1,
+        "P449": 3,
+        "P4552": 1,
+        "P460": 2,
+        "P466": 5,
+        "P527": 1,
+        "P57": 1,
+        "P58": 2,
+        "P674": 7,
+        "P710": 5,
+        "P740": 2,
+        "P84": 14,
+        "P86": 1,
+        "P931": 1,
+        "P991": 3
+      },
+      "P178": {
+        "P105": 1,
+        "P123": 6,
+        "P1303": 1,
+        "P175": 1,
+        "P176": 2,
+        "P264": 4,
+        "P306": 16,
+        "P355": 4,
+        "P400": 4,
+        "P449": 1,
+        "P4552": 1,
+        "P466": 1,
+        "P58": 1,
+        "P674": 15,
+        "P750": 1,
+        "P84": 3,
+        "P86": 5
+      },
+      "P1877": {
+        "P106": 1,
+        "P175": 3,
+        "P264": 1,
+        "P403": 1,
+        "P449": 3,
+        "P4552": 1,
+        "P460": 1,
+        "P527": 1,
+        "P57": 1,
+        "P58": 22,
+        "P674": 29,
+        "P710": 1,
+        "P86": 2
+      },
+      "P1923": {
+        "P118": 11,
+        "P1344": 1,
+        "P1346": 3,
+        "P159": 1,
+        "P22": 2,
+        "P264": 1,
+        "P466": 6,
+        "P674": 3,
+        "P710": 3
+      },
+      "P22": {
+        "P264": 1,
+        "P306": 2,
+        "P3373": 2,
+        "P403": 1,
+        "P460": 1,
+        "P527": 1,
+        "P57": 1,
+        "P58": 1,
+        "P674": 2,
+        "P84": 2
+      },
+      "P241": {
+        "P105": 1,
+        "P131": 1,
+        "P306": 1,
+        "P355": 2,
+        "P4552": 1,
+        "P466": 1,
+        "P674": 1,
+        "P710": 1,
+        "P931": 1
+      },
+      "P264": {
+        "P118": 2,
+        "P175": 5,
+        "P241": 1,
+        "P355": 1,
+        "P740": 1
+      },
+      "P27": {
+        "P102": 1,
+        "P106": 2,
+        "P118": 6,
+        "P1303": 5,
+        "P131": 2,
+        "P1344": 8,
+        "P1346": 1,
+        "P140": 1,
+        "P1411": 1,
+        "P159": 1,
+        "P175": 1,
+        "P1923": 4,
+        "P22": 9,
+        "P241": 9,
+        "P264": 2,
+        "P306": 1,
+        "P39": 3,
+        "P403": 1,
+        "P449": 1,
+        "P460": 2,
+        "P466": 3,
+        "P674": 2,
+        "P740": 1,
+        "P991": 4
+      },
+      "P276": {
+        "P118": 2,
+        "P131": 3,
+        "P1344": 7,
+        "P1346": 2,
+        "P159": 13,
+        "P1923": 10,
+        "P22": 2,
+        "P241": 1,
+        "P264": 1,
+        "P306": 1,
+        "P355": 4,
+        "P4552": 2,
+        "P460": 2,
+        "P466": 9,
+        "P674": 4,
+        "P710": 11,
+        "P740": 1,
+        "P750": 1,
+        "P84": 3,
+        "P931": 2
+      },
+      "P306": {
+        "P159": 1,
+        "P264": 1,
+        "P400": 2,
+        "P403": 2,
+        "P460": 2,
+        "P466": 1,
+        "P674": 1,
+        "P710": 1
+      },
+      "P31": {
+        "P105": 7,
+        "P123": 2,
+        "P131": 4,
+        "P1411": 3,
+        "P150": 2,
+        "P159": 1,
+        "P175": 5,
+        "P176": 1,
+        "P1923": 1,
+        "P241": 2,
+        "P264": 2,
+        "P306": 6,
+        "P3373": 1,
+        "P355": 4,
+        "P400": 1,
+        "P403": 3,
+        "P407": 1,
+        "P449": 3,
+        "P4552": 6,
+        "P460": 1,
+        "P466": 3,
+        "P58": 1,
+        "P674": 15,
+        "P710": 2,
+        "P740": 1,
+        "P750": 2,
+        "P800": 1,
+        "P84": 1
+      },
+      "P3373": {
+        "P1346": 1,
+        "P22": 57,
+        "P27": 1,
+        "P39": 1,
+        "P460": 1,
+        "P466": 1,
+        "P527": 1,
+        "P58": 1,
+        "P674": 2
+      },
+      "P3450": {
+        "P118": 21,
+        "P1344": 4,
+        "P1346": 7,
+        "P1923": 28,
+        "P403": 1,
+        "P466": 2,
+        "P674": 1,
+        "P740": 1
+      },
+      "P355": {
+        "P105": 2,
+        "P123": 1,
+        "P137": 1,
+        "P1408": 1,
+        "P176": 1,
+        "P1923": 1,
+        "P22": 6,
+        "P241": 2,
+        "P264": 1,
+        "P306": 8,
+        "P3373": 1,
+        "P403": 1,
+        "P4552": 1,
+        "P460": 2,
+        "P466": 4,
+        "P58": 2,
+        "P674": 1,
+        "P710": 2,
+        "P740": 1,
+        "P84": 2,
+        "P931": 4,
+        "P991": 1
+      },
+      "P39": {
+        "P102": 6,
+        "P105": 2,
+        "P1303": 1,
+        "P1411": 1,
+        "P22": 8,
+        "P241": 6,
+        "P27": 2,
+        "P3373": 1,
+        "P355": 2,
+        "P403": 1,
+        "P4552": 1,
+        "P460": 2,
+        "P466": 1,
+        "P6": 1,
+        "P674": 4,
+        "P740": 1,
+        "P800": 1,
+        "P84": 3,
+        "P931": 1,
+        "P991": 8
+      },
+      "P400": {
+        "P123": 2,
+        "P264": 3,
+        "P306": 12,
+        "P449": 4,
+        "P4552": 1,
+        "P58": 1,
+        "P674": 13,
+        "P750": 1
+      },
+      "P403": {
+        "P105": 1,
+        "P118": 1,
+        "P159": 1,
+        "P22": 1,
+        "P306": 1,
+        "P4552": 1,
+        "P460": 2
+      },
+      "P407": {
+        "P102": 1,
+        "P105": 1,
+        "P118": 2,
+        "P1303": 1,
+        "P131": 1,
+        "P140": 2,
+        "P159": 2,
+        "P175": 5,
+        "P22": 1,
+        "P241": 1,
+        "P264": 4,
+        "P306": 3,
+        "P355": 1,
+        "P400": 1,
+        "P403": 2,
+        "P449": 1,
+        "P4552": 1,
+        "P460": 6,
+        "P57": 1,
+        "P58": 4,
+        "P674": 18,
+        "P710": 4
+      },
+      "P449": {
+        "P105": 2,
+        "P264": 2,
+        "P306": 1,
+        "P466": 1,
+        "P527": 1,
+        "P58": 2,
+        "P674": 23,
+        "P800": 1,
+        "P86": 2
+      },
+      "P4552": {
+        "P403": 2
+      },
+      "P460": {
+        "P105": 2,
+        "P118": 1,
+        "P1303": 1,
+        "P131": 1,
+        "P1344": 1,
+        "P1411": 1,
+        "P150": 2,
+        "P175": 1,
+        "P22": 3,
+        "P264": 1,
+        "P27": 2,
+        "P306": 3,
+        "P3373": 2,
+        "P355": 1,
+        "P403": 2,
+        "P407": 2,
+        "P466": 1,
+        "P674": 11,
+        "P710": 3,
+        "P800": 1,
+        "P84": 2
+      },
+      "P466": {
+        "P118": 4,
+        "P159": 1,
+        "P1923": 5,
+        "P276": 2,
+        "P306": 1,
+        "P355": 3,
+        "P4552": 1,
+        "P58": 1,
+        "P674": 1,
+        "P710": 3,
+        "P931": 1
+      },
+      "P495": {
+        "P105": 1,
+        "P118": 1,
+        "P123": 1,
+        "P1303": 1,
+        "P136": 1,
+        "P159": 7,
+        "P175": 5,
+        "P22": 1,
+        "P241": 4,
+        "P264": 10,
+        "P27": 2,
+        "P355": 1,
+        "P403": 1,
+        "P449": 6,
+        "P460": 3,
+        "P58": 2,
+        "P674": 17,
+        "P710": 1,
+        "P740": 1,
+        "P750": 2,
+        "P84": 1
+      },
+      "P527": {
+        "P118": 2,
+        "P1303": 7,
+        "P131": 6,
+        "P1411": 1,
+        "P1435": 1,
+        "P150": 1,
+        "P175": 2,
+        "P22": 5,
+        "P241": 1,
+        "P264": 2,
+        "P276": 1,
+        "P306": 5,
+        "P355": 5,
+        "P403": 5,
+        "P449": 4,
+        "P4552": 3,
+        "P460": 4,
+        "P466": 6,
+        "P58": 1,
+        "P674": 15,
+        "P706": 1,
+        "P710": 2,
+        "P740": 5,
+        "P750": 1,
+        "P800": 3,
+        "P931": 1
+      },
+      "P551": {
+        "P102": 2,
+        "P105": 2,
+        "P106": 3,
+        "P118": 2,
+        "P1303": 2,
+        "P131": 1,
+        "P159": 23,
+        "P22": 10,
+        "P241": 6,
+        "P264": 1,
+        "P27": 2,
+        "P276": 1,
+        "P306": 2,
+        "P355": 3,
+        "P460": 3,
+        "P466": 4,
+        "P6": 1,
+        "P674": 3,
+        "P710": 1,
+        "P740": 2,
+        "P84": 5,
+        "P991": 4
+      },
+      "P57": {
+        "P1411": 1,
+        "P175": 3,
+        "P306": 1,
+        "P449": 5,
+        "P58": 24,
+        "P674": 16,
+        "P750": 2,
+        "P86": 9
+      },
+      "P58": {
+        "P1411": 5,
+        "P175": 1,
+        "P1877": 1,
+        "P449": 2,
+        "P460": 1,
+        "P466": 1,
+        "P57": 2,
+        "P674": 22,
+        "P710": 1,
+        "P86": 1
+      },
+      "P6": {
+        "P102": 2,
+        "P1303": 1,
+        "P1346": 1,
+        "P140": 1,
+        "P159": 1,
+        "P22": 10,
+        "P241": 1,
+        "P27": 3,
+        "P306": 1,
+        "P355": 10,
+        "P39": 9,
+        "P403": 1,
+        "P466": 2,
+        "P58": 1,
+        "P674": 4,
+        "P710": 1,
+        "P800": 1,
+        "P84": 1,
+        "P991": 10
+      },
+      "P674": {
+        "P1303": 1,
+        "P1346": 1,
+        "P1411": 1,
+        "P22": 1,
+        "P403": 1,
+        "P449": 2,
+        "P460": 5,
+        "P466": 2,
+        "P58": 2,
+        "P710": 7,
+        "P84": 1,
+        "P86": 1
+      },
+      "P706": {
+        "P105": 1,
+        "P118": 2,
+        "P1303": 1,
+        "P131": 11,
+        "P150": 2,
+        "P159": 1,
+        "P22": 2,
+        "P276": 2,
+        "P355": 1,
+        "P403": 16,
+        "P4552": 19,
+        "P460": 2,
+        "P466": 4,
+        "P674": 1,
+        "P710": 2,
+        "P740": 1
+      },
+      "P710": {
+        "P118": 2,
+        "P1344": 3,
+        "P1346": 3,
+        "P159": 1,
+        "P1923": 12,
+        "P22": 3,
+        "P241": 6,
+        "P27": 1,
+        "P306": 2,
+        "P355": 4,
+        "P403": 2,
+        "P4552": 1,
+        "P460": 1,
+        "P466": 4,
+        "P674": 1,
+        "P84": 1,
+        "P991": 1
+      },
+      "P740": {
+        "P102": 1,
+        "P105": 1,
+        "P106": 1,
+        "P1303": 1,
+        "P131": 1,
+        "P136": 6,
+        "P1411": 1,
+        "P159": 6,
+        "P175": 3,
+        "P22": 4,
+        "P264": 14,
+        "P27": 1,
+        "P276": 3,
+        "P306": 4,
+        "P355": 2,
+        "P403": 3,
+        "P460": 1,
+        "P466": 5,
+        "P527": 1,
+        "P674": 3,
+        "P84": 2,
+        "P931": 1
+      },
+      "P750": {
+        "P105": 1,
+        "P1411": 1,
+        "P175": 1,
+        "P22": 2,
+        "P264": 6,
+        "P355": 2,
+        "P449": 5,
+        "P57": 3,
+        "P58": 11,
+        "P674": 26,
+        "P710": 1,
+        "P86": 2
+      },
+      "P800": {
+        "P123": 1,
+        "P1346": 1,
+        "P175": 1,
+        "P1877": 1,
+        "P22": 2,
+        "P306": 1,
+        "P355": 1,
+        "P449": 1,
+        "P460": 1,
+        "P466": 2,
+        "P58": 5,
+        "P674": 5,
+        "P84": 3,
+        "P86": 1,
+        "P991": 1
+      },
+      "P84": {
+        "P140": 1,
+        "P1435": 1,
+        "P22": 2,
+        "P355": 2,
+        "P403": 1,
+        "P466": 1,
+        "P674": 1,
+        "P710": 2
+      },
+      "P86": {
+        "P1303": 1,
+        "P136": 1,
+        "P1411": 6,
+        "P159": 1,
+        "P175": 1,
+        "P22": 3,
+        "P264": 2,
+        "P403": 1,
+        "P449": 2,
+        "P527": 1,
+        "P58": 11,
+        "P674": 30,
+        "P710": 2
+      },
+      "P931": {
+        "P1408": 1,
+        "P159": 1,
+        "P466": 1,
+        "P674": 1
+      },
+      "P937": {
+        "P102": 3,
+        "P106": 2,
+        "P118": 1,
+        "P1303": 3,
+        "P131": 1,
+        "P135": 1,
+        "P159": 15,
+        "P1923": 1,
+        "P22": 14,
+        "P241": 4,
+        "P27": 2,
+        "P355": 5,
+        "P39": 2,
+        "P403": 1,
+        "P466": 2,
+        "P551": 1,
+        "P674": 4,
+        "P710": 3,
+        "P740": 4,
+        "P800": 2,
+        "P84": 3
+      },
+      "P974": {
+        "P131": 1,
+        "P306": 1,
+        "P355": 2,
+        "P403": 50,
+        "P460": 5
+      },
+      "P991": {
+        "P102": 2,
+        "P1303": 1,
+        "P131": 1,
+        "P1346": 2,
+        "P22": 2,
+        "P264": 1,
+        "P306": 1,
+        "P39": 4,
+        "P58": 1,
+        "P674": 1,
+        "P84": 1
+      }
+    },
+    "teacher": {
+      "P1001": {
+        "P101": 1,
+        "P102": 7,
+        "P105": 1,
+        "P118": 1,
+        "P1435": 3,
+        "P150": 2,
+        "P176": 1,
+        "P1923": 1,
+        "P22": 2,
+        "P241": 2,
+        "P355": 8,
+        "P39": 10,
+        "P460": 1,
+        "P6": 6,
+        "P706": 1,
+        "P710": 2,
+        "P931": 1,
+        "P991": 5
+      },
+      "P101": {
+        "P102": 1,
+        "P105": 3,
+        "P1303": 3,
+        "P1344": 1,
+        "P135": 2,
+        "P140": 3,
+        "P1435": 1,
+        "P176": 2,
+        "P22": 1,
+        "P306": 1,
+        "P355": 1,
+        "P407": 3,
+        "P674": 2,
+        "P740": 1,
+        "P800": 1,
+        "P937": 1
+      },
+      "P102": {
+        "P1346": 1,
+        "P241": 1,
+        "P27": 2,
+        "P39": 1,
+        "P6": 1,
+        "P991": 27
+      },
+      "P105": {
+        "P4552": 1,
+        "P460": 2
+      },
+      "P106": {
+        "P101": 6,
+        "P102": 6,
+        "P118": 4,
+        "P123": 1,
+        "P1303": 4,
+        "P1344": 4,
+        "P135": 3,
+        "P140": 2,
+        "P1411": 2,
+        "P175": 2,
+        "P1923": 1,
+        "P22": 1,
+        "P241": 4,
+        "P27": 2,
+        "P3373": 1,
+        "P355": 1,
+        "P39": 2,
+        "P407": 1,
+        "P449": 1,
+        "P57": 2,
+        "P58": 7,
+        "P674": 1,
+        "P710": 1,
+        "P750": 3,
+        "P800": 2,
+        "P86": 3
+      },
+      "P118": {
+        "P1923": 8,
+        "P3450": 5,
+        "P355": 1,
+        "P466": 10,
+        "P710": 2
+      },
+      "P123": {
+        "P101": 5,
+        "P102": 1,
+        "P105": 3,
+        "P118": 1,
+        "P140": 1,
+        "P159": 1,
+        "P175": 1,
+        "P176": 1,
+        "P178": 3,
+        "P1877": 2,
+        "P241": 1,
+        "P264": 3,
+        "P276": 2,
+        "P306": 2,
+        "P355": 7,
+        "P400": 20,
+        "P407": 1,
+        "P460": 1,
+        "P674": 2,
+        "P750": 1,
+        "P800": 3,
+        "P86": 2
+      },
+      "P127": {
+        "P102": 2,
+        "P118": 2,
+        "P123": 1,
+        "P131": 1,
+        "P137": 6,
+        "P140": 1,
+        "P1408": 1,
+        "P1435": 5,
+        "P150": 2,
+        "P159": 1,
+        "P176": 6,
+        "P22": 1,
+        "P276": 1,
+        "P355": 21,
+        "P39": 2,
+        "P403": 1,
+        "P407": 1,
+        "P449": 7,
+        "P466": 4,
+        "P674": 2,
+        "P740": 1,
+        "P750": 1,
+        "P84": 2,
+        "P931": 2
+      },
+      "P1303": {
+        "P101": 1,
+        "P105": 1,
+        "P106": 1,
+        "P175": 1,
+        "P22": 1,
+        "P264": 5,
+        "P674": 2,
+        "P84": 1,
+        "P86": 4
+      },
+      "P131": {
+        "P1001": 3,
+        "P102": 1,
+        "P105": 2,
+        "P118": 3,
+        "P1303": 2,
+        "P137": 2,
+        "P140": 2,
+        "P1408": 3,
+        "P1435": 5,
+        "P150": 8,
+        "P159": 2,
+        "P1923": 2,
+        "P22": 1,
+        "P241": 2,
+        "P276": 1,
+        "P403": 6,
+        "P4552": 9,
+        "P466": 5,
+        "P551": 1,
+        "P6": 1,
+        "P706": 8,
+        "P710": 2,
+        "P740": 2,
+        "P84": 4,
+        "P931": 3
+      },
+      "P1344": {
+        "P118": 1,
+        "P1346": 4,
+        "P175": 1,
+        "P1923": 14,
+        "P710": 4,
+        "P740": 1
+      },
+      "P1346": {
+        "P101": 2,
+        "P118": 3,
+        "P1344": 2,
+        "P1411": 15,
+        "P176": 1,
+        "P1923": 10,
+        "P241": 1,
+        "P264": 2,
+        "P27": 1,
+        "P276": 1,
+        "P466": 2,
+        "P710": 3
+      },
+      "P135": {
+        "P101": 1,
+        "P102": 2,
+        "P105": 1,
+        "P123": 1,
+        "P136": 1,
+        "P140": 3,
+        "P22": 1,
+        "P241": 1,
+        "P264": 1,
+        "P460": 1,
+        "P551": 1,
+        "P58": 1,
+        "P674": 1,
+        "P740": 1,
+        "P750": 1,
+        "P800": 2,
+        "P84": 4,
+        "P86": 3
+      },
+      "P136": {
+        "P101": 1,
+        "P105": 1,
+        "P123": 1,
+        "P1303": 5,
+        "P135": 2,
+        "P175": 8,
+        "P178": 4,
+        "P1877": 4,
+        "P264": 11,
+        "P400": 4,
+        "P449": 3,
+        "P460": 1,
+        "P466": 1,
+        "P57": 3,
+        "P58": 4,
+        "P674": 3,
+        "P740": 10,
+        "P750": 2,
+        "P800": 2,
+        "P84": 2,
+        "P86": 4
+      },
+      "P137": {
+        "P131": 1,
+        "P1435": 3,
+        "P176": 15,
+        "P22": 1,
+        "P241": 14,
+        "P355": 5,
+        "P4552": 2,
+        "P466": 4,
+        "P710": 2,
+        "P84": 1,
+        "P931": 2
+      },
+      "P140": {
+        "P131": 1,
+        "P136": 1,
+        "P1435": 1,
+        "P22": 1,
+        "P27": 2,
+        "P3373": 1,
+        "P355": 1,
+        "P39": 1,
+        "P407": 1,
+        "P466": 1,
+        "P6": 1,
+        "P937": 1
+      },
+      "P1408": {
+        "P241": 1,
+        "P264": 1,
+        "P355": 1,
+        "P449": 1
+      },
+      "P1411": {
+        "P86": 1
+      },
+      "P1435": {
+        "P105": 2,
+        "P355": 1,
+        "P39": 1,
+        "P84": 3
+      },
+      "P150": {
+        "P1001": 2,
+        "P105": 2,
+        "P131": 12,
+        "P140": 2,
+        "P159": 1,
+        "P22": 1,
+        "P276": 1,
+        "P403": 3,
+        "P407": 1,
+        "P4552": 5,
+        "P466": 1,
+        "P706": 1,
+        "P710": 3,
+        "P84": 1,
+        "P931": 4,
+        "P974": 3,
+        "P991": 1
+      },
+      "P156": {
+        "P1001": 2,
+        "P102": 4,
+        "P118": 2,
+        "P1303": 1,
+        "P1344": 2,
+        "P1346": 5,
+        "P136": 2,
+        "P137": 2,
+        "P140": 2,
+        "P1411": 1,
+        "P150": 1,
+        "P175": 6,
+        "P176": 2,
+        "P1877": 2,
+        "P1923": 4,
+        "P22": 2,
+        "P241": 2,
+        "P264": 10,
+        "P306": 3,
+        "P3450": 2,
+        "P355": 4,
+        "P400": 1,
+        "P449": 1,
+        "P4552": 1,
+        "P466": 1,
+        "P57": 1,
+        "P58": 1,
+        "P6": 1,
+        "P674": 3,
+        "P710": 1,
+        "P750": 1,
+        "P86": 2,
+        "P991": 10
+      },
+      "P159": {
+        "P101": 1,
+        "P102": 3,
+        "P118": 3,
+        "P1303": 1,
+        "P131": 2,
+        "P1346": 1,
+        "P137": 3,
+        "P140": 1,
+        "P1408": 1,
+        "P1435": 6,
+        "P176": 10,
+        "P1923": 1,
+        "P22": 1,
+        "P241": 4,
+        "P264": 3,
+        "P276": 2,
+        "P306": 1,
+        "P355": 15,
+        "P39": 1,
+        "P400": 1,
+        "P407": 2,
+        "P449": 1,
+        "P460": 1,
+        "P466": 9,
+        "P551": 2,
+        "P57": 1,
+        "P6": 3,
+        "P710": 1,
+        "P740": 5,
+        "P800": 1,
+        "P84": 2,
+        "P86": 2,
+        "P931": 5
+      },
+      "P17": {
+        "P1001": 2,
+        "P102": 2,
+        "P105": 2,
+        "P118": 2,
+        "P131": 4,
+        "P1344": 1,
+        "P135": 1,
+        "P140": 1,
+        "P1408": 2,
+        "P1435": 5,
+        "P150": 6,
+        "P176": 1,
+        "P22": 1,
+        "P241": 1,
+        "P27": 2,
+        "P276": 1,
+        "P355": 1,
+        "P39": 1,
+        "P403": 3,
+        "P4552": 6,
+        "P466": 1,
+        "P551": 1,
+        "P6": 1,
+        "P706": 4,
+        "P710": 1,
+        "P750": 1,
+        "P800": 1,
+        "P84": 2,
+        "P931": 8
+      },
+      "P175": {
+        "P1303": 3,
+        "P1923": 2,
+        "P264": 22,
+        "P407": 2,
+        "P449": 4,
+        "P674": 1,
+        "P710": 3,
+        "P750": 1,
+        "P86": 5
+      },
+      "P176": {
+        "P1346": 1,
+        "P137": 3,
+        "P178": 1,
+        "P306": 10,
+        "P355": 1,
+        "P400": 3,
+        "P58": 1,
+        "P84": 3
+      },
+      "P178": {
+        "P101": 1,
+        "P123": 2,
+        "P135": 1,
+        "P1435": 1,
+        "P176": 3,
+        "P306": 19,
+        "P355": 3,
+        "P400": 21,
+        "P527": 1,
+        "P674": 3,
+        "P740": 2,
+        "P84": 1,
+        "P86": 1
+      },
+      "P1877": {
+        "P123": 2,
+        "P140": 1,
+        "P1411": 1,
+        "P175": 1,
+        "P241": 1,
+        "P407": 1,
+        "P449": 2,
+        "P460": 1,
+        "P57": 1,
+        "P58": 26,
+        "P674": 14,
+        "P750": 3,
+        "P800": 3,
+        "P86": 1
+      },
+      "P1923": {
+        "P118": 17,
+        "P1344": 1,
+        "P1346": 4,
+        "P3450": 1,
+        "P466": 4,
+        "P710": 1
+      },
+      "P22": {
+        "P101": 2,
+        "P105": 1,
+        "P1346": 4,
+        "P135": 2,
+        "P241": 2,
+        "P3373": 7,
+        "P355": 2,
+        "P39": 1,
+        "P460": 2,
+        "P551": 1,
+        "P57": 1,
+        "P674": 4
+      },
+      "P241": {
+        "P150": 1,
+        "P176": 1,
+        "P22": 2,
+        "P3373": 1,
+        "P710": 1,
+        "P991": 1
+      },
+      "P264": {
+        "P1303": 4,
+        "P136": 1,
+        "P175": 8,
+        "P355": 1,
+        "P86": 3
+      },
+      "P27": {
+        "P1001": 1,
+        "P101": 3,
+        "P102": 2,
+        "P106": 1,
+        "P118": 8,
+        "P1303": 3,
+        "P1344": 19,
+        "P1346": 3,
+        "P135": 2,
+        "P140": 3,
+        "P1435": 1,
+        "P1923": 4,
+        "P22": 3,
+        "P241": 5,
+        "P264": 3,
+        "P39": 6,
+        "P460": 1,
+        "P466": 1,
+        "P527": 1,
+        "P58": 1,
+        "P6": 3,
+        "P674": 1,
+        "P710": 2,
+        "P740": 1,
+        "P800": 1,
+        "P84": 1,
+        "P937": 1,
+        "P991": 3
+      },
+      "P276": {
+        "P105": 2,
+        "P118": 1,
+        "P131": 3,
+        "P1344": 7,
+        "P1346": 7,
+        "P135": 1,
+        "P140": 1,
+        "P1408": 1,
+        "P1435": 5,
+        "P159": 1,
+        "P175": 2,
+        "P1923": 6,
+        "P22": 1,
+        "P241": 2,
+        "P264": 1,
+        "P460": 1,
+        "P466": 6,
+        "P551": 2,
+        "P6": 1,
+        "P706": 1,
+        "P710": 15,
+        "P740": 2,
+        "P750": 1,
+        "P800": 1,
+        "P84": 7,
+        "P931": 1,
+        "P991": 1
+      },
+      "P306": {
+        "P176": 1,
+        "P355": 1,
+        "P400": 4,
+        "P460": 1,
+        "P84": 1
+      },
+      "P31": {
+        "P1001": 1,
+        "P102": 1,
+        "P105": 3,
+        "P123": 2,
+        "P131": 5,
+        "P136": 1,
+        "P1411": 2,
+        "P1435": 4,
+        "P150": 3,
+        "P175": 6,
+        "P176": 1,
+        "P22": 1,
+        "P241": 2,
+        "P264": 4,
+        "P306": 4,
+        "P3373": 1,
+        "P355": 1,
+        "P400": 5,
+        "P403": 3,
+        "P407": 4,
+        "P449": 1,
+        "P4552": 6,
+        "P460": 4,
+        "P57": 2,
+        "P58": 2,
+        "P674": 2,
+        "P706": 1,
+        "P710": 2,
+        "P750": 3,
+        "P84": 1,
+        "P86": 2
+      },
+      "P3373": {
+        "P102": 1,
+        "P118": 1,
+        "P131": 1,
+        "P1344": 1,
+        "P135": 1,
+        "P140": 2,
+        "P22": 30,
+        "P355": 1,
+        "P674": 7,
+        "P710": 1,
+        "P740": 1,
+        "P86": 1
+      },
+      "P3450": {
+        "P118": 20,
+        "P1344": 1,
+        "P1346": 17,
+        "P1923": 16,
+        "P466": 3
+      },
+      "P355": {
+        "P1001": 2,
+        "P101": 6,
+        "P105": 1,
+        "P123": 1,
+        "P127": 1,
+        "P1303": 1,
+        "P1344": 1,
+        "P137": 3,
+        "P1408": 1,
+        "P176": 9,
+        "P241": 2,
+        "P264": 1,
+        "P306": 2,
+        "P39": 2,
+        "P400": 1,
+        "P449": 2,
+        "P4552": 1,
+        "P740": 1,
+        "P931": 1,
+        "P991": 1
+      },
+      "P39": {
+        "P1001": 1,
+        "P101": 1,
+        "P102": 15,
+        "P1303": 1,
+        "P137": 1,
+        "P140": 4,
+        "P1435": 2,
+        "P22": 7,
+        "P241": 6,
+        "P27": 1,
+        "P3373": 2,
+        "P407": 1,
+        "P4552": 1,
+        "P6": 13,
+        "P710": 2,
+        "P84": 1,
+        "P937": 1,
+        "P991": 10
+      },
+      "P400": {
+        "P123": 1,
+        "P1346": 1,
+        "P306": 9,
+        "P449": 1,
+        "P58": 1,
+        "P674": 3
+      },
+      "P403": {
+        "P131": 2,
+        "P137": 1,
+        "P1435": 1,
+        "P150": 1,
+        "P4552": 1,
+        "P460": 1,
+        "P706": 1,
+        "P974": 3
+      },
+      "P407": {
+        "P101": 1,
+        "P105": 2,
+        "P140": 2,
+        "P175": 8,
+        "P264": 3,
+        "P27": 2,
+        "P39": 1,
+        "P460": 10,
+        "P57": 1,
+        "P58": 2,
+        "P6": 1,
+        "P674": 4,
+        "P710": 2,
+        "P86": 6
+      },
+      "P449": {
+        "P101": 1,
+        "P264": 1,
+        "P407": 1,
+        "P466": 2,
+        "P57": 1,
+        "P674": 8,
+        "P86": 5
+      },
+      "P4552": {
+        "P131": 1,
+        "P150": 1,
+        "P403": 1,
+        "P931": 1
+      },
+      "P460": {
+        "P1001": 1,
+        "P101": 3,
+        "P105": 7,
+        "P106": 1,
+        "P131": 1,
+        "P1344": 1,
+        "P140": 6,
+        "P1408": 1,
+        "P150": 1,
+        "P176": 4,
+        "P22": 4,
+        "P241": 1,
+        "P3373": 3,
+        "P400": 1,
+        "P403": 1,
+        "P407": 2,
+        "P466": 1,
+        "P706": 1,
+        "P800": 1,
+        "P84": 2
+      },
+      "P466": {
+        "P118": 7,
+        "P1344": 1,
+        "P1346": 2,
+        "P1435": 2,
+        "P159": 1,
+        "P175": 1,
+        "P1923": 7,
+        "P276": 1,
+        "P3450": 1,
+        "P355": 2,
+        "P551": 1,
+        "P84": 2,
+        "P937": 1
+      },
+      "P495": {
+        "P1001": 1,
+        "P105": 3,
+        "P123": 1,
+        "P1303": 4,
+        "P1346": 1,
+        "P136": 4,
+        "P1408": 1,
+        "P1411": 1,
+        "P1435": 2,
+        "P175": 6,
+        "P176": 2,
+        "P241": 1,
+        "P264": 9,
+        "P276": 2,
+        "P407": 8,
+        "P449": 13,
+        "P4552": 1,
+        "P460": 1,
+        "P57": 2,
+        "P674": 3,
+        "P710": 3,
+        "P740": 5,
+        "P750": 10,
+        "P86": 2
+      },
+      "P527": {
+        "P1001": 2,
+        "P101": 5,
+        "P102": 1,
+        "P105": 3,
+        "P118": 1,
+        "P1303": 3,
+        "P131": 2,
+        "P135": 1,
+        "P136": 1,
+        "P137": 4,
+        "P140": 1,
+        "P1435": 1,
+        "P150": 3,
+        "P175": 11,
+        "P241": 1,
+        "P264": 5,
+        "P306": 1,
+        "P355": 2,
+        "P407": 2,
+        "P449": 11,
+        "P4552": 1,
+        "P460": 2,
+        "P466": 3,
+        "P6": 1,
+        "P674": 8,
+        "P706": 4,
+        "P710": 2,
+        "P740": 10,
+        "P750": 1,
+        "P84": 1,
+        "P86": 1,
+        "P931": 2
+      },
+      "P551": {
+        "P101": 4,
+        "P102": 5,
+        "P105": 2,
+        "P106": 2,
+        "P118": 1,
+        "P1303": 2,
+        "P131": 1,
+        "P135": 2,
+        "P140": 5,
+        "P1411": 1,
+        "P1435": 3,
+        "P159": 4,
+        "P1923": 1,
+        "P22": 6,
+        "P241": 2,
+        "P27": 4,
+        "P3373": 2,
+        "P39": 2,
+        "P403": 1,
+        "P407": 1,
+        "P449": 1,
+        "P466": 2,
+        "P58": 2,
+        "P6": 3,
+        "P674": 5,
+        "P706": 1,
+        "P710": 4,
+        "P740": 1,
+        "P84": 5,
+        "P86": 1,
+        "P991": 1
+      },
+      "P57": {
+        "P135": 2,
+        "P1411": 2,
+        "P449": 4,
+        "P58": 22,
+        "P674": 10,
+        "P750": 10,
+        "P800": 3,
+        "P86": 1
+      },
+      "P58": {
+        "P101": 1,
+        "P123": 1,
+        "P1411": 6,
+        "P175": 2,
+        "P1877": 1,
+        "P400": 1,
+        "P407": 2,
+        "P449": 3,
+        "P460": 1,
+        "P57": 6,
+        "P674": 6,
+        "P750": 4,
+        "P800": 1,
+        "P86": 4
+      },
+      "P6": {
+        "P1001": 2,
+        "P102": 7,
+        "P1303": 1,
+        "P131": 1,
+        "P1344": 1,
+        "P140": 2,
+        "P22": 1,
+        "P241": 1,
+        "P27": 1,
+        "P39": 11,
+        "P466": 1,
+        "P710": 3,
+        "P86": 1,
+        "P991": 7
+      },
+      "P674": {
+        "P1303": 1,
+        "P135": 1,
+        "P140": 5,
+        "P176": 1,
+        "P22": 5,
+        "P241": 3,
+        "P400": 3,
+        "P449": 5,
+        "P460": 2,
+        "P58": 5,
+        "P710": 1,
+        "P750": 5,
+        "P800": 1,
+        "P84": 1
+      },
+      "P706": {
+        "P105": 3,
+        "P131": 2,
+        "P140": 1,
+        "P1435": 2,
+        "P150": 4,
+        "P22": 1,
+        "P241": 1,
+        "P276": 1,
+        "P403": 15,
+        "P407": 1,
+        "P4552": 21,
+        "P460": 1,
+        "P674": 1,
+        "P931": 1,
+        "P991": 1
+      },
+      "P710": {
+        "P1001": 1,
+        "P102": 2,
+        "P118": 2,
+        "P131": 1,
+        "P1344": 7,
+        "P1346": 4,
+        "P140": 2,
+        "P1435": 1,
+        "P175": 1,
+        "P1923": 8,
+        "P22": 3,
+        "P241": 11,
+        "P276": 1,
+        "P39": 2,
+        "P460": 1,
+        "P466": 3,
+        "P740": 1,
+        "P86": 2
+      },
+      "P740": {
+        "P1303": 7,
+        "P136": 1,
+        "P1408": 1,
+        "P1435": 3,
+        "P159": 3,
+        "P175": 3,
+        "P241": 1,
+        "P264": 19,
+        "P276": 1,
+        "P355": 5,
+        "P407": 1,
+        "P449": 1,
+        "P84": 4,
+        "P86": 1,
+        "P931": 1
+      },
+      "P750": {
+        "P118": 1,
+        "P1303": 2,
+        "P175": 2,
+        "P176": 1,
+        "P22": 1,
+        "P264": 2,
+        "P400": 3,
+        "P449": 6,
+        "P57": 12,
+        "P58": 8,
+        "P674": 10,
+        "P740": 1,
+        "P86": 2
+      },
+      "P800": {
+        "P101": 4,
+        "P105": 1,
+        "P123": 1,
+        "P1346": 1,
+        "P135": 8,
+        "P140": 1,
+        "P1411": 1,
+        "P156": 1,
+        "P175": 3,
+        "P1877": 4,
+        "P264": 1,
+        "P306": 2,
+        "P400": 1,
+        "P407": 2,
+        "P449": 3,
+        "P460": 2,
+        "P58": 5,
+        "P674": 15,
+        "P84": 3,
+        "P86": 9
+      },
+      "P84": {
+        "P135": 1,
+        "P140": 2,
+        "P1435": 5,
+        "P176": 1,
+        "P22": 1,
+        "P39": 1,
+        "P466": 1
+      },
+      "P86": {
+        "P1303": 4,
+        "P1411": 5,
+        "P175": 5,
+        "P241": 1,
+        "P264": 1,
+        "P57": 4,
+        "P58": 5,
+        "P674": 1,
+        "P750": 2,
+        "P800": 1,
+        "P84": 1
+      },
+      "P931": {
+        "P131": 1,
+        "P137": 1,
+        "P1408": 1,
+        "P241": 1
+      },
+      "P937": {
+        "P101": 8,
+        "P102": 5,
+        "P123": 1,
+        "P1303": 3,
+        "P135": 8,
+        "P140": 3,
+        "P159": 2,
+        "P22": 5,
+        "P241": 3,
+        "P27": 1,
+        "P355": 2,
+        "P39": 1,
+        "P449": 1,
+        "P460": 1,
+        "P551": 2,
+        "P706": 1,
+        "P710": 3,
+        "P800": 1,
+        "P84": 6,
+        "P86": 1,
+        "P991": 2
+      },
+      "P974": {
+        "P131": 1,
+        "P1435": 1,
+        "P276": 1,
+        "P403": 55
+      },
+      "P991": {
+        "P1001": 1,
+        "P102": 14,
+        "P1346": 1,
+        "P156": 1,
+        "P22": 1,
+        "P355": 1,
+        "P39": 1,
+        "P6": 5,
+        "P710": 2
+      }
+    },
+    "teacher_serving": {
+      "P1001": {
+        "P101": 1,
+        "P102": 8,
+        "P105": 1,
+        "P118": 1,
+        "P1435": 4,
+        "P150": 2,
+        "P176": 1,
+        "P1923": 1,
+        "P22": 2,
+        "P241": 1,
+        "P355": 8,
+        "P39": 10,
+        "P460": 1,
+        "P6": 6,
+        "P674": 1,
+        "P706": 1,
+        "P710": 2,
+        "P931": 1,
+        "P991": 5
+      },
+      "P101": {
+        "P102": 1,
+        "P105": 2,
+        "P106": 1,
+        "P1303": 3,
+        "P1344": 1,
+        "P135": 2,
+        "P140": 3,
+        "P1435": 1,
+        "P176": 2,
+        "P306": 1,
+        "P355": 1,
+        "P407": 3,
+        "P460": 1,
+        "P674": 2,
+        "P740": 1,
+        "P800": 1,
+        "P937": 1
+      },
+      "P102": {
+        "P1346": 1,
+        "P241": 1,
+        "P27": 2,
+        "P39": 1,
+        "P6": 1,
+        "P991": 26
+      },
+      "P105": {
+        "P4552": 1,
+        "P460": 1
+      },
+      "P106": {
+        "P101": 6,
+        "P102": 6,
+        "P118": 5,
+        "P123": 1,
+        "P1303": 4,
+        "P1344": 4,
+        "P135": 3,
+        "P140": 2,
+        "P1411": 2,
+        "P175": 2,
+        "P1923": 1,
+        "P22": 1,
+        "P241": 2,
+        "P27": 2,
+        "P3373": 1,
+        "P355": 1,
+        "P39": 2,
+        "P449": 1,
+        "P57": 3,
+        "P58": 7,
+        "P674": 1,
+        "P710": 1,
+        "P750": 2,
+        "P800": 2,
+        "P86": 3,
+        "P937": 1
+      },
+      "P118": {
+        "P1923": 11,
+        "P3450": 5,
+        "P355": 1,
+        "P466": 10
+      },
+      "P123": {
+        "P101": 4,
+        "P102": 1,
+        "P105": 3,
+        "P118": 1,
+        "P1344": 1,
+        "P140": 1,
+        "P159": 1,
+        "P175": 1,
+        "P176": 1,
+        "P178": 4,
+        "P1877": 2,
+        "P264": 3,
+        "P276": 2,
+        "P306": 2,
+        "P355": 8,
+        "P400": 21,
+        "P407": 1,
+        "P460": 1,
+        "P58": 1,
+        "P674": 2,
+        "P800": 3,
+        "P86": 2
+      },
+      "P127": {
+        "P102": 2,
+        "P118": 2,
+        "P123": 1,
+        "P131": 1,
+        "P137": 6,
+        "P140": 1,
+        "P1408": 1,
+        "P1435": 5,
+        "P150": 2,
+        "P159": 2,
+        "P176": 7,
+        "P22": 1,
+        "P276": 1,
+        "P355": 21,
+        "P39": 2,
+        "P403": 1,
+        "P407": 1,
+        "P449": 7,
+        "P466": 4,
+        "P674": 2,
+        "P740": 1,
+        "P750": 1,
+        "P84": 2,
+        "P931": 1
+      },
+      "P1303": {
+        "P101": 1,
+        "P105": 1,
+        "P106": 1,
+        "P175": 1,
+        "P22": 1,
+        "P264": 3,
+        "P674": 2,
+        "P84": 1,
+        "P86": 4
+      },
+      "P131": {
+        "P1001": 3,
+        "P101": 1,
+        "P102": 1,
+        "P105": 2,
+        "P118": 3,
+        "P1303": 2,
+        "P137": 1,
+        "P140": 2,
+        "P1408": 3,
+        "P1435": 6,
+        "P150": 8,
+        "P159": 1,
+        "P1923": 2,
+        "P22": 1,
+        "P241": 2,
+        "P276": 1,
+        "P403": 6,
+        "P4552": 8,
+        "P466": 5,
+        "P551": 1,
+        "P6": 1,
+        "P706": 8,
+        "P710": 2,
+        "P740": 2,
+        "P84": 5,
+        "P931": 3
+      },
+      "P1344": {
+        "P118": 1,
+        "P1346": 4,
+        "P175": 1,
+        "P1923": 14,
+        "P710": 4,
+        "P740": 1
+      },
+      "P1346": {
+        "P101": 3,
+        "P118": 3,
+        "P1344": 1,
+        "P1411": 14,
+        "P176": 1,
+        "P1923": 9,
+        "P241": 1,
+        "P264": 2,
+        "P27": 1,
+        "P276": 1,
+        "P466": 3,
+        "P674": 1,
+        "P710": 3
+      },
+      "P135": {
+        "P101": 1,
+        "P102": 2,
+        "P105": 1,
+        "P123": 1,
+        "P136": 1,
+        "P140": 3,
+        "P22": 1,
+        "P241": 1,
+        "P264": 1,
+        "P460": 1,
+        "P551": 1,
+        "P58": 1,
+        "P674": 1,
+        "P740": 1,
+        "P750": 1,
+        "P800": 2,
+        "P84": 4,
+        "P86": 3
+      },
+      "P136": {
+        "P101": 1,
+        "P105": 1,
+        "P123": 1,
+        "P1303": 5,
+        "P135": 2,
+        "P175": 8,
+        "P178": 4,
+        "P1877": 3,
+        "P264": 12,
+        "P400": 4,
+        "P449": 3,
+        "P460": 1,
+        "P466": 1,
+        "P57": 4,
+        "P58": 5,
+        "P674": 2,
+        "P740": 10,
+        "P750": 2,
+        "P800": 2,
+        "P84": 2,
+        "P86": 4
+      },
+      "P137": {
+        "P131": 1,
+        "P1435": 3,
+        "P176": 16,
+        "P22": 1,
+        "P241": 14,
+        "P355": 4,
+        "P4552": 2,
+        "P466": 4,
+        "P710": 2,
+        "P84": 1,
+        "P931": 2
+      },
+      "P140": {
+        "P131": 1,
+        "P1346": 1,
+        "P136": 1,
+        "P1435": 1,
+        "P22": 2,
+        "P3373": 1,
+        "P355": 1,
+        "P39": 1,
+        "P407": 1,
+        "P6": 1,
+        "P937": 1
+      },
+      "P1408": {
+        "P241": 1,
+        "P264": 1,
+        "P355": 2,
+        "P449": 1
+      },
+      "P1411": {
+        "P86": 1
+      },
+      "P1435": {
+        "P105": 2,
+        "P355": 1,
+        "P706": 1,
+        "P84": 3
+      },
+      "P150": {
+        "P1001": 2,
+        "P105": 2,
+        "P131": 12,
+        "P140": 2,
+        "P159": 1,
+        "P22": 1,
+        "P403": 5,
+        "P407": 2,
+        "P4552": 5,
+        "P466": 1,
+        "P706": 2,
+        "P710": 4,
+        "P84": 1,
+        "P931": 3,
+        "P974": 2,
+        "P991": 1
+      },
+      "P156": {
+        "P1001": 2,
+        "P102": 4,
+        "P118": 2,
+        "P1303": 1,
+        "P1344": 2,
+        "P1346": 5,
+        "P136": 2,
+        "P137": 2,
+        "P140": 2,
+        "P1411": 1,
+        "P150": 1,
+        "P175": 6,
+        "P176": 3,
+        "P1877": 2,
+        "P1923": 4,
+        "P22": 2,
+        "P241": 2,
+        "P264": 10,
+        "P306": 2,
+        "P3450": 2,
+        "P355": 4,
+        "P400": 1,
+        "P449": 1,
+        "P4552": 1,
+        "P466": 1,
+        "P57": 1,
+        "P6": 1,
+        "P674": 3,
+        "P710": 1,
+        "P750": 2,
+        "P86": 2,
+        "P991": 10
+      },
+      "P159": {
+        "P101": 1,
+        "P102": 4,
+        "P118": 3,
+        "P1303": 1,
+        "P131": 2,
+        "P1346": 1,
+        "P135": 1,
+        "P137": 3,
+        "P140": 1,
+        "P1408": 1,
+        "P1435": 7,
+        "P176": 9,
+        "P1923": 1,
+        "P241": 5,
+        "P264": 3,
+        "P276": 2,
+        "P306": 1,
+        "P355": 14,
+        "P39": 2,
+        "P407": 2,
+        "P449": 1,
+        "P460": 1,
+        "P466": 9,
+        "P551": 2,
+        "P57": 1,
+        "P6": 2,
+        "P710": 1,
+        "P740": 6,
+        "P800": 1,
+        "P84": 3,
+        "P86": 2,
+        "P931": 5
+      },
+      "P17": {
+        "P1001": 2,
+        "P102": 2,
+        "P105": 2,
+        "P118": 2,
+        "P131": 5,
+        "P1344": 1,
+        "P135": 1,
+        "P140": 1,
+        "P1408": 2,
+        "P1435": 5,
+        "P150": 6,
+        "P176": 1,
+        "P22": 1,
+        "P241": 1,
+        "P27": 2,
+        "P355": 1,
+        "P39": 1,
+        "P403": 3,
+        "P4552": 6,
+        "P466": 1,
+        "P551": 1,
+        "P6": 1,
+        "P706": 4,
+        "P710": 1,
+        "P750": 1,
+        "P800": 1,
+        "P84": 2,
+        "P931": 8
+      },
+      "P175": {
+        "P1303": 4,
+        "P1923": 2,
+        "P264": 24,
+        "P407": 2,
+        "P449": 3,
+        "P674": 1,
+        "P710": 2,
+        "P750": 1,
+        "P86": 4
+      },
+      "P176": {
+        "P101": 1,
+        "P1346": 1,
+        "P137": 3,
+        "P178": 1,
+        "P306": 9,
+        "P355": 1,
+        "P400": 3,
+        "P58": 1,
+        "P84": 4
+      },
+      "P178": {
+        "P101": 1,
+        "P123": 1,
+        "P135": 1,
+        "P1435": 1,
+        "P176": 3,
+        "P306": 18,
+        "P355": 3,
+        "P400": 22,
+        "P407": 1,
+        "P527": 1,
+        "P674": 4,
+        "P740": 2,
+        "P84": 1,
+        "P86": 1
+      },
+      "P1877": {
+        "P123": 2,
+        "P140": 1,
+        "P1411": 1,
+        "P175": 1,
+        "P241": 1,
+        "P407": 1,
+        "P449": 2,
+        "P460": 1,
+        "P57": 1,
+        "P58": 27,
+        "P674": 15,
+        "P750": 3,
+        "P800": 3,
+        "P86": 1
+      },
+      "P1923": {
+        "P118": 15,
+        "P1344": 1,
+        "P1346": 4,
+        "P3450": 1,
+        "P466": 5,
+        "P710": 2
+      },
+      "P22": {
+        "P101": 3,
+        "P1346": 4,
+        "P135": 2,
+        "P241": 2,
+        "P3373": 6,
+        "P355": 2,
+        "P39": 1,
+        "P460": 2,
+        "P551": 1,
+        "P57": 1,
+        "P674": 4
+      },
+      "P241": {
+        "P140": 1,
+        "P176": 1,
+        "P22": 4,
+        "P3373": 1,
+        "P39": 1,
+        "P991": 1
+      },
+      "P264": {
+        "P1303": 5,
+        "P136": 1,
+        "P175": 8,
+        "P355": 1,
+        "P86": 3
+      },
+      "P27": {
+        "P1001": 1,
+        "P101": 3,
+        "P102": 2,
+        "P106": 1,
+        "P118": 8,
+        "P1303": 4,
+        "P1344": 19,
+        "P1346": 3,
+        "P135": 2,
+        "P140": 3,
+        "P1435": 1,
+        "P1923": 4,
+        "P22": 3,
+        "P241": 5,
+        "P264": 3,
+        "P39": 6,
+        "P460": 1,
+        "P466": 1,
+        "P527": 1,
+        "P58": 1,
+        "P6": 3,
+        "P674": 1,
+        "P710": 2,
+        "P800": 1,
+        "P84": 1,
+        "P937": 1,
+        "P991": 3
+      },
+      "P276": {
+        "P105": 2,
+        "P118": 1,
+        "P131": 3,
+        "P1344": 7,
+        "P1346": 7,
+        "P140": 1,
+        "P1408": 1,
+        "P1435": 6,
+        "P159": 1,
+        "P175": 2,
+        "P1923": 6,
+        "P22": 1,
+        "P241": 2,
+        "P264": 1,
+        "P39": 1,
+        "P400": 1,
+        "P466": 6,
+        "P551": 2,
+        "P6": 1,
+        "P706": 1,
+        "P710": 16,
+        "P740": 2,
+        "P750": 1,
+        "P800": 1,
+        "P84": 7,
+        "P931": 1
+      },
+      "P306": {
+        "P176": 2,
+        "P355": 1,
+        "P400": 4,
+        "P460": 1
+      },
+      "P31": {
+        "P1001": 1,
+        "P102": 1,
+        "P105": 3,
+        "P123": 2,
+        "P131": 5,
+        "P136": 1,
+        "P140": 1,
+        "P1411": 2,
+        "P1435": 4,
+        "P150": 3,
+        "P175": 6,
+        "P176": 1,
+        "P22": 2,
+        "P241": 2,
+        "P264": 4,
+        "P306": 4,
+        "P355": 1,
+        "P400": 5,
+        "P403": 3,
+        "P407": 4,
+        "P449": 1,
+        "P4552": 6,
+        "P460": 4,
+        "P57": 2,
+        "P58": 2,
+        "P674": 2,
+        "P706": 1,
+        "P710": 2,
+        "P750": 3,
+        "P84": 1,
+        "P86": 2
+      },
+      "P3373": {
+        "P102": 1,
+        "P118": 1,
+        "P1303": 1,
+        "P131": 1,
+        "P1344": 1,
+        "P135": 1,
+        "P140": 2,
+        "P22": 30,
+        "P241": 1,
+        "P355": 2,
+        "P674": 6,
+        "P710": 1,
+        "P86": 1
+      },
+      "P3450": {
+        "P118": 20,
+        "P1344": 1,
+        "P1346": 15,
+        "P1923": 17,
+        "P466": 4
+      },
+      "P355": {
+        "P1001": 2,
+        "P101": 6,
+        "P105": 1,
+        "P123": 1,
+        "P1303": 1,
+        "P1344": 1,
+        "P137": 3,
+        "P1408": 1,
+        "P176": 8,
+        "P241": 2,
+        "P264": 1,
+        "P306": 2,
+        "P39": 2,
+        "P400": 1,
+        "P449": 2,
+        "P4552": 1,
+        "P740": 1,
+        "P931": 1,
+        "P991": 1
+      },
+      "P39": {
+        "P1001": 1,
+        "P102": 15,
+        "P1303": 1,
+        "P137": 1,
+        "P140": 4,
+        "P1435": 2,
+        "P22": 7,
+        "P241": 7,
+        "P27": 1,
+        "P3373": 2,
+        "P407": 1,
+        "P4552": 1,
+        "P6": 14,
+        "P710": 2,
+        "P84": 1,
+        "P937": 1,
+        "P991": 10
+      },
+      "P400": {
+        "P123": 1,
+        "P1346": 1,
+        "P306": 9,
+        "P449": 1,
+        "P58": 1,
+        "P674": 3
+      },
+      "P403": {
+        "P131": 1,
+        "P137": 1,
+        "P1435": 1,
+        "P150": 1,
+        "P4552": 1,
+        "P460": 1,
+        "P974": 3
+      },
+      "P407": {
+        "P105": 2,
+        "P140": 3,
+        "P1408": 1,
+        "P175": 8,
+        "P264": 2,
+        "P27": 2,
+        "P460": 10,
+        "P495": 1,
+        "P57": 2,
+        "P58": 2,
+        "P6": 1,
+        "P674": 3,
+        "P710": 2,
+        "P86": 6
+      },
+      "P449": {
+        "P101": 1,
+        "P118": 1,
+        "P1435": 1,
+        "P175": 1,
+        "P264": 1,
+        "P407": 1,
+        "P466": 2,
+        "P57": 1,
+        "P674": 7,
+        "P86": 4
+      },
+      "P4552": {
+        "P150": 2,
+        "P403": 1,
+        "P931": 1
+      },
+      "P460": {
+        "P1001": 1,
+        "P101": 3,
+        "P105": 7,
+        "P106": 1,
+        "P131": 1,
+        "P1344": 1,
+        "P140": 6,
+        "P1408": 1,
+        "P150": 1,
+        "P176": 4,
+        "P22": 3,
+        "P241": 1,
+        "P3373": 4,
+        "P400": 1,
+        "P403": 1,
+        "P407": 1,
+        "P466": 1,
+        "P706": 1,
+        "P800": 1,
+        "P84": 2
+      },
+      "P466": {
+        "P118": 8,
+        "P1344": 1,
+        "P1346": 2,
+        "P1435": 3,
+        "P159": 1,
+        "P175": 1,
+        "P1923": 7,
+        "P276": 1,
+        "P3450": 1,
+        "P355": 2,
+        "P84": 2,
+        "P937": 1
+      },
+      "P495": {
+        "P1001": 1,
+        "P105": 4,
+        "P123": 1,
+        "P1303": 5,
+        "P1346": 1,
+        "P135": 1,
+        "P136": 3,
+        "P1408": 1,
+        "P1411": 1,
+        "P1435": 2,
+        "P175": 6,
+        "P176": 2,
+        "P241": 1,
+        "P264": 9,
+        "P276": 2,
+        "P355": 1,
+        "P407": 6,
+        "P449": 12,
+        "P4552": 1,
+        "P460": 1,
+        "P57": 2,
+        "P674": 4,
+        "P710": 3,
+        "P740": 4,
+        "P750": 10,
+        "P86": 2
+      },
+      "P527": {
+        "P1001": 2,
+        "P101": 5,
+        "P102": 1,
+        "P105": 4,
+        "P118": 1,
+        "P1303": 3,
+        "P131": 2,
+        "P135": 1,
+        "P136": 1,
+        "P137": 4,
+        "P140": 2,
+        "P150": 3,
+        "P175": 11,
+        "P241": 1,
+        "P264": 5,
+        "P306": 1,
+        "P355": 2,
+        "P407": 1,
+        "P449": 11,
+        "P4552": 1,
+        "P460": 2,
+        "P466": 3,
+        "P6": 1,
+        "P674": 8,
+        "P706": 4,
+        "P710": 2,
+        "P740": 10,
+        "P750": 1,
+        "P84": 1,
+        "P86": 1,
+        "P931": 2
+      },
+      "P551": {
+        "P101": 4,
+        "P102": 5,
+        "P105": 2,
+        "P106": 2,
+        "P118": 1,
+        "P1303": 2,
+        "P135": 3,
+        "P140": 6,
+        "P1411": 1,
+        "P1435": 3,
+        "P159": 3,
+        "P1923": 1,
+        "P22": 5,
+        "P241": 3,
+        "P27": 4,
+        "P3373": 2,
+        "P39": 2,
+        "P403": 1,
+        "P407": 1,
+        "P449": 2,
+        "P466": 2,
+        "P58": 1,
+        "P6": 4,
+        "P674": 4,
+        "P706": 1,
+        "P710": 4,
+        "P740": 2,
+        "P84": 5,
+        "P86": 1,
+        "P991": 1
+      },
+      "P57": {
+        "P135": 1,
+        "P1411": 2,
+        "P449": 3,
+        "P58": 23,
+        "P674": 10,
+        "P750": 11,
+        "P800": 1,
+        "P86": 3
+      },
+      "P58": {
+        "P101": 1,
+        "P123": 1,
+        "P1411": 6,
+        "P175": 2,
+        "P1877": 3,
+        "P400": 1,
+        "P407": 2,
+        "P449": 2,
+        "P460": 1,
+        "P57": 6,
+        "P674": 5,
+        "P750": 4,
+        "P800": 1,
+        "P86": 4
+      },
+      "P6": {
+        "P1001": 2,
+        "P102": 8,
+        "P1303": 1,
+        "P131": 1,
+        "P1344": 1,
+        "P140": 2,
+        "P22": 1,
+        "P241": 1,
+        "P27": 1,
+        "P39": 11,
+        "P466": 1,
+        "P710": 2,
+        "P86": 1,
+        "P991": 9
+      },
+      "P674": {
+        "P1303": 1,
+        "P135": 1,
+        "P140": 4,
+        "P175": 1,
+        "P176": 1,
+        "P22": 5,
+        "P241": 3,
+        "P400": 3,
+        "P449": 8,
+        "P460": 2,
+        "P57": 1,
+        "P58": 4,
+        "P706": 1,
+        "P710": 1,
+        "P750": 4,
+        "P84": 1
+      },
+      "P706": {
+        "P105": 2,
+        "P131": 3,
+        "P140": 1,
+        "P1435": 2,
+        "P150": 4,
+        "P22": 1,
+        "P241": 1,
+        "P276": 1,
+        "P403": 15,
+        "P407": 1,
+        "P4552": 21,
+        "P460": 1,
+        "P674": 2,
+        "P931": 1,
+        "P991": 1
+      },
+      "P710": {
+        "P1001": 1,
+        "P102": 2,
+        "P118": 2,
+        "P1344": 7,
+        "P1346": 3,
+        "P140": 1,
+        "P1435": 1,
+        "P175": 1,
+        "P1923": 8,
+        "P22": 4,
+        "P241": 11,
+        "P276": 1,
+        "P39": 2,
+        "P460": 1,
+        "P466": 4,
+        "P740": 1,
+        "P86": 2
+      },
+      "P740": {
+        "P1303": 7,
+        "P136": 2,
+        "P1408": 1,
+        "P1435": 2,
+        "P159": 4,
+        "P175": 4,
+        "P241": 1,
+        "P264": 19,
+        "P276": 1,
+        "P355": 4,
+        "P407": 1,
+        "P449": 1,
+        "P84": 5,
+        "P86": 1,
+        "P931": 1
+      },
+      "P750": {
+        "P118": 1,
+        "P1303": 2,
+        "P1411": 1,
+        "P175": 2,
+        "P22": 1,
+        "P264": 2,
+        "P400": 3,
+        "P449": 5,
+        "P57": 11,
+        "P58": 7,
+        "P674": 10,
+        "P740": 1,
+        "P800": 1,
+        "P86": 3
+      },
+      "P800": {
+        "P101": 3,
+        "P105": 1,
+        "P123": 2,
+        "P1346": 1,
+        "P135": 8,
+        "P140": 1,
+        "P1411": 1,
+        "P156": 1,
+        "P175": 3,
+        "P1877": 5,
+        "P264": 1,
+        "P306": 2,
+        "P400": 1,
+        "P407": 2,
+        "P449": 3,
+        "P460": 2,
+        "P58": 4,
+        "P674": 15,
+        "P84": 3,
+        "P86": 9
+      },
+      "P84": {
+        "P135": 1,
+        "P140": 2,
+        "P1435": 5,
+        "P176": 1,
+        "P22": 1,
+        "P39": 1,
+        "P466": 1
+      },
+      "P86": {
+        "P1303": 4,
+        "P1411": 5,
+        "P175": 6,
+        "P241": 1,
+        "P264": 1,
+        "P276": 1,
+        "P57": 3,
+        "P58": 4,
+        "P674": 1,
+        "P750": 2,
+        "P800": 2,
+        "P84": 1
+      },
+      "P931": {
+        "P137": 1,
+        "P1408": 1,
+        "P241": 1
+      },
+      "P937": {
+        "P101": 6,
+        "P102": 5,
+        "P105": 1,
+        "P106": 1,
+        "P1303": 3,
+        "P135": 8,
+        "P140": 3,
+        "P159": 2,
+        "P1923": 1,
+        "P22": 5,
+        "P241": 3,
+        "P27": 1,
+        "P276": 1,
+        "P355": 2,
+        "P39": 1,
+        "P449": 1,
+        "P460": 1,
+        "P551": 2,
+        "P706": 1,
+        "P710": 2,
+        "P800": 1,
+        "P84": 5,
+        "P86": 1,
+        "P991": 2
+      },
+      "P974": {
+        "P131": 1,
+        "P1435": 1,
+        "P276": 1,
+        "P403": 55
+      },
+      "P991": {
+        "P1001": 1,
+        "P102": 13,
+        "P1346": 1,
+        "P156": 1,
+        "P22": 1,
+        "P355": 1,
+        "P39": 1,
+        "P6": 5,
+        "P710": 2
+      }
+    }
+  },
+  "paired_correctness_overlap": {
+    "distilled_correct_hard_wrong": 135,
+    "distilled_wrong_hard_correct": 604,
+    "mixed_batch_teacher_correct_distilled_wrong": 1008,
+    "mixed_batch_teacher_wrong_distilled_correct": 253,
+    "serving_teacher_correct_distilled_wrong": 989,
+    "serving_teacher_correct_hard_wrong": 810,
+    "serving_teacher_wrong_distilled_correct": 251,
+    "serving_teacher_wrong_hard_correct": 541
+  },
+  "relation_count": 64,
+  "status": "POST_HOC_HYPOTHESIS_GENERATING_ONLY_NO_MODEL_SELECTION",
+  "teacher_context_prediction_mismatch_count": 214
+}

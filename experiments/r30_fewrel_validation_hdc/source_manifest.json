@@ -1,0 +1,18 @@
+{
+  "dataset": "FewRel 1.0",
+  "dataset_license": "CC BY-SA 4.0",
+  "source_commit": "278a2315d2138810a379cd8d5718914dc56e2582",
+  "train_blob_sha1": "4fee283724b455bab1fcbf76bfdef02283bb44f5",
+  "train_sha256": "8e9e58a05d559be773cbe18a8d4a16ba17e6d397663f9f05a056f894a94b92c1",
+  "train_bytes": 14298985,
+  "validation_blob_sha1": "fe103ba5f52de1f0c070d66c7a8ba9de20c9f96c",
+  "validation_bytes": 3534147,
+  "validation_sha256": "76bb44c2485b6faed358a3ce040eadafcc8a8835245cd7e6afc1bef672d4a0bf",
+  "validation_sha256_note": "Computed from official pinned bytes after verifying Git blob fe103ba5f52de1f0c070d66c7a8ba9de20c9f96c and byte count 3,534,147; no JSON/example parsing occurred before this checksum was fixed.",
+  "expected_train_relation_count": 64,
+  "expected_validation_relation_count": 16,
+  "expected_relation_overlap_count": 0,
+  "model_manifest": "experiments/r18_minilm_h1/model_manifest_v1.json",
+  "model_manifest_sha256": "ec578f13bc202a9697f53b5bbf3fbd34510a0f4b18b5f2290ef6f6ce2328aa86",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+}

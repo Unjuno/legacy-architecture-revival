@@ -1,0 +1,3 @@
+# Runtime dependencies for the pinned WikiText Parquet files and numeric model fit.
+numpy==2.3.5
+pyarrow==19.0.1

@@ -1,0 +1,685 @@
+{
+  "cases": [
+    {
+      "asp_program": "fact(l0).\ndefinitely(l0) :- fact(l0).\nlambda(l0) :- definitely(l0).\ndefeasibly(l0) :- definitely(l0).\n#show definitely/1.\n#show lambda/1.\n#show defeasibly/1.\n",
+      "case": "F1_fact",
+      "closures_match_if_unique": true,
+      "compiled_program_stratified": true,
+      "direct_closures": {
+        "defeasibly": [
+          "bird(t)"
+        ],
+        "definitely": [
+          "bird(t)"
+        ],
+        "lambda": [
+          "bird(t)"
+        ]
+      },
+      "ground_atom_strata": {
+        "defeasibly(l0)": 0,
+        "definitely(l0)": 0,
+        "fact(l0)": 0,
+        "lambda(l0)": 0
+      },
+      "hierarchical_input_graph": true,
+      "queries": {
+        "bird(t)": {
+          "clingo_label": "PROVED",
+          "direct_label_match": true,
+          "direct_oracle_label": "PROVED",
+          "expected_label": "PROVED"
+        },
+        "\u00acbird(t)": {
+          "clingo_label": "DISPROVED",
+          "direct_label_match": true,
+          "direct_oracle_label": "DISPROVED",
+          "expected_label": "DISPROVED"
+        }
+      },
+      "stable_model_count": 1,
+      "stable_models": [
+        {
+          "defeasibly": [
+            "bird(t)"
+          ],
+          "definitely": [
+            "bird(t)"
+          ],
+          "lambda": [
+            "bird(t)"
+          ]
+        }
+      ]
+    },
+    {
+      "asp_program": "fact(l0).\ndefinitely(l0) :- fact(l0).\nlambda(l0) :- definitely(l0).\nlambda(l1) :- definitely(l1).\nlambda(l2) :- definitely(l2).\nlambda(l3) :- definitely(l3).\nlambda(l1) :- lambda(l0), not definitely(l3).\ndefeasibly(l0) :- definitely(l0).\ndefeasibly(l1) :- definitely(l1).\ndefeasibly(l2) :- definitely(l2).\ndefeasibly(l3) :- definitely(l3).\ndefeasibly(l1) :- defeasibly(l0), not definitely(l3), not overruled(l1).\noverruled(l3) :- lambda(l0), not defeated(r0).\n#show definitely/1.\n#show lambda/1.\n#show defeasibly/1.\n",
+      "case": "F2_default",
+      "closures_match_if_unique": true,
+      "compiled_program_stratified": true,
+      "direct_closures": {
+        "defeasibly": [
+          "bird(t)",
+          "flies(t)"
+        ],
+        "definitely": [
+          "bird(t)"
+        ],
+        "lambda": [
+          "bird(t)",
+          "flies(t)"
+        ]
+      },
+      "ground_atom_strata": {
+        "defeasibly(l0)": 0,
+        "defeasibly(l1)": 1,
+        "defeasibly(l2)": 0,
+        "defeasibly(l3)": 0,
+        "defeated(r0)": 0,
+        "definitely(l0)": 0,
+        "definitely(l1)": 0,
+        "definitely(l2)": 0,
+        "definitely(l3)": 0,
+        "fact(l0)": 0,
+        "lambda(l0)": 0,
+        "lambda(l1)": 1,
+        "lambda(l2)": 0,
+        "lambda(l3)": 0,
+        "overruled(l1)": 0,
+        "overruled(l3)": 1
+      },
+      "hierarchical_input_graph": true,
+      "queries": {
+        "flies(t)": {
+          "clingo_label": "PROVED",
+          "direct_label_match": true,
+          "direct_oracle_label": "PROVED",
+          "expected_label": "PROVED"
+        }
+      },
+      "stable_model_count": 1,
+      "stable_models": [
+        {
+          "defeasibly": [
+            "bird(t)",
+            "flies(t)"
+          ],
+          "definitely": [
+            "bird(t)"
+          ],
+          "lambda": [
+            "bird(t)",
+            "flies(t)"
+          ]
+        }
+      ]
+    },
+    {
+      "asp_program": "fact(l2).\nsup(r1,r0).\ndefinitely(l2) :- fact(l2).\ndefinitely(l0) :- definitely(l2).\nlambda(l0) :- definitely(l0).\nlambda(l1) :- definitely(l1).\nlambda(l2) :- definitely(l2).\nlambda(l3) :- definitely(l3).\nlambda(l4) :- definitely(l4).\nlambda(l5) :- definitely(l5).\nlambda(l1) :- lambda(l0), not definitely(l4).\nlambda(l4) :- lambda(l2), not definitely(l1).\nlambda(l0) :- lambda(l2), not definitely(l3).\ndefeasibly(l0) :- definitely(l0).\ndefeasibly(l1) :- definitely(l1).\ndefeasibly(l2) :- definitely(l2).\ndefeasibly(l3) :- definitely(l3).\ndefeasibly(l4) :- definitely(l4).\ndefeasibly(l5) :- definitely(l5).\ndefeasibly(l1) :- defeasibly(l0), not definitely(l4), not overruled(l1).\ndefeasibly(l4) :- defeasibly(l2), not definitely(l1), not overruled(l4).\ndefeasibly(l0) :- defeasibly(l2), not definitely(l3), not overruled(l0).\noverruled(l4) :- lambda(l0), not defeated(r0).\noverruled(l1) :- lambda(l2), not defeated(r1).\noverruled(l3) :- lambda(l2), not defeated(r2).\ndefeated(r0) :- defeasibly(l2).\n#show definitely/1.\n#show lambda/1.\n#show defeasibly/1.\n",
+      "case": "F3_priority",
+      "closures_match_if_unique": true,
+      "compiled_program_stratified": true,
+      "direct_closures": {
+        "defeasibly": [
+          "bird(t)",
+          "penguin(t)",
+          "\u00acflies(t)"
+        ],
+        "definitely": [
+          "bird(t)",
+          "penguin(t)"
+        ],
+        "lambda": [
+          "bird(t)",
+          "flies(t)",
+          "penguin(t)",
+          "\u00acflies(t)"
+        ]
+      },
+      "ground_atom_strata": {
+        "defeasibly(l0)": 1,
+        "defeasibly(l1)": 2,
+        "defeasibly(l2)": 0,
+        "defeasibly(l3)": 0,
+        "defeasibly(l4)": 2,
+        "defeasibly(l5)": 0,
+        "defeated(r0)": 0,
+        "defeated(r1)": 0,
+        "defeated(r2)": 0,
+        "definitely(l0)": 0,
+        "definitely(l1)": 0,
+        "definitely(l2)": 0,
+        "definitely(l3)": 0,
+        "definitely(l4)": 0,
+        "definitely(l5)": 0,
+        "fact(l2)": 0,
+        "lambda(l0)": 1,
+        "lambda(l1)": 1,
+        "lambda(l2)": 0,
+        "lambda(l3)": 0,
+        "lambda(l4)": 1,
+        "lambda(l5)": 0,
+        "overruled(l0)": 0,
+        "overruled(l1)": 1,
+        "overruled(l3)": 1,
+        "overruled(l4)": 1,
+        "sup(r1,r0)": 0
+      },
+      "hierarchical_input_graph": true,
+      "queries": {
+        "flies(t)": {
+          "clingo_label": "DISPROVED",
+          "direct_label_match": true,
+          "direct_oracle_label": "DISPROVED",
+          "expected_label": "DISPROVED"
+        }
+      },
+      "stable_model_count": 1,
+      "stable_models": [
+        {
+          "defeasibly": [
+            "bird(t)",
+            "penguin(t)",
+            "\u00acflies(t)"
+          ],
+          "definitely": [
+            "bird(t)",
+            "penguin(t)"
+          ],
+          "lambda": [
+            "bird(t)",
+            "flies(t)",
+            "penguin(t)",
+            "\u00acflies(t)"
+          ]
+        }
+      ]
+    },
+    {
+      "asp_program": "fact(l0).\nfact(l1).\ndefinitely(l0) :- fact(l0).\ndefinitely(l1) :- fact(l1).\nlambda(l0) :- definitely(l0).\nlambda(l1) :- definitely(l1).\nlambda(l2) :- definitely(l2).\nlambda(l3) :- definitely(l3).\nlambda(l4) :- definitely(l4).\nlambda(l5) :- definitely(l5).\nlambda(l2) :- lambda(l0), not definitely(l5).\nlambda(l5) :- lambda(l1), not definitely(l2).\ndefeasibly(l0) :- definitely(l0).\ndefeasibly(l1) :- definitely(l1).\ndefeasibly(l2) :- definitely(l2).\ndefeasibly(l3) :- definitely(l3).\ndefeasibly(l4) :- definitely(l4).\ndefeasibly(l5) :- definitely(l5).\ndefeasibly(l2) :- defeasibly(l0), not definitely(l5), not overruled(l2).\ndefeasibly(l5) :- defeasibly(l1), not definitely(l2), not overruled(l5).\noverruled(l5) :- lambda(l0), not defeated(r0).\noverruled(l2) :- lambda(l1), not defeated(r1).\n#show definitely/1.\n#show lambda/1.\n#show defeasibly/1.\n",
+      "case": "F4_tied_conflict",
+      "closures_match_if_unique": true,
+      "compiled_program_stratified": true,
+      "direct_closures": {
+        "defeasibly": [
+          "a(x)",
+          "b(x)"
+        ],
+        "definitely": [
+          "a(x)",
+          "b(x)"
+        ],
+        "lambda": [
+          "a(x)",
+          "b(x)",
+          "q(x)",
+          "\u00acq(x)"
+        ]
+      },
+      "ground_atom_strata": {
+        "defeasibly(l0)": 0,
+        "defeasibly(l1)": 0,
+        "defeasibly(l2)": 2,
+        "defeasibly(l3)": 0,
+        "defeasibly(l4)": 0,
+        "defeasibly(l5)": 2,
+        "defeated(r0)": 0,
+        "defeated(r1)": 0,
+        "definitely(l0)": 0,
+        "definitely(l1)": 0,
+        "definitely(l2)": 0,
+        "definitely(l3)": 0,
+        "definitely(l4)": 0,
+        "definitely(l5)": 0,
+        "fact(l0)": 0,
+        "fact(l1)": 0,
+        "lambda(l0)": 0,
+        "lambda(l1)": 0,
+        "lambda(l2)": 1,
+        "lambda(l3)": 0,
+        "lambda(l4)": 0,
+        "lambda(l5)": 1,
+        "overruled(l2)": 1,
+        "overruled(l5)": 1
+      },
+      "hierarchical_input_graph": true,
+      "queries": {
+        "q(x)": {
+          "clingo_label": "UNKNOWN",
+          "direct_label_match": true,
+          "direct_oracle_label": "UNKNOWN",
+          "expected_label": "UNKNOWN"
+        },
+        "\u00acq(x)": {
+          "clingo_label": "UNKNOWN",
+          "direct_label_match": true,
+          "direct_oracle_label": "UNKNOWN",
+          "expected_label": "UNKNOWN"
+        }
+      },
+      "stable_model_count": 1,
+      "stable_models": [
+        {
+          "defeasibly": [
+            "a(x)",
+            "b(x)"
+          ],
+          "definitely": [
+            "a(x)",
+            "b(x)"
+          ],
+          "lambda": [
+            "a(x)",
+            "b(x)",
+            "q(x)",
+            "\u00acq(x)"
+          ]
+        }
+      ]
+    },
+    {
+      "asp_program": "fact(l0).\nfact(l1).\nfact(l2).\nfact(l3).\nsup(r0,r2).\nsup(r1,r3).\ndefinitely(l0) :- fact(l0).\ndefinitely(l1) :- fact(l1).\ndefinitely(l2) :- fact(l2).\ndefinitely(l3) :- fact(l3).\nlambda(l0) :- definitely(l0).\nlambda(l1) :- definitely(l1).\nlambda(l2) :- definitely(l2).\nlambda(l3) :- definitely(l3).\nlambda(l4) :- definitely(l4).\nlambda(l5) :- definitely(l5).\nlambda(l6) :- definitely(l6).\nlambda(l7) :- definitely(l7).\nlambda(l8) :- definitely(l8).\nlambda(l9) :- definitely(l9).\nlambda(l4) :- lambda(l0), not definitely(l9).\nlambda(l4) :- lambda(l1), not definitely(l9).\nlambda(l9) :- lambda(l2), not definitely(l4).\nlambda(l9) :- lambda(l3), not definitely(l4).\ndefeasibly(l0) :- definitely(l0).\ndefeasibly(l1) :- definitely(l1).\ndefeasibly(l2) :- definitely(l2).\ndefeasibly(l3) :- definitely(l3).\ndefeasibly(l4) :- definitely(l4).\ndefeasibly(l5) :- definitely(l5).\ndefeasibly(l6) :- definitely(l6).\ndefeasibly(l7) :- definitely(l7).\ndefeasibly(l8) :- definitely(l8).\ndefeasibly(l9) :- definitely(l9).\ndefeasibly(l4) :- defeasibly(l0), not definitely(l9), not overruled(l4).\ndefeasibly(l4) :- defeasibly(l1), not definitely(l9), not overruled(l4).\ndefeasibly(l9) :- defeasibly(l2), not definitely(l4), not overruled(l9).\ndefeasibly(l9) :- defeasibly(l3), not definitely(l4), not overruled(l9).\noverruled(l9) :- lambda(l0), not defeated(r0).\noverruled(l9) :- lambda(l1), not defeated(r1).\noverruled(l4) :- lambda(l2), not defeated(r2).\noverruled(l4) :- lambda(l3), not defeated(r3).\ndefeated(r2) :- defeasibly(l0).\ndefeated(r3) :- defeasibly(l1).\n#show definitely/1.\n#show lambda/1.\n#show defeasibly/1.\n",
+      "case": "F5_team_defeat",
+      "closures_match_if_unique": true,
+      "compiled_program_stratified": true,
+      "direct_closures": {
+        "defeasibly": [
+          "a(x)",
+          "b(x)",
+          "c(x)",
+          "d(x)",
+          "q(x)"
+        ],
+        "definitely": [
+          "a(x)",
+          "b(x)",
+          "c(x)",
+          "d(x)"
+        ],
+        "lambda": [
+          "a(x)",
+          "b(x)",
+          "c(x)",
+          "d(x)",
+          "q(x)",
+          "\u00acq(x)"
+        ]
+      },
+      "ground_atom_strata": {
+        "defeasibly(l0)": 0,
+        "defeasibly(l1)": 0,
+        "defeasibly(l2)": 0,
+        "defeasibly(l3)": 0,
+        "defeasibly(l4)": 2,
+        "defeasibly(l5)": 0,
+        "defeasibly(l6)": 0,
+        "defeasibly(l7)": 0,
+        "defeasibly(l8)": 0,
+        "defeasibly(l9)": 2,
+        "defeated(r0)": 0,
+        "defeated(r1)": 0,
+        "defeated(r2)": 0,
+        "defeated(r3)": 0,
+        "definitely(l0)": 0,
+        "definitely(l1)": 0,
+        "definitely(l2)": 0,
+        "definitely(l3)": 0,
+        "definitely(l4)": 0,
+        "definitely(l5)": 0,
+        "definitely(l6)": 0,
+        "definitely(l7)": 0,
+        "definitely(l8)": 0,
+        "definitely(l9)": 0,
+        "fact(l0)": 0,
+        "fact(l1)": 0,
+        "fact(l2)": 0,
+        "fact(l3)": 0,
+        "lambda(l0)": 0,
+        "lambda(l1)": 0,
+        "lambda(l2)": 0,
+        "lambda(l3)": 0,
+        "lambda(l4)": 1,
+        "lambda(l5)": 0,
+        "lambda(l6)": 0,
+        "lambda(l7)": 0,
+        "lambda(l8)": 0,
+        "lambda(l9)": 1,
+        "overruled(l4)": 1,
+        "overruled(l9)": 1,
+        "sup(r0,r2)": 0,
+        "sup(r1,r3)": 0
+      },
+      "hierarchical_input_graph": true,
+      "queries": {
+        "q(x)": {
+          "clingo_label": "PROVED",
+          "direct_label_match": true,
+          "direct_oracle_label": "PROVED",
+          "expected_label": "PROVED"
+        }
+      },
+      "stable_model_count": 1,
+      "stable_models": [
+        {
+          "defeasibly": [
+            "a(x)",
+            "b(x)",
+            "c(x)",
+            "d(x)",
+            "q(x)"
+          ],
+          "definitely": [
+            "a(x)",
+            "b(x)",
+            "c(x)",
+            "d(x)"
+          ],
+          "lambda": [
+            "a(x)",
+            "b(x)",
+            "c(x)",
+            "d(x)",
+            "q(x)",
+            "\u00acq(x)"
+          ]
+        }
+      ]
+    },
+    {
+      "asp_program": "fact(l2).\nfact(l3).\ndefinitely(l2) :- fact(l2).\ndefinitely(l3) :- fact(l3).\nlambda(l0) :- definitely(l0).\nlambda(l1) :- definitely(l1).\nlambda(l2) :- definitely(l2).\nlambda(l3) :- definitely(l3).\nlambda(l4) :- definitely(l4).\nlambda(l5) :- definitely(l5).\nlambda(l6) :- definitely(l6).\nlambda(l7) :- definitely(l7).\nlambda(l1) :- lambda(l2), not definitely(l5).\nlambda(l5) :- lambda(l3), not definitely(l1).\nlambda(l4) :- lambda(l1), not definitely(l0).\nlambda(l0) :- lambda(l3), not definitely(l4).\ndefeasibly(l0) :- definitely(l0).\ndefeasibly(l1) :- definitely(l1).\ndefeasibly(l2) :- definitely(l2).\ndefeasibly(l3) :- definitely(l3).\ndefeasibly(l4) :- definitely(l4).\ndefeasibly(l5) :- definitely(l5).\ndefeasibly(l6) :- definitely(l6).\ndefeasibly(l7) :- definitely(l7).\ndefeasibly(l1) :- defeasibly(l2), not definitely(l5), not overruled(l1).\ndefeasibly(l5) :- defeasibly(l3), not definitely(l1), not overruled(l5).\ndefeasibly(l4) :- defeasibly(l1), not definitely(l0), not overruled(l4).\ndefeasibly(l0) :- defeasibly(l3), not definitely(l4), not overruled(l0).\noverruled(l5) :- lambda(l2), not defeated(r0).\noverruled(l1) :- lambda(l3), not defeated(r1).\noverruled(l0) :- lambda(l1), not defeated(r2).\noverruled(l4) :- lambda(l3), not defeated(r3).\n#show definitely/1.\n#show lambda/1.\n#show defeasibly/1.\n",
+      "case": "F6_ambiguity_propagation",
+      "closures_match_if_unique": true,
+      "compiled_program_stratified": true,
+      "direct_closures": {
+        "defeasibly": [
+          "quaker(nixon)",
+          "republican(nixon)"
+        ],
+        "definitely": [
+          "quaker(nixon)",
+          "republican(nixon)"
+        ],
+        "lambda": [
+          "continues_war(nixon)",
+          "pacifist(nixon)",
+          "quaker(nixon)",
+          "republican(nixon)",
+          "\u00accontinues_war(nixon)",
+          "\u00acpacifist(nixon)"
+        ]
+      },
+      "ground_atom_strata": {
+        "defeasibly(l0)": 2,
+        "defeasibly(l1)": 2,
+        "defeasibly(l2)": 0,
+        "defeasibly(l3)": 0,
+        "defeasibly(l4)": 2,
+        "defeasibly(l5)": 2,
+        "defeasibly(l6)": 0,
+        "defeasibly(l7)": 0,
+        "defeated(r0)": 0,
+        "defeated(r1)": 0,
+        "defeated(r2)": 0,
+        "defeated(r3)": 0,
+        "definitely(l0)": 0,
+        "definitely(l1)": 0,
+        "definitely(l2)": 0,
+        "definitely(l3)": 0,
+        "definitely(l4)": 0,
+        "definitely(l5)": 0,
+        "definitely(l6)": 0,
+        "definitely(l7)": 0,
+        "fact(l2)": 0,
+        "fact(l3)": 0,
+        "lambda(l0)": 1,
+        "lambda(l1)": 1,
+        "lambda(l2)": 0,
+        "lambda(l3)": 0,
+        "lambda(l4)": 1,
+        "lambda(l5)": 1,
+        "lambda(l6)": 0,
+        "lambda(l7)": 0,
+        "overruled(l0)": 1,
+        "overruled(l1)": 1,
+        "overruled(l4)": 1,
+        "overruled(l5)": 1
+      },
+      "hierarchical_input_graph": true,
+      "queries": {
+        "continues_war(nixon)": {
+          "clingo_label": "UNKNOWN",
+          "direct_label_match": true,
+          "direct_oracle_label": "UNKNOWN",
+          "expected_label": "UNKNOWN"
+        }
+      },
+      "stable_model_count": 1,
+      "stable_models": [
+        {
+          "defeasibly": [
+            "quaker(nixon)",
+            "republican(nixon)"
+          ],
+          "definitely": [
+            "quaker(nixon)",
+            "republican(nixon)"
+          ],
+          "lambda": [
+            "continues_war(nixon)",
+            "pacifist(nixon)",
+            "quaker(nixon)",
+            "republican(nixon)",
+            "\u00accontinues_war(nixon)",
+            "\u00acpacifist(nixon)"
+          ]
+        }
+      ]
+    },
+    {
+      "asp_program": "fact(l1).\ndefinitely(l1) :- fact(l1).\nlambda(l0) :- definitely(l0).\nlambda(l1) :- definitely(l1).\nlambda(l2) :- definitely(l2).\nlambda(l3) :- definitely(l3).\nlambda(l4) :- definitely(l4).\nlambda(l5) :- definitely(l5).\nlambda(l2) :- lambda(l0), not definitely(l5).\nlambda(l2) :- lambda(l1), not definitely(l5).\ndefeasibly(l0) :- definitely(l0).\ndefeasibly(l1) :- definitely(l1).\ndefeasibly(l2) :- definitely(l2).\ndefeasibly(l3) :- definitely(l3).\ndefeasibly(l4) :- definitely(l4).\ndefeasibly(l5) :- definitely(l5).\ndefeasibly(l2) :- defeasibly(l0), not definitely(l5), not overruled(l2).\ndefeasibly(l2) :- defeasibly(l1), not definitely(l5), not overruled(l2).\noverruled(l5) :- lambda(l0), not defeated(r0).\noverruled(l5) :- lambda(l1), not defeated(r1).\n#show definitely/1.\n#show lambda/1.\n#show defeasibly/1.\n",
+      "case": "F7_existential_witness_finite_expansion",
+      "closures_match_if_unique": true,
+      "compiled_program_stratified": true,
+      "direct_closures": {
+        "defeasibly": [
+          "p(x2,a)",
+          "q(c)"
+        ],
+        "definitely": [
+          "p(x2,a)"
+        ],
+        "lambda": [
+          "p(x2,a)",
+          "q(c)"
+        ]
+      },
+      "ground_atom_strata": {
+        "defeasibly(l0)": 0,
+        "defeasibly(l1)": 0,
+        "defeasibly(l2)": 1,
+        "defeasibly(l3)": 0,
+        "defeasibly(l4)": 0,
+        "defeasibly(l5)": 0,
+        "defeated(r0)": 0,
+        "defeated(r1)": 0,
+        "definitely(l0)": 0,
+        "definitely(l1)": 0,
+        "definitely(l2)": 0,
+        "definitely(l3)": 0,
+        "definitely(l4)": 0,
+        "definitely(l5)": 0,
+        "fact(l1)": 0,
+        "lambda(l0)": 0,
+        "lambda(l1)": 0,
+        "lambda(l2)": 1,
+        "lambda(l3)": 0,
+        "lambda(l4)": 0,
+        "lambda(l5)": 0,
+        "overruled(l2)": 0,
+        "overruled(l5)": 1
+      },
+      "hierarchical_input_graph": true,
+      "queries": {
+        "q(c)": {
+          "clingo_label": "PROVED",
+          "direct_label_match": true,
+          "direct_oracle_label": "PROVED",
+          "expected_label": "PROVED"
+        }
+      },
+      "stable_model_count": 1,
+      "stable_models": [
+        {
+          "defeasibly": [
+            "p(x2,a)",
+            "q(c)"
+          ],
+          "definitely": [
+            "p(x2,a)"
+          ],
+          "lambda": [
+            "p(x2,a)",
+            "q(c)"
+          ]
+        }
+      ]
+    },
+    {
+      "asp_program": "lambda(l0) :- definitely(l0).\nlambda(l1) :- definitely(l1).\nlambda(l2) :- definitely(l2).\nlambda(l3) :- definitely(l3).\nlambda(l4) :- definitely(l4).\nlambda(l5) :- definitely(l5).\nlambda(l2) :- lambda(l0), not definitely(l5).\nlambda(l2) :- lambda(l1), not definitely(l5).\ndefeasibly(l0) :- definitely(l0).\ndefeasibly(l1) :- definitely(l1).\ndefeasibly(l2) :- definitely(l2).\ndefeasibly(l3) :- definitely(l3).\ndefeasibly(l4) :- definitely(l4).\ndefeasibly(l5) :- definitely(l5).\ndefeasibly(l2) :- defeasibly(l0), not definitely(l5), not overruled(l2).\ndefeasibly(l2) :- defeasibly(l1), not definitely(l5), not overruled(l2).\noverruled(l5) :- lambda(l0), not defeated(r0).\noverruled(l5) :- lambda(l1), not defeated(r1).\n#show definitely/1.\n#show lambda/1.\n#show defeasibly/1.\n",
+      "case": "F7_existential_no_witness",
+      "closures_match_if_unique": true,
+      "compiled_program_stratified": true,
+      "direct_closures": {
+        "defeasibly": [],
+        "definitely": [],
+        "lambda": []
+      },
+      "ground_atom_strata": {
+        "defeasibly(l0)": 0,
+        "defeasibly(l1)": 0,
+        "defeasibly(l2)": 1,
+        "defeasibly(l3)": 0,
+        "defeasibly(l4)": 0,
+        "defeasibly(l5)": 0,
+        "defeated(r0)": 0,
+        "defeated(r1)": 0,
+        "definitely(l0)": 0,
+        "definitely(l1)": 0,
+        "definitely(l2)": 0,
+        "definitely(l3)": 0,
+        "definitely(l4)": 0,
+        "definitely(l5)": 0,
+        "lambda(l0)": 0,
+        "lambda(l1)": 0,
+        "lambda(l2)": 1,
+        "lambda(l3)": 0,
+        "lambda(l4)": 0,
+        "lambda(l5)": 0,
+        "overruled(l2)": 0,
+        "overruled(l5)": 1
+      },
+      "hierarchical_input_graph": true,
+      "queries": {
+        "q(c)": {
+          "clingo_label": "UNKNOWN",
+          "direct_label_match": true,
+          "direct_oracle_label": "UNKNOWN",
+          "expected_label": "UNKNOWN"
+        }
+      },
+      "stable_model_count": 1,
+      "stable_models": [
+        {
+          "defeasibly": [],
+          "definitely": [],
+          "lambda": []
+        }
+      ]
+    },
+    {
+      "asp_program": "fact(l0).\nfact(l1).\ndefinitely(l0) :- fact(l0).\ndefinitely(l1) :- fact(l1).\nlambda(l0) :- definitely(l0).\nlambda(l1) :- definitely(l1).\nlambda(l2) :- definitely(l2).\nlambda(l3) :- definitely(l3).\nlambda(l4) :- definitely(l4).\nlambda(l5) :- definitely(l5).\nlambda(l2) :- lambda(l0), not definitely(l5).\ndefeasibly(l0) :- definitely(l0).\ndefeasibly(l1) :- definitely(l1).\ndefeasibly(l2) :- definitely(l2).\ndefeasibly(l3) :- definitely(l3).\ndefeasibly(l4) :- definitely(l4).\ndefeasibly(l5) :- definitely(l5).\ndefeasibly(l2) :- defeasibly(l0), not definitely(l5), not overruled(l2).\noverruled(l5) :- lambda(l0), not defeated(r0).\noverruled(l2) :- lambda(l1), not defeated(r1).\n#show definitely/1.\n#show lambda/1.\n#show defeasibly/1.\n",
+      "case": "F8_defeater_blocks_only",
+      "closures_match_if_unique": true,
+      "compiled_program_stratified": true,
+      "direct_closures": {
+        "defeasibly": [
+          "a(x)",
+          "b(x)"
+        ],
+        "definitely": [
+          "a(x)",
+          "b(x)"
+        ],
+        "lambda": [
+          "a(x)",
+          "b(x)",
+          "q(x)"
+        ]
+      },
+      "ground_atom_strata": {
+        "defeasibly(l0)": 0,
+        "defeasibly(l1)": 0,
+        "defeasibly(l2)": 2,
+        "defeasibly(l3)": 0,
+        "defeasibly(l4)": 0,
+        "defeasibly(l5)": 0,
+        "defeated(r0)": 0,
+        "defeated(r1)": 0,
+        "definitely(l0)": 0,
+        "definitely(l1)": 0,
+        "definitely(l2)": 0,
+        "definitely(l3)": 0,
+        "definitely(l4)": 0,
+        "definitely(l5)": 0,
+        "fact(l0)": 0,
+        "fact(l1)": 0,
+        "lambda(l0)": 0,
+        "lambda(l1)": 0,
+        "lambda(l2)": 1,
+        "lambda(l3)": 0,
+        "lambda(l4)": 0,
+        "lambda(l5)": 0,
+        "overruled(l2)": 1,
+        "overruled(l5)": 1
+      },
+      "hierarchical_input_graph": true,
+      "queries": {
+        "q(x)": {
+          "clingo_label": "UNKNOWN",
+          "direct_label_match": true,
+          "direct_oracle_label": "UNKNOWN",
+          "expected_label": "UNKNOWN"
+        },
+        "\u00acq(x)": {
+          "clingo_label": "UNKNOWN",
+          "direct_label_match": true,
+          "direct_oracle_label": "UNKNOWN",
+          "expected_label": "UNKNOWN"
+        }
+      },
+      "stable_model_count": 1,
+      "stable_models": [
+        {
+          "defeasibly": [
+            "a(x)",
+            "b(x)"
+          ],
+          "definitely": [
+            "a(x)",
+            "b(x)"
+          ],
+          "lambda": [
+            "a(x)",
+            "b(x)",
+            "q(x)"
+          ]
+        }
+      ]
+    }
+  ],
+  "clingo": "5.8.0",
+  "scope": "authored finite-ground hierarchical theories only; no BoardgameQA data",
+  "semantics": "Maher 2021/2023 c1-c8 metaprogram, executed with clingo stable-model semantics",
+  "stable_to_wfs_note": "A signed predicate-dependency checker verifies that each generated ground c1-c8 program has no negative cycle and assigns an explicit stratum to every predicate. For stratified normal logic programs, stable and well-founded semantics coincide; each observed stable model therefore supplies the generated program's exact well-founded result for this suite.",
+  "status": "PASS_HIERARCHICAL_C1_C8_CROSSCHECK"
+}

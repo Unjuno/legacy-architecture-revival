@@ -1,0 +1,14 @@
+{
+  "correct_marginal_using_P_C_given_AB": {
+    "0": 0.5,
+    "1": 0.5
+  },
+  "correct_total_mass": 1.0,
+  "literal_printed_factorization_using_P_C_given_A_times_P_C_given_B": {
+    "0": 0.25,
+    "1": 0.25
+  },
+  "network": "A,B independent fair roots; C = A XOR B",
+  "printed_total_mass": 0.5,
+  "scope": "paper-equation counterexample only; implementation behavior unknown"
+}

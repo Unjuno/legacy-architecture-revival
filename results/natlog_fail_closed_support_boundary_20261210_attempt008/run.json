@@ -1,0 +1,1195 @@
+{
+  "case_count": 8,
+  "cases": [
+    {
+      "case_id": "U1",
+      "expected": {
+        "answer": "YES",
+        "polarity": "up",
+        "relation": "@"
+      },
+      "expected_status": "PASS",
+      "hypothesis": "Some animal barks.",
+      "hypothesis_tree": [
+        {
+          "adapter_dep": "det",
+          "head": 1,
+          "i": 0,
+          "lemma": "some",
+          "pos": "DET",
+          "raw_dep": "det",
+          "tag": "DT",
+          "text": "Some"
+        },
+        {
+          "adapter_dep": "nsubj",
+          "head": 2,
+          "i": 1,
+          "lemma": "animal",
+          "pos": "NOUN",
+          "raw_dep": "nsubj",
+          "tag": "NN",
+          "text": "animal"
+        },
+        {
+          "adapter_dep": "ROOT",
+          "head": null,
+          "i": 2,
+          "lemma": "bark",
+          "pos": "VERB",
+          "raw_dep": "ROOT",
+          "tag": "VBZ",
+          "text": "barks"
+        },
+        {
+          "adapter_dep": "punct",
+          "head": 2,
+          "i": 3,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "raw_dep": "punct",
+          "tag": ".",
+          "text": "."
+        }
+      ],
+      "matches": {
+        "answer": true,
+        "polarity": true,
+        "relation": true
+      },
+      "observed": {
+        "alignment": [
+          {
+            "hypothesis_i": 0,
+            "hypothesis_lemma": "some",
+            "op": "KEEP",
+            "premise_i": 0,
+            "premise_lemma": "some"
+          },
+          {
+            "hypothesis_i": 1,
+            "hypothesis_lemma": "animal",
+            "op": "SUB",
+            "premise_i": 1,
+            "premise_lemma": "dog"
+          },
+          {
+            "hypothesis_i": 2,
+            "hypothesis_lemma": "bark",
+            "op": "KEEP",
+            "premise_i": 2,
+            "premise_lemma": "bark"
+          },
+          {
+            "hypothesis_i": 3,
+            "hypothesis_lemma": ".",
+            "op": "KEEP",
+            "premise_i": 3,
+            "premise_lemma": "."
+          }
+        ],
+        "alignment_distance": 1,
+        "answer": "YES",
+        "composed_relation": "@",
+        "edit_relation": "@",
+        "lexical_relation": "premise_concept_subset_hypothesis_concept",
+        "polarity": "up",
+        "polarity_operators": [
+          "quantifier:some:subject"
+        ]
+      },
+      "premise": "Some dog barks.",
+      "premise_tree": [
+        {
+          "adapter_dep": "det",
+          "head": 1,
+          "i": 0,
+          "lemma": "some",
+          "pos": "DET",
+          "raw_dep": "det",
+          "tag": "DT",
+          "text": "Some"
+        },
+        {
+          "adapter_dep": "nsubj",
+          "head": 2,
+          "i": 1,
+          "lemma": "dog",
+          "pos": "NOUN",
+          "raw_dep": "nsubj",
+          "tag": "NN",
+          "text": "dog"
+        },
+        {
+          "adapter_dep": "ROOT",
+          "head": null,
+          "i": 2,
+          "lemma": "bark",
+          "pos": "VERB",
+          "raw_dep": "ROOT",
+          "tag": "VBZ",
+          "text": "barks"
+        },
+        {
+          "adapter_dep": "punct",
+          "head": 2,
+          "i": 3,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "raw_dep": "punct",
+          "tag": ".",
+          "text": "."
+        }
+      ],
+      "stages": {
+        "answer_decoding_seconds": 5.509973561856896e-07,
+        "five_relation_composition_seconds": 3.4049990063067526e-06,
+        "full_case_seconds": 0.009161218000372173,
+        "premise_scope_seconds": 0.00011228699804632924,
+        "synthetic_lexical_relation_and_polarity_map_seconds": 1.2058000720571727e-05,
+        "token_alignment_seconds": 5.885800055693835e-05,
+        "tokenize_parse_and_label_normalization_seconds": 0.008955740999226691
+      },
+      "status": "PASS",
+      "synthetic_extensions": {
+        "hypothesis": [
+          "d1",
+          "d2"
+        ],
+        "premise": [
+          "d1"
+        ]
+      }
+    },
+    {
+      "case_id": "D1",
+      "expected": {
+        "answer": "NO",
+        "polarity": "down",
+        "relation": "A"
+      },
+      "expected_status": "PASS",
+      "hypothesis": "Every animal barks.",
+      "hypothesis_tree": [
+        {
+          "adapter_dep": "det",
+          "head": 1,
+          "i": 0,
+          "lemma": "every",
+          "pos": "DET",
+          "raw_dep": "det",
+          "tag": "DT",
+          "text": "Every"
+        },
+        {
+          "adapter_dep": "nsubj",
+          "head": 2,
+          "i": 1,
+          "lemma": "animal",
+          "pos": "NOUN",
+          "raw_dep": "nsubj",
+          "tag": "NN",
+          "text": "animal"
+        },
+        {
+          "adapter_dep": "ROOT",
+          "head": null,
+          "i": 2,
+          "lemma": "bark",
+          "pos": "VERB",
+          "raw_dep": "ROOT",
+          "tag": "VBZ",
+          "text": "barks"
+        },
+        {
+          "adapter_dep": "punct",
+          "head": 2,
+          "i": 3,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "raw_dep": "punct",
+          "tag": ".",
+          "text": "."
+        }
+      ],
+      "matches": {
+        "answer": true,
+        "polarity": true,
+        "relation": true
+      },
+      "observed": {
+        "alignment": [
+          {
+            "hypothesis_i": 0,
+            "hypothesis_lemma": "every",
+            "op": "KEEP",
+            "premise_i": 0,
+            "premise_lemma": "every"
+          },
+          {
+            "hypothesis_i": 1,
+            "hypothesis_lemma": "animal",
+            "op": "SUB",
+            "premise_i": 1,
+            "premise_lemma": "dog"
+          },
+          {
+            "hypothesis_i": 2,
+            "hypothesis_lemma": "bark",
+            "op": "KEEP",
+            "premise_i": 2,
+            "premise_lemma": "bark"
+          },
+          {
+            "hypothesis_i": 3,
+            "hypothesis_lemma": ".",
+            "op": "KEEP",
+            "premise_i": 3,
+            "premise_lemma": "."
+          }
+        ],
+        "alignment_distance": 1,
+        "answer": "NO",
+        "composed_relation": "A",
+        "edit_relation": "A",
+        "lexical_relation": "premise_concept_subset_hypothesis_concept",
+        "polarity": "down",
+        "polarity_operators": [
+          "quantifier:every:subject"
+        ]
+      },
+      "premise": "Every dog barks.",
+      "premise_tree": [
+        {
+          "adapter_dep": "det",
+          "head": 1,
+          "i": 0,
+          "lemma": "every",
+          "pos": "DET",
+          "raw_dep": "det",
+          "tag": "DT",
+          "text": "Every"
+        },
+        {
+          "adapter_dep": "nsubj",
+          "head": 2,
+          "i": 1,
+          "lemma": "dog",
+          "pos": "NOUN",
+          "raw_dep": "nsubj",
+          "tag": "NN",
+          "text": "dog"
+        },
+        {
+          "adapter_dep": "ROOT",
+          "head": null,
+          "i": 2,
+          "lemma": "bark",
+          "pos": "VERB",
+          "raw_dep": "ROOT",
+          "tag": "VBZ",
+          "text": "barks"
+        },
+        {
+          "adapter_dep": "punct",
+          "head": 2,
+          "i": 3,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "raw_dep": "punct",
+          "tag": ".",
+          "text": "."
+        }
+      ],
+      "stages": {
+        "answer_decoding_seconds": 4.4999978854320943e-07,
+        "five_relation_composition_seconds": 2.2429994714912027e-06,
+        "full_case_seconds": 0.00519017199985683,
+        "premise_scope_seconds": 3.158699837513268e-05,
+        "synthetic_lexical_relation_and_polarity_map_seconds": 7.74200088926591e-06,
+        "token_alignment_seconds": 3.5764001950155944e-05,
+        "tokenize_parse_and_label_normalization_seconds": 0.005100979000417283
+      },
+      "status": "PASS",
+      "synthetic_extensions": {
+        "hypothesis": [
+          "d1",
+          "d2"
+        ],
+        "premise": [
+          "d1"
+        ]
+      }
+    },
+    {
+      "alignment": [
+        {
+          "hypothesis_i": 0,
+          "hypothesis_lemma": "some",
+          "op": "KEEP",
+          "premise_i": 0,
+          "premise_lemma": "some"
+        },
+        {
+          "hypothesis_i": 1,
+          "hypothesis_lemma": "dog",
+          "op": "KEEP",
+          "premise_i": 1,
+          "premise_lemma": "dog"
+        },
+        {
+          "hypothesis_i": 2,
+          "hypothesis_lemma": "loudly",
+          "op": "INSERT",
+          "premise_i": null,
+          "premise_lemma": null
+        },
+        {
+          "hypothesis_i": 3,
+          "hypothesis_lemma": "bark",
+          "op": "KEEP",
+          "premise_i": 2,
+          "premise_lemma": "bark"
+        },
+        {
+          "hypothesis_i": 4,
+          "hypothesis_lemma": ".",
+          "op": "KEEP",
+          "premise_i": 3,
+          "premise_lemma": "."
+        }
+      ],
+      "alignment_distance": 1,
+      "case_id": "I1",
+      "expected": {},
+      "expected_status": "UNSUPPORTED_ALIGNMENT_SHAPE",
+      "hypothesis_tree": [
+        {
+          "adapter_dep": "det",
+          "head": 1,
+          "i": 0,
+          "lemma": "some",
+          "pos": "DET",
+          "raw_dep": "det",
+          "tag": "DT",
+          "text": "Some"
+        },
+        {
+          "adapter_dep": "nsubj",
+          "head": 3,
+          "i": 1,
+          "lemma": "dog",
+          "pos": "NOUN",
+          "raw_dep": "nsubj",
+          "tag": "NN",
+          "text": "dog"
+        },
+        {
+          "adapter_dep": "advmod",
+          "head": 3,
+          "i": 2,
+          "lemma": "loudly",
+          "pos": "ADV",
+          "raw_dep": "advmod",
+          "tag": "RB",
+          "text": "loudly"
+        },
+        {
+          "adapter_dep": "ROOT",
+          "head": null,
+          "i": 3,
+          "lemma": "bark",
+          "pos": "VERB",
+          "raw_dep": "ROOT",
+          "tag": "VBZ",
+          "text": "barks"
+        },
+        {
+          "adapter_dep": "punct",
+          "head": 3,
+          "i": 4,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "raw_dep": "punct",
+          "tag": ".",
+          "text": "."
+        }
+      ],
+      "polarity": "up",
+      "premise_tree": [
+        {
+          "adapter_dep": "det",
+          "head": 1,
+          "i": 0,
+          "lemma": "some",
+          "pos": "DET",
+          "raw_dep": "det",
+          "tag": "DT",
+          "text": "Some"
+        },
+        {
+          "adapter_dep": "nsubj",
+          "head": 2,
+          "i": 1,
+          "lemma": "dog",
+          "pos": "NOUN",
+          "raw_dep": "nsubj",
+          "tag": "NN",
+          "text": "dog"
+        },
+        {
+          "adapter_dep": "ROOT",
+          "head": null,
+          "i": 2,
+          "lemma": "bark",
+          "pos": "VERB",
+          "raw_dep": "ROOT",
+          "tag": "VBZ",
+          "text": "barks"
+        },
+        {
+          "adapter_dep": "punct",
+          "head": 2,
+          "i": 3,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "raw_dep": "punct",
+          "tag": ".",
+          "text": "."
+        }
+      ],
+      "stages": {
+        "premise_scope_seconds": 2.603900065878406e-05,
+        "token_alignment_seconds": 4.05509999836795e-05,
+        "tokenize_parse_and_label_normalization_seconds": 0.0052223999991838355
+      },
+      "status": "UNSUPPORTED_ALIGNMENT_SHAPE"
+    },
+    {
+      "alignment": [
+        {
+          "hypothesis_i": 0,
+          "hypothesis_lemma": "some",
+          "op": "KEEP",
+          "premise_i": 0,
+          "premise_lemma": "some"
+        },
+        {
+          "hypothesis_i": 1,
+          "hypothesis_lemma": "dog",
+          "op": "KEEP",
+          "premise_i": 1,
+          "premise_lemma": "dog"
+        },
+        {
+          "hypothesis_i": null,
+          "hypothesis_lemma": null,
+          "op": "DELETE",
+          "premise_i": 2,
+          "premise_lemma": "loudly"
+        },
+        {
+          "hypothesis_i": 2,
+          "hypothesis_lemma": "bark",
+          "op": "KEEP",
+          "premise_i": 3,
+          "premise_lemma": "bark"
+        },
+        {
+          "hypothesis_i": 3,
+          "hypothesis_lemma": ".",
+          "op": "KEEP",
+          "premise_i": 4,
+          "premise_lemma": "."
+        }
+      ],
+      "alignment_distance": 1,
+      "case_id": "X1",
+      "expected": {},
+      "expected_status": "UNSUPPORTED_ALIGNMENT_SHAPE",
+      "hypothesis_tree": [
+        {
+          "adapter_dep": "det",
+          "head": 1,
+          "i": 0,
+          "lemma": "some",
+          "pos": "DET",
+          "raw_dep": "det",
+          "tag": "DT",
+          "text": "Some"
+        },
+        {
+          "adapter_dep": "nsubj",
+          "head": 2,
+          "i": 1,
+          "lemma": "dog",
+          "pos": "NOUN",
+          "raw_dep": "nsubj",
+          "tag": "NN",
+          "text": "dog"
+        },
+        {
+          "adapter_dep": "ROOT",
+          "head": null,
+          "i": 2,
+          "lemma": "bark",
+          "pos": "VERB",
+          "raw_dep": "ROOT",
+          "tag": "VBZ",
+          "text": "barks"
+        },
+        {
+          "adapter_dep": "punct",
+          "head": 2,
+          "i": 3,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "raw_dep": "punct",
+          "tag": ".",
+          "text": "."
+        }
+      ],
+      "polarity": "up",
+      "premise_tree": [
+        {
+          "adapter_dep": "det",
+          "head": 1,
+          "i": 0,
+          "lemma": "some",
+          "pos": "DET",
+          "raw_dep": "det",
+          "tag": "DT",
+          "text": "Some"
+        },
+        {
+          "adapter_dep": "nsubj",
+          "head": 3,
+          "i": 1,
+          "lemma": "dog",
+          "pos": "NOUN",
+          "raw_dep": "nsubj",
+          "tag": "NN",
+          "text": "dog"
+        },
+        {
+          "adapter_dep": "advmod",
+          "head": 3,
+          "i": 2,
+          "lemma": "loudly",
+          "pos": "ADV",
+          "raw_dep": "advmod",
+          "tag": "RB",
+          "text": "loudly"
+        },
+        {
+          "adapter_dep": "ROOT",
+          "head": null,
+          "i": 3,
+          "lemma": "bark",
+          "pos": "VERB",
+          "raw_dep": "ROOT",
+          "tag": "VBZ",
+          "text": "barks"
+        },
+        {
+          "adapter_dep": "punct",
+          "head": 3,
+          "i": 4,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "raw_dep": "punct",
+          "tag": ".",
+          "text": "."
+        }
+      ],
+      "stages": {
+        "premise_scope_seconds": 2.6338999305153266e-05,
+        "token_alignment_seconds": 3.7305999285308644e-05,
+        "tokenize_parse_and_label_normalization_seconds": 0.005042050997872138
+      },
+      "status": "UNSUPPORTED_ALIGNMENT_SHAPE"
+    },
+    {
+      "alignment": [
+        {
+          "hypothesis_i": 0,
+          "hypothesis_lemma": "some",
+          "op": "KEEP",
+          "premise_i": 0,
+          "premise_lemma": "some"
+        },
+        {
+          "hypothesis_i": 1,
+          "hypothesis_lemma": "animal",
+          "op": "SUB",
+          "premise_i": 1,
+          "premise_lemma": "dog"
+        },
+        {
+          "hypothesis_i": 2,
+          "hypothesis_lemma": "chase",
+          "op": "KEEP",
+          "premise_i": 2,
+          "premise_lemma": "chase"
+        },
+        {
+          "hypothesis_i": 3,
+          "hypothesis_lemma": "vehicle",
+          "op": "SUB",
+          "premise_i": 3,
+          "premise_lemma": "cat"
+        },
+        {
+          "hypothesis_i": 4,
+          "hypothesis_lemma": ".",
+          "op": "KEEP",
+          "premise_i": 4,
+          "premise_lemma": "."
+        }
+      ],
+      "alignment_distance": 2,
+      "case_id": "M1",
+      "expected": {},
+      "expected_status": "UNSUPPORTED_POLARITY",
+      "hypothesis_tree": [
+        {
+          "adapter_dep": "det",
+          "head": 3,
+          "i": 0,
+          "lemma": "some",
+          "pos": "DET",
+          "raw_dep": "det",
+          "tag": "DT",
+          "text": "Some"
+        },
+        {
+          "adapter_dep": "compound",
+          "head": 2,
+          "i": 1,
+          "lemma": "animal",
+          "pos": "NOUN",
+          "raw_dep": "compound",
+          "tag": "NN",
+          "text": "animal"
+        },
+        {
+          "adapter_dep": "compound",
+          "head": 3,
+          "i": 2,
+          "lemma": "chase",
+          "pos": "NOUN",
+          "raw_dep": "compound",
+          "tag": "NNS",
+          "text": "chases"
+        },
+        {
+          "adapter_dep": "ROOT",
+          "head": null,
+          "i": 3,
+          "lemma": "vehicle",
+          "pos": "NOUN",
+          "raw_dep": "ROOT",
+          "tag": "NN",
+          "text": "vehicle"
+        },
+        {
+          "adapter_dep": "punct",
+          "head": 3,
+          "i": 4,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "raw_dep": "punct",
+          "tag": ".",
+          "text": "."
+        }
+      ],
+      "polarity": "unsupported",
+      "premise_tree": [
+        {
+          "adapter_dep": "det",
+          "head": 3,
+          "i": 0,
+          "lemma": "some",
+          "pos": "DET",
+          "raw_dep": "det",
+          "tag": "DT",
+          "text": "Some"
+        },
+        {
+          "adapter_dep": "compound",
+          "head": 2,
+          "i": 1,
+          "lemma": "dog",
+          "pos": "NOUN",
+          "raw_dep": "compound",
+          "tag": "NN",
+          "text": "dog"
+        },
+        {
+          "adapter_dep": "compound",
+          "head": 3,
+          "i": 2,
+          "lemma": "chase",
+          "pos": "NOUN",
+          "raw_dep": "compound",
+          "tag": "NNS",
+          "text": "chases"
+        },
+        {
+          "adapter_dep": "ROOT",
+          "head": null,
+          "i": 3,
+          "lemma": "cat",
+          "pos": "NOUN",
+          "raw_dep": "ROOT",
+          "tag": "NN",
+          "text": "cat"
+        },
+        {
+          "adapter_dep": "punct",
+          "head": 3,
+          "i": 4,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "raw_dep": "punct",
+          "tag": ".",
+          "text": "."
+        }
+      ],
+      "stages": {
+        "premise_scope_seconds": 2.0589999621734023e-05,
+        "token_alignment_seconds": 4.344500121078454e-05,
+        "tokenize_parse_and_label_normalization_seconds": 0.006390791000740137
+      },
+      "status": "UNSUPPORTED_POLARITY"
+    },
+    {
+      "alignment": [
+        {
+          "hypothesis_i": 0,
+          "hypothesis_lemma": "tallest",
+          "op": "SUB",
+          "premise_i": 0,
+          "premise_lemma": "tall"
+        },
+        {
+          "hypothesis_i": 1,
+          "hypothesis_lemma": "animal",
+          "op": "SUB",
+          "premise_i": 1,
+          "premise_lemma": "dog"
+        },
+        {
+          "hypothesis_i": 2,
+          "hypothesis_lemma": "bark",
+          "op": "KEEP",
+          "premise_i": 2,
+          "premise_lemma": "bark"
+        },
+        {
+          "hypothesis_i": 3,
+          "hypothesis_lemma": ".",
+          "op": "KEEP",
+          "premise_i": 3,
+          "premise_lemma": "."
+        }
+      ],
+      "alignment_distance": 2,
+      "case_id": "N1",
+      "expected": {},
+      "expected_status": "UNSUPPORTED_POLARITY",
+      "hypothesis_tree": [
+        {
+          "adapter_dep": "amod",
+          "head": 1,
+          "i": 0,
+          "lemma": "tallest",
+          "pos": "ADJ",
+          "raw_dep": "amod",
+          "tag": "JJ",
+          "text": "Tallest"
+        },
+        {
+          "adapter_dep": "compound",
+          "head": 2,
+          "i": 1,
+          "lemma": "animal",
+          "pos": "NOUN",
+          "raw_dep": "compound",
+          "tag": "NNS",
+          "text": "animals"
+        },
+        {
+          "adapter_dep": "ROOT",
+          "head": null,
+          "i": 2,
+          "lemma": "bark",
+          "pos": "NOUN",
+          "raw_dep": "ROOT",
+          "tag": "NN",
+          "text": "bark"
+        },
+        {
+          "adapter_dep": "punct",
+          "head": 2,
+          "i": 3,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "raw_dep": "punct",
+          "tag": ".",
+          "text": "."
+        }
+      ],
+      "polarity": "nonmonotone",
+      "premise_tree": [
+        {
+          "adapter_dep": "amod",
+          "head": 2,
+          "i": 0,
+          "lemma": "tall",
+          "pos": "ADJ",
+          "raw_dep": "amod",
+          "tag": "JJS",
+          "text": "Tallest"
+        },
+        {
+          "adapter_dep": "compound",
+          "head": 2,
+          "i": 1,
+          "lemma": "dog",
+          "pos": "NOUN",
+          "raw_dep": "compound",
+          "tag": "NNS",
+          "text": "dogs"
+        },
+        {
+          "adapter_dep": "ROOT",
+          "head": null,
+          "i": 2,
+          "lemma": "bark",
+          "pos": "NOUN",
+          "raw_dep": "ROOT",
+          "tag": "NN",
+          "text": "bark"
+        },
+        {
+          "adapter_dep": "punct",
+          "head": 2,
+          "i": 3,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "raw_dep": "punct",
+          "tag": ".",
+          "text": "."
+        }
+      ],
+      "stages": {
+        "premise_scope_seconds": 2.751099964370951e-05,
+        "token_alignment_seconds": 3.771599949686788e-05,
+        "tokenize_parse_and_label_normalization_seconds": 0.011579656002140837
+      },
+      "status": "UNSUPPORTED_POLARITY"
+    },
+    {
+      "alignment": [
+        {
+          "hypothesis_i": 0,
+          "hypothesis_lemma": "the",
+          "op": "KEEP",
+          "premise_i": 0,
+          "premise_lemma": "the"
+        },
+        {
+          "hypothesis_i": 1,
+          "hypothesis_lemma": "tall",
+          "op": "KEEP",
+          "premise_i": 1,
+          "premise_lemma": "tall"
+        },
+        {
+          "hypothesis_i": 2,
+          "hypothesis_lemma": "animal",
+          "op": "SUB",
+          "premise_i": 2,
+          "premise_lemma": "dog"
+        },
+        {
+          "hypothesis_i": 3,
+          "hypothesis_lemma": "bark",
+          "op": "KEEP",
+          "premise_i": 3,
+          "premise_lemma": "bark"
+        },
+        {
+          "hypothesis_i": 4,
+          "hypothesis_lemma": ".",
+          "op": "KEEP",
+          "premise_i": 4,
+          "premise_lemma": "."
+        }
+      ],
+      "alignment_distance": 1,
+      "case_id": "D2",
+      "expected": {},
+      "expected_status": "UNSUPPORTED_POLARITY",
+      "hypothesis_tree": [
+        {
+          "adapter_dep": "det",
+          "head": 3,
+          "i": 0,
+          "lemma": "the",
+          "pos": "DET",
+          "raw_dep": "det",
+          "tag": "DT",
+          "text": "The"
+        },
+        {
+          "adapter_dep": "amod",
+          "head": 3,
+          "i": 1,
+          "lemma": "tall",
+          "pos": "ADJ",
+          "raw_dep": "amod",
+          "tag": "JJS",
+          "text": "tallest"
+        },
+        {
+          "adapter_dep": "compound",
+          "head": 3,
+          "i": 2,
+          "lemma": "animal",
+          "pos": "NOUN",
+          "raw_dep": "compound",
+          "tag": "NN",
+          "text": "animal"
+        },
+        {
+          "adapter_dep": "ROOT",
+          "head": null,
+          "i": 3,
+          "lemma": "bark",
+          "pos": "NOUN",
+          "raw_dep": "ROOT",
+          "tag": "NNS",
+          "text": "barks"
+        },
+        {
+          "adapter_dep": "punct",
+          "head": 3,
+          "i": 4,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "raw_dep": "punct",
+          "tag": ".",
+          "text": "."
+        }
+      ],
+      "polarity": "unsupported",
+      "premise_tree": [
+        {
+          "adapter_dep": "det",
+          "head": 3,
+          "i": 0,
+          "lemma": "the",
+          "pos": "DET",
+          "raw_dep": "det",
+          "tag": "DT",
+          "text": "The"
+        },
+        {
+          "adapter_dep": "amod",
+          "head": 3,
+          "i": 1,
+          "lemma": "tall",
+          "pos": "ADJ",
+          "raw_dep": "amod",
+          "tag": "JJS",
+          "text": "tallest"
+        },
+        {
+          "adapter_dep": "compound",
+          "head": 3,
+          "i": 2,
+          "lemma": "dog",
+          "pos": "NOUN",
+          "raw_dep": "compound",
+          "tag": "NN",
+          "text": "dog"
+        },
+        {
+          "adapter_dep": "ROOT",
+          "head": null,
+          "i": 3,
+          "lemma": "bark",
+          "pos": "NOUN",
+          "raw_dep": "ROOT",
+          "tag": "NNS",
+          "text": "barks"
+        },
+        {
+          "adapter_dep": "punct",
+          "head": 3,
+          "i": 4,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "raw_dep": "punct",
+          "tag": ".",
+          "text": "."
+        }
+      ],
+      "stages": {
+        "premise_scope_seconds": 2.379500074312091e-05,
+        "token_alignment_seconds": 4.242299837642349e-05,
+        "tokenize_parse_and_label_normalization_seconds": 0.006688843997835647
+      },
+      "status": "UNSUPPORTED_POLARITY"
+    },
+    {
+      "alignment": [
+        {
+          "hypothesis_i": 0,
+          "hypothesis_lemma": "some",
+          "op": "KEEP",
+          "premise_i": 0,
+          "premise_lemma": "some"
+        },
+        {
+          "hypothesis_i": 1,
+          "hypothesis_lemma": "vehicle",
+          "op": "SUB",
+          "premise_i": 1,
+          "premise_lemma": "dog"
+        },
+        {
+          "hypothesis_i": 2,
+          "hypothesis_lemma": "bark",
+          "op": "KEEP",
+          "premise_i": 2,
+          "premise_lemma": "bark"
+        },
+        {
+          "hypothesis_i": 3,
+          "hypothesis_lemma": ".",
+          "op": "KEEP",
+          "premise_i": 3,
+          "premise_lemma": "."
+        }
+      ],
+      "alignment_distance": 1,
+      "case_id": "L1",
+      "edit_relation": "STATIC_FALLBACK_REQUIRED",
+      "expected": {},
+      "expected_status": "UNSUPPORTED_LEXICAL_RELATION",
+      "hypothesis_tree": [
+        {
+          "adapter_dep": "det",
+          "head": 1,
+          "i": 0,
+          "lemma": "some",
+          "pos": "DET",
+          "raw_dep": "det",
+          "tag": "DT",
+          "text": "Some"
+        },
+        {
+          "adapter_dep": "nsubj",
+          "head": 2,
+          "i": 1,
+          "lemma": "vehicle",
+          "pos": "NOUN",
+          "raw_dep": "nsubj",
+          "tag": "NN",
+          "text": "vehicle"
+        },
+        {
+          "adapter_dep": "ROOT",
+          "head": null,
+          "i": 2,
+          "lemma": "bark",
+          "pos": "VERB",
+          "raw_dep": "ROOT",
+          "tag": "VBZ",
+          "text": "barks"
+        },
+        {
+          "adapter_dep": "punct",
+          "head": 2,
+          "i": 3,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "raw_dep": "punct",
+          "tag": ".",
+          "text": "."
+        }
+      ],
+      "lexical_relation": "no_hypernym_relation",
+      "polarity": "up",
+      "premise_tree": [
+        {
+          "adapter_dep": "det",
+          "head": 1,
+          "i": 0,
+          "lemma": "some",
+          "pos": "DET",
+          "raw_dep": "det",
+          "tag": "DT",
+          "text": "Some"
+        },
+        {
+          "adapter_dep": "nsubj",
+          "head": 2,
+          "i": 1,
+          "lemma": "dog",
+          "pos": "NOUN",
+          "raw_dep": "nsubj",
+          "tag": "NN",
+          "text": "dog"
+        },
+        {
+          "adapter_dep": "ROOT",
+          "head": null,
+          "i": 2,
+          "lemma": "bark",
+          "pos": "VERB",
+          "raw_dep": "ROOT",
+          "tag": "VBZ",
+          "text": "barks"
+        },
+        {
+          "adapter_dep": "punct",
+          "head": 2,
+          "i": 3,
+          "lemma": ".",
+          "pos": "PUNCT",
+          "raw_dep": "punct",
+          "tag": ".",
+          "text": "."
+        }
+      ],
+      "stages": {
+        "premise_scope_seconds": 2.7211000997340307e-05,
+        "synthetic_lexical_relation_and_polarity_map_seconds": 7.791997632011771e-06,
+        "token_alignment_seconds": 3.217799894628115e-05,
+        "tokenize_parse_and_label_normalization_seconds": 0.005249932000879198
+      },
+      "status": "UNSUPPORTED_LEXICAL_RELATION"
+    }
+  ],
+  "cpu_count": 5,
+  "limitations": [
+    "authored mechanics only",
+    "artificial lexical extensions",
+    "no dataset or learned model",
+    "no accuracy, coverage, H1/H2/H3, or efficiency claim"
+  ],
+  "model": "en_core_web_sm",
+  "model_load_seconds": 0.4749715229991125,
+  "model_version": "3.8.0",
+  "plan": "research/NATLOG_FAIL_CLOSED_SUPPORT_BOUNDARY_PLAN_20261210.md",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "process_peak_rss_kib": 137936,
+  "process_wall_seconds": 0.5316890129979583,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "spacy_version": "3.8.0",
+  "status": "RUN_COMPLETE_PENDING_INDEPENDENT_REPLAY"
+}

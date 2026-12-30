@@ -1,0 +1,13 @@
+{
+  "date_utc": "2026-12-05",
+  "python_generator": "3.12.14",
+  "host_arch": "x86_64",
+  "cpu_model_reported": "AMD EPYC 9V74 80-Core Processor (5 visible cores under virtualization)",
+  "visible_cpu_cores": 5,
+  "ram_total_gib_approx": 17,
+  "ram_available_gib_approx": 16,
+  "model_or_predictions_run": false,
+  "confirmation_generated": false,
+  "external_api_or_compute": false,
+  "clock_governor": "NOT_AVAILABLE"
+}

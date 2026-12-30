@@ -1,0 +1,3 @@
+# Addendum: stale candidate binding
+
+The full registry-gate output reveals an additional restart requirement beyond the blank human review cells: candidate v8 r7 has `registry status is not FROZEN_BEFORE_DATA_GENERATION`, its bound Amendment 007 and Amendment 008 hashes do not match the current registered documents, and it omits the required trigger-overlap-adjudication list. Therefore a completed review on this stale candidate cannot by itself make it freeze-ready. Any successor must bind the current amendments and required metadata. If candidate text changes, semantic judgments must be made against that exact new text; prior decisions cannot be assumed to transfer. The current recheck remains `FAIL_DO_NOT_GENERATE` either way.

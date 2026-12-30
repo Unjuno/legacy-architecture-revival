@@ -1,0 +1,41 @@
+{
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 7302,
+  "code_sha256": {
+    "experiments/babi_task02/runtime.py": "ba8f0ff1bade84fae5d7af6da7a415afae4400e27facbfe98584cd206e6ee4e6",
+    "experiments/babi_task02/runtime_object.py": "41f1b5670dd02e5ae74e58424f3db56a8990eda6d008ff5ea452960d3f83a2d1",
+    "experiments/babi_task03_h1_h2_h3/core.py": "2b313b41b27f0dfa364af1e79723bbd3809424d39202153652bb84749119b5b6",
+    "experiments/babi_task03_h1_h2_h3/representations.py": "5c02ec377b4bca5f05bb5e268a8f3e9375cd1e570b26c4b7d7e236ea746b12f0",
+    "scripts/run_r74_task02_validation.py": "79dc064984b9cccd273768636773dde397d4c9dbc4f75f43bddc7290124f0e72",
+    "scripts/run_r74_task02_worker.py": "46db7ffb12cd58dd9c1f6d8e5a94821de47a3de5f679f372cfbe205467f969de",
+    "scripts/verify_r74_task02_validation.py": "e3bb35fcad314026253c438877b2a5021d87f7bbdbfa807add68b5b2a0446971"
+  },
+  "hardware": {
+    "logical_cpus": 5,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+  },
+  "model_sha256": {
+    "4101": "8f9fca5ee733878bd32a78ceba2e2ae4448a43dcae73323a5299010003e30a79",
+    "4102": "0f7549b9c1fe07f0533e8b21e207e1973e626bfaba7a45b49312882ede1061e2",
+    "4103": "d063f92ec6bf16cd3cb0a987692f5a8fb73f9941d4a4e431d377010e04ee893c"
+  },
+  "routes": [
+    "D",
+    "C_seed4101",
+    "A",
+    "C_seed4102",
+    "C_seed4103"
+  ],
+  "source": {
+    "archive_sha256": "0364ebde659f14d11bc21744516c5ec49d3d06cb692733f66680771244998898",
+    "member": "tasks_1-20_v1-2/en-valid/qa2_valid.txt",
+    "member_sha256": "b17f0547cf5f6b35a618a1c486817811b107b506155248fb8d521490631e4073",
+    "member_size": 16246
+  },
+  "split": "development_validation",
+  "study_id": "R74",
+  "task2_train_payload_accessed": false,
+  "test_payload_accessed": false,
+  "validation_is_independent_confirmation": false
+}

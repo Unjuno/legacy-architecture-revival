@@ -1,0 +1,81 @@
+{
+  "confirmation_sha256": "d6632ff179af681db32c20113942741b76d33a2c5c7b23b591f81badf092c1af",
+  "failures": [],
+  "independent_memory_audit": "PASS",
+  "independent_outcome_audit": "PASS",
+  "not_adjudicated_reasons": [],
+  "per_seed": {
+    "41": {
+      "aggregate_teacher_checkpoint_bytes": 530469,
+      "checks": {
+        "oracle_accuracy_100pct": true,
+        "paired_ci_upper_at_most_1pp": true,
+        "student_isolated_peak_rss_not_above_teacher": true,
+        "student_table_not_larger_than_aggregate_checkpoints": true,
+        "student_throughput_at_least_2x": true,
+        "student_within_1pp_point": true,
+        "teacher_accuracy_at_least_95pct": true
+      },
+      "oracle_accuracy": 1.0,
+      "rule_table_bytes": 129,
+      "student_accuracy": 1.0,
+      "student_peak_rss_kib": 9600,
+      "teacher_accuracy": 0.9995833333333334,
+      "teacher_minus_student_ci95": [
+        -0.0006510416666666666,
+        -0.000234375
+      ],
+      "teacher_peak_rss_kib": 224664,
+      "throughput_ratio_student_over_teacher": 12.075108767441487
+    },
+    "53": {
+      "aggregate_teacher_checkpoint_bytes": 530469,
+      "checks": {
+        "oracle_accuracy_100pct": true,
+        "paired_ci_upper_at_most_1pp": true,
+        "student_isolated_peak_rss_not_above_teacher": true,
+        "student_table_not_larger_than_aggregate_checkpoints": true,
+        "student_throughput_at_least_2x": true,
+        "student_within_1pp_point": true,
+        "teacher_accuracy_at_least_95pct": true
+      },
+      "oracle_accuracy": 1.0,
+      "rule_table_bytes": 129,
+      "student_accuracy": 1.0,
+      "student_peak_rss_kib": 9600,
+      "teacher_accuracy": 0.999453125,
+      "teacher_minus_student_ci95": [
+        -0.00078125,
+        -0.0003385416666666667
+      ],
+      "teacher_peak_rss_kib": 224880,
+      "throughput_ratio_student_over_teacher": 12.581509626147298
+    },
+    "67": {
+      "aggregate_teacher_checkpoint_bytes": 530469,
+      "checks": {
+        "oracle_accuracy_100pct": true,
+        "paired_ci_upper_at_most_1pp": true,
+        "student_isolated_peak_rss_not_above_teacher": true,
+        "student_table_not_larger_than_aggregate_checkpoints": true,
+        "student_throughput_at_least_2x": true,
+        "student_within_1pp_point": true,
+        "teacher_accuracy_at_least_95pct": true
+      },
+      "oracle_accuracy": 1.0,
+      "rule_table_bytes": 129,
+      "student_accuracy": 1.0,
+      "student_peak_rss_kib": 9600,
+      "teacher_accuracy": 0.9996354166666667,
+      "teacher_minus_student_ci95": [
+        -0.0005729166666666667,
+        -0.00018229166666666667
+      ],
+      "teacher_peak_rss_kib": 224616,
+      "throughput_ratio_student_over_teacher": 12.352562438361609
+    }
+  },
+  "protocol": "R65_V3_CONFIRMATION_PROTOCOL",
+  "status": "PASS",
+  "uncertainties": []
+}

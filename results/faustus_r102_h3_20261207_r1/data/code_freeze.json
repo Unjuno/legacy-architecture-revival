@@ -1,0 +1,41 @@
+{
+  "protocol": "research/R102_PREREGISTRATION_001.md",
+  "git_commit": "93195f87838c9c828c9130b2d4e72f79856663ec",
+  "code_sha256": {
+    "experiments/faustus_r102/__init__.py": "de2c90c9cd7a4e548e0d6f11d3d257eadd2153a813ff6aa7adda105f9d30611c",
+    "experiments/faustus_r102/common.py": "e2f207febf348f9b597980d881de7e7e1d14eba9568e520d48b9e167bef44b55",
+    "experiments/faustus_r102/generate.py": "8f2f9ee54f1be7db67ff2ac1c437f70ec3970dc146d0d4c1689c7834b6ae6e14",
+    "experiments/faustus_r102/metrics.py": "adde47537f28cdf1eb6d3d3d2dfdfec6d220bb8a4b1bd914ad7667df02b14389",
+    "experiments/faustus_r102/model.py": "4589cffedf842053d6b36aa20d5d6236d90cfaa0a4dcd5b2e50af5bb0207de1d",
+    "experiments/faustus_r102/route.py": "9d540c6e592b6a3c9566a27e03c1abeac8bf577529d66e1b526c3a19dd8c7aae",
+    "experiments/faustus_r102/train.py": "b6fd7d5a864e388a3de24924b607bd836e38abac53066ff916696688d8585800",
+    "experiments/faustus_r102/confirm.py": "7d9f1cbf9174d71f4e4691cba164b8a170798e2633a64896f792d08fa95d83ad",
+    "experiments/faustus_r102/score.py": "840cbef7f13724573b90e7323e76378a7781079e48ef8e6640f6036cc2e2e5a0",
+    "experiments/faustus_minimal/marker_states.py": "c1fd5e3802f1752651b1f85ee18afe39bf85af83ec3a4ac300103019e61a1a2e",
+    "experiments/faustus_r21b/factored.py": "cd4c3d285b9c733beb1f25a22be5f5e4ab257015d03757d6e294e0232fa99f6e",
+    "experiments/faustus_r21c/run.py": "aa6c006fcc35b910a02fc6926e9ce9e97d5c60d0da3baf8fa56d01ec7c3e0c5c",
+    "research/R102_PREREGISTRATION_001.md": "aeef4b0315d0611232b57aad6f4c1f83a7d0912888c51b4095dde453a6f76501",
+    "research/R102_FAUSTUS_PATH_GNN_H3_DESIGN_DRAFT.md": "18605135006f0c7988307fa6a34ca8d702b41b256974c41b5b66bd9757ed3995",
+    "requirements.txt": "98e70034216068902717649b8b14641b7d911dc01693dac68fb3d6c6848ea597",
+    "scripts/freeze_faustus_r102_code.py": "c4c401c5dd539f7defe5725992364fde6705e91c8c2b2ecc3bd695b937a92407",
+    "scripts/verify_faustus_r102.py": "99daa3ea9c8bc22e7c82de4b701a91ecfc577996b10fdb4f2cd80e1cefe241a3",
+    "scripts/label_faustus_r102.py": "eff0903c0f425a5c61517f77647b9faf9c5d06453f4441e51ba393f0976dddc4",
+    "scripts/smoke_faustus_r102_mechanics.py": "96d5551eb4c5f0fd1a5b2553c27742f7dca17073dab86a0b08aa7de244c8a567",
+    "scripts/r102_m0_memory_worker.py": "bc3aa486089a7d7c10544e74453e3c558f6c1e2d99848d47bc2eee53f85608c7",
+    "scripts/r102_gnn_memory_worker.py": "5f78083b17c0efcd55aed372b8dcc50049f0d456be0ccc4f4bdbd6bd665124f7",
+    "scripts/r102_cold_start_probe.py": "bf7e8003872bc3c29354c50799a5f10afa95e9950fc55b03009f9444a3983c84",
+    "scripts/r102_thread_sensitivity.py": "a7c8e0c0d53115eeaa752bbb436113bb7b0d3565691d42c4b4774a477fd7e5c8"
+  },
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "torch": "2.6.0+cpu",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "cuda_available": false,
+  "visible_cpu_count": 5,
+  "measurement_device": "cpu",
+  "registered_primary_threads": {
+    "intra_op": 1,
+    "inter_op": 1
+  }
+}

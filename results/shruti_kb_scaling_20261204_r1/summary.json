@@ -1,0 +1,700 @@
+{
+  "status": "EXECUTED_PENDING_INDEPENDENT_VERIFICATION",
+  "seeds": [
+    11,
+    23,
+    37
+  ],
+  "sizes": [
+    0,
+    1024,
+    8192,
+    32768,
+    131072
+  ],
+  "query_count_per_kb": 40,
+  "methods": [
+    "indexed_backward",
+    "scan_backward",
+    "bottom_up"
+  ],
+  "repetitions": 5,
+  "warmup": "one correctness evaluation per query/method before timing",
+  "overall_wall_seconds": 47.43790255400381,
+  "peak_rss_kib": 555324,
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "",
+    "logical_cpus": 5,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "summaries": [
+    {
+      "seed": 11,
+      "stratum": "disjoint",
+      "n_distractor_objects": 0,
+      "facts": 1,
+      "rules": 4,
+      "queries": 40,
+      "closure_atoms": 5,
+      "oracle_rule_checks": 4,
+      "closure_seconds": 2.646999928401783e-05,
+      "index_build_seconds": 1.9130020518787205e-06,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 1.658001565374434e-06,
+        "scan_backward": 2.052998752333224e-06,
+        "bottom_up": 1.8549690139479935e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 80,
+        "scan_backward": 412,
+        "bottom_up": 160
+      }
+    },
+    {
+      "seed": 11,
+      "stratum": "disjoint",
+      "n_distractor_objects": 1024,
+      "facts": 513,
+      "rules": 516,
+      "queries": 40,
+      "closure_atoms": 1029,
+      "oracle_rule_checks": 516,
+      "closure_seconds": 0.00197272100194823,
+      "index_build_seconds": 8.356399484910071e-05,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 1.7124984879046679e-06,
+        "scan_backward": 6.436500189010985e-05,
+        "bottom_up": 1.9099388737231493e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 80,
+        "scan_backward": 50588,
+        "bottom_up": 20640
+      }
+    },
+    {
+      "seed": 11,
+      "stratum": "disjoint",
+      "n_distractor_objects": 8192,
+      "facts": 4097,
+      "rules": 4100,
+      "queries": 40,
+      "closure_atoms": 8197,
+      "oracle_rule_checks": 4100,
+      "closure_seconds": 0.018212235998362303,
+      "index_build_seconds": 0.00456929299980402,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 1.758002326823771e-06,
+        "scan_backward": 0.0005519094993360341,
+        "bottom_up": 1.9099752535112202e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 80,
+        "scan_backward": 401820,
+        "bottom_up": 164000
+      }
+    },
+    {
+      "seed": 11,
+      "stratum": "disjoint",
+      "n_distractor_objects": 32768,
+      "facts": 16385,
+      "rules": 16388,
+      "queries": 40,
+      "closure_atoms": 32773,
+      "oracle_rule_checks": 16388,
+      "closure_seconds": 0.12823777499579592,
+      "index_build_seconds": 0.005672421997587662,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 3.0445007723756135e-06,
+        "scan_backward": 0.0022441715009335894,
+        "bottom_up": 1.9999788491986692e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 80,
+        "scan_backward": 1606044,
+        "bottom_up": 655520
+      }
+    },
+    {
+      "seed": 11,
+      "stratum": "disjoint",
+      "n_distractor_objects": 131072,
+      "facts": 65537,
+      "rules": 65540,
+      "queries": 40,
+      "closure_atoms": 131077,
+      "oracle_rule_checks": 65540,
+      "closure_seconds": 0.763275949000672,
+      "index_build_seconds": 0.030964246005169116,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 4.281500878278166e-06,
+        "scan_backward": 0.011411430001317058,
+        "bottom_up": 2.0999868866056204e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 80,
+        "scan_backward": 6422940,
+        "bottom_up": 2621600
+      }
+    },
+    {
+      "seed": 11,
+      "stratum": "adjacent",
+      "n_distractor_objects": 0,
+      "facts": 1,
+      "rules": 4,
+      "queries": 40,
+      "closure_atoms": 5,
+      "oracle_rule_checks": 4,
+      "closure_seconds": 0.015856471000006422,
+      "index_build_seconds": 1.2798998795915395e-05,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 1.8229984561912715e-06,
+        "scan_backward": 2.1980013116262853e-06,
+        "bottom_up": 1.7999991541728377e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 80,
+        "scan_backward": 412,
+        "bottom_up": 160
+      }
+    },
+    {
+      "seed": 11,
+      "stratum": "adjacent",
+      "n_distractor_objects": 1024,
+      "facts": 513,
+      "rules": 516,
+      "queries": 40,
+      "closure_atoms": 2565,
+      "oracle_rule_checks": 2564,
+      "closure_seconds": 0.002459228999214247,
+      "index_build_seconds": 5.374899774324149e-05,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 7.557649951195344e-05,
+        "scan_backward": 0.00012071799937984906,
+        "bottom_up": 1.809967216104269e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 14416,
+        "scan_backward": 50588,
+        "bottom_up": 102560
+      }
+    },
+    {
+      "seed": 11,
+      "stratum": "adjacent",
+      "n_distractor_objects": 8192,
+      "facts": 4097,
+      "rules": 4100,
+      "queries": 40,
+      "closure_atoms": 20485,
+      "oracle_rule_checks": 20484,
+      "closure_seconds": 0.024170939999748953,
+      "index_build_seconds": 0.001012043001537677,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 0.0006767890008632094,
+        "scan_backward": 0.0011065779981436208,
+        "bottom_up": 1.9049912225455046e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 114768,
+        "scan_backward": 401820,
+        "bottom_up": 819360
+      }
+    },
+    {
+      "seed": 11,
+      "stratum": "adjacent",
+      "n_distractor_objects": 32768,
+      "facts": 16385,
+      "rules": 16388,
+      "queries": 40,
+      "closure_atoms": 81925,
+      "oracle_rule_checks": 81924,
+      "closure_seconds": 0.24381918300059624,
+      "index_build_seconds": 0.007115073000022676,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 0.0029405550012597814,
+        "scan_backward": 0.004737202496471582,
+        "bottom_up": 2.0500010577961802e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 458832,
+        "scan_backward": 1606044,
+        "bottom_up": 3276960
+      }
+    },
+    {
+      "seed": 11,
+      "stratum": "adjacent",
+      "n_distractor_objects": 131072,
+      "facts": 65537,
+      "rules": 65540,
+      "queries": 40,
+      "closure_atoms": 327685,
+      "oracle_rule_checks": 327684,
+      "closure_seconds": 1.225158059001842,
+      "index_build_seconds": 0.023417386000801343,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 0.01348024249818991,
+        "scan_backward": 0.02206208549978328,
+        "bottom_up": 2.1050436771474779e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 1835088,
+        "scan_backward": 6422940,
+        "bottom_up": 13107360
+      }
+    },
+    {
+      "seed": 23,
+      "stratum": "disjoint",
+      "n_distractor_objects": 0,
+      "facts": 1,
+      "rules": 4,
+      "queries": 40,
+      "closure_atoms": 5,
+      "oracle_rule_checks": 4,
+      "closure_seconds": 0.03699646799941547,
+      "index_build_seconds": 1.85979952220805e-05,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 1.681997673586011e-06,
+        "scan_backward": 2.062999556073919e-06,
+        "bottom_up": 1.7999991541728377e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 80,
+        "scan_backward": 412,
+        "bottom_up": 160
+      }
+    },
+    {
+      "seed": 23,
+      "stratum": "disjoint",
+      "n_distractor_objects": 1024,
+      "facts": 513,
+      "rules": 516,
+      "queries": 40,
+      "closure_atoms": 1029,
+      "oracle_rule_checks": 516,
+      "closure_seconds": 0.0012191479981993325,
+      "index_build_seconds": 8.997300028568134e-05,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 1.6574995242990553e-06,
+        "scan_backward": 6.673849929939024e-05,
+        "bottom_up": 1.8050195649266243e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 80,
+        "scan_backward": 50588,
+        "bottom_up": 20640
+      }
+    },
+    {
+      "seed": 23,
+      "stratum": "disjoint",
+      "n_distractor_objects": 8192,
+      "facts": 4097,
+      "rules": 4100,
+      "queries": 40,
+      "closure_atoms": 8197,
+      "oracle_rule_checks": 4100,
+      "closure_seconds": 0.010521031996177044,
+      "index_build_seconds": 0.001363219998893328,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 2.3735010472591966e-06,
+        "scan_backward": 0.0006817455032432918,
+        "bottom_up": 1.9100116332992911e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 80,
+        "scan_backward": 401820,
+        "bottom_up": 164000
+      }
+    },
+    {
+      "seed": 23,
+      "stratum": "disjoint",
+      "n_distractor_objects": 32768,
+      "facts": 16385,
+      "rules": 16388,
+      "queries": 40,
+      "closure_atoms": 32773,
+      "oracle_rule_checks": 16388,
+      "closure_seconds": 0.06658194899500813,
+      "index_build_seconds": 0.011892624002939556,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 3.089498932240531e-06,
+        "scan_backward": 0.0027307814998493996,
+        "bottom_up": 2.0999868866056204e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 80,
+        "scan_backward": 1606044,
+        "bottom_up": 655520
+      }
+    },
+    {
+      "seed": 23,
+      "stratum": "disjoint",
+      "n_distractor_objects": 131072,
+      "facts": 65537,
+      "rules": 65540,
+      "queries": 40,
+      "closure_atoms": 131077,
+      "oracle_rule_checks": 65540,
+      "closure_seconds": 0.6847162970007048,
+      "index_build_seconds": 0.033541050004714634,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 4.40649819211103e-06,
+        "scan_backward": 0.012168373501481256,
+        "bottom_up": 2.1099913283251226e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 80,
+        "scan_backward": 6422940,
+        "bottom_up": 2621600
+      }
+    },
+    {
+      "seed": 23,
+      "stratum": "adjacent",
+      "n_distractor_objects": 0,
+      "facts": 1,
+      "rules": 4,
+      "queries": 40,
+      "closure_atoms": 5,
+      "oracle_rule_checks": 4,
+      "closure_seconds": 0.015375180999399163,
+      "index_build_seconds": 1.2087999493815005e-05,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 1.8374994397163391e-06,
+        "scan_backward": 2.2280000848695636e-06,
+        "bottom_up": 1.7550337361171842e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 80,
+        "scan_backward": 412,
+        "bottom_up": 160
+      }
+    },
+    {
+      "seed": 23,
+      "stratum": "adjacent",
+      "n_distractor_objects": 1024,
+      "facts": 513,
+      "rules": 516,
+      "queries": 40,
+      "closure_atoms": 2565,
+      "oracle_rule_checks": 2564,
+      "closure_seconds": 0.00320779399771709,
+      "index_build_seconds": 8.698899910086766e-05,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 7.54115026211366e-05,
+        "scan_backward": 0.00012109350063838065,
+        "bottom_up": 1.7999991541728377e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 14416,
+        "scan_backward": 50588,
+        "bottom_up": 102560
+      }
+    },
+    {
+      "seed": 23,
+      "stratum": "adjacent",
+      "n_distractor_objects": 8192,
+      "facts": 4097,
+      "rules": 4100,
+      "queries": 40,
+      "closure_atoms": 20485,
+      "oracle_rule_checks": 20484,
+      "closure_seconds": 0.34980054200423183,
+      "index_build_seconds": 0.0021142810001038015,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 0.0006858665001345798,
+        "scan_backward": 0.0011187359996256419,
+        "bottom_up": 1.8050195649266243e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 114768,
+        "scan_backward": 401820,
+        "bottom_up": 819360
+      }
+    },
+    {
+      "seed": 23,
+      "stratum": "adjacent",
+      "n_distractor_objects": 32768,
+      "facts": 16385,
+      "rules": 16388,
+      "queries": 40,
+      "closure_atoms": 81925,
+      "oracle_rule_checks": 81924,
+      "closure_seconds": 0.10212919400510145,
+      "index_build_seconds": 0.008238375994551461,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 0.0029349530013860203,
+        "scan_backward": 0.004825072999665281,
+        "bottom_up": 2.0100196707062423e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 458832,
+        "scan_backward": 1606044,
+        "bottom_up": 3276960
+      }
+    },
+    {
+      "seed": 23,
+      "stratum": "adjacent",
+      "n_distractor_objects": 131072,
+      "facts": 65537,
+      "rules": 65540,
+      "queries": 40,
+      "closure_atoms": 327685,
+      "oracle_rule_checks": 327684,
+      "closure_seconds": 1.183844549996138,
+      "index_build_seconds": 0.020772291005414445,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 0.01245609849866014,
+        "scan_backward": 0.021153324501938187,
+        "bottom_up": 2.555025275796652e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 1835088,
+        "scan_backward": 6422940,
+        "bottom_up": 13107360
+      }
+    },
+    {
+      "seed": 37,
+      "stratum": "disjoint",
+      "n_distractor_objects": 0,
+      "facts": 1,
+      "rules": 4,
+      "queries": 40,
+      "closure_atoms": 5,
+      "oracle_rule_checks": 4,
+      "closure_seconds": 0.03919678900274448,
+      "index_build_seconds": 2.114100061589852e-05,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 1.8829996406566352e-06,
+        "scan_backward": 2.2429994714912027e-06,
+        "bottom_up": 1.7999991541728377e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 80,
+        "scan_backward": 412,
+        "bottom_up": 160
+      }
+    },
+    {
+      "seed": 37,
+      "stratum": "disjoint",
+      "n_distractor_objects": 1024,
+      "facts": 513,
+      "rules": 516,
+      "queries": 40,
+      "closure_atoms": 1029,
+      "oracle_rule_checks": 516,
+      "closure_seconds": 0.0015024770036689006,
+      "index_build_seconds": 9.42190017667599e-05,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 1.8475038814358413e-06,
+        "scan_backward": 6.880100045236759e-05,
+        "bottom_up": 1.8100399756804109e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 80,
+        "scan_backward": 50588,
+        "bottom_up": 20640
+      }
+    },
+    {
+      "seed": 37,
+      "stratum": "disjoint",
+      "n_distractor_objects": 8192,
+      "facts": 4097,
+      "rules": 4100,
+      "queries": 40,
+      "closure_atoms": 8197,
+      "oracle_rule_checks": 4100,
+      "closure_seconds": 0.011608396001975052,
+      "index_build_seconds": 0.0011963750002905726,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 1.963002432603389e-06,
+        "scan_backward": 0.000662797498080181,
+        "bottom_up": 1.899970811791718e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 80,
+        "scan_backward": 401820,
+        "bottom_up": 164000
+      }
+    },
+    {
+      "seed": 37,
+      "stratum": "disjoint",
+      "n_distractor_objects": 32768,
+      "facts": 16385,
+      "rules": 16388,
+      "queries": 40,
+      "closure_atoms": 32773,
+      "oracle_rule_checks": 16388,
+      "closure_seconds": 0.05692518399882829,
+      "index_build_seconds": 0.00958605300547788,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 2.2335007088258862e-06,
+        "scan_backward": 0.0026711659993452486,
+        "bottom_up": 2.0049992599524558e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 80,
+        "scan_backward": 1606044,
+        "bottom_up": 655520
+      }
+    },
+    {
+      "seed": 37,
+      "stratum": "disjoint",
+      "n_distractor_objects": 131072,
+      "facts": 65537,
+      "rules": 65540,
+      "queries": 40,
+      "closure_atoms": 131077,
+      "oracle_rule_checks": 65540,
+      "closure_seconds": 0.987152050001896,
+      "index_build_seconds": 0.03792359100043541,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 3.995999577455223e-06,
+        "scan_backward": 0.014724208500410896,
+        "bottom_up": 2.3000029614195228e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 80,
+        "scan_backward": 6422940,
+        "bottom_up": 2621600
+      }
+    },
+    {
+      "seed": 37,
+      "stratum": "adjacent",
+      "n_distractor_objects": 0,
+      "facts": 1,
+      "rules": 4,
+      "queries": 40,
+      "closure_atoms": 5,
+      "oracle_rule_checks": 4,
+      "closure_seconds": 0.01589566199982073,
+      "index_build_seconds": 1.1247000657022e-05,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 1.8524988263379782e-06,
+        "scan_backward": 2.2080021153669804e-06,
+        "bottom_up": 1.809967216104269e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 80,
+        "scan_backward": 412,
+        "bottom_up": 160
+      }
+    },
+    {
+      "seed": 37,
+      "stratum": "adjacent",
+      "n_distractor_objects": 1024,
+      "facts": 513,
+      "rules": 516,
+      "queries": 40,
+      "closure_atoms": 2565,
+      "oracle_rule_checks": 2564,
+      "closure_seconds": 0.0030679769988637418,
+      "index_build_seconds": 5.367899575503543e-05,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 7.591699613840319e-05,
+        "scan_backward": 0.00012145850269007497,
+        "bottom_up": 1.7999991541728377e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 14416,
+        "scan_backward": 50588,
+        "bottom_up": 102560
+      }
+    },
+    {
+      "seed": 37,
+      "stratum": "adjacent",
+      "n_distractor_objects": 8192,
+      "facts": 4097,
+      "rules": 4100,
+      "queries": 40,
+      "closure_atoms": 20485,
+      "oracle_rule_checks": 20484,
+      "closure_seconds": 0.021215389999269973,
+      "index_build_seconds": 0.0010298600027454086,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 0.000671215500915423,
+        "scan_backward": 0.0010826070028997492,
+        "bottom_up": 2.00001522898674e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 114768,
+        "scan_backward": 401820,
+        "bottom_up": 819360
+      }
+    },
+    {
+      "seed": 37,
+      "stratum": "adjacent",
+      "n_distractor_objects": 32768,
+      "facts": 16385,
+      "rules": 16388,
+      "queries": 40,
+      "closure_atoms": 81925,
+      "oracle_rule_checks": 81924,
+      "closure_seconds": 0.09439786500297487,
+      "index_build_seconds": 0.006144790000689682,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 0.0027864029980264604,
+        "scan_backward": 0.004545819498162018,
+        "bottom_up": 2.0049992599524558e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 458832,
+        "scan_backward": 1606044,
+        "bottom_up": 3276960
+      }
+    },
+    {
+      "seed": 37,
+      "stratum": "adjacent",
+      "n_distractor_objects": 131072,
+      "facts": 65537,
+      "rules": 65540,
+      "queries": 40,
+      "closure_atoms": 327685,
+      "oracle_rule_checks": 327684,
+      "closure_seconds": 0.6687376030022278,
+      "index_build_seconds": 0.020153179997578263,
+      "query_median_seconds_by_method": {
+        "indexed_backward": 0.013283813997986726,
+        "scan_backward": 0.023162011999374954,
+        "bottom_up": 2.409979060757905e-07
+      },
+      "candidate_examinations_by_method": {
+        "indexed_backward": 1835088,
+        "scan_backward": 6422940,
+        "bottom_up": 13107360
+      }
+    }
+  ]
+}

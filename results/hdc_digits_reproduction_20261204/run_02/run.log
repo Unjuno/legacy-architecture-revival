@@ -1,0 +1,4 @@
+seed 11 elapsed 13.7 [('A_raw_HDC', 84.44, 10.9), ('B_teacher_HDC', 96.0, 248.8), ('C_distilled_HDC', 96.0, 16.0), ('D_attention_teacher', 96.0, 221.7), ('E_plain_MLP_HDC', 93.78, 15.9), ('F_plain_MLP', 96.44, 7.9), ('G_distilled_MLP', 97.11, 7.1)]
+seed 22 elapsed 13.1 [('A_raw_HDC', 86.22, 11.6), ('B_teacher_HDC', 97.56, 277.6), ('C_distilled_HDC', 96.67, 16.3), ('D_attention_teacher', 97.56, 222.8), ('E_plain_MLP_HDC', 92.44, 17.0), ('F_plain_MLP', 96.44, 7.4), ('G_distilled_MLP', 98.67, 7.2)]
+seed 33 elapsed 12.9 [('A_raw_HDC', 85.11, 11.7), ('B_teacher_HDC', 95.78, 275.1), ('C_distilled_HDC', 95.56, 22.9), ('D_attention_teacher', 96.44, 231.3), ('E_plain_MLP_HDC', 92.67, 16.3), ('F_plain_MLP', 96.22, 7.3), ('G_distilled_MLP', 97.56, 7.2)]
+DONE

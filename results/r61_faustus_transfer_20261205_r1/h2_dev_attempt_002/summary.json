@@ -1,0 +1,147 @@
+{
+  "access_boundary": {
+    "confirmation_created": false,
+    "confirmation_scored": false,
+    "raw_text_saved": false
+  },
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "dev_h1_gate": true,
+  "dev_h2_gate": false,
+  "development_sha256": "6b89edeb9c0ba9c62d6f852ad505cb06be11fa40775e8af87e327724505c474f",
+  "encoder_forward_seconds": 967.2750325319894,
+  "encoder_total_seconds": 969.8741678880006,
+  "fact_prediction_sha256": "b118723c23777716f1ae4bc0297912fec715a3984fa25f8d2da3a9e8d5e93dae",
+  "feature_cache_embeddings_sha256": "962e2127c17bb890d9ebd4ff39c68f2c628ab8b321dcb332cb7468329d515ece",
+  "feature_cache_metadata_sha256": "64f3095b38d10a865aeb607236922fb9bd80b7a7b39a4114e2169c129d9fd6d1",
+  "feature_cache_sparse_sha256": "b187aaaa3a181da73a763cfb0319f9b90df8b9d53bc75e3eba68b2e452650691",
+  "generator_sha256": "b4c86c4969955c6e27be4f45cc95cc9eb4f2bff2d612c060d869b033ec76befd",
+  "h1_h2_gate_decision": "PASS_R61_DEV_ADEQUACY",
+  "mean_direct_sparse_answer_accuracy": 0.715,
+  "mean_student_answer_accuracy": 0.7283333333333334,
+  "mean_teacher_answer_accuracy": 0.9775,
+  "model_artifact_bytes": {
+    "17": {
+      "direct_sparse.joblib": 5653299,
+      "student_softmax.npz": 2700305,
+      "teacher.joblib": 12547
+    },
+    "23": {
+      "direct_sparse.joblib": 5653298,
+      "student_softmax.npz": 2700305,
+      "teacher.joblib": 12547
+    },
+    "41": {
+      "direct_sparse.joblib": 5653299,
+      "student_softmax.npz": 2700305,
+      "teacher.joblib": 12547
+    }
+  },
+  "model_artifact_sha256": {
+    "17": {
+      "direct_sparse.joblib": "ab1d00e5bdc9d81656edfe05dcaf884c0b47cc501557db91944791eef7e2d4ff",
+      "student_softmax.npz": "a7e3a3bb6dc65f108ef2fc5ef21624c61e567bc50e4d91a960a4f84ef97d722a",
+      "teacher.joblib": "92015b3202385af6cbaa3234f075db558bcee8341bfa76d1107ef66ccdb0b4cb"
+    },
+    "23": {
+      "direct_sparse.joblib": "7d89cc80a040beb6f00a7d3a3d1e65a17ebdb7f680ec3b48decda26c5969cad4",
+      "student_softmax.npz": "a7e3a3bb6dc65f108ef2fc5ef21624c61e567bc50e4d91a960a4f84ef97d722a",
+      "teacher.joblib": "fa5f1f9e702554ce493e01aa2e1b2304caf2e80ccf332a42444fdd8fd8832950"
+    },
+    "41": {
+      "direct_sparse.joblib": "991f31b20ea9371478e7ff99ef629282b295b961379b03eacb871842dc0592ca",
+      "student_softmax.npz": "a7e3a3bb6dc65f108ef2fc5ef21624c61e567bc50e4d91a960a4f84ef97d722a",
+      "teacher.joblib": "1f5d0ce50e7cedee2b5984483c4fc5bd4be12178413c55b58b2297e86d617f1f"
+    }
+  },
+  "model_artifacts": {
+    "1_Pooling/config.json": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23",
+    "README.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0",
+    "config.json": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+    "modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+    "onnx/model_quint8_avx2.onnx": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+    "sentence_bert_config.json": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7",
+    "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+  },
+  "model_manifest_sha256": "ec578f13bc202a9697f53b5bbf3fbd34510a0f4b18b5f2290ef6f6ce2328aa86",
+  "numpy": "2.3.5",
+  "onnxruntime": "1.32.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "prediction_sha256": "a777ce4635c7efb4ef1fdb2c7e331ee49972e173482582c20decf9b3d08afc97",
+  "python": "3.12.14",
+  "registered_commit": "61b70f38e83e248471a8aacbbe5ae6a85b0fd513",
+  "runner_sha256": "2876dbe29d687794120cb79fad979c7e1647bc116e416ddd73d2236b4a86f844",
+  "scikit_learn": "1.8.0",
+  "seed_results": [
+    {
+      "direct_sparse_dev_answer_accuracy": 0.715,
+      "direct_sparse_fact_accuracy": 0.7502771618625277,
+      "direct_sparse_fit_seconds": 1.7888926619998529,
+      "exact_cue_dev_answer_accuracy": 0.5741666666666667,
+      "seed": 17,
+      "selected_direct_C": 0.0001,
+      "student_dev_answer_accuracy": 0.7283333333333334,
+      "student_fact_accuracy": 0.7569290465631929,
+      "student_fit_seconds": 3.2100881320002372,
+      "student_softmax_fit": {
+        "final_gradient_inf_norm": 9.595240332373682e-06,
+        "iterations": 29,
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "objective": 0.11434765083025748,
+        "success": true
+      },
+      "teacher_dev_answer_accuracy": 0.9775,
+      "teacher_fact_accuracy": 0.9875277161862528,
+      "teacher_fit_seconds": 0.7050486609996369
+    },
+    {
+      "direct_sparse_dev_answer_accuracy": 0.715,
+      "direct_sparse_fact_accuracy": 0.7502771618625277,
+      "direct_sparse_fit_seconds": 1.9294407460001821,
+      "exact_cue_dev_answer_accuracy": 0.5741666666666667,
+      "seed": 23,
+      "selected_direct_C": 0.0001,
+      "student_dev_answer_accuracy": 0.7283333333333334,
+      "student_fact_accuracy": 0.7569290465631929,
+      "student_fit_seconds": 3.3203112290002537,
+      "student_softmax_fit": {
+        "final_gradient_inf_norm": 9.595240332373682e-06,
+        "iterations": 29,
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "objective": 0.11434765083025748,
+        "success": true
+      },
+      "teacher_dev_answer_accuracy": 0.9775,
+      "teacher_fact_accuracy": 0.9875277161862528,
+      "teacher_fit_seconds": 0.6677866519994495
+    },
+    {
+      "direct_sparse_dev_answer_accuracy": 0.715,
+      "direct_sparse_fact_accuracy": 0.7502771618625277,
+      "direct_sparse_fit_seconds": 2.0280260219997217,
+      "exact_cue_dev_answer_accuracy": 0.5741666666666667,
+      "seed": 41,
+      "selected_direct_C": 0.0001,
+      "student_dev_answer_accuracy": 0.7283333333333334,
+      "student_fact_accuracy": 0.7569290465631929,
+      "student_fit_seconds": 3.550161375999778,
+      "student_softmax_fit": {
+        "final_gradient_inf_norm": 9.595240332373682e-06,
+        "iterations": 29,
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "objective": 0.11434765083025748,
+        "success": true
+      },
+      "teacher_dev_answer_accuracy": 0.9775,
+      "teacher_fact_accuracy": 0.9875277161862528,
+      "teacher_fit_seconds": 0.6898649430004298
+    }
+  ],
+  "source_manifest_sha256": "084f59cbef947cce30bb5da88a6fccc22b18106e3640edff4e0f97eb06044dd3",
+  "status": "R61_H1_H2_DEVELOPMENT_SCREEN",
+  "template_manifest_sha256": "9be387eb73214e178eb994bf42012710c62a9dee4d861a506476b67c0f8d578e",
+  "threads": 1,
+  "tokenization_seconds": 2.3507508320089983,
+  "tokenizers": "0.23.3",
+  "train_sha256": "98c0684e1631cb36441f62c91e473e33ddcf6f1e4e44769385e3e87ad5c6987d",
+  "verifier_sha256": "5ecb4c3497c58eb8b1cfe075667e5d1b9b997d80a17f37eb376555c3b2ba13ec"
+}

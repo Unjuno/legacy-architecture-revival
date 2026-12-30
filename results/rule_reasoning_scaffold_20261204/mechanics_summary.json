@@ -1,0 +1,18 @@
+{
+  "status": "PASS_MECHANICS_ONLY",
+  "reference_fixtures": 5,
+  "generated_theories": 72,
+  "parser_a_exact_structure": 72,
+  "split_counts": {
+    "train": 40,
+    "validation": 12,
+    "test": 20
+  },
+  "assertions": 77,
+  "manifest_sha256": "4f5b1f64d90cf99b64fc20a13d1f16a91e81b58bf96150b3c39e0d9f4d06c61c",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "seed": 20261204,
+  "output": "results/rule_reasoning_scaffold_20261204/sample_manifest.json",
+  "evidence_scope": "synthetic deterministic mechanics; no parser, teacher, student, H1, H2, H3, or historical claim"
+}

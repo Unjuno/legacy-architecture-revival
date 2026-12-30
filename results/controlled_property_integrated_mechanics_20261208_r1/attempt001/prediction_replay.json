@@ -1,0 +1,275 @@
+{
+  "correct_count": 4099,
+  "direct_teacher_output_group_count": 15,
+  "direct_teacher_output_group_failures": 0,
+  "direct_teacher_parse_failure_groups": 15,
+  "direct_teacher_parse_success_groups": 0,
+  "errors": {},
+  "expected_h2_groups": [
+    "11:development"
+  ],
+  "expected_prediction_rows": 9564,
+  "expected_routes": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "G",
+    "O"
+  ],
+  "partition": "development",
+  "pooled_accuracy_descriptive_only": 0.428586365537432,
+  "prediction_count": 9564,
+  "predictions_path_sha256": "3ef72c0be255ffba6291c5933c5bf62fb5e5989f0c89b9b73127c5d03aec191a",
+  "route_cells": {
+    "A|all": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 1664
+    },
+    "B|all": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 1664
+    },
+    "C|1": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 5
+    },
+    "C|16": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 80
+    },
+    "C|4": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 20
+    },
+    "D|1": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 5
+    },
+    "D|16": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 80
+    },
+    "D|4": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 20
+    },
+    "E|1": {
+      "accuracy": 1.0,
+      "correct": 101,
+      "count": 101
+    },
+    "E|16": {
+      "accuracy": 1.0,
+      "correct": 1616,
+      "count": 1616
+    },
+    "E|4": {
+      "accuracy": 1.0,
+      "correct": 400,
+      "count": 400
+    },
+    "E|64": {
+      "accuracy": 1.0,
+      "correct": 64,
+      "count": 64
+    },
+    "G|1": {
+      "accuracy": 0.12871287128712872,
+      "correct": 13,
+      "count": 101
+    },
+    "G|16": {
+      "accuracy": 0.12066831683168316,
+      "correct": 195,
+      "count": 1616
+    },
+    "G|4": {
+      "accuracy": 0.11,
+      "correct": 44,
+      "count": 400
+    },
+    "G|64": {
+      "accuracy": 0.03125,
+      "correct": 2,
+      "count": 64
+    },
+    "O|all": {
+      "accuracy": 1.0,
+      "correct": 1664,
+      "count": 1664
+    }
+  },
+  "routes": {
+    "A": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 1664
+    },
+    "B": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 1664
+    },
+    "C": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 105
+    },
+    "D": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 105
+    },
+    "E": {
+      "accuracy": 1.0,
+      "correct": 2181,
+      "count": 2181
+    },
+    "G": {
+      "accuracy": 0.11646033929390188,
+      "correct": 254,
+      "count": 2181
+    },
+    "O": {
+      "accuracy": 1.0,
+      "correct": 1664,
+      "count": 1664
+    }
+  },
+  "scope": "independent replay of predictions and strict raw Direct-D output alignment; does not validate model generation quality",
+  "status": "PASS",
+  "strata": {
+    "A|all|11|development|16": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 1600
+    },
+    "A|all|11|development|64": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 64
+    },
+    "B|all|11|development|16": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 1600
+    },
+    "B|all|11|development|64": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 64
+    },
+    "C|16|11|development|16": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 80
+    },
+    "C|1|11|development|16": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 5
+    },
+    "C|4|11|development|16": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 20
+    },
+    "D|16|11|development|16": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 80
+    },
+    "D|1|11|development|16": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 5
+    },
+    "D|4|11|development|16": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 20
+    },
+    "E|16|11|development|16": {
+      "accuracy": 1.0,
+      "correct": 1600,
+      "count": 1600
+    },
+    "E|16|11|development|64": {
+      "accuracy": 1.0,
+      "correct": 16,
+      "count": 16
+    },
+    "E|1|11|development|16": {
+      "accuracy": 1.0,
+      "correct": 100,
+      "count": 100
+    },
+    "E|1|11|development|64": {
+      "accuracy": 1.0,
+      "correct": 1,
+      "count": 1
+    },
+    "E|4|11|development|16": {
+      "accuracy": 1.0,
+      "correct": 400,
+      "count": 400
+    },
+    "E|64|11|development|64": {
+      "accuracy": 1.0,
+      "correct": 64,
+      "count": 64
+    },
+    "G|16|11|development|16": {
+      "accuracy": 0.121875,
+      "correct": 195,
+      "count": 1600
+    },
+    "G|16|11|development|64": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 16
+    },
+    "G|1|11|development|16": {
+      "accuracy": 0.13,
+      "correct": 13,
+      "count": 100
+    },
+    "G|1|11|development|64": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "count": 1
+    },
+    "G|4|11|development|16": {
+      "accuracy": 0.11,
+      "correct": 44,
+      "count": 400
+    },
+    "G|64|11|development|64": {
+      "accuracy": 0.03125,
+      "correct": 2,
+      "count": 64
+    },
+    "O|all|11|development|16": {
+      "accuracy": 1.0,
+      "correct": 1600,
+      "count": 1600
+    },
+    "O|all|11|development|64": {
+      "accuracy": 1.0,
+      "correct": 64,
+      "count": 64
+    }
+  },
+  "world_count": 101,
+  "worlds_path_sha256": "a0e8d142d87ee2036d6d7e22a840375f4eb7bb2b3f9bf6379a48f5ae0985975d"
+}

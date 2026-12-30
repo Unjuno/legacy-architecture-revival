@@ -1,0 +1,14 @@
+{
+  "benchmark_data_generated": false,
+  "command": "python scripts/audit_r101_mechanics_contract.py --output results/r101_mechanics_contract_audit_20261207_r1/audit.json",
+  "cpu_count_visible": 5,
+  "dependencies": "Python standard library only",
+  "machine": "x86_64",
+  "model_loaded_or_run": false,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "scope": "data-free hand-authored expected-output audit only",
+  "script_commit": "b087d22",
+  "study_id": "R101_MECHANICS_EXPECTED_OUTPUT_AUDIT",
+  "timestamp_utc": "2026-12-07"
+}

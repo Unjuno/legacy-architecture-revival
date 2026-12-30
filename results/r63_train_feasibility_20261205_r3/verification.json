@@ -1,0 +1,140 @@
+{
+  "clusters": 12000,
+  "errors": 0,
+  "fact_relation_counts": {
+    "assigned_to": 24000,
+    "contains": 24000,
+    "derived_from": 24000,
+    "precedes": 24000
+  },
+  "first_errors": [],
+  "input_sha256": "9dfe6947d2336a4bd7845c85b6d5545abd347100dc158ac89d0a3c551760926c",
+  "manifest_sha256": "3b09e1bf93565b8235fab5e1d22c22eb93b93d26f76afaca144ec4b08204e19b",
+  "orientation_per_schema": {
+    "0:forward": 250,
+    "0:reverse": 250,
+    "10:forward": 250,
+    "10:reverse": 250,
+    "11:forward": 250,
+    "11:reverse": 250,
+    "12:forward": 250,
+    "12:reverse": 250,
+    "13:forward": 250,
+    "13:reverse": 250,
+    "14:forward": 250,
+    "14:reverse": 250,
+    "15:forward": 250,
+    "15:reverse": 250,
+    "16:forward": 250,
+    "16:reverse": 250,
+    "17:forward": 250,
+    "17:reverse": 250,
+    "18:forward": 250,
+    "18:reverse": 250,
+    "19:forward": 250,
+    "19:reverse": 250,
+    "1:forward": 250,
+    "1:reverse": 250,
+    "20:forward": 250,
+    "20:reverse": 250,
+    "21:forward": 250,
+    "21:reverse": 250,
+    "22:forward": 250,
+    "22:reverse": 250,
+    "23:forward": 250,
+    "23:reverse": 250,
+    "2:forward": 250,
+    "2:reverse": 250,
+    "3:forward": 250,
+    "3:reverse": 250,
+    "4:forward": 250,
+    "4:reverse": 250,
+    "5:forward": 250,
+    "5:reverse": 250,
+    "6:forward": 250,
+    "6:reverse": 250,
+    "7:forward": 250,
+    "7:reverse": 250,
+    "8:forward": 250,
+    "8:reverse": 250,
+    "9:forward": 250,
+    "9:reverse": 250
+  },
+  "queries": 24000,
+  "role_counts": {
+    "assigned_to": {
+      "alternative_path1": 3000,
+      "alternative_path2": 3000,
+      "background": 12000,
+      "path1": 3000,
+      "path2": 3000
+    },
+    "contains": {
+      "alternative_path1": 3000,
+      "alternative_path2": 3000,
+      "background": 12000,
+      "path1": 3000,
+      "path2": 3000
+    },
+    "derived_from": {
+      "alternative_path1": 3000,
+      "alternative_path2": 3000,
+      "background": 12000,
+      "path1": 3000,
+      "path2": 3000
+    },
+    "precedes": {
+      "alternative_path1": 3000,
+      "alternative_path2": 3000,
+      "background": 12000,
+      "path1": 3000,
+      "path2": 3000
+    }
+  },
+  "rows": 12000,
+  "schema_counts": {
+    "0": 500,
+    "1": 500,
+    "10": 500,
+    "11": 500,
+    "12": 500,
+    "13": 500,
+    "14": 500,
+    "15": 500,
+    "16": 500,
+    "17": 500,
+    "18": 500,
+    "19": 500,
+    "2": 500,
+    "20": 500,
+    "21": 500,
+    "22": 500,
+    "23": 500,
+    "3": 500,
+    "4": 500,
+    "5": 500,
+    "6": 500,
+    "7": 500,
+    "8": 500,
+    "9": 500
+  },
+  "semantic_orientation_counts": {
+    "assigned_to": {
+      "forward": 12000,
+      "reverse": 12000
+    },
+    "contains": {
+      "forward": 12000,
+      "reverse": 12000
+    },
+    "derived_from": {
+      "forward": 12000,
+      "reverse": 12000
+    },
+    "precedes": {
+      "forward": 12000,
+      "reverse": 12000
+    }
+  },
+  "status": "PASS_TRAIN_V3_AUDIT"
+}

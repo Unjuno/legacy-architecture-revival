@@ -1,0 +1,80 @@
+{
+  "decision": "UNCERTAIN",
+  "blocks": [
+    {
+      "seed": 24201,
+      "slots": 62,
+      "score_ns": 830153890,
+      "diverted": 23,
+      "better": 14,
+      "worse": 9,
+      "added": 111,
+      "removed": 31,
+      "delta": 0.0048828125,
+      "ci": [
+        -6.103515625e-05,
+        0.0107421875
+      ],
+      "tie": {
+        "correct": 15805,
+        "exact": 195,
+        "build_ns": 1420602010
+      },
+      "probe": {
+        "correct": 15885,
+        "exact": 195,
+        "build_ns": 2376537251
+      }
+    },
+    {
+      "seed": 24202,
+      "slots": 68,
+      "score_ns": 929186905,
+      "diverted": 22,
+      "better": 7,
+      "worse": 9,
+      "added": 68,
+      "removed": 26,
+      "delta": 0.0025634765625,
+      "ci": [
+        -0.00030517578125,
+        0.0062255859375
+      ],
+      "tie": {
+        "correct": 15986,
+        "exact": 201,
+        "build_ns": 1281023926
+      },
+      "probe": {
+        "correct": 16028,
+        "exact": 197,
+        "build_ns": 2336653935
+      }
+    },
+    {
+      "seed": 24203,
+      "slots": 74,
+      "score_ns": 905901872,
+      "diverted": 19,
+      "better": 13,
+      "worse": 8,
+      "added": 108,
+      "removed": 8,
+      "delta": 0.006103515625,
+      "ci": [
+        0.0020751953125,
+        0.01019287109375
+      ],
+      "tie": {
+        "correct": 15916,
+        "exact": 194,
+        "build_ns": 1203367263
+      },
+      "probe": {
+        "correct": 16016,
+        "exact": 194,
+        "build_ns": 2206352124
+      }
+    }
+  ]
+}

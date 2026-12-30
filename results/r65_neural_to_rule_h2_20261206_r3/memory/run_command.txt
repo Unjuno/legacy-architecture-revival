@@ -1,0 +1,4 @@
+for seed in 41 53 67; do
+  /tmp/r65env/bin/python scripts/profile_r65_route_memory_v3.py --route teacher --seed "$seed" --development results/r65_neural_to_rule_h2_20261206_r3/data/development.jsonl --teacher-dir results/r65_neural_to_rule_h2_20261206_r3/teacher --extraction results/r65_neural_to_rule_h2_20261206_r3/extraction/extracted_rules.json --config experiments/r65_neural_to_rule/configuration_v3.json
+  /tmp/r65env/bin/python scripts/profile_r65_route_memory_v3.py --route student --seed "$seed" --development results/r65_neural_to_rule_h2_20261206_r3/data/development.jsonl --teacher-dir results/r65_neural_to_rule_h2_20261206_r3/teacher --extraction results/r65_neural_to_rule_h2_20261206_r3/extraction/extracted_rules.json --config experiments/r65_neural_to_rule/configuration_v3.json
+done

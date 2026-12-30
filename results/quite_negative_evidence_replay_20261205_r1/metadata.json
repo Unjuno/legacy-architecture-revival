@@ -1,0 +1,16 @@
+{
+  "run": "R54 initial negative evidence replay",
+  "execution_date": "2026-12-05",
+  "prologin_version": "2.3.0",
+  "problog_wheel_sha256": "8d18beae480bce9f54037dfa9cf8c058da874524c118d8ffae96fd210b68e71e",
+  "installed_problog_tree_sha256": "ab82411555d59504d9adc92a09dd506d5bb9900f142cebd368251169ed13f8e5",
+  "source_commit": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+  "preregister_commit": "0eb559e",
+  "runner_sha256": "078dd09c89916af6ad4614c22398bc9788ac56fde07509c6d4e20c4da5edc800",
+  "payload_requests": {
+    "json": 13,
+    "premises": 5,
+    "qe": 5
+  },
+  "scientific_adjudication": "INVALID_EXECUTION_INCOMPLETE_PREMISE_PROGRAM"
+}

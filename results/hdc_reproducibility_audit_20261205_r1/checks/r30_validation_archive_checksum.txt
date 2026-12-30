@@ -1,0 +1,8 @@
+$ sha256sum -c results/fewrel_validation_hdc_20261205_r1/SHA256SUMS
+experiments/r30_fewrel_validation_hdc/runner.py: OK
+scripts/verify_r30_fewrel_validation_hdc.py: OK
+scripts/analyze_r30_fewrel_validation.py: OK
+experiments/r30_fewrel_validation_hdc/source_manifest.json: OK
+results/fewrel_validation_hdc_20261205_r1/validation_predictions.json: OK
+results/fewrel_validation_hdc_20261205_r1/independent_audit.json: OK
+results/fewrel_validation_hdc_20261205_r1/analysis.json: OK

@@ -1,0 +1,7 @@
+Run command: python experiments/shruti_r15b/event_engine.py --manifest experiments/shruti_r15b/trace_manifest_v1.json --output results/shruti_r15b_event_transitions_20261210_attempt001/events.jsonl
+Exit code: 0
+Outcome: emitted six rows.
+
+Verifier command: python scripts/verify_shruti_r15b.py --manifest experiments/shruti_r15b/trace_manifest_v1.json --observed results/shruti_r15b_event_transitions_20261210_attempt001/events.jsonl --report results/shruti_r15b_event_transitions_20261210_attempt001/verification.json
+Exit code: 1
+Outcome: ModuleNotFoundError: No module named 'experiments' before the verifier read the observed events.

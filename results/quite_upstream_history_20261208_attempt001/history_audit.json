@@ -1,0 +1,240 @@
+{
+  "access_date": "2026-12-08",
+  "all_pull_request_count": 0,
+  "branches": [
+    {
+      "commit": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+      "name": "main"
+    }
+  ],
+  "code_path_count_by_commit": {
+    "09259acc226f4ff99d6f8b04e0f690ed33b69696": 31,
+    "0de840f070d831c8c8257ee5197c24fcc4438858": 0,
+    "2d5197b867452da937ab9cd44091ec962da8a0b4": 31,
+    "d4cbff0b02d7500af0ec31ad037db22ec795ccdc": 31,
+    "dd49122aafd1fd929497b0e66a4de0b7c9d3188e": 31
+  },
+  "code_path_lists_invariant_for_nonempty_trees": true,
+  "commit_count": 5,
+  "commits": [
+    {
+      "code_path_count": 31,
+      "date": "2025-02-21T15:39:40Z",
+      "message": "changes documented in CHANGELOG.md under 2025-02-21",
+      "sha": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+      "tree_sha": "2d5197b867452da937ab9cd44091ec962da8a0b4"
+    },
+    {
+      "code_path_count": 31,
+      "date": "2025-01-29T11:07:49Z",
+      "message": "changes documented in CHANGELOG.md under 2025-01-29",
+      "sha": "dd49122aafd1fd929497b0e66a4de0b7c9d3188e",
+      "tree_sha": "dd49122aafd1fd929497b0e66a4de0b7c9d3188e"
+    },
+    {
+      "code_path_count": 31,
+      "date": "2024-11-09T21:54:23Z",
+      "message": "added data archive for hf reader",
+      "sha": "d4cbff0b02d7500af0ec31ad037db22ec795ccdc",
+      "tree_sha": "d4cbff0b02d7500af0ec31ad037db22ec795ccdc"
+    },
+    {
+      "code_path_count": 31,
+      "date": "2024-11-08T13:00:00Z",
+      "message": "added experiment scripts",
+      "sha": "09259acc226f4ff99d6f8b04e0f690ed33b69696",
+      "tree_sha": "09259acc226f4ff99d6f8b04e0f690ed33b69696"
+    },
+    {
+      "code_path_count": 0,
+      "date": "2024-09-26T19:06:18Z",
+      "message": "Initial commit",
+      "sha": "0de840f070d831c8c8257ee5197c24fcc4438858",
+      "tree_sha": "0de840f070d831c8c8257ee5197c24fcc4438858"
+    }
+  ],
+  "construction_named_code_paths": [],
+  "limitations": [
+    "Only the public GitHub branch/commit metadata and tracked code files were screened.",
+    "This cannot rule out private author scripts, untracked files, external notebooks, or unpublished source-to-subnetwork records.",
+    "No dataset payload, evaluation split, raw BN asset, or model checkpoint was accessed by this history audit."
+  ],
+  "reader_source_inspections": [
+    {
+      "bytes": 18803,
+      "commit": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+      "keyword_matches": [
+        {
+          "line": 210,
+          "text": "def _generate_examples("
+        }
+      ],
+      "path": "data/quite.py",
+      "sha256": "ea8fbfd1c0aa4640ee492e252ecbf011558a60c022d860f98e6100078c9ab7a1"
+    },
+    {
+      "bytes": 9430,
+      "commit": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+      "keyword_matches": [
+        {
+          "line": 136,
+          "text": "print(f\"Generated {len(model_inputs['input_ids'])} instances for split {current_split}.\")"
+        },
+        {
+          "line": 218,
+          "text": "logging.info(f\"Generated {len(model_inputs['input_ids'])} training instances.\")"
+        }
+      ],
+      "path": "src/utils/preprocess_dataset.py",
+      "sha256": "91413844e07faf3f0ed19f3227298bb683f91467eec1b13524ce506fc594fea9"
+    },
+    {
+      "bytes": 6147,
+      "commit": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+      "keyword_matches": [],
+      "path": "src/utils/quite_dataset_loaders.py",
+      "sha256": "afb9e0ce3109ca489a283e960dc7ef60946de8a7e7bf896db3bd4463a813b06b"
+    },
+    {
+      "bytes": 18798,
+      "commit": "dd49122aafd1fd929497b0e66a4de0b7c9d3188e",
+      "keyword_matches": [
+        {
+          "line": 210,
+          "text": "def _generate_examples("
+        }
+      ],
+      "path": "data/quite.py",
+      "sha256": "8d89ef5a894a2f2776c3c5b3059ba3ffe7af9fee142d5b1ba51cb57812813b86"
+    },
+    {
+      "bytes": 9430,
+      "commit": "dd49122aafd1fd929497b0e66a4de0b7c9d3188e",
+      "keyword_matches": [
+        {
+          "line": 136,
+          "text": "print(f\"Generated {len(model_inputs['input_ids'])} instances for split {current_split}.\")"
+        },
+        {
+          "line": 218,
+          "text": "logging.info(f\"Generated {len(model_inputs['input_ids'])} training instances.\")"
+        }
+      ],
+      "path": "src/utils/preprocess_dataset.py",
+      "sha256": "91413844e07faf3f0ed19f3227298bb683f91467eec1b13524ce506fc594fea9"
+    },
+    {
+      "bytes": 6147,
+      "commit": "dd49122aafd1fd929497b0e66a4de0b7c9d3188e",
+      "keyword_matches": [],
+      "path": "src/utils/quite_dataset_loaders.py",
+      "sha256": "afb9e0ce3109ca489a283e960dc7ef60946de8a7e7bf896db3bd4463a813b06b"
+    },
+    {
+      "bytes": 18798,
+      "commit": "d4cbff0b02d7500af0ec31ad037db22ec795ccdc",
+      "keyword_matches": [
+        {
+          "line": 210,
+          "text": "def _generate_examples("
+        }
+      ],
+      "path": "data/quite.py",
+      "sha256": "8d89ef5a894a2f2776c3c5b3059ba3ffe7af9fee142d5b1ba51cb57812813b86"
+    },
+    {
+      "bytes": 9430,
+      "commit": "d4cbff0b02d7500af0ec31ad037db22ec795ccdc",
+      "keyword_matches": [
+        {
+          "line": 136,
+          "text": "print(f\"Generated {len(model_inputs['input_ids'])} instances for split {current_split}.\")"
+        },
+        {
+          "line": 218,
+          "text": "logging.info(f\"Generated {len(model_inputs['input_ids'])} training instances.\")"
+        }
+      ],
+      "path": "src/utils/preprocess_dataset.py",
+      "sha256": "91413844e07faf3f0ed19f3227298bb683f91467eec1b13524ce506fc594fea9"
+    },
+    {
+      "bytes": 6147,
+      "commit": "d4cbff0b02d7500af0ec31ad037db22ec795ccdc",
+      "keyword_matches": [],
+      "path": "src/utils/quite_dataset_loaders.py",
+      "sha256": "afb9e0ce3109ca489a283e960dc7ef60946de8a7e7bf896db3bd4463a813b06b"
+    },
+    {
+      "bytes": 18798,
+      "commit": "09259acc226f4ff99d6f8b04e0f690ed33b69696",
+      "keyword_matches": [
+        {
+          "line": 210,
+          "text": "def _generate_examples("
+        }
+      ],
+      "path": "data/quite.py",
+      "sha256": "8d89ef5a894a2f2776c3c5b3059ba3ffe7af9fee142d5b1ba51cb57812813b86"
+    },
+    {
+      "bytes": 9430,
+      "commit": "09259acc226f4ff99d6f8b04e0f690ed33b69696",
+      "keyword_matches": [
+        {
+          "line": 136,
+          "text": "print(f\"Generated {len(model_inputs['input_ids'])} instances for split {current_split}.\")"
+        },
+        {
+          "line": 218,
+          "text": "logging.info(f\"Generated {len(model_inputs['input_ids'])} training instances.\")"
+        }
+      ],
+      "path": "src/utils/preprocess_dataset.py",
+      "sha256": "91413844e07faf3f0ed19f3227298bb683f91467eec1b13524ce506fc594fea9"
+    },
+    {
+      "bytes": 6147,
+      "commit": "09259acc226f4ff99d6f8b04e0f690ed33b69696",
+      "keyword_matches": [],
+      "path": "src/utils/quite_dataset_loaders.py",
+      "sha256": "afb9e0ce3109ca489a283e960dc7ef60946de8a7e7bf896db3bd4463a813b06b"
+    }
+  ],
+  "repository": "https://github.com/boschresearch/quite-emnlp24",
+  "status": "NO_PUBLIC_CONSTRUCTION_ARTIFACT_FOUND_IN_INSPECTED_BRANCHES_OR_COMMIT_TREES",
+  "study": "QUITE official repository public history metadata screen",
+  "unique_tracked_code_paths_across_history": [
+    "data/quite.py",
+    "scripts/experiments/run_problog_evaluation.sh",
+    "scripts/experiments/run_prompting.sh",
+    "scripts/experiments/run_regression_evaluation.sh",
+    "scripts/experiments/run_textual_prediction_evaluation.sh",
+    "scripts/training/run_problog_fine_tuning.sh",
+    "scripts/training/run_regression_fine_tuning.sh",
+    "scripts/training/run_textual_prediction_fine_tuning.sh",
+    "src/constants.py",
+    "src/experiments/average_results.py",
+    "src/experiments/fine-tuning/evaluate_regression.py",
+    "src/experiments/fine-tuning/evaluate_textual_prediction.py",
+    "src/experiments/problog/evaluate_problog_model.py",
+    "src/experiments/problog/prompt_openai.py",
+    "src/experiments/prompting/evaluate_prompting_results.ipynb",
+    "src/experiments/prompting/launch_sglang_server.sh",
+    "src/experiments/prompting/prompt_llm.py",
+    "src/experiments/prompting/prompt_templates.py",
+    "src/experiments/src/message_handler.py",
+    "src/experiments/src/neuro_symbolic_generator.py",
+    "src/experiments/src/numeric_evaluator.py",
+    "src/experiments/static_baselines/predict_static_probs.ipynb",
+    "src/training/argument_classes.py",
+    "src/training/training_scripts/run_problog_fine_tuning.py",
+    "src/training/training_scripts/run_regression_fine_tuning.py",
+    "src/training/training_scripts/run_textual_prediction_fine_tuning.py",
+    "src/utils/base_prompt.py",
+    "src/utils/preprocess_dataset.py",
+    "src/utils/quite_dataset_loaders.py",
+    "tests/data_loader_test.py",
+    "tests/eval_unit_test.py"
+  ]
+}

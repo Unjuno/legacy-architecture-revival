@@ -1,0 +1,32 @@
+{
+  "confirmation_rejected": true,
+  "fixture": "hand_authored_nonregistered_sparse_record_manifest",
+  "full_candidate_bit_counts": {
+    "Concretion": 2,
+    "Double Elaboration": 14,
+    "Elaboration": 1,
+    "Reference Resolution": 1,
+    "Relation Concretion": 2,
+    "View Application": 1
+  },
+  "full_query_count": 1056,
+  "new_full_vs_witness_only_bits": {
+    "Concretion": 1,
+    "Double Elaboration": 13,
+    "Elaboration": 0,
+    "Reference Resolution": 0,
+    "Relation Concretion": 1,
+    "View Application": 0
+  },
+  "registered_records_or_labels_created": 0,
+  "semantic_gold_claim": false,
+  "status": "PASS_MECHANICS_ONLY",
+  "witness_only_candidate_bit_counts": {
+    "Concretion": 1,
+    "Double Elaboration": 1,
+    "Elaboration": 1,
+    "Reference Resolution": 1,
+    "Relation Concretion": 1,
+    "View Application": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "study_id": "R67",
+  "status": "POST_COMMIT_SMOKE_PASS",
+  "source_commit": "1110d3b",
+  "registered_r67_data_created": false,
+  "confirmation_data_created": false,
+  "temporary_train_dev_clusters": 2,
+  "development_audit": "PASS; zero errors; train/dev entity overlap zero",
+  "teacher_smoke": "three registered seeds, one epoch each; no result gates applied",
+  "probe_extraction": "three 16-rule compilations and per-seed runtime JSONs produced",
+  "environment_recorder": "PASS; AMD EPYC 9V74, five visible CPUs, cpufreq unavailable",
+  "source_manifest": "PASS; all listed source hashes match",
+  "interpretation": "Temporary mechanics only; no R67 accuracy, transfer, or efficiency result. Temporary data and checkpoints deleted automatically."
+}

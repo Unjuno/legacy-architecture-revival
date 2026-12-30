@@ -1,0 +1,14 @@
+{
+  "input_graphs": 240,
+  "target_files": 240,
+  "audit_files": 240,
+  "independent_oracle": "regex-position BFS; no R102 executor imports",
+  "phase": "full_target_audit",
+  "status": "PASS",
+  "error_count": 0,
+  "errors": [],
+  "elapsed_seconds": 58.483,
+  "archive_read_only": true,
+  "report_written_to_archive": false,
+  "audit_scope": "full independent inputs, regex oracle, target, audit metadata, and witness replay"
+}

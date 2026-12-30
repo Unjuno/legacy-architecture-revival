@@ -1,0 +1,7 @@
+{
+  "status": "PASS_SCHEMA_FEASIBILITY_EXPLORATORY",
+  "registered_commit": "7d1e3e4ba04c4a5b1a1ddedd73920fa746db139d",
+  "runner_sha256": "73c9d3ce28ed65d378fcbc96b2de98015468968622662a2f5ad3edaf06863471",
+  "profile_sha256": "07201c2ade6199157cbf4ea9d92c49306e93ae448259c5ed35093d9ef91e3fe9",
+  "note": "Completed after Amendment 001. This execution preceded the added clean-commit and code-hash guard; it is a preliminary successful replay, not the primary audit archive."
+}

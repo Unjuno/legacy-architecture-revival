@@ -1,0 +1,12 @@
+{
+  "cases_checked": 2,
+  "status": "PASS_INDEPENDENT_SAVED_OUTPUT_AUDIT",
+  "verified_fields": [
+    "polarity",
+    "edit_relation",
+    "composed_relation",
+    "answer",
+    "single_substitution_alignment",
+    "stage_timing_presence"
+  ]
+}

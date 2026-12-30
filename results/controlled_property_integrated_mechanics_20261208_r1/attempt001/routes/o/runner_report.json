@@ -1,0 +1,22 @@
+{
+  "backend": "python_sparse_dict_marker",
+  "claim_boundary": "oracle-input diagnostic only; excludes text acquisition and cannot count as deployable performance",
+  "clock_policy": "wall_perf_counter_ns_and_process_time_ns; frequency_unspecified",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "device": "cpu",
+  "extraction_count": 2496,
+  "extractions_sha256": "a88eb71a965e72524eff1320eb8c7351dcdd1b38966ab625f2dfe98220a6b63b",
+  "mode": "mechanics-only",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "precision": "exact_symbolic",
+  "prediction_count": 1664,
+  "predictions_sha256": "35f49538fa26a7e384914656031fc2791af3ae5d5f8b0e63cc9dc41a7bd5139c",
+  "python": "3.12.14",
+  "route": "O",
+  "status": "PASS_MECHANICS_ONLY",
+  "threads": 1,
+  "timing_group_count": 101,
+  "timing_records_sha256": "f43fa68f559c0663f0218f735b680161799535327ac1f9df393475e3520f98c9",
+  "world_count": 101,
+  "worlds_sha256": "a0e8d142d87ee2036d6d7e22a840375f4eb7bb2b3f9bf6379a48f5ae0985975d"
+}

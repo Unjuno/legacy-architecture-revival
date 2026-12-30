@@ -1,0 +1,18 @@
+{
+  "revision": "38778f89519a8d16e85b7d0524ab7933c686e0a1",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "cpu": [
+    0
+  ],
+  "hw": "model name\t: INTEL(R) XEON(R) PLATINUM 8573C",
+  "MHz": "cpu MHz\t\t: 2300.000",
+  "compile_ns": 654468828,
+  "thin_ns": {
+    "full": 10178712,
+    "mid4": 9386614,
+    "mid8": 8668210,
+    "mid16": 8278495,
+    "random8": 15163994
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "research/R87_FORMAL_VIEW_APPLICATION_H1_PLAN.md": "89fd72416c2cbe3db3a088ed9ae48961b053a1ac2d87e6f57acc52fe04aa396b",
+  "experiments/faustus_r87_view_application/mechanics.py": "a5efaac9780230fd1237d6b605bbce748ab5c4884343b4edd5a44e1106e5c61e",
+  "experiments/faustus_r87_view_application/templates.json": "b10b934c4b4a441ca50713f7cc09401b41bb712b9f472a6e4553ac50545deb16",
+  "experiments/faustus_r87_view_application/scenario_families.json": "0cffe398c81ebed928ab2bf2a4688374cc6aa827609198f1ef5949a1849cd437",
+  "experiments/faustus_r87_view_application/protocol_config.json": "5f4810317c790b5918f2d78648a22e4da74bbd83eb7ff1767ebf979a19546758",
+  "experiments/faustus_r87_view_application/model_manifest.json": "1b74886e69e3604d485578b1f415368d319bc1ea4bfd232103f3891a749ce554",
+  "experiments/faustus_r87_view_application/requirements.in": "2a8687b711c9c0cb139c7891d44dc72e0229cfca13bdd4af651bdfdad418b4a8",
+  "experiments/faustus_r87_view_application/requirements-lock.txt": "98f844e60109aca0564a2aa7b437b1f5d33bd6f394723075bbf680c04f16d40d",
+  "scripts/verify_r87_view_application_mechanics.py": "e5355b2353c9a427b1a5c58a32f47ee1188e3f38d333b5bb4032d4da581197f7",
+  "scripts/verify_r87_template_manifest.py": "b3afb84b8d3585ba29a65c00a3ab8a1ca025912c056be44ccff15c44c19c448a",
+  "scripts/verify_r87_scenario_manifest.py": "a0207e84305ddfd115645f60d747ca553a231e5e650647a34ce1d2b9f64cc344"
+}

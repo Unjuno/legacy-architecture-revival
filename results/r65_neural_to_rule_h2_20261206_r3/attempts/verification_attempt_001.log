@@ -1,0 +1,6 @@
+R65 v3 outcome verifier implementation attempt 001 (post-fit audit tool; no data or scores modified)
+
+Command failed while parsing the diagnostic oracle JSON object using the JSONL reader:
+JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+
+Cause: the verifier applied the JSONL helper to `oracle_rule_table.json`, which is a single JSON object. Correction: parse the oracle file as JSON and reserve the JSONL reader for line-delimited clusters/predictions. The corrected verifier is `scripts/verify_r65_h2_evaluation_v3.py`; its independent replay passes 1,200 clusters / 28,800 saved route outcomes with zero errors, recorded in `evaluation/independent_verification.json`.

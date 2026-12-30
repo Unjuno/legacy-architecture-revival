@@ -1,0 +1,25 @@
+{
+  "instances": 60,
+  "M0_Q0_exact_output": true,
+  "Q0_over_M0": {
+    "mean_ratio": 1.1167128170273428,
+    "ci95": [
+      1.1074628146743821,
+      1.1264208972324639
+    ],
+    "seed_clusters": 10,
+    "bootstrap_draws": 20000,
+    "bootstrap_seed": 20261207
+  },
+  "Mpath_over_M0_secondary": {
+    "mean_ratio": 1.102802759343443,
+    "ci95": [
+      1.091575593590623,
+      1.1143272825427366
+    ],
+    "seed_clusters": 10,
+    "bootstrap_draws": 20000,
+    "bootstrap_seed": 20261207
+  },
+  "interpretation": "Synthetic mechanism comparison; no H1/H2/H3 or historical-cause conclusion."
+}

@@ -1,0 +1,23 @@
+{
+  "3": {
+    "n": 61,
+    "changed_query": 0,
+    "changed_output": 0,
+    "adaptive": 42,
+    "fixed": 42
+  },
+  "4": {
+    "n": 47,
+    "changed_query": 29,
+    "changed_output": 5,
+    "adaptive": 35,
+    "fixed": 33
+  },
+  "5": {
+    "n": 233,
+    "changed_query": 174,
+    "changed_output": 78,
+    "adaptive": 51,
+    "fixed": 57
+  }
+}

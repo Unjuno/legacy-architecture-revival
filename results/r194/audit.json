@@ -1,0 +1,112 @@
+{
+  "included": 377,
+  "48": {
+    "uniform": {
+      "total_ns": 119332664,
+      "scan_ns": 4054888373,
+      "min_median_max_ns": [
+        113897.0,
+        165460.0,
+        5055272.0
+      ],
+      "repeat_calls": 282
+    },
+    "weighted": {
+      "total_ns": 150803200,
+      "scan_ns": 3650403797,
+      "min_median_max_ns": [
+        150214.0,
+        207084.0,
+        5004257.0
+      ],
+      "repeat_calls": 400
+    },
+    "different_trace": 376,
+    "different_model": 40,
+    "19401": {
+      "ci": [
+        -0.015625,
+        0.03125
+      ],
+      "uniform": 101,
+      "weighted": 102,
+      "wins": 2,
+      "losses": 1
+    },
+    "19402": {
+      "ci": [
+        -0.03125,
+        0.03125
+      ],
+      "uniform": 113,
+      "weighted": 113,
+      "wins": 2,
+      "losses": 2
+    },
+    "19403": {
+      "ci": [
+        -0.03125,
+        0.015625
+      ],
+      "uniform": 109,
+      "weighted": 108,
+      "wins": 1,
+      "losses": 2
+    }
+  },
+  "decision": "UNCERTAIN",
+  "56": {
+    "uniform": {
+      "total_ns": 203396330,
+      "scan_ns": 4054888373,
+      "min_median_max_ns": [
+        214598.0,
+        301423.5,
+        5189332.0
+      ],
+      "repeat_calls": 950
+    },
+    "weighted": {
+      "total_ns": 259686848,
+      "scan_ns": 3650403797,
+      "min_median_max_ns": [
+        273651.0,
+        383154.5,
+        5180793.0
+      ],
+      "repeat_calls": 1423
+    },
+    "different_trace": 381,
+    "different_model": 16,
+    "19401": {
+      "ci": [
+        -0.0234375,
+        0.0234375
+      ],
+      "uniform": 119,
+      "weighted": 119,
+      "wins": 1,
+      "losses": 1
+    },
+    "19402": {
+      "ci": [
+        0.0,
+        0.0234375
+      ],
+      "uniform": 124,
+      "weighted": 125,
+      "wins": 1,
+      "losses": 0
+    },
+    "19403": {
+      "ci": [
+        -0.0546875,
+        0.0
+      ],
+      "uniform": 122,
+      "weighted": 119,
+      "wins": 0,
+      "losses": 3
+    }
+  }
+}

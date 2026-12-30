@@ -1,0 +1,5 @@
+# R101 teacher depth-adequacy pilot 001 — attempt 002
+
+Status: **PARTIAL / LABELING NOT RUN**. The corrected closure labeler reached candidate selection but failed on program 101 fit graph 71: the sampled pool had no depth-3 positive. Full input-only rows were then inspected with the same closure implementation; per program/split, sampled pools lacked positives in 1–15 clusters at depth 1–4, with all deficits occurring in deeper strata. Every pool did contain negative candidates. No `label_manifest.json`, target files, or model fits were produced. This is a sampling-design failure, not a hypothesis result. Frozen input-only artifacts, code, and independent PASS audit are preserved here; none of these rows are eligible for fitting.
+
+Prospective Amendment 001 changes audit-only candidate pools from 64 sampled pairs to the complete 992 ordered non-self pair domain per derived head. It does not change the graph generator distribution, target balance, teacher, split seeds, or decision gate. A new attempt must use the amended code freeze and fresh generation; attempt-002 data will not be reused.

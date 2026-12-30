@@ -1,0 +1,7 @@
+{
+  "status": "FIXTURE_SCOPE_MISMATCH",
+  "failure": "The smoke fed fit-lineage template IDs 0-7 to the development parser, which is intentionally compiled only for held-out IDs 8-11.",
+  "predictions_or_metrics": false,
+  "corpus_rows_written": 0,
+  "correction": "Rewrite fixture rule/query text using development-only lineage IDs 8-9 and rerun."
+}

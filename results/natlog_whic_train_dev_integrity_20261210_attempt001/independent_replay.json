@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "aggregate_keys_checked": 9,
+      "all_independent_aggregates_match": true,
+      "split": "train"
+    },
+    {
+      "aggregate_keys_checked": 9,
+      "all_independent_aggregates_match": true,
+      "split": "dev"
+    },
+    {
+      "all_overlapping_keys_removed": true,
+      "overlap_group_count_matches": true,
+      "split": "cross_partition"
+    }
+  ],
+  "model_fit": false,
+  "row_content_emitted": false,
+  "status": "PASS_INDEPENDENT_TRAIN_DEV_REPLAY",
+  "test_accessed": false
+}

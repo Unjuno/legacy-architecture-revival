@@ -1,0 +1,21 @@
+{
+  "dev": {
+    "fits": 72,
+    "teacher_calls": 18432,
+    "unique_train": 18432,
+    "queries": 80000,
+    "transform_ns": 7523242,
+    "labeling_ns": 628100273,
+    "fit_ns": 304444415
+  },
+  "confirm": {
+    "fits": 96,
+    "teacher_calls": 24576,
+    "unique_train": 24576,
+    "queries": 80000,
+    "transform_ns": 7559219,
+    "labeling_ns": 800457956,
+    "fit_ns": 388256522
+  },
+  "selected": "E"
+}

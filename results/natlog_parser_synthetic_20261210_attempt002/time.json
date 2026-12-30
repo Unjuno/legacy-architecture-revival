@@ -1,0 +1,5 @@
+{
+  "measurement_scope": "one process loads parser and runs 11 registered synthetic sentences through tokenize, parse, target selection, polarity adapter and JSON serialization",
+  "peak_rss_kib": 142272,
+  "wall_seconds_single_subprocess": 1.5672
+}

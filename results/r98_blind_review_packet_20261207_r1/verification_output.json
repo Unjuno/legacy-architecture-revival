@@ -1,0 +1,10 @@
+{
+  "case_ids_opaque": true,
+  "case_rows": 5,
+  "clause_rows": 24,
+  "contract_sha256": "5cd59750c76de67fe090069853622889f18033c930fc928eab8e6d5c997dcd3f",
+  "declared_edges_and_expected_decisions_excluded": true,
+  "reviewer_response_fields_blank": true,
+  "sidecar_rows": 3,
+  "status": "BLIND_PACKET_VERIFICATION_PASS"
+}

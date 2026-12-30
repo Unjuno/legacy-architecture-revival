@@ -1,0 +1,7 @@
+{
+  "python": "3.12.14",
+  "nltk": "3.9.2",
+  "wordnet_reader": "nltk.corpus.reader.WordNetCorpusReader",
+  "database_package": "Princeton WordNet 3.0 WNdb-only",
+  "database_files_extracted_to": "/tmp/legacy-wn30/dict"
+}

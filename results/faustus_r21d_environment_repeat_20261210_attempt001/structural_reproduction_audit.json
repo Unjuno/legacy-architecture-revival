@@ -1,0 +1,579 @@
+{
+  "status": "PASS_EXACT_INPUT_AND_STRUCTURAL_OUTPUT_REPLAY",
+  "old_archive": "results/faustus_r21c_provenance_symmetry_20261207_r1",
+  "new_archive": "results/faustus_r21d_environment_repeat_20261210_attempt001",
+  "input_count_old": 60,
+  "input_count_new": 60,
+  "same_input_path_set": true,
+  "same_input_hash_count": 60,
+  "same_input_metadata_count": 60,
+  "metric_count_old": 60,
+  "metric_count_new": 60,
+  "structural_output_parity_count": 60,
+  "structural_fields_compared": [
+    "seed",
+    "nodes",
+    "degree",
+    "input_sha256",
+    "accepted_M0",
+    "accepted_hash_M0",
+    "descriptor_M0",
+    "descriptor_hash_M0",
+    "M0_stats",
+    "accepted_Mpath",
+    "accepted_hash_Mpath",
+    "descriptor_Mpath",
+    "descriptor_hash_Mpath",
+    "Mpath_stats",
+    "accepted_Q0",
+    "accepted_hash_Q0",
+    "descriptor_Q0",
+    "descriptor_hash_Q0",
+    "Q0_stats"
+  ],
+  "input_rows": [
+    {
+      "path": "inputs/s2101_n200_d2.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2101_n200_d32.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2101_n200_d8.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2101_n800_d2.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2101_n800_d32.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2101_n800_d8.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2203_n200_d2.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2203_n200_d32.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2203_n200_d8.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2203_n800_d2.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2203_n800_d32.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2203_n800_d8.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2309_n200_d2.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2309_n200_d32.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2309_n200_d8.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2309_n800_d2.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2309_n800_d32.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2309_n800_d8.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2411_n200_d2.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2411_n200_d32.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2411_n200_d8.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2411_n800_d2.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2411_n800_d32.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2411_n800_d8.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2503_n200_d2.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2503_n200_d32.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2503_n200_d8.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2503_n800_d2.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2503_n800_d32.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2503_n800_d8.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2609_n200_d2.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2609_n200_d32.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2609_n200_d8.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2609_n800_d2.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2609_n800_d32.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2609_n800_d8.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2711_n200_d2.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2711_n200_d32.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2711_n200_d8.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2711_n800_d2.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2711_n800_d32.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2711_n800_d8.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2801_n200_d2.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2801_n200_d32.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2801_n200_d8.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2801_n800_d2.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2801_n800_d32.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2801_n800_d8.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2903_n200_d2.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2903_n200_d32.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2903_n200_d8.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2903_n800_d2.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2903_n800_d32.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s2903_n800_d8.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s3001_n200_d2.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s3001_n200_d32.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s3001_n200_d8.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s3001_n800_d2.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s3001_n800_d32.json",
+      "same_metadata": true,
+      "same_sha256": true
+    },
+    {
+      "path": "inputs/s3001_n800_d8.json",
+      "same_metadata": true,
+      "same_sha256": true
+    }
+  ],
+  "metric_rows": [
+    {
+      "path": "inputs/s2101_n200_d2.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2101_n200_d32.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2101_n200_d8.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2101_n800_d2.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2101_n800_d32.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2101_n800_d8.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2203_n200_d2.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2203_n200_d32.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2203_n200_d8.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2203_n800_d2.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2203_n800_d32.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2203_n800_d8.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2309_n200_d2.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2309_n200_d32.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2309_n200_d8.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2309_n800_d2.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2309_n800_d32.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2309_n800_d8.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2411_n200_d2.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2411_n200_d32.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2411_n200_d8.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2411_n800_d2.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2411_n800_d32.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2411_n800_d8.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2503_n200_d2.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2503_n200_d32.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2503_n200_d8.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2503_n800_d2.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2503_n800_d32.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2503_n800_d8.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2609_n200_d2.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2609_n200_d32.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2609_n200_d8.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2609_n800_d2.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2609_n800_d32.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2609_n800_d8.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2711_n200_d2.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2711_n200_d32.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2711_n200_d8.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2711_n800_d2.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2711_n800_d32.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2711_n800_d8.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2801_n200_d2.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2801_n200_d32.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2801_n200_d8.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2801_n800_d2.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2801_n800_d32.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2801_n800_d8.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2903_n200_d2.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2903_n200_d32.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2903_n200_d8.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2903_n800_d2.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2903_n800_d32.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s2903_n800_d8.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s3001_n200_d2.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s3001_n200_d32.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s3001_n200_d8.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s3001_n800_d2.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s3001_n800_d32.json",
+      "structural_fields_equal": true
+    },
+    {
+      "path": "inputs/s3001_n800_d8.json",
+      "structural_fields_equal": true
+    }
+  ],
+  "scope": "Exact same-workload reproducibility audit; no independent task sample and no H1/H2/H3 inference."
+}

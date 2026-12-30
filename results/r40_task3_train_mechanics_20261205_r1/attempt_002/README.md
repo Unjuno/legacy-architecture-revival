@@ -1,0 +1,3 @@
+# Attempt 002 — lexical/state semantics error profile
+
+The train-only event parser covered all fact lines and all 2,700 annotated support references, but Q answered 590/900 questions (65.56%). Wrong outputs revealed two implementation defects: pickup phrases with a trailing “there” were stored with that word as part of the object key, and Q retained the first transition into a queried location instead of the most recent matching transition in a story. The first output/profile are preserved here. These are train-only engineering diagnostics; no validation/test data were opened. The event schema and efficiency hypothesis remain untested.

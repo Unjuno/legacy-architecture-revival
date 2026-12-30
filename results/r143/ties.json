@@ -1,0 +1,10 @@
+{
+  "known": {
+    "exact_tie": 147,
+    "floor_tie": 2
+  },
+  "fit": {
+    "strict_reversal": 3,
+    "floor_tie": 2
+  }
+}

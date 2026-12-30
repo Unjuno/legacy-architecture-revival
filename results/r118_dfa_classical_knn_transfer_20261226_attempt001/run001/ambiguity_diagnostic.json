@@ -1,0 +1,356 @@
+{
+  "status": "POSTHOC_DESCRIPTIVE_R118_AMBIGUITY_DIAGNOSTIC",
+  "source_results_sha256": "18e578ed7beed78f6715315319970a83c3340a34c58c6e1a6958be75391a11cd",
+  "n": 512,
+  "candidate_count_median": 4,
+  "candidate_count_max": 1067,
+  "unique_candidate_n": 162,
+  "multiple_candidate_n": 350,
+  "mean_inverse_candidate_count": 0.44970685295696067,
+  "bins_are_descriptive_not_preregistered": true,
+  "interpretation_limit": "The inverse candidate count is a reference expected exact-match rate only under a uniform prior among candidates consistent with the observed memberships. It is not a formal upper bound when other task-generation or training information changes posterior odds. This same development set was already evaluated; this diagnostic is not confirmatory and must not be used to tune a test result.",
+  "per_seed": {
+    "17": {
+      "candidate_bins": {
+        "unique": {
+          "A": {
+            "n": 162,
+            "correct": 162,
+            "rate": 1.0,
+            "uniform_candidate_reference": 1.0
+          },
+          "MLP_high": {
+            "n": 162,
+            "correct": 162,
+            "rate": 1.0,
+            "uniform_candidate_reference": 1.0
+          },
+          "KNN_high": {
+            "n": 162,
+            "correct": 162,
+            "rate": 1.0,
+            "uniform_candidate_reference": 1.0
+          }
+        },
+        "2_to_8": {
+          "A": {
+            "n": 191,
+            "correct": 62,
+            "rate": 0.32460732984293195,
+            "uniform_candidate_reference": 0.32388431812515583
+          },
+          "MLP_high": {
+            "n": 191,
+            "correct": 72,
+            "rate": 0.3769633507853403,
+            "uniform_candidate_reference": 0.32388431812515583
+          },
+          "KNN_high": {
+            "n": 191,
+            "correct": 66,
+            "rate": 0.34554973821989526,
+            "uniform_candidate_reference": 0.32388431812515583
+          }
+        },
+        "9_to_64": {
+          "A": {
+            "n": 103,
+            "correct": 4,
+            "rate": 0.038834951456310676,
+            "uniform_candidate_reference": 0.05822111738802861
+          },
+          "MLP_high": {
+            "n": 103,
+            "correct": 6,
+            "rate": 0.05825242718446602,
+            "uniform_candidate_reference": 0.05822111738802861
+          },
+          "KNN_high": {
+            "n": 103,
+            "correct": 7,
+            "rate": 0.06796116504854369,
+            "uniform_candidate_reference": 0.05822111738802861
+          }
+        },
+        "65_plus": {
+          "A": {
+            "n": 56,
+            "correct": 0,
+            "rate": 0.0,
+            "uniform_candidate_reference": 0.006986229662359846
+          },
+          "MLP_high": {
+            "n": 56,
+            "correct": 0,
+            "rate": 0.0,
+            "uniform_candidate_reference": 0.006986229662359846
+          },
+          "KNN_high": {
+            "n": 56,
+            "correct": 2,
+            "rate": 0.03571428571428571,
+            "uniform_candidate_reference": 0.006986229662359846
+          }
+        }
+      },
+      "paired_outcomes_mlp_high_vs_knn_high": {
+        "unique": {
+          "n": 162,
+          "both_correct": 162,
+          "mlp_only": 0,
+          "knn_only": 0,
+          "both_wrong": 0
+        },
+        "2_to_8": {
+          "n": 191,
+          "both_correct": 42,
+          "mlp_only": 30,
+          "knn_only": 24,
+          "both_wrong": 95
+        },
+        "9_to_64": {
+          "n": 103,
+          "both_correct": 3,
+          "mlp_only": 3,
+          "knn_only": 4,
+          "both_wrong": 93
+        },
+        "65_plus": {
+          "n": 56,
+          "both_correct": 0,
+          "mlp_only": 0,
+          "knn_only": 2,
+          "both_wrong": 54
+        }
+      }
+    },
+    "23": {
+      "candidate_bins": {
+        "unique": {
+          "A": {
+            "n": 162,
+            "correct": 162,
+            "rate": 1.0,
+            "uniform_candidate_reference": 1.0
+          },
+          "MLP_high": {
+            "n": 162,
+            "correct": 162,
+            "rate": 1.0,
+            "uniform_candidate_reference": 1.0
+          },
+          "KNN_high": {
+            "n": 162,
+            "correct": 162,
+            "rate": 1.0,
+            "uniform_candidate_reference": 1.0
+          }
+        },
+        "2_to_8": {
+          "A": {
+            "n": 191,
+            "correct": 62,
+            "rate": 0.32460732984293195,
+            "uniform_candidate_reference": 0.32388431812515583
+          },
+          "MLP_high": {
+            "n": 191,
+            "correct": 67,
+            "rate": 0.3507853403141361,
+            "uniform_candidate_reference": 0.32388431812515583
+          },
+          "KNN_high": {
+            "n": 191,
+            "correct": 66,
+            "rate": 0.34554973821989526,
+            "uniform_candidate_reference": 0.32388431812515583
+          }
+        },
+        "9_to_64": {
+          "A": {
+            "n": 103,
+            "correct": 4,
+            "rate": 0.038834951456310676,
+            "uniform_candidate_reference": 0.05822111738802861
+          },
+          "MLP_high": {
+            "n": 103,
+            "correct": 3,
+            "rate": 0.02912621359223301,
+            "uniform_candidate_reference": 0.05822111738802861
+          },
+          "KNN_high": {
+            "n": 103,
+            "correct": 7,
+            "rate": 0.06796116504854369,
+            "uniform_candidate_reference": 0.05822111738802861
+          }
+        },
+        "65_plus": {
+          "A": {
+            "n": 56,
+            "correct": 0,
+            "rate": 0.0,
+            "uniform_candidate_reference": 0.006986229662359846
+          },
+          "MLP_high": {
+            "n": 56,
+            "correct": 0,
+            "rate": 0.0,
+            "uniform_candidate_reference": 0.006986229662359846
+          },
+          "KNN_high": {
+            "n": 56,
+            "correct": 2,
+            "rate": 0.03571428571428571,
+            "uniform_candidate_reference": 0.006986229662359846
+          }
+        }
+      },
+      "paired_outcomes_mlp_high_vs_knn_high": {
+        "unique": {
+          "n": 162,
+          "both_correct": 162,
+          "mlp_only": 0,
+          "knn_only": 0,
+          "both_wrong": 0
+        },
+        "2_to_8": {
+          "n": 191,
+          "both_correct": 42,
+          "mlp_only": 25,
+          "knn_only": 24,
+          "both_wrong": 100
+        },
+        "9_to_64": {
+          "n": 103,
+          "both_correct": 1,
+          "mlp_only": 2,
+          "knn_only": 6,
+          "both_wrong": 94
+        },
+        "65_plus": {
+          "n": 56,
+          "both_correct": 0,
+          "mlp_only": 0,
+          "knn_only": 2,
+          "both_wrong": 54
+        }
+      }
+    },
+    "41": {
+      "candidate_bins": {
+        "unique": {
+          "A": {
+            "n": 162,
+            "correct": 162,
+            "rate": 1.0,
+            "uniform_candidate_reference": 1.0
+          },
+          "MLP_high": {
+            "n": 162,
+            "correct": 162,
+            "rate": 1.0,
+            "uniform_candidate_reference": 1.0
+          },
+          "KNN_high": {
+            "n": 162,
+            "correct": 162,
+            "rate": 1.0,
+            "uniform_candidate_reference": 1.0
+          }
+        },
+        "2_to_8": {
+          "A": {
+            "n": 191,
+            "correct": 62,
+            "rate": 0.32460732984293195,
+            "uniform_candidate_reference": 0.32388431812515583
+          },
+          "MLP_high": {
+            "n": 191,
+            "correct": 63,
+            "rate": 0.3298429319371728,
+            "uniform_candidate_reference": 0.32388431812515583
+          },
+          "KNN_high": {
+            "n": 191,
+            "correct": 66,
+            "rate": 0.34554973821989526,
+            "uniform_candidate_reference": 0.32388431812515583
+          }
+        },
+        "9_to_64": {
+          "A": {
+            "n": 103,
+            "correct": 4,
+            "rate": 0.038834951456310676,
+            "uniform_candidate_reference": 0.05822111738802861
+          },
+          "MLP_high": {
+            "n": 103,
+            "correct": 5,
+            "rate": 0.04854368932038835,
+            "uniform_candidate_reference": 0.05822111738802861
+          },
+          "KNN_high": {
+            "n": 103,
+            "correct": 7,
+            "rate": 0.06796116504854369,
+            "uniform_candidate_reference": 0.05822111738802861
+          }
+        },
+        "65_plus": {
+          "A": {
+            "n": 56,
+            "correct": 0,
+            "rate": 0.0,
+            "uniform_candidate_reference": 0.006986229662359846
+          },
+          "MLP_high": {
+            "n": 56,
+            "correct": 1,
+            "rate": 0.017857142857142856,
+            "uniform_candidate_reference": 0.006986229662359846
+          },
+          "KNN_high": {
+            "n": 56,
+            "correct": 2,
+            "rate": 0.03571428571428571,
+            "uniform_candidate_reference": 0.006986229662359846
+          }
+        }
+      },
+      "paired_outcomes_mlp_high_vs_knn_high": {
+        "unique": {
+          "n": 162,
+          "both_correct": 162,
+          "mlp_only": 0,
+          "knn_only": 0,
+          "both_wrong": 0
+        },
+        "2_to_8": {
+          "n": 191,
+          "both_correct": 35,
+          "mlp_only": 28,
+          "knn_only": 31,
+          "both_wrong": 97
+        },
+        "9_to_64": {
+          "n": 103,
+          "both_correct": 2,
+          "mlp_only": 3,
+          "knn_only": 5,
+          "both_wrong": 93
+        },
+        "65_plus": {
+          "n": 56,
+          "both_correct": 1,
+          "mlp_only": 0,
+          "knn_only": 1,
+          "both_wrong": 54
+        }
+      }
+    }
+  }
+}

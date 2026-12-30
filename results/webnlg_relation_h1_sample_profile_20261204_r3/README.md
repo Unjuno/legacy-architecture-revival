@@ -1,0 +1,3 @@
+# R8 sample profile attempt r3 — interrupted
+
+Status: **NOT_RUN / INTERRUPTED_BY_SOURCE_API_429**. The GitLab repository API allowed retrieval of the pinned English train XML for sizes 1 and 2, then returned HTTP 429 while fetching the first size-3 file. Thirty-two train XML files (4,331,586 bytes) and their individual hashes are retained in `source_cache`. No dev/test examples, model, predictions, or profile were produced. No official test payload was requested. This is an infrastructure failure, not a candidate result. Do not reuse this partial cache as a complete source. The next acquisition uses Git protocol v2 with a `blob:none` filter and sparse checkout restricted to pinned `release_v3.0/en/{train,dev}` paths. See `FAILED_ATTEMPT.json`.

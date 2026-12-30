@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/legacy-architecture-revival/experiments/r81_typed_ir/run_route.py", line 348, in <module>
+    main()
+  File "/workspace/legacy-architecture-revival/experiments/r81_typed_ir/run_route.py", line 220, in main
+    print(json.dumps({"event": "training_started", "method": args.method, "seed": args.seed,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 234, in dumps
+    return cls(
+           ^^^^
+TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'

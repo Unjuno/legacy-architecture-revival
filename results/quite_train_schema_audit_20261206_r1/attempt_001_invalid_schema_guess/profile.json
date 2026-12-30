@@ -1,0 +1,82 @@
+{
+  "HAILFINDER_requested": false,
+  "aggregate": {
+    "exact_target_duplicate_excess_count": 430,
+    "history_presence": {},
+    "missing_input_or_target": 430,
+    "nonempty_input_target": 0,
+    "normalized_skeleton_types_with_frequency_ge_2": 0,
+    "probability_literals": 0,
+    "rules": 0,
+    "scanner_supported": 0,
+    "scanner_unsupported": 430,
+    "target_length_bins_128_chars": {},
+    "token_overlap_bins": {},
+    "unique_exact_target_hashes": 0,
+    "unique_normalized_target_skeletons": 0
+  },
+  "interpretation": "A dependency-free syntactic inventory only; not a ProbLog parser or semantic validation.",
+  "metadata_git_blob_sha1": "0d568d0e7d92151994e374c2ffc55a6e6d3de55d",
+  "metadata_sha256": "19f9c3d23620f803f59d425f89f86c7a6875e84a8d1cf2a19831739b7f6d9818",
+  "model_fit_or_prediction": false,
+  "official_test_rows_requested": false,
+  "official_train_groups_requested": [
+    "ALARM",
+    "ASIA",
+    "CHILD",
+    "INSURANCE",
+    "MUNIN"
+  ],
+  "official_validation_rows_requested": false,
+  "payload_bytes": 388342,
+  "reserved_groups": [
+    "DIABETES",
+    "HEPAR2"
+  ],
+  "reserved_groups_requested": false,
+  "retained_text_targets_or_example_ids": false,
+  "rows": 430,
+  "run": "R78 QUITE numeric-premise train schema audit",
+  "runtime": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "scanner_family_counts": {},
+  "selected_official_train_subnetworks": 8,
+  "source_commit": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+  "source_payload_sha256_by_group": {
+    "ALARM": "b514e54baac791221338f0bfb0a1e0af0ebe251cdff3bbdc024fa52658cba885",
+    "ASIA": "fb89bb32bd0aad6c65b66cb2e466d00ee0c272bbc62f2ef13bc02b4b10875cb8",
+    "CHILD": "7f23c4b943a6538961069766d9cd584e7c3453b9bc80a526c71631677c5a60bc",
+    "INSURANCE": "22f9456d949e7e74b3849f0e305764c6c5b1a8d5551b3278b22bf507431cca05",
+    "MUNIN": "b6065070d7263554ddabc20a85c6abb0ea924f3379e3075616e08e53499ddd3d"
+  },
+  "status": "FAIL_SCHEMA_FEASIBILITY",
+  "subnetwork_profiles": {
+    "ALARM": {
+      "missing_input_or_target": 39,
+      "rows": 39,
+      "subnetworks": 1
+    },
+    "ASIA": {
+      "missing_input_or_target": 18,
+      "rows": 18,
+      "subnetworks": 1
+    },
+    "CHILD": {
+      "missing_input_or_target": 73,
+      "rows": 73,
+      "subnetworks": 2
+    },
+    "INSURANCE": {
+      "missing_input_or_target": 286,
+      "rows": 286,
+      "subnetworks": 3
+    },
+    "MUNIN": {
+      "missing_input_or_target": 14,
+      "rows": 14,
+      "subnetworks": 1
+    }
+  }
+}

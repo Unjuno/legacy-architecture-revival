@@ -1,0 +1,14 @@
+{
+  "observed_date_utc": "2026-12-10",
+  "paper_cited_repository": "https://github.com/kkkkarry/LogicGraph",
+  "github_repository_api": {
+    "status": 404,
+    "response": "Not Found"
+  },
+  "git_ls_remote_head": {
+    "exit_status": 128,
+    "stderr": "remote: Repository not found.\nfatal: repository 'https://github.com/kkkkarry/LogicGraph.git/' not found"
+  },
+  "interpretation": "The cited public route was inaccessible at this observation. This does not establish that no private, unpublished, or alternate release exists.",
+  "data_or_code_payload_requested": false
+}

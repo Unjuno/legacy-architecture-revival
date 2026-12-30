@@ -1,0 +1,97 @@
+{
+  "github": {
+    "default_branch": "main",
+    "license_spdx": null,
+    "repository": "SasanoLab/FrameBench",
+    "url": "https://github.com/SasanoLab/FrameBench"
+  },
+  "huggingface": {
+    "cl-nagoya/FrameBench": {
+      "features": [
+        "original_qa_id",
+        "lex_unit_name",
+        "question",
+        "sentence_a",
+        "sentence_b",
+        "sentence_a_prime",
+        "sentence_b_prime",
+        "match_answer_annotator1_ab",
+        "match_answer_annotator1_prime",
+        "quality_annotator1_ab",
+        "quality_annotator1_prime",
+        "match_answer_annotator2_ab",
+        "match_answer_annotator2_prime",
+        "quality_annotator2_ab",
+        "quality_annotator2_prime",
+        "match_answer_annotator3_ab",
+        "match_answer_annotator3_prime",
+        "quality_annotator3_ab",
+        "quality_annotator3_prime"
+      ],
+      "gated": false,
+      "id": "cl-nagoya/FrameBench",
+      "last_modified": "2026-04-30T06:36:11.000Z",
+      "license": null,
+      "private": false,
+      "siblings": [
+        ".gitattributes",
+        "README.md",
+        "data/train-00000-of-00001.parquet"
+      ],
+      "splits": [
+        {
+          "name": "train",
+          "num_bytes": 269377,
+          "num_examples": 731
+        }
+      ]
+    },
+    "cl-nagoya/jFrameBench": {
+      "features": [
+        "original_qa_id",
+        "lex_unit_name",
+        "question",
+        "sentence_a",
+        "sentence_b",
+        "sentence_a_prime",
+        "sentence_b_prime",
+        "match_answer_annotator1_ab",
+        "match_answer_annotator1_prime",
+        "quality_annotator1_ab",
+        "quality_annotator1_prime",
+        "match_answer_annotator2_ab",
+        "match_answer_annotator2_prime",
+        "quality_annotator2_ab",
+        "quality_annotator2_prime",
+        "match_answer_annotator3_ab",
+        "match_answer_annotator3_prime",
+        "quality_annotator3_ab",
+        "quality_annotator3_prime"
+      ],
+      "gated": false,
+      "id": "cl-nagoya/jFrameBench",
+      "last_modified": "2026-03-14T13:16:10.000Z",
+      "license": "apache-2.0",
+      "private": false,
+      "siblings": [
+        ".gitattributes",
+        "README.md",
+        "data/train-00000-of-00001.parquet"
+      ],
+      "splits": [
+        {
+          "name": "train",
+          "num_bytes": 247664,
+          "num_examples": 549
+        }
+      ]
+    }
+  },
+  "paper": {
+    "acl_anthology": "2026.findings-emnlp.2012",
+    "arxiv": "2609.03370v1",
+    "doi": "10.18653/2026.findings-emnlp.2012",
+    "title": "FrameBench: A Language Understanding Benchmark Based on Frame Semantics"
+  },
+  "scope": "public metadata only; no Hugging Face parquet/JSONL or FrameNet source files requested"
+}

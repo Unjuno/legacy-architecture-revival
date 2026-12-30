@@ -1,0 +1,16 @@
+{
+  "dataset": "FewRel 1.0",
+  "dataset_license": "CC BY-SA 4.0",
+  "source_commit": "278a2315d2138810a379cd8d5718914dc56e2582",
+  "train_blob_sha1": "4fee283724b455bab1fcbf76bfdef02283bb44f5",
+  "train_sha256": "8e9e58a05d559be773cbe18a8d4a16ba17e6d397663f9f05a056f894a94b92c1",
+  "r22_episode_archive_sha256": "28d198bd150013e5b4eabff9e294ec97c110a1d1dfd11b67d408b85061ec564b",
+  "r23_episode_archive_sha256": "23e137cd9ece6537d3cb8168c401586b10a78ffb8205f6ea9d597cbdbab999d7",
+  "r22_excluded_ids_sha256": "79596f00cb69ad0d2974dd81b789a47f5e18e66c6e90cd9a5f4fde907da9ba87",
+  "r23_excluded_ids_sha256": "b59cddc8bf371532a63e293fa6e72ca05fbafb8489cadb860de98e2963e11e4f",
+  "validation_accessed": false,
+  "hidden_test_accessed": false,
+  "model_manifest": "experiments/r18_minilm_h1/model_manifest_v1.json",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "model_manifest_sha256": "ec578f13bc202a9697f53b5bbf3fbd34510a0f4b18b5f2290ef6f6ce2328aa86"
+}

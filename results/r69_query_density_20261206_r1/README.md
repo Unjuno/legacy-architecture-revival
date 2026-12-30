@@ -1,0 +1,5 @@
+# R69 query-density study
+
+R69 tests when graph-level closure amortization makes marker passing faster than an adequate 5,569-parameter path-feature MLP. The confirmation result is **MIXED**: Q=8 and Q=32 fail the 2× speed family rule; Q=128 and Q=256 pass in all nine program × seed cells. Both routes score 100% throughout; the 498-byte marker tables use markedly less isolated memory than the 24,998-byte MLP checkpoints. Lowest passing workload: 128 queries per 62-node graph.
+
+This is conditional evidence for three already-known synthetic one-step programs on one CPU host. It does not demonstrate new-program generalization, NLP extraction, a broad architecture advantage, or historical causation. The overall research goal remains ACTIVE. Full results, limits, raw outputs, source hashes and reproduction steps are in [the report](REPORT.md), [confirmation data/audits](confirmation/README.md), [preregistration](../../research/R69_QUERY_DENSITY_H3_PREREGISTRATION.md), and [execution record](../../research/R69_EXECUTION.md).

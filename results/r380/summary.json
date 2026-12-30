@@ -1,0 +1,144 @@
+{
+  "arms": {
+    "C": {
+      "exact": 316,
+      "by_seed": [
+        108,
+        109,
+        99
+      ],
+      "accuracy": 0.9806925455729166,
+      "removed_rows": 0,
+      "affected_banks": 0,
+      "affected_selection": 0,
+      "changed_queries": 0
+    },
+    "X": {
+      "exact": 311,
+      "by_seed": [
+        105,
+        107,
+        99
+      ],
+      "accuracy": 0.981201171875,
+      "removed_rows": 375,
+      "affected_banks": 375,
+      "affected_selection": 371,
+      "changed_queries": 328
+    },
+    "G": {
+      "exact": 310,
+      "by_seed": [
+        104,
+        108,
+        98
+      ],
+      "accuracy": 0.9807332356770834,
+      "removed_rows": 899,
+      "affected_banks": 375,
+      "affected_selection": 371,
+      "changed_queries": 346
+    },
+    "R": {
+      "exact": 316,
+      "by_seed": [
+        108,
+        109,
+        99
+      ],
+      "accuracy": 0.9806111653645834,
+      "removed_rows": 375,
+      "affected_banks": 375,
+      "affected_selection": 35,
+      "changed_queries": 26
+    },
+    "K": {
+      "exact": 316,
+      "by_seed": [
+        108,
+        109,
+        99
+      ],
+      "accuracy": 0.9806111653645834,
+      "removed_rows": 899,
+      "affected_banks": 375,
+      "affected_selection": 80,
+      "changed_queries": 62
+    },
+    "P": {
+      "exact": 315,
+      "by_seed": [
+        107,
+        109,
+        99
+      ],
+      "accuracy": 0.9817911783854166,
+      "removed_rows": 375,
+      "affected_banks": 375,
+      "affected_selection": 375,
+      "changed_queries": 295
+    },
+    "T": {
+      "exact": 242,
+      "by_seed": [
+        81,
+        78,
+        83
+      ],
+      "accuracy": 0.9555867513020834
+    }
+  },
+  "contrasts": {
+    "R-X": {
+      "delta": 0.013020833333333334,
+      "gains": 14,
+      "losses": 9,
+      "same": 361,
+      "lo": -0.0234375,
+      "hi": 0.049479166666666664,
+      "decision": "FAIL"
+    },
+    "K-G": {
+      "delta": 0.015625,
+      "gains": 14,
+      "losses": 8,
+      "same": 362,
+      "lo": -0.018229166666666668,
+      "hi": 0.049479166666666664,
+      "decision": "FAIL"
+    },
+    "G-T": {
+      "delta": 0.17708333333333334,
+      "gains": 83,
+      "losses": 15,
+      "same": 286,
+      "lo": 0.1328125,
+      "hi": 0.21875,
+      "decision": "PASS"
+    },
+    "P-X": {
+      "delta": 0.010416666666666666,
+      "gains": 15,
+      "losses": 11,
+      "same": 358
+    },
+    "C-X": {
+      "delta": 0.013020833333333334,
+      "gains": 14,
+      "losses": 9,
+      "same": 361
+    },
+    "C-G": {
+      "delta": 0.015625,
+      "gains": 14,
+      "losses": 8,
+      "same": 362
+    },
+    "X-G": {
+      "delta": 0.0026041666666666665,
+      "gains": 4,
+      "losses": 3,
+      "same": 377
+    }
+  }
+}

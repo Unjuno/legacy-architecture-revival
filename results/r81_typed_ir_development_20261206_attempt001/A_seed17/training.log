@@ -1,0 +1,50 @@
+{"event": "training_started", "method": "A_direct", "seed": 17, "fit_rows": 2483, "dev_rows": 827, "start_epoch": 0}
+{"event": "training_heartbeat", "epoch": 1, "steps": 100, "total_steps": 621, "mean_recent_loss": 1.6991779673099519, "elapsed_seconds": 151.17485080900224}
+{"event": "training_heartbeat", "epoch": 1, "steps": 200, "total_steps": 621, "mean_recent_loss": 0.539158924818039, "elapsed_seconds": 304.53275071499957}
+{"event": "training_heartbeat", "epoch": 1, "steps": 300, "total_steps": 621, "mean_recent_loss": 0.23109452292323113, "elapsed_seconds": 462.33090304899815}
+{"event": "training_heartbeat", "epoch": 1, "steps": 400, "total_steps": 621, "mean_recent_loss": 0.1714009816199541, "elapsed_seconds": 622.1802712720018}
+{"event": "training_heartbeat", "epoch": 1, "steps": 500, "total_steps": 621, "mean_recent_loss": 0.1310550382733345, "elapsed_seconds": 778.2816209410012}
+{"event": "training_heartbeat", "epoch": 1, "steps": 600, "total_steps": 621, "mean_recent_loss": 0.09924551825970411, "elapsed_seconds": 926.6332049200064}
+{"event": "checkpoint_write_started", "epoch": 1}
+{"event": "epoch_complete", "epoch": 1, "mean_batch_loss": 0.46567214700286896, "seconds": 958.682456365008, "steps": 621, "checkpoint_sha256": "e07f2c22f5634900a0f4e479276f11aaa07e11011f17de4dee0d981e95d611ff"}
+{"event": "training_heartbeat", "epoch": 2, "steps": 100, "total_steps": 621, "mean_recent_loss": 0.08051245788112282, "elapsed_seconds": 151.74644006301241}
+{"event": "training_heartbeat", "epoch": 2, "steps": 200, "total_steps": 621, "mean_recent_loss": 0.06914115592837333, "elapsed_seconds": 304.349682362008}
+{"event": "training_heartbeat", "epoch": 2, "steps": 300, "total_steps": 621, "mean_recent_loss": 0.04950066093355417, "elapsed_seconds": 450.56243842800905}
+{"event": "training_heartbeat", "epoch": 2, "steps": 400, "total_steps": 621, "mean_recent_loss": 0.0295289984124247, "elapsed_seconds": 597.605059006004}
+{"event": "training_heartbeat", "epoch": 2, "steps": 500, "total_steps": 621, "mean_recent_loss": 0.028847364669200033, "elapsed_seconds": 747.2627816270106}
+{"event": "training_heartbeat", "epoch": 2, "steps": 600, "total_steps": 621, "mean_recent_loss": 0.026905804098933003, "elapsed_seconds": 896.4650802750111}
+{"event": "checkpoint_write_started", "epoch": 2}
+{"event": "epoch_complete", "epoch": 2, "mean_batch_loss": 0.04634274226220043, "seconds": 927.2879183440091, "steps": 621, "checkpoint_sha256": "ec66426af64f8813b12b9707b1e28e77dbbc5030bf791566ec6ca0c486d612a4"}
+{"event": "training_heartbeat", "epoch": 3, "steps": 100, "total_steps": 621, "mean_recent_loss": 0.016957256575115025, "elapsed_seconds": 154.41936033099773}
+{"event": "training_heartbeat", "epoch": 3, "steps": 200, "total_steps": 621, "mean_recent_loss": 0.01896359522623243, "elapsed_seconds": 304.04385279200505}
+{"event": "training_heartbeat", "epoch": 3, "steps": 300, "total_steps": 621, "mean_recent_loss": 0.01247565281635616, "elapsed_seconds": 456.3831410249986}
+{"event": "training_heartbeat", "epoch": 3, "steps": 400, "total_steps": 621, "mean_recent_loss": 0.012865485782967881, "elapsed_seconds": 610.5233951039991}
+{"event": "training_heartbeat", "epoch": 3, "steps": 500, "total_steps": 621, "mean_recent_loss": 0.011882278184202733, "elapsed_seconds": 765.0932791590021}
+{"event": "training_heartbeat", "epoch": 3, "steps": 600, "total_steps": 621, "mean_recent_loss": 0.005399258001853013, "elapsed_seconds": 918.3685540440056}
+{"event": "checkpoint_write_started", "epoch": 3}
+{"event": "epoch_complete", "epoch": 3, "mean_batch_loss": 0.012837749994789203, "seconds": 950.9018942819966, "steps": 621, "checkpoint_sha256": "db33052f82b28d987f92ad6305ca580536578de4d7736efbd236c39283bf9e57"}
+{"event": "training_heartbeat", "epoch": 4, "steps": 100, "total_steps": 621, "mean_recent_loss": 0.008605753713200102, "elapsed_seconds": 149.94580749400484}
+{"event": "training_heartbeat", "epoch": 4, "steps": 200, "total_steps": 621, "mean_recent_loss": 0.008992455817569862, "elapsed_seconds": 302.95846981499926}
+{"event": "training_heartbeat", "epoch": 4, "steps": 300, "total_steps": 621, "mean_recent_loss": 0.006894997497365694, "elapsed_seconds": 456.35867481199966}
+{"event": "training_heartbeat", "epoch": 4, "steps": 400, "total_steps": 621, "mean_recent_loss": 0.008302043471339858, "elapsed_seconds": 608.891262531004}
+{"event": "training_heartbeat", "epoch": 4, "steps": 500, "total_steps": 621, "mean_recent_loss": 0.005956815937097417, "elapsed_seconds": 759.3532738140057}
+{"event": "training_heartbeat", "epoch": 4, "steps": 600, "total_steps": 621, "mean_recent_loss": 0.007031474470641115, "elapsed_seconds": 907.4036522670067}
+{"event": "checkpoint_write_started", "epoch": 4}
+{"event": "epoch_complete", "epoch": 4, "mean_batch_loss": 0.0076751430652868425, "seconds": 937.4608739510004, "steps": 621, "checkpoint_sha256": "c4388a2ee825075441de693a9a65421e9ab2b4ba48f41b5202d085c0a8769542"}
+{"event": "training_heartbeat", "epoch": 5, "steps": 100, "total_steps": 621, "mean_recent_loss": 0.0063897735462524, "elapsed_seconds": 144.05706506900606}
+{"event": "training_heartbeat", "epoch": 5, "steps": 200, "total_steps": 621, "mean_recent_loss": 0.00561169201759185, "elapsed_seconds": 289.10286997500225}
+{"event": "training_heartbeat", "epoch": 5, "steps": 300, "total_steps": 621, "mean_recent_loss": 0.006741135409101844, "elapsed_seconds": 433.51690840399533}
+{"event": "training_heartbeat", "epoch": 5, "steps": 400, "total_steps": 621, "mean_recent_loss": 0.00641775882570073, "elapsed_seconds": 580.9356662479986}
+{"event": "training_heartbeat", "epoch": 5, "steps": 500, "total_steps": 621, "mean_recent_loss": 0.006331175670675293, "elapsed_seconds": 730.5409656260017}
+{"event": "training_heartbeat", "epoch": 5, "steps": 600, "total_steps": 621, "mean_recent_loss": 0.004717252353802905, "elapsed_seconds": 880.1013243280031}
+{"event": "checkpoint_write_started", "epoch": 5}
+{"event": "epoch_complete", "epoch": 5, "mean_batch_loss": 0.00608852235047567, "seconds": 911.5863126129989, "steps": 621, "checkpoint_sha256": "9e662ae882f6cd5a4f259b7764458ca671c93ae583ece6478065eec8f06e9bb3"}
+{"event": "generation_progress", "rows": 100, "total": 827}
+{"event": "generation_progress", "rows": 200, "total": 827}
+{"event": "generation_progress", "rows": 300, "total": 827}
+{"event": "generation_progress", "rows": 400, "total": 827}
+{"event": "generation_progress", "rows": 500, "total": 827}
+{"event": "generation_progress", "rows": 600, "total": 827}
+{"event": "generation_progress", "rows": 700, "total": 827}
+{"event": "generation_progress", "rows": 800, "total": 827}
+{"event": "run_complete", "prediction_rows": 827, "predictions_sha256": "2e60eaa61dce3ad966a96b48a9d02140606ba0575ceaa6afb9eefbeda146f6b0", "model_state_sha256": "2d3f769963b88f78efdde62aa59fa15c71da66b0c5b8a70ed000f891913b1b34"}

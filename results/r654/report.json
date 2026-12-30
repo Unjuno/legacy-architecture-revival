@@ -1,0 +1,82 @@
+{
+  "possible": 586,
+  "novel_possible": 17,
+  "additive": {
+    "exact": 328,
+    "gains": 95,
+    "losses": 34,
+    "novel_exact": 2,
+    "novel_emitted": 10,
+    "novel_correct": 5,
+    "size": 516,
+    "micro_f1": 0.7569164652162235
+  },
+  "linear": {
+    "exact": 323,
+    "gains": 89,
+    "losses": 33,
+    "novel_exact": 2,
+    "novel_emitted": 10,
+    "novel_correct": 5,
+    "size": 524,
+    "micro_f1": 0.753842005931518
+  },
+  "65401": {
+    "exact": 281,
+    "gains": 90,
+    "losses": 76,
+    "novel_exact": 2,
+    "novel_emitted": 20,
+    "novel_correct": 6,
+    "size": 488,
+    "micro_f1": 0.7252747252747253
+  },
+  "65402": {
+    "exact": 279,
+    "gains": 93,
+    "losses": 81,
+    "novel_exact": 2,
+    "novel_emitted": 20,
+    "novel_correct": 6,
+    "size": 499,
+    "micro_f1": 0.7320612738511153
+  },
+  "65403": {
+    "exact": 288,
+    "gains": 89,
+    "losses": 68,
+    "novel_exact": 1,
+    "novel_emitted": 11,
+    "novel_correct": 4,
+    "size": 491,
+    "micro_f1": 0.7371244635193133
+  },
+  "65404": {
+    "exact": 278,
+    "gains": 91,
+    "losses": 80,
+    "novel_exact": 1,
+    "novel_emitted": 16,
+    "novel_correct": 6,
+    "size": 478,
+    "micro_f1": 0.7328693790149893
+  },
+  "65405": {
+    "exact": 278,
+    "gains": 85,
+    "losses": 74,
+    "novel_exact": 0,
+    "novel_emitted": 14,
+    "novel_correct": 3,
+    "size": 485,
+    "micro_f1": 0.7294751009421265
+  },
+  "primary": {
+    "delta": -0.06145833333333333,
+    "interval": [
+      -0.08352632711714103,
+      -0.04145744833671942
+    ],
+    "status": "FAIL"
+  }
+}

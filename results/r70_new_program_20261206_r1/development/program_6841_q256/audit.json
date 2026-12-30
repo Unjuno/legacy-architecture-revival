@@ -1,0 +1,23 @@
+{
+  "clusters": 300,
+  "data_sha256": "d687dfb1d00b28a9bb9839e533c0338a84aff9b144a6a6ef37a945ae6142cfcf",
+  "error_count": 0,
+  "first_errors": [],
+  "label_counts": {
+    "4:FALSE": 9600,
+    "4:TRUE": 9600,
+    "5:FALSE": 9600,
+    "5:TRUE": 9600,
+    "6:FALSE": 9600,
+    "6:TRUE": 9600,
+    "7:FALSE": 9600,
+    "7:TRUE": 9600
+  },
+  "manifest_sha256": "f9f9f450aebf2a2c08820ddce3959cd5356f519cf5d855c1e78ca8bf5a2c0ee0",
+  "oracle_use": "independent seed-reconstructed truth used only for audit",
+  "program_seed": 6841,
+  "query_count": 256,
+  "stage": "development",
+  "status": "PASS",
+  "study_id": "R70"
+}

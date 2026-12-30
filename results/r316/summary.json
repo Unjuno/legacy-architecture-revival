@@ -1,0 +1,123 @@
+{
+  "NN": {
+    "counts": {
+      "tier": 65,
+      "exact": 967,
+      "tie": 45,
+      "cap": 24,
+      "beaten": 51
+    },
+    "accuracy": 0.9813232421875,
+    "gained": 0,
+    "lost": 0
+  },
+  "WN": {
+    "counts": {
+      "beaten": 85,
+      "exact": 968,
+      "tier": 10,
+      "tie": 65,
+      "cap": 24
+    },
+    "accuracy": 0.9817301432291666,
+    "gained": 1,
+    "lost": 0
+  },
+  "NW": {
+    "counts": {
+      "tier": 65,
+      "exact": 970,
+      "tie": 43,
+      "cap": 24,
+      "beaten": 50
+    },
+    "accuracy": 0.9821912977430556,
+    "gained": 9,
+    "lost": 6
+  },
+  "WW": {
+    "counts": {
+      "exact": 980,
+      "tier": 10,
+      "tie": 64,
+      "cap": 24,
+      "beaten": 74
+    },
+    "accuracy": 0.9840901692708334,
+    "gained": 19,
+    "lost": 6
+  },
+  "N": {
+    "mean_size": 67.36805555555556,
+    "mean_ms": 2.173907333333333,
+    "min_median_max_ms": [
+      0.448321,
+      1.057328,
+      26.091498
+    ]
+  },
+  "W": {
+    "mean_size": 230.58159722222223,
+    "mean_ms": 5.534248881944445,
+    "min_median_max_ms": [
+      0.472302,
+      2.0266625,
+      45.62203
+    ]
+  },
+  "H06": {
+    "mean": 0.011284722222222222,
+    "ci99": [
+      [
+        -0.0026041666666666665,
+        0.0390625
+      ],
+      [
+        0.0,
+        0.020833333333333332
+      ],
+      [
+        -0.013020833333333334,
+        0.033854166666666664
+      ]
+    ],
+    "decision": "UNCERTAIN"
+  },
+  "H03": {
+    "ci99": [
+      [
+        0.2874075392120111,
+        0.632374666197162
+      ],
+      [
+        0.3883633720224652,
+        0.7112413675888178
+      ],
+      [
+        0.2708472751554024,
+        0.5973640916015452
+      ]
+    ],
+    "decision": "UNCERTAIN"
+  },
+  "missing_shortlist_initial_gap": {
+    "1": 3,
+    "2": 12,
+    "4": 5,
+    "3": 4
+  },
+  "transitions": {
+    "tier to exact": 10,
+    "exact to exact": 961,
+    "tier to tier": 10,
+    "tier to tie": 22,
+    "tie to tie": 35,
+    "cap to cap": 24,
+    "beaten to beaten": 50,
+    "tier to beaten": 23,
+    "exact to tie": 6,
+    "tie to exact": 9,
+    "beaten to tie": 1,
+    "tie to beaten": 1
+  }
+}

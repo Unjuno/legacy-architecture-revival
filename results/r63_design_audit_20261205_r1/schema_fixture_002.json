@@ -1,0 +1,58 @@
+{
+  "cells": 48,
+  "dataset_generated": false,
+  "failed_cells": [],
+  "matched_cells": 48,
+  "observed_fact_relation_counts_per_cell": {
+    "assigned_to": 4,
+    "contains": 4,
+    "derived_from": 4,
+    "precedes": 4
+  },
+  "orientation_counts": {
+    "assigned_to": {
+      "forward": 42,
+      "reverse": 42
+    },
+    "contains": {
+      "forward": 42,
+      "reverse": 42
+    },
+    "derived_from": {
+      "forward": 42,
+      "reverse": 42
+    },
+    "precedes": {
+      "forward": 42,
+      "reverse": 42
+    }
+  },
+  "schema_count": 24,
+  "schema_slot_counts_not_observed_fact_counts": {
+    "assigned_to": {
+      "body1": 6,
+      "body2": 6,
+      "distractor": 6,
+      "head": 6
+    },
+    "contains": {
+      "body1": 6,
+      "body2": 6,
+      "distractor": 6,
+      "head": 6
+    },
+    "derived_from": {
+      "body1": 6,
+      "body2": 6,
+      "distractor": 6,
+      "head": 6
+    },
+    "precedes": {
+      "body1": 6,
+      "body2": 6,
+      "distractor": 6,
+      "head": 6
+    }
+  },
+  "status": "PASS_MECHANICS_ONLY"
+}

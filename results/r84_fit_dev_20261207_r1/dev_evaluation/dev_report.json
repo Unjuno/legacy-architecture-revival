@@ -1,0 +1,51 @@
+{
+  "all_mlp_adequate": false,
+  "confirmation_allowed": false,
+  "dev_parse_ns": 147861282,
+  "dev_sha256": "8ff535e05d7008db83debcb8c9a784aa1b94a8b486d359cabc91f30734c28a5c",
+  "dev_theories": 1000,
+  "fit_parse_ns": 118374040,
+  "fit_sha256": "12ab1a276c683b4cec1b0fea175dccd5402e8bf79b11619d61e14160c4138be9",
+  "fit_theories": 1000,
+  "full_path_timing": "NOT_RUN",
+  "marker_correct": 32000,
+  "marker_exact": true,
+  "marker_total": 32000,
+  "mlp_seeds": [
+    {
+      "accuracy": 0.6925625,
+      "adequacy_pass": false,
+      "prediction_count": 32000,
+      "seed": 17,
+      "weights_sha256": "66a7d3d75bedb7f72d3b4b7747981d025f3d7d7f96154da2592082f9524174ff"
+    },
+    {
+      "accuracy": 0.69165625,
+      "adequacy_pass": false,
+      "prediction_count": 32000,
+      "seed": 29,
+      "weights_sha256": "0fefefe29c479e4e411e7285d03df300419d7997666bd56efd16b5ac8c36bf60"
+    },
+    {
+      "accuracy": 0.6841875,
+      "adequacy_pass": false,
+      "prediction_count": 32000,
+      "seed": 43,
+      "weights_sha256": "014e8274e7cf4f4344e4f98516bb93ca898452d60f946f25e1ed05ecd20bc99f"
+    }
+  ],
+  "peak_rss_kib": 108000,
+  "status": "DEV_SCREEN_ONLY",
+  "threadpool_info": [
+    {
+      "architecture": "SkylakeX",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.30"
+    }
+  ]
+}

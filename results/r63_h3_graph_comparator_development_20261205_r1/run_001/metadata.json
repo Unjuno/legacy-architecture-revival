@@ -1,0 +1,12 @@
+{
+  "cpu_count": 5,
+  "cpu_model": "NOT_AVAILABLE",
+  "numpy": "2.5.5",
+  "peak_rss_kib": 585892,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "runner_sha256": "bb93310f51b1445cc24704d3f68083311f51e52208c3640965bc9d2eb4bb6426",
+  "torch": "2.10.0+cpu",
+  "torch_threads": 1,
+  "train_sha256": "056f0981de9c74792155abf47020761015b8acf2e9109a97c41c697adfcbd777"
+}

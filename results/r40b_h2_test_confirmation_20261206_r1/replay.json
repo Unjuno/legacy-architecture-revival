@@ -1,0 +1,49 @@
+{
+  "error_count": 0,
+  "errors": [],
+  "expected_route_predictions": 1000,
+  "input_manifest_sha256": "a36c504650ccee0e81083ab31c4d7884455bf38aead50b54f301b3b825cbe923",
+  "per_route": {
+    "C_seed4101": {
+      "accuracy": 1.0,
+      "correct": 1000,
+      "latency_p50_ns": 20347701,
+      "latency_p95_ns": 54450093,
+      "prediction_file_sha256": "1c222e0f410468b37fff60f8d03efad25055d1118f8eeb421cbff124e028f42d",
+      "rows": 1000,
+      "throughput_per_second": 41.135639519652365
+    },
+    "C_seed4102": {
+      "accuracy": 1.0,
+      "correct": 1000,
+      "latency_p50_ns": 21049843,
+      "latency_p95_ns": 56554901,
+      "prediction_file_sha256": "92fa4f0c692316d14cf4b30e7890d6f2e49b3df8613006c90c0daab047d32645",
+      "rows": 1000,
+      "throughput_per_second": 39.70445121101872
+    },
+    "C_seed4103": {
+      "accuracy": 1.0,
+      "correct": 1000,
+      "latency_p50_ns": 20239018,
+      "latency_p95_ns": 54994815,
+      "prediction_file_sha256": "ade57f3bfaba57f5abd5994566de9757233465f43f023e2ca03299c6e9ee3297",
+      "rows": 1000,
+      "throughput_per_second": 40.88721162634133
+    },
+    "D": {
+      "accuracy": 1.0,
+      "correct": 1000,
+      "latency_p50_ns": 68082939,
+      "latency_p95_ns": 183428454,
+      "prediction_file_sha256": "11c179bfb0544c52325305ac772d9b6559eb41cce793fefe5ba725e9e7f81121",
+      "rows": 1000,
+      "throughput_per_second": 12.291030140067846
+    }
+  },
+  "profile_sha256": "1506f560610d2d8d78ad963b7f8ff84ba1695d2005fd599cbbf9ba373dd1d9bd",
+  "split": "test",
+  "status": "PASS",
+  "stories": 200,
+  "study_id": "R40b"
+}

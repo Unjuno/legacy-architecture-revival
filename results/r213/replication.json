@@ -1,0 +1,36 @@
+{
+  "212": {
+    "catalogue": {
+      "gains": 39,
+      "losses": 23,
+      "net": 16
+    },
+    "consensus": {
+      "gains": 38,
+      "losses": 30,
+      "net": 8
+    },
+    "zero": {
+      "gains": 29,
+      "losses": 24,
+      "net": 5
+    }
+  },
+  "213": {
+    "catalogue": {
+      "gains": 21,
+      "losses": 33,
+      "net": -12
+    },
+    "consensus": {
+      "gains": 20,
+      "losses": 34,
+      "net": -14
+    },
+    "zero": {
+      "gains": 21,
+      "losses": 28,
+      "net": -7
+    }
+  }
+}

@@ -1,0 +1,1323 @@
+{
+  "H1": {
+    "mean": 2.880859375,
+    "ci": [
+      0.09745279947916685,
+      9.375
+    ],
+    "status": "UNCERTAIN"
+  },
+  "H09": {
+    "mean": -12475759.958333334,
+    "ci": [
+      -13085911.151041666,
+      -12035006.8171875
+    ],
+    "status": "FAIL"
+  },
+  "small": {
+    "agenda": 6144,
+    "oracle": 6144,
+    "sign": 5484,
+    "tuple": 6144,
+    "induced": 6100,
+    "raw": 5400,
+    "gains": 101,
+    "losses": 17
+  },
+  "wide": {
+    "sign": 5656,
+    "induced": 6140,
+    "tuple": 6144,
+    "raw": 5479,
+    "oracle": 6144,
+    "agenda": 6144,
+    "gains": 177,
+    "losses": 0
+  },
+  "tables": {
+    "sign": {
+      "grammar": 7,
+      "equality": 17,
+      "reversal": 9,
+      "exact": 7
+    },
+    "induced": {
+      "grammar": 24,
+      "equality": 24,
+      "reversal": 24,
+      "exact": 22
+    },
+    "oracle": {
+      "grammar": 24,
+      "equality": 24,
+      "reversal": 24,
+      "exact": 24
+    }
+  },
+  "median_ns": {
+    "sign": 6587876.5,
+    "induced": 6544183.5,
+    "tuple": 640710.0,
+    "raw": 5396431.5,
+    "oracle": 6434282.0,
+    "agenda": 5756084.5
+  },
+  "offline_ns": {
+    "labels": 571215.5,
+    "raw": 1838335.0,
+    "sign": 1266557.5,
+    "induced": 287372.0,
+    "oracle": 243269.5
+  },
+  "units": [
+    {
+      "seed": 47001,
+      "tables": {
+        "sign": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "agenda": 256,
+        "oracle": 256,
+        "sign": 256,
+        "tuple": 256,
+        "induced": 256,
+        "raw": 253,
+        "gains": 3,
+        "losses": 0
+      },
+      "wide": {
+        "sign": 256,
+        "induced": 256,
+        "tuple": 256,
+        "raw": 256,
+        "oracle": 256,
+        "agenda": 256,
+        "gains": 0,
+        "losses": 0
+      },
+      "ns": {
+        "sign": 7007208.0,
+        "induced": 6085077.0,
+        "tuple": 582087.0,
+        "raw": 6031114.0,
+        "oracle": 6093472.0,
+        "agenda": 6189856.0
+      },
+      "speed": -11516646.0
+    },
+    {
+      "seed": 47002,
+      "tables": {
+        "sign": {
+          "grammar": false,
+          "equality": false,
+          "reversal": false,
+          "exact": false
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "agenda": 256,
+        "sign": 186,
+        "raw": 179,
+        "oracle": 256,
+        "tuple": 256,
+        "induced": 256,
+        "gains": 7,
+        "losses": 0
+      },
+      "wide": {
+        "tuple": 256,
+        "oracle": 256,
+        "sign": 192,
+        "agenda": 256,
+        "induced": 256,
+        "raw": 192,
+        "gains": 0,
+        "losses": 0
+      },
+      "ns": {
+        "tuple": 580534.0,
+        "oracle": 6277891.0,
+        "sign": 6142230.0,
+        "agenda": 5381069.0,
+        "induced": 6083249.0,
+        "raw": 4483578.0
+      },
+      "speed": -11616661.0
+    },
+    {
+      "seed": 47003,
+      "tables": {
+        "sign": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "induced": 256,
+        "tuple": 256,
+        "agenda": 256,
+        "sign": 256,
+        "oracle": 256,
+        "raw": 254,
+        "gains": 2,
+        "losses": 0
+      },
+      "wide": {
+        "induced": 256,
+        "agenda": 256,
+        "sign": 256,
+        "tuple": 256,
+        "raw": 255,
+        "oracle": 256,
+        "gains": 1,
+        "losses": 0
+      },
+      "ns": {
+        "induced": 6798715.0,
+        "agenda": 5555741.0,
+        "sign": 6575655.0,
+        "tuple": 661116.0,
+        "raw": 4894938.0,
+        "oracle": 6110890.0
+      },
+      "speed": -12970973.0
+    },
+    {
+      "seed": 47004,
+      "tables": {
+        "sign": {
+          "grammar": false,
+          "equality": false,
+          "reversal": false,
+          "exact": false
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "oracle": 256,
+        "agenda": 256,
+        "tuple": 256,
+        "raw": 177,
+        "induced": 256,
+        "sign": 177,
+        "gains": 0,
+        "losses": 0
+      },
+      "wide": {
+        "raw": 191,
+        "tuple": 256,
+        "agenda": 256,
+        "oracle": 256,
+        "sign": 191,
+        "induced": 256,
+        "gains": 0,
+        "losses": 0
+      },
+      "ns": {
+        "raw": 5909200.0,
+        "tuple": 586721.0,
+        "agenda": 5271852.0,
+        "oracle": 6720352.0,
+        "sign": 6381283.0,
+        "induced": 6433923.0
+      },
+      "speed": -12306128.0
+    },
+    {
+      "seed": 47005,
+      "tables": {
+        "sign": {
+          "grammar": false,
+          "equality": false,
+          "reversal": false,
+          "exact": false
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "raw": 184,
+        "induced": 256,
+        "oracle": 256,
+        "tuple": 256,
+        "agenda": 256,
+        "sign": 184,
+        "gains": 0,
+        "losses": 0
+      },
+      "wide": {
+        "agenda": 256,
+        "sign": 191,
+        "induced": 256,
+        "oracle": 256,
+        "raw": 191,
+        "tuple": 256,
+        "gains": 0,
+        "losses": 0
+      },
+      "ns": {
+        "agenda": 5540532.0,
+        "sign": 6475186.0,
+        "induced": 6207683.0,
+        "oracle": 5923765.0,
+        "raw": 5089863.0,
+        "tuple": 589901.0
+      },
+      "speed": -11717576.0
+    },
+    {
+      "seed": 47006,
+      "tables": {
+        "sign": {
+          "grammar": false,
+          "equality": true,
+          "reversal": false,
+          "exact": false
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "sign": 238,
+        "raw": 238,
+        "induced": 256,
+        "oracle": 256,
+        "tuple": 256,
+        "agenda": 256,
+        "gains": 0,
+        "losses": 0
+      },
+      "wide": {
+        "sign": 238,
+        "raw": 238,
+        "oracle": 256,
+        "induced": 256,
+        "tuple": 256,
+        "agenda": 256,
+        "gains": 0,
+        "losses": 0
+      },
+      "ns": {
+        "sign": 6007360.0,
+        "raw": 5100395.0,
+        "oracle": 6088423.0,
+        "induced": 5912268.0,
+        "tuple": 695068.0,
+        "agenda": 5731876.0
+      },
+      "speed": -10959476.0
+    },
+    {
+      "seed": 47007,
+      "tables": {
+        "sign": {
+          "grammar": false,
+          "equality": true,
+          "reversal": false,
+          "exact": false
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "oracle": 256,
+        "agenda": 256,
+        "sign": 248,
+        "raw": 248,
+        "tuple": 256,
+        "induced": 256,
+        "gains": 0,
+        "losses": 0
+      },
+      "wide": {
+        "oracle": 256,
+        "tuple": 256,
+        "sign": 255,
+        "raw": 255,
+        "induced": 256,
+        "agenda": 256,
+        "gains": 0,
+        "losses": 0
+      },
+      "ns": {
+        "oracle": 6137772.0,
+        "tuple": 691156.0,
+        "sign": 7044434.0,
+        "raw": 5235900.0,
+        "induced": 6273346.0,
+        "agenda": 5728118.0
+      },
+      "speed": -11956954.0
+    },
+    {
+      "seed": 47008,
+      "tables": {
+        "sign": {
+          "grammar": false,
+          "equality": true,
+          "reversal": false,
+          "exact": false
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "induced": 256,
+        "agenda": 256,
+        "raw": 249,
+        "sign": 249,
+        "oracle": 256,
+        "tuple": 256,
+        "gains": 0,
+        "losses": 0
+      },
+      "wide": {
+        "agenda": 256,
+        "induced": 256,
+        "raw": 255,
+        "sign": 255,
+        "tuple": 256,
+        "oracle": 256,
+        "gains": 0,
+        "losses": 0
+      },
+      "ns": {
+        "agenda": 6291722.0,
+        "induced": 6630672.0,
+        "raw": 5377898.0,
+        "sign": 6737277.0,
+        "tuple": 773096.0,
+        "oracle": 8063294.0
+      },
+      "speed": -12369998.0
+    },
+    {
+      "seed": 47009,
+      "tables": {
+        "sign": {
+          "grammar": false,
+          "equality": true,
+          "reversal": false,
+          "exact": false
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "agenda": 256,
+        "tuple": 256,
+        "oracle": 256,
+        "induced": 256,
+        "sign": 244,
+        "raw": 244,
+        "gains": 0,
+        "losses": 0
+      },
+      "wide": {
+        "sign": 255,
+        "raw": 255,
+        "induced": 256,
+        "oracle": 256,
+        "tuple": 256,
+        "agenda": 256,
+        "gains": 0,
+        "losses": 0
+      },
+      "ns": {
+        "sign": 6274952.0,
+        "raw": 5154346.0,
+        "induced": 6070929.0,
+        "oracle": 6558435.0,
+        "tuple": 686595.0,
+        "agenda": 6550334.0
+      },
+      "speed": -11588312.0
+    },
+    {
+      "seed": 47010,
+      "tables": {
+        "sign": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "agenda": 256,
+        "sign": 256,
+        "raw": 247,
+        "induced": 256,
+        "tuple": 256,
+        "oracle": 256,
+        "gains": 9,
+        "losses": 0
+      },
+      "wide": {
+        "sign": 256,
+        "induced": 256,
+        "raw": 238,
+        "agenda": 256,
+        "tuple": 256,
+        "oracle": 256,
+        "gains": 18,
+        "losses": 0
+      },
+      "ns": {
+        "sign": 6053100.0,
+        "induced": 6457695.0,
+        "raw": 5107444.0,
+        "agenda": 5777312.0,
+        "tuple": 617775.0,
+        "oracle": 7437825.0
+      },
+      "speed": -12151284.0
+    },
+    {
+      "seed": 47011,
+      "tables": {
+        "sign": {
+          "grammar": false,
+          "equality": true,
+          "reversal": false,
+          "exact": false
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "tuple": 256,
+        "oracle": 256,
+        "induced": 256,
+        "sign": 250,
+        "agenda": 256,
+        "raw": 250,
+        "gains": 0,
+        "losses": 0
+      },
+      "wide": {
+        "sign": 256,
+        "induced": 256,
+        "tuple": 256,
+        "raw": 256,
+        "oracle": 256,
+        "agenda": 256,
+        "gains": 0,
+        "losses": 0
+      },
+      "ns": {
+        "sign": 7040653.0,
+        "induced": 6783118.0,
+        "tuple": 603936.0,
+        "raw": 5900358.0,
+        "oracle": 7137051.0,
+        "agenda": 5776183.0
+      },
+      "speed": -12420400.0
+    },
+    {
+      "seed": 47012,
+      "tables": {
+        "sign": {
+          "grammar": false,
+          "equality": true,
+          "reversal": true,
+          "exact": false
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": false
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "induced": 233,
+        "sign": 233,
+        "tuple": 256,
+        "oracle": 256,
+        "raw": 233,
+        "agenda": 256,
+        "gains": 0,
+        "losses": 0
+      },
+      "wide": {
+        "raw": 252,
+        "sign": 252,
+        "tuple": 256,
+        "oracle": 256,
+        "induced": 252,
+        "agenda": 256,
+        "gains": 0,
+        "losses": 0
+      },
+      "ns": {
+        "raw": 5741263.0,
+        "sign": 8104401.0,
+        "tuple": 774378.0,
+        "oracle": 8155596.0,
+        "induced": 6963466.0,
+        "agenda": 8714271.0
+      },
+      "speed": -13062242.0
+    },
+    {
+      "seed": 47013,
+      "tables": {
+        "sign": {
+          "grammar": false,
+          "equality": false,
+          "reversal": false,
+          "exact": false
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "sign": 187,
+        "agenda": 256,
+        "oracle": 256,
+        "induced": 256,
+        "tuple": 256,
+        "raw": 176,
+        "gains": 11,
+        "losses": 0
+      },
+      "wide": {
+        "tuple": 256,
+        "sign": 192,
+        "raw": 184,
+        "induced": 256,
+        "agenda": 256,
+        "oracle": 256,
+        "gains": 8,
+        "losses": 0
+      },
+      "ns": {
+        "tuple": 732452.0,
+        "sign": 8051139.0,
+        "raw": 7535372.0,
+        "induced": 9034622.0,
+        "agenda": 7129406.0,
+        "oracle": 8660951.0
+      },
+      "speed": -17297641.0
+    },
+    {
+      "seed": 47014,
+      "tables": {
+        "sign": {
+          "grammar": false,
+          "equality": false,
+          "reversal": false,
+          "exact": false
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "raw": 171,
+        "tuple": 256,
+        "induced": 256,
+        "agenda": 256,
+        "sign": 183,
+        "oracle": 256,
+        "gains": 12,
+        "losses": 0
+      },
+      "wide": {
+        "raw": 192,
+        "induced": 256,
+        "agenda": 256,
+        "oracle": 256,
+        "tuple": 256,
+        "sign": 192,
+        "gains": 0,
+        "losses": 0
+      },
+      "ns": {
+        "raw": 5598445.0,
+        "induced": 6114065.0,
+        "agenda": 6077504.0,
+        "oracle": 6032292.0,
+        "tuple": 581886.0,
+        "sign": 6079348.0
+      },
+      "speed": -11672257.0
+    },
+    {
+      "seed": 47015,
+      "tables": {
+        "sign": {
+          "grammar": false,
+          "equality": false,
+          "reversal": false,
+          "exact": false
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "agenda": 256,
+        "raw": 177,
+        "oracle": 256,
+        "tuple": 256,
+        "induced": 256,
+        "sign": 177,
+        "gains": 0,
+        "losses": 0
+      },
+      "wide": {
+        "induced": 256,
+        "sign": 192,
+        "raw": 192,
+        "tuple": 256,
+        "agenda": 256,
+        "oracle": 256,
+        "gains": 0,
+        "losses": 0
+      },
+      "ns": {
+        "induced": 7114219.0,
+        "sign": 6299360.0,
+        "raw": 4820621.0,
+        "tuple": 639637.0,
+        "agenda": 5405829.0,
+        "oracle": 6530523.0
+      },
+      "speed": -13588801.0
+    },
+    {
+      "seed": 47016,
+      "tables": {
+        "sign": {
+          "grammar": false,
+          "equality": true,
+          "reversal": false,
+          "exact": false
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "agenda": 256,
+        "oracle": 256,
+        "raw": 243,
+        "tuple": 256,
+        "sign": 250,
+        "induced": 256,
+        "gains": 7,
+        "losses": 0
+      },
+      "wide": {
+        "tuple": 256,
+        "agenda": 256,
+        "raw": 253,
+        "oracle": 256,
+        "induced": 256,
+        "sign": 254,
+        "gains": 1,
+        "losses": 0
+      },
+      "ns": {
+        "tuple": 717340.0,
+        "agenda": 6200635.0,
+        "raw": 5414965.0,
+        "oracle": 6531841.0,
+        "induced": 6855604.0,
+        "sign": 6600098.0
+      },
+      "speed": -12170974.0
+    },
+    {
+      "seed": 47017,
+      "tables": {
+        "sign": {
+          "grammar": false,
+          "equality": true,
+          "reversal": false,
+          "exact": false
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "induced": 256,
+        "agenda": 256,
+        "oracle": 256,
+        "raw": 235,
+        "sign": 224,
+        "tuple": 256,
+        "gains": 6,
+        "losses": 17
+      },
+      "wide": {
+        "induced": 256,
+        "oracle": 256,
+        "raw": 247,
+        "tuple": 256,
+        "sign": 247,
+        "agenda": 256,
+        "gains": 0,
+        "losses": 0
+      },
+      "ns": {
+        "induced": 6907229.0,
+        "oracle": 6276712.0,
+        "raw": 5480129.0,
+        "tuple": 742903.0,
+        "sign": 6715007.0,
+        "agenda": 5455704.0
+      },
+      "speed": -12791319.0
+    },
+    {
+      "seed": 47018,
+      "tables": {
+        "sign": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "tuple": 256,
+        "induced": 256,
+        "sign": 256,
+        "agenda": 256,
+        "oracle": 256,
+        "raw": 256,
+        "gains": 0,
+        "losses": 0
+      },
+      "wide": {
+        "induced": 256,
+        "agenda": 256,
+        "tuple": 256,
+        "raw": 256,
+        "oracle": 256,
+        "sign": 256,
+        "gains": 0,
+        "losses": 0
+      },
+      "ns": {
+        "induced": 6415037.0,
+        "agenda": 6270778.0,
+        "tuple": 653955.0,
+        "raw": 5811637.0,
+        "oracle": 5999353.0,
+        "sign": 6210065.0
+      },
+      "speed": -12099806.0
+    },
+    {
+      "seed": 47019,
+      "tables": {
+        "sign": {
+          "grammar": false,
+          "equality": true,
+          "reversal": false,
+          "exact": false
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "oracle": 256,
+        "tuple": 256,
+        "agenda": 256,
+        "sign": 238,
+        "induced": 256,
+        "raw": 238,
+        "gains": 0,
+        "losses": 0
+      },
+      "wide": {
+        "agenda": 256,
+        "sign": 254,
+        "tuple": 256,
+        "oracle": 256,
+        "induced": 256,
+        "raw": 254,
+        "gains": 0,
+        "losses": 0
+      },
+      "ns": {
+        "agenda": 5711539.0,
+        "sign": 7101549.0,
+        "tuple": 645917.0,
+        "oracle": 7206683.0,
+        "induced": 7060730.0,
+        "raw": 5180679.0
+      },
+      "speed": -12583209.0
+    },
+    {
+      "seed": 47020,
+      "tables": {
+        "sign": {
+          "grammar": false,
+          "equality": true,
+          "reversal": true,
+          "exact": false
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": false
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "raw": 235,
+        "induced": 235,
+        "agenda": 256,
+        "sign": 235,
+        "tuple": 256,
+        "oracle": 256,
+        "gains": 0,
+        "losses": 0
+      },
+      "wide": {
+        "sign": 256,
+        "tuple": 256,
+        "agenda": 256,
+        "oracle": 256,
+        "raw": 256,
+        "induced": 256,
+        "gains": 0,
+        "losses": 0
+      },
+      "ns": {
+        "sign": 6646537.0,
+        "tuple": 595387.0,
+        "agenda": 6160074.0,
+        "oracle": 6507743.0,
+        "raw": 5645758.0,
+        "induced": 6870204.0
+      },
+      "speed": -13145021.0
+    },
+    {
+      "seed": 47021,
+      "tables": {
+        "sign": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "tuple": 256,
+        "oracle": 256,
+        "sign": 256,
+        "raw": 256,
+        "agenda": 256,
+        "induced": 256,
+        "gains": 0,
+        "losses": 0
+      },
+      "wide": {
+        "induced": 256,
+        "raw": 256,
+        "oracle": 256,
+        "tuple": 256,
+        "sign": 256,
+        "agenda": 256,
+        "gains": 0,
+        "losses": 0
+      },
+      "ns": {
+        "induced": 6761318.0,
+        "raw": 5330833.0,
+        "oracle": 6360821.0,
+        "tuple": 641783.0,
+        "sign": 6893172.0,
+        "agenda": 5735986.0
+      },
+      "speed": -12874997.0
+    },
+    {
+      "seed": 47022,
+      "tables": {
+        "sign": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "sign": 256,
+        "tuple": 256,
+        "induced": 256,
+        "raw": 243,
+        "oracle": 256,
+        "agenda": 256,
+        "gains": 13,
+        "losses": 0
+      },
+      "wide": {
+        "agenda": 256,
+        "oracle": 256,
+        "sign": 256,
+        "tuple": 256,
+        "raw": 246,
+        "induced": 256,
+        "gains": 10,
+        "losses": 0
+      },
+      "ns": {
+        "agenda": 5358680.0,
+        "oracle": 5806516.0,
+        "sign": 6651655.0,
+        "tuple": 594320.0,
+        "raw": 5440491.0,
+        "induced": 6443939.0
+      },
+      "speed": -12231036.0
+    },
+    {
+      "seed": 47023,
+      "tables": {
+        "sign": {
+          "grammar": false,
+          "equality": false,
+          "reversal": false,
+          "exact": false
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "raw": 166,
+        "induced": 256,
+        "sign": 189,
+        "agenda": 256,
+        "oracle": 256,
+        "tuple": 256,
+        "gains": 23,
+        "losses": 0
+      },
+      "wide": {
+        "sign": 192,
+        "agenda": 256,
+        "tuple": 256,
+        "oracle": 256,
+        "induced": 256,
+        "raw": 53,
+        "gains": 139,
+        "losses": 0
+      },
+      "ns": {
+        "sign": 6069414.0,
+        "agenda": 5552302.0,
+        "tuple": 581374.0,
+        "oracle": 6552626.0,
+        "induced": 6717763.0,
+        "raw": 5614001.0
+      },
+      "speed": -12854152.0
+    },
+    {
+      "seed": 47024,
+      "tables": {
+        "sign": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "induced": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        },
+        "oracle": {
+          "grammar": true,
+          "equality": true,
+          "reversal": true,
+          "exact": true
+        }
+      },
+      "small": {
+        "agenda": 256,
+        "oracle": 256,
+        "raw": 248,
+        "sign": 256,
+        "induced": 256,
+        "tuple": 256,
+        "gains": 8,
+        "losses": 0
+      },
+      "wide": {
+        "induced": 256,
+        "tuple": 256,
+        "raw": 256,
+        "oracle": 256,
+        "agenda": 256,
+        "sign": 256,
+        "gains": 0,
+        "losses": 0
+      },
+      "ns": {
+        "induced": 6020104.0,
+        "tuple": 599600.0,
+        "raw": 5263429.0,
+        "oracle": 5928786.0,
+        "agenda": 6100328.0,
+        "sign": 6575382.0
+      },
+      "speed": -11472376.0
+    }
+  ]
+}

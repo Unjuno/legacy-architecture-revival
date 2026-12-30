@@ -1,0 +1,11 @@
+{
+  "created_graph_records": 0,
+  "created_labels": 0,
+  "forward_inverse_fact_emission": "PASS",
+  "generate_record_called": false,
+  "noise_universe_endpoints": "PASS",
+  "permutation_orientation_and_inverse": "PASS",
+  "status": "PASS_MECHANICS_ONLY",
+  "total_d_star_slots_over_all_witness_instances": 15,
+  "witness_path_instances": 10
+}

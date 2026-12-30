@@ -1,0 +1,126 @@
+{
+  "audit_summary": {
+    "error_counts": {},
+    "status": "PASS",
+    "totals": {
+      "errors": 0,
+      "facts": 162000,
+      "files": 3,
+      "queries": 108000,
+      "worlds": 2700
+    }
+  },
+  "child_system_cpu_seconds": 0.001611,
+  "child_user_cpu_seconds": 0.0008849999999999999,
+  "command": "python scripts/profile_controlled_property_generation_audit.py --report results/controlled_property_inheritance_generation_audit_profile_20261208_attempt001/profile.json",
+  "error": null,
+  "expected_total_worlds": 2700,
+  "limitations": [
+    "one nonregistered profile seed only",
+    "resource profile only; no task-quality claims",
+    "only generation and independent audit are measured",
+    "H1/H2/H3 remain NOT_RUN"
+  ],
+  "model_weights_loaded_or_invoked": false,
+  "partition_world_counts": {
+    "confirmation": 500,
+    "development": 200,
+    "train": 2000
+  },
+  "peak_process_rss_kib": 99828,
+  "phases": [
+    {
+      "file_bytes": 37420632,
+      "file_sha256": "e1c3250b79321c5cee736de963662a2a7ef0dff1b76a604654de6468830e8068",
+      "phase": "generate_train",
+      "process_cpu_seconds": 2.4937925049999996,
+      "wall_seconds": 2.370038759021554,
+      "worlds": 2000,
+      "worlds_per_scale": 1000
+    },
+    {
+      "file_bytes": 3952380,
+      "file_sha256": "259755b8c28f41272b3800cd4e3a2ebe16ee9621ebde3b6be78bb1085efb5328",
+      "phase": "generate_development",
+      "process_cpu_seconds": 0.20935225300000004,
+      "wall_seconds": 0.20944427300128154,
+      "worlds": 200,
+      "worlds_per_scale": 100
+    },
+    {
+      "file_bytes": 9822280,
+      "file_sha256": "f4cee177a0519b3ae99ba389784faf990487a4e0f9f0387afa0ac561609d47ae",
+      "phase": "generate_confirmation",
+      "process_cpu_seconds": 0.5184173960000003,
+      "wall_seconds": 0.5188900259963702,
+      "worlds": 500,
+      "worlds_per_scale": 250
+    },
+    {
+      "error_counts": {},
+      "input_hashes": [
+        {
+          "bytes": 37420632,
+          "sha256": "e1c3250b79321c5cee736de963662a2a7ef0dff1b76a604654de6468830e8068"
+        },
+        {
+          "bytes": 3952380,
+          "sha256": "259755b8c28f41272b3800cd4e3a2ebe16ee9621ebde3b6be78bb1085efb5328"
+        },
+        {
+          "bytes": 9822280,
+          "sha256": "f4cee177a0519b3ae99ba389784faf990487a4e0f9f0387afa0ac561609d47ae"
+        }
+      ],
+      "phase": "independent_audit_all_partitions",
+      "process_cpu_seconds": 4.900360562,
+      "status": "PASS",
+      "totals": {
+        "errors": 0,
+        "facts": 162000,
+        "files": 3,
+        "queries": 108000,
+        "worlds": 2700
+      },
+      "wall_seconds": 4.902219400013564,
+      "worlds": 2700,
+      "worlds_by_entity_scale": {
+        "16": 1350,
+        "64": 1350
+      },
+      "worlds_by_partition": {
+        "confirmation": 500,
+        "development": 200,
+        "train": 2000
+      }
+    }
+  ],
+  "predictions_or_task_accuracy_scored": false,
+  "profile_data_retained": false,
+  "profile_only": true,
+  "profile_seed": 909090,
+  "registered_seed_list": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "registered_seed_used": false,
+  "registered_task_data_generated": false,
+  "runtime": {
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "sha256": {
+    "auditor": "9e56b680fc9c8d42c6e2bd740c2f8cda96659fe5cb56c7a19b2b2b2f87d1eed8",
+    "generator": "aa06b38573211dc3f8008ef1e67984a02f7fa21606cf78e47b5bee06b9857875",
+    "profile_script": "0f4e5577697a168cef91f6952097e58a6406858030ed667a52387aced4c5cd23",
+    "study_spec": "48562eaab9cbb2ce046adf22e34f10bb9012ac3757cc8e9fc2fb66c89417317c"
+  },
+  "status": "PASS_GENERATOR_AUDIT_PROFILE_ONLY",
+  "temporary_directory_cleaned": true,
+  "total_process_cpu_seconds": 8.127304519,
+  "total_wall_seconds": 8.006334264006
+}

@@ -1,0 +1,140 @@
+{
+  "command": "PYTHONPATH=/tmp/problog-r54 python scripts/audit_quite_negative_evidence_replay.py --output results/quite_negative_evidence_replay_20261205_r1/profile.json",
+  "execution_date": "2026-12-05",
+  "group_results": {
+    "ALARM": {
+      "inconsistent_evidence": 0,
+      "invalid_probability": 0,
+      "negative_answers": 0,
+      "no_query_result": 0,
+      "other_solver_error": 0,
+      "subnetworks": 1,
+      "valid_probability": 0
+    },
+    "ASIA": {
+      "inconsistent_evidence": 0,
+      "invalid_probability": 0,
+      "negative_answers": 0,
+      "no_query_result": 0,
+      "other_solver_error": 0,
+      "subnetworks": 1,
+      "valid_probability": 0
+    },
+    "CHILD": {
+      "inconsistent_evidence": 0,
+      "invalid_probability": 0,
+      "negative_answers": 1,
+      "no_query_result": 0,
+      "other_solver_error": 1,
+      "subnetworks": 2,
+      "valid_probability": 0
+    },
+    "HAILFINDER": {
+      "inconsistent_evidence": 0,
+      "invalid_probability": 0,
+      "negative_answers": 2,
+      "no_query_result": 0,
+      "other_solver_error": 2,
+      "subnetworks": 3,
+      "valid_probability": 0
+    },
+    "INSURANCE": {
+      "inconsistent_evidence": 0,
+      "invalid_probability": 0,
+      "negative_answers": 2,
+      "no_query_result": 0,
+      "other_solver_error": 2,
+      "subnetworks": 3,
+      "valid_probability": 0
+    },
+    "MUNIN": {
+      "inconsistent_evidence": 0,
+      "invalid_probability": 0,
+      "negative_answers": 3,
+      "no_query_result": 3,
+      "other_solver_error": 0,
+      "subnetworks": 1,
+      "valid_probability": 0
+    },
+    "SACHS": {
+      "inconsistent_evidence": 0,
+      "invalid_probability": 0,
+      "negative_answers": 0,
+      "no_query_result": 0,
+      "other_solver_error": 0,
+      "subnetworks": 1,
+      "valid_probability": 0
+    },
+    "WATER": {
+      "inconsistent_evidence": 0,
+      "invalid_probability": 0,
+      "negative_answers": 2,
+      "no_query_result": 0,
+      "other_solver_error": 2,
+      "subnetworks": 1,
+      "valid_probability": 0
+    }
+  },
+  "metadata_git_blob_sha1": "0d568d0e7d92151994e374c2ffc55a6e6d3de55d",
+  "metadata_sha256": "19f9c3d23620f803f59d425f89f86c7a6875e84a8d1cf2a19831739b7f6d9818",
+  "models_fit_or_predictions_made": false,
+  "negative_answers": 10,
+  "official_validation_or_test_payloads_requested": false,
+  "outcomes": {
+    "inconsistent_evidence": 0,
+    "invalid_probability": 0,
+    "no_query_result": 3,
+    "other_solver_error": 7,
+    "valid_probability": 0
+  },
+  "partition_results": {
+    "fit": {
+      "inconsistent_evidence": 0,
+      "invalid_probability": 0,
+      "negative_answers": 8,
+      "negative_subnetwork_payloads": 4,
+      "no_query_result": 3,
+      "other_solver_error": 5,
+      "payload_sha256": {
+        "json": "5da37e0cd608b53e3b2c9db140a9152e421826e523603421ab2457cc834705ab",
+        "premises": "7ce03530a958d19582bd23c38d75bd811943620aefc3e7e39da2f9e23395a6c1",
+        "qe": "33c3871a68248d3b9cd7acbbdef720ac3e9c0cb1d9009109bbccd1202c61760d"
+      },
+      "valid_probability": 0
+    },
+    "validation": {
+      "inconsistent_evidence": 0,
+      "invalid_probability": 0,
+      "negative_answers": 2,
+      "negative_subnetwork_payloads": 1,
+      "no_query_result": 0,
+      "other_solver_error": 2,
+      "payload_sha256": {
+        "json": "94909e119ff58d0f7c5f66d77940d4ddfafb84226be8be42ee86f71be6d08dbb",
+        "premises": "de77f47e21f8b9b50e0314f04f535afd529e845a6bdad49b9b20cbb4e17ac1f2",
+        "qe": "b73d73b01b7b17358615600ec9909bd234e87b7c783cf440ba738093584b9714"
+      },
+      "valid_probability": 0
+    }
+  },
+  "payload_requests": {
+    "json": 13,
+    "premises": 5,
+    "qe": 5
+  },
+  "preregister_commit": "0eb559e",
+  "problog_version": "2.3.0",
+  "retained_example_ids_or_filenames": false,
+  "retained_program_or_answer_text": false,
+  "run": "R54 QUITE negative-answer evidence replay",
+  "runner_sha256": "078dd09c89916af6ad4614c22398bc9788ac56fde07509c6d4e20c4da5edc800",
+  "runtime": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "scientific_adjudication": "INVALID_EXECUTION_INCOMPLETE_PREMISE_PROGRAM",
+  "selected_official_train_subnetworks": 13,
+  "source_commit": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+  "status": "SENTINEL_CLAIM_NOT_CONFIRMED",
+  "unapproved_groups_requested": false
+}

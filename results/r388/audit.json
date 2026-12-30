@@ -1,0 +1,43 @@
+{
+  "B": {
+    "exact": 346,
+    "correct": 48615,
+    "gains": 0,
+    "losses": 0,
+    "changed_trace": 0,
+    "bank_exact": 347,
+    "bank_gains": 3,
+    "bank_losses": 2,
+    "missing": 9,
+    "loss_missing": 0
+  },
+  "H": {
+    "exact": 346,
+    "correct": 48587,
+    "gains": 12,
+    "losses": 12,
+    "changed_trace": 203,
+    "changed_membership": 233,
+    "truncated": 261,
+    "changed_vs_S": 132,
+    "gains_vs_S": 10,
+    "losses_vs_S": 4,
+    "bank_exact": 346,
+    "bank_gains": 2,
+    "bank_losses": 2,
+    "missing": 9,
+    "loss_missing": 0
+  },
+  "S": {
+    "exact": 340,
+    "correct": 48399,
+    "gains": 7,
+    "losses": 13,
+    "changed_trace": 203,
+    "bank_exact": 340,
+    "bank_gains": 1,
+    "bank_losses": 1,
+    "missing": 9,
+    "loss_missing": 0
+  }
+}

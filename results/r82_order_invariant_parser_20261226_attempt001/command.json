@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "experiments/r82_typed_ir/verify_order_invariant_mechanics.py"
+  ],
+  "cwd": ".",
+  "exit_code": 0
+}

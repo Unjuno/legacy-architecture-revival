@@ -1,0 +1,99 @@
+{
+  "format": "project-authored controlled-English single-edge statements",
+  "placeholder_semantics": {
+    "a": "canonical source entity",
+    "b": "canonical target entity",
+    "source_first": "whether {a} appears before {b} in the rendered sentence"
+  },
+  "split_families": {
+    "train": [0, 1, 2, 3, 4, 5, 6, 7],
+    "development": [8, 9],
+    "confirmation": [10, 11]
+  },
+  "relations": {
+    "I": [
+      {"family": 0, "text": "Record {a} under instance class {b}.", "source_first": true},
+      {"family": 1, "text": "Class {b} contains member {a}.", "source_first": false},
+      {"family": 2, "text": "The classification assigned to {a} is {b}.", "source_first": true},
+      {"family": 3, "text": "An individual of category {b} is {a}.", "source_first": false},
+      {"family": 4, "text": "Member {a} instantiates class {b}.", "source_first": true},
+      {"family": 5, "text": "Within class {b}, {a} is listed as an instance.", "source_first": false},
+      {"family": 6, "text": "The instance record for {a} names {b} as its class.", "source_first": true},
+      {"family": 7, "text": "Category {b} includes the concrete member {a}.", "source_first": false},
+      {"family": 8, "text": "The class membership of {a} points to {b}.", "source_first": true},
+      {"family": 9, "text": "Class {b} has {a} as one of its instances.", "source_first": false},
+      {"family": 10, "text": "Treat {a} as an individual belonging to class {b}.", "source_first": true},
+      {"family": 11, "text": "A concrete exemplar of {b} is {a}.", "source_first": false}
+    ],
+    "D": [
+      {"family": 0, "text": "Type {a} is narrower than type {b}.", "source_first": true},
+      {"family": 1, "text": "Type {b} is a parent category of type {a}.", "source_first": false},
+      {"family": 2, "text": "Generalizing type {a} once yields type {b}.", "source_first": true},
+      {"family": 3, "text": "Type {b} subsumes the more specific type {a}.", "source_first": false},
+      {"family": 4, "text": "The supertype of {a} is {b}.", "source_first": true},
+      {"family": 5, "text": "Type {a} inherits from type {b}.", "source_first": true},
+      {"family": 6, "text": "The broader node above type {a} is {b}.", "source_first": true},
+      {"family": 7, "text": "Type {b} is more general than type {a}.", "source_first": false},
+      {"family": 8, "text": "The hierarchy places type {a} below type {b}.", "source_first": true},
+      {"family": 9, "text": "Type {b} is the ancestor category for type {a}.", "source_first": false},
+      {"family": 10, "text": "Type {a} descends from the broader type {b}.", "source_first": true},
+      {"family": 11, "text": "Type {b} is above type {a} in the taxonomy.", "source_first": false}
+    ],
+    "S": [
+      {"family": 0, "text": "Frame {a} exposes role {b}.", "source_first": true},
+      {"family": 1, "text": "Role {b} belongs to frame {a}.", "source_first": false},
+      {"family": 2, "text": "Frame {a} has a field called {b}.", "source_first": true},
+      {"family": 3, "text": "Property {b} is declared by frame {a}.", "source_first": false},
+      {"family": 4, "text": "The schema for {a} includes slot {b}.", "source_first": true},
+      {"family": 5, "text": "Slot {b} is one position in frame {a}.", "source_first": false},
+      {"family": 6, "text": "Frame {a} defines attribute {b}.", "source_first": true},
+      {"family": 7, "text": "The role inventory of frame {a} contains {b}.", "source_first": true},
+      {"family": 8, "text": "In frame {a}, {b} is a designated argument.", "source_first": true},
+      {"family": 9, "text": "Structure {a} has property {b} among its slots.", "source_first": true},
+      {"family": 10, "text": "The argument position {b} is part of frame {a}.", "source_first": false},
+      {"family": 11, "text": "Frame {a} names {b} as one of its available roles.", "source_first": true}
+    ],
+    "C": [
+      {"family": 0, "text": "Role {a} requires a value of type {b}.", "source_first": true},
+      {"family": 1, "text": "Type {b} is mandatory for the filler of role {a}.", "source_first": false},
+      {"family": 2, "text": "Fillers assigned to role {a} must belong to type {b}.", "source_first": true},
+      {"family": 3, "text": "Only members of type {b} may occupy role {a}.", "source_first": false},
+      {"family": 4, "text": "The admissible range for role {a} is type {b}.", "source_first": true},
+      {"family": 5, "text": "Role {a} filters its values by category {b}.", "source_first": true},
+      {"family": 6, "text": "An entry for role {a} is valid only if it instantiates {b}.", "source_first": true},
+      {"family": 7, "text": "The constraint {b} applies to role {a}.", "source_first": false},
+      {"family": 8, "text": "For role {a}, acceptable fillers are typed as {b}.", "source_first": true},
+      {"family": 9, "text": "Type {b} defines what may be entered in role {a}.", "source_first": false},
+      {"family": 10, "text": "A value in role {a} has to fall under type {b}.", "source_first": true},
+      {"family": 11, "text": "Category {b} bounds the admissible values of role {a}.", "source_first": false}
+    ],
+    "F": [
+      {"family": 0, "text": "The current content of role {a} is {b}.", "source_first": true},
+      {"family": 1, "text": "Entity {b} fills the position named {a}.", "source_first": false},
+      {"family": 2, "text": "Role {a} holds the assigned entity {b}.", "source_first": true},
+      {"family": 3, "text": "The value recorded for role {a} is object {b}.", "source_first": true},
+      {"family": 4, "text": "Object {b} is the present filler of role {a}.", "source_first": false},
+      {"family": 5, "text": "Role {a} is occupied by item {b}.", "source_first": true},
+      {"family": 6, "text": "At this point, role {a} stores {b}.", "source_first": true},
+      {"family": 7, "text": "The active argument at position {a} is {b}.", "source_first": true},
+      {"family": 8, "text": "Entity {b} currently sits in slot {a}.", "source_first": false},
+      {"family": 9, "text": "The supplied value for role {a} names object {b}.", "source_first": true},
+      {"family": 10, "text": "One finds entity {b} attached to role {a}.", "source_first": false},
+      {"family": 11, "text": "The slot {a} points to the currently assigned entity {b}.", "source_first": true}
+    ],
+    "V": [
+      {"family": 0, "text": "Type {a} is reframed as type {b} in this context.", "source_first": true},
+      {"family": 1, "text": "The contextual mapping sends type {a} to type {b}.", "source_first": true},
+      {"family": 2, "text": "For this reading, type {a} takes the guise of type {b}.", "source_first": true},
+      {"family": 3, "text": "Type {b} stands in for type {a} in the present interpretation.", "source_first": false},
+      {"family": 4, "text": "The alternative type assigned to {a} is {b}.", "source_first": true},
+      {"family": 5, "text": "In this frame, type {a} corresponds to type {b}.", "source_first": true},
+      {"family": 6, "text": "A view transforms type {a} into type {b}.", "source_first": true},
+      {"family": 7, "text": "Type {b} supplies the alternate reading of type {a}.", "source_first": false},
+      {"family": 8, "text": "Under this context, map type {a} onto type {b}.", "source_first": true},
+      {"family": 9, "text": "The mapping for type {a} leads to type {b}.", "source_first": true},
+      {"family": 10, "text": "Viewed through this relation, type {b} is the counterpart of type {a}.", "source_first": false},
+      {"family": 11, "text": "Type {a} receives the contextual interpretation {b}.", "source_first": true}
+    ]
+  }
+}

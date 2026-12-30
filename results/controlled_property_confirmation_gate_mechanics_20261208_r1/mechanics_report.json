@@ -1,0 +1,183 @@
+{
+  "cases": {
+    "all_prerequisites_pass": {
+      "pass": true,
+      "result": {
+        "confirmation_dataset_generation_allowed": true,
+        "lanes": {
+          "H1": {
+            "mean_accuracy": 0.96,
+            "per_seed_accuracy": [
+              0.95,
+              0.96,
+              0.97,
+              0.95,
+              0.97
+            ],
+            "reason": "H1_B_ADEQUACY_PASS",
+            "status": "ELIGIBLE"
+          },
+          "H2": {
+            "mean_accuracy": 0.97,
+            "per_seed_accuracy": [
+              0.95,
+              0.96,
+              0.98,
+              0.97,
+              0.99
+            ],
+            "reason": "H2_D_ADEQUACY_PASS",
+            "status": "ELIGIBLE"
+          },
+          "H3": {
+            "reason": "H3_DEVELOPMENT_INTEGRITY_PASS; no outcome-based stop rule registered",
+            "status": "ELIGIBLE"
+          }
+        },
+        "policy": "lane-specific eligibility; do not score confirmation for blocked lanes",
+        "status": "ELIGIBLE_LANES_PRESENT"
+      }
+    },
+    "global_integrity_failure_blocks_all": {
+      "pass": true,
+      "result": {
+        "confirmation_dataset_generation_allowed": false,
+        "failed_global_checks": [
+          "prediction_replay_pass"
+        ],
+        "lanes": {
+          "H1": {
+            "reason": "DEVELOPMENT_INTEGRITY_OR_SOURCE_FAIL",
+            "status": "NOT_RUN"
+          },
+          "H2": {
+            "reason": "DEVELOPMENT_INTEGRITY_OR_SOURCE_FAIL",
+            "status": "NOT_RUN"
+          },
+          "H3": {
+            "reason": "DEVELOPMENT_INTEGRITY_OR_SOURCE_FAIL",
+            "status": "NOT_RUN"
+          }
+        },
+        "missing_global_checks": [],
+        "status": "BLOCKED"
+      }
+    },
+    "h1_adequacy_failure_does_not_block_h2_h3": {
+      "pass": true,
+      "result": {
+        "confirmation_dataset_generation_allowed": true,
+        "lanes": {
+          "H1": {
+            "mean_accuracy": 0.8,
+            "per_seed_accuracy": [
+              0.95,
+              0.96,
+              0.97,
+              0.95,
+              0.97
+            ],
+            "reason": "NOT_RUN_INADEQUATE_DEVELOPMENT",
+            "status": "NOT_RUN"
+          },
+          "H2": {
+            "mean_accuracy": 0.97,
+            "per_seed_accuracy": [
+              0.95,
+              0.96,
+              0.98,
+              0.97,
+              0.99
+            ],
+            "reason": "H2_D_ADEQUACY_PASS",
+            "status": "ELIGIBLE"
+          },
+          "H3": {
+            "reason": "H3_DEVELOPMENT_INTEGRITY_PASS; no outcome-based stop rule registered",
+            "status": "ELIGIBLE"
+          }
+        },
+        "policy": "lane-specific eligibility; do not score confirmation for blocked lanes",
+        "status": "ELIGIBLE_LANES_PRESENT"
+      }
+    },
+    "h2_teacher_failure_does_not_block_h1_h3": {
+      "pass": true,
+      "result": {
+        "confirmation_dataset_generation_allowed": true,
+        "lanes": {
+          "H1": {
+            "mean_accuracy": 0.96,
+            "per_seed_accuracy": [
+              0.95,
+              0.96,
+              0.97,
+              0.95,
+              0.97
+            ],
+            "reason": "H1_B_ADEQUACY_PASS",
+            "status": "ELIGIBLE"
+          },
+          "H2": {
+            "mean_accuracy": 0.97,
+            "per_seed_accuracy": [
+              0.89,
+              0.96,
+              0.98,
+              0.97,
+              0.99
+            ],
+            "reason": "NOT_RUN_INADEQUATE_TEACHER",
+            "status": "NOT_RUN"
+          },
+          "H3": {
+            "reason": "H3_DEVELOPMENT_INTEGRITY_PASS; no outcome-based stop rule registered",
+            "status": "ELIGIBLE"
+          }
+        },
+        "policy": "lane-specific eligibility; do not score confirmation for blocked lanes",
+        "status": "ELIGIBLE_LANES_PRESENT"
+      }
+    },
+    "h3_timing_integrity_failure_blocks_h3": {
+      "pass": true,
+      "result": {
+        "confirmation_dataset_generation_allowed": true,
+        "lanes": {
+          "H1": {
+            "mean_accuracy": 0.96,
+            "per_seed_accuracy": [
+              0.95,
+              0.96,
+              0.97,
+              0.95,
+              0.97
+            ],
+            "reason": "H1_B_ADEQUACY_PASS",
+            "status": "ELIGIBLE"
+          },
+          "H2": {
+            "mean_accuracy": 0.97,
+            "per_seed_accuracy": [
+              0.95,
+              0.96,
+              0.98,
+              0.97,
+              0.99
+            ],
+            "reason": "H2_D_ADEQUACY_PASS",
+            "status": "ELIGIBLE"
+          },
+          "H3": {
+            "reason": "H3_DEVELOPMENT_PAIR_OR_TIMING_COVERAGE_FAIL",
+            "status": "NOT_RUN"
+          }
+        },
+        "policy": "lane-specific eligibility; do not score confirmation for blocked lanes",
+        "status": "ELIGIBLE_LANES_PRESENT"
+      }
+    }
+  },
+  "scope": "synthetic gate inputs only; no data or model outcomes",
+  "status": "PASS_MECHANICS_ONLY"
+}

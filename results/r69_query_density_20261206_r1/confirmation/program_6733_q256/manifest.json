@@ -1,0 +1,17 @@
+{
+  "clusters": 600,
+  "config_sha256": "1024f0e70cb15debb17de311e201ab8ef86a4baaf9cbb4710ad92ba88d6383b9",
+  "data_file": "program_6733_q256.jsonl",
+  "data_sha256": "1d6bf77e870004cc9662825fb243edac97a32aa131bb72944f33cfb121e8eee9",
+  "edges_per_graph": 132,
+  "entities_per_graph": 62,
+  "generator_sha256": "40d51fcd2e5e2436424149ff0b3aec903546aafb87a217c64994938168e48da3",
+  "note": "The generator uses the program definition to create labels. The inference routes receive only edges, query pairs, and frozen R68 artifacts.",
+  "oracle_table_sha256": null,
+  "program_seed": 6733,
+  "query_count": 256,
+  "rng": "PCG64",
+  "seed": 673393,
+  "stage": "confirmation",
+  "study_id": "R69"
+}

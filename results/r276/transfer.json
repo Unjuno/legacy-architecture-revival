@@ -1,0 +1,23 @@
+{
+  "all": {
+    "n": 1536,
+    "better": 11,
+    "worse": 1,
+    "direct_exact": 1451,
+    "compiled_exact": 1455,
+    "changed": 12,
+    "direct": 0.9954355453026501,
+    "compiled": 0.9958354548212407
+  },
+  "vote": {
+    "n": 28,
+    "better": 11,
+    "worse": 1,
+    "direct_exact": 3,
+    "compiled_exact": 7,
+    "changed": 12,
+    "direct": 0.9173057937728541,
+    "compiled": 0.9392436873641097
+  },
+  "extra_tasks": 122
+}

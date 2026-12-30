@@ -1,0 +1,21 @@
+{
+  "train_graphs": 16384,
+  "test_graphs": 3072,
+  "overlap": 0,
+  "primary": {
+    "n": 768,
+    "tied_best": 41,
+    "strictly_beaten": 63,
+    "unique_best": 664,
+    "rank_median": 1.0,
+    "switched": 2
+  },
+  "absent": {
+    "n": 82,
+    "tied_best": 14,
+    "strictly_beaten": 68,
+    "unique_best": 0,
+    "rank_median": 53.0,
+    "switched": 5
+  }
+}

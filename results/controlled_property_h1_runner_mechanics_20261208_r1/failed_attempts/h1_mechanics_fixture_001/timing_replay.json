@@ -1,0 +1,56 @@
+{
+  "bootstrap_status": "NOT_COMPUTED; use preregistered paired seed/world bootstrap in independent adjudicator",
+  "errors": {},
+  "expected_routes": [
+    "A",
+    "B"
+  ],
+  "partition": "development",
+  "per_world": [
+    {
+      "answers": 16,
+      "cell": "all",
+      "elapsed_cpu_ns": 72307,
+      "elapsed_wall_ns": 70397,
+      "partition": "development",
+      "route": "A",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000000"
+    },
+    {
+      "answers": 16,
+      "cell": "all",
+      "elapsed_cpu_ns": 161511459,
+      "elapsed_wall_ns": 158930642,
+      "partition": "development",
+      "route": "B",
+      "scale_entities": 16,
+      "seed": 11,
+      "world_id": "s11_development_n16_w000000"
+    }
+  ],
+  "prediction_group_count": 2,
+  "predictions_path_sha256": "62754106980b681ee1999a4b37eb7ea6e3c0aed85177bc1796c7907c68e49873",
+  "route_cells": {
+    "A|all": {
+      "answers": 16,
+      "answers_per_second": 227282.41260280978,
+      "elapsed_cpu_ns": 72307,
+      "elapsed_wall_ns": 70397,
+      "worlds": 1
+    },
+    "B|all": {
+      "answers": 16,
+      "answers_per_second": 100.67284570586457,
+      "elapsed_cpu_ns": 161511459,
+      "elapsed_wall_ns": 158930642,
+      "worlds": 1
+    }
+  },
+  "scope": "saved timing integrity replay; no runtime measurement or hypothesis adjudication",
+  "status": "PASS",
+  "timing_record_count": 2,
+  "timing_records_sha256": "0f49fc02081d6c68db94a975859824c3c67a3e045f3044c8ea69753805de4790",
+  "worlds_path_sha256": "4166c097ccb84ebbdd84a82db3664d78caeefd472d78889514dbf98afc431790"
+}

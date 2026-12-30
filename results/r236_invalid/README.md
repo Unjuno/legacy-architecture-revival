@@ -1,0 +1,1 @@
+The first R236 wrapper stopped before any timing with KeyError T. The model dictionary included a legacy teacher key outside DIPAC. Restrict serialization to the requested routes. Protocol and inputs unchanged.

@@ -1,0 +1,161 @@
+{
+  "status": "GROUP_SPLIT_OVERLAP_FOUND",
+  "source": "official QUITE repository Metadata.csv",
+  "source_commit": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+  "source_url": "https://raw.githubusercontent.com/boschresearch/quite-emnlp24/2d5197b867452da937ab9cd44091ec962da8a0b4/data/quite-corpus/Metadata.csv",
+  "subnetwork_rows": 30,
+  "subnetwork_rows_by_split": {
+    "test": 10,
+    "train": 16,
+    "validation": 4
+  },
+  "unique_source_networks": 14,
+  "source_networks_by_split_membership_count": {
+    "1": 7,
+    "2": 6,
+    "3": 1
+  },
+  "source_network_split_memberships": {
+    "ALARM": [
+      "test",
+      "train"
+    ],
+    "ASIA": [
+      "train"
+    ],
+    "CANCER": [
+      "test"
+    ],
+    "CHILD": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "DIABETES": [
+      "train"
+    ],
+    "HAILFINDER": [
+      "test",
+      "train"
+    ],
+    "HEPAR2": [
+      "test",
+      "train"
+    ],
+    "INSURANCE": [
+      "train"
+    ],
+    "MILDEW": [
+      "validation"
+    ],
+    "MUNIN": [
+      "train"
+    ],
+    "PHYTOPHTHORA": [
+      "test",
+      "validation"
+    ],
+    "SACHS": [
+      "test",
+      "train"
+    ],
+    "WATER": [
+      "train",
+      "validation"
+    ],
+    "WIN95PTS": [
+      "test"
+    ]
+  },
+  "source_network_subnetwork_counts": {
+    "ALARM": {
+      "test": 2,
+      "train": 1
+    },
+    "ASIA": {
+      "train": 1
+    },
+    "CANCER": {
+      "test": 1
+    },
+    "CHILD": {
+      "test": 1,
+      "train": 2,
+      "validation": 1
+    },
+    "DIABETES": {
+      "train": 1
+    },
+    "HAILFINDER": {
+      "test": 2,
+      "train": 3
+    },
+    "HEPAR2": {
+      "test": 1,
+      "train": 2
+    },
+    "INSURANCE": {
+      "train": 3
+    },
+    "MILDEW": {
+      "validation": 1
+    },
+    "MUNIN": {
+      "train": 1
+    },
+    "PHYTOPHTHORA": {
+      "test": 1,
+      "validation": 1
+    },
+    "SACHS": {
+      "test": 1,
+      "train": 1
+    },
+    "WATER": {
+      "train": 1,
+      "validation": 1
+    },
+    "WIN95PTS": {
+      "test": 1
+    }
+  },
+  "overlapping_source_networks": {
+    "ALARM": [
+      "test",
+      "train"
+    ],
+    "CHILD": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "HAILFINDER": [
+      "test",
+      "train"
+    ],
+    "HEPAR2": [
+      "test",
+      "train"
+    ],
+    "PHYTOPHTHORA": [
+      "test",
+      "validation"
+    ],
+    "SACHS": [
+      "test",
+      "train"
+    ],
+    "WATER": [
+      "train",
+      "validation"
+    ]
+  },
+  "metadata_git_blob_sha1": "0d568d0e7d92151994e374c2ffc55a6e6d3de55d",
+  "metadata_sha256": "19f9c3d23620f803f59d425f89f86c7a6875e84a8d1cf2a19831739b7f6d9818",
+  "example_payload_requested": false,
+  "problog_payload_requested": false,
+  "answers_or_queries_requested": false,
+  "dev_or_test_example_payload_requested": false,
+  "text_or_example_ids_saved": false,
+  "runner_sha256": "9d7072727ebc57d29e8f9876cb1d39f32a2827e36fecf066d3734e1f77a30eec"
+}

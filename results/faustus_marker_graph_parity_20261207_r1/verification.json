@@ -1,0 +1,36 @@
+{
+  "accepted_property_mismatches": 0,
+  "checks": {
+    "generation_design": true,
+    "generation_status": true,
+    "generator_hash": true,
+    "input_hash": true,
+    "output_absent": true,
+    "plan_hash": true,
+    "row_count": true,
+    "rows_output_absent": true
+  },
+  "collision_candidate_mismatches": 0,
+  "environment": {
+    "cpu_governor": "unavailable",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpus": 5,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "graphs": 1200,
+  "graphs_by_seed": {
+    "17": 400,
+    "29": 400,
+    "43": 400
+  },
+  "implementation_accepted_records": 693,
+  "independent_accepted_records": 693,
+  "input_sha256": "d5e0407fe127a3ce93d670d2c752c5f047b1001dd4356ac850641c4213be228f",
+  "interpretation": "Finite synthetic graph mechanics parity only; no source-fidelity, semantic, H1/H2/H3, performance, or historical-cause claim.",
+  "per_graph_rows": 1200,
+  "per_graph_sha256": "7f4f19232d8274315454def006d2e8945f2609f3af24c754342c1d894f5d1ed3",
+  "registered_commit": "21ee46e7e52e2bed2f18876036ac3d0c2036ee7e",
+  "status": "PASS_R1_GRAPH_LEVEL_PARITY",
+  "verifier_sha256": "840532e25c090a5f1f958e284e8370ce389cd62578d63b8cbf886ca8f961380b"
+}

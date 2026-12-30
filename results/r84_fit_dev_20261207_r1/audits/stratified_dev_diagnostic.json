@@ -1,0 +1,107 @@
+{
+  "dev_sha256": "8ff535e05d7008db83debcb8c9a784aa1b94a8b486d359cabc91f30734c28a5c",
+  "purpose": "post-gate error localization; no model selection, tuning, or gate change",
+  "seeds": {
+    "17": {
+      "accuracy": 0.6925625,
+      "by_stratum": {
+        "negative": {
+          "accuracy": 0.56,
+          "correct": 8960,
+          "total": 16000
+        },
+        "positive_depth_1": {
+          "accuracy": 0.828,
+          "correct": 3312,
+          "total": 4000
+        },
+        "positive_depth_2": {
+          "accuracy": 0.82775,
+          "correct": 3311,
+          "total": 4000
+        },
+        "positive_depth_3": {
+          "accuracy": 0.82625,
+          "correct": 3305,
+          "total": 4000
+        },
+        "positive_depth_4": {
+          "accuracy": 0.8185,
+          "correct": 3274,
+          "total": 4000
+        }
+      },
+      "correct": 22162,
+      "prediction_sha256": "b37e7e95396f55c58b27016a2429db99b61eadc36f4c0d915da008ce7bda0797",
+      "total": 32000
+    },
+    "29": {
+      "accuracy": 0.69165625,
+      "by_stratum": {
+        "negative": {
+          "accuracy": 0.5498125,
+          "correct": 8797,
+          "total": 16000
+        },
+        "positive_depth_1": {
+          "accuracy": 0.84325,
+          "correct": 3373,
+          "total": 4000
+        },
+        "positive_depth_2": {
+          "accuracy": 0.83625,
+          "correct": 3345,
+          "total": 4000
+        },
+        "positive_depth_3": {
+          "accuracy": 0.83025,
+          "correct": 3321,
+          "total": 4000
+        },
+        "positive_depth_4": {
+          "accuracy": 0.82425,
+          "correct": 3297,
+          "total": 4000
+        }
+      },
+      "correct": 22133,
+      "prediction_sha256": "79a2dd2a1f32fefd2a1f812323d06587a61f27c1c1616ef968329b310d315a72",
+      "total": 32000
+    },
+    "43": {
+      "accuracy": 0.6841875,
+      "by_stratum": {
+        "negative": {
+          "accuracy": 0.5271875,
+          "correct": 8435,
+          "total": 16000
+        },
+        "positive_depth_1": {
+          "accuracy": 0.85375,
+          "correct": 3415,
+          "total": 4000
+        },
+        "positive_depth_2": {
+          "accuracy": 0.8465,
+          "correct": 3386,
+          "total": 4000
+        },
+        "positive_depth_3": {
+          "accuracy": 0.832,
+          "correct": 3328,
+          "total": 4000
+        },
+        "positive_depth_4": {
+          "accuracy": 0.8325,
+          "correct": 3330,
+          "total": 4000
+        }
+      },
+      "correct": 21894,
+      "prediction_sha256": "e071ff869f910d9cdcd1c1f055fe55ab90bec7072df0adc29f10768324f34061",
+      "total": 32000
+    }
+  },
+  "status": "EXPLORATORY_DESCRIPTIVE_ONLY",
+  "stratum_counts": {}
+}

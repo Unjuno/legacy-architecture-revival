@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "scripts/run_controlled_property_h1.py",
+    "--fit-worlds",
+    "/workspace/legacy-architecture-revival/results/controlled_property_integrated_mechanics_20261208_r1/attempt001/fit_worlds.jsonl",
+    "--worlds",
+    "/workspace/legacy-architecture-revival/results/controlled_property_integrated_mechanics_20261208_r1/attempt001/worlds.jsonl",
+    "--output-dir",
+    "/workspace/legacy-architecture-revival/results/controlled_property_integrated_mechanics_20261208_r1/attempt001/routes/h1",
+    "--mode",
+    "mechanics-only"
+  ],
+  "returncode": 0,
+  "stderr": "\nFetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]\nFetching 6 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 6/6 [00:00<00:00, 2725.64it/s]\n",
+  "stdout": "{\"extraction_rows\": 4992, \"heads\": 1, \"partition\": \"development\", \"prediction_rows\": 3328, \"status\": \"PASS_MECHANICS_ONLY\", \"timing_rows\": 202}\n"
+}

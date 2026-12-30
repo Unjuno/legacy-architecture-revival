@@ -1,0 +1,24 @@
+{
+  "candidate_path": "experiments/faustus_r75/template_registry_candidate_v8_r8.json",
+  "candidate_sha256": "d6725c732762b77d78f6947af44bc0aae6928c069b74d922d2ec2f9f8b3e0bdc",
+  "no_data_generated": true,
+  "prep_script_sha256": "dfa011401acbb5c846d2a0c0482d7143798cd146528ebf33f565c8e237973fb5",
+  "review_error_count": 140,
+  "source_hash_binding_errors": [],
+  "trigger_overlap_count": 66,
+  "validator_gate_status": "FAIL_DO_NOT_GENERATE",
+  "workbooks": [
+    {
+      "path": "research/R75_CANDIDATE_V8_R8_REVIEW_WORKBOOK.csv",
+      "review_entry_cells_blank": true,
+      "row_count": 140,
+      "sha256": "3bfea82ad1b122c7068980606afe23ed216c9629fe0d06de20ffea8e27e2b9a4"
+    },
+    {
+      "path": "research/R75_CANDIDATE_V8_R8_TRIGGER_TAG_WORKSHEET.csv",
+      "review_entry_cells_blank": true,
+      "row_count": 140,
+      "sha256": "97bf75c86043e3af3f50e369f068777d25372c2b2fbdd6ec95aa01c2d2763bf0"
+    }
+  ]
+}

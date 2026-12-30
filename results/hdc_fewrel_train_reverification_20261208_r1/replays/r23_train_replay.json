@@ -1,0 +1,22 @@
+{
+  "B_minus_A": {
+    "ci95": [
+      -0.35733333333333334,
+      -0.305
+    ],
+    "clusters": 4,
+    "mean_difference": -0.332,
+    "resamples": 10000,
+    "seed": 20261205
+  },
+  "H1_decision": "FAIL",
+  "accuracy_A": 0.6318333333333334,
+  "accuracy_B": 0.2998333333333333,
+  "archive_sha256": "23e137cd9ece6537d3cb8168c401586b10a78ffb8205f6ea9d597cbdbab999d7",
+  "audit": "PASS_R23_INDEPENDENT_REPLAY",
+  "dataset_sha256": "8e9e58a05d559be773cbe18a8d4a16ba17e6d397663f9f05a056f894a94b92c1",
+  "episodes": 120,
+  "queries": 6000,
+  "r22_excluded_ids": 885,
+  "source_instances": 8165
+}

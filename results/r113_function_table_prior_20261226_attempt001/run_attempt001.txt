@@ -1,0 +1,4 @@
+Command:
+python experiments/faustus_minimal/dfa_reconstruction/r113_function_table_prior.py run-dev --data results/r113_function_table_prior_20261226_attempt001/train_dev.json --out-dir results/r113_function_table_prior_20261226_attempt001
+
+Outcome: runner refused because build-dev had already created the parent directory for train_dev.json and run-dev requires a fresh output directory. Exit occurred before fitting and before writing model/result files. This is a command-path integration mistake, not a model or data failure. The unchanged train_dev.json is copied byte-for-byte into a fresh nested run directory; the content hash is unchanged and the original remains preserved.

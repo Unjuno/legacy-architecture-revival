@@ -1,0 +1,30 @@
+{
+  "captured_utc_date": "2026-12-07",
+  "clock_governor": "NOT_AVAILABLE",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "cuda_available": false,
+  "device": "CPU",
+  "energy": "NOT_MEASURED",
+  "host_cgroup_memory_max_bytes": 17179869184,
+  "kernel": "6.18.64",
+  "networkx": "3.7",
+  "note": "Captured on the active R86 preregistration host before confirmation generation; allocated resources and virtual CPU timing may differ across runs.",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "precision": "float32",
+  "python": "3.12.14",
+  "r86_peak_rss_budget_kib": 8388608,
+  "r86_wallclock_budget_seconds": 43200,
+  "threadpoolctl": "3.6.0",
+  "torch": "2.6.0+cpu",
+  "torch_interop_threads": 1,
+  "torch_intraop_threads": 1,
+  "visible_cpus": 5
+}

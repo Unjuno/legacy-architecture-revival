@@ -1,0 +1,22 @@
+{
+  "audit": "PASS",
+  "train_sha256": "3177a5aa6de0b6a0f83a341f0929c5a0db85239cffa615dcf6fd36bd28e10258",
+  "stories": 180,
+  "questions": 900,
+  "saved_predictions": 900,
+  "source_parse_errors": 0,
+  "unparsed_fact_count": 0,
+  "independent_event_counts": {
+    "move": 8412,
+    "pickup": 2505,
+    "drop": 2325
+  },
+  "prediction_mismatches": 0,
+  "accuracy": 1.0,
+  "correct": 900,
+  "method_runner_sha256": "ee8761371ca502361177b2d2da5e3c1ec0742bce831f6dea85b88672c425c6bc",
+  "independent_verifier_sha256": "b1223d51a0459efb62cabb4dc14b9a0e7bd1b98bdfb3f6efdb74aa8bca559f55",
+  "profile_sha256": "142a925891ea1d4b2547e686d9e2ebe9358c7d2fc7861b35abdaac1920e8d4e6",
+  "prediction_file_sha256": "ea9a3dcccb7e6d4c23cc68506adb442feb95acdca3e926707e82578c9f5c4efe",
+  "validation_or_test_accessed": false
+}

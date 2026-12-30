@@ -1,0 +1,98 @@
+{
+  "status": "DATA_FREE_STATIC_ESTIMATE_ONLY",
+  "created_graphs": 0,
+  "created_labels": 0,
+  "created_model_or_predictions": 0,
+  "measured_runtime": false,
+  "measured_peak_rss": false,
+  "architecture_assumption": "8 relational-sum layers; each layer has 12 relation-specific 64x64 linear maps plus one 64x64 self map; residual + LayerNorm + ReLU; no dropout; 4-to-64 input projection; 192-to-128-to-6 query MLP",
+  "shape_constants": {
+    "nodes": 80,
+    "relations": 12,
+    "width": 64,
+    "layers": 8,
+    "node_features": 4,
+    "markers": 12,
+    "candidate_targets": 16,
+    "queries_per_graph": 1056,
+    "query_hidden_width": 128,
+    "batch_graphs": 4,
+    "max_epochs": 50,
+    "fit_graphs": 500,
+    "model_seeds": 3
+  },
+  "parameters": {
+    "input_projection": 320,
+    "one_encoder_layer": 53376,
+    "eight_encoder_layers": 427008,
+    "query_head": 25478,
+    "total": 452806,
+    "f32_inference_weight_bytes": 1811224,
+    "f32_training_parameter_grad_adam_state_bytes_minimum": 7244896
+  },
+  "compute_arithmetic": {
+    "encoder_forward_macs_per_graph": 34078720,
+    "query_head_forward_macs_per_query": 25344,
+    "query_head_forward_macs_per_graph_all_1056_queries": 26763264,
+    "max_training_graph_passes_all_seeds_epochs": 75000,
+    "encoder_forward_macs_fit_upper_bound": 2555904000000,
+    "fit_query_rows_upper_bound": 79200000,
+    "query_head_forward_macs_fit_upper_bound": 2007244800000,
+    "max_timing_graph_encodes_marker_and_three_gnn_seeds": 80000,
+    "max_timing_graph_encodes_per_q_setting_marker_and_three_gnn_seeds": 20000,
+    "timing_q_settings": [
+      1,
+      16,
+      64,
+      256
+    ],
+    "alternative_graph_encodes_if_four_q_sizes_share_one_graph_setup": 20000,
+    "timing_query_head_rows_three_seeds_ten_repeats_qsum337": 5055000
+  },
+  "major_tensor_shape_bytes_by_density": {
+    "sparse": {
+      "primitive_facts_per_graph": 160,
+      "forward_plus_inverse_edge_occurrences_per_graph": 320,
+      "batch_nodes": 320,
+      "one_layer_relation_projection_bytes": 983040,
+      "one_layer_edge_message_bytes": 327680,
+      "eight_layer_node_hidden_bytes_if_retained": 655360,
+      "all_queries_head_input_bytes_per_batch_if_materialized": 3244032,
+      "all_queries_head_hidden_bytes_per_batch_if_materialized": 2162688,
+      "encoder_forward_macs_per_graph": 34078720,
+      "edge_aggregation_additions_per_graph": 163840
+    },
+    "dense": {
+      "primitive_facts_per_graph": 640,
+      "forward_plus_inverse_edge_occurrences_per_graph": 1280,
+      "batch_nodes": 320,
+      "one_layer_relation_projection_bytes": 983040,
+      "one_layer_edge_message_bytes": 1310720,
+      "eight_layer_node_hidden_bytes_if_retained": 655360,
+      "all_queries_head_input_bytes_per_batch_if_materialized": 3244032,
+      "all_queries_head_hidden_bytes_per_batch_if_materialized": 2162688,
+      "encoder_forward_macs_per_graph": 34078720,
+      "edge_aggregation_additions_per_graph": 655360
+    }
+  },
+  "host_snapshot": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "visible_cpu_count": 5,
+    "affinity_cpu_count": 5,
+    "memory_snapshot": {
+      "MemTotal": "18440076 kB",
+      "MemAvailable": "17588928 kB"
+    },
+    "torch_installed_not_imported_or_run": true,
+    "note": "Host availability snapshot is not an architecture benchmark."
+  },
+  "limitations": [
+    "Arithmetic excludes backward-pass multiplier, optimizer kernels, parsing, graph construction, Python/runtime overhead, and allocator fragmentation.",
+    "Tensor byte counts are shape calculations, not measured peak memory.",
+    "The matrix implementation is an explicit refinement of the draft, not an optimized kernel choice; freeze or amend before any data generation.",
+    "No speed, energy, quality, or feasibility pass/fail is inferred."
+  ]
+}

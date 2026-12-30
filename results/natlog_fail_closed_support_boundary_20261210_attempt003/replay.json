@@ -1,0 +1,11 @@
+{
+  "cases": 7,
+  "errors": [
+    "M1:status:UNSUPPORTED_POLARITY!=$UNSUPPORTED_ALIGNMENT_SHAPE",
+    "N1:status:PASS!=$UNSUPPORTED_POLARITY",
+    "N1:unsupported_row_has_answer",
+    "N1:expected_nonmonotone:None"
+  ],
+  "no_benchmark_oracle_used": true,
+  "status": "FAIL"
+}

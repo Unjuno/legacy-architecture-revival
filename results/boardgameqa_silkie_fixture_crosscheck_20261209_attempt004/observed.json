@@ -1,0 +1,703 @@
+{
+  "commit": "d74187b5807e9f7a284e7540cff393e7c12e81f9",
+  "default_mode": {
+    "ambiguityPropagation": true,
+    "teamDefeat": true
+  },
+  "exact_DL_partial_parallel_equivalence": "NOT_ESTABLISHED",
+  "implementation": "mpomarlan/silkie; Billington defeasible-logic variants",
+  "license_file_sha256": "67eb6ae48d8de929f3ed0c7693dc6460d07fd87b3f880e030342d7a449538951",
+  "python": "3.12.14",
+  "rows": [
+    {
+      "case": "F1_fact",
+      "defeasibly_provable": [
+        [
+          "bird",
+          "t",
+          ""
+        ]
+      ],
+      "query_results": {
+        "-bird(t)": {
+          "expected": "DISPROVED",
+          "match": true,
+          "observed": "DISPROVED"
+        },
+        "bird(t)": {
+          "expected": "PROVED",
+          "match": true,
+          "observed": "PROVED"
+        }
+      },
+      "settings": {
+        "ambiguityPropagation": true,
+        "teamDefeat": true
+      },
+      "supportable": [
+        [
+          "bird",
+          "t",
+          ""
+        ]
+      ],
+      "unsupportable": [
+        [
+          "-bird",
+          "t",
+          ""
+        ]
+      ]
+    },
+    {
+      "case": "F2_default",
+      "defeasibly_provable": [
+        [
+          "bird",
+          "t",
+          ""
+        ],
+        [
+          "flies",
+          "t",
+          ""
+        ]
+      ],
+      "query_results": {
+        "flies(t)": {
+          "expected": "PROVED",
+          "match": true,
+          "observed": "PROVED"
+        }
+      },
+      "settings": {
+        "ambiguityPropagation": true,
+        "teamDefeat": true
+      },
+      "supportable": [
+        [
+          "bird",
+          "t",
+          ""
+        ],
+        [
+          "flies",
+          "t",
+          ""
+        ]
+      ],
+      "unsupportable": [
+        [
+          "-bird",
+          "t",
+          ""
+        ],
+        [
+          "-flies",
+          "t",
+          ""
+        ]
+      ]
+    },
+    {
+      "case": "F3_priority",
+      "defeasibly_provable": [
+        [
+          "-flies",
+          "t",
+          ""
+        ],
+        [
+          "bird",
+          "t",
+          ""
+        ],
+        [
+          "penguin",
+          "t",
+          ""
+        ]
+      ],
+      "query_results": {
+        "flies(t)": {
+          "expected": "DISPROVED",
+          "match": true,
+          "observed": "DISPROVED"
+        }
+      },
+      "settings": {
+        "ambiguityPropagation": true,
+        "teamDefeat": true
+      },
+      "supportable": [
+        [
+          "-flies",
+          "t",
+          ""
+        ],
+        [
+          "bird",
+          "t",
+          ""
+        ],
+        [
+          "penguin",
+          "t",
+          ""
+        ]
+      ],
+      "unsupportable": [
+        [
+          "-bird",
+          "t",
+          ""
+        ],
+        [
+          "-penguin",
+          "t",
+          ""
+        ],
+        [
+          "flies",
+          "t",
+          ""
+        ]
+      ]
+    },
+    {
+      "case": "F4_tied_conflict",
+      "defeasibly_provable": [
+        [
+          "a",
+          "x",
+          ""
+        ],
+        [
+          "b",
+          "x",
+          ""
+        ]
+      ],
+      "query_results": {
+        "-q(x)": {
+          "expected": "UNKNOWN",
+          "match": true,
+          "observed": "UNKNOWN"
+        },
+        "q(x)": {
+          "expected": "UNKNOWN",
+          "match": true,
+          "observed": "UNKNOWN"
+        }
+      },
+      "settings": {
+        "ambiguityPropagation": true,
+        "teamDefeat": true
+      },
+      "supportable": [
+        [
+          "-q",
+          "x",
+          ""
+        ],
+        [
+          "a",
+          "x",
+          ""
+        ],
+        [
+          "b",
+          "x",
+          ""
+        ],
+        [
+          "q",
+          "x",
+          ""
+        ]
+      ],
+      "unsupportable": [
+        [
+          "-a",
+          "x",
+          ""
+        ],
+        [
+          "-b",
+          "x",
+          ""
+        ]
+      ]
+    },
+    {
+      "case": "F5_team_defeat",
+      "defeasibly_provable": [
+        [
+          "a",
+          "x",
+          ""
+        ],
+        [
+          "b",
+          "x",
+          ""
+        ],
+        [
+          "c",
+          "x",
+          ""
+        ],
+        [
+          "d",
+          "x",
+          ""
+        ],
+        [
+          "q",
+          "x",
+          ""
+        ]
+      ],
+      "query_results": {
+        "q(x)": {
+          "expected": "PROVED",
+          "match": true,
+          "observed": "PROVED"
+        }
+      },
+      "settings": {
+        "ambiguityPropagation": true,
+        "teamDefeat": true
+      },
+      "supportable": [
+        [
+          "a",
+          "x",
+          ""
+        ],
+        [
+          "b",
+          "x",
+          ""
+        ],
+        [
+          "c",
+          "x",
+          ""
+        ],
+        [
+          "d",
+          "x",
+          ""
+        ],
+        [
+          "q",
+          "x",
+          ""
+        ]
+      ],
+      "unsupportable": [
+        [
+          "-a",
+          "x",
+          ""
+        ],
+        [
+          "-b",
+          "x",
+          ""
+        ],
+        [
+          "-c",
+          "x",
+          ""
+        ],
+        [
+          "-d",
+          "x",
+          ""
+        ],
+        [
+          "-q",
+          "x",
+          ""
+        ]
+      ]
+    },
+    {
+      "case": "F6_ambiguity_propagation",
+      "defeasibly_provable": [
+        [
+          "quaker",
+          "nixon",
+          ""
+        ],
+        [
+          "republican",
+          "nixon",
+          ""
+        ]
+      ],
+      "query_results": {
+        "continues_war(nixon)": {
+          "expected": "UNKNOWN",
+          "match": true,
+          "observed": "UNKNOWN"
+        }
+      },
+      "settings": {
+        "ambiguityPropagation": true,
+        "teamDefeat": true
+      },
+      "supportable": [
+        [
+          "-continues_war",
+          "nixon",
+          ""
+        ],
+        [
+          "-pacifist",
+          "nixon",
+          ""
+        ],
+        [
+          "continues_war",
+          "nixon",
+          ""
+        ],
+        [
+          "pacifist",
+          "nixon",
+          ""
+        ],
+        [
+          "quaker",
+          "nixon",
+          ""
+        ],
+        [
+          "republican",
+          "nixon",
+          ""
+        ]
+      ],
+      "unsupportable": [
+        [
+          "-quaker",
+          "nixon",
+          ""
+        ],
+        [
+          "-republican",
+          "nixon",
+          ""
+        ]
+      ]
+    },
+    {
+      "case": "F7_existential_witness",
+      "defeasibly_provable": [
+        [
+          "p",
+          "x2",
+          "a"
+        ],
+        [
+          "q",
+          "c",
+          ""
+        ]
+      ],
+      "query_results": {
+        "q(c)": {
+          "expected": "PROVED",
+          "match": true,
+          "observed": "PROVED"
+        }
+      },
+      "settings": {
+        "ambiguityPropagation": true,
+        "teamDefeat": true
+      },
+      "supportable": [
+        [
+          "p",
+          "x2",
+          "a"
+        ],
+        [
+          "q",
+          "c",
+          ""
+        ]
+      ],
+      "unsupportable": [
+        [
+          "-p",
+          "x2",
+          "a"
+        ],
+        [
+          "-q",
+          "c",
+          ""
+        ]
+      ]
+    },
+    {
+      "case": "F7_existential_no_witness",
+      "defeasibly_provable": [],
+      "query_results": {
+        "q(c)": {
+          "expected": "UNKNOWN",
+          "match": true,
+          "observed": "UNKNOWN"
+        }
+      },
+      "settings": {
+        "ambiguityPropagation": true,
+        "teamDefeat": true
+      },
+      "supportable": [],
+      "unsupportable": []
+    },
+    {
+      "case": "F8_defeater_blocks_only",
+      "defeasibly_provable": [
+        [
+          "a",
+          "x",
+          ""
+        ],
+        [
+          "b",
+          "x",
+          ""
+        ],
+        [
+          "q",
+          "x",
+          ""
+        ]
+      ],
+      "query_results": {
+        "-q(x)": {
+          "expected": "UNKNOWN",
+          "match": false,
+          "observed": "DISPROVED"
+        },
+        "q(x)": {
+          "expected": "UNKNOWN",
+          "match": false,
+          "observed": "PROVED"
+        }
+      },
+      "settings": {
+        "ambiguityPropagation": true,
+        "teamDefeat": true
+      },
+      "supportable": [
+        [
+          "a",
+          "x",
+          ""
+        ],
+        [
+          "b",
+          "x",
+          ""
+        ],
+        [
+          "q",
+          "x",
+          ""
+        ]
+      ],
+      "unsupportable": [
+        [
+          "-a",
+          "x",
+          ""
+        ],
+        [
+          "-b",
+          "x",
+          ""
+        ],
+        [
+          "-q",
+          "x",
+          ""
+        ]
+      ]
+    },
+    {
+      "case": "F5_individual_defeat_sensitivity",
+      "defeasibly_provable": [
+        [
+          "a",
+          "x",
+          ""
+        ],
+        [
+          "b",
+          "x",
+          ""
+        ],
+        [
+          "c",
+          "x",
+          ""
+        ],
+        [
+          "d",
+          "x",
+          ""
+        ]
+      ],
+      "query_results": {
+        "q(x)": {
+          "expected": "UNKNOWN",
+          "match": true,
+          "observed": "UNKNOWN"
+        }
+      },
+      "settings": {
+        "ambiguityPropagation": true,
+        "teamDefeat": false
+      },
+      "supportable": [
+        [
+          "a",
+          "x",
+          ""
+        ],
+        [
+          "b",
+          "x",
+          ""
+        ],
+        [
+          "c",
+          "x",
+          ""
+        ],
+        [
+          "d",
+          "x",
+          ""
+        ],
+        [
+          "q",
+          "x",
+          ""
+        ]
+      ],
+      "unsupportable": [
+        [
+          "-a",
+          "x",
+          ""
+        ],
+        [
+          "-b",
+          "x",
+          ""
+        ],
+        [
+          "-c",
+          "x",
+          ""
+        ],
+        [
+          "-d",
+          "x",
+          ""
+        ],
+        [
+          "-q",
+          "x",
+          ""
+        ]
+      ]
+    },
+    {
+      "case": "F6_ambiguity_blocking_sensitivity",
+      "defeasibly_provable": [
+        [
+          "continues_war",
+          "nixon",
+          ""
+        ],
+        [
+          "quaker",
+          "nixon",
+          ""
+        ],
+        [
+          "republican",
+          "nixon",
+          ""
+        ]
+      ],
+      "query_results": {
+        "continues_war(nixon)": {
+          "expected": "PROVED",
+          "match": true,
+          "observed": "PROVED"
+        }
+      },
+      "settings": {
+        "ambiguityPropagation": false,
+        "teamDefeat": true
+      },
+      "supportable": [
+        [
+          "continues_war",
+          "nixon",
+          ""
+        ],
+        [
+          "quaker",
+          "nixon",
+          ""
+        ],
+        [
+          "republican",
+          "nixon",
+          ""
+        ]
+      ],
+      "unsupportable": [
+        [
+          "-continues_war",
+          "nixon",
+          ""
+        ],
+        [
+          "-pacifist",
+          "nixon",
+          ""
+        ],
+        [
+          "-quaker",
+          "nixon",
+          ""
+        ],
+        [
+          "-republican",
+          "nixon",
+          ""
+        ],
+        [
+          "pacifist",
+          "nixon",
+          ""
+        ]
+      ]
+    }
+  ],
+  "scope": "authored ground fixtures only; no BoardgameQA data",
+  "source_file_sha256": "3aef6e8520bf31860d051ef52827a6b2c0780128ed2a7a9f3dbfa083e4a0db34",
+  "status": "FAIL_FIXTURE_OUTCOME_CROSSCHECK"
+}

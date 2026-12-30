@@ -1,0 +1,11 @@
+{
+  "status": "FAIL_SCORER_IMPLEMENTATION",
+  "failure": "TypeError: 'bool' object is not iterable",
+  "stage": "oracle exact-query-pair metric construction after model prediction and closure",
+  "cause": "the first implementation applied all() to a boolean equality expression rather than to a vector of paired query comparisons",
+  "development_sha256": "7b669dc4f9c1075b30fd3db4c80d1ce1582a9113b8d7fd3280998ebd9b981cb9",
+  "complete_predictions_or_metrics_written": false,
+  "output_directory_created_empty": true,
+  "fit_heads_or_development_rows_modified": false,
+  "next": "archive this failure and fix the scorer source before rerunning the same predeclared development evaluation"
+}

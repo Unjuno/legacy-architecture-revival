@@ -1,0 +1,103 @@
+{
+  "candidate_slots": 1500,
+  "density_rule": "sparse iff (graph_index + cluster_ordinal) % 2 == 0",
+  "generate_record_called": false,
+  "interpretation": "descriptive over fixed seed slots; no inferential or task claim",
+  "labels_or_models_created": 0,
+  "records_or_graphs_generated": 0,
+  "relation_direction_counts": {
+    "C_forward": {
+      "dense": {
+        "mean_per_graph": 4,
+        "total_traversals": 3000
+      },
+      "sparse": {
+        "mean_per_graph": 4,
+        "total_traversals": 3000
+      },
+      "sparse_minus_dense_total": 0
+    },
+    "C_inverse": {
+      "dense": {
+        "mean_per_graph": 1,
+        "total_traversals": 750
+      },
+      "sparse": {
+        "mean_per_graph": 1,
+        "total_traversals": 750
+      },
+      "sparse_minus_dense_total": 0
+    },
+    "D_forward": {
+      "dense": {
+        "mean_per_graph": 14.916,
+        "total_traversals": 11187
+      },
+      "sparse": {
+        "mean_per_graph": 14.952,
+        "total_traversals": 11214
+      },
+      "sparse_minus_dense_total": 27
+    },
+    "F_inverse": {
+      "dense": {
+        "mean_per_graph": 1,
+        "total_traversals": 750
+      },
+      "sparse": {
+        "mean_per_graph": 1,
+        "total_traversals": 750
+      },
+      "sparse_minus_dense_total": 0
+    },
+    "I_forward": {
+      "dense": {
+        "mean_per_graph": 10,
+        "total_traversals": 7500
+      },
+      "sparse": {
+        "mean_per_graph": 10,
+        "total_traversals": 7500
+      },
+      "sparse_minus_dense_total": 0
+    },
+    "S_forward": {
+      "dense": {
+        "mean_per_graph": 5,
+        "total_traversals": 3750
+      },
+      "sparse": {
+        "mean_per_graph": 5,
+        "total_traversals": 3750
+      },
+      "sparse_minus_dense_total": 0
+    },
+    "S_inverse": {
+      "dense": {
+        "mean_per_graph": 1,
+        "total_traversals": 750
+      },
+      "sparse": {
+        "mean_per_graph": 1,
+        "total_traversals": 750
+      },
+      "sparse_minus_dense_total": 0
+    },
+    "V_forward": {
+      "dense": {
+        "mean_per_graph": 1,
+        "total_traversals": 750
+      },
+      "sparse": {
+        "mean_per_graph": 1,
+        "total_traversals": 750
+      },
+      "sparse_minus_dense_total": 0
+    }
+  },
+  "status": "PASS_MECHANICS_ONLY_DESCRIPTIVE_RELATION_DIRECTION_AUDIT",
+  "total_traversals": {
+    "dense": 28437,
+    "sparse": 28464
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "template_count": 72,
+  "relation_count": 6,
+  "split_family_counts": {
+    "train": 8,
+    "development": 2,
+    "confirmation": 2
+  },
+  "placeholder_direction_checks": 72,
+  "scope": "manifest structure only; no benchmark text rows generated"
+}

@@ -1,0 +1,131 @@
+{
+  "study_id": "R65",
+  "version": 3,
+  "task": "binary query answering from a one-step relation-composition rule system",
+  "relation_ids": {
+    "base": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "derived": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "total": 8
+  },
+  "oracle_program": {
+    "body_relation_pairs": 16,
+    "one_consequent_per_ordered_pair": true,
+    "balanced_consequent_counts": 4,
+    "non_recursive": true,
+    "seed": 6530
+  },
+  "splits": {
+    "train": {
+      "clusters": 6000,
+      "seed": 6531,
+      "entities_half_open": [
+        16,
+        24
+      ]
+    },
+    "development": {
+      "clusters": 1200,
+      "seed": 6532,
+      "entities_half_open": [
+        24,
+        40
+      ]
+    },
+    "confirmation_reserved": {
+      "clusters": 4800,
+      "seed": 6533,
+      "entities_half_open": [
+        40,
+        64
+      ],
+      "generate_only_after_dev_gate": true
+    }
+  },
+  "cluster": {
+    "distractor_base_edges": "exactly_2_times_entity_count_unique",
+    "guaranteed_witness_chains": 4,
+    "queries": 8,
+    "positives": 4,
+    "negatives": 4,
+    "one_positive_and_one_negative_per_derived_relation": true,
+    "fresh_entity_namespace_per_split": true
+  },
+  "generator": {
+    "rng": "numpy PCG64 through numpy.random.default_rng",
+    "rule_table_sampling": "permute all 16 ordered base-relation pairs with seed 6520; assign four pairs each to derived relation IDs 4, 5, 6, 7 in permuted order",
+    "entity_count_sampling": "uniform choice among even integers in the configured half-open range",
+    "witnesses": "for each derived relation, choose one of its four body pairs and create one length-2 path using three distinct entities; use disjoint entity triples for the four witnesses",
+    "distractors": "sample exactly N/2 unique non-self-loop edges per base relation, excluding witness edges; total 2N random distractor edges",
+    "positive_query_sampling": "one uniformly sampled source-target pair from the one-step closure for each derived relation",
+    "negative_query_sampling": "one uniformly sampled ordered non-self pair absent from the one-step closure for each derived relation",
+    "entity_ids": "split prefix, cluster index, node index",
+    "edge_order": "shuffle with the split RNG after construction",
+    "query_order": "shuffle with the split RNG after construction"
+  },
+  "teacher": {
+    "architecture": "2-layer directed R-GCN with relation-specific neighbor transforms, mean aggregation, root transform, ReLU; graph-query instances are separate disjoint components",
+    "width": 64,
+    "node_features": "constant-one plus log1p in/out degree for each base relation plus query-source and query-target one-hot markers; graph is replicated once per query",
+    "query_features": "derived relation ID only; query endpoint identity is represented by node marker features",
+    "query_scorer": "binary node scorer applied to marked query-source and query-target node states and query-relation embedding",
+    "seeds": [
+      41,
+      53,
+      67
+    ],
+    "optimizer": "Adam",
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "adam_epsilon": 1e-08,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_clusters": 16,
+    "maximum_epochs": 80,
+    "early_stopping_metric": "development binary cross entropy",
+    "early_stopping_patience": 8,
+    "dropout": 0.0,
+    "loss": "mean binary cross entropy with logits across queries",
+    "threads": 1,
+    "device": "CPU"
+  },
+  "data_schema": {
+    "cluster": "JSON object with cluster_id, entities, edges, queries",
+    "edge": "[source_entity_string, base_relation_integer, target_entity_string]",
+    "query": "object with source, relation_integer, target, answer (TRUE/FALSE)",
+    "edge_direction": "source to target; R-GCN aggregates incoming messages",
+    "oracle_table_file": "separate diagnostic input; prohibited to the teacher and student routes"
+  },
+  "extraction": {
+    "probes": "one 3-entity two-edge chain for each ordered pair of base relations",
+    "queries_per_probe": 4,
+    "selection": "highest teacher logit among four derived relations",
+    "student_rule_count": 16,
+    "oracle_table_access_forbidden": true
+  },
+  "evaluation": {
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 65321,
+    "bootstrap_unit": "graph_cluster",
+    "runtime_batch_size": 1,
+    "energy": "measure only if available"
+  },
+  "environment_target": {
+    "python": "3.12",
+    "torch": "2.6.0+cpu",
+    "numpy": "2.3.5",
+    "scikit_learn": "1.8.0",
+    "scipy": "1.17.0"
+  }
+}

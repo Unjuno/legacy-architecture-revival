@@ -1,0 +1,28 @@
+{
+  "B": {
+    "exact": 353,
+    "correct": 48693,
+    "gains": 0,
+    "losses": 0,
+    "changed_trace": 0
+  },
+  "H": {
+    "exact": 354,
+    "correct": 48724,
+    "gains": 6,
+    "losses": 5,
+    "changed_trace": 225,
+    "changed_membership": 238,
+    "truncated": 273,
+    "changed_vs_S": 130,
+    "gains_vs_S": 8,
+    "losses_vs_S": 5
+  },
+  "S": {
+    "exact": 351,
+    "correct": 48752,
+    "gains": 7,
+    "losses": 9,
+    "changed_trace": 229
+  }
+}

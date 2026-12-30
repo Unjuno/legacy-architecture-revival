@@ -1,0 +1,962 @@
+[
+  {
+    "max_serialized_state_bytes": 8953,
+    "method": "rete_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "irrelevant",
+    "scale": "small",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 5538,
+    "method": "treat_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "irrelevant",
+    "scale": "small",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 8497,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15104,
+    "regime": "irrelevant",
+    "scale": "small",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 8253,
+    "method": "rete_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "irrelevant",
+    "scale": "small",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 5266,
+    "method": "treat_style",
+    "process_peak_rss_kib": 14720,
+    "regime": "irrelevant",
+    "scale": "small",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 8636,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15104,
+    "regime": "irrelevant",
+    "scale": "small",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 7539,
+    "method": "rete_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "irrelevant",
+    "scale": "small",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 4964,
+    "method": "treat_style",
+    "process_peak_rss_kib": 14720,
+    "regime": "irrelevant",
+    "scale": "small",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 8543,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15104,
+    "regime": "irrelevant",
+    "scale": "small",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 8249,
+    "method": "rete_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "irrelevant",
+    "scale": "small",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 5220,
+    "method": "treat_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "irrelevant",
+    "scale": "small",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 8567,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15104,
+    "regime": "irrelevant",
+    "scale": "small",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 7868,
+    "method": "rete_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "irrelevant",
+    "scale": "small",
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 5123,
+    "method": "treat_style",
+    "process_peak_rss_kib": 14720,
+    "regime": "irrelevant",
+    "scale": "small",
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 8593,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15104,
+    "regime": "irrelevant",
+    "scale": "small",
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 8958,
+    "method": "rete_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "isolated_alpha",
+    "scale": "small",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 5531,
+    "method": "treat_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "isolated_alpha",
+    "scale": "small",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 8490,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15104,
+    "regime": "isolated_alpha",
+    "scale": "small",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 8258,
+    "method": "rete_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "isolated_alpha",
+    "scale": "small",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 5259,
+    "method": "treat_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "isolated_alpha",
+    "scale": "small",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 8629,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15104,
+    "regime": "isolated_alpha",
+    "scale": "small",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 7544,
+    "method": "rete_style",
+    "process_peak_rss_kib": 14844,
+    "regime": "isolated_alpha",
+    "scale": "small",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 4957,
+    "method": "treat_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "isolated_alpha",
+    "scale": "small",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 8536,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15104,
+    "regime": "isolated_alpha",
+    "scale": "small",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 8254,
+    "method": "rete_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "isolated_alpha",
+    "scale": "small",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 5213,
+    "method": "treat_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "isolated_alpha",
+    "scale": "small",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 8560,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15104,
+    "regime": "isolated_alpha",
+    "scale": "small",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 7873,
+    "method": "rete_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "isolated_alpha",
+    "scale": "small",
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 5116,
+    "method": "treat_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "isolated_alpha",
+    "scale": "small",
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 8586,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15104,
+    "regime": "isolated_alpha",
+    "scale": "small",
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 7550,
+    "method": "rete_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "join_completing",
+    "scale": "small",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 5377,
+    "method": "treat_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "join_completing",
+    "scale": "small",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 10321,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15100,
+    "regime": "join_completing",
+    "scale": "small",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 7768,
+    "method": "rete_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "join_completing",
+    "scale": "small",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 5409,
+    "method": "treat_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "join_completing",
+    "scale": "small",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 10395,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15104,
+    "regime": "join_completing",
+    "scale": "small",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 7829,
+    "method": "rete_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "join_completing",
+    "scale": "small",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 5430,
+    "method": "treat_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "join_completing",
+    "scale": "small",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 10389,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15100,
+    "regime": "join_completing",
+    "scale": "small",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 7602,
+    "method": "rete_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "join_completing",
+    "scale": "small",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 5363,
+    "method": "treat_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "join_completing",
+    "scale": "small",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 10320,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15100,
+    "regime": "join_completing",
+    "scale": "small",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 7743,
+    "method": "rete_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "join_completing",
+    "scale": "small",
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 5388,
+    "method": "treat_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "join_completing",
+    "scale": "small",
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 10337,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15100,
+    "regime": "join_completing",
+    "scale": "small",
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 9641,
+    "method": "rete_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "mixed_random",
+    "scale": "small",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 5765,
+    "method": "treat_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "mixed_random",
+    "scale": "small",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 8102,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15104,
+    "regime": "mixed_random",
+    "scale": "small",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 8827,
+    "method": "rete_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "mixed_random",
+    "scale": "small",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 5476,
+    "method": "treat_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "mixed_random",
+    "scale": "small",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 8182,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15104,
+    "regime": "mixed_random",
+    "scale": "small",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 8240,
+    "method": "rete_style",
+    "process_peak_rss_kib": 14592,
+    "regime": "mixed_random",
+    "scale": "small",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 5247,
+    "method": "treat_style",
+    "process_peak_rss_kib": 14720,
+    "regime": "mixed_random",
+    "scale": "small",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 8028,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15104,
+    "regime": "mixed_random",
+    "scale": "small",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 8822,
+    "method": "rete_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "mixed_random",
+    "scale": "small",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 5471,
+    "method": "treat_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "mixed_random",
+    "scale": "small",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 8177,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15104,
+    "regime": "mixed_random",
+    "scale": "small",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 8307,
+    "method": "rete_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "mixed_random",
+    "scale": "small",
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 5278,
+    "method": "treat_style",
+    "process_peak_rss_kib": 14848,
+    "regime": "mixed_random",
+    "scale": "small",
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 8182,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15104,
+    "regime": "mixed_random",
+    "scale": "small",
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 106002,
+    "method": "rete_style",
+    "process_peak_rss_kib": 16380,
+    "regime": "irrelevant",
+    "scale": "large",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 39459,
+    "method": "treat_style",
+    "process_peak_rss_kib": 15360,
+    "regime": "irrelevant",
+    "scale": "large",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 31996,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15616,
+    "regime": "irrelevant",
+    "scale": "large",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 108280,
+    "method": "rete_style",
+    "process_peak_rss_kib": 16384,
+    "regime": "irrelevant",
+    "scale": "large",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 40793,
+    "method": "treat_style",
+    "process_peak_rss_kib": 15360,
+    "regime": "irrelevant",
+    "scale": "large",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 31901,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15616,
+    "regime": "irrelevant",
+    "scale": "large",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 114661,
+    "method": "rete_style",
+    "process_peak_rss_kib": 16512,
+    "regime": "irrelevant",
+    "scale": "large",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 42390,
+    "method": "treat_style",
+    "process_peak_rss_kib": 15360,
+    "regime": "irrelevant",
+    "scale": "large",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 31957,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15616,
+    "regime": "irrelevant",
+    "scale": "large",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 110452,
+    "method": "rete_style",
+    "process_peak_rss_kib": 16512,
+    "regime": "irrelevant",
+    "scale": "large",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 41461,
+    "method": "treat_style",
+    "process_peak_rss_kib": 15360,
+    "regime": "irrelevant",
+    "scale": "large",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 31950,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15616,
+    "regime": "irrelevant",
+    "scale": "large",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 113542,
+    "method": "rete_style",
+    "process_peak_rss_kib": 16512,
+    "regime": "irrelevant",
+    "scale": "large",
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 42631,
+    "method": "treat_style",
+    "process_peak_rss_kib": 15360,
+    "regime": "irrelevant",
+    "scale": "large",
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 31890,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15616,
+    "regime": "irrelevant",
+    "scale": "large",
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 106041,
+    "method": "rete_style",
+    "process_peak_rss_kib": 16384,
+    "regime": "isolated_alpha",
+    "scale": "large",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 39450,
+    "method": "treat_style",
+    "process_peak_rss_kib": 15360,
+    "regime": "isolated_alpha",
+    "scale": "large",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 31931,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15616,
+    "regime": "isolated_alpha",
+    "scale": "large",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 108319,
+    "method": "rete_style",
+    "process_peak_rss_kib": 16384,
+    "regime": "isolated_alpha",
+    "scale": "large",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 40784,
+    "method": "treat_style",
+    "process_peak_rss_kib": 15360,
+    "regime": "isolated_alpha",
+    "scale": "large",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 31836,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15616,
+    "regime": "isolated_alpha",
+    "scale": "large",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 114700,
+    "method": "rete_style",
+    "process_peak_rss_kib": 16512,
+    "regime": "isolated_alpha",
+    "scale": "large",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 42381,
+    "method": "treat_style",
+    "process_peak_rss_kib": 15360,
+    "regime": "isolated_alpha",
+    "scale": "large",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 31892,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15616,
+    "regime": "isolated_alpha",
+    "scale": "large",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 110491,
+    "method": "rete_style",
+    "process_peak_rss_kib": 16512,
+    "regime": "isolated_alpha",
+    "scale": "large",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 41452,
+    "method": "treat_style",
+    "process_peak_rss_kib": 15360,
+    "regime": "isolated_alpha",
+    "scale": "large",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 31885,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15616,
+    "regime": "isolated_alpha",
+    "scale": "large",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 113581,
+    "method": "rete_style",
+    "process_peak_rss_kib": 16512,
+    "regime": "isolated_alpha",
+    "scale": "large",
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 42622,
+    "method": "treat_style",
+    "process_peak_rss_kib": 15232,
+    "regime": "isolated_alpha",
+    "scale": "large",
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 31825,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15616,
+    "regime": "isolated_alpha",
+    "scale": "large",
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 91722,
+    "method": "rete_style",
+    "process_peak_rss_kib": 16256,
+    "regime": "join_completing",
+    "scale": "large",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 34315,
+    "method": "treat_style",
+    "process_peak_rss_kib": 15232,
+    "regime": "join_completing",
+    "scale": "large",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 34053,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15616,
+    "regime": "join_completing",
+    "scale": "large",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 95270,
+    "method": "rete_style",
+    "process_peak_rss_kib": 16256,
+    "regime": "join_completing",
+    "scale": "large",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 35967,
+    "method": "treat_style",
+    "process_peak_rss_kib": 15232,
+    "regime": "join_completing",
+    "scale": "large",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 33944,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15612,
+    "regime": "join_completing",
+    "scale": "large",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 93762,
+    "method": "rete_style",
+    "process_peak_rss_kib": 16256,
+    "regime": "join_completing",
+    "scale": "large",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 34379,
+    "method": "treat_style",
+    "process_peak_rss_kib": 15232,
+    "regime": "join_completing",
+    "scale": "large",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 33939,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15612,
+    "regime": "join_completing",
+    "scale": "large",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 91187,
+    "method": "rete_style",
+    "process_peak_rss_kib": 16256,
+    "regime": "join_completing",
+    "scale": "large",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 33796,
+    "method": "treat_style",
+    "process_peak_rss_kib": 15232,
+    "regime": "join_completing",
+    "scale": "large",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 33767,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15612,
+    "regime": "join_completing",
+    "scale": "large",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 96977,
+    "method": "rete_style",
+    "process_peak_rss_kib": 16256,
+    "regime": "join_completing",
+    "scale": "large",
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 36130,
+    "method": "treat_style",
+    "process_peak_rss_kib": 15232,
+    "regime": "join_completing",
+    "scale": "large",
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 33799,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15612,
+    "regime": "join_completing",
+    "scale": "large",
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 110914,
+    "method": "rete_style",
+    "process_peak_rss_kib": 16384,
+    "regime": "mixed_random",
+    "scale": "large",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 41508,
+    "method": "treat_style",
+    "process_peak_rss_kib": 15360,
+    "regime": "mixed_random",
+    "scale": "large",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 31424,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15616,
+    "regime": "mixed_random",
+    "scale": "large",
+    "seed": 11
+  },
+  {
+    "max_serialized_state_bytes": 108748,
+    "method": "rete_style",
+    "process_peak_rss_kib": 16384,
+    "regime": "mixed_random",
+    "scale": "large",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 40901,
+    "method": "treat_style",
+    "process_peak_rss_kib": 15360,
+    "regime": "mixed_random",
+    "scale": "large",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 31235,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15616,
+    "regime": "mixed_random",
+    "scale": "large",
+    "seed": 23
+  },
+  {
+    "max_serialized_state_bytes": 115069,
+    "method": "rete_style",
+    "process_peak_rss_kib": 16512,
+    "regime": "mixed_random",
+    "scale": "large",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 42519,
+    "method": "treat_style",
+    "process_peak_rss_kib": 15360,
+    "regime": "mixed_random",
+    "scale": "large",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 31206,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15616,
+    "regime": "mixed_random",
+    "scale": "large",
+    "seed": 37
+  },
+  {
+    "max_serialized_state_bytes": 111605,
+    "method": "rete_style",
+    "process_peak_rss_kib": 16512,
+    "regime": "mixed_random",
+    "scale": "large",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 41846,
+    "method": "treat_style",
+    "process_peak_rss_kib": 15360,
+    "regime": "mixed_random",
+    "scale": "large",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 31376,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15616,
+    "regime": "mixed_random",
+    "scale": "large",
+    "seed": 41
+  },
+  {
+    "max_serialized_state_bytes": 118093,
+    "method": "rete_style",
+    "process_peak_rss_kib": 16512,
+    "regime": "mixed_random",
+    "scale": "large",
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 44214,
+    "method": "treat_style",
+    "process_peak_rss_kib": 15360,
+    "regime": "mixed_random",
+    "scale": "large",
+    "seed": 59
+  },
+  {
+    "max_serialized_state_bytes": 31321,
+    "method": "adaptive_join_recompute",
+    "process_peak_rss_kib": 15616,
+    "regime": "mixed_random",
+    "scale": "large",
+    "seed": 59
+  }
+]

@@ -1,0 +1,109 @@
+{
+  "H2": "PASS",
+  "H3": "PASS",
+  "cells": {
+    "H2": [
+      {
+        "model_seed": "41",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "41",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "41",
+        "program_seed": 6841,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6841,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6841,
+        "status": "PASS"
+      }
+    ],
+    "H3": [
+      {
+        "model_seed": "41",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "41",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "41",
+        "program_seed": 6841,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6841,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6841,
+        "status": "PASS"
+      }
+    ]
+  },
+  "errors": [],
+  "query_count": 256,
+  "report_sha256": {
+    "results/r70_new_program_20261206_r1/confirmation_evaluation/program_6803_q256/adjudication.json": "e55f346d677bc1eb6d401c494d401fc8742b2a08baad8e56075d7bcca0d767a5",
+    "results/r70_new_program_20261206_r1/confirmation_evaluation/program_6827_q256/adjudication.json": "b48d9db4044e081296ab8a3349928238d93f80d3c2524700174dedb59573b4f5",
+    "results/r70_new_program_20261206_r1/confirmation_evaluation/program_6841_q256/adjudication.json": "b50b1ec7715b20a8ca5e81ed18716d6accea66a3fffe01a64ffaa9f624b7117c"
+  },
+  "status": "PASS",
+  "study_id": "R70"
+}

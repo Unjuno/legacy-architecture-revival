@@ -1,0 +1,2800 @@
+{
+  "object1_below_object2": [
+    {
+      "template_id": "object1_below_object2:000",
+      "source_index": 0,
+      "template": "BB is under AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:001",
+      "source_index": 1,
+      "template": "BB is below AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:002",
+      "source_index": 2,
+      "template": "BB is directly below AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:003",
+      "source_index": 3,
+      "template": "BB is at the bottom of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:004",
+      "source_index": 4,
+      "template": "BB is at AA's 6 o'clock.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:005",
+      "source_index": 5,
+      "template": "BB is positioned below AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:006",
+      "source_index": 6,
+      "template": "BB is at the lower side of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:007",
+      "source_index": 7,
+      "template": "BB and AA are parallel, and BB is under AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:008",
+      "source_index": 8,
+      "template": "BB is at the bottom of AA vertically.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:009",
+      "source_index": 9,
+      "template": "BB is over there with AA above.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:010",
+      "source_index": 10,
+      "template": "The object BB is positioned directly below the object AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:011",
+      "source_index": 11,
+      "template": "AA is over there and BB is directly below it.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:012",
+      "source_index": 12,
+      "template": "AA is placed at the bottom of BB.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": false,
+      "exclusion_reason": "Rendered direction reverses under upstream helper substitution."
+    },
+    {
+      "template_id": "object1_below_object2:013",
+      "source_index": 13,
+      "template": "BB is at the bottom and AA is on the top.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:014",
+      "source_index": 14,
+      "template": "BB is sitting at the 6:00 position to AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:015",
+      "source_index": 15,
+      "template": "BB is sitting at the lower position to AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:016",
+      "source_index": 16,
+      "template": "AA is over there and BB is at the bottom of it.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:017",
+      "source_index": 17,
+      "template": "BB is at the 6 o'clock position relative to AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:018",
+      "source_index": 18,
+      "template": "AA and BB are parallel, and BB is below AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:019",
+      "source_index": 19,
+      "template": "BB and AA are vertical and BB is below AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:020",
+      "source_index": 20,
+      "template": "AA and BB are in a vertical line with BB below AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:021",
+      "source_index": 21,
+      "template": "BB is below AA with a small gap between them.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:022",
+      "source_index": 22,
+      "template": "BB is on the same vertical plane directly below AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:023",
+      "source_index": 23,
+      "template": "BB is at the bottom of AA and is on the same vertical plane.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:024",
+      "source_index": 24,
+      "template": "AA and BB are side by side with BB at the bottom and AA on the top.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:025",
+      "source_index": 25,
+      "template": "AA and BB are both there with the object BB below the object AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:026",
+      "source_index": 26,
+      "template": "AA and BB are next to each other with BB at the bottom AA on the top.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_below_object2:027",
+      "source_index": 27,
+      "template": "BB presents below AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        0,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    }
+  ],
+  "object1_left_object2": [
+    {
+      "template_id": "object1_left_object2:000",
+      "source_index": 0,
+      "template": "AA is to the left of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_left_object2:001",
+      "source_index": 1,
+      "template": "AA is at BB’s 9 o'clock.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_left_object2:002",
+      "source_index": 2,
+      "template": "AA is positioned left to BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_left_object2:003",
+      "source_index": 3,
+      "template": "AA is on the left side to BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_left_object2:004",
+      "source_index": 4,
+      "template": "AA and BB are parallel, and AA on the left of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_left_object2:005",
+      "source_index": 5,
+      "template": "AA is to the left of BB horizontally.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_left_object2:006",
+      "source_index": 6,
+      "template": "The object labeled AA is positioned to the left of the object labeled BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_left_object2:007",
+      "source_index": 7,
+      "template": "BB is over there and AA is on the left.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_left_object2:008",
+      "source_index": 8,
+      "template": "AA is placed in the left direction of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_left_object2:009",
+      "source_index": 9,
+      "template": "AA is on the left and BB is on the right.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_left_object2:010",
+      "source_index": 10,
+      "template": "AA is sitting at the 9:00 position of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_left_object2:011",
+      "source_index": 11,
+      "template": "AA is sitting in the left direction of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_left_object2:012",
+      "source_index": 12,
+      "template": "BB is over there and AA is on the left of it.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_left_object2:013",
+      "source_index": 13,
+      "template": "AA is at the 9 o'clock position relative to BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_left_object2:014",
+      "source_index": 14,
+      "template": "AA and BB are parallel, and AA is to the left of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_left_object2:015",
+      "source_index": 15,
+      "template": "AA and BB are horizontal and AA is to the left of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_left_object2:016",
+      "source_index": 16,
+      "template": "AA and BB are in a horizontal line with AA on the left.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_left_object2:017",
+      "source_index": 17,
+      "template": "AA is to the left of BB with a small gap between them.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_left_object2:018",
+      "source_index": 18,
+      "template": "AA is on the same horizontal plane directly left to BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_left_object2:019",
+      "source_index": 19,
+      "template": "AA is to the left of BB and is on the same horizontal plane.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_left_object2:020",
+      "source_index": 20,
+      "template": "BB and AA are side by side with BB to the right and AA to the left.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_left_object2:021",
+      "source_index": 21,
+      "template": "AA and BB are both there with the object AA is to the left of object BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_left_object2:022",
+      "source_index": 22,
+      "template": "AA and BB are next to each other with BB on the right and AA on the left.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_left_object2:023",
+      "source_index": 23,
+      "template": "AA presents left to BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    }
+  ],
+  "object1_lowerleft_object2": [
+    {
+      "template_id": "object1_lowerleft_object2:000",
+      "source_index": 0,
+      "template": "AA is on the lower left of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:001",
+      "source_index": 1,
+      "template": "AA is to the bottom left of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:002",
+      "source_index": 2,
+      "template": "The object AA is lower and slightly to the left of the object BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:003",
+      "source_index": 3,
+      "template": "AA is on the left side of and below BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:004",
+      "source_index": 4,
+      "template": "AA is positioned in the lower left corner of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:005",
+      "source_index": 5,
+      "template": "AA is lower left to BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:006",
+      "source_index": 6,
+      "template": "AA is to the bottom-left of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:007",
+      "source_index": 7,
+      "template": "AA is below BB at 7 o'clock.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:008",
+      "source_index": 8,
+      "template": "AA is positioned down and to the left of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:009",
+      "source_index": 9,
+      "template": "The object AA is positioned below and to the left of the object BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:010",
+      "source_index": 10,
+      "template": "AA is diagonally left and below BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:011",
+      "source_index": 11,
+      "template": "AA is placed at the lower left of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:012",
+      "source_index": 12,
+      "template": "AA is sitting at the lower left position to BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:013",
+      "source_index": 13,
+      "template": "BB is there and AA is at the 10 position of a clock face.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": false,
+      "exclusion_reason": "10 o’clock phrase denotes upper-left, not lower-left."
+    },
+    {
+      "template_id": "object1_lowerleft_object2:014",
+      "source_index": 14,
+      "template": "AA is to the left of BB and below BB at approximately a 45 degree angle.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:015",
+      "source_index": 15,
+      "template": "AA is south west of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:016",
+      "source_index": 16,
+      "template": "AA is below and to the left of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:017",
+      "source_index": 17,
+      "template": "The objects AA and BB are over there. The object AA is lower and slightly to the left of the object BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:018",
+      "source_index": 18,
+      "template": "AA is directly south west of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:019",
+      "source_index": 19,
+      "template": "BB is positioned below AA and to the left.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": false,
+      "exclusion_reason": "Rendered inverse direction denotes upper-right, not lower-left."
+    },
+    {
+      "template_id": "object1_lowerleft_object2:020",
+      "source_index": 20,
+      "template": "AA is at a 45 degree angle to BB, in the lower lefthand corner.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:021",
+      "source_index": 21,
+      "template": "AA is diagonally below BB to the left at a 45 degree angle.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:022",
+      "source_index": 22,
+      "template": "Object AA is below object BB and to the left of it, too.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:023",
+      "source_index": 23,
+      "template": "AA is diagonally to the bottom left of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:024",
+      "source_index": 24,
+      "template": "AA presents lower left to BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:025",
+      "source_index": 25,
+      "template": "If BB is the center of a clock face, AA is located between 7 and 8.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerleft_object2:026",
+      "source_index": 26,
+      "template": "AA is below BB and to the left of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        -1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    }
+  ],
+  "object1_lowerright_object2": [
+    {
+      "template_id": "object1_lowerright_object2:000",
+      "source_index": 0,
+      "template": "AA is on the lower right of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:001",
+      "source_index": 1,
+      "template": "AA is to the bottom right of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:002",
+      "source_index": 2,
+      "template": "The object AA is lower and slightly to the right of the object BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:003",
+      "source_index": 3,
+      "template": "AA is on the right side and below BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:004",
+      "source_index": 4,
+      "template": "BB is slightly off center to the top left and AA is slightly off center to the bottom right.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:005",
+      "source_index": 5,
+      "template": "AA is positioned in the lower right corner of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:006",
+      "source_index": 6,
+      "template": "AA is lower right of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:007",
+      "source_index": 7,
+      "template": "AA is to the bottom-right of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:008",
+      "source_index": 8,
+      "template": "AA is below BB at 4 o'clock.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:009",
+      "source_index": 9,
+      "template": "AA is positioned below and to the right of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:010",
+      "source_index": 10,
+      "template": "The object AA is positioned below and to the right of the object BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:011",
+      "source_index": 11,
+      "template": "AA is diagonally right and below BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:012",
+      "source_index": 12,
+      "template": "AA is placed at the lower right of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:013",
+      "source_index": 13,
+      "template": "AA is sitting at the lower right position to BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:014",
+      "source_index": 14,
+      "template": "BB is there and AA is at the 5 position of a clock face.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:015",
+      "source_index": 15,
+      "template": "AA is to the right and above BB at an angle of about 45 degrees.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": false,
+      "exclusion_reason": "Phrase says above/right, not below/right."
+    },
+    {
+      "template_id": "object1_lowerright_object2:016",
+      "source_index": 16,
+      "template": "AA is south east of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:017",
+      "source_index": 17,
+      "template": "AA is below and to the right of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:018",
+      "source_index": 18,
+      "template": "The object AA and BB are there. The object AA is below and slightly to the right of the object BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:019",
+      "source_index": 19,
+      "template": "AA is directly south east of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:020",
+      "source_index": 20,
+      "template": "AA is positioned below BB and to the right.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:021",
+      "source_index": 21,
+      "template": "AA is at a 45 degree angle to BB, in the lower righthand corner.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:022",
+      "source_index": 22,
+      "template": "AA is diagonally below BB to the right at a 45 degree angle.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:023",
+      "source_index": 23,
+      "template": "Object AA is below object BB and to the right of it, too.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:024",
+      "source_index": 24,
+      "template": "AA is diagonally to the bottom right of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:025",
+      "source_index": 25,
+      "template": "AA presents lower right to BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:026",
+      "source_index": 26,
+      "template": "If AA is the center of a clock face, BB is located between 10 and 11.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_lowerright_object2:027",
+      "source_index": 27,
+      "template": "AA is below BB and to the right of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        1,
+        -1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    }
+  ],
+  "object1_over_object2": [
+    {
+      "template_id": "object1_over_object2:000",
+      "source_index": 0,
+      "template": "AA is over BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:001",
+      "source_index": 1,
+      "template": "AA is above BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:002",
+      "source_index": 2,
+      "template": "AA is directly above BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:003",
+      "source_index": 3,
+      "template": "AA is on top of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:004",
+      "source_index": 4,
+      "template": "AA is at BB's 12 o'clock.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:005",
+      "source_index": 5,
+      "template": "AA is positioned above BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:006",
+      "source_index": 6,
+      "template": "AA is on the top side to BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:007",
+      "source_index": 7,
+      "template": "AA and BB are parallel, and AA is over BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:008",
+      "source_index": 8,
+      "template": "AA is to the top of BB vertically.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:009",
+      "source_index": 9,
+      "template": "AA is over there with BB below.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:010",
+      "source_index": 10,
+      "template": "The object AA is positioned directly above the object BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:011",
+      "source_index": 11,
+      "template": "BB is over there and AA is directly above it.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:012",
+      "source_index": 12,
+      "template": "AA is placed on the top of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:013",
+      "source_index": 13,
+      "template": "AA is on the top and BB is at the bottom.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:014",
+      "source_index": 14,
+      "template": "AA is sitting at the 12:00 position to BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:015",
+      "source_index": 15,
+      "template": "AA is sitting at the top position to BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:016",
+      "source_index": 16,
+      "template": "BB is over there and AA is on the top of it.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:017",
+      "source_index": 17,
+      "template": "AA is at the 12 o'clock position relative to BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:018",
+      "source_index": 18,
+      "template": "AA and BB are parallel, and AA is on top of BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:019",
+      "source_index": 19,
+      "template": "AA and BB are vertical and AA is above BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:020",
+      "source_index": 20,
+      "template": "AA and BB are in a vertical line with AA on top.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:021",
+      "source_index": 21,
+      "template": "AA is above BB with a small gap between them.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:022",
+      "source_index": 22,
+      "template": "AA is on the same vertical plane directly above BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:023",
+      "source_index": 23,
+      "template": "AA is on the top of BB and is on the same vertical plane.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:024",
+      "source_index": 24,
+      "template": "AA and BB are side by side with AA on the top and BB at the bottom.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:025",
+      "source_index": 25,
+      "template": "AA and BB are both there with the object AA above the object BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:026",
+      "source_index": 26,
+      "template": "AA and BB are next to each other with AA on the top and BB at the bottom.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_over_object2:027",
+      "source_index": 27,
+      "template": "AA presents over BB.",
+      "object_1_placeholder": "AA",
+      "object_2_placeholder": "BB",
+      "object_1_relative_vector": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    }
+  ],
+  "object1_right_object2": [
+    {
+      "template_id": "object1_right_object2:000",
+      "source_index": 0,
+      "template": "BB is to the right of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_right_object2:001",
+      "source_index": 1,
+      "template": "BB is at AA's 3 o'clock.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_right_object2:002",
+      "source_index": 2,
+      "template": "BB is positioned right to AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_right_object2:003",
+      "source_index": 3,
+      "template": "BB is on the right side to AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_right_object2:004",
+      "source_index": 4,
+      "template": "AA and BB are parallel, and AA on the right of BB.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_right_object2:005",
+      "source_index": 5,
+      "template": "BB is to the right of AA horizontally.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_right_object2:006",
+      "source_index": 6,
+      "template": "The object labeled BB is positioned to the right of the object labeled AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_right_object2:007",
+      "source_index": 7,
+      "template": "AA is over there and BB is on the right.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_right_object2:008",
+      "source_index": 8,
+      "template": "BB is placed in the right direction of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_right_object2:009",
+      "source_index": 9,
+      "template": "BB is on the right and AA is on the left.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_right_object2:010",
+      "source_index": 10,
+      "template": "BB is sitting at the 3:00 position to AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_right_object2:011",
+      "source_index": 11,
+      "template": "BB is sitting in the right direction of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_right_object2:012",
+      "source_index": 12,
+      "template": "AA is over there and BB is on the right of it.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_right_object2:013",
+      "source_index": 13,
+      "template": "BB is at the 3 o'clock position relative to AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_right_object2:014",
+      "source_index": 14,
+      "template": "AA and BB are parallel, and AA is to the right of BB.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_right_object2:015",
+      "source_index": 15,
+      "template": "AA and BB are horizontal and AA is to the right of BB.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_right_object2:016",
+      "source_index": 16,
+      "template": "AA and BB are in a horizontal line with BB on the right.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_right_object2:017",
+      "source_index": 17,
+      "template": "BB is to the right of AA with a small gap between them.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_right_object2:018",
+      "source_index": 18,
+      "template": "BB is on the same horizontal plane directly right to AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_right_object2:019",
+      "source_index": 19,
+      "template": "BB is to the right of AA and is on the same horizontal plane.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_right_object2:020",
+      "source_index": 20,
+      "template": "AA and BB are side by side with AA to the left and BB to the right.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_right_object2:021",
+      "source_index": 21,
+      "template": "AA and BB are both there with the object AA is to the right of object BB.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_right_object2:022",
+      "source_index": 22,
+      "template": "AA and BB are next to each other with AA on the left and BB on the right.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_right_object2:023",
+      "source_index": 23,
+      "template": "BB presents right to AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    }
+  ],
+  "object1_upleft_object2": [
+    {
+      "template_id": "object1_upleft_object2:000",
+      "source_index": 0,
+      "template": "BB is to the upper left of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:001",
+      "source_index": 1,
+      "template": "BB is to the upper left of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:002",
+      "source_index": 2,
+      "template": "The object BB is upper and slightly to the left of the object AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:003",
+      "source_index": 3,
+      "template": "BB is on the left side and above AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:004",
+      "source_index": 4,
+      "template": "BB is slightly off center to the top left and AA is slightly off center to the bottom right.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:005",
+      "source_index": 5,
+      "template": "BB is positioned in the top left corner of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:006",
+      "source_index": 6,
+      "template": "BB is upper left of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:007",
+      "source_index": 7,
+      "template": "BB is to the top-left of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:008",
+      "source_index": 8,
+      "template": "BB is above AA at 10 o'clock.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:009",
+      "source_index": 9,
+      "template": "BB is positioned above and to the left of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:010",
+      "source_index": 10,
+      "template": "The object BB is positioned above and to the left of object AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:011",
+      "source_index": 11,
+      "template": "BB is diagonally left and above BB.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": false,
+      "exclusion_reason": "Self-referential phrase does not identify the other entity direction."
+    },
+    {
+      "template_id": "object1_upleft_object2:012",
+      "source_index": 12,
+      "template": "BB is placed at the upper left of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:013",
+      "source_index": 13,
+      "template": "BB is sitting at the upper left position to AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:014",
+      "source_index": 14,
+      "template": "AA is there and BB is at the 10 position of a clock face.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:015",
+      "source_index": 15,
+      "template": "BB is to the right and above AA at an angle of about 45 degrees.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": false,
+      "exclusion_reason": "Phrase says right/above, not upper-left."
+    },
+    {
+      "template_id": "object1_upleft_object2:016",
+      "source_index": 16,
+      "template": "BB is north west of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:017",
+      "source_index": 17,
+      "template": "BB is above and to the left of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:018",
+      "source_index": 18,
+      "template": "The object AA and BB are there. The object BB is above and slightly to the left of the object AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:019",
+      "source_index": 19,
+      "template": "BB is directly north west of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:020",
+      "source_index": 20,
+      "template": "BB is positioned above AA and to the left.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:021",
+      "source_index": 21,
+      "template": "BB is at a 45 degree angle to AA, in the upper lefthand corner.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:022",
+      "source_index": 22,
+      "template": "BB is diagonally above AA to the left at a 45 degree angle.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:023",
+      "source_index": 23,
+      "template": "Object BB is above object AA and to the left of it, too.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:024",
+      "source_index": 24,
+      "template": "BB is diagonally to the upper left of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:025",
+      "source_index": 25,
+      "template": "BB presents upper left to AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upleft_object2:026",
+      "source_index": 26,
+      "template": "If BB is the center of a clock face, AA is located between 4 and 5.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": false,
+      "exclusion_reason": "Clock-face phrase denotes lower-right, not upper-left."
+    },
+    {
+      "template_id": "object1_upleft_object2:027",
+      "source_index": 27,
+      "template": "BB is above AA and to the left of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        -1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    }
+  ],
+  "object1_upright_object2": [
+    {
+      "template_id": "object1_upright_object2:000",
+      "source_index": 0,
+      "template": "BB is on the upper right of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:001",
+      "source_index": 1,
+      "template": "BB is to the top right of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:002",
+      "source_index": 2,
+      "template": "The object BB is upper and slightly to the right of the object AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:003",
+      "source_index": 3,
+      "template": "BB is on the right side and top of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:004",
+      "source_index": 4,
+      "template": "BB is positioned in the front right corner of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:005",
+      "source_index": 5,
+      "template": "BB is upper right to AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:006",
+      "source_index": 6,
+      "template": "BB is to the top-right of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:007",
+      "source_index": 7,
+      "template": "BB is above AA at 2 o'clock.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:008",
+      "source_index": 8,
+      "template": "BB is positioned up and to the right of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:009",
+      "source_index": 9,
+      "template": "The object BB is positioned above and to the right of the object AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:010",
+      "source_index": 10,
+      "template": "BB is diagonally right and above AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:011",
+      "source_index": 11,
+      "template": "BB is placed at the upper right of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:012",
+      "source_index": 12,
+      "template": "BB is sitting at the upper right position to AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:013",
+      "source_index": 13,
+      "template": "AA is there and BB is at the 2 position of a clock face.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:014",
+      "source_index": 14,
+      "template": "BB is to the right and above AA at an angle of about 45 degrees.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:015",
+      "source_index": 15,
+      "template": "BB is north east of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:016",
+      "source_index": 16,
+      "template": "BB is above and to the right of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:017",
+      "source_index": 17,
+      "template": "The objects BB and AA are over there. The object BB is above and slightly to the right of the object AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:018",
+      "source_index": 18,
+      "template": "BB is directly north east of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:019",
+      "source_index": 19,
+      "template": "BB is positioned above AA and to the right.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:020",
+      "source_index": 20,
+      "template": "BB is at a 45 degree angle to AA, in the upper righthand corner.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:021",
+      "source_index": 21,
+      "template": "BB is diagonally above AA to the right at a 45 degree.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:022",
+      "source_index": 22,
+      "template": "Object BB is above object AA and to the right of it, too.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:023",
+      "source_index": 23,
+      "template": "BB is diagonally to the upper right of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:024",
+      "source_index": 24,
+      "template": "BB presents upper right to AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:025",
+      "source_index": 25,
+      "template": "If AA is the center of a clock face, BB is located between 2 and 3.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    },
+    {
+      "template_id": "object1_upright_object2:026",
+      "source_index": 26,
+      "template": "BB is above AA and to the right of AA.",
+      "object_1_placeholder": "BB",
+      "object_2_placeholder": "AA",
+      "object_1_relative_vector": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "exclusion_reason": null
+    }
+  ]
+}

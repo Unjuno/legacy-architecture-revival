@@ -1,0 +1,13 @@
+{
+  "candidate_path": "experiments/faustus_r75/template_registry_candidate_v8_r8.json",
+  "candidate_sha256": "d6725c732762b77d78f6947af44bc0aae6928c069b74d922d2ec2f9f8b3e0bdc",
+  "data_generated": false,
+  "overlap_exporter_path": "scripts/export_faustus_r75_trigger_overlap_worksheet.py",
+  "overlap_exporter_sha256": "1e692688c1bd85924133183b1a704952f0aba9ee958983f6641f74754c7e2a37",
+  "overlap_rows": 66,
+  "overlap_worksheet_path": "research/R75_CANDIDATE_V8_R8_TRIGGER_OVERLAP_WORKSHEET.csv",
+  "overlap_worksheet_sha256": "283ca7ffa347fee2ab1147078c143288261d3462828beb6c6c31273aba410409",
+  "packet_path": "research/R75_CANDIDATE_V8_R8_REVIEW_PACKET.md",
+  "packet_sha256": "c4bc80ca610ab7ec6209f106fe1d97dd0dc29b7cc858014b834cc6da191762bd",
+  "review_decisions_prefilled": 0
+}

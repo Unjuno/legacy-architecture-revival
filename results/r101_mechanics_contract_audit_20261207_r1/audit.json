@@ -1,0 +1,400 @@
+{
+  "contract_sha256": "8844733dbabf8d9374ccbac17dd5d0eaf3138fd775abc2f902cd9e9762b9b5ed",
+  "errors": [],
+  "fixture_count": 5,
+  "fixture_results": [
+    {
+      "closure": [
+        [
+          "R0",
+          "0",
+          "1"
+        ],
+        [
+          "R0",
+          "2",
+          "3"
+        ],
+        [
+          "R0",
+          "3",
+          "4"
+        ],
+        [
+          "R0",
+          "4",
+          "5"
+        ],
+        [
+          "R1",
+          "1",
+          "2"
+        ],
+        [
+          "R2",
+          "0",
+          "2"
+        ],
+        [
+          "R3",
+          "0",
+          "3"
+        ],
+        [
+          "R4",
+          "0",
+          "4"
+        ],
+        [
+          "R5",
+          "0",
+          "5"
+        ]
+      ],
+      "entity_count": 6,
+      "errors": [],
+      "expected_closure_count": 9,
+      "fixed_point_rounds_including_final_empty_round": 5,
+      "fixture_id": "L",
+      "input_row_count": 5,
+      "observed_closure_count": 9,
+      "queries": [
+        {
+          "expected": true,
+          "fact": [
+            "R5",
+            "0",
+            "5"
+          ],
+          "observed": true
+        },
+        {
+          "expected": true,
+          "fact": [
+            "R4",
+            "0",
+            "4"
+          ],
+          "observed": true
+        },
+        {
+          "expected": false,
+          "fact": [
+            "R5",
+            "0",
+            "4"
+          ],
+          "observed": false
+        },
+        {
+          "expected": false,
+          "fact": [
+            "R5",
+            "1",
+            "5"
+          ],
+          "observed": false
+        }
+      ],
+      "status": "PASS",
+      "unique_input_fact_count": 5
+    },
+    {
+      "closure": [
+        [
+          "R0",
+          "0",
+          "1"
+        ],
+        [
+          "R0",
+          "2",
+          "3"
+        ],
+        [
+          "R0",
+          "3",
+          "4"
+        ],
+        [
+          "R0",
+          "4",
+          "5"
+        ],
+        [
+          "R1",
+          "1",
+          "2"
+        ],
+        [
+          "R2",
+          "0",
+          "2"
+        ],
+        [
+          "R3",
+          "0",
+          "3"
+        ],
+        [
+          "R4",
+          "0",
+          "4"
+        ],
+        [
+          "R5",
+          "0",
+          "5"
+        ]
+      ],
+      "entity_count": 6,
+      "errors": [],
+      "expected_closure_count": 9,
+      "fixed_point_rounds_including_final_empty_round": 5,
+      "fixture_id": "L_duplicate",
+      "input_row_count": 7,
+      "observed_closure_count": 9,
+      "queries": [
+        {
+          "expected": true,
+          "fact": [
+            "R5",
+            "0",
+            "5"
+          ],
+          "observed": true
+        },
+        {
+          "expected": false,
+          "fact": [
+            "R5",
+            "0",
+            "4"
+          ],
+          "observed": false
+        }
+      ],
+      "status": "PASS",
+      "unique_input_fact_count": 5
+    },
+    {
+      "closure": [
+        [
+          "R0",
+          "a",
+          "b"
+        ],
+        [
+          "R1",
+          "b",
+          "a"
+        ],
+        [
+          "R2",
+          "a",
+          "a"
+        ],
+        [
+          "R3",
+          "a",
+          "b"
+        ]
+      ],
+      "entity_count": 2,
+      "errors": [],
+      "expected_closure_count": 4,
+      "fixed_point_rounds_including_final_empty_round": 3,
+      "fixture_id": "L_cycle",
+      "input_row_count": 2,
+      "observed_closure_count": 4,
+      "queries": [
+        {
+          "expected": true,
+          "fact": [
+            "R2",
+            "a",
+            "a"
+          ],
+          "observed": true
+        },
+        {
+          "expected": true,
+          "fact": [
+            "R3",
+            "a",
+            "b"
+          ],
+          "observed": true
+        },
+        {
+          "expected": false,
+          "fact": [
+            "R4",
+            "a",
+            "b"
+          ],
+          "observed": false
+        }
+      ],
+      "status": "PASS",
+      "unique_input_fact_count": 2
+    },
+    {
+      "closure": [
+        [
+          "A",
+          "s",
+          "u"
+        ],
+        [
+          "A",
+          "s",
+          "v"
+        ],
+        [
+          "B",
+          "u",
+          "m"
+        ],
+        [
+          "C",
+          "v",
+          "m"
+        ],
+        [
+          "D",
+          "m",
+          "t"
+        ],
+        [
+          "E",
+          "m",
+          "t"
+        ],
+        [
+          "X",
+          "s",
+          "m"
+        ],
+        [
+          "Y",
+          "s",
+          "t"
+        ]
+      ],
+      "entity_count": 5,
+      "errors": [],
+      "expected_closure_count": 8,
+      "fixed_point_rounds_including_final_empty_round": 3,
+      "fixture_id": "B_branching",
+      "input_row_count": 6,
+      "observed_closure_count": 8,
+      "queries": [
+        {
+          "expected": true,
+          "fact": [
+            "X",
+            "s",
+            "m"
+          ],
+          "observed": true
+        },
+        {
+          "expected": true,
+          "fact": [
+            "Y",
+            "s",
+            "t"
+          ],
+          "observed": true
+        },
+        {
+          "expected": false,
+          "fact": [
+            "Y",
+            "s",
+            "m"
+          ],
+          "observed": false
+        },
+        {
+          "expected": false,
+          "fact": [
+            "X",
+            "s",
+            "t"
+          ],
+          "observed": false
+        }
+      ],
+      "status": "PASS",
+      "unique_input_fact_count": 6
+    },
+    {
+      "closure": [
+        [
+          "R0",
+          "q",
+          "r"
+        ],
+        [
+          "R1",
+          "p",
+          "q"
+        ]
+      ],
+      "entity_count": 3,
+      "errors": [],
+      "expected_closure_count": 2,
+      "fixed_point_rounds_including_final_empty_round": 1,
+      "fixture_id": "N_no_rule",
+      "input_row_count": 2,
+      "observed_closure_count": 2,
+      "queries": [
+        {
+          "expected": false,
+          "fact": [
+            "R2",
+            "p",
+            "r"
+          ],
+          "observed": false
+        },
+        {
+          "expected": false,
+          "fact": [
+            "R3",
+            "p",
+            "r"
+          ],
+          "observed": false
+        },
+        {
+          "expected": false,
+          "fact": [
+            "R4",
+            "p",
+            "r"
+          ],
+          "observed": false
+        },
+        {
+          "expected": false,
+          "fact": [
+            "R5",
+            "p",
+            "r"
+          ],
+          "observed": false
+        }
+      ],
+      "status": "PASS",
+      "unique_input_fact_count": 2
+    }
+  ],
+  "oracle": "stdlib exhaustive entity-triple enumeration by simultaneous bottom-up rounds; no worklist or indexed join helpers",
+  "scope": "data-free contract fixture recalculation only; not C/G/O implementation or benchmark evidence",
+  "script_sha256": "c84e7be0fceeaf9f0f91f0363494539e0a65aadc61e2b01dd9fed7e97c3f5acd",
+  "status": "PASS_EXPECTATIONS_MATCH_LITERAL_ORACLE",
+  "study_id": "R101_MECHANICS_EXPECTED_OUTPUT_AUDIT"
+}

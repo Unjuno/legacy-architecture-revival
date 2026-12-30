@@ -1,0 +1,32 @@
+{
+  "error_count": 0,
+  "errors": [],
+  "facts": 2246,
+  "metrics": {
+    "A": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "total": 37380
+    },
+    "B": {
+      "accuracy": 0.42953451043338686,
+      "correct": 16056,
+      "total": 37380
+    },
+    "C": {
+      "accuracy": 0.4276618512573569,
+      "correct": 15986,
+      "total": 37380
+    },
+    "O": {
+      "accuracy": 1.0,
+      "correct": 37380,
+      "total": 37380
+    }
+  },
+  "queries_per_seed": 12460,
+  "status": "PASS",
+  "stories": 500,
+  "train_sha256": "f339cb2615d8920759441462d401cb94dc08b02f2c057671716c21efe8b1ac61",
+  "validation_sha256": "74fb4986dc1212f9b97d9aa90fbfdcb953266d51059669b0ded8a2226a734585"
+}

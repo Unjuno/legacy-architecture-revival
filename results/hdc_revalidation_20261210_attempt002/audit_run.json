@@ -1,0 +1,54 @@
+{
+  "commands": [
+    {
+      "command": [
+        "python",
+        "scripts/verify_hdc.py",
+        "results/hdc_digits_pilot"
+      ],
+      "exit_code": 0,
+      "name": "r0_pilot_verifier",
+      "output_file": "r0_pilot_verifier.txt"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/verify_hdc_reproduction.py",
+        "--historical",
+        "results/hdc_digits_pilot",
+        "--run",
+        "results/hdc_digits_reproduction_20261204/run_02"
+      ],
+      "exit_code": 0,
+      "name": "r0_exact_reproduction_verifier",
+      "output_file": "r0_exact_reproduction_verifier.txt"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/audit_hdc_r80_seed_archives.py"
+      ],
+      "exit_code": 0,
+      "name": "r80_seed_ledger_audit",
+      "output_file": "r80_seed_ledger_audit.txt"
+    }
+  ],
+  "date": "2026-12-10",
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "processor": "",
+    "python": "3.12.14"
+  },
+  "interpretation": {
+    "limits": [
+      "not an independent scientific replication",
+      "does not rerun HDC training or model inference",
+      "does not access confirmation data",
+      "does not establish an architecture-family conclusion"
+    ],
+    "r0": "21 method/seed rows and 9450 clean predictions exactly reproduce historical archive on fixed shared split; timing is descriptive and read from saved measurements.",
+    "r80": "six A/B by seed17/23/41 development rows remain 0/60 numeric accuracy and 0/60 solver-valid; confirmation not scored; archive ledger reports 1122 rows and 372 ProbLog replays matching saved oracle."
+  },
+  "scope": "re-execution of deterministic archive verifiers only; no model fit, dataset reopen or benchmark inference",
+  "status": "PASS_ARCHIVED_VERIFIER_REPLAY"
+}

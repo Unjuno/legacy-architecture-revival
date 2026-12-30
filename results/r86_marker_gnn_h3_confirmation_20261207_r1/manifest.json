@@ -1,0 +1,80 @@
+{
+  "GNN_accuracy_by_seed": {
+    "8517": 0.9998984375,
+    "8529": 0.999734375,
+    "8543": 0.99988671875
+  },
+  "GNN_parameter_bytes": 348676,
+  "GNN_parameters": 87169,
+  "Q256_GNN_over_marker_cluster_bootstrap_95_CI": [
+    56.52259990833831,
+    59.401477187937
+  ],
+  "Q256_GNN_over_marker_full_path_ratio": 58.1965581542337,
+  "Q256_GNN_over_marker_observed_worker_ratio": 58.19934667053297,
+  "Q256_GNN_over_marker_startup_inclusive_ratio": 52.041678140283956,
+  "Q256_GNN_over_marker_worker_repeat_bootstrap_95_CI": [
+    57.163480328264384,
+    59.14220445298447
+  ],
+  "Q256_GNN_seed_macro_throughput_qps_corrected": 3312.4350341224645,
+  "Q256_marker_throughput_qps_corrected": 192684.21658826264,
+  "Q256_peak_RSS_kib": {
+    "8517": 387992,
+    "8529": 388004,
+    "8543": 387992,
+    "marker": 191108
+  },
+  "audit_isomorphism_collisions": 0,
+  "benchmark_report_sha256": "ded4f87458c64cc1adaa48d2222c8a2d304c34a0d5ae663f4388df51f0401d4e",
+  "code_lock_sha256": "3e1092de4f9c54b5b5ac7c861fe100f416735cb8ff53ff7317285a9aeb5398a7",
+  "confirmation_queries": 256000,
+  "confirmation_theories": 1000,
+  "cycle": "R86 marker passing vs frozen R85 graph GNN",
+  "data_audit_sha256": "bdaf2c0e1f1e0b679d3bacb38673ae12ed50a1272eab10425a136229f96520ff",
+  "decision": "H3_PASS_NARROW_SYNTHETIC_TASK",
+  "decision_boundaries": "H1/H2 and historical failure causes NOT_TESTED; no general-language or broad architecture claim.",
+  "gold_sha256": "8b0567d139319613b231d8d5eb19782f3a74aa59570a91e9b3edfbf559eaeea3",
+  "input_sha256": "a2432a7c7e4ba5aad860527ae6e485d4b634fb290adba806b5339e7bcd13834e",
+  "marker_accuracy": 1.0,
+  "marker_learned_parameters": 0,
+  "original_verifier_report_sha256": "56dce4dffc6db58493291e5a96915b3cc1b097ed70554e54c032c25604a443ea",
+  "paired_quality_CI": {
+    "8517": [
+      0.0,
+      0.00026953125
+    ],
+    "8529": [
+      7.8125e-06,
+      0.00066796875
+    ],
+    "8543": [
+      4.296875e-05,
+      0.00020703125
+    ],
+    "seed_macro_mean": [
+      2.6041666666666665e-05,
+      0.00036328125
+    ]
+  },
+  "preregistration_path": "research/R86_MARKER_GNN_H3_CONFIRMATION_PLAN.md",
+  "preregistration_sha256": "a5d4e83dd781b64e7c323fb6713e42f8b955cf5deba7fff671d5d155f4973d91",
+  "r84_r85_topology_reference_count": 4000,
+  "scope": "One project-authored CC0 directed reachability graph family, depth-5\u20138 confirmation, CPU-only virtualized host.",
+  "source_commits": {
+    "preregistration": "003a60c",
+    "status_update": "fe57204"
+  },
+  "status": "H3_PASS_NARROW_SYNTHETIC_TASK",
+  "strata": {
+    "negative": 128000,
+    "positive_depth_5": 32000,
+    "positive_depth_6": 32000,
+    "positive_depth_7": 32000,
+    "positive_depth_8": 32000
+  },
+  "throughput_corrected_report_sha256": "8350d122dd15d8c0c5bfc6a9b59b95903d32ebc08bae768a2b55f39702e7f68d",
+  "throughput_correction_manifest_sha256": "b4278c8c6db51f297f6364c85ef7aaed07d712c72552babbd0075d6694cc3fe0",
+  "timing_subsets_sha256": "46b0a346d27fb0d987ceb6e30ff62c755d32a7d1526413cd20ef1f04fcf9d287",
+  "verification_correction_manifest_sha256": "e3dbea1e4114632fcf1d56479671cdc49c6e68e5c51db2e30088b4d429433256"
+}

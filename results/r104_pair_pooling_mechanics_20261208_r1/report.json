@@ -1,0 +1,35 @@
+{
+  "malformed_mention_cases_rejected": 4,
+  "missing_marker_offsets_rejected": true,
+  "ordered_features": [
+    1.1666666269302368,
+    1.6666666269302368,
+    3.0,
+    0.0,
+    0.0,
+    4.0,
+    3.0,
+    -4.0
+  ],
+  "scope": "hand-authored strings and synthetic hidden states; optional pinned-tokenizer offsets only; no ONNX inference or data rows",
+  "status": "PASS_DATA_FREE_MECHANICS_ONLY",
+  "surface_order_text": "Earlier: [E1] follows [E2].",
+  "tokenizer_offset_check": {
+    "e1_token_indices": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "e2_token_indices": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "status": "PASS_PINNED_TOKENIZER_OFFSETS",
+    "tokenizer_feature_length": 8,
+    "tokenizer_path": "/tmp/r64_minilm_model/tokenizer.json",
+    "tokenizer_sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+  }
+}

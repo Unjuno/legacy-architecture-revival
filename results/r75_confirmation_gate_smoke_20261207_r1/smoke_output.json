@@ -1,0 +1,12 @@
+{
+  "corpus_rows_written": 0,
+  "data_free": true,
+  "invalid_cases_rejected": [
+    "digest mismatch",
+    "failed audit",
+    "wrong stage",
+    "stale manifest"
+  ],
+  "status": "PASS",
+  "valid_gate_accepted": true
+}

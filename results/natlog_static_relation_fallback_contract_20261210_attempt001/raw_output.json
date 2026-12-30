@@ -1,0 +1,75 @@
+{
+  "case_count": 11,
+  "cases": [
+    {
+      "case_id": "unique_equivalent_up",
+      "expected": "EQUIVALENT",
+      "observed": "EQUIVALENT",
+      "pass": true
+    },
+    {
+      "case_id": "unique_equivalent_down",
+      "expected": "EQUIVALENT",
+      "observed": "EQUIVALENT",
+      "pass": true
+    },
+    {
+      "case_id": "left_subset_up",
+      "expected": "LEFT_ENTAILS_RIGHT",
+      "observed": "LEFT_ENTAILS_RIGHT",
+      "pass": true
+    },
+    {
+      "case_id": "left_subset_down",
+      "expected": "RIGHT_ENTAILS_LEFT",
+      "observed": "RIGHT_ENTAILS_LEFT",
+      "pass": true
+    },
+    {
+      "case_id": "right_subset_up",
+      "expected": "RIGHT_ENTAILS_LEFT",
+      "observed": "RIGHT_ENTAILS_LEFT",
+      "pass": true
+    },
+    {
+      "case_id": "right_subset_down",
+      "expected": "LEFT_ENTAILS_RIGHT",
+      "observed": "LEFT_ENTAILS_RIGHT",
+      "pass": true
+    },
+    {
+      "case_id": "empty_valid_pair",
+      "expected": "NO_RELATION",
+      "observed": "NO_RELATION",
+      "pass": true
+    },
+    {
+      "case_id": "oov",
+      "expected": "OOV",
+      "observed": "OOV",
+      "pass": true
+    },
+    {
+      "case_id": "opposing_senses",
+      "expected": "AMBIGUOUS_MULTISENSE",
+      "observed": "AMBIGUOUS_MULTISENSE",
+      "pass": true
+    },
+    {
+      "case_id": "equivalence_and_direction",
+      "expected": "AMBIGUOUS_MULTISENSE",
+      "observed": "AMBIGUOUS_MULTISENSE",
+      "pass": true
+    },
+    {
+      "case_id": "nonmonotone",
+      "expected": "UNSUPPORTED_NONMONOTONE",
+      "observed": "UNSUPPORTED_NONMONOTONE",
+      "pass": true
+    }
+  ],
+  "invalid_evidence_rejected": true,
+  "passed": 11,
+  "scope": "authored evidence contract only; no WordNet reads, data, model, accuracy, or speed claim",
+  "status": "PASS_MECHANICS_ONLY"
+}

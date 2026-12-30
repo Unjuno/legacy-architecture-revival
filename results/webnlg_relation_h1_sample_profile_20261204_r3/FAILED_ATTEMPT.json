@@ -1,0 +1,174 @@
+{
+  "attempt": "profile_r3",
+  "status": "NOT_RUN / INTERRUPTED_BY_SOURCE_API_429",
+  "command": ".venv-r7/bin/python scripts/profile_webnlg_r8_sample.py --out results/webnlg_relation_h1_sample_profile_20261204_r3",
+  "failure": "HTTP 429 while fetching release_v3.0/en/train/3triples/Airport.xml from the GitLab repository API",
+  "partial_train_xml_files": 32,
+  "partial_train_xml_bytes": 4331586,
+  "files": [
+    {
+      "path": "release_v3.0/en/train/1triples/Airport_allSolutions.xml",
+      "bytes": 188904,
+      "sha256": "8492281d1abf7006a5a3f10f3bfe3451049e7917755e449bc1b69341f7f757ae"
+    },
+    {
+      "path": "release_v3.0/en/train/1triples/Artist_allSolutions.xml",
+      "bytes": 167823,
+      "sha256": "1586d97d8816c19ce923c4865a1afc66198c672a1ee5f84ff10abfb71dd7031b"
+    },
+    {
+      "path": "release_v3.0/en/train/1triples/Astronaut_allSolutions.xml",
+      "bytes": 50580,
+      "sha256": "52896c6c368fbc500efc84829f462122a0ed7184b9287273cd8e83360a0ea6d4"
+    },
+    {
+      "path": "release_v3.0/en/train/1triples/Athlete_allSolutions.xml",
+      "bytes": 173998,
+      "sha256": "ca016b57e1fc7761fca52886cd75f9ac70658d6287ca028d37bb428b269bcb6c"
+    },
+    {
+      "path": "release_v3.0/en/train/1triples/Building_allSolutions.xml",
+      "bytes": 139120,
+      "sha256": "f61607510be9cf08264cfba1aa8694a4bbd4d45c0d52fb01cb001834dabc4d18"
+    },
+    {
+      "path": "release_v3.0/en/train/1triples/CelestialBody_allSolutions.xml",
+      "bytes": 109646,
+      "sha256": "aad294130e43edf206bac9260b4c4bc56c38b2391562b19e567de470e03799c5"
+    },
+    {
+      "path": "release_v3.0/en/train/1triples/City_allSolutions.xml",
+      "bytes": 152029,
+      "sha256": "ee3569b5e5b74892de83d1df9c7369470e1b0b058952c3382965f6a25667a95d"
+    },
+    {
+      "path": "release_v3.0/en/train/1triples/ComicsCharacter_allSolutions.xml",
+      "bytes": 61658,
+      "sha256": "351c0bbb436c328e37887ed04cf1d272ddfcd530c035099db3a0c015e0fa51b8"
+    },
+    {
+      "path": "release_v3.0/en/train/1triples/Company_allSolutions.xml",
+      "bytes": 53898,
+      "sha256": "6593d6084212d294a9ab34aaaacfcb2ed8817bb479e883e29989a54bff810060"
+    },
+    {
+      "path": "release_v3.0/en/train/1triples/Food_allSolutions.xml",
+      "bytes": 154588,
+      "sha256": "9a11a0b3b76e39b01c1b28a3ea0b144bde46449c7fc7d4dd370a42dbf0f9f1dd"
+    },
+    {
+      "path": "release_v3.0/en/train/1triples/MeanOfTransportation_allSolutions.xml",
+      "bytes": 182661,
+      "sha256": "d56a93d518a252640b37faa0a7cccb2117fb42444c937153deb7add71a1dc9d2"
+    },
+    {
+      "path": "release_v3.0/en/train/1triples/Monument_allSolutions.xml",
+      "bytes": 30612,
+      "sha256": "6f02981840169fffaa8d94716b1d6a7e1b2317dca139dd0aa2aa643b516e4e17"
+    },
+    {
+      "path": "release_v3.0/en/train/1triples/Politician_allSolutions.xml",
+      "bytes": 179037,
+      "sha256": "49dd46eae6dceca03d5481ff0796b8a432428abc604d0f0861a6f129bac5d3fa"
+    },
+    {
+      "path": "release_v3.0/en/train/1triples/SportsTeam_allSolutions.xml",
+      "bytes": 144834,
+      "sha256": "5198405576f476b96a3dc1045012305921e56e931ef451c495bbc77ab6c6ed46"
+    },
+    {
+      "path": "release_v3.0/en/train/1triples/University_allSolutions.xml",
+      "bytes": 42488,
+      "sha256": "1ed28e51c848aae790b075277af00cfcd2aebe1985b46b3005fcf6a6a9add356"
+    },
+    {
+      "path": "release_v3.0/en/train/1triples/WrittenWork_allSolutions.xml",
+      "bytes": 133960,
+      "sha256": "87db4cd2480cb706758c267daed65823b0fbc7cea7943ec5ffb5cfaa1a957eb0"
+    },
+    {
+      "path": "release_v3.0/en/train/2triples/Airport.xml",
+      "bytes": 196730,
+      "sha256": "648bd24aa63dfd99f506a934c36848973207f4697c5a97e8e2dbefa34d0906a8"
+    },
+    {
+      "path": "release_v3.0/en/train/2triples/Artist.xml",
+      "bytes": 206562,
+      "sha256": "6b651fad312fb649131c4524ae6ebc0b2696e004eca2f3a1d169a82d0937e046"
+    },
+    {
+      "path": "release_v3.0/en/train/2triples/Astronaut.xml",
+      "bytes": 45384,
+      "sha256": "f8e53fc46dfdeeef817d46e6735d857498552db8d9febb8b9b47e4de53ea5c5e"
+    },
+    {
+      "path": "release_v3.0/en/train/2triples/Athlete.xml",
+      "bytes": 165213,
+      "sha256": "c1fa230984aa65d0acd794206e5f7b47d94a3aeb159f999f91706e4a75d822e6"
+    },
+    {
+      "path": "release_v3.0/en/train/2triples/Building.xml",
+      "bytes": 166540,
+      "sha256": "0a5494f642a36a4d99ee15828ff778f551d0a2ae2d18f0f6a7db59e212f1776a"
+    },
+    {
+      "path": "release_v3.0/en/train/2triples/CelestialBody.xml",
+      "bytes": 152507,
+      "sha256": "f80cf00e731d19d03a3bedb5fcf3927e5a92fdb94f94bfc34c05c3f09a41623f"
+    },
+    {
+      "path": "release_v3.0/en/train/2triples/City.xml",
+      "bytes": 196527,
+      "sha256": "23633ff7c37b97b641948632571dd738fde20d803a96782433b71c189c1e4093"
+    },
+    {
+      "path": "release_v3.0/en/train/2triples/ComicsCharacter.xml",
+      "bytes": 73179,
+      "sha256": "eb281e42193a80de09977ff41ef3227c701e7dfe52c1b297bc21bdb9f1caee36"
+    },
+    {
+      "path": "release_v3.0/en/train/2triples/Company.xml",
+      "bytes": 64854,
+      "sha256": "e1f3044d6512dc9f59f8ca2d3a3bfd1243b838bd937e1683bf12101f65b3845c"
+    },
+    {
+      "path": "release_v3.0/en/train/2triples/Food.xml",
+      "bytes": 230816,
+      "sha256": "1bbdf7556e8996a34a50a4b7f4944182499e5afa1214e801e48ea4b88fae2c78"
+    },
+    {
+      "path": "release_v3.0/en/train/2triples/MeanOfTransportation.xml",
+      "bytes": 206105,
+      "sha256": "cf5b6fe18989025d1ce37ac173161a5a0fe57a53b99250593372d1566d85fa76"
+    },
+    {
+      "path": "release_v3.0/en/train/2triples/Monument.xml",
+      "bytes": 33671,
+      "sha256": "4415f03e918fc18497c2b3f7cd11fb7c50ea5f34f7add08f91dcd2d1fff17e0e"
+    },
+    {
+      "path": "release_v3.0/en/train/2triples/Politician.xml",
+      "bytes": 230431,
+      "sha256": "9a7da88b4266b67a7c9ef5a7b6864337da35de4ffd4312fa45d32513cf9b8200"
+    },
+    {
+      "path": "release_v3.0/en/train/2triples/SportsTeam.xml",
+      "bytes": 159082,
+      "sha256": "2dcd340a7fa460073ea9dccf160e5b418518bee87af2528acbbd919531bd6530"
+    },
+    {
+      "path": "release_v3.0/en/train/2triples/University.xml",
+      "bytes": 38788,
+      "sha256": "20ff32dc66c1fe25c1c7028819d94b159bebceb6636644b36eb12671283d5002"
+    },
+    {
+      "path": "release_v3.0/en/train/2triples/WrittenWork.xml",
+      "bytes": 199361,
+      "sha256": "19755aa300a1709c5acda8fbe119c8e9b42d69333534710b2ea2d14afe51fc00"
+    }
+  ],
+  "dev_payloads": "NOT_DOWNLOADED",
+  "test_payloads": "NOT_ACCESSED",
+  "model_training": "NOT_RUN",
+  "note": "Only train size-1 and size-2 XML payloads were downloaded before the API rate limit. No sample profile, model, prediction, or evaluation was produced. This attempt is preserved and will not be reused as a complete source cache."
+}

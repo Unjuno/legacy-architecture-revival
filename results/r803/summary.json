@@ -1,0 +1,271 @@
+{
+  "status": "FAIL",
+  "ratio": 0.985111466419929,
+  "ci": [
+    0.9546521530974436,
+    1.0246649405187844
+  ],
+  "mean_us": {
+    "selected": 162.08939257812486,
+    "cold_r": 128.37881347656247,
+    "cold_f": 143.46302148437505,
+    "hand": 111.98628222656248,
+    "endpoints": 118.2979003906248,
+    "learned": 110.318970703125
+  },
+  "median_us": {
+    "selected": 120.4085,
+    "cold_r": 106.59800000000001,
+    "cold_f": 128.691,
+    "hand": 98.847,
+    "endpoints": 103.25800000000001,
+    "learned": 93.814
+  },
+  "range_us": {
+    "selected": [
+      21.993,
+      1262.214
+    ],
+    "cold_r": [
+      60.69,
+      588.424
+    ],
+    "cold_f": [
+      65.878,
+      541.644
+    ],
+    "hand": [
+      22.884,
+      576.006
+    ],
+    "endpoints": [
+      23.795,
+      589.695
+    ],
+    "learned": [
+      22.643,
+      595.013
+    ]
+  },
+  "best_case_us": 97.6603203125,
+  "disagree": 320,
+  "learned_faster_same_slower_vs_hand": [
+    527,
+    0,
+    497
+  ],
+  "strata": {
+    "14_2_1": {
+      "hand": "selected",
+      "endpoints": "selected",
+      "learned": "selected",
+      "mean_us": {
+        "selected": 44.18450000000001,
+        "cold_r": 80.17885937499999,
+        "cold_f": 89.426671875,
+        "hand": 44.375140625000014,
+        "endpoints": 47.60589062500001,
+        "learned": 45.556296875
+      }
+    },
+    "14_2_3": {
+      "hand": "selected",
+      "endpoints": "cold_r",
+      "learned": "selected",
+      "mean_us": {
+        "selected": 59.33862499999999,
+        "cold_r": 87.89345312499995,
+        "cold_f": 96.6785625,
+        "hand": 65.259671875,
+        "endpoints": 88.69009374999997,
+        "learned": 61.591406250000006
+      }
+    },
+    "14_2_6": {
+      "hand": "selected",
+      "endpoints": "cold_f",
+      "learned": "selected",
+      "mean_us": {
+        "selected": 65.92362500000002,
+        "cold_r": 100.21006249999999,
+        "cold_f": 98.43709375000005,
+        "hand": 67.01396875,
+        "endpoints": 105.05254687499999,
+        "learned": 65.79456250000001
+      }
+    },
+    "14_2_24": {
+      "hand": "selected",
+      "endpoints": "cold_f",
+      "learned": "selected",
+      "mean_us": {
+        "selected": 72.45578124999999,
+        "cold_r": 160.22893749999997,
+        "cold_f": 108.08381250000002,
+        "hand": 75.86151562500002,
+        "endpoints": 107.69921875,
+        "learned": 74.89346875000001
+      }
+    },
+    "14_8_1": {
+      "hand": "cold_r",
+      "endpoints": "cold_r",
+      "learned": "cold_r",
+      "mean_us": {
+        "selected": 109.49351562500004,
+        "cold_r": 80.43310937500002,
+        "cold_f": 116.565046875,
+        "hand": 85.24726562500003,
+        "endpoints": 82.24512500000002,
+        "learned": 86.82595312500001
+      }
+    },
+    "14_8_3": {
+      "hand": "cold_r",
+      "endpoints": "cold_r",
+      "learned": "cold_r",
+      "mean_us": {
+        "selected": 140.156671875,
+        "cold_r": 89.819671875,
+        "cold_f": 137.46781250000004,
+        "hand": 95.39751562499995,
+        "endpoints": 89.78715625000002,
+        "learned": 92.71348437499998
+      }
+    },
+    "14_8_6": {
+      "hand": "cold_r",
+      "endpoints": "cold_r",
+      "learned": "cold_r",
+      "mean_us": {
+        "selected": 170.64859374999997,
+        "cold_r": 102.73590625000004,
+        "cold_f": 144.453,
+        "hand": 101.41492187499999,
+        "endpoints": 105.10542187499999,
+        "learned": 105.25676562500004
+      }
+    },
+    "14_8_24": {
+      "hand": "cold_r",
+      "endpoints": "cold_r",
+      "learned": "cold_f",
+      "mean_us": {
+        "selected": 186.8953281249999,
+        "cold_r": 167.71834374999997,
+        "cold_f": 154.292421875,
+        "hand": 160.74154687499995,
+        "endpoints": 170.09067187500003,
+        "learned": 156.57121874999999
+      }
+    },
+    "18_2_1": {
+      "hand": "cold_r",
+      "endpoints": "cold_r",
+      "learned": "selected",
+      "mean_us": {
+        "selected": 81.68985937500001,
+        "cold_r": 96.929640625,
+        "cold_f": 115.36081250000002,
+        "hand": 102.056265625,
+        "endpoints": 97.82309374999997,
+        "learned": 86.983390625
+      }
+    },
+    "18_2_3": {
+      "hand": "cold_r",
+      "endpoints": "cold_r",
+      "learned": "selected",
+      "mean_us": {
+        "selected": 120.51614062499998,
+        "cold_r": 118.71734374999998,
+        "cold_f": 136.18112499999995,
+        "hand": 115.81106249999995,
+        "endpoints": 121.4235625,
+        "learned": 119.18014062499998
+      }
+    },
+    "18_2_6": {
+      "hand": "cold_r",
+      "endpoints": "cold_f",
+      "learned": "selected",
+      "mean_us": {
+        "selected": 143.83734374999997,
+        "cold_r": 140.346390625,
+        "cold_f": 138.77014062499995,
+        "hand": 143.57184375,
+        "endpoints": 144.08626562500004,
+        "learned": 140.098390625
+      }
+    },
+    "18_2_24": {
+      "hand": "cold_f",
+      "endpoints": "cold_f",
+      "learned": "selected",
+      "mean_us": {
+        "selected": 153.45871874999992,
+        "cold_r": 268.53182812499995,
+        "cold_f": 146.73585937499993,
+        "hand": 150.40678124999997,
+        "endpoints": 151.803234375,
+        "learned": 152.306703125
+      }
+    },
+    "18_8_1": {
+      "hand": "cold_r",
+      "endpoints": "cold_r",
+      "learned": "cold_r",
+      "mean_us": {
+        "selected": 192.73420312500008,
+        "cold_r": 94.06771874999997,
+        "cold_f": 154.56042187500003,
+        "hand": 96.13537500000001,
+        "endpoints": 98.86862500000001,
+        "learned": 98.61618749999998
+      }
+    },
+    "18_8_3": {
+      "hand": "cold_r",
+      "endpoints": "cold_r",
+      "learned": "cold_r",
+      "mean_us": {
+        "selected": 293.28185937499995,
+        "cold_r": 109.639859375,
+        "cold_f": 188.36523437499991,
+        "hand": 115.018421875,
+        "endpoints": 112.87979687499998,
+        "learned": 117.23395312500004
+      }
+    },
+    "18_8_6": {
+      "hand": "cold_r",
+      "endpoints": "cold_r",
+      "learned": "cold_r",
+      "mean_us": {
+        "selected": 365.470875,
+        "cold_r": 127.19268750000002,
+        "cold_f": 220.9492187499999,
+        "hand": 138.09726562499995,
+        "endpoints": 134.54229687499998,
+        "learned": 129.6993125
+      }
+    },
+    "18_8_24": {
+      "hand": "cold_r",
+      "endpoints": "cold_r",
+      "learned": "cold_r",
+      "mean_us": {
+        "selected": 393.34464062500007,
+        "cold_r": 229.417203125,
+        "cold_f": 249.0811093750001,
+        "hand": 235.37195312499998,
+        "endpoints": 235.06340624999999,
+        "learned": 231.78229687500001
+      }
+    }
+  },
+  "anchor_candidate_ns": {
+    "r801": 3193811524,
+    "r802": 3566617586
+  }
+}

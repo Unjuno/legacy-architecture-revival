@@ -1,0 +1,19 @@
+{
+  "author_date": "2026-06-21T08:59:40Z",
+  "commit": "5f776f151c49106c5c34204b3c0db00feb0a61e2",
+  "commit_message": "Add hop1/hop2 probes, updated PDF, new modal scripts; update README",
+  "committer_date": "2026-06-21T08:59:40Z",
+  "files": [
+    {
+      "content_sha256": "309e3f413e808bd01e7160e6b405abd4272cf4ba4850877d1c94755f816387a6",
+      "git_blob_sha": "e7dbc6c66800c0930c0cc48d5e432fb16c6752eb",
+      "path": "modal/modal_experiment1.py"
+    },
+    {
+      "content_sha256": "c36efb3aa2c5035732be3918872e5ec3e96e773a56943d45391f14d28410dd46",
+      "git_blob_sha": "358e1c096d830834335c01f40a309f93c2c6896b",
+      "path": "modal/modal_hop2_atomic_probe.py"
+    }
+  ],
+  "repository": "https://github.com/iamhero2709/holographic-memory"
+}

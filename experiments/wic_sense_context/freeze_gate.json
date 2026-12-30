@@ -1,0 +1,43 @@
+{
+  "authorized_to_open_test": true,
+  "study": "WIC_SENSE_CONTEXT_H1_H3",
+  "protocol_path": "research/WIC_SENSE_CONTEXT_H1_H3_PREREGISTRATION_20261210.md",
+  "fit_manifest_path": "/tmp/legacy-wic-v1/study/fit/fit_manifest.json",
+  "fit_manifest_sha256": "b970f81b171e8952ee354d2319256b495e222b8cb7aa97323d8b0bf6d5959369",
+  "fit_code_commit": "59c34c16481dc7c4d22ef4f65ff1bd103e8fd28d",
+  "fit_code_sha256": {
+    "experiments/wic_sense_context/inspect_wic_package.py": "417f8ec2f67960921be67b0847e5da02fe3a758f51fb3d9e0ffa264063c35de0",
+    "experiments/wic_sense_context/run_wic_study.py": "24740a1b223dae273e34faa8b56e0da769196fc31d2b13ea0efdd7b31a950584"
+  },
+  "archive_sha256": "f1a2fb67d903c5b9b1180f1035d4228f7c0254e8f5f868d556235457046bd4b2",
+  "model_bundle_file_sha256": {
+    "config.json": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+    "model.safetensors": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+    "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+    "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+    "tokenizer_config.json": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+    "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "model_artifacts_sha256": {
+    "D_seed101.pt": "f4760407e0ec893dfac0b0deabad2119bc7d7f4867ea3b9cdde0b6ef90327594",
+    "D_seed17.pt": "69fd13679395343c0b7592cd77d9f4ded879a708b9cf263b3822cf61f0fdf9d8",
+    "D_seed29.pt": "4640065618ea6a251887a480eb08e4ae880df1d1c490e17d7033a9c2f0e7a3a3",
+    "D_seed43.pt": "752211ac0e025319f796ab62a80e15066d1d5900a81bba603a3f4bc914db71d2",
+    "D_seed71.pt": "2a667e504079086f0fd72b4e1588bc1ec561b2e0d534a48a9779bfdf93f98587",
+    "F_seed101.pt": "93607458db6f89f7f6d9c02c47e98e6b08ee8710f260413b035698dc84d22b4e",
+    "F_seed17.pt": "453d97789f3cd55bcacda1b79065b78359737350a4b7116fe6322359d88a3309",
+    "F_seed29.pt": "403f6cebe8948a03eee1c2edb15121128e54aef3920cfba49e50981f603fdfbc",
+    "F_seed43.pt": "f0e01d14b3e93415dde6e39be4b5df69006e87ef51196276f229b6fd9925b6a8",
+    "F_seed71.pt": "35e755c5ad96f26e43b6f7a61572e65202f46ea14a7119048d4781abfef5c663",
+    "hdc_prototypes.npz": "b100aeb174313336ed1904e92a81f65be86e2d59487fcc9a7d26d91c715223f7"
+  },
+  "dev_summary_accuracy_only": {
+    "A_HDC": 0.5548148148148149,
+    "B_MiniLM_HDC": 0.4722222222222222,
+    "F_local_feature_MLP": 0.5311111111111111,
+    "D_MiniLM_MLP": 0.5981481481481482
+  },
+  "test_opening_command": "python experiments/wic_sense_context/run_wic_study.py --stage score --resource-lock experiments/wic_sense_context/resource_lock.json --freeze-gate experiments/wic_sense_context/freeze_gate.json",
+  "fit_status": "MODELS_FROZEN_TEST_UNOPENED",
+  "notes": "Test members are authorized for one score run only. Development metrics are frozen and must not be changed based on test outcomes."
+}

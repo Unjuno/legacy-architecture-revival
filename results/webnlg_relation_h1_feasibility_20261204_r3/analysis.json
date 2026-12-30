@@ -1,0 +1,7215 @@
+{
+  "H1": "NOT_CONFIRMED",
+  "H2": "NOT_RUN",
+  "H3": "NOT_RUN",
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 20261204,
+  "criteria": {
+    "B_each_seed_must_pass": true,
+    "B_marker_path_accuracy_at_least_A": true,
+    "B_seen_property_positive_micro_f1_min": 0.8,
+    "O_marker_path_accuracy_min": 0.95
+  },
+  "data_preprocessing_and_pair_enumeration_seconds": 0.6168474369987962,
+  "dev_entry_inventory": {
+    "entries_before_sampling": 1667,
+    "entries_selected": 297,
+    "files": 88
+  },
+  "dev_excluded_lexicalizations": 573,
+  "dev_pair_count": 2334,
+  "dev_properties": 111,
+  "dev_retained_lexicalizations": 233,
+  "dev_selected_entries": 297,
+  "dev_total_triples": 567,
+  "dev_unseen_property_support": {
+    "3rdRunwaySurfaceType": 1,
+    "anthem": 1,
+    "areaCode": 2,
+    "areaOfLand": 1,
+    "areaTotal": 2,
+    "associatedRocket": 2,
+    "christeningDate": 1,
+    "discoverer": 2,
+    "elevationAboveTheSeaLevelInFeet": 2,
+    "firstPublicationYear": 3,
+    "founder": 3,
+    "fullName": 1,
+    "inOfficeWhileVicePresident": 2,
+    "inaugurationDate": 2,
+    "layout": 1,
+    "leaderTitle": 7,
+    "mass": 1,
+    "owner": 5,
+    "position": 2,
+    "precededBy": 2,
+    "rotationPeriod": 2,
+    "significantBuilding": 2,
+    "similarDish": 2,
+    "topSpeed": 3
+  },
+  "dev_unseen_property_triples": 52,
+  "metrics": {
+    "A": {
+      "eligible_path_queries": 1052,
+      "graph_build_total_seconds": 0.00029206107137724757,
+      "graph_exact_accuracy": 0.11587982832618025,
+      "graph_rows": 233,
+      "graph_triple_precision": 0.9418604651162791,
+      "graph_triple_recall": 0.15728155339805824,
+      "marker_execution_total_seconds": 0.001167653754237108,
+      "marker_query_accuracy": 0.08745247148288973,
+      "mean_marker_execution_us_per_query": 1.109937028742498,
+      "pair_exact_accuracy": 0.8136246786632391,
+      "pair_positive_macro_f1": 0.07182970369519698,
+      "pair_positive_macro_precision": 0.13283208020050125,
+      "pair_positive_macro_recall": 0.05573463608795924,
+      "pair_positive_micro_f1": 0.26955074875207985,
+      "pair_positive_micro_precision": 0.9418604651162791,
+      "pair_positive_micro_recall": 0.15728155339805824,
+      "path_accuracy_by_length": {
+        "2": 0.09725158562367865,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "per_property": {
+        "2ndRunwaySurfaceType": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "LCCN_number": {
+          "f1": 0.6666666666666666,
+          "fn": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.5,
+          "support": 2,
+          "tp": 1
+        },
+        "NationalRegisterOfHistoricPlacesReferenceNumber": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "abbreviation": {
+          "f1": 0.3333333333333333,
+          "fn": 4,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.2,
+          "support": 5,
+          "tp": 1
+        },
+        "academicDiscipline": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "academicStaffSize": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2,
+          "tp": 2
+        },
+        "activeYearsStartYear": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "affiliation": {
+          "f1": 0.875,
+          "fn": 2,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.7777777777777778,
+          "support": 9,
+          "tp": 7
+        },
+        "almaMater": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "alternativeName": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "apoapsis": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "architect": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "architecturalStyle": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "assembly": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "associatedBand/associatedMusicalArtist": {
+          "f1": 0.18181818181818182,
+          "fn": 18,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.1,
+          "support": 20,
+          "tp": 2
+        },
+        "attackAircraft": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "author": {
+          "f1": 0.5333333333333333,
+          "fn": 7,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.36363636363636365,
+          "support": 11,
+          "tp": 4
+        },
+        "award": {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4,
+          "tp": 0
+        },
+        "background": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "backupPilot": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "battle": {
+          "f1": 0.0,
+          "fn": 11,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 11,
+          "tp": 0
+        },
+        "birthDate": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "birthPlace": {
+          "f1": 0.5660377358490566,
+          "fn": 19,
+          "fp": 4,
+          "precision": 0.7894736842105263,
+          "recall": 0.4411764705882353,
+          "support": 34,
+          "tp": 15
+        },
+        "birthYear": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "bodyStyle": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "broadcastedBy": {
+          "f1": 0.8,
+          "fn": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "support": 3,
+          "tp": 2
+        },
+        "builder": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "campus": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "capital": {
+          "f1": 0.0,
+          "fn": 8,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 8,
+          "tp": 0
+        },
+        "champions": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "city": {
+          "f1": 0.8333333333333334,
+          "fn": 4,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.7142857142857143,
+          "support": 14,
+          "tp": 10
+        },
+        "cityServed": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "class": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "club": {
+          "f1": 0.3333333333333333,
+          "fn": 4,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.2,
+          "support": 5,
+          "tp": 1
+        },
+        "coach": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "codenCode": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "commander": {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4,
+          "tp": 0
+        },
+        "comparable": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "completionDate": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "cost": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "country": {
+          "f1": 0.43137254901960786,
+          "fn": 29,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.275,
+          "support": 40,
+          "tp": 11
+        },
+        "countryOrigin": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "course": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "crewMembers": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "currency": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "dateOfRetirement": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "dean": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "deathCause": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "deathDate": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "deathPlace": {
+          "f1": 0.0,
+          "fn": 7,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 7,
+          "tp": 0
+        },
+        "deathYear": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "demonym": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "diameter": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "director": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "dishVariation": {
+          "f1": 0.0,
+          "fn": 6,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 6,
+          "tp": 0
+        },
+        "district": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "draftYear": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "editor": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "elevationAboveTheSeaLevel": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "engine": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "epoch": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "established": {
+          "f1": 0.7272727272727273,
+          "fn": 3,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.5714285714285714,
+          "support": 7,
+          "tp": 4
+        },
+        "ethnicGroup": {
+          "f1": 0.2857142857142857,
+          "fn": 10,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.16666666666666666,
+          "support": 12,
+          "tp": 2
+        },
+        "floorArea": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "floorCount": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "followedBy": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "formerName": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "genre": {
+          "f1": 0.0,
+          "fn": 17,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 17,
+          "tp": 0
+        },
+        "genus": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "ground": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "hasDeputy": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "hasToItsNortheast": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "hasToItsWest": {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4,
+          "tp": 0
+        },
+        "icaoLocationIdentifier": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "inOfficeWhileMonarch": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "influencedBy": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "ingredient": {
+          "f1": 0.0,
+          "fn": 17,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 17,
+          "tp": 0
+        },
+        "instrument": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "isPartOf": {
+          "f1": 0.2,
+          "fn": 8,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.1111111111111111,
+          "support": 9,
+          "tp": 1
+        },
+        "isbnNumber": {
+          "f1": 0.2857142857142857,
+          "fn": 10,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.16666666666666666,
+          "support": 12,
+          "tp": 2
+        },
+        "issnNumber": {
+          "f1": 0.3333333333333333,
+          "fn": 4,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.2,
+          "support": 5,
+          "tp": 1
+        },
+        "language": {
+          "f1": 0.0,
+          "fn": 6,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 6,
+          "tp": 0
+        },
+        "largestCity": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "latinName": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "launchSite": {
+          "f1": 0.0,
+          "fn": 9,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 9,
+          "tp": 0
+        },
+        "leader": {
+          "f1": 0.20689655172413793,
+          "fn": 23,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.11538461538461539,
+          "support": 26,
+          "tp": 3
+        },
+        "league": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "length": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "location": {
+          "f1": 0.14285714285714285,
+          "fn": 23,
+          "fp": 1,
+          "precision": 0.6666666666666666,
+          "recall": 0.08,
+          "support": 25,
+          "tp": 2
+        },
+        "mainIngredient": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "manager": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "manufacturer": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "meanTemperature": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "mediaType": {
+          "f1": 0.0,
+          "fn": 9,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 9,
+          "tp": 0
+        },
+        "militaryBranch": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "mission": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "motto": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "musicFusionGenre": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "nationality": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "nativeName": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "netIncome": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "nickname": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "numberOfMembers": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "numberOfPages": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "numberOfPostgraduateStudents": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "numberOfStudents": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "numberOfUndergraduateStudents": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "occupation": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "oclcNumber": {
+          "f1": 0.0,
+          "fn": 9,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 9,
+          "tp": 0
+        },
+        "office": {
+          "f1": 0.0,
+          "fn": 7,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 7,
+          "tp": 0
+        },
+        "officialSchoolColour": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "operatingOrganisation": {
+          "f1": 0.0,
+          "fn": 6,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 6,
+          "tp": 0
+        },
+        "operator": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "orbitalPeriod": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "order": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "origin": {
+          "f1": 0.0,
+          "fn": 8,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 8,
+          "tp": 0
+        },
+        "outlookRanking": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "parentCompany": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "party": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "periapsis": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "populationDensity": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "predecessor": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "president": {
+          "f1": 0.9090909090909091,
+          "fn": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "support": 6,
+          "tp": 5
+        },
+        "product": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "profession": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "publisher": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "recordLabel": {
+          "f1": 0.6666666666666666,
+          "fn": 2,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.5,
+          "support": 4,
+          "tp": 2
+        },
+        "rector": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "region": {
+          "f1": 0.0,
+          "fn": 8,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 8,
+          "tp": 0
+        },
+        "relatedMeanOfTransportation": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "representative": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "revenue": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "river": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "runwayLength": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "runwayName": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "saint": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "season": {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4,
+          "tp": 0
+        },
+        "selectedByNasa": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "shipBeam": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "spokenIn": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "spouse": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "starring": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "state": {
+          "f1": 0.75,
+          "fn": 2,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.6,
+          "support": 5,
+          "tp": 3
+        },
+        "status": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "stylisticOrigin": {
+          "f1": 0.0,
+          "fn": 8,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 8,
+          "tp": 0
+        },
+        "successor": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "temperature": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "transmission": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "transportAircraft": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "type": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "wasGivenTheTechnicalCampusStatusBy": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "weight": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "yearOfConstruction": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "youthclub": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        }
+      }
+    },
+    "B_seed17": {
+      "eligible_path_queries": 1052,
+      "graph_build_total_seconds": 0.00019283192523289472,
+      "graph_exact_accuracy": 0.060085836909871244,
+      "graph_rows": 233,
+      "graph_triple_precision": 0.0,
+      "graph_triple_recall": 0.0,
+      "marker_execution_total_seconds": 0.0006838429253548384,
+      "marker_query_accuracy": 0.0,
+      "mean_marker_execution_us_per_query": 0.650040803569238,
+      "pair_exact_accuracy": 0.7793487574978577,
+      "pair_positive_macro_f1": 0.0,
+      "pair_positive_macro_precision": 0.0,
+      "pair_positive_macro_recall": 0.0,
+      "pair_positive_micro_f1": 0.0,
+      "pair_positive_micro_precision": 0.0,
+      "pair_positive_micro_recall": 0.0,
+      "path_accuracy_by_length": {
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "per_property": {
+        "2ndRunwaySurfaceType": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "LCCN_number": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "NationalRegisterOfHistoricPlacesReferenceNumber": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "abbreviation": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "academicDiscipline": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "academicStaffSize": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "activeYearsStartYear": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "affiliation": {
+          "f1": 0.0,
+          "fn": 9,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 9,
+          "tp": 0
+        },
+        "almaMater": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "alternativeName": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "apoapsis": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "architect": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "architecturalStyle": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "assembly": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "associatedBand/associatedMusicalArtist": {
+          "f1": 0.0,
+          "fn": 20,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 20,
+          "tp": 0
+        },
+        "attackAircraft": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "author": {
+          "f1": 0.0,
+          "fn": 11,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 11,
+          "tp": 0
+        },
+        "award": {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4,
+          "tp": 0
+        },
+        "background": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "backupPilot": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "battle": {
+          "f1": 0.0,
+          "fn": 11,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 11,
+          "tp": 0
+        },
+        "birthDate": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "birthPlace": {
+          "f1": 0.0,
+          "fn": 34,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 34,
+          "tp": 0
+        },
+        "birthYear": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "bodyStyle": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "broadcastedBy": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "builder": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "campus": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "capital": {
+          "f1": 0.0,
+          "fn": 8,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 8,
+          "tp": 0
+        },
+        "champions": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "city": {
+          "f1": 0.0,
+          "fn": 14,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 14,
+          "tp": 0
+        },
+        "cityServed": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "class": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "club": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "coach": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "codenCode": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "commander": {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4,
+          "tp": 0
+        },
+        "comparable": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "completionDate": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "cost": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "country": {
+          "f1": 0.0,
+          "fn": 40,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 40,
+          "tp": 0
+        },
+        "countryOrigin": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "course": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "crewMembers": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "currency": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "dateOfRetirement": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "dean": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "deathCause": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "deathDate": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "deathPlace": {
+          "f1": 0.0,
+          "fn": 7,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 7,
+          "tp": 0
+        },
+        "deathYear": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "demonym": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "diameter": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "director": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "dishVariation": {
+          "f1": 0.0,
+          "fn": 6,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 6,
+          "tp": 0
+        },
+        "district": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "draftYear": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "editor": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "elevationAboveTheSeaLevel": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "engine": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "epoch": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "established": {
+          "f1": 0.0,
+          "fn": 7,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 7,
+          "tp": 0
+        },
+        "ethnicGroup": {
+          "f1": 0.0,
+          "fn": 12,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 12,
+          "tp": 0
+        },
+        "floorArea": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "floorCount": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "followedBy": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "formerName": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "genre": {
+          "f1": 0.0,
+          "fn": 17,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 17,
+          "tp": 0
+        },
+        "genus": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "ground": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "hasDeputy": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "hasToItsNortheast": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "hasToItsWest": {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4,
+          "tp": 0
+        },
+        "icaoLocationIdentifier": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "inOfficeWhileMonarch": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "influencedBy": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "ingredient": {
+          "f1": 0.0,
+          "fn": 17,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 17,
+          "tp": 0
+        },
+        "instrument": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "isPartOf": {
+          "f1": 0.0,
+          "fn": 9,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 9,
+          "tp": 0
+        },
+        "isbnNumber": {
+          "f1": 0.0,
+          "fn": 12,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 12,
+          "tp": 0
+        },
+        "issnNumber": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "language": {
+          "f1": 0.0,
+          "fn": 6,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 6,
+          "tp": 0
+        },
+        "largestCity": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "latinName": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "launchSite": {
+          "f1": 0.0,
+          "fn": 9,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 9,
+          "tp": 0
+        },
+        "leader": {
+          "f1": 0.0,
+          "fn": 26,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 26,
+          "tp": 0
+        },
+        "league": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "length": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "location": {
+          "f1": 0.0,
+          "fn": 25,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 25,
+          "tp": 0
+        },
+        "mainIngredient": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "manager": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "manufacturer": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "meanTemperature": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "mediaType": {
+          "f1": 0.0,
+          "fn": 9,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 9,
+          "tp": 0
+        },
+        "militaryBranch": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "mission": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "motto": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "musicFusionGenre": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "nationality": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "nativeName": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "netIncome": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "nickname": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "numberOfMembers": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "numberOfPages": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "numberOfPostgraduateStudents": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "numberOfStudents": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "numberOfUndergraduateStudents": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "occupation": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "oclcNumber": {
+          "f1": 0.0,
+          "fn": 9,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 9,
+          "tp": 0
+        },
+        "office": {
+          "f1": 0.0,
+          "fn": 7,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 7,
+          "tp": 0
+        },
+        "officialSchoolColour": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "operatingOrganisation": {
+          "f1": 0.0,
+          "fn": 6,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 6,
+          "tp": 0
+        },
+        "operator": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "orbitalPeriod": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "order": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "origin": {
+          "f1": 0.0,
+          "fn": 8,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 8,
+          "tp": 0
+        },
+        "outlookRanking": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "parentCompany": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "party": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "periapsis": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "populationDensity": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "predecessor": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "president": {
+          "f1": 0.0,
+          "fn": 6,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 6,
+          "tp": 0
+        },
+        "product": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "profession": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "publisher": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "recordLabel": {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4,
+          "tp": 0
+        },
+        "rector": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "region": {
+          "f1": 0.0,
+          "fn": 8,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 8,
+          "tp": 0
+        },
+        "relatedMeanOfTransportation": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "representative": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "revenue": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "river": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "runwayLength": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "runwayName": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "saint": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "season": {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4,
+          "tp": 0
+        },
+        "selectedByNasa": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "shipBeam": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "spokenIn": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "spouse": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "starring": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "state": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "status": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "stylisticOrigin": {
+          "f1": 0.0,
+          "fn": 8,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 8,
+          "tp": 0
+        },
+        "successor": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "temperature": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "transmission": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "transportAircraft": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "type": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "wasGivenTheTechnicalCampusStatusBy": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "weight": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "yearOfConstruction": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "youthclub": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        }
+      }
+    },
+    "B_seed23": {
+      "eligible_path_queries": 1052,
+      "graph_build_total_seconds": 0.0001965759292943403,
+      "graph_exact_accuracy": 0.060085836909871244,
+      "graph_rows": 233,
+      "graph_triple_precision": 0.0,
+      "graph_triple_recall": 0.0,
+      "marker_execution_total_seconds": 0.0005781321378890425,
+      "marker_query_accuracy": 0.0,
+      "mean_marker_execution_us_per_query": 0.5495552641530822,
+      "pair_exact_accuracy": 0.7793487574978577,
+      "pair_positive_macro_f1": 0.0,
+      "pair_positive_macro_precision": 0.0,
+      "pair_positive_macro_recall": 0.0,
+      "pair_positive_micro_f1": 0.0,
+      "pair_positive_micro_precision": 0.0,
+      "pair_positive_micro_recall": 0.0,
+      "path_accuracy_by_length": {
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "per_property": {
+        "2ndRunwaySurfaceType": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "LCCN_number": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "NationalRegisterOfHistoricPlacesReferenceNumber": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "abbreviation": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "academicDiscipline": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "academicStaffSize": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "activeYearsStartYear": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "affiliation": {
+          "f1": 0.0,
+          "fn": 9,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 9,
+          "tp": 0
+        },
+        "almaMater": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "alternativeName": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "apoapsis": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "architect": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "architecturalStyle": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "assembly": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "associatedBand/associatedMusicalArtist": {
+          "f1": 0.0,
+          "fn": 20,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 20,
+          "tp": 0
+        },
+        "attackAircraft": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "author": {
+          "f1": 0.0,
+          "fn": 11,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 11,
+          "tp": 0
+        },
+        "award": {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4,
+          "tp": 0
+        },
+        "background": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "backupPilot": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "battle": {
+          "f1": 0.0,
+          "fn": 11,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 11,
+          "tp": 0
+        },
+        "birthDate": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "birthPlace": {
+          "f1": 0.0,
+          "fn": 34,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 34,
+          "tp": 0
+        },
+        "birthYear": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "bodyStyle": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "broadcastedBy": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "builder": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "campus": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "capital": {
+          "f1": 0.0,
+          "fn": 8,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 8,
+          "tp": 0
+        },
+        "champions": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "city": {
+          "f1": 0.0,
+          "fn": 14,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 14,
+          "tp": 0
+        },
+        "cityServed": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "class": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "club": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "coach": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "codenCode": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "commander": {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4,
+          "tp": 0
+        },
+        "comparable": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "completionDate": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "cost": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "country": {
+          "f1": 0.0,
+          "fn": 40,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 40,
+          "tp": 0
+        },
+        "countryOrigin": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "course": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "crewMembers": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "currency": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "dateOfRetirement": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "dean": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "deathCause": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "deathDate": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "deathPlace": {
+          "f1": 0.0,
+          "fn": 7,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 7,
+          "tp": 0
+        },
+        "deathYear": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "demonym": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "diameter": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "director": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "dishVariation": {
+          "f1": 0.0,
+          "fn": 6,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 6,
+          "tp": 0
+        },
+        "district": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "draftYear": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "editor": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "elevationAboveTheSeaLevel": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "engine": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "epoch": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "established": {
+          "f1": 0.0,
+          "fn": 7,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 7,
+          "tp": 0
+        },
+        "ethnicGroup": {
+          "f1": 0.0,
+          "fn": 12,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 12,
+          "tp": 0
+        },
+        "floorArea": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "floorCount": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "followedBy": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "formerName": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "genre": {
+          "f1": 0.0,
+          "fn": 17,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 17,
+          "tp": 0
+        },
+        "genus": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "ground": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "hasDeputy": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "hasToItsNortheast": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "hasToItsWest": {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4,
+          "tp": 0
+        },
+        "icaoLocationIdentifier": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "inOfficeWhileMonarch": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "influencedBy": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "ingredient": {
+          "f1": 0.0,
+          "fn": 17,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 17,
+          "tp": 0
+        },
+        "instrument": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "isPartOf": {
+          "f1": 0.0,
+          "fn": 9,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 9,
+          "tp": 0
+        },
+        "isbnNumber": {
+          "f1": 0.0,
+          "fn": 12,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 12,
+          "tp": 0
+        },
+        "issnNumber": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "language": {
+          "f1": 0.0,
+          "fn": 6,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 6,
+          "tp": 0
+        },
+        "largestCity": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "latinName": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "launchSite": {
+          "f1": 0.0,
+          "fn": 9,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 9,
+          "tp": 0
+        },
+        "leader": {
+          "f1": 0.0,
+          "fn": 26,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 26,
+          "tp": 0
+        },
+        "league": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "length": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "location": {
+          "f1": 0.0,
+          "fn": 25,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 25,
+          "tp": 0
+        },
+        "mainIngredient": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "manager": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "manufacturer": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "meanTemperature": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "mediaType": {
+          "f1": 0.0,
+          "fn": 9,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 9,
+          "tp": 0
+        },
+        "militaryBranch": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "mission": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "motto": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "musicFusionGenre": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "nationality": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "nativeName": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "netIncome": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "nickname": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "numberOfMembers": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "numberOfPages": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "numberOfPostgraduateStudents": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "numberOfStudents": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "numberOfUndergraduateStudents": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "occupation": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "oclcNumber": {
+          "f1": 0.0,
+          "fn": 9,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 9,
+          "tp": 0
+        },
+        "office": {
+          "f1": 0.0,
+          "fn": 7,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 7,
+          "tp": 0
+        },
+        "officialSchoolColour": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "operatingOrganisation": {
+          "f1": 0.0,
+          "fn": 6,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 6,
+          "tp": 0
+        },
+        "operator": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "orbitalPeriod": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "order": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "origin": {
+          "f1": 0.0,
+          "fn": 8,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 8,
+          "tp": 0
+        },
+        "outlookRanking": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "parentCompany": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "party": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "periapsis": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "populationDensity": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "predecessor": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "president": {
+          "f1": 0.0,
+          "fn": 6,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 6,
+          "tp": 0
+        },
+        "product": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "profession": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "publisher": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "recordLabel": {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4,
+          "tp": 0
+        },
+        "rector": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "region": {
+          "f1": 0.0,
+          "fn": 8,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 8,
+          "tp": 0
+        },
+        "relatedMeanOfTransportation": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "representative": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "revenue": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "river": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "runwayLength": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "runwayName": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "saint": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "season": {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4,
+          "tp": 0
+        },
+        "selectedByNasa": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "shipBeam": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "spokenIn": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "spouse": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "starring": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "state": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "status": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "stylisticOrigin": {
+          "f1": 0.0,
+          "fn": 8,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 8,
+          "tp": 0
+        },
+        "successor": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "temperature": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "transmission": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "transportAircraft": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "type": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "wasGivenTheTechnicalCampusStatusBy": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "weight": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "yearOfConstruction": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "youthclub": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        }
+      }
+    },
+    "B_seed29": {
+      "eligible_path_queries": 1052,
+      "graph_build_total_seconds": 0.00018660383648239076,
+      "graph_exact_accuracy": 0.060085836909871244,
+      "graph_rows": 233,
+      "graph_triple_precision": 0.0,
+      "graph_triple_recall": 0.0,
+      "marker_execution_total_seconds": 0.000553236051928252,
+      "marker_query_accuracy": 0.0,
+      "mean_marker_execution_us_per_query": 0.5258897832017604,
+      "pair_exact_accuracy": 0.7793487574978577,
+      "pair_positive_macro_f1": 0.0,
+      "pair_positive_macro_precision": 0.0,
+      "pair_positive_macro_recall": 0.0,
+      "pair_positive_micro_f1": 0.0,
+      "pair_positive_micro_precision": 0.0,
+      "pair_positive_micro_recall": 0.0,
+      "path_accuracy_by_length": {
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "per_property": {
+        "2ndRunwaySurfaceType": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "LCCN_number": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "NationalRegisterOfHistoricPlacesReferenceNumber": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "abbreviation": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "academicDiscipline": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "academicStaffSize": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "activeYearsStartYear": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "affiliation": {
+          "f1": 0.0,
+          "fn": 9,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 9,
+          "tp": 0
+        },
+        "almaMater": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "alternativeName": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "apoapsis": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "architect": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "architecturalStyle": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "assembly": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "associatedBand/associatedMusicalArtist": {
+          "f1": 0.0,
+          "fn": 20,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 20,
+          "tp": 0
+        },
+        "attackAircraft": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "author": {
+          "f1": 0.0,
+          "fn": 11,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 11,
+          "tp": 0
+        },
+        "award": {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4,
+          "tp": 0
+        },
+        "background": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "backupPilot": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "battle": {
+          "f1": 0.0,
+          "fn": 11,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 11,
+          "tp": 0
+        },
+        "birthDate": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "birthPlace": {
+          "f1": 0.0,
+          "fn": 34,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 34,
+          "tp": 0
+        },
+        "birthYear": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "bodyStyle": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "broadcastedBy": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "builder": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "campus": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "capital": {
+          "f1": 0.0,
+          "fn": 8,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 8,
+          "tp": 0
+        },
+        "champions": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "city": {
+          "f1": 0.0,
+          "fn": 14,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 14,
+          "tp": 0
+        },
+        "cityServed": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "class": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "club": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "coach": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "codenCode": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "commander": {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4,
+          "tp": 0
+        },
+        "comparable": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "completionDate": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "cost": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "country": {
+          "f1": 0.0,
+          "fn": 40,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 40,
+          "tp": 0
+        },
+        "countryOrigin": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "course": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "crewMembers": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "currency": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "dateOfRetirement": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "dean": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "deathCause": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "deathDate": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "deathPlace": {
+          "f1": 0.0,
+          "fn": 7,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 7,
+          "tp": 0
+        },
+        "deathYear": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "demonym": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "diameter": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "director": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "dishVariation": {
+          "f1": 0.0,
+          "fn": 6,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 6,
+          "tp": 0
+        },
+        "district": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "draftYear": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "editor": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "elevationAboveTheSeaLevel": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "engine": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "epoch": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "established": {
+          "f1": 0.0,
+          "fn": 7,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 7,
+          "tp": 0
+        },
+        "ethnicGroup": {
+          "f1": 0.0,
+          "fn": 12,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 12,
+          "tp": 0
+        },
+        "floorArea": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "floorCount": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "followedBy": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "formerName": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "genre": {
+          "f1": 0.0,
+          "fn": 17,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 17,
+          "tp": 0
+        },
+        "genus": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "ground": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "hasDeputy": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "hasToItsNortheast": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "hasToItsWest": {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4,
+          "tp": 0
+        },
+        "icaoLocationIdentifier": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "inOfficeWhileMonarch": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "influencedBy": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "ingredient": {
+          "f1": 0.0,
+          "fn": 17,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 17,
+          "tp": 0
+        },
+        "instrument": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "isPartOf": {
+          "f1": 0.0,
+          "fn": 9,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 9,
+          "tp": 0
+        },
+        "isbnNumber": {
+          "f1": 0.0,
+          "fn": 12,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 12,
+          "tp": 0
+        },
+        "issnNumber": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "language": {
+          "f1": 0.0,
+          "fn": 6,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 6,
+          "tp": 0
+        },
+        "largestCity": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "latinName": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "launchSite": {
+          "f1": 0.0,
+          "fn": 9,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 9,
+          "tp": 0
+        },
+        "leader": {
+          "f1": 0.0,
+          "fn": 26,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 26,
+          "tp": 0
+        },
+        "league": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "length": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "location": {
+          "f1": 0.0,
+          "fn": 25,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 25,
+          "tp": 0
+        },
+        "mainIngredient": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "manager": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "manufacturer": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "meanTemperature": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "mediaType": {
+          "f1": 0.0,
+          "fn": 9,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 9,
+          "tp": 0
+        },
+        "militaryBranch": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "mission": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "motto": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "musicFusionGenre": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "nationality": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "nativeName": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "netIncome": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "nickname": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "numberOfMembers": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "numberOfPages": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "numberOfPostgraduateStudents": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "numberOfStudents": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "numberOfUndergraduateStudents": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "occupation": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "oclcNumber": {
+          "f1": 0.0,
+          "fn": 9,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 9,
+          "tp": 0
+        },
+        "office": {
+          "f1": 0.0,
+          "fn": 7,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 7,
+          "tp": 0
+        },
+        "officialSchoolColour": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "operatingOrganisation": {
+          "f1": 0.0,
+          "fn": 6,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 6,
+          "tp": 0
+        },
+        "operator": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "orbitalPeriod": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "order": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "origin": {
+          "f1": 0.0,
+          "fn": 8,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 8,
+          "tp": 0
+        },
+        "outlookRanking": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "parentCompany": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "party": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "periapsis": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "populationDensity": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "predecessor": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "president": {
+          "f1": 0.0,
+          "fn": 6,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 6,
+          "tp": 0
+        },
+        "product": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "profession": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "publisher": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "recordLabel": {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4,
+          "tp": 0
+        },
+        "rector": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "region": {
+          "f1": 0.0,
+          "fn": 8,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 8,
+          "tp": 0
+        },
+        "relatedMeanOfTransportation": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "representative": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "revenue": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "river": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "runwayLength": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "runwayName": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "saint": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "season": {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4,
+          "tp": 0
+        },
+        "selectedByNasa": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "shipBeam": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "spokenIn": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "spouse": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1,
+          "tp": 0
+        },
+        "starring": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "state": {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5,
+          "tp": 0
+        },
+        "status": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3,
+          "tp": 0
+        },
+        "stylisticOrigin": {
+          "f1": 0.0,
+          "fn": 8,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 8,
+          "tp": 0
+        },
+        "successor": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "temperature": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "transmission": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "transportAircraft": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "type": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2,
+          "tp": 0
+        },
+        "wasGivenTheTechnicalCampusStatusBy": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "weight": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "yearOfConstruction": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "youthclub": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        }
+      }
+    },
+    "O": {
+      "eligible_path_queries": 1052,
+      "graph_build_total_seconds": 0.0008489709289278835,
+      "graph_exact_accuracy": 1.0,
+      "graph_rows": 233,
+      "graph_triple_precision": 1.0,
+      "graph_triple_recall": 1.0,
+      "marker_execution_total_seconds": 0.0019340924045536667,
+      "marker_query_accuracy": 1.0,
+      "mean_marker_execution_us_per_query": 1.8384908788532954,
+      "pair_exact_accuracy": 1.0,
+      "pair_positive_macro_f1": 0.564935064935065,
+      "pair_positive_macro_precision": 0.564935064935065,
+      "pair_positive_macro_recall": 0.564935064935065,
+      "pair_positive_micro_f1": 1.0,
+      "pair_positive_micro_precision": 1.0,
+      "pair_positive_micro_recall": 1.0,
+      "path_accuracy_by_length": {
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "per_property": {
+        "2ndRunwaySurfaceType": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "LCCN_number": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2,
+          "tp": 2
+        },
+        "NationalRegisterOfHistoricPlacesReferenceNumber": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "abbreviation": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 5,
+          "tp": 5
+        },
+        "academicDiscipline": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "academicStaffSize": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2,
+          "tp": 2
+        },
+        "activeYearsStartYear": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3,
+          "tp": 3
+        },
+        "affiliation": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 9,
+          "tp": 9
+        },
+        "almaMater": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3,
+          "tp": 3
+        },
+        "alternativeName": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3,
+          "tp": 3
+        },
+        "apoapsis": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1,
+          "tp": 1
+        },
+        "architect": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3,
+          "tp": 3
+        },
+        "architecturalStyle": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "assembly": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1,
+          "tp": 1
+        },
+        "associatedBand/associatedMusicalArtist": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 20,
+          "tp": 20
+        },
+        "attackAircraft": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "author": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 11,
+          "tp": 11
+        },
+        "award": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 4,
+          "tp": 4
+        },
+        "background": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 5,
+          "tp": 5
+        },
+        "backupPilot": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "battle": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 11,
+          "tp": 11
+        },
+        "birthDate": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "birthPlace": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 34,
+          "tp": 34
+        },
+        "birthYear": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "bodyStyle": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "broadcastedBy": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3,
+          "tp": 3
+        },
+        "builder": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "campus": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2,
+          "tp": 2
+        },
+        "capital": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 8,
+          "tp": 8
+        },
+        "champions": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "city": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 14,
+          "tp": 14
+        },
+        "cityServed": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "class": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1,
+          "tp": 1
+        },
+        "club": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 5,
+          "tp": 5
+        },
+        "coach": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "codenCode": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "commander": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 4,
+          "tp": 4
+        },
+        "comparable": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 5,
+          "tp": 5
+        },
+        "completionDate": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "cost": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "country": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 40,
+          "tp": 40
+        },
+        "countryOrigin": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3,
+          "tp": 3
+        },
+        "course": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3,
+          "tp": 3
+        },
+        "crewMembers": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "currency": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "dateOfRetirement": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "dean": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "deathCause": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "deathDate": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "deathPlace": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 7,
+          "tp": 7
+        },
+        "deathYear": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "demonym": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "diameter": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "director": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3,
+          "tp": 3
+        },
+        "dishVariation": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 6,
+          "tp": 6
+        },
+        "district": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "draftYear": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "editor": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "elevationAboveTheSeaLevel": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3,
+          "tp": 3
+        },
+        "engine": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1,
+          "tp": 1
+        },
+        "epoch": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2,
+          "tp": 2
+        },
+        "established": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 7,
+          "tp": 7
+        },
+        "ethnicGroup": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 12,
+          "tp": 12
+        },
+        "floorArea": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "floorCount": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2,
+          "tp": 2
+        },
+        "followedBy": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "formerName": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "genre": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 17,
+          "tp": 17
+        },
+        "genus": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "ground": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1,
+          "tp": 1
+        },
+        "hasDeputy": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "hasToItsNortheast": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3,
+          "tp": 3
+        },
+        "hasToItsWest": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 4,
+          "tp": 4
+        },
+        "icaoLocationIdentifier": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2,
+          "tp": 2
+        },
+        "inOfficeWhileMonarch": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "influencedBy": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "ingredient": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 17,
+          "tp": 17
+        },
+        "instrument": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "isPartOf": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 9,
+          "tp": 9
+        },
+        "isbnNumber": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 12,
+          "tp": 12
+        },
+        "issnNumber": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 5,
+          "tp": 5
+        },
+        "language": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 6,
+          "tp": 6
+        },
+        "largestCity": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "latinName": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "launchSite": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 9,
+          "tp": 9
+        },
+        "leader": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 26,
+          "tp": 26
+        },
+        "league": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2,
+          "tp": 2
+        },
+        "length": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1,
+          "tp": 1
+        },
+        "location": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 25,
+          "tp": 25
+        },
+        "mainIngredient": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1,
+          "tp": 1
+        },
+        "manager": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3,
+          "tp": 3
+        },
+        "manufacturer": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "meanTemperature": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "mediaType": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 9,
+          "tp": 9
+        },
+        "militaryBranch": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "mission": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "motto": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3,
+          "tp": 3
+        },
+        "musicFusionGenre": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1,
+          "tp": 1
+        },
+        "nationality": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2,
+          "tp": 2
+        },
+        "nativeName": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "netIncome": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "nickname": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2,
+          "tp": 2
+        },
+        "numberOfMembers": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1,
+          "tp": 1
+        },
+        "numberOfPages": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "numberOfPostgraduateStudents": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1,
+          "tp": 1
+        },
+        "numberOfStudents": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3,
+          "tp": 3
+        },
+        "numberOfUndergraduateStudents": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "occupation": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 5,
+          "tp": 5
+        },
+        "oclcNumber": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 9,
+          "tp": 9
+        },
+        "office": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 7,
+          "tp": 7
+        },
+        "officialSchoolColour": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "operatingOrganisation": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 6,
+          "tp": 6
+        },
+        "operator": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1,
+          "tp": 1
+        },
+        "orbitalPeriod": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1,
+          "tp": 1
+        },
+        "order": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2,
+          "tp": 2
+        },
+        "origin": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 8,
+          "tp": 8
+        },
+        "outlookRanking": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "parentCompany": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "party": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 5,
+          "tp": 5
+        },
+        "periapsis": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1,
+          "tp": 1
+        },
+        "populationDensity": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1,
+          "tp": 1
+        },
+        "predecessor": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2,
+          "tp": 2
+        },
+        "president": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 6,
+          "tp": 6
+        },
+        "product": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "profession": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "publisher": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2,
+          "tp": 2
+        },
+        "recordLabel": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 4,
+          "tp": 4
+        },
+        "rector": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "region": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 8,
+          "tp": 8
+        },
+        "relatedMeanOfTransportation": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "representative": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "revenue": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "river": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "runwayLength": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1,
+          "tp": 1
+        },
+        "runwayName": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 5,
+          "tp": 5
+        },
+        "saint": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "season": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 4,
+          "tp": 4
+        },
+        "selectedByNasa": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "shipBeam": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "spokenIn": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "spouse": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1,
+          "tp": 1
+        },
+        "starring": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3,
+          "tp": 3
+        },
+        "state": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 5,
+          "tp": 5
+        },
+        "status": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3,
+          "tp": 3
+        },
+        "stylisticOrigin": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 8,
+          "tp": 8
+        },
+        "successor": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2,
+          "tp": 2
+        },
+        "temperature": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "transmission": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "transportAircraft": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "type": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2,
+          "tp": 2
+        },
+        "wasGivenTheTechnicalCampusStatusBy": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "weight": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "yearOfConstruction": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        },
+        "youthclub": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0,
+          "tp": 0
+        }
+      }
+    }
+  },
+  "paired_marker_query_accuracy_B_minus_A_entry_cluster_95ci": {
+    "B_seed17": [
+      -0.15551537070524413,
+      -0.028409090909090908
+    ],
+    "B_seed23": [
+      -0.15551537070524413,
+      -0.028409090909090908
+    ],
+    "B_seed29": [
+      -0.15551537070524413,
+      -0.028409090909090908
+    ],
+    "O": [
+      0.8444846292947559,
+      0.9715909090909091
+    ]
+  },
+  "source_acquisition": "git protocol v2; depth 1; blob:none filter; sparse checkout restricted to release_v3.0/en/train and release_v3.0/en/dev",
+  "source_download_seconds": 0.0703290890014614,
+  "sparse_fit_wall_seconds": 193.51567012799933,
+  "sparse_model": {
+    "all_candidate_fit_seconds": 188.67397485099355,
+    "checkpoint_bytes": 27466211,
+    "dev_macro_f1_for_C_selection": 0.07182970369519698,
+    "dev_transform_seconds": 0.415824668998539,
+    "feature_count": 38428,
+    "selected_C": 10.0,
+    "three_candidate_dev_prediction_seconds": 0.7853345579933375,
+    "train_pair_count": 5552,
+    "vectorizer_fit_seconds": 1.4164191860036226
+  },
+  "status": "FEASIBILITY_FAIL_CANDIDATE_ONLY",
+  "test_split": "NOT_ACCESSED",
+  "train_entry_inventory": {
+    "entries_before_sampling": 13211,
+    "entries_selected": 700,
+    "files": 88
+  },
+  "train_excluded_lexicalizations": 1409,
+  "train_pair_count": 5552,
+  "train_properties": 154,
+  "train_retained_lexicalizations": 498,
+  "train_selected_entries": 700,
+  "transformer_seeds": [
+    {
+      "checkpoint_bytes": 133005686,
+      "checkpoint_replay_seconds": 94.90359932900174,
+      "checkpoint_serialization": "fp16 sharded (fp32 evaluation; exact label replay)",
+      "checkpoint_shards": [
+        "distilbert_seed17_shard00.pt",
+        "distilbert_seed17_shard01.pt"
+      ],
+      "dev_inference_seconds": 93.42721536700265,
+      "dev_mean_inference_us_per_pair": 40028.798357756066,
+      "dev_pair_count": 2334,
+      "float32_parameter_bytes": 265940588,
+      "padding": "dynamic batch padding; truncate at 192",
+      "parameter_count": 66485147,
+      "peak_rss_kib": 2608248,
+      "seed": 17,
+      "tokenization_seconds": 0.2360681209975155,
+      "total_model_wall_seconds": 4356.389983857996,
+      "train_seconds": 4164.090189342001
+    },
+    {
+      "checkpoint_bytes": 133005686,
+      "checkpoint_replay_seconds": 94.84621822899499,
+      "checkpoint_serialization": "fp16 sharded (fp32 evaluation; exact label replay)",
+      "checkpoint_shards": [
+        "distilbert_seed23_shard00.pt",
+        "distilbert_seed23_shard01.pt"
+      ],
+      "dev_inference_seconds": 94.4299998380011,
+      "dev_mean_inference_us_per_pair": 40458.4403761787,
+      "dev_pair_count": 2334,
+      "float32_parameter_bytes": 265940588,
+      "padding": "dynamic batch padding; truncate at 192",
+      "parameter_count": 66485147,
+      "peak_rss_kib": 2608248,
+      "seed": 23,
+      "tokenization_seconds": 0.20637227899715072,
+      "total_model_wall_seconds": 4619.118387118993,
+      "train_seconds": 4428.189500045999
+    },
+    {
+      "checkpoint_bytes": 133005686,
+      "checkpoint_replay_seconds": 92.84692097899097,
+      "checkpoint_serialization": "fp16 sharded (fp32 evaluation; exact label replay)",
+      "checkpoint_shards": [
+        "distilbert_seed29_shard00.pt",
+        "distilbert_seed29_shard01.pt"
+      ],
+      "dev_inference_seconds": 93.47910567300278,
+      "dev_mean_inference_us_per_pair": 40051.03070822741,
+      "dev_pair_count": 2334,
+      "float32_parameter_bytes": 265940588,
+      "padding": "dynamic batch padding; truncate at 192",
+      "parameter_count": 66485147,
+      "peak_rss_kib": 2712816,
+      "seed": 29,
+      "tokenization_seconds": 0.7067319010093343,
+      "total_model_wall_seconds": 4645.8724451870075,
+      "train_seconds": 4457.40343269
+    }
+  ]
+}

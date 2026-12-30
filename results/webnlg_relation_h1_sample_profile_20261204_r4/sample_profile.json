@@ -1,0 +1,100 @@
+{
+  "candidate_pairs_by_size": {
+    "dev": {
+      "1": 132,
+      "2": 420,
+      "3": 576,
+      "4": 680,
+      "5": 330,
+      "6": 84,
+      "7": 112
+    },
+    "train": {
+      "1": 300,
+      "2": 978,
+      "3": 984,
+      "4": 840,
+      "5": 630,
+      "6": 1260,
+      "7": 560
+    }
+  },
+  "dev_eligible_oracle_path_queries": 1052,
+  "dev_entries": 297,
+  "dev_excluded_lexicalizations": 573,
+  "dev_inventory": {
+    "entries_before_sampling": 1667,
+    "entries_selected": 297,
+    "files": 88
+  },
+  "dev_oracle_path_accuracy": 1.0,
+  "dev_pairs": 2334,
+  "dev_retained_lexicalizations": 233,
+  "epochs": 3,
+  "license": "CC BY-NC-SA 4.0",
+  "model_training": "NOT_RUN",
+  "predictions": "NOT_RUN",
+  "registered_protocol": "R8 WebNLG+ semantic parsing feasibility screen",
+  "retained_lexicalizations_by_size": {
+    "dev": {
+      "1": 66,
+      "2": 70,
+      "3": 48,
+      "4": 34,
+      "5": 11,
+      "6": 2,
+      "7": 2
+    },
+    "train": {
+      "1": 150,
+      "2": 163,
+      "3": 82,
+      "4": 42,
+      "5": 21,
+      "6": 30,
+      "7": 10
+    }
+  },
+  "seeds": [
+    17,
+    23,
+    29
+  ],
+  "selected_entries_by_size": {
+    "dev": {
+      "1": 50,
+      "2": 50,
+      "3": 50,
+      "4": 50,
+      "5": 50,
+      "6": 25,
+      "7": 22
+    },
+    "train": {
+      "1": 100,
+      "2": 100,
+      "3": 100,
+      "4": 100,
+      "5": 100,
+      "6": 100,
+      "7": 100
+    }
+  },
+  "selection_rule": "unchanged registered SHA256 entry selector; whole entries and all lexicalizations retained together",
+  "source_bytes": 17883537,
+  "source_files": 176,
+  "source_revision": "587fa698bec705efbefe72a235a6019c2b9b8b6c",
+  "status": "PREFLIGHT_ONLY_MODEL_NOT_RUN",
+  "test_access": "NOT_ACCESSED",
+  "train_entries": 700,
+  "train_excluded_lexicalizations": 1409,
+  "train_inventory": {
+    "entries_before_sampling": 13211,
+    "entries_selected": 700,
+    "files": 88
+  },
+  "train_pairs": 5552,
+  "train_retained_lexicalizations": 498,
+  "train_unique_properties": 154,
+  "training_batches_per_seed_per_epoch": 347
+}

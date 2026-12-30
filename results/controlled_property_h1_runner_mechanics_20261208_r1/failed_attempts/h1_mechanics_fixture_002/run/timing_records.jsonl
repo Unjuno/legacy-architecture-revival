@@ -1,0 +1,2 @@
+{"answer_count":16,"cell":"all","components_ns":{"answer_decode_ns":26660,"lexical_graph_ns":9014,"query_ns":1593,"raw_parse_ns":55483},"elapsed_cpu_ns":95122,"elapsed_wall_ns":92750,"route":"A","world_id":"s11_development_n16_w000000"}
+{"answer_count":16,"cell":"all","components_ns":{"answer_decode_ns":673248,"encoder_ns":171813619,"graph_compile_ns":6960,"head_decode_ns":1092810,"query_ns":1532,"tokenization_ns":2365612},"elapsed_cpu_ns":176898022,"elapsed_wall_ns":175953781,"route":"B","world_id":"s11_development_n16_w000000"}

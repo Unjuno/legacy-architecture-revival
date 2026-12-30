@@ -1,0 +1,368 @@
+{
+  "status": "R116_DEV_SCREEN_COMPLETE",
+  "registered_commit": "4224820",
+  "data_sha256": "c8c13afa4c32f5ad3fc40262f5f60fa93f2b02d8f97b31967608982b21525c1e",
+  "runner_sha256": "c6d1f07957f76c32c731457a3d3b6c2fda5a3081b1e800843f26f0a34fd30681",
+  "protocol_sha256": "19190a05fd687fedc5e8dd232d33903b5d8a47601c11d0f30b6ac4a433bc18e5",
+  "r110_sha256": "418299c52883db0b05bace3dd3dc71e74ff0fa50ad0c9f78881f61932b60df3c",
+  "r114_helper_sha256": "97c19dbf6900709d393df7ad1a3861660e06ef3bab27e2052701411bea1e57c3",
+  "train_max": 8192,
+  "dev_n": 512,
+  "sizes": [
+    2048,
+    4096,
+    8192
+  ],
+  "caps": {
+    "2048": 320,
+    "4096": 160,
+    "8192": 80
+  },
+  "target_presentations_per_fit": 655360,
+  "minibatch_updates_per_fit": 5120,
+  "per_seed": {
+    "17": {
+      "2048": {
+        "train": {
+          "mean_bit_accuracy": 0.9358211151541096,
+          "exact_table_n": 25,
+          "exact_table_rate": 0.01220703125
+        },
+        "dev": {
+          "mean_bit_accuracy": 0.6576603779354206,
+          "exact_table_n": 0,
+          "exact_table_rate": 0.0
+        },
+        "n_iter": 320,
+        "loss": 0.03186070907395333,
+        "fit_seconds": 16.287397114996566,
+        "warnings": [
+          "Stochastic Optimizer: Maximum iterations (320) reached and the optimization hasn't converged yet."
+        ],
+        "model": {
+          "path": "results/r116_table_data_diversity_20261226_attempt001/run001/models/n2048_17.joblib",
+          "sha256": "151127d89d8c6e301ace47aa6ca32dd41e11c7a570e988d8de590aa83f6d67c6",
+          "bytes": 2772643
+        }
+      },
+      "4096": {
+        "train": {
+          "mean_bit_accuracy": 0.9017943141511742,
+          "exact_table_n": 10,
+          "exact_table_rate": 0.00244140625
+        },
+        "dev": {
+          "mean_bit_accuracy": 0.6906494618395304,
+          "exact_table_n": 0,
+          "exact_table_rate": 0.0
+        },
+        "n_iter": 160,
+        "loss": 0.040936732548289,
+        "fit_seconds": 16.230779514997266,
+        "warnings": [
+          "Stochastic Optimizer: Maximum iterations (160) reached and the optimization hasn't converged yet."
+        ],
+        "model": {
+          "path": "results/r116_table_data_diversity_20261226_attempt001/run001/models/n4096_17.joblib",
+          "sha256": "3490e0e721f969ef3c89e7f2542da8d2a34e2c54844356673c123e18e811e6da",
+          "bytes": 2769603
+        }
+      },
+      "8192": {
+        "train": {
+          "mean_bit_accuracy": 0.8662644477739726,
+          "exact_table_n": 5,
+          "exact_table_rate": 0.0006103515625
+        },
+        "dev": {
+          "mean_bit_accuracy": 0.7270058708414873,
+          "exact_table_n": 0,
+          "exact_table_rate": 0.0
+        },
+        "n_iter": 80,
+        "loss": 0.050576692156028,
+        "fit_seconds": 16.473901035999006,
+        "warnings": [
+          "Stochastic Optimizer: Maximum iterations (80) reached and the optimization hasn't converged yet."
+        ],
+        "model": {
+          "path": "results/r116_table_data_diversity_20261226_attempt001/run001/models/n8192_17.joblib",
+          "sha256": "e2698325ac2ecce649a2b790abf7dfd2a8fdeeb8069fd5ad408c3052ddcb13ad",
+          "bytes": 2768083
+        }
+      },
+      "contrasts": {
+        "8192_minus_2048": {
+          "mean": 0.06934549290606654,
+          "ci95": [
+            0.061513690985812136,
+            0.07710457818615458
+          ]
+        },
+        "8192_minus_4096": {
+          "mean": 0.03635640900195694,
+          "ci95": [
+            0.02849766083659491,
+            0.044054339683219174
+          ]
+        },
+        "4096_minus_2048": {
+          "mean": 0.03298908390410959,
+          "ci95": [
+            0.02574990826810176,
+            0.040396530240949115
+          ]
+        }
+      }
+    },
+    "23": {
+      "2048": {
+        "train": {
+          "mean_bit_accuracy": 0.9351455479452055,
+          "exact_table_n": 29,
+          "exact_table_rate": 0.01416015625
+        },
+        "dev": {
+          "mean_bit_accuracy": 0.6576527336105675,
+          "exact_table_n": 0,
+          "exact_table_rate": 0.0
+        },
+        "n_iter": 320,
+        "loss": 0.03208095079753548,
+        "fit_seconds": 16.510793875000672,
+        "warnings": [
+          "Stochastic Optimizer: Maximum iterations (320) reached and the optimization hasn't converged yet."
+        ],
+        "model": {
+          "path": "results/r116_table_data_diversity_20261226_attempt001/run001/models/n2048_23.joblib",
+          "sha256": "f2788ee57213bb740c492edd10059f7454dd291d91476252f2a1e953362631c8",
+          "bytes": 2772643
+        }
+      },
+      "4096": {
+        "train": {
+          "mean_bit_accuracy": 0.9011569685665362,
+          "exact_table_n": 15,
+          "exact_table_rate": 0.003662109375
+        },
+        "dev": {
+          "mean_bit_accuracy": 0.6898544520547945,
+          "exact_table_n": 0,
+          "exact_table_rate": 0.0
+        },
+        "n_iter": 160,
+        "loss": 0.04122432926669717,
+        "fit_seconds": 17.589783141000225,
+        "warnings": [
+          "Stochastic Optimizer: Maximum iterations (160) reached and the optimization hasn't converged yet."
+        ],
+        "model": {
+          "path": "results/r116_table_data_diversity_20261226_attempt001/run001/models/n4096_23.joblib",
+          "sha256": "b0f45ba2e06586ae53f4ed4c66234b5caed674aca3d5c4bc9c00a18adc67ed76",
+          "bytes": 2769603
+        }
+      },
+      "8192": {
+        "train": {
+          "mean_bit_accuracy": 0.8662787808830723,
+          "exact_table_n": 5,
+          "exact_table_rate": 0.0006103515625
+        },
+        "dev": {
+          "mean_bit_accuracy": 0.7237723214285714,
+          "exact_table_n": 0,
+          "exact_table_rate": 0.0
+        },
+        "n_iter": 80,
+        "loss": 0.05052917712600902,
+        "fit_seconds": 16.842832500999066,
+        "warnings": [
+          "Stochastic Optimizer: Maximum iterations (80) reached and the optimization hasn't converged yet."
+        ],
+        "model": {
+          "path": "results/r116_table_data_diversity_20261226_attempt001/run001/models/n8192_23.joblib",
+          "sha256": "8fb8b4bbcfe90d6731c3c8c384c78ba2bedff8b5c91d2772a4cae2ee3c6ec885",
+          "bytes": 2768083
+        }
+      },
+      "contrasts": {
+        "8192_minus_2048": {
+          "mean": 0.06611958781800391,
+          "ci95": [
+            0.05819223183708415,
+            0.07381379189090019
+          ]
+        },
+        "8192_minus_4096": {
+          "mean": 0.0339178693737769,
+          "ci95": [
+            0.026193183555528375,
+            0.0416158956090998
+          ]
+        },
+        "4096_minus_2048": {
+          "mean": 0.03220171844422701,
+          "ci95": [
+            0.024943431996086105,
+            0.03918108258928571
+          ]
+        }
+      }
+    },
+    "41": {
+      "2048": {
+        "train": {
+          "mean_bit_accuracy": 0.9356902060909981,
+          "exact_table_n": 29,
+          "exact_table_rate": 0.01416015625
+        },
+        "dev": {
+          "mean_bit_accuracy": 0.6640395670254403,
+          "exact_table_n": 0,
+          "exact_table_rate": 0.0
+        },
+        "n_iter": 320,
+        "loss": 0.03194487630389631,
+        "fit_seconds": 16.767653337999946,
+        "warnings": [
+          "Stochastic Optimizer: Maximum iterations (320) reached and the optimization hasn't converged yet."
+        ],
+        "model": {
+          "path": "results/r116_table_data_diversity_20261226_attempt001/run001/models/n2048_41.joblib",
+          "sha256": "f3a49c8b28e6a97d2fceff9b9d7ba5ee90c33fedb6194337c19783a7a5a65695",
+          "bytes": 2772643
+        }
+      },
+      "4096": {
+        "train": {
+          "mean_bit_accuracy": 0.902660989481409,
+          "exact_table_n": 12,
+          "exact_table_rate": 0.0029296875
+        },
+        "dev": {
+          "mean_bit_accuracy": 0.6848779965753424,
+          "exact_table_n": 0,
+          "exact_table_rate": 0.0
+        },
+        "n_iter": 160,
+        "loss": 0.04083262721542269,
+        "fit_seconds": 16.61081954999827,
+        "warnings": [
+          "Stochastic Optimizer: Maximum iterations (160) reached and the optimization hasn't converged yet."
+        ],
+        "model": {
+          "path": "results/r116_table_data_diversity_20261226_attempt001/run001/models/n4096_41.joblib",
+          "sha256": "d071a60bef83cf463d4ec74bebda7c5db9c6fcb2673a1b077575b7a739993138",
+          "bytes": 2769603
+        }
+      },
+      "8192": {
+        "train": {
+          "mean_bit_accuracy": 0.867207327467588,
+          "exact_table_n": 6,
+          "exact_table_rate": 0.000732421875
+        },
+        "dev": {
+          "mean_bit_accuracy": 0.7213414261252447,
+          "exact_table_n": 0,
+          "exact_table_rate": 0.0
+        },
+        "n_iter": 80,
+        "loss": 0.05037409526994452,
+        "fit_seconds": 16.638962919001642,
+        "warnings": [
+          "Stochastic Optimizer: Maximum iterations (80) reached and the optimization hasn't converged yet."
+        ],
+        "model": {
+          "path": "results/r116_table_data_diversity_20261226_attempt001/run001/models/n8192_41.joblib",
+          "sha256": "709f706165c1e95d3cbdd061121b4b72f9b473dacce9e43293c02cbf1053880c",
+          "bytes": 2768083
+        }
+      },
+      "contrasts": {
+        "8192_minus_2048": {
+          "mean": 0.05730185909980431,
+          "ci95": [
+            0.049568955632338554,
+            0.0651681560359589
+          ]
+        },
+        "8192_minus_4096": {
+          "mean": 0.03646342954990216,
+          "ci95": [
+            0.02870787977005871,
+            0.044306506849315065
+          ]
+        },
+        "4096_minus_2048": {
+          "mean": 0.020838429549902157,
+          "ci95": [
+            0.01363317560543053,
+            0.028089262781311155
+          ]
+        }
+      }
+    }
+  },
+  "fit_seconds": {
+    "17": {
+      "2048": 16.287397114996566,
+      "4096": 16.230779514997266,
+      "8192": 16.473901035999006
+    },
+    "23": {
+      "2048": 16.510793875000672,
+      "4096": 17.589783141000225,
+      "8192": 16.842832500999066
+    },
+    "41": {
+      "2048": 16.767653337999946,
+      "4096": 16.61081954999827,
+      "8192": 16.638962919001642
+    }
+  },
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "numpy": "2.3.5",
+    "scikit_learn": "1.8.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "visible_cpu_count": 5,
+    "threadpool_info": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libgomp",
+        "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+        "version": null
+      }
+    ]
+  },
+  "outcome_table_bytes": 28623154,
+  "cpu_seconds": 158.432131,
+  "peak_rss_kib": 389580,
+  "wall_seconds": 158.51324431100147,
+  "disposition": "SUPPORTS_DATA_DIVERSITY",
+  "cost_ratio_8192_vs_2048_within_20pct": true
+}

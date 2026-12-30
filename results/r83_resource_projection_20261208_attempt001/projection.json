@@ -1,0 +1,37 @@
+{
+  "status": "UNCERTAIN_NOT_AUTHORIZED",
+  "hard_cap_cpu_seconds": 21600,
+  "projection_pass_cpu_seconds": 17280,
+  "hard_cap_peak_rss_gib": 12,
+  "projection_pass_peak_rss_gib": 9.6,
+  "measured_shape": {
+    "premises_per_theory": 18,
+    "fit_theories": 800,
+    "development_theories": 200,
+    "confirmation_theories": 400,
+    "fit_rows": 14400,
+    "evaluation_theories": 600,
+    "heads": 5
+  },
+  "terms_cpu_seconds": {
+    "generator_1400_theories_cpu_s": 4.661113800000116,
+    "one_record_oracle_core_1400_theories_cpu_s": 1.007680800000088,
+    "fit_B_feature_extraction_14400_rows_cpu_s": 301.28255919999987,
+    "dev_confirm_A_600_theories_cpu_s": 0.0870815999999941,
+    "dev_confirm_B_feature_route_600_theories_5_heads_cpu_s": 1129.8095969999995,
+    "one_model_load_cpu_s": 0.6812334120000001
+  },
+  "known_stage_subtotal_cpu_seconds": 1437.5292658119995,
+  "unmeasured_required_stages": [
+    "Five SAGA fits on 14,400 x 1,152 float32 features at frozen max_iter=3000",
+    "Complete independent verifier over each registered split including parsing, all structural/semantic strata and cross-split duplicate checks",
+    "10,000-replicate development and confirmation bootstrap/reporting paths",
+    "Full JSONL serialization, hashing, stage startup, output verification and packaging",
+    "Measured peak RSS for full fit matrix plus SAGA optimization, five loaded heads, and complete evaluator"
+  ],
+  "rss_observed_peak_kib": 486904,
+  "rss_observed_gib": 0.46434783935546875,
+  "fit_feature_matrix_bytes": 66355200,
+  "fit_feature_matrix_mib": 63.28125,
+  "interpretation": "The subtotal is an illustrative linear scaling of single-theory exploratory timings and is not an uncertainty-margined full-cycle projection. Unmeasured work prevents PASS; no data generation or fitting is authorized."
+}

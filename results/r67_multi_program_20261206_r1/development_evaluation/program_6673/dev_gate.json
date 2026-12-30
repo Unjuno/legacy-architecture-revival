@@ -1,0 +1,31 @@
+{
+  "confirmation_authorized": true,
+  "errors": [],
+  "per_seed": {
+    "41": {
+      "program_seed": 6673,
+      "student_accuracy": 1.0,
+      "student_development_floor_pass": true,
+      "teacher_accuracy": 0.9997916666666666,
+      "teacher_adequacy_pass": true
+    },
+    "53": {
+      "program_seed": 6673,
+      "student_accuracy": 1.0,
+      "student_development_floor_pass": true,
+      "teacher_accuracy": 0.9991666666666666,
+      "teacher_adequacy_pass": true
+    },
+    "67": {
+      "program_seed": 6673,
+      "student_accuracy": 1.0,
+      "student_development_floor_pass": true,
+      "teacher_accuracy": 0.9991666666666666,
+      "teacher_adequacy_pass": true
+    }
+  },
+  "program_seed": 6673,
+  "scope": "program-specific development gate; no confirmation result",
+  "status": "PASS_DEV_GATE",
+  "study_id": "R67"
+}

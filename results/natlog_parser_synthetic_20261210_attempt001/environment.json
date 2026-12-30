@@ -1,0 +1,21 @@
+{
+  "access_boundary": "No corpus, FraCaS/WHiC rows, WordNet database, API, or paid resource accessed; only the MIT spaCy model wheel was downloaded",
+  "cpu_affinity_count": 5,
+  "cpu_count": 5,
+  "measurement_scope": "one child process loaded en_core_web_sm, tokenized/parsed 8 synthetic sentences, ran polarity adapter, and serialized JSON; not a full NatLog route benchmark",
+  "model": {
+    "name": "en_core_web_sm",
+    "version": "3.8.0",
+    "license": "MIT",
+    "wheel_bytes": 12806118,
+    "wheel_url": "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
+    "sha256": "1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85"
+  },
+  "platform_file": "platform.txt",
+  "python": "3.12.14",
+  "requirements_lock": "requirements.lock",
+  "spacy_version": "3.8.0",
+  "status": "EXPLORATORY_SYNTHETIC_ADAPTER_PROBE",
+  "timing_file": "time.json",
+  "virtual_environment": "/tmp/legacy-natlog-spacy38"
+}

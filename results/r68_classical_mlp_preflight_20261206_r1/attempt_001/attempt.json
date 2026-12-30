@@ -1,0 +1,9 @@
+{
+  "study_id": "R68",
+  "attempt": 1,
+  "status": "FIXTURE_SETUP_ABORTED",
+  "registered_data_generated": false,
+  "failure": "The hand-built runtime fixture supplied one rule while the fixed closure executor requires all 16 ordered relation-pair rules; it raised KeyError for an absent (0,0) pair.",
+  "impact": "No R68 or R67 data, model, metric, or confirmation outcome was read or changed.",
+  "action": "Retry the mechanics fixture with a complete 16-rule table and preserve both attempts."
+}

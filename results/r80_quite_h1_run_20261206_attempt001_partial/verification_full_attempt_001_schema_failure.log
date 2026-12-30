@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/legacy-architecture-revival/experiments/r80_quite_h1/verify_h1.py", line 101, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/legacy-architecture-revival/experiments/r80_quite_h1/verify_h1.py", line 98, in main
+    assert all(gate[k]==sm['development_gate'][k] for k in gate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/legacy-architecture-revival/experiments/r80_quite_h1/verify_h1.py", line 98, in <genexpr>
+    assert all(gate[k]==sm['development_gate'][k] for k in gate)
+                        ~~~~~~~~~~~~~~~~~~~~~~^^^
+KeyError: 'A_mean_numeric_accuracy'

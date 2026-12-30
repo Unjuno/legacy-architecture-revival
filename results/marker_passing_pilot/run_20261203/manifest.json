@@ -1,0 +1,22 @@
+{
+  "status": "PILOT_NOT_CONFIRMATORY",
+  "label": "synthetic",
+  "python": "3.12.14",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "graph_nodes": 500,
+  "queries_per_seed": 100,
+  "path_length": 3,
+  "base_out_degree": 4,
+  "task": "exact relation-label path existence",
+  "limitations": [
+    "Not a FAUSTUS/Marker Passing reproduction",
+    "Only positive queries; no negative or ambiguous cases",
+    "Synthetic relation labels are query-specific",
+    "Same graph traversal work expressed as two formulations; no expected architecture advantage",
+    "Python wall-clock timing is not controlled benchmarking"
+  ]
+}

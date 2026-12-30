@@ -1,0 +1,1336 @@
+{
+  "fit": {
+    "fit_seconds": 1550.3303937230012,
+    "inference_generation_seconds": 436.91880884698185,
+    "inference_pairs": 187,
+    "inference_tokenization_seconds": 0.0905463349990896,
+    "mean_train_loss": 1.0664512486082234,
+    "method": "B_pretrained_flan_t5",
+    "model_artifact_bytes": 439440896,
+    "model_directory_sha256": "716a71560cfd05058ff37826af2f3f71df5fd55c8fd6d25514db0015c9b23276",
+    "model_parameter_bytes": 439440896,
+    "model_state_sha256": "2c7a115856f1b499f77a6dae0935bff86ca5c1ec8c89a762ad5118be34b14197",
+    "optimizer_steps": 730,
+    "seed": 23
+  },
+  "prediction_file": "predictions_B_pretrained_flan_t5_23.jsonl",
+  "prediction_sha256": "ac35be8ab7ce70d17838aad8df2c25b32722124d631bdab78db2d3e722bf843c",
+  "summary": {
+    "answerable_qe": 60,
+    "end_to_end_query_seconds": 437.0957606929369,
+    "gold_undefined_exact": true,
+    "method": "B_pretrained_flan_t5",
+    "numeric_accuracy": 0.0,
+    "oracle_numeric_accuracy": 1.0,
+    "premise_compile_seconds": 362.9834270369902,
+    "prob_log_inference_seconds": 0.08640551095595583,
+    "query_results": [
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.02,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.020000000000000046,
+          "solver_seconds": 0.3053846250040806,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0030263890002970584,
+          "status": "solver_error:UnmatchedCharacter"
+        },
+        "record_index": 0,
+        "seed": 23,
+        "subnetwork": "hailfinder0"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.21,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.21,
+          "solver_seconds": 0.11248930299916537,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.002290468997671269,
+          "status": "solver_error:UnmatchedCharacter"
+        },
+        "record_index": 1,
+        "seed": 23,
+        "subnetwork": "hailfinder0"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.60606061,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.6060606060606063,
+          "solver_seconds": 0.1322952959963004,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0024253020019386895,
+          "status": "solver_error:UnmatchedCharacter"
+        },
+        "record_index": 2,
+        "seed": 23,
+        "subnetwork": "hailfinder0"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.15652174,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.15652173913043477,
+          "solver_seconds": 0.4567375160040683,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.002695068993489258,
+          "status": "solver_error:UnmatchedCharacter"
+        },
+        "record_index": 3,
+        "seed": 23,
+        "subnetwork": "hailfinder0"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.27027027,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.2702702702702703,
+          "solver_seconds": 0.12675929800025187,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.002461816999129951,
+          "status": "solver_error:UnmatchedCharacter"
+        },
+        "record_index": 4,
+        "seed": 23,
+        "subnetwork": "hailfinder0"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.35967399,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.35967399007795875,
+          "solver_seconds": 0.30405831399548333,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.002238720000605099,
+          "status": "solver_error:UnmatchedCharacter"
+        },
+        "record_index": 5,
+        "seed": 23,
+        "subnetwork": "hailfinder0"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.0,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.0,
+          "solver_seconds": 0.29331473099591676,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.00244583300082013,
+          "status": "solver_error:UnmatchedCharacter"
+        },
+        "record_index": 6,
+        "seed": 23,
+        "subnetwork": "hailfinder0"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.15,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.15,
+          "solver_seconds": 0.02029183800186729,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0026249040020047687,
+          "status": "solver_error:UnmatchedCharacter"
+        },
+        "record_index": 7,
+        "seed": 23,
+        "subnetwork": "hailfinder0"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.10872894,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.10872894333843798,
+          "solver_seconds": 0.31782862900581677,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0021301059969118796,
+          "status": "solver_error:UnmatchedCharacter"
+        },
+        "record_index": 8,
+        "seed": 23,
+        "subnetwork": "hailfinder0"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.17717931,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.17717930545712282,
+          "solver_seconds": 0.27245017800305504,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0023471139938919805,
+          "status": "solver_error:UnmatchedCharacter"
+        },
+        "record_index": 9,
+        "seed": 23,
+        "subnetwork": "hailfinder0"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 1.0,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 1.0,
+          "solver_seconds": 0.2966202000025078,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0024099079964798875,
+          "status": "solver_error:UnmatchedCharacter"
+        },
+        "record_index": 10,
+        "seed": 23,
+        "subnetwork": "hailfinder0"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.043478261,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.043478260869565216,
+          "solver_seconds": 0.12197029800154269,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0020901559983030893,
+          "status": "solver_error:UnmatchedCharacter"
+        },
+        "record_index": 11,
+        "seed": 23,
+        "subnetwork": "hailfinder0"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.215,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.21499999999999997,
+          "solver_seconds": 0.13195579299645033,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.002070255002763588,
+          "status": "solver_error:UnmatchedCharacter"
+        },
+        "record_index": 12,
+        "seed": 23,
+        "subnetwork": "hailfinder0"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.55555556,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.5555555555555558,
+          "solver_seconds": 0.3136046420040657,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0021780579991173,
+          "status": "solver_error:UnmatchedCharacter"
+        },
+        "record_index": 13,
+        "seed": 23,
+        "subnetwork": "hailfinder0"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.055279943,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.05527994330262223,
+          "solver_seconds": 0.0732047670026077,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0018044440002995543,
+          "status": "solver_error:UnmatchedCharacter"
+        },
+        "record_index": 14,
+        "seed": 23,
+        "subnetwork": "hailfinder0"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.15,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.15,
+          "solver_seconds": 0.019814796003629453,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0020819529963773675,
+          "status": "solver_error:UnmatchedCharacter"
+        },
+        "record_index": 15,
+        "seed": 23,
+        "subnetwork": "hailfinder0"
+      },
+      {
+        "answer_status": "undefined_posterior",
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": null,
+          "solver_seconds": 0.12136156400083564,
+          "status": "inconsistent_evidence"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0024205149966292083,
+          "status": "solver_error:UnmatchedCharacter"
+        },
+        "record_index": 16,
+        "seed": 23,
+        "subnetwork": "hailfinder0"
+      },
+      {
+        "answer_status": "undefined_posterior",
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": null,
+          "solver_seconds": 0.13429762900341302,
+          "status": "inconsistent_evidence"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.003591111999412533,
+          "status": "solver_error:UnmatchedCharacter"
+        },
+        "record_index": 17,
+        "seed": 23,
+        "subnetwork": "hailfinder0"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.7,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.7,
+          "solver_seconds": 0.03625896300218301,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0010552930034464225,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 0,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.01,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.010000000000000014,
+          "solver_seconds": 0.033761913000489585,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0009231529984390363,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 1,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.25063694,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.2506369426751591,
+          "solver_seconds": 0.03338814800372347,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0009215610043611377,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 2,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.7,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.7,
+          "solver_seconds": 0.03468868799973279,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0009952219988917932,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 3,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.30016829,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.3001682909999999,
+          "solver_seconds": 0.20252463599899784,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0009960239985957742,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 4,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.05,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.05000000000000001,
+          "solver_seconds": 0.033261728000070434,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0012257300040801056,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 5,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.0,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.0,
+          "solver_seconds": 0.028667081001913175,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0009977959998650476,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 6,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.19769534,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.19769534031039815,
+          "solver_seconds": 0.03426041600323515,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0010007509990828112,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 7,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.82758621,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.8275862068965525,
+          "solver_seconds": 0.0394483920026687,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0009370240004500374,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 8,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.24737125,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.24737125000000001,
+          "solver_seconds": 0.03658813900256064,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0009064789992407896,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 9,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.0,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.0,
+          "solver_seconds": 0.035157970000000205,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0012673829987761565,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 10,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.035008051,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.035008050821043316,
+          "solver_seconds": 0.03383467299863696,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0012416249956004322,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 11,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.37873162,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.37873161672438893,
+          "solver_seconds": 0.04091519299981883,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0009366739977849647,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 12,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.16265383,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.16265382557517402,
+          "solver_seconds": 0.042859016997681465,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0009580260011716746,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 13,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.22683323,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.22683323016344895,
+          "solver_seconds": 0.042454807000467554,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.000969833999988623,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 14,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.19636761,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.19636760922910157,
+          "solver_seconds": 0.038838457003294025,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0010411419934825972,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 15,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.7,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.7,
+          "solver_seconds": 0.03882566800166387,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.001107562995457556,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 16,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.321252,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.32125200000000004,
+          "solver_seconds": 0.03338047699799063,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0010635450016707182,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 17,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.71656051,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.7165605095541396,
+          "solver_seconds": 0.04062804899876937,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0012805730002583005,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 18,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.0,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.0,
+          "solver_seconds": 0.030664026002341416,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0011525700028869323,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 19,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.19636761,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.19636760922910157,
+          "solver_seconds": 0.027278524001303595,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0009909360014717095,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 20,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.16916407,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.16916407170325432,
+          "solver_seconds": 0.02939694299857365,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0009335889990325086,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 21,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.39237448,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.39237448231071365,
+          "solver_seconds": 0.033039461995940655,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0012787909945473075,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 22,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.39604426,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.3960442606428269,
+          "solver_seconds": 0.22456108700134791,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0009681609953986481,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 23,
+        "seed": 23,
+        "subnetwork": "hailfinder2"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.32,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.32,
+          "solver_seconds": 0.009018826000101399,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0006813990039518103,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 0,
+        "seed": 23,
+        "subnetwork": "hailfinder3"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.12282032,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.12282031842304783,
+          "solver_seconds": 0.01921638299972983,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0006478679933934473,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 1,
+        "seed": 23,
+        "subnetwork": "hailfinder3"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.1198,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.1198,
+          "solver_seconds": 0.02082742500351742,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0008226419959100895,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 2,
+        "seed": 23,
+        "subnetwork": "hailfinder3"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.366,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.36600000000000005,
+          "solver_seconds": 0.022499508995679207,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0007790160016156733,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 3,
+        "seed": 23,
+        "subnetwork": "hailfinder3"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.046444122,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.04644412191582,
+          "solver_seconds": 0.020608675004041288,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.000780668000516016,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 4,
+        "seed": 23,
+        "subnetwork": "hailfinder3"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.31897927,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.31897926634768736,
+          "solver_seconds": 0.018445128000166733,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0007454060032614507,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 5,
+        "seed": 23,
+        "subnetwork": "hailfinder3"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.50387597,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.5038759689922481,
+          "solver_seconds": 0.01791552800568752,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0017561610002303496,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 6,
+        "seed": 23,
+        "subnetwork": "hailfinder3"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.15,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.15,
+          "solver_seconds": 0.01776156699634157,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0009574460054864176,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 7,
+        "seed": 23,
+        "subnetwork": "hailfinder3"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.15,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.15,
+          "solver_seconds": 0.005891373999475036,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0005779630009783432,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 8,
+        "seed": 23,
+        "subnetwork": "hailfinder3"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.38,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.38,
+          "solver_seconds": 0.005310777996783145,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0006341779953800142,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 9,
+        "seed": 23,
+        "subnetwork": "hailfinder3"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.35,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.3499999999999999,
+          "solver_seconds": 0.018066997996356804,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0005527039975277148,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 10,
+        "seed": 23,
+        "subnetwork": "hailfinder3"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.093559565,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.09355956506153658,
+          "solver_seconds": 0.019292767996375915,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0006599159969482571,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 11,
+        "seed": 23,
+        "subnetwork": "hailfinder3"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.1378,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.1378,
+          "solver_seconds": 0.020354981999844313,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0007076289984979667,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 12,
+        "seed": 23,
+        "subnetwork": "hailfinder3"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.53221289,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.5322128851540617,
+          "solver_seconds": 0.02174890100286575,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0008176449991879053,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 13,
+        "seed": 23,
+        "subnetwork": "hailfinder3"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.44033624,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.4403362350055341,
+          "solver_seconds": 0.03211520699551329,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0007406090007862076,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 14,
+        "seed": 23,
+        "subnetwork": "hailfinder3"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.38,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.38,
+          "solver_seconds": 0.010772449000796769,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0012658210034715012,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 15,
+        "seed": 23,
+        "subnetwork": "hailfinder3"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.72025723,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.7202572347266882,
+          "solver_seconds": 0.02371670700085815,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.002123004996974487,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 16,
+        "seed": 23,
+        "subnetwork": "hailfinder3"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.4128,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.4128,
+          "solver_seconds": 0.02720605100330431,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0008362020016647875,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 17,
+        "seed": 23,
+        "subnetwork": "hailfinder3"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.4,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.4,
+          "solver_seconds": 0.023917074002383742,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.0008582959999330342,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 18,
+        "seed": 23,
+        "subnetwork": "hailfinder3"
+      },
+      {
+        "answer_status": "numeric",
+        "gold_answer": 0.05,
+        "gold_program_correct": true,
+        "gold_solver": {
+          "probability": 0.05000000000000001,
+          "solver_seconds": 0.007414243998937309,
+          "status": "numeric"
+        },
+        "group": "HAILFINDER",
+        "method": "B_pretrained_flan_t5",
+        "predicted_correct": false,
+        "predicted_solver": {
+          "probability": null,
+          "solver_seconds": 0.000979368000116665,
+          "status": "solver_error:ParseError"
+        },
+        "record_index": 19,
+        "seed": 23,
+        "subnetwork": "hailfinder3"
+      }
+    ],
+    "rmse_numeric_valid": null,
+    "seed": 23,
+    "solver_valid_count": 0,
+    "solver_valid_rate": 0.0,
+    "undefined_correct": 0,
+    "undefined_qe": 2
+  }
+}

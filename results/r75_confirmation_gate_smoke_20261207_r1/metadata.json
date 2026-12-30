@@ -1,0 +1,16 @@
+{
+  "command": "python scripts/smoke_faustus_r75_confirmation_gate.py",
+  "corpus_rows_written": 0,
+  "data_free": true,
+  "date_utc": "2026-12-07",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "sha256": {
+    "results/r75_confirmation_gate_smoke_20261207_r1/smoke_output.json": "36d57025075421cfcc45f07bd754f8105cf431e13cf4f09b5fba6bb377556118",
+    "scripts/generate_faustus_r75_data.py": "645e0aa1f92f31148cc4a03c0e0a8130eecc4c4db80408c7615c35e3e2b38efe",
+    "scripts/smoke_faustus_r75_confirmation_gate.py": "942da9924b7c50c9c2bcff759d59a8150931edc7d6f343019d58850a45b219f2",
+    "scripts/verify_faustus_r75_corpus.py": "c1f457953b5d313df0eb35d9a3a9035f826b365dc30a0a57450e44e2f3c7b2fc"
+  },
+  "status": "DATA_FREE_MECHANICS_PASS",
+  "study_id": "R75-GATE-SMOKE"
+}

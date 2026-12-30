@@ -1,0 +1,129 @@
+{
+  "label_ns": 6543286951,
+  "models": {
+    "fit0": {
+      "tree": [
+        18,
+        237.5,
+        [
+          15,
+          5.5,
+          [
+            14,
+            4.5,
+            "cached",
+            "packed"
+          ],
+          [
+            18,
+            192.5,
+            "packed",
+            "packed"
+          ]
+        ],
+        [
+          7,
+          10.5,
+          "cached",
+          [
+            18,
+            246.5,
+            "cached",
+            "packed"
+          ]
+        ]
+      ],
+      "fit_ns": 4117010,
+      "export_ns": 287538
+    },
+    "fit1": {
+      "tree": [
+        18,
+        237.5,
+        [
+          15,
+          5.5,
+          [
+            14,
+            4.5,
+            "cached",
+            "packed"
+          ],
+          [
+            18,
+            192.5,
+            "packed",
+            "packed"
+          ]
+        ],
+        [
+          7,
+          10.5,
+          "cached",
+          [
+            18,
+            246.5,
+            "cached",
+            "packed"
+          ]
+        ]
+      ],
+      "fit_ns": 1520958,
+      "export_ns": 29538
+    },
+    "fit2": {
+      "tree": [
+        18,
+        237.5,
+        [
+          15,
+          5.5,
+          [
+            14,
+            4.5,
+            "cached",
+            "packed"
+          ],
+          [
+            18,
+            192.5,
+            "packed",
+            "packed"
+          ]
+        ],
+        [
+          7,
+          10.5,
+          "cached",
+          [
+            18,
+            246.5,
+            "cached",
+            "packed"
+          ]
+        ]
+      ],
+      "fit_ns": 1369621,
+      "export_ns": 28010
+    },
+    "stump": {
+      "tree": [
+        18,
+        237.5,
+        "packed",
+        "cached"
+      ],
+      "fit_ns": 993398,
+      "export_ns": 14835
+    }
+  },
+  "features_ns": 3219899,
+  "revision": "c1bda78ac7289d646e1bfb21d0f6281a8c9ec408",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0",
+  "cpu": [
+    0
+  ],
+  "hardware": "model name\t: INTEL(R) XEON(R) PLATINUM 8573C\ncpu MHz\t\t: 2300.000"
+}

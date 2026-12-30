@@ -1,0 +1,17 @@
+{
+  "status": "MATCH_AUDIT_PASS",
+  "operation_gate": "JOIN_OPERATION_PASS",
+  "sparse_cells_passed": 45,
+  "sparse_cells_registered": 45,
+  "dense_cells_passed": 75,
+  "dense_cells_registered": 75,
+  "verified_cells": 150,
+  "checksums": {
+    "cell_results.jsonl": true,
+    "environment.json": true,
+    "summary.json": true,
+    "theories.json": true
+  },
+  "failure_count": 0,
+  "first_failures": []
+}

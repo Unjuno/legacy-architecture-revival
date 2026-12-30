@@ -1,0 +1,131 @@
+{
+  "cpu": "model name\t: INTEL(R) XEON(R) PLATINUM 8573C",
+  "affinity": 0,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "compiler": "14.2.0",
+  "revision": "9f5fce809f7052ac8895315c5eb22c58f90bed5e",
+  "runs": [
+    {
+      "mode": "T",
+      "seed": 35501,
+      "bytes": 11,
+      "setup_ns": 124,
+      "start_kib": 1764,
+      "ready_kib": 1900,
+      "peak_kib": 1932,
+      "wall_ns": 33313925
+    },
+    {
+      "mode": "N",
+      "seed": 35501,
+      "bytes": 220,
+      "setup_ns": 64,
+      "start_kib": 1764,
+      "ready_kib": 1900,
+      "peak_kib": 1932,
+      "wall_ns": 135223274
+    },
+    {
+      "mode": "M",
+      "seed": 35501,
+      "bytes": 290524,
+      "setup_ns": 614863,
+      "start_kib": 1764,
+      "ready_kib": 2200,
+      "peak_kib": 2236,
+      "wall_ns": 34927173
+    },
+    {
+      "mode": "C",
+      "seed": 35501,
+      "bytes": 24276524,
+      "setup_ns": 111722478,
+      "start_kib": 1764,
+      "ready_kib": 25624,
+      "peak_kib": 26208,
+      "wall_ns": 866456420
+    },
+    {
+      "mode": "N",
+      "seed": 35502,
+      "bytes": 220,
+      "setup_ns": 65,
+      "start_kib": 1764,
+      "ready_kib": 1900,
+      "peak_kib": 1932,
+      "wall_ns": 140619792
+    },
+    {
+      "mode": "C",
+      "seed": 35502,
+      "bytes": 24276524,
+      "setup_ns": 123879536,
+      "start_kib": 1760,
+      "ready_kib": 25620,
+      "peak_kib": 26204,
+      "wall_ns": 644599059
+    },
+    {
+      "mode": "M",
+      "seed": 35502,
+      "bytes": 290524,
+      "setup_ns": 1177065,
+      "start_kib": 1748,
+      "ready_kib": 2184,
+      "peak_kib": 2220,
+      "wall_ns": 37970798
+    },
+    {
+      "mode": "T",
+      "seed": 35502,
+      "bytes": 11,
+      "setup_ns": 100,
+      "start_kib": 1764,
+      "ready_kib": 1900,
+      "peak_kib": 1932,
+      "wall_ns": 35934049
+    },
+    {
+      "mode": "C",
+      "seed": 35503,
+      "bytes": 24276524,
+      "setup_ns": 102819450,
+      "start_kib": 1764,
+      "ready_kib": 25624,
+      "peak_kib": 26212,
+      "wall_ns": 676466145
+    },
+    {
+      "mode": "M",
+      "seed": 35503,
+      "bytes": 290524,
+      "setup_ns": 512534,
+      "start_kib": 1756,
+      "ready_kib": 2192,
+      "peak_kib": 2228,
+      "wall_ns": 39174177
+    },
+    {
+      "mode": "N",
+      "seed": 35503,
+      "bytes": 220,
+      "setup_ns": 55,
+      "start_kib": 1764,
+      "ready_kib": 1900,
+      "peak_kib": 1932,
+      "wall_ns": 156894580
+    },
+    {
+      "mode": "T",
+      "seed": 35503,
+      "bytes": 11,
+      "setup_ns": 92,
+      "start_kib": 1760,
+      "ready_kib": 1896,
+      "peak_kib": 1928,
+      "wall_ns": 38436534
+    }
+  ]
+}

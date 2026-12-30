@@ -1,0 +1,92 @@
+[
+  {
+    "seed": 34301,
+    "arm": "T",
+    "peak_kib": {
+      "imports": 119988,
+      "index": 143824,
+      "full": 144148,
+      "cpu": 0
+    }
+  },
+  {
+    "seed": 34301,
+    "arm": "W",
+    "peak_kib": {
+      "imports": 119984,
+      "index": 143820,
+      "full": 144144,
+      "cpu": 0
+    }
+  },
+  {
+    "seed": 34301,
+    "arm": "D",
+    "peak_kib": {
+      "imports": 119972,
+      "index": 143808,
+      "full": 144132,
+      "cpu": 0
+    }
+  },
+  {
+    "seed": 34302,
+    "arm": "W",
+    "peak_kib": {
+      "imports": 119976,
+      "index": 143812,
+      "full": 144136,
+      "cpu": 0
+    }
+  },
+  {
+    "seed": 34302,
+    "arm": "T",
+    "peak_kib": {
+      "imports": 119968,
+      "index": 143804,
+      "full": 144128,
+      "cpu": 0
+    }
+  },
+  {
+    "seed": 34302,
+    "arm": "D",
+    "peak_kib": {
+      "imports": 119984,
+      "index": 143820,
+      "full": 144144,
+      "cpu": 0
+    }
+  },
+  {
+    "seed": 34303,
+    "arm": "W",
+    "peak_kib": {
+      "imports": 119968,
+      "index": 143804,
+      "full": 144128,
+      "cpu": 0
+    }
+  },
+  {
+    "seed": 34303,
+    "arm": "T",
+    "peak_kib": {
+      "imports": 119968,
+      "index": 143804,
+      "full": 144128,
+      "cpu": 0
+    }
+  },
+  {
+    "seed": 34303,
+    "arm": "D",
+    "peak_kib": {
+      "imports": 119992,
+      "index": 143828,
+      "full": 144152,
+      "cpu": 0
+    }
+  }
+]

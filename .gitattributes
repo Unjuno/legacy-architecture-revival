@@ -1,4 +1,6 @@
 # Preserve the archived evidence byte-for-byte.
 results/hdc_digits_pilot/hdc_revival_results.csv -text
 results/hdc_digits_pilot/hdc_revival_results.json -text
+results/hdc_digits_reproduction_20261204/run_02/hdc_revival_results.csv -text whitespace=cr-at-eol
+results/hdc_digits_reproduction_20261204/run_02/hdc_revival_results.json -text
 experiments/hdc_digits/hdc_revival.py -text

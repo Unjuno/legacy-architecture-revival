@@ -1,0 +1,20 @@
+{
+  "audit_date": "2026-12-07",
+  "status": "PARKED_INSUFFICIENT_LICENSED_SAMPLE_AND_NO_SOUND_INFERENCE_QUERY",
+  "repository": "amir-zeldes/gum",
+  "pinned_commit": "1d999e5a0327ecb83015007774f6a9be23ecbc41",
+  "files_read": ["LICENSE.md", "splits.md"],
+  "file_hashes": {
+    "LICENSE.md": "54ce03d1784ed081d6e829d811d41d3f25e35041df1afec14417590b18a70257",
+    "splits.md": "7a1b51ab332ae84d9693824ef067ec1dbfad4275111608231eb5e409437ea6d7"
+  },
+  "split_documents": {"train": 211, "dev": 32, "test": 32, "test2": 26, "total": 301, "unique_total": 301},
+  "split_id_overlap_count": 0,
+  "explicit_academic_cc_by_documents": {"train": 14, "dev": 2, "test": 2, "test2": 0, "total": 18},
+  "text_or_annotation_payload_accessed": false,
+  "task_sound_inference_oracle_defined": false,
+  "h1": "NOT_RUN",
+  "h2": "NOT_RUN",
+  "h3": "NOT_RUN",
+  "historical_cause": "NOT_ESTABLISHED"
+}

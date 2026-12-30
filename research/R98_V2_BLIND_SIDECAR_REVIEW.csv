@@ -1,0 +1,4 @@
+case_id,disjoint_type_a,disjoint_type_b,D_subtype_assertions,sidecar_logically_consistent,unexplained_or_missing_type_facts,rationale
+CASE-9A47DE8C,Bad,Good,Repair is a subtype of Good,,,
+CASE-0D92974A,Bad,Good,(none stated),,,
+CASE-22BEA53E,Bad,Good,RepairOne is a subtype of Good; RepairTwo is a subtype of RepairOne,,,

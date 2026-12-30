@@ -1,0 +1,47 @@
+{
+  "benchmark_data_accessed": false,
+  "checks": [
+    {
+      "name": "five_field_physical_order",
+      "pass": true
+    },
+    {
+      "expected_error": "four fields rejected",
+      "pass": true
+    },
+    {
+      "expected_error": "header not inferred",
+      "pass": true
+    },
+    {
+      "expected_error": "invalid label rejected",
+      "pass": true
+    },
+    {
+      "expected_error": "empty target rejected",
+      "pass": true
+    },
+    {
+      "name": "unique_exact_whitespace_token_offsets",
+      "observed": true,
+      "pass": true
+    },
+    {
+      "expected_error": "punctuation mismatch",
+      "pass": true
+    },
+    {
+      "expected_error": "repeated token rejected",
+      "pass": true
+    },
+    {
+      "expected_error": "missing token rejected",
+      "pass": true
+    }
+  ],
+  "count": 9,
+  "model_loaded_or_fit": false,
+  "seconds": 3.9508999179815874e-05,
+  "status": "PASS_DATA_FREE_SCHEMA_MECHANICS",
+  "wordnet_loaded_or_queried": false
+}

@@ -1,0 +1,82 @@
+{
+  "expected_h2_groups": [
+    "11:development"
+  ],
+  "expected_routes": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "G",
+    "O"
+  ],
+  "extractions_sha256": "7ca28801985a0c7852d993f8a0a01ac9bca962370e757a8a0b6096ce4ba759e4",
+  "integrity_errors": {},
+  "routes": {
+    "A": {
+      "false_negative": 2496,
+      "false_positive": 0,
+      "gold_triples": 2496,
+      "graph_exact_world_fraction": 0.0,
+      "graph_exact_worlds": 0,
+      "micro_f1": 0.0,
+      "micro_precision": 0.0,
+      "micro_recall": 0.0,
+      "mode": "factwise",
+      "parse_errors": 2496,
+      "parsed_triples": 0,
+      "scoped_world_count": 101,
+      "true_positive": 0
+    },
+    "B": {
+      "false_negative": 2496,
+      "false_positive": 0,
+      "gold_triples": 2496,
+      "graph_exact_world_fraction": 0.0,
+      "graph_exact_worlds": 0,
+      "micro_f1": 0.0,
+      "micro_precision": 0.0,
+      "micro_recall": 0.0,
+      "mode": "factwise",
+      "parse_errors": 2496,
+      "parsed_triples": 0,
+      "scoped_world_count": 101,
+      "true_positive": 0
+    },
+    "C": {
+      "false_negative": 120,
+      "false_positive": 0,
+      "gold_triples": 120,
+      "graph_exact_world_fraction": 0.0,
+      "graph_exact_worlds": 0,
+      "micro_f1": 0.0,
+      "micro_precision": 0.0,
+      "micro_recall": 0.0,
+      "mode": "graph",
+      "parse_errors": 5,
+      "parsed_triples": 0,
+      "scoped_world_count": 5,
+      "true_positive": 0
+    },
+    "O": {
+      "false_negative": 0,
+      "false_positive": 0,
+      "gold_triples": 2496,
+      "graph_exact_world_fraction": 1.0,
+      "graph_exact_worlds": 101,
+      "micro_f1": 1.0,
+      "micro_precision": 1.0,
+      "micro_recall": 1.0,
+      "mode": "factwise",
+      "parse_errors": 0,
+      "parsed_triples": 2496,
+      "scoped_world_count": 101,
+      "true_positive": 2496
+    }
+  },
+  "scope": "independent parsing/replay of raw extraction strings within preregistered route/world scopes; no runtime validation",
+  "status": "PASS",
+  "world_count": 101,
+  "worlds_sha256": "a0e8d142d87ee2036d6d7e22a840375f4eb7bb2b3f9bf6379a48f5ae0985975d"
+}

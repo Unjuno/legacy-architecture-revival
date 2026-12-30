@@ -1,0 +1,142 @@
+{
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "affinity": 0,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "compiler": "14.2.0",
+  "revision": "758e4f90273f434858cedf1b6de5d3f36b3e08ee",
+  "setup": 91657462,
+  "excluded": 86285,
+  "fits": {},
+  "sklearn": "1.8.0",
+  "load": [],
+  "runs": [
+    {
+      "first": 374010000,
+      "mode": "M",
+      "wall_ns": 1828146877,
+      "bytes": 676,
+      "peak_kib": 1740
+    },
+    {
+      "first": 374010000,
+      "mode": "A",
+      "wall_ns": 1892730470,
+      "bytes": 676,
+      "peak_kib": 1736
+    },
+    {
+      "first": 374010000,
+      "mode": "G",
+      "wall_ns": 1871774586,
+      "bytes": 676,
+      "peak_kib": 1740
+    },
+    {
+      "first": 374010000,
+      "mode": "B",
+      "wall_ns": 1583686408,
+      "bytes": 676,
+      "peak_kib": 1736
+    },
+    {
+      "first": 374010000,
+      "mode": "R",
+      "wall_ns": 1822188101,
+      "bytes": 676,
+      "peak_kib": 1736
+    },
+    {
+      "first": 374010000,
+      "mode": "F",
+      "wall_ns": 1555655181,
+      "bytes": 676,
+      "peak_kib": 1740
+    },
+    {
+      "first": 374020000,
+      "mode": "G",
+      "wall_ns": 1690644289,
+      "bytes": 676,
+      "peak_kib": 1736
+    },
+    {
+      "first": 374020000,
+      "mode": "A",
+      "wall_ns": 1795859720,
+      "bytes": 676,
+      "peak_kib": 1740
+    },
+    {
+      "first": 374020000,
+      "mode": "M",
+      "wall_ns": 2070965473,
+      "bytes": 676,
+      "peak_kib": 1736
+    },
+    {
+      "first": 374020000,
+      "mode": "B",
+      "wall_ns": 1693334880,
+      "bytes": 676,
+      "peak_kib": 1736
+    },
+    {
+      "first": 374020000,
+      "mode": "R",
+      "wall_ns": 1841092733,
+      "bytes": 676,
+      "peak_kib": 1740
+    },
+    {
+      "first": 374020000,
+      "mode": "F",
+      "wall_ns": 1601860932,
+      "bytes": 676,
+      "peak_kib": 1736
+    },
+    {
+      "first": 374030000,
+      "mode": "B",
+      "wall_ns": 1959563373,
+      "bytes": 676,
+      "peak_kib": 1736
+    },
+    {
+      "first": 374030000,
+      "mode": "G",
+      "wall_ns": 1927353998,
+      "bytes": 676,
+      "peak_kib": 1740
+    },
+    {
+      "first": 374030000,
+      "mode": "M",
+      "wall_ns": 2166431663,
+      "bytes": 676,
+      "peak_kib": 1740
+    },
+    {
+      "first": 374030000,
+      "mode": "R",
+      "wall_ns": 1804244928,
+      "bytes": 676,
+      "peak_kib": 1740
+    },
+    {
+      "first": 374030000,
+      "mode": "F",
+      "wall_ns": 1670813975,
+      "bytes": 676,
+      "peak_kib": 1736
+    },
+    {
+      "first": 374030000,
+      "mode": "A",
+      "wall_ns": 2220002106,
+      "bytes": 676,
+      "peak_kib": 1740
+    }
+  ],
+  "cpu_s": 32.397728077
+}

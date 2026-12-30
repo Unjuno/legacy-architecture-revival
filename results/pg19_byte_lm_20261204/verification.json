@@ -1,0 +1,18 @@
+{
+  "archive_verification": "PASS",
+  "meaning": "source hashes, deterministic train selection, 100 numeric per-book outputs, paired bootstrap, aggregations, length strata, resource ratio and registered decision agree; no refit or new predictions generated",
+  "ngram_bpb": 2.2019188942613783,
+  "paired_book_bootstrap_95_ci": [
+    2.124378124095392,
+    2.1708719640107215
+  ],
+  "selected_train_books": 49,
+  "selected_train_bytes": 16771676,
+  "speedup": 6.589610493591104,
+  "study_outcome": "FAIL",
+  "test_books": 100,
+  "test_bytes": 41289101,
+  "train_manifest_prefix_checked": 76,
+  "validation_books": 50,
+  "wfa_bpb": 4.325215391777055
+}

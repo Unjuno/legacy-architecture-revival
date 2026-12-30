@@ -1,0 +1,493 @@
+{
+  "overall": {
+    "n_graphs": 60,
+    "seed_clusters": 10,
+    "mean_q_over_m": 1.03055226441047,
+    "seed_cluster_ci95": [
+      1.023796084404577,
+      1.0375743973284053
+    ],
+    "median_q_over_m": 0.964999475021385,
+    "M_p50_p95_ns": [
+      93783420.0,
+      2270096056.0
+    ],
+    "Q_p50_p95_ns": [
+      89562292.0,
+      1972012623.5
+    ]
+  },
+  "by_degree": {
+    "2": {
+      "n_graphs": 20,
+      "seed_clusters": 10,
+      "mean_q_over_m": 1.2230556421370795,
+      "seed_cluster_ci95": [
+        1.2121399940814497,
+        1.2343298720095908
+      ],
+      "median_q_over_m": 1.227771337061407,
+      "M_p50_p95_ns": [
+        2113138.0,
+        2445163.0
+      ],
+      "Q_p50_p95_ns": [
+        2505983.0,
+        3051843.0
+      ]
+    },
+    "8": {
+      "n_graphs": 20,
+      "seed_clusters": 10,
+      "mean_q_over_m": 0.9726182627848148,
+      "seed_cluster_ci95": [
+        0.9606335323805655,
+        0.9852762715143818
+      ],
+      "median_q_over_m": 0.964999475021385,
+      "M_p50_p95_ns": [
+        93783420.0,
+        231762313.5
+      ],
+      "Q_p50_p95_ns": [
+        89562292.0,
+        215141579.5
+      ]
+    },
+    "32": {
+      "n_graphs": 20,
+      "seed_clusters": 10,
+      "mean_q_over_m": 0.8959828883095159,
+      "seed_cluster_ci95": [
+        0.888393489801935,
+        0.90454541359266
+      ],
+      "median_q_over_m": 0.9008264142418293,
+      "M_p50_p95_ns": [
+        2134742832.0,
+        2303216024.5
+      ],
+      "Q_p50_p95_ns": [
+        1920298888.0,
+        1989027889.5
+      ]
+    }
+  },
+  "by_nodes": {
+    "200": {
+      "n_graphs": 30,
+      "seed_clusters": 10,
+      "mean_q_over_m": 1.0578544647035193,
+      "seed_cluster_ci95": [
+        1.0461630369066113,
+        1.0695185580305853
+      ],
+      "median_q_over_m": 1.0201263751806082,
+      "M_p50_p95_ns": [
+        72962177.5,
+        438492380.5
+      ],
+      "Q_p50_p95_ns": [
+        70215147.5,
+        397643564.0
+      ]
+    },
+    "800": {
+      "n_graphs": 30,
+      "seed_clusters": 10,
+      "mean_q_over_m": 1.003250064117421,
+      "seed_cluster_ci95": [
+        0.9958221413311573,
+        1.0116991646630962
+      ],
+      "median_q_over_m": 0.9309080208072631,
+      "M_p50_p95_ns": [
+        145990389.5,
+        2303216024.5
+      ],
+      "Q_p50_p95_ns": [
+        140888538.0,
+        1989027889.5
+      ]
+    }
+  },
+  "workload_weighted_sensitivity": {
+    "estimand": "within each seed, sum per-graph median full-route latency, then compute Q/M; exploratory alternative to the registered equal-graph mean of paired ratios",
+    "mean_q_over_m": 0.8889387337742564,
+    "seed_cluster_ci95": [
+      0.8790114890199524,
+      0.8996323925769336
+    ],
+    "cumulative_Q_time_fraction_of_M": 0.8889170126309301
+  },
+  "candidate_volume": {
+    "interpretation": "Exact number of explicit classed candidate rows represented by the lossless descriptors; combinatorial count, not timed pair materialization. Recomputed from saved graphs.",
+    "max_explicit_classed_pairs": 6141175,
+    "median_explicit_classed_pairs": 293007.0,
+    "max_descriptors": 4754,
+    "median_descriptors": 999.5,
+    "max_pair_to_descriptor_ratio": 1298.9121338912134,
+    "per_graph": [
+      {
+        "path": "inputs/s1103_n200_d2.json",
+        "explicit_classed_pair_count": 536,
+        "descriptor_count": 123,
+        "compression_ratio": 4.357723577235772
+      },
+      {
+        "path": "inputs/s1103_n200_d8.json",
+        "explicit_classed_pair_count": 420732,
+        "descriptor_count": 756,
+        "compression_ratio": 556.5238095238095
+      },
+      {
+        "path": "inputs/s1103_n200_d32.json",
+        "explicit_classed_pair_count": 1524549,
+        "descriptor_count": 1185,
+        "compression_ratio": 1286.5392405063292
+      },
+      {
+        "path": "inputs/s1103_n800_d2.json",
+        "explicit_classed_pair_count": 1528,
+        "descriptor_count": 148,
+        "compression_ratio": 10.324324324324325
+      },
+      {
+        "path": "inputs/s1103_n800_d8.json",
+        "explicit_classed_pair_count": 316673,
+        "descriptor_count": 1826,
+        "compression_ratio": 173.42442497261774
+      },
+      {
+        "path": "inputs/s1103_n800_d32.json",
+        "explicit_classed_pair_count": 6070117,
+        "descriptor_count": 4741,
+        "compression_ratio": 1280.3452858046826
+      },
+      {
+        "path": "inputs/s1201_n200_d2.json",
+        "explicit_classed_pair_count": 805,
+        "descriptor_count": 128,
+        "compression_ratio": 6.2890625
+      },
+      {
+        "path": "inputs/s1201_n200_d8.json",
+        "explicit_classed_pair_count": 110795,
+        "descriptor_count": 701,
+        "compression_ratio": 158.0527817403709
+      },
+      {
+        "path": "inputs/s1201_n200_d32.json",
+        "explicit_classed_pair_count": 1484393,
+        "descriptor_count": 1194,
+        "compression_ratio": 1243.2102177554439
+      },
+      {
+        "path": "inputs/s1201_n800_d2.json",
+        "explicit_classed_pair_count": 368,
+        "descriptor_count": 128,
+        "compression_ratio": 2.875
+      },
+      {
+        "path": "inputs/s1201_n800_d8.json",
+        "explicit_classed_pair_count": 484554,
+        "descriptor_count": 1937,
+        "compression_ratio": 250.15694372741353
+      },
+      {
+        "path": "inputs/s1201_n800_d32.json",
+        "explicit_classed_pair_count": 6008730,
+        "descriptor_count": 4727,
+        "compression_ratio": 1271.1508356251322
+      },
+      {
+        "path": "inputs/s1301_n200_d2.json",
+        "explicit_classed_pair_count": 624,
+        "descriptor_count": 138,
+        "compression_ratio": 4.521739130434782
+      },
+      {
+        "path": "inputs/s1301_n200_d8.json",
+        "explicit_classed_pair_count": 395740,
+        "descriptor_count": 815,
+        "compression_ratio": 485.57055214723925
+      },
+      {
+        "path": "inputs/s1301_n200_d32.json",
+        "explicit_classed_pair_count": 1527241,
+        "descriptor_count": 1184,
+        "compression_ratio": 1289.8994932432433
+      },
+      {
+        "path": "inputs/s1301_n800_d2.json",
+        "explicit_classed_pair_count": 454,
+        "descriptor_count": 122,
+        "compression_ratio": 3.721311475409836
+      },
+      {
+        "path": "inputs/s1301_n800_d8.json",
+        "explicit_classed_pair_count": 145821,
+        "descriptor_count": 1472,
+        "compression_ratio": 99.0631793478261
+      },
+      {
+        "path": "inputs/s1301_n800_d32.json",
+        "explicit_classed_pair_count": 6105723,
+        "descriptor_count": 4735,
+        "compression_ratio": 1289.487434002112
+      },
+      {
+        "path": "inputs/s1409_n200_d2.json",
+        "explicit_classed_pair_count": 1025,
+        "descriptor_count": 135,
+        "compression_ratio": 7.592592592592593
+      },
+      {
+        "path": "inputs/s1409_n200_d8.json",
+        "explicit_classed_pair_count": 258081,
+        "descriptor_count": 738,
+        "compression_ratio": 349.7032520325203
+      },
+      {
+        "path": "inputs/s1409_n200_d32.json",
+        "explicit_classed_pair_count": 1510707,
+        "descriptor_count": 1192,
+        "compression_ratio": 1267.371644295302
+      },
+      {
+        "path": "inputs/s1409_n800_d2.json",
+        "explicit_classed_pair_count": 394,
+        "descriptor_count": 97,
+        "compression_ratio": 4.061855670103093
+      },
+      {
+        "path": "inputs/s1409_n800_d8.json",
+        "explicit_classed_pair_count": 603293,
+        "descriptor_count": 2091,
+        "compression_ratio": 288.51889048302246
+      },
+      {
+        "path": "inputs/s1409_n800_d32.json",
+        "explicit_classed_pair_count": 6108453,
+        "descriptor_count": 4739,
+        "compression_ratio": 1288.9751002321166
+      },
+      {
+        "path": "inputs/s1511_n200_d2.json",
+        "explicit_classed_pair_count": 597,
+        "descriptor_count": 109,
+        "compression_ratio": 5.477064220183486
+      },
+      {
+        "path": "inputs/s1511_n200_d8.json",
+        "explicit_classed_pair_count": 275577,
+        "descriptor_count": 802,
+        "compression_ratio": 343.6122194513716
+      },
+      {
+        "path": "inputs/s1511_n200_d32.json",
+        "explicit_classed_pair_count": 1473484,
+        "descriptor_count": 1190,
+        "compression_ratio": 1238.2218487394957
+      },
+      {
+        "path": "inputs/s1511_n800_d2.json",
+        "explicit_classed_pair_count": 405,
+        "descriptor_count": 126,
+        "compression_ratio": 3.2142857142857144
+      },
+      {
+        "path": "inputs/s1511_n800_d8.json",
+        "explicit_classed_pair_count": 921390,
+        "descriptor_count": 2175,
+        "compression_ratio": 423.6275862068965
+      },
+      {
+        "path": "inputs/s1511_n800_d32.json",
+        "explicit_classed_pair_count": 5714373,
+        "descriptor_count": 4752,
+        "compression_ratio": 1202.5195707070707
+      },
+      {
+        "path": "inputs/s1601_n200_d2.json",
+        "explicit_classed_pair_count": 592,
+        "descriptor_count": 108,
+        "compression_ratio": 5.481481481481482
+      },
+      {
+        "path": "inputs/s1601_n200_d8.json",
+        "explicit_classed_pair_count": 370662,
+        "descriptor_count": 739,
+        "compression_ratio": 501.5723951285521
+      },
+      {
+        "path": "inputs/s1601_n200_d32.json",
+        "explicit_classed_pair_count": 1527124,
+        "descriptor_count": 1187,
+        "compression_ratio": 1286.540859309183
+      },
+      {
+        "path": "inputs/s1601_n800_d2.json",
+        "explicit_classed_pair_count": 362,
+        "descriptor_count": 119,
+        "compression_ratio": 3.042016806722689
+      },
+      {
+        "path": "inputs/s1601_n800_d8.json",
+        "explicit_classed_pair_count": 317049,
+        "descriptor_count": 1962,
+        "compression_ratio": 161.5948012232416
+      },
+      {
+        "path": "inputs/s1601_n800_d32.json",
+        "explicit_classed_pair_count": 6032523,
+        "descriptor_count": 4733,
+        "compression_ratio": 1274.5664483414325
+      },
+      {
+        "path": "inputs/s1709_n200_d2.json",
+        "explicit_classed_pair_count": 514,
+        "descriptor_count": 104,
+        "compression_ratio": 4.9423076923076925
+      },
+      {
+        "path": "inputs/s1709_n200_d8.json",
+        "explicit_classed_pair_count": 308336,
+        "descriptor_count": 772,
+        "compression_ratio": 399.39896373056996
+      },
+      {
+        "path": "inputs/s1709_n200_d32.json",
+        "explicit_classed_pair_count": 1552200,
+        "descriptor_count": 1195,
+        "compression_ratio": 1298.9121338912134
+      },
+      {
+        "path": "inputs/s1709_n800_d2.json",
+        "explicit_classed_pair_count": 614,
+        "descriptor_count": 102,
+        "compression_ratio": 6.019607843137255
+      },
+      {
+        "path": "inputs/s1709_n800_d8.json",
+        "explicit_classed_pair_count": 86371,
+        "descriptor_count": 1442,
+        "compression_ratio": 59.89667128987517
+      },
+      {
+        "path": "inputs/s1709_n800_d32.json",
+        "explicit_classed_pair_count": 6094725,
+        "descriptor_count": 4741,
+        "compression_ratio": 1285.535751951065
+      },
+      {
+        "path": "inputs/s1801_n200_d2.json",
+        "explicit_classed_pair_count": 554,
+        "descriptor_count": 133,
+        "compression_ratio": 4.165413533834586
+      },
+      {
+        "path": "inputs/s1801_n200_d8.json",
+        "explicit_classed_pair_count": 320506,
+        "descriptor_count": 711,
+        "compression_ratio": 450.7819971870605
+      },
+      {
+        "path": "inputs/s1801_n200_d32.json",
+        "explicit_classed_pair_count": 1522801,
+        "descriptor_count": 1187,
+        "compression_ratio": 1282.898904802022
+      },
+      {
+        "path": "inputs/s1801_n800_d2.json",
+        "explicit_classed_pair_count": 366,
+        "descriptor_count": 103,
+        "compression_ratio": 3.5533980582524274
+      },
+      {
+        "path": "inputs/s1801_n800_d8.json",
+        "explicit_classed_pair_count": 187225,
+        "descriptor_count": 1825,
+        "compression_ratio": 102.58904109589041
+      },
+      {
+        "path": "inputs/s1801_n800_d32.json",
+        "explicit_classed_pair_count": 5995899,
+        "descriptor_count": 4742,
+        "compression_ratio": 1264.424082665542
+      },
+      {
+        "path": "inputs/s1901_n200_d2.json",
+        "explicit_classed_pair_count": 798,
+        "descriptor_count": 138,
+        "compression_ratio": 5.782608695652174
+      },
+      {
+        "path": "inputs/s1901_n200_d8.json",
+        "explicit_classed_pair_count": 270010,
+        "descriptor_count": 780,
+        "compression_ratio": 346.1666666666667
+      },
+      {
+        "path": "inputs/s1901_n200_d32.json",
+        "explicit_classed_pair_count": 1465389,
+        "descriptor_count": 1188,
+        "compression_ratio": 1233.4924242424242
+      },
+      {
+        "path": "inputs/s1901_n800_d2.json",
+        "explicit_classed_pair_count": 425,
+        "descriptor_count": 109,
+        "compression_ratio": 3.8990825688073394
+      },
+      {
+        "path": "inputs/s1901_n800_d8.json",
+        "explicit_classed_pair_count": 172827,
+        "descriptor_count": 1862,
+        "compression_ratio": 92.81793770139635
+      },
+      {
+        "path": "inputs/s1901_n800_d32.json",
+        "explicit_classed_pair_count": 6072378,
+        "descriptor_count": 4743,
+        "compression_ratio": 1280.2820999367489
+      },
+      {
+        "path": "inputs/s2003_n200_d2.json",
+        "explicit_classed_pair_count": 906,
+        "descriptor_count": 159,
+        "compression_ratio": 5.69811320754717
+      },
+      {
+        "path": "inputs/s2003_n200_d8.json",
+        "explicit_classed_pair_count": 205948,
+        "descriptor_count": 738,
+        "compression_ratio": 279.06233062330625
+      },
+      {
+        "path": "inputs/s2003_n200_d32.json",
+        "explicit_classed_pair_count": 1525836,
+        "descriptor_count": 1190,
+        "compression_ratio": 1282.2151260504202
+      },
+      {
+        "path": "inputs/s2003_n800_d2.json",
+        "explicit_classed_pair_count": 394,
+        "descriptor_count": 110,
+        "compression_ratio": 3.581818181818182
+      },
+      {
+        "path": "inputs/s2003_n800_d8.json",
+        "explicit_classed_pair_count": 277678,
+        "descriptor_count": 1846,
+        "compression_ratio": 150.42145178764898
+      },
+      {
+        "path": "inputs/s2003_n800_d32.json",
+        "explicit_classed_pair_count": 6141175,
+        "descriptor_count": 4754,
+        "compression_ratio": 1291.7911232646193
+      }
+    ]
+  }
+}

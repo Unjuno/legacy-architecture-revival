@@ -1,0 +1,80 @@
+{
+  "fixture_count": 10,
+  "fixtures": [
+    {
+      "expected": true,
+      "fixture_id": "gp_positive",
+      "marker_output": true,
+      "oracle_output": true,
+      "pass": true
+    },
+    {
+      "expected": false,
+      "fixture_id": "parent_direction_does_not_reverse",
+      "marker_output": false,
+      "oracle_output": false,
+      "pass": true
+    },
+    {
+      "expected": true,
+      "fixture_id": "aunt_uncle_positive",
+      "marker_output": true,
+      "oracle_output": true,
+      "pass": true
+    },
+    {
+      "expected": true,
+      "fixture_id": "sibling_symmetry",
+      "marker_output": true,
+      "oracle_output": true,
+      "pass": true
+    },
+    {
+      "expected": true,
+      "fixture_id": "step_parent_positive",
+      "marker_output": true,
+      "oracle_output": true,
+      "pass": true
+    },
+    {
+      "expected": false,
+      "fixture_id": "step_parent_excludes_direct_parent",
+      "marker_output": false,
+      "oracle_output": false,
+      "pass": true
+    },
+    {
+      "expected": false,
+      "fixture_id": "missing_second_hop",
+      "marker_output": false,
+      "oracle_output": false,
+      "pass": true
+    },
+    {
+      "expected": false,
+      "fixture_id": "wrong_aunt_uncle_path_order",
+      "marker_output": false,
+      "oracle_output": false,
+      "pass": true
+    },
+    {
+      "expected": true,
+      "fixture_id": "multiple_middle_nodes_and_duplicate_fact",
+      "marker_output": true,
+      "oracle_output": true,
+      "pass": true
+    },
+    {
+      "expected": true,
+      "fixture_id": "parent_cycle_with_valid_path",
+      "marker_output": true,
+      "oracle_output": true,
+      "pass": true
+    }
+  ],
+  "marker_oracle_agreement_count": 10,
+  "mismatch_count": 0,
+  "observed_at_utc": "2026-12-07T09:10:02.808900+00:00",
+  "pass_count": 10,
+  "protocol": "R90 data-free marker mechanics; no text/model/data generation"
+}

@@ -1,0 +1,8 @@
+{
+  "status": "PREDICTIONS_WRITTEN_AGGREGATION_FAILED",
+  "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python experiments/faustus_minimal/surface_extraction_h1.py --data results/faustus_surface_h1/locked_inputs_20261204 --out results/faustus_surface_h1/run_20261204_rerun1",
+  "failure": "bootstrap aggregation grouped graph-seed IDs where model-seed IDs were expected; prediction and edge-count files were written, but no summary was produced",
+  "evaluation_predictions_written": true,
+  "raw_outputs": "../run_20261204_rerun1/",
+  "resolution": "Key paired records by model seed, class, path shape, graph seed, and example index; aggregate graph examples within each model-seed/class/path-shape stratum. Recompute with cached repeated-template predictions, then compare predictions byte-for-byte."
+}

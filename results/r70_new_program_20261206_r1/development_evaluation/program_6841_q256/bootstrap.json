@@ -1,0 +1,130 @@
+{
+  "errors": [],
+  "metrics_sha256": "98555fc478e1c09f19cd5b33d95cab173c11c597771ab444d355c61ad57a362a",
+  "per_seed": {
+    "41": {
+      "accuracy": {
+        "marker": 1.0,
+        "mlp": 1.0,
+        "teacher": 0.9994661458333334
+      },
+      "accuracy_bootstrap_seed": 703414,
+      "latency_bootstrap_seed": 713414,
+      "marker_speedup_vs_mlp": {
+        "ci95": [
+          4.130912199287258,
+          4.486548273641347
+        ],
+        "mean": 4.2973799739461915
+      },
+      "marker_speedup_vs_teacher": {
+        "ci95": [
+          76.57380163693887,
+          81.0505187970429
+        ],
+        "mean": 78.91170720621174
+      },
+      "mlp_minus_marker_pp": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "resamples": 10000,
+      "teacher_minus_marker_pp": {
+        "ci95": [
+          -0.07421875,
+          -0.03385416666666667
+        ],
+        "mean": -0.05339166666666668
+      }
+    },
+    "53": {
+      "accuracy": {
+        "marker": 1.0,
+        "mlp": 1.0,
+        "teacher": 0.9996223958333333
+      },
+      "accuracy_bootstrap_seed": 703415,
+      "latency_bootstrap_seed": 713415,
+      "marker_speedup_vs_mlp": {
+        "ci95": [
+          4.167637522596019,
+          4.317039364954326
+        ],
+        "mean": 4.24427388064881
+      },
+      "marker_speedup_vs_teacher": {
+        "ci95": [
+          74.23011505250695,
+          76.43704977831769
+        ],
+        "mean": 75.37607954693144
+      },
+      "mlp_minus_marker_pp": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "resamples": 10000,
+      "teacher_minus_marker_pp": {
+        "ci95": [
+          -0.053385416666666664,
+          -0.0234375
+        ],
+        "mean": -0.037801953125
+      }
+    },
+    "67": {
+      "accuracy": {
+        "marker": 1.0,
+        "mlp": 1.0,
+        "teacher": 0.9994140625
+      },
+      "accuracy_bootstrap_seed": 703416,
+      "latency_bootstrap_seed": 713416,
+      "marker_speedup_vs_mlp": {
+        "ci95": [
+          4.171250802667375,
+          4.544640964458464
+        ],
+        "mean": 4.334346814318093
+      },
+      "marker_speedup_vs_teacher": {
+        "ci95": [
+          77.26937067572068,
+          81.4691742561759
+        ],
+        "mean": 79.58691786898265
+      },
+      "mlp_minus_marker_pp": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "resamples": 10000,
+      "teacher_minus_marker_pp": {
+        "ci95": [
+          -0.078125,
+          -0.040364583333333336
+        ],
+        "mean": -0.05862708333333332
+      }
+    }
+  },
+  "prediction_shard_sha256": {
+    "route_predictions_seed41.jsonl": "5f5c5453e1dba7e5cd89f9d4a8d7e0bd74270b6cf4a0feba419d199daf2ec78a",
+    "route_predictions_seed53.jsonl": "ecb0fb0a71dd75a759407bbe47a80994fbc724169f8103828d091aac285f874d",
+    "route_predictions_seed67.jsonl": "f0483658fe401e0d1cb14b78210b575999f2592c7347b18555a8d78eb5209f2e"
+  },
+  "program_seed": 6841,
+  "query_count": 256,
+  "split": "development",
+  "status": "PASS",
+  "study_id": "R70"
+}

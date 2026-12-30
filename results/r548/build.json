@@ -1,0 +1,43 @@
+{
+  "data_ns": 274866620,
+  "revision": "31281cac130a35d468b0f4ee362f50f7a7277192",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "fits": {
+    "54801": {
+      "ns": 1482021357,
+      "epochs": 200,
+      "warnings": [
+        "Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet."
+      ]
+    },
+    "54802": {
+      "ns": 1147406570,
+      "epochs": 170,
+      "warnings": []
+    },
+    "54803": {
+      "ns": 1771389259,
+      "epochs": 194,
+      "warnings": []
+    }
+  },
+  "build_ns": {
+    "kahn54801": 399161656,
+    "guided54801": 774285633,
+    "raw54801": 743599794,
+    "dp54801": 424657255,
+    "pair754801": 1079362575,
+    "raw54802": 1080584763,
+    "pair754802": 1168475758,
+    "kahn54802": 472112978,
+    "guided54802": 1246348930,
+    "dp54802": 397429797,
+    "dp54803": 406354455,
+    "raw54803": 1063614178,
+    "guided54803": 1313087230,
+    "pair754803": 1411790310,
+    "kahn54803": 475881812
+  }
+}

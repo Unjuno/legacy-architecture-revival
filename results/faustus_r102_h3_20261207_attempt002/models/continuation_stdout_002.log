@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/legacy-architecture-revival/experiments/faustus_r102/continue_attempt002.py", line 325, in <module>
+    main()
+  File "/workspace/legacy-architecture-revival/experiments/faustus_r102/continue_attempt002.py", line 246, in main
+    row = fit_without_overwriting_partial(mode, seed, fit_records, dev_records,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/legacy-architecture-revival/experiments/faustus_r102/continue_attempt002.py", line 148, in fit_without_overwriting_partial
+    raise RuntimeError(f"best checkpoint epoch differs from interrupted partial for {mode}/{seed}")
+RuntimeError: best checkpoint epoch differs from interrupted partial for E/104011

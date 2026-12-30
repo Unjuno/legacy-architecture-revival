@@ -1,0 +1,20 @@
+{
+  "bootstrap_sha256": "23e4c345e945297f75e5cc73c6e884773f08fedf13f160f73ef9b18b73864ea8",
+  "data_sha256": "46b968997050a976a1e2bf2af2ddb4a85b9b682e96ef95059b4a6c10ceb641c6",
+  "error_count": 6,
+  "first_errors": [
+    "timing_coverage:41:marker",
+    "timing_coverage:41:mlp",
+    "timing_coverage:53:marker",
+    "timing_coverage:53:mlp",
+    "timing_coverage:67:marker",
+    "timing_coverage:67:mlp"
+  ],
+  "metrics_sha256": "9ea2f4beb437d7b480cf4fa8a16f2271fff62bfd09fcbf2c3f3658facfebe15f",
+  "prediction_rows": 14400,
+  "predictions_sha256": "89780141249513d93a0c1e36b3fb9f1b2b070e160ed26063b05875fabf918d4d",
+  "program_seed": 6713,
+  "query_count": 8,
+  "status": "FAIL",
+  "study_id": "R69"
+}

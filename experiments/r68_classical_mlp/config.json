@@ -1,0 +1,25 @@
+{
+  "study_id": "R68",
+  "version": 1,
+  "program_seeds": [6713, 6733, 6761],
+  "source_teacher_config": "experiments/r65_neural_to_rule/configuration_v3.json",
+  "teacher_seeds": [41, 53, 67],
+  "mlp_seeds": [41, 53, 67],
+  "data_seeds": {
+    "6713": {"train": 67131, "development": 67132, "confirmation": 67133},
+    "6733": {"train": 67331, "development": 67332, "confirmation": 67333},
+    "6761": {"train": 67611, "development": 67612, "confirmation": 67613}
+  },
+  "split_clusters": {"train": 6000, "development": 1200, "confirmation": 4800},
+  "entity_count_ranges_even_half_open": {"train": [16, 24], "development": [24, 40], "confirmation": [40, 64]},
+  "queries_per_cluster": 8,
+  "bootstrap": {"resamples": 10000, "base_seed": 671314, "unit": "graph_cluster", "seed_formula": "base_seed + 100*program_index + model_seed_index"},
+  "runtime": {"batch_size": 1, "threads": 1, "precision": "FP32", "timing_repeats": 3, "warmup_requests": 20},
+  "teacher": {"architecture": "R67 frozen query-marked 2-layer width-64 R-GCN", "width": 64, "seeds": [41,53,67], "learning_rate": 0.001, "weight_decay": 0.0001, "batch_clusters": 16, "max_epochs": 80, "early_stopping_patience": 8},
+  "mlp": {"input_features": 20, "hidden_width": 64, "hidden_layers": 2, "architecture": "20->64->64->1 ReLU", "seeds": [41,53,67], "learning_rate": 0.001, "weight_decay": 0.0001, "batch_queries": 256, "epochs": 100, "optimizer": "Adam", "loss": "binary_cross_entropy_with_logits", "final_epoch_only": true},
+  "classical": {"algorithm": "one_step_closure with the extracted 16 relation-pair rules; no oracle access"},
+  "program_sampler": "R65 v3 permutation of 16 ordered base-relation pairs, four assigned to each of derived relations 4..7",
+  "generator_rng": "NumPy PCG64 through numpy.random.default_rng",
+  "runtime_environment": {"python": "3.12", "torch": "2.6.0+cpu", "numpy": "2.3.5", "device": "cpu", "precision": "FP32", "threads": 1},
+  "energy": "NOT_MEASURED_UNLESS_CALIBRATED_METER_AVAILABLE"
+}

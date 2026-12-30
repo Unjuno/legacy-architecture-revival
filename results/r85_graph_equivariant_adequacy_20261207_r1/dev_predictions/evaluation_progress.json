@@ -1,0 +1,25 @@
+{
+  "code_lock_sha256": "1b4042e6ab581858c3f8242ade69eab19b94958d252bb16638ccd91b1181c823",
+  "completed_seeds": [
+    {
+      "accuracy": 0.9999375,
+      "prediction_sha256": "e0599147287f57a2048efe9fe64e583c8b89acb8abbbd7ba8b70363c794f08fc",
+      "seed": 8517
+    },
+    {
+      "accuracy": 0.9996875,
+      "prediction_sha256": "6c368d809ac41ecfb3e381a2e48b3a3a214911ccd1fb6871c1c843b03e960318",
+      "seed": 8529
+    },
+    {
+      "accuracy": 0.99978125,
+      "prediction_sha256": "90fd802d886a78e2864d3e72a3a675d966dbd12b9e661c89c7ef4055219c228b",
+      "seed": 8543
+    }
+  ],
+  "data_audit_sha256": "2d15d3164b2f424e2d3de5f468ce3c306ab3366216daedef4adbc427304982ae",
+  "dev_sha256": "61fba2319c26fa0925e7c4bd470c0f68b1350527ebfc34483051614d6960339d",
+  "pending_seeds": [],
+  "status": "DEV_PREDICTIONS_UNADJUDICATED",
+  "warning": "Partial dev scores are preserved but must not be interpreted as an adjudicated result."
+}

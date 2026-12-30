@@ -1,0 +1,412 @@
+{
+  "audit": "FrameNet current access/terms and candidate split metadata",
+  "decision": {
+    "frameNet_mirror_reuse": "NOT_CLEARED; third-party cc-by-2.0 declaration conflicts with NLTK's third-party CC BY 3.0 statement and neither grants upstream rights",
+    "framenetbrasil": "PARKED; NC terms and/or gated access and multimodal task mismatch",
+    "named_splits": "MIRROR_METADATA_ONLY; train/dev/test filenames are visible but source-document disjointness and upstream identity are unverified",
+    "upstream_terms": "UNRESOLVED; official app requires request/token flow and current Terms view contains TODO text"
+  },
+  "huggingface_candidates": {
+    "FrameNetBrasil/Audition": {
+      "api_etag": "W/\"7f9-UJ8AQlZBccJQ0PBZsZJe4Z+oYDg\"",
+      "card_license": "cc-by-nc-4.0",
+      "configs": [
+        {
+          "config_name": "visual objects",
+          "data_files": "data/VO.jsonl"
+        },
+        {
+          "config_name": "original audio transcriptions",
+          "data_files": "data/OA.jsonl"
+        },
+        {
+          "config_name": "audio descriptions",
+          "data_files": "data/AD.jsonl"
+        },
+        {
+          "config_name": "subtitles",
+          "data_files": "data/SUB.jsonl"
+        },
+        {
+          "config_name": "text overlays",
+          "data_files": "data/TXT.jsonl"
+        },
+        {
+          "config_name": "closed captions",
+          "data_files": "data/CC.jsonl"
+        }
+      ],
+      "file_metadata": [],
+      "gated": "auto",
+      "modified": "2026-02-20T19:41:24.000Z",
+      "repository_path_count": 8,
+      "repository_path_examples": [
+        ".gitattributes",
+        "README.md",
+        "data/AD.jsonl",
+        "data/CC.jsonl",
+        "data/OA.jsonl",
+        "data/SUB.jsonl",
+        "data/TXT.jsonl",
+        "data/VO.jsonl"
+      ],
+      "revision": "ac19954746cbbaedf0eec8ecad94b23795aead11",
+      "scope": "repository/card/tree metadata only; no file resolve, download, or content inspection",
+      "top_level_path_counts": {
+        ".gitattributes": 1,
+        "README.md": 1,
+        "data": 6
+      }
+    },
+    "FrameNetBrasil/FM30K": {
+      "api_etag": "W/\"1b0f-ZIn9YZkdneeJH0KzYEMlZBloydc\"",
+      "card_license": "cc-by-nc-4.0",
+      "configs": [
+        {
+          "config_name": "english (original)",
+          "data_files": [
+            {
+              "path": "data/framed30k/ENO/train.jsonl",
+              "split": "train"
+            },
+            {
+              "path": "data/framed30k/ENO/test.jsonl",
+              "split": "test"
+            },
+            {
+              "path": "data/framed30k/ENO/val.jsonl",
+              "split": "val"
+            }
+          ]
+        },
+        {
+          "config_name": "portuguese (translations from english)",
+          "data_files": [
+            {
+              "path": "data/framed30k/PTT/train.jsonl",
+              "split": "train"
+            },
+            {
+              "path": "data/framed30k/PTT/test.jsonl",
+              "split": "test"
+            },
+            {
+              "path": "data/framed30k/PTT/val.jsonl",
+              "split": "val"
+            }
+          ]
+        },
+        {
+          "config_name": "portuguese (new original captions)",
+          "data_files": [
+            {
+              "path": "data/framed30k/PTO/train.jsonl",
+              "split": "train"
+            },
+            {
+              "path": "data/framed30k/PTO/test.jsonl",
+              "split": "test"
+            },
+            {
+              "path": "data/framed30k/PTO/val.jsonl",
+              "split": "val"
+            }
+          ]
+        },
+        {
+          "config_name": "visual entities (annotated with captions)",
+          "data_files": [
+            {
+              "path": "data/framed30k/IMG_ENT_VWC/train.jsonl",
+              "split": "train"
+            },
+            {
+              "path": "data/framed30k/IMG_ENT_VWC/test.jsonl",
+              "split": "test"
+            },
+            {
+              "path": "data/framed30k/IMG_ENT_VWC/val.jsonl",
+              "split": "val"
+            }
+          ]
+        },
+        {
+          "config_name": "visual entities (annotated without captions)",
+          "data_files": [
+            {
+              "path": "data/framed30k/IMG_ENT_VNC/train.jsonl",
+              "split": "train"
+            },
+            {
+              "path": "data/framed30k/IMG_ENT_VNC/test.jsonl",
+              "split": "test"
+            },
+            {
+              "path": "data/framed30k/IMG_ENT_VNC/val.jsonl",
+              "split": "val"
+            }
+          ]
+        },
+        {
+          "config_name": "visual events (annotated with captions)",
+          "data_files": [
+            {
+              "path": "data/framed30k/IMG_EV_VWC/train.jsonl",
+              "split": "train"
+            },
+            {
+              "path": "data/framed30k/IMG_EV_VWC/test.jsonl",
+              "split": "test"
+            },
+            {
+              "path": "data/framed30k/IMG_EV_VWC/val.jsonl",
+              "split": "val"
+            }
+          ]
+        },
+        {
+          "config_name": "visual events (annotated without captions)",
+          "data_files": [
+            {
+              "path": "data/framed30k/IMG_EV_VNC/train.jsonl",
+              "split": "train"
+            },
+            {
+              "path": "data/framed30k/IMG_EV_VNC/test.jsonl",
+              "split": "test"
+            },
+            {
+              "path": "data/framed30k/IMG_EV_VNC/val.jsonl",
+              "split": "val"
+            }
+          ]
+        }
+      ],
+      "file_metadata": [],
+      "gated": "auto",
+      "modified": "2025-04-25T15:22:47.000Z",
+      "repository_path_count": 68,
+      "repository_path_examples": [
+        ".gitattributes",
+        "README.md",
+        "data/flickr30k/captions (ptt).txt",
+        "data/flickr30k/captions.txt",
+        "data/framed30k/ENO/test.jsonl",
+        "data/framed30k/ENO/train.jsonl",
+        "data/framed30k/ENO/val.jsonl",
+        "data/framed30k/IMG_ENT_VNC/test.jsonl",
+        "data/framed30k/IMG_ENT_VNC/train.jsonl",
+        "data/framed30k/IMG_ENT_VNC/val.jsonl",
+        "data/framed30k/IMG_ENT_VWC/test.jsonl",
+        "data/framed30k/IMG_ENT_VWC/train.jsonl",
+        "data/framed30k/IMG_ENT_VWC/val.jsonl",
+        "data/framed30k/IMG_EV_VNC/test.jsonl",
+        "data/framed30k/IMG_EV_VNC/train.jsonl",
+        "data/framed30k/IMG_EV_VNC/val.jsonl",
+        "data/framed30k/IMG_EV_VWC/test.jsonl",
+        "data/framed30k/IMG_EV_VWC/train.jsonl",
+        "data/framed30k/IMG_EV_VWC/val.jsonl",
+        "data/framed30k/PTO/test.jsonl"
+      ],
+      "revision": "c8eecac7b3ae69351add72a4388d52b0fb14c5cf",
+      "scope": "repository/card/tree metadata only; no file resolve, download, or content inspection",
+      "top_level_path_counts": {
+        ".gitattributes": 1,
+        "README.md": 1,
+        "data": 62,
+        "scripts": 4
+      }
+    },
+    "FrameNetBrasil/Frame2": {
+      "api_etag": "W/\"6eb-S4NvElsrhbHJ5RvCS9R7CO0/Y5Q\"",
+      "card_license": "cc",
+      "configs": [
+        {
+          "config_name": "visual",
+          "data_files": "data/VO.jsonl"
+        },
+        {
+          "config_name": "portuguese transcription",
+          "data_files": "data/PT.jsonl"
+        },
+        {
+          "config_name": "english transcription",
+          "data_files": "data/EN.jsonl"
+        }
+      ],
+      "file_metadata": [],
+      "gated": "auto",
+      "modified": "2024-09-19T21:44:27.000Z",
+      "repository_path_count": 5,
+      "repository_path_examples": [
+        ".gitattributes",
+        "README.md",
+        "data/EN.jsonl",
+        "data/PT.jsonl",
+        "data/VO.jsonl"
+      ],
+      "revision": "df7cd7564aead46771174068f9b0affae553613b",
+      "scope": "repository/card/tree metadata only; no file resolve, download, or content inspection",
+      "top_level_path_counts": {
+        ".gitattributes": 1,
+        "README.md": 1,
+        "data": 3
+      }
+    },
+    "FrameNetBrasil/FramedNews": {
+      "api_etag": "W/\"42ec8-vdBOfbhTlH4mlwH5cBWW6My77Ws\"",
+      "card_license": "cc-by-nc-4.0",
+      "configs": [
+        {
+          "config_name": "images",
+          "data_files": "images/data/*.jsonl"
+        },
+        {
+          "config_name": "videos",
+          "data_files": "videos/data/*.jsonl"
+        }
+      ],
+      "file_metadata": [],
+      "gated": false,
+      "modified": "2026-04-26T15:26:47.000Z",
+      "repository_path_count": 6798,
+      "repository_path_examples": [
+        ".gitattributes",
+        "README.md",
+        "images/data/images.jsonl",
+        "images/images/00002.jpg",
+        "images/images/00005.jpg",
+        "images/images/00008.jpg",
+        "images/images/00010.jpg",
+        "images/images/00012.jpg",
+        "images/images/00013.jpg",
+        "images/images/00014.jpg",
+        "images/images/00016.jpg",
+        "images/images/00017.jpg",
+        "images/images/00019.jpg",
+        "images/images/00021.jpg",
+        "images/images/00022.jpg",
+        "images/images/00024.jpg",
+        "images/images/00025.jpg",
+        "images/images/00027.jpg",
+        "images/images/00028.jpg",
+        "images/images/00031.jpg"
+      ],
+      "revision": "b0ad4edccfe30336792dc507c0f8e2a1f61e6382",
+      "scope": "repository/card/tree metadata only; no file resolve, download, or content inspection",
+      "top_level_path_counts": {
+        ".gitattributes": 1,
+        "README.md": 1,
+        "images": 6794,
+        "videos": 2
+      }
+    },
+    "liyucheng/FrameNet_v17": {
+      "api_etag": "W/\"333-OWi9Wyk9B/lIVt6F0GfNWdgvQrQ\"",
+      "card_license": "cc-by-2.0",
+      "configs": null,
+      "file_metadata": [
+        {
+          "oid": "e684a320d3f76baeb2030c5a2dada056ddadb0c0",
+          "path": ".gitattributes",
+          "size": 2386
+        },
+        {
+          "oid": "8afb04ba7003af05a1717679c30733ca00388022",
+          "path": "FrameNet_v17.py",
+          "size": 23660
+        },
+        {
+          "oid": "3e1f13b9cbbc2a2843b2057ede13b865fb0f490f",
+          "path": "README.md",
+          "size": 27
+        },
+        {
+          "oid": "55f043570cec05465dd2c198a53bdae260059d17",
+          "path": "fn1.7/fn1.7.dev.syntaxnet.conll",
+          "size": 3835258
+        },
+        {
+          "oid": "7f5b6cb9693a8e5723dfe67b7ea9b55efc27508b",
+          "path": "fn1.7/fn1.7.dev.syntaxnet.conll.sents",
+          "size": 53974
+        },
+        {
+          "oid": "f9de286d165f45975f91c4d6769438fc90f05852",
+          "path": "fn1.7/fn1.7.fulltext.train.syntaxnet.conll",
+          "size": 27819031
+        },
+        {
+          "oid": "f6e3562f1322b980950c73a38cd811e8c6762185",
+          "path": "fn1.7/fn1.7.fulltext.train.syntaxnet.conll.sents",
+          "size": 823251
+        },
+        {
+          "oid": "4f1bb3f20234ea2387cb8a68b3c6eddd6997230b",
+          "path": "fn1.7/fn1.7.test.syntaxnet.conll",
+          "size": 8586456
+        },
+        {
+          "oid": "2b4d395570c27c87d237345a46e38a63b0994781",
+          "path": "fn1.7/fn1.7.test.syntaxnet.conll.sents",
+          "size": 200677
+        }
+      ],
+      "gated": false,
+      "modified": "2023-08-31T10:47:56.000Z",
+      "repository_path_count": 9,
+      "repository_path_examples": [
+        ".gitattributes",
+        "FrameNet_v17.py",
+        "README.md",
+        "fn1.7/fn1.7.dev.syntaxnet.conll",
+        "fn1.7/fn1.7.dev.syntaxnet.conll.sents",
+        "fn1.7/fn1.7.fulltext.train.syntaxnet.conll",
+        "fn1.7/fn1.7.fulltext.train.syntaxnet.conll.sents",
+        "fn1.7/fn1.7.test.syntaxnet.conll",
+        "fn1.7/fn1.7.test.syntaxnet.conll.sents"
+      ],
+      "revision": "1dfe7250a453d1d8991d050475a3ebb645ccf0da",
+      "scope": "repository/card/tree metadata only; no file resolve, download, or content inspection",
+      "top_level_path_counts": {
+        ".gitattributes": 1,
+        "FrameNet_v17.py": 1,
+        "README.md": 1,
+        "fn1.7": 6
+      }
+    }
+  },
+  "nltk_third_party_metadata": {
+    "branch_commit": "550b6625bcef1f2abff2ff770a5a0d272c9c6b2a",
+    "branch_commit_date": "2026-07-01T00:40:19Z",
+    "index_sha256": "97dce5e72320cd9850b7c20130196006710c18f9c03134c822a37da330198bf6",
+    "index_url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/index.xml",
+    "license_summary_sha256": "4285f61badbbdc755811f1f5a61e3dd341a516ff2343490819b019fd8f674ff9",
+    "license_summary_url": "https://github.com/nltk/nltk_data/blob/gh-pages/DATASET-LICENSES.md",
+    "package_entry_xml": "<package id=\"framenet_v17\" name=\"FrameNet 1.7\" author=\"Collin F. Baker\" license=\"Creative Commons Attribution 3.0 Unported License\" webpage=\"http://framenet.icsi.berkeley.edu\" unzip=\"1\" unzipped_size=\"855026962\" size=\"99207152\" checksum=\"aaef1cfdcf37000cf2a5c562407fbddb\" sha256_checksum=\"22f6aad6fb799ba4dbed0440714e1118442ad7d7345351de37428581284f471c\" subdir=\"corpora\" url=\"https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/framenet_v17.zip\" />",
+    "summary_scope_note": "convenience summary; not legal advice; verify sensitive/reuse cases with original source",
+    "warning": "third-party declaration; not an upstream FrameNet permission grant"
+  },
+  "observed_at_utc": "2026-12-07T07:55:10.440434+00:00",
+  "official_site": {
+    "bundle_etag": "\"6af440ba-82c19\"",
+    "bundle_sha256": "91cdaef958ea3addb39426fdfd10cc05cb86ab926ae478fe9f863ca86f4b2d2f",
+    "bundle_url": "https://framenet.icsi.berkeley.edu/assets/index-7cc8b133.js",
+    "content_type": "text/html",
+    "observed_strings": {
+      "\"framenet_v17.zip\"": true,
+      "FrameNet Data Licensing Request": true,
+      "Please provide a URL to a website that shows the nature of your research": true,
+      "TODO: Info on FrameNet terms will go here": true,
+      "The FrameNet data can currently be requested ": true,
+      "The full name of your institution": true,
+      "download-data?token=": true,
+      "validate-token": true
+    },
+    "scope": "official app code/UI only; did not submit form, request a token, call protected download route, or fetch corpus data",
+    "sha256_shell": "b45db605d64342ceac2f1b2140c0b2ff97ece9c4d667e167bafbce40d1ebb1ad",
+    "status": 200,
+    "url": "https://framenet.icsi.berkeley.edu/data-request"
+  },
+  "scope": "metadata and public site application code only; no corpora, examples, annotations, or protected download requests"
+}

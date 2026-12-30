@@ -1,0 +1,1113 @@
+{
+  "status": "PASS_INDEPENDENT_MECHANICS_AUDIT",
+  "predictions_replayed": 120960,
+  "unique_prediction_ids": 120960,
+  "condition_summaries": [
+    {
+      "load": 32,
+      "radius": 18,
+      "flips": 0,
+      "n": 480,
+      "sdm_exact_accuracy": 0.9270833333333334,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -0.07291666666666667,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.8958333333333334,
+          0.95625
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -0.10416666666666667,
+          -0.04375
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 35,
+      "mean_active_locations": 2.6979166666666665,
+      "mean_tie_bits": 0.0
+    },
+    {
+      "load": 32,
+      "radius": 18,
+      "flips": 4,
+      "n": 480,
+      "sdm_exact_accuracy": 0.6020833333333333,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -0.39791666666666664,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.54375,
+          0.65625
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -0.45625,
+          -0.34375
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 46,
+      "mean_active_locations": 2.48125,
+      "mean_tie_bits": 75.74166666666666
+    },
+    {
+      "load": 32,
+      "radius": 18,
+      "flips": 8,
+      "n": 480,
+      "sdm_exact_accuracy": 0.3541666666666667,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -0.6458333333333334,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.3,
+          0.425
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -0.7,
+          -0.575
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 48,
+      "mean_active_locations": 2.4458333333333333,
+      "mean_tie_bits": 133.08125
+    },
+    {
+      "load": 32,
+      "radius": 18,
+      "flips": 16,
+      "n": 480,
+      "sdm_exact_accuracy": 0.06458333333333334,
+      "nearest_exact_accuracy": 0.9979166666666667,
+      "paired_sdm_minus_nearest": -0.9333333333333333,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.029166666666666667,
+          0.1
+        ],
+        "nearest": [
+          0.9916666666666667,
+          1.0
+        ],
+        "paired_difference": [
+          -0.9708333333333333,
+          -0.8979166666666667
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 31,
+      "mean_active_locations": 2.6395833333333334,
+      "mean_tie_bits": 216.25625
+    },
+    {
+      "load": 32,
+      "radius": 22,
+      "flips": 0,
+      "n": 480,
+      "sdm_exact_accuracy": 1.0,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": 0.0,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          1.0,
+          1.0
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          0.0,
+          0.0
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 69.18125,
+      "mean_tie_bits": 0.0
+    },
+    {
+      "load": 32,
+      "radius": 22,
+      "flips": 4,
+      "n": 480,
+      "sdm_exact_accuracy": 1.0,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": 0.0,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          1.0,
+          1.0
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          0.0,
+          0.0
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 69.39791666666666,
+      "mean_tie_bits": 0.0
+    },
+    {
+      "load": 32,
+      "radius": 22,
+      "flips": 8,
+      "n": 480,
+      "sdm_exact_accuracy": 0.85625,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -0.14375,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.8125,
+          0.8958333333333334
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -0.1875,
+          -0.10416666666666667
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 68.95416666666667,
+      "mean_tie_bits": 0.1875
+    },
+    {
+      "load": 32,
+      "radius": 22,
+      "flips": 16,
+      "n": 480,
+      "sdm_exact_accuracy": 0.07916666666666666,
+      "nearest_exact_accuracy": 0.9979166666666667,
+      "paired_sdm_minus_nearest": -0.91875,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.041666666666666664,
+          0.1125
+        ],
+        "nearest": [
+          0.9916666666666667,
+          1.0
+        ],
+        "paired_difference": [
+          -0.95625,
+          -0.8875
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 68.84583333333333,
+      "mean_tie_bits": 7.085416666666666
+    },
+    {
+      "load": 32,
+      "radius": 26,
+      "flips": 0,
+      "n": 480,
+      "sdm_exact_accuracy": 0.010416666666666666,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -0.9895833333333334,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.0,
+          0.025
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -1.0,
+          -0.975
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 689.86875,
+      "mean_tie_bits": 0.05
+    },
+    {
+      "load": 32,
+      "radius": 26,
+      "flips": 4,
+      "n": 480,
+      "sdm_exact_accuracy": 0.0,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -1.0,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.0,
+          0.0
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -1.0,
+          -1.0
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 690.2895833333333,
+      "mean_tie_bits": 0.1625
+    },
+    {
+      "load": 32,
+      "radius": 26,
+      "flips": 8,
+      "n": 480,
+      "sdm_exact_accuracy": 0.0,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -1.0,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.0,
+          0.0
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -1.0,
+          -1.0
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 690.8520833333333,
+      "mean_tie_bits": 0.225
+    },
+    {
+      "load": 32,
+      "radius": 26,
+      "flips": 16,
+      "n": 480,
+      "sdm_exact_accuracy": 0.0,
+      "nearest_exact_accuracy": 0.9979166666666667,
+      "paired_sdm_minus_nearest": -0.9979166666666667,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.0,
+          0.0
+        ],
+        "nearest": [
+          0.9916666666666667,
+          1.0
+        ],
+        "paired_difference": [
+          -1.0,
+          -0.9916666666666667
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 691.1104166666667,
+      "mean_tie_bits": 0.28125
+    },
+    {
+      "load": 128,
+      "radius": 18,
+      "flips": 0,
+      "n": 1920,
+      "sdm_exact_accuracy": 0.9109375,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -0.0890625,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.89375,
+          0.9302083333333333
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -0.10625,
+          -0.06979166666666667
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 150,
+      "mean_active_locations": 2.5484375,
+      "mean_tie_bits": 1.315625
+    },
+    {
+      "load": 128,
+      "radius": 18,
+      "flips": 4,
+      "n": 1920,
+      "sdm_exact_accuracy": 0.5598958333333334,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -0.4401041666666667,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.5307291666666667,
+          0.584375
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -0.46927083333333336,
+          -0.415625
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 130,
+      "mean_active_locations": 2.56875,
+      "mean_tie_bits": 83.84427083333334
+    },
+    {
+      "load": 128,
+      "radius": 18,
+      "flips": 8,
+      "n": 1920,
+      "sdm_exact_accuracy": 0.3182291666666667,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -0.6817708333333333,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.3,
+          0.33645833333333336
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -0.7,
+          -0.6635416666666667
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 154,
+      "mean_active_locations": 2.560416666666667,
+      "mean_tie_bits": 136.9484375
+    },
+    {
+      "load": 128,
+      "radius": 18,
+      "flips": 16,
+      "n": 1920,
+      "sdm_exact_accuracy": 0.07760416666666667,
+      "nearest_exact_accuracy": 0.9979166666666667,
+      "paired_sdm_minus_nearest": -0.9203125,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.057291666666666664,
+          0.09895833333333333
+        ],
+        "nearest": [
+          0.9942708333333333,
+          1.0
+        ],
+        "paired_difference": [
+          -0.9411458333333333,
+          -0.8984375
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 158,
+      "mean_active_locations": 2.543229166666667,
+      "mean_tie_bits": 193.44947916666666
+    },
+    {
+      "load": 128,
+      "radius": 22,
+      "flips": 0,
+      "n": 1920,
+      "sdm_exact_accuracy": 1.0,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": 0.0,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          1.0,
+          1.0
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          0.0,
+          0.0
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 69.225,
+      "mean_tie_bits": 0.0
+    },
+    {
+      "load": 128,
+      "radius": 22,
+      "flips": 4,
+      "n": 1920,
+      "sdm_exact_accuracy": 0.5359375,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -0.4640625,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.5036458333333333,
+          0.5677083333333334
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -0.49635416666666665,
+          -0.4322916666666667
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 68.9796875,
+      "mean_tie_bits": 0.28958333333333336
+    },
+    {
+      "load": 128,
+      "radius": 22,
+      "flips": 8,
+      "n": 1920,
+      "sdm_exact_accuracy": 0.03125,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -0.96875,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.021875,
+          0.0453125
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -0.978125,
+          -0.9546875
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 68.91614583333333,
+      "mean_tie_bits": 1.971875
+    },
+    {
+      "load": 128,
+      "radius": 22,
+      "flips": 16,
+      "n": 1920,
+      "sdm_exact_accuracy": 0.0,
+      "nearest_exact_accuracy": 0.9979166666666667,
+      "paired_sdm_minus_nearest": -0.9979166666666667,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.0,
+          0.0
+        ],
+        "nearest": [
+          0.9942708333333333,
+          1.0
+        ],
+        "paired_difference": [
+          -1.0,
+          -0.9942708333333333
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 69.36302083333334,
+      "mean_tie_bits": 6.447916666666667
+    },
+    {
+      "load": 128,
+      "radius": 26,
+      "flips": 0,
+      "n": 1920,
+      "sdm_exact_accuracy": 0.0,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -1.0,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.0,
+          0.0
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -1.0,
+          -1.0
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 690.7453125,
+      "mean_tie_bits": 0.09322916666666667
+    },
+    {
+      "load": 128,
+      "radius": 26,
+      "flips": 4,
+      "n": 1920,
+      "sdm_exact_accuracy": 0.0,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -1.0,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.0,
+          0.0
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -1.0,
+          -1.0
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 690.9651041666667,
+      "mean_tie_bits": 0.1078125
+    },
+    {
+      "load": 128,
+      "radius": 26,
+      "flips": 8,
+      "n": 1920,
+      "sdm_exact_accuracy": 0.0,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -1.0,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.0,
+          0.0
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -1.0,
+          -1.0
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 691.0927083333333,
+      "mean_tie_bits": 0.13020833333333334
+    },
+    {
+      "load": 128,
+      "radius": 26,
+      "flips": 16,
+      "n": 1920,
+      "sdm_exact_accuracy": 0.0,
+      "nearest_exact_accuracy": 0.9979166666666667,
+      "paired_sdm_minus_nearest": -0.9979166666666667,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.0,
+          0.0
+        ],
+        "nearest": [
+          0.9947916666666666,
+          1.0
+        ],
+        "paired_difference": [
+          -1.0,
+          -0.9947916666666666
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 691.0041666666667,
+      "mean_tie_bits": 0.1390625
+    },
+    {
+      "load": 512,
+      "radius": 18,
+      "flips": 0,
+      "n": 7680,
+      "sdm_exact_accuracy": 0.8794270833333333,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -0.12057291666666667,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.867705078125,
+          0.88828125
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -0.132294921875,
+          -0.11171875
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 612,
+      "mean_active_locations": 2.531510416666667,
+      "mean_tie_bits": 4.135416666666667
+    },
+    {
+      "load": 512,
+      "radius": 18,
+      "flips": 4,
+      "n": 7680,
+      "sdm_exact_accuracy": 0.4610677083333333,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -0.5389322916666667,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.44283854166666664,
+          0.4825520833333333
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -0.5571614583333333,
+          -0.5174479166666667
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 612,
+      "mean_active_locations": 2.505989583333333,
+      "mean_tie_bits": 77.15716145833333
+    },
+    {
+      "load": 512,
+      "radius": 18,
+      "flips": 8,
+      "n": 7680,
+      "sdm_exact_accuracy": 0.22473958333333333,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -0.7752604166666667,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.21484375,
+          0.23671875
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -0.78515625,
+          -0.76328125
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 652,
+      "mean_active_locations": 2.4934895833333335,
+      "mean_tie_bits": 119.02604166666667
+    },
+    {
+      "load": 512,
+      "radius": 18,
+      "flips": 16,
+      "n": 7680,
+      "sdm_exact_accuracy": 0.03997395833333333,
+      "nearest_exact_accuracy": 0.9850260416666666,
+      "paired_sdm_minus_nearest": -0.9450520833333333,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.032942708333333334,
+          0.04674479166666667
+        ],
+        "nearest": [
+          0.9791666666666666,
+          0.989453125
+        ],
+        "paired_difference": [
+          -0.9526041666666667,
+          -0.9375
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 612,
+      "mean_active_locations": 2.52109375,
+      "mean_tie_bits": 157.120703125
+    },
+    {
+      "load": 512,
+      "radius": 22,
+      "flips": 0,
+      "n": 7680,
+      "sdm_exact_accuracy": 0.41705729166666666,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -0.5829427083333333,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.39921875,
+          0.437109375
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -0.60078125,
+          -0.562890625
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 69.04049479166666,
+      "mean_tie_bits": 0.10859375
+    },
+    {
+      "load": 512,
+      "radius": 22,
+      "flips": 4,
+      "n": 7680,
+      "sdm_exact_accuracy": 0.0,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -1.0,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.0,
+          0.0
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -1.0,
+          -1.0
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 68.97825520833334,
+      "mean_tie_bits": 1.6190104166666666
+    },
+    {
+      "load": 512,
+      "radius": 22,
+      "flips": 8,
+      "n": 7680,
+      "sdm_exact_accuracy": 0.0,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -1.0,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.0,
+          0.0
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -1.0,
+          -1.0
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 68.96497395833333,
+      "mean_tie_bits": 2.730729166666667
+    },
+    {
+      "load": 512,
+      "radius": 22,
+      "flips": 16,
+      "n": 7680,
+      "sdm_exact_accuracy": 0.0,
+      "nearest_exact_accuracy": 0.9850260416666666,
+      "paired_sdm_minus_nearest": -0.9850260416666666,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.0,
+          0.0
+        ],
+        "nearest": [
+          0.9791666666666666,
+          0.989453125
+        ],
+        "paired_difference": [
+          -0.989453125,
+          -0.9791666666666666
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 69.09375,
+      "mean_tie_bits": 3.7427083333333333
+    },
+    {
+      "load": 512,
+      "radius": 26,
+      "flips": 0,
+      "n": 7680,
+      "sdm_exact_accuracy": 0.0,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -1.0,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.0,
+          0.0
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -1.0,
+          -1.0
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 690.49296875,
+      "mean_tie_bits": 0.06458333333333334
+    },
+    {
+      "load": 512,
+      "radius": 26,
+      "flips": 4,
+      "n": 7680,
+      "sdm_exact_accuracy": 0.0,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -1.0,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.0,
+          0.0
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -1.0,
+          -1.0
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 691.115234375,
+      "mean_tie_bits": 0.06731770833333334
+    },
+    {
+      "load": 512,
+      "radius": 26,
+      "flips": 8,
+      "n": 7680,
+      "sdm_exact_accuracy": 0.0,
+      "nearest_exact_accuracy": 1.0,
+      "paired_sdm_minus_nearest": -1.0,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.0,
+          0.0
+        ],
+        "nearest": [
+          1.0,
+          1.0
+        ],
+        "paired_difference": [
+          -1.0,
+          -1.0
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 690.3385416666666,
+      "mean_tie_bits": 0.06588541666666667
+    },
+    {
+      "load": 512,
+      "radius": 26,
+      "flips": 16,
+      "n": 7680,
+      "sdm_exact_accuracy": 0.0,
+      "nearest_exact_accuracy": 0.9850260416666666,
+      "paired_sdm_minus_nearest": -0.9850260416666666,
+      "seed_cluster_bootstrap_95": {
+        "sdm": [
+          0.0,
+          0.0
+        ],
+        "nearest": [
+          0.9791666666666666,
+          0.989453125
+        ],
+        "paired_difference": [
+          -0.989453125,
+          -0.9791666666666666
+        ],
+        "resamples": 10000,
+        "seed": 20261206,
+        "cluster_unit": "crossed episode-seed \u00d7 address-bank resampling; query rows nested"
+      },
+      "empty_reads": 0,
+      "mean_active_locations": 690.3399739583333,
+      "mean_tie_bits": 0.06783854166666667
+    }
+  ],
+  "pilot_pattern_replication": {
+    "decision": "PASS_PILOT_PATTERN_REPLICATION",
+    "primary_load128_radius22": {
+      "0": {
+        "observed": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "threshold_side": "lower",
+        "threshold": 0.95,
+        "pass": true,
+        "fail": false
+      },
+      "4": {
+        "observed": 0.5359375,
+        "ci95": [
+          0.5036458333333333,
+          0.5677083333333334
+        ],
+        "threshold_side": "upper",
+        "threshold": 0.7,
+        "pass": true,
+        "fail": false
+      },
+      "8": {
+        "observed": 0.03125,
+        "ci95": [
+          0.021875,
+          0.0453125
+        ],
+        "threshold_side": "upper",
+        "threshold": 0.1,
+        "pass": true,
+        "fail": false
+      },
+      "16": {
+        "observed": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "threshold_side": "upper",
+        "threshold": 0.01,
+        "pass": true,
+        "fail": false
+      }
+    },
+    "nearest_lower_ci_all_noise_levels_at_least_0.95": true,
+    "clean_load128_minus_load512": {
+      "mean": 0.5829427083333333,
+      "ci95": [
+        0.56275390625,
+        0.600263671875
+      ],
+      "threshold": 0.2
+    }
+  },
+  "timing_rows": 270,
+  "runner_sha256": "271f417ed7de257776973ce6c1d4e1cddc9be2d5af65ace6945412b6a36032b7",
+  "verifier_sha256": "7873703b5491010946aa8ade9cdfe543782dbc70e4cfc1c9d37ae1633209f819",
+  "claims": "synthetic mechanics only; not H1/H2/H3 or historical causation"
+}

@@ -1,0 +1,125 @@
+{
+  "C": 697,
+  "G_requests": 105,
+  "channels": [
+    {
+      "rates": [
+        1,
+        9
+      ],
+      "stop_probability": 0.02298207242880378,
+      "requests": 162.5868823949756,
+      "G_exact": 713.03,
+      "exact": 712.6615973789662,
+      "saved": -0.5484464989997675,
+      "minimum_block": 3183,
+      "sampled_requests": [
+        165,
+        165,
+        165
+      ],
+      "sampled_expected": [
+        713.03,
+        713.03,
+        713.03
+      ],
+      "matched_random_exact": 712.6615973789662
+    },
+    {
+      "rates": [
+        5,
+        20
+      ],
+      "stop_probability": 0.1843420381625,
+      "requests": 145.6440859929375,
+      "G_exact": 709.15,
+      "exact": 706.9102442363256,
+      "saved": -0.38708653326607156,
+      "minimum_block": 397,
+      "sampled_requests": [
+        152,
+        149,
+        165
+      ],
+      "sampled_expected": [
+        707.9,
+        705.2,
+        709.15
+      ],
+      "matched_random_exact": 706.9102442363256
+    },
+    {
+      "rates": [
+        20,
+        5
+      ],
+      "stop_probability": 0.5298185216,
+      "requests": 109.369055232,
+      "G_exact": 703.6,
+      "exact": 700.1031977574401,
+      "saved": -0.041610049828571416,
+      "minimum_block": 139,
+      "sampled_requests": [
+        134,
+        118,
+        91
+      ],
+      "sampled_expected": [
+        701.95,
+        698.9,
+        700.65
+      ],
+      "matched_random_exact": 700.1031977574401
+    },
+    {
+      "rates": [
+        30,
+        30
+      ],
+      "stop_probability": 0.8506916541,
+      "requests": 75.6773763195,
+      "G_exact": 694.3,
+      "exact": 696.59686746607,
+      "saved": 0.27926308267142863,
+      "minimum_block": 86,
+      "sampled_requests": [
+        83,
+        83,
+        60
+      ],
+      "sampled_expected": [
+        696.5,
+        696.5,
+        697.0
+      ],
+      "matched_random_exact": 696.59686746607
+    }
+  ],
+  "check_ns": [
+    2283.0,
+    2529.5,
+    110178.0
+  ],
+  "stale_high": {
+    "requests": 162.5868823949756,
+    "exact": 694.3620515955577
+  },
+  "tests": {
+    "high_savings": {
+      "lo": 0.1278000878349398,
+      "hi": 0.3855753750302326,
+      "status": "PASS"
+    },
+    "high_vs_C": {
+      "lo": -0.0020218838507291667,
+      "hi": 0.0010303831162369783,
+      "status": "PASS"
+    },
+    "nominal_vs_G": {
+      "lo": -0.0007594880687615029,
+      "hi": -0.00022293089049115283,
+      "status": "PASS"
+    }
+  },
+  "status": "PASS"
+}

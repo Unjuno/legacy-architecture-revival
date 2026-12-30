@@ -1,0 +1,4 @@
+# Runtime tested in the shared CPU environment; exact interpreter below.
+# Python 3.12.14
+torch==2.6.0+cpu
+numpy==2.5.5

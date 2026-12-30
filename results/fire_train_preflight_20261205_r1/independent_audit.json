@@ -1,0 +1,11 @@
+{
+  "audit": "PASS_R31_INDEPENDENT_TRAIN_PREFLIGHT_REPLAY",
+  "dev_opened": false,
+  "preflight_status": "PARKED_SCHEMA_OR_SOURCE_MISMATCH",
+  "profile_matches": true,
+  "record_count": 2117,
+  "source_git_blob_sha1": "342d7f02b88a86657610bffc5f72e2c18b23b7e4",
+  "source_sha256": "34c4fe9b6cc59338aceda1493ddc5a3385d2f007056825329f9b00c80f8f1372",
+  "test_opened": false,
+  "verifier_sha256": "3ad69bd8cc0788c4d911079478facd24bef8942d5c7a0fc74cd8df69cad8404b"
+}

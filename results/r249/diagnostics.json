@@ -1,0 +1,27 @@
+{
+  "J-j": {
+    "words": 34,
+    "better": 16,
+    "worse": 12,
+    "same": 740
+  },
+  "c-d": {
+    "words": 162,
+    "better": 33,
+    "worse": 13,
+    "same": 722
+  },
+  "c-j": {
+    "words": -4,
+    "better": 21,
+    "worse": 24,
+    "same": 723
+  },
+  "wide": {
+    "saving_us": 4.135576382107205,
+    "compile_recovery_batches": 6506.1013659062955
+  },
+  "narrow": {
+    "saving_us": 0.7400075005425345
+  }
+}

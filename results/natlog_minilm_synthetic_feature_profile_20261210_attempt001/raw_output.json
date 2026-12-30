@@ -1,0 +1,115 @@
+{
+  "batch_profiles": [
+    {
+      "batch_size": 1,
+      "contexts": 192,
+      "contexts_per_second": 85.24309571203962,
+      "feature_sha256": "28f7c5376bdff22b8fc822be35d8fe7d90d5124f3b2b548d5999ae4164495cba",
+      "feature_shape": [
+        192,
+        384
+      ],
+      "seconds": 2.2523818310000934
+    },
+    {
+      "batch_size": 8,
+      "contexts": 192,
+      "contexts_per_second": 241.10276789489149,
+      "feature_sha256": "28f7c5376bdff22b8fc822be35d8fe7d90d5124f3b2b548d5999ae4164495cba",
+      "feature_shape": [
+        192,
+        384
+      ],
+      "seconds": 0.7963409200001479
+    },
+    {
+      "batch_size": 32,
+      "contexts": 192,
+      "contexts_per_second": 237.3091201466769,
+      "feature_sha256": "28f7c5376bdff22b8fc822be35d8fe7d90d5124f3b2b548d5999ae4164495cba",
+      "feature_shape": [
+        192,
+        384
+      ],
+      "seconds": 0.8090713069996127
+    }
+  ],
+  "feature_extraction_seconds_batch32": 99.40307816700079,
+  "five_seed_head_fits": [
+    {
+      "coefficients_finite": true,
+      "n_iter": [
+        200
+      ],
+      "seconds": 5.9846261520015105,
+      "seed": 7301
+    },
+    {
+      "coefficients_finite": true,
+      "n_iter": [
+        200
+      ],
+      "seconds": 5.367348874000527,
+      "seed": 7302
+    },
+    {
+      "coefficients_finite": true,
+      "n_iter": [
+        200
+      ],
+      "seconds": 5.3153278499994485,
+      "seed": 7303
+    },
+    {
+      "coefficients_finite": true,
+      "n_iter": [
+        200
+      ],
+      "seconds": 6.144213722000131,
+      "seed": 7304
+    },
+    {
+      "coefficients_finite": true,
+      "n_iter": [
+        200
+      ],
+      "seconds": 5.9936422770006175,
+      "seed": 7305
+    }
+  ],
+  "limits": [
+    "synthetic contexts only",
+    "no WHiC/FraCaS or WordNet accessed",
+    "no accuracy or H1/H2/H3 result",
+    "feature cache is in memory and not archived",
+    "pairing/pooling is a project representation choice",
+    "CPU-specific profile only"
+  ],
+  "model": {
+    "bytes": 90868376,
+    "path": "/tmp/legacy-minilm-1110a243/model.safetensors",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+  },
+  "model_files_total_bytes": 91567205,
+  "model_license": "Apache-2.0 per pinned Hub metadata",
+  "model_load_seconds_after_imports": 0.6897799450016464,
+  "pair_feature_cache_bytes": 36864000,
+  "pair_feature_cache_sha256": "9febaff591d2b7ddcbf7e78ee7e8eb5bd4be81196f44cebdb826ad42e0e08912",
+  "pair_feature_shape": [
+    12000,
+    768
+  ],
+  "pair_rows_per_second": 120.7206076640762,
+  "process_peak_rss_kib": 592476,
+  "runtime": {
+    "device": "cpu",
+    "hidden_size": 384,
+    "max_length": 128,
+    "threads": 5,
+    "torch": "2.6.0+cpu"
+  },
+  "status": "PASS_SYNTHETIC_MINILM_FEATURE_PROFILE_ONLY",
+  "synthetic_pair_rows": 12000,
+  "target_contexts_encoded": 24000
+}

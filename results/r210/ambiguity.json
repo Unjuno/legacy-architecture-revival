@@ -1,0 +1,52 @@
+{
+  "unique": {
+    "n": 330,
+    "56": 321,
+    "order": 318,
+    "analytic": 320,
+    "learned": 317,
+    "vs_56": {
+      "gains": 0,
+      "losses": 4,
+      "same_trace": 6,
+      "same_model": 319
+    },
+    "vs_order": {
+      "gains": 1,
+      "losses": 2,
+      "same_trace": 0,
+      "same_model": 318
+    },
+    "vs_analytic": {
+      "gains": 0,
+      "losses": 3,
+      "same_trace": 33,
+      "same_model": 318
+    }
+  },
+  "tied": {
+    "n": 54,
+    "56": 41,
+    "order": 42,
+    "analytic": 41,
+    "learned": 36,
+    "vs_56": {
+      "gains": 1,
+      "losses": 6,
+      "same_trace": 0,
+      "same_model": 39
+    },
+    "vs_order": {
+      "gains": 2,
+      "losses": 8,
+      "same_trace": 0,
+      "same_model": 36
+    },
+    "vs_analytic": {
+      "gains": 1,
+      "losses": 6,
+      "same_trace": 0,
+      "same_model": 37
+    }
+  }
+}

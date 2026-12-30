@@ -1,0 +1,52 @@
+{
+  "clauses": 24,
+  "disjointness_pairs": 3,
+  "fixture_cases": 5,
+  "fixture_sha256": "5cd59750c76de67fe090069853622889f18033c930fc928eab8e6d5c997dcd3f",
+  "mechanics_case_results": [
+    {
+      "case_id": "R98V2_SINGLE_REPAIR",
+      "expected_result_matched": true,
+      "oracle_runtime_result": {
+        "decision": {
+          "status": "ACCEPT",
+          "views": [
+            "Repair"
+          ]
+        },
+        "name": "R98V2_SINGLE_REPAIR",
+        "pair_count": 1
+      }
+    },
+    {
+      "case_id": "R98V2_MULTI_CONSTRAINT_NO_REPAIR",
+      "expected_result_matched": true,
+      "oracle_runtime_result": {
+        "decision": {
+          "status": "NO_REPAIR",
+          "views": []
+        },
+        "name": "R98V2_MULTI_CONSTRAINT_NO_REPAIR",
+        "pair_count": 1
+      }
+    },
+    {
+      "case_id": "R98V2_SPECIFIC_REPAIR",
+      "expected_result_matched": true,
+      "oracle_runtime_result": {
+        "decision": {
+          "status": "ACCEPT",
+          "views": [
+            "RepairTwo"
+          ]
+        },
+        "name": "R98V2_SPECIFIC_REPAIR",
+        "pair_count": 2
+      }
+    }
+  ],
+  "mechanics_cases_independent_oracle_match": 3,
+  "scope": "schema/node-kind checks plus graph-only replay against the separate R87 path/decision oracle; no English-semantic review, model, corpus, or H1/H2/H3 result",
+  "status": "STRUCTURAL_CONSISTENCY_PASS",
+  "typed_edges": 25
+}

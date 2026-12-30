@@ -1,0 +1,25 @@
+{
+  "states": 127202,
+  "keys": 94,
+  "revision": "0f4b872afb27a8c1d4a86d0280e57fa5b741c763",
+  "fits": {
+    "54521": {
+      "ordered_comparisons": 2210,
+      "counterexamples": [],
+      "max_rank": 6,
+      "ask_on_equal_gain": 0
+    },
+    "54522": {
+      "ordered_comparisons": 2210,
+      "counterexamples": [],
+      "max_rank": 6,
+      "ask_on_equal_gain": 0
+    },
+    "54523": {
+      "ordered_comparisons": 2210,
+      "counterexamples": [],
+      "max_rank": 6,
+      "ask_on_equal_gain": 0
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "duplicate_ids": {
+    "metadata": [],
+    "semantic": []
+  },
+  "errors": [],
+  "expected_registry_rows": 140,
+  "identity_errors": {},
+  "invalid_binary_answers": {},
+  "invalid_decisions": {},
+  "invalid_naturalness_values": {},
+  "limitations": [
+    "The checker does not verify reviewer independence, conflicts of interest, semantic entailment, naturalness quality, or factual correctness of annotations.",
+    "A structurally complete review still requires separate human adjudication and a new frozen candidate/registry hash audit; this tool never edits or approves the registry."
+  ],
+  "metadata_rows": 140,
+  "metadata_worksheet_path": "/workspace/legacy-architecture-revival/research/R75_CANDIDATE_V8_R9_TRIGGER_TAG_WORKSHEET.csv",
+  "metadata_worksheet_sha256": "58a441f647f37298617205cb637f690da3d2871d5fac8f07df61533f8279f6ff",
+  "missing_metadata_fields_by_field": {
+    "review_date": 140,
+    "review_notes": 140,
+    "reviewed_construction": 140,
+    "reviewed_modifiers": 140,
+    "reviewed_negation": 140,
+    "reviewed_primary_trigger_phrases": 140,
+    "reviewed_voice": 140,
+    "reviewer_role": 140,
+    "trigger_rationale": 140
+  },
+  "missing_semantic_fields_by_field": {
+    "edge_direction_correct": 140,
+    "entailment_decision": 140,
+    "extra_edge_present": 140,
+    "naturalness_1_to_5": 140,
+    "reviewer_notes": 140
+  },
+  "registry_sha256": "c81ba0b8303629c50600d3b947d9f9a25e1d4dc8541908e7eb429da9e4b88704",
+  "revise_or_reject_without_proposed_revision": 0,
+  "semantic_rows": 140,
+  "semantic_workbook_path": "/workspace/legacy-architecture-revival/research/R75_CANDIDATE_V8_R9_REVIEW_WORKBOOK.csv",
+  "semantic_workbook_sha256": "8f9c6bbd4bf4d90426da2e3c6ad11dd0daa837caf8d846443118219c8384559c",
+  "status": "NOT_READY_REVIEW_INCOMPLETE_OR_MISALIGNED",
+  "verifier_sha256": "0b477a0a699aecfcc460e27db237f427133d18a31a105b0bdd55a9b75daa828a"
+}

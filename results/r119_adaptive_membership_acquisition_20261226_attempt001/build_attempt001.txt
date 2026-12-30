@@ -1,0 +1,1 @@
+Build wrapper attempt001 failed before invoking Python: `/usr/bin/time` is unavailable in this environment (exit 127). No task file was created. The preregistered builder will be rerun unchanged using Bash's built-in time; the exact failure is preserved here.

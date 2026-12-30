@@ -1,0 +1,22 @@
+{
+  "research/R98_VIEW_APPLICATION_COMPOSITIONAL_AUDIT.md": {
+    "bytes": 10114,
+    "sha256": "f45cffed68989d5a3498af02c40cab97cc555525b81039e31a43db2300a725c9"
+  },
+  "experiments/faustus_r87_view_application/r98_grammar_challenge.json": {
+    "bytes": 14567,
+    "sha256": "d031b6ec7bba9cef2aa93334570f0d6fd5e64803528f16925135a1e7856735eb"
+  },
+  "experiments/faustus_r87_view_application/baseline_a.py": {
+    "bytes": 5212,
+    "sha256": "9e7e0c5c62e1f8f76e6e8b0528d492a6972132fd9c2eb9bddb935c38ef44a52d"
+  },
+  "scripts/audit_r98_grammar_challenge.py": {
+    "bytes": 3198,
+    "sha256": "0cdbf715a359162d4a9ce5ad61df524c6f4324f04259a1dc70cfad3c26b1384e"
+  },
+  "scripts/verify_r87_view_application_mechanics.py": {
+    "bytes": 13918,
+    "sha256": "e5355b2353c9a427b1a5c58a32f47ee1188e3f38d333b5bb4032d4da581197f7"
+  }
+}

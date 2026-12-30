@@ -1,0 +1,84 @@
+{
+  "status": "EXPLORATORY_POST_HOC_PAIRED_SEED_DELTA_NOT_REGISTERED_DECISION",
+  "estimand": "R21d minus R21c per-seed mean of per-graph median(Q0 full-route time)/median(M0 full-route time)",
+  "mean_paired_delta": -0.021588855782475512,
+  "seed_cluster_bootstrap_ci95": [
+    -0.030052270243230605,
+    -0.012978785264596237
+  ],
+  "seed_clusters": 10,
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 20261210,
+  "by_seed": [
+    {
+      "seed": 2101,
+      "r21c_ratio": 1.1192132521348943,
+      "r21d_ratio": 1.1008232377173142,
+      "delta": -0.018390014417580147
+    },
+    {
+      "seed": 2203,
+      "r21c_ratio": 1.147905895966928,
+      "r21d_ratio": 1.1214541383173,
+      "delta": -0.026451757649627927
+    },
+    {
+      "seed": 2309,
+      "r21c_ratio": 1.1353855945325884,
+      "r21d_ratio": 1.1162200810808072,
+      "delta": -0.01916551345178119
+    },
+    {
+      "seed": 2411,
+      "r21c_ratio": 1.1436374358716128,
+      "r21d_ratio": 1.1429765885927552,
+      "delta": -0.0006608472788576236
+    },
+    {
+      "seed": 2503,
+      "r21c_ratio": 1.1549175486637528,
+      "r21d_ratio": 1.115180915435658,
+      "delta": -0.03973663322809484
+    },
+    {
+      "seed": 2609,
+      "r21c_ratio": 1.10649196651166,
+      "r21d_ratio": 1.1082850280614267,
+      "delta": 0.0017930615497667723
+    },
+    {
+      "seed": 2711,
+      "r21c_ratio": 1.1563856698648398,
+      "r21d_ratio": 1.138543182721909,
+      "delta": -0.017842487142930796
+    },
+    {
+      "seed": 2801,
+      "r21c_ratio": 1.122115245182068,
+      "r21d_ratio": 1.0944697329493842,
+      "delta": -0.027645512232683744
+    },
+    {
+      "seed": 2903,
+      "r21c_ratio": 1.1513566337749546,
+      "r21d_ratio": 1.1279211975878922,
+      "delta": -0.023435436187062342
+    },
+    {
+      "seed": 3001,
+      "r21c_ratio": 1.1456074855948852,
+      "r21d_ratio": 1.101254067808982,
+      "delta": -0.04435341778590329
+    }
+  ],
+  "limitations": [
+    "R21c and R21d reuse the exact same 60 generated graph inputs; this is a paired timing-repeat comparison, not independent task data.",
+    "The resampling interval reflects variation across ten graph-seed clusters, not variation across independently provisioned hosts or repeated environment instances.",
+    "The analysis was added after observing the preregistered R21d summary and is exploratory; it changes no registered decision or threshold.",
+    "The CPU model and virtualization label match the original R21c report, and physical host identity, governor and load are unknown."
+  ],
+  "source_metrics": {
+    "r21c": "results/faustus_r21c_provenance_symmetry_20261207_r1/metrics.json",
+    "r21d": "results/faustus_r21d_environment_repeat_20261210_attempt001/metrics.json"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "bootstrap": {
+    "draw_sha256": "a0d57840d1235f1a1ebcb32948133414a27723a8cdb3c3e03c23b8c0bffd5372",
+    "paired_world_cluster_draws_reused": true,
+    "pcg64_seed": 910009,
+    "replicates": 10000,
+    "slow_reference_matches_vectorized_all_draws": true,
+    "speed_ratio_percentile_95_intervals": "reported per registered synthetic Q/scale cell above"
+  },
+  "cells": {
+    "H2_Q1": {
+      "H2_C_over_D_95_ci": [
+        0.47101567867172267,
+        0.5170777991522831
+      ],
+      "H2_C_over_D_if_setup_omitted_diagnostic": 10.845188145188144,
+      "H2_C_over_D_point": 0.49471874314952274,
+      "maximum_absolute_draw_difference": 4.440892098500626e-16,
+      "query_count": 1,
+      "slow_reference_matches_vectorized_all_draws_with_1e-14_tolerance": true
+    },
+    "H2_Q16": {
+      "H2_C_over_D_95_ci": [
+        0.28388600055108326,
+        0.30263845161958
+      ],
+      "H2_C_over_D_if_setup_omitted_diagnostic": 0.677824259074259,
+      "H2_C_over_D_point": 0.29348389828265986,
+      "maximum_absolute_draw_difference": 8.881784197001252e-16,
+      "query_count": 16,
+      "slow_reference_matches_vectorized_all_draws_with_1e-14_tolerance": true
+    },
+    "H2_Q4": {
+      "H2_C_over_D_95_ci": [
+        0.4161984107085645,
+        0.45258753781594074
+      ],
+      "H2_C_over_D_if_setup_omitted_diagnostic": 2.711297036297036,
+      "H2_C_over_D_point": 0.435004975503544,
+      "maximum_absolute_draw_difference": 4.440892098500626e-16,
+      "query_count": 4,
+      "slow_reference_matches_vectorized_all_draws_with_1e-14_tolerance": true
+    },
+    "H3_n16_Q1": {
+      "H3_marker_over_MLP_95_ci": [
+        1.4102091277271889,
+        1.4925552731149971
+      ],
+      "H3_marker_over_MLP_point": 1.444931783278816,
+      "maximum_absolute_draw_difference": 4.440892098500626e-16,
+      "query_count": 1,
+      "slow_reference_matches_vectorized_all_draws_with_1e-14_tolerance": true
+    },
+    "H3_n16_Q16": {
+      "H3_marker_over_MLP_95_ci": [
+        2.3215337345946994,
+        2.425890103853615
+      ],
+      "H3_marker_over_MLP_point": 2.371371131838317,
+      "maximum_absolute_draw_difference": 8.881784197001252e-16,
+      "query_count": 16,
+      "slow_reference_matches_vectorized_all_draws_with_1e-14_tolerance": true
+    },
+    "H3_n16_Q4": {
+      "H3_marker_over_MLP_95_ci": [
+        1.7751785310961488,
+        1.8872158112607347
+      ],
+      "H3_marker_over_MLP_point": 1.8247849086290124,
+      "maximum_absolute_draw_difference": 4.440892098500626e-16,
+      "query_count": 4,
+      "slow_reference_matches_vectorized_all_draws_with_1e-14_tolerance": true
+    },
+    "H3_n64_Q1": {
+      "H3_marker_over_MLP_95_ci": [
+        1.4102091277271889,
+        1.4925552731149971
+      ],
+      "H3_marker_over_MLP_point": 1.444931783278816,
+      "maximum_absolute_draw_difference": 4.440892098500626e-16,
+      "query_count": 1,
+      "slow_reference_matches_vectorized_all_draws_with_1e-14_tolerance": true
+    },
+    "H3_n64_Q16": {
+      "H3_marker_over_MLP_95_ci": [
+        2.3215337345946994,
+        2.425890103853615
+      ],
+      "H3_marker_over_MLP_point": 2.371371131838317,
+      "maximum_absolute_draw_difference": 8.881784197001252e-16,
+      "query_count": 16,
+      "slow_reference_matches_vectorized_all_draws_with_1e-14_tolerance": true
+    },
+    "H3_n64_Q64": {
+      "H3_marker_over_MLP_95_ci": [
+        2.6692629267381323,
+        2.7760845151353886
+      ],
+      "H3_marker_over_MLP_point": 2.7215759643581356,
+      "maximum_absolute_draw_difference": 8.881784197001252e-16,
+      "query_count": 64,
+      "slow_reference_matches_vectorized_all_draws_with_1e-14_tolerance": true
+    }
+  },
+  "estimator": "within each seed, sum expected answers / sum full-path wall time; paired ratio of route throughputs; equal mean across seeds",
+  "h2_C_time_includes_extraction_compile_each_Q_cell": true,
+  "h3_time_includes_setup_and_query_serving": true,
+  "invalid_output_time_retained_in_route_denominator": true,
+  "limitation": "formula mechanics only; timing record capture and production adjudication remain unimplemented",
+  "scope": "synthetic paired wall-time records; no actual timing or registered data",
+  "status": "PASS_MECHANICS_ONLY"
+}

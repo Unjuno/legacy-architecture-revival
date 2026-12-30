@@ -1,0 +1,68 @@
+{
+  "status": "FEASIBILITY_PASS",
+  "confirmatory_h3": false,
+  "test_member_read_or_hashed": false,
+  "train_used_for_fit": false,
+  "registered_commit": "6f05509858552b81f3e30fda513970ce1ef694da",
+  "source_archive_sha256": "0364ebde659f14d11bc21744516c5ec49d3d06cb692733f66680771244998898",
+  "train": {
+    "bytes": 2227487,
+    "sha256": "59854cc0f60642e16f5c8d887dd4d4b1a44b072e2499f1605119f0f88309097d",
+    "lines": 54000,
+    "stories": 9000,
+    "questions": 9000,
+    "parse_seconds": 0.12614462399869808,
+    "path": "tasks_1-20_v1-2/en-valid-10k/qa19_train.txt",
+    "fact_count_question_coverage": {
+      "5": 9000
+    }
+  },
+  "validation": {
+    "bytes": 247559,
+    "sha256": "b188a6a68134cc3662e8b4efa1e0d8d1e594400063c69b4f090f9a5825593719",
+    "lines": 6000,
+    "stories": 1000,
+    "questions": 1000,
+    "parse_seconds": 0.018867469003453152,
+    "path": "tasks_1-20_v1-2/en-valid-10k/qa19_valid.txt",
+    "scoring_wall_s": 0.00655573599942727,
+    "marker_cap_hits": 0
+  },
+  "metrics": {
+    "bfs": {
+      "accuracy": 1.0,
+      "story_cluster_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "failed_questions": 0,
+      "mean_graph_plus_search_ms": 0.0034444359407643788,
+      "mean_search_ms": 0.001564967999001965,
+      "mean_answer_serialization_ms": 0.00014207709682523273,
+      "mean_end_to_end_ms": 0.022311904944217534,
+      "mean_expansions": 4.511,
+      "failure_examples": []
+    },
+    "marker": {
+      "accuracy": 1.0,
+      "story_cluster_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "failed_questions": 0,
+      "mean_graph_plus_search_ms": 0.004028264829685213,
+      "mean_search_ms": 0.0021565589486272074,
+      "mean_answer_serialization_ms": 0.00013431503612082452,
+      "mean_end_to_end_ms": 0.022895733833138365,
+      "mean_expansions": 4.908,
+      "failure_examples": []
+    }
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "threads": 1,
+    "peak_rss_kib": 48436
+  },
+  "attribution": "Facebook, Inc., bAbI tasks v1.2, CC BY 3.0; Weston et al. (2015), arXiv:1502.05698"
+}

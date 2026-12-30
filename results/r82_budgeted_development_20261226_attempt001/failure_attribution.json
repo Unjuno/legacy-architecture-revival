@@ -1,0 +1,45 @@
+{
+  "B_row_level": {
+    "CPT": {
+      "exact_target": 26,
+      "n": 118,
+      "parser_valid": 70
+    },
+    "QE": {
+      "exact_target": 939,
+      "n": 1024,
+      "parser_valid": 955
+    }
+  },
+  "complete_premise_structures": {
+    "networks_total": 16,
+    "networks_with_all_CPT_records_parser_valid": 1,
+    "valid_CPT_records_by_network": {
+      "bn9300": 5,
+      "bn9301": 6,
+      "bn9302": 5,
+      "bn9303": 5,
+      "bn9304": 5,
+      "bn9305": 6,
+      "bn9306": 2,
+      "bn9307": 5,
+      "bn9308": 6,
+      "bn9309": 4,
+      "bn9310": 3,
+      "bn9311": 3,
+      "bn9312": 5,
+      "bn9313": 3,
+      "bn9314": 4,
+      "bn9315": 3
+    }
+  },
+  "end_to_end": {
+    "numeric_accuracy": 0.0048828125,
+    "numeric_correct": 5,
+    "numeric_queries": 50,
+    "queries_failed_at_network_assembly": 974,
+    "solver_validity": 0.048828125
+  },
+  "interpretation": "Row-level QE parse/exactness did not transfer to complete-network execution because predicted CPT records failed to compile in 15/16 development networks. This is a descriptive failure path, not proof that representation acquisition is the sole cause.",
+  "status": "POST_HOC_FAILURE_ATTRIBUTION_DESCRIPTIVE_ONLY"
+}

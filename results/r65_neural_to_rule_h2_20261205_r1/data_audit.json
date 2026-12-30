@@ -1,0 +1,130 @@
+{
+  "config_sha256": "37ccb7f959a76084482fc44184dbdf18899eb492fa1a5a6b4d93bd9bd058b1d4",
+  "confirmation_generated": false,
+  "data_files_sha256": {
+    "development.jsonl": "ea5e657fd78eaa478aa093f037a7a78e4c433e7aebc46f99f875f0077212900c",
+    "oracle_rule_table.json": "f905d53acaf5d43d0a8da8b56b01b12f90e5ebb0b3ed740cee922077140a16f7",
+    "train.jsonl": "3ed88e2728835678b9b6514bb367ee882dc9ae66afed938f8bbccec624f1e7fd"
+  },
+  "data_manifest_sha256": "c2d31a655cce2958558ad1e46b4476743def8218022213427d6d0d228573eb7e",
+  "errors": 3638,
+  "first_errors": [
+    "train:edge_count_or_duplicate:2",
+    "train:edge_count_or_duplicate:4",
+    "train:edge_count_or_duplicate:5",
+    "train:edge_count_or_duplicate:6",
+    "train:edge_count_or_duplicate:7",
+    "train:edge_count_or_duplicate:9",
+    "train:edge_count_or_duplicate:10",
+    "train:edge_count_or_duplicate:12",
+    "train:edge_count_or_duplicate:15",
+    "train:edge_count_or_duplicate:16",
+    "train:edge_count_or_duplicate:17",
+    "train:edge_count_or_duplicate:18",
+    "train:edge_count_or_duplicate:19",
+    "train:edge_count_or_duplicate:20",
+    "train:edge_count_or_duplicate:22",
+    "train:edge_count_or_duplicate:23",
+    "train:edge_count_or_duplicate:26",
+    "train:edge_count_or_duplicate:27",
+    "train:edge_count_or_duplicate:30",
+    "train:edge_count_or_duplicate:31",
+    "train:edge_count_or_duplicate:32",
+    "train:edge_count_or_duplicate:33",
+    "train:edge_count_or_duplicate:34",
+    "train:edge_count_or_duplicate:35",
+    "train:edge_count_or_duplicate:37",
+    "train:edge_count_or_duplicate:38",
+    "train:edge_count_or_duplicate:39",
+    "train:edge_count_or_duplicate:41",
+    "train:edge_count_or_duplicate:43",
+    "train:edge_count_or_duplicate:50",
+    "train:edge_count_or_duplicate:51",
+    "train:edge_count_or_duplicate:52",
+    "train:edge_count_or_duplicate:55",
+    "train:edge_count_or_duplicate:57",
+    "train:edge_count_or_duplicate:58",
+    "train:edge_count_or_duplicate:59",
+    "train:edge_count_or_duplicate:60",
+    "train:edge_count_or_duplicate:61",
+    "train:edge_count_or_duplicate:62",
+    "train:edge_count_or_duplicate:65",
+    "train:edge_count_or_duplicate:70",
+    "train:edge_count_or_duplicate:71",
+    "train:edge_count_or_duplicate:72",
+    "train:edge_count_or_duplicate:73",
+    "train:edge_count_or_duplicate:75",
+    "train:edge_count_or_duplicate:76",
+    "train:edge_count_or_duplicate:78",
+    "train:edge_count_or_duplicate:80",
+    "train:edge_count_or_duplicate:82",
+    "train:edge_count_or_duplicate:87"
+  ],
+  "oracle_head_counts": {
+    "4": 4,
+    "5": 4,
+    "6": 4,
+    "7": 4
+  },
+  "oracle_pairs": 16,
+  "splits": {
+    "development": {
+      "clusters": 1200,
+      "entities": {
+        "max": 39,
+        "min": 24
+      },
+      "entity_count_total": 37763,
+      "facts_per_cluster": {
+        "max": 84,
+        "min": 56
+      },
+      "positive_query_path_multiplicity": {
+        "max": 3,
+        "mean": 1.0252083333333333,
+        "min": 1
+      },
+      "query_labels": {
+        "FALSE": 4800,
+        "TRUE": 4800
+      },
+      "relation_fact_counts": {
+        "0": 21048,
+        "1": 20938,
+        "2": 21059,
+        "3": 20911
+      }
+    },
+    "train": {
+      "clusters": 6000,
+      "entities": {
+        "max": 23,
+        "min": 16
+      },
+      "entity_count_total": 117059,
+      "facts_per_cluster": {
+        "max": 52,
+        "min": 40
+      },
+      "positive_query_path_multiplicity": {
+        "max": 4,
+        "mean": 1.04725,
+        "min": 1
+      },
+      "query_labels": {
+        "FALSE": 24000,
+        "TRUE": 24000
+      },
+      "relation_fact_counts": {
+        "0": 68915,
+        "1": 69035,
+        "2": 69091,
+        "3": 68971
+      }
+    }
+  },
+  "stage": "development_data_audit",
+  "status": "FAIL",
+  "study_id": "R65",
+  "train_development_entity_overlap": 0
+}

@@ -1,0 +1,184 @@
+{
+  "checks": {
+    "@_and_@i_are_semantic_noun_links": true,
+    "all_index_offsets_resolve": true,
+    "all_noun_hypernym_targets_resolve": true,
+    "data_records_parse_and_offsets": true,
+    "frozen_pair_expectations": true,
+    "hypernym_graph_acyclic": true,
+    "index_lemmas_present_in_synsets": true,
+    "index_records_parse": true
+  },
+  "data_noun": {
+    "file_bytes": 15300280,
+    "line_errors": [],
+    "synset_count": 82115
+  },
+  "frozen_pairs": [
+    {
+      "expected": [
+        "LEFT_ENTAILS_RIGHT"
+      ],
+      "left": "sparrow",
+      "observed": {
+        "categories": [
+          "LEFT_ENTAILS_RIGHT"
+        ],
+        "left_senses": 2,
+        "right_senses": 5
+      },
+      "pass": true,
+      "right": "bird"
+    },
+    {
+      "expected": [
+        "RIGHT_ENTAILS_LEFT"
+      ],
+      "left": "bird",
+      "observed": {
+        "categories": [
+          "RIGHT_ENTAILS_LEFT"
+        ],
+        "left_senses": 5,
+        "right_senses": 2
+      },
+      "pass": true,
+      "right": "sparrow"
+    },
+    {
+      "expected": [
+        "LEFT_ENTAILS_RIGHT"
+      ],
+      "left": "salmon",
+      "observed": {
+        "categories": [
+          "LEFT_ENTAILS_RIGHT"
+        ],
+        "left_senses": 4,
+        "right_senses": 4
+      },
+      "pass": true,
+      "right": "fish"
+    },
+    {
+      "expected": [
+        "RIGHT_ENTAILS_LEFT"
+      ],
+      "left": "fish",
+      "observed": {
+        "categories": [
+          "RIGHT_ENTAILS_LEFT"
+        ],
+        "left_senses": 4,
+        "right_senses": 4
+      },
+      "pass": true,
+      "right": "salmon"
+    },
+    {
+      "expected": [
+        "LEFT_ENTAILS_RIGHT"
+      ],
+      "left": "dolphin",
+      "observed": {
+        "categories": [
+          "LEFT_ENTAILS_RIGHT"
+        ],
+        "left_senses": 2,
+        "right_senses": 1
+      },
+      "pass": true,
+      "right": "mammal"
+    },
+    {
+      "expected": [
+        "RIGHT_ENTAILS_LEFT"
+      ],
+      "left": "mammal",
+      "observed": {
+        "categories": [
+          "RIGHT_ENTAILS_LEFT"
+        ],
+        "left_senses": 1,
+        "right_senses": 2
+      },
+      "pass": true,
+      "right": "dolphin"
+    },
+    {
+      "expected": [
+        "LEFT_ENTAILS_RIGHT"
+      ],
+      "left": "robin",
+      "observed": {
+        "categories": [
+          "LEFT_ENTAILS_RIGHT"
+        ],
+        "left_senses": 2,
+        "right_senses": 5
+      },
+      "pass": true,
+      "right": "bird"
+    },
+    {
+      "expected": [
+        "RIGHT_ENTAILS_LEFT"
+      ],
+      "left": "bird",
+      "observed": {
+        "categories": [
+          "RIGHT_ENTAILS_LEFT"
+        ],
+        "left_senses": 5,
+        "right_senses": 2
+      },
+      "pass": true,
+      "right": "robin"
+    },
+    {
+      "expected": [
+        "OOV"
+      ],
+      "left": "legacy_unseen_wn_audit_probe_2026",
+      "observed": {
+        "categories": [
+          "OOV"
+        ],
+        "left_senses": 0,
+        "right_senses": 4
+      },
+      "pass": true,
+      "right": "fish"
+    }
+  ],
+  "index_noun": {
+    "lemma_count": 117798,
+    "line_errors": []
+  },
+  "integrity": {
+    "graph": {
+      "acyclic": true,
+      "node_count": 82115,
+      "nodes_visited": 82115,
+      "remaining_cycle_nodes": 0
+    },
+    "missing_hypernym_targets": [],
+    "missing_index_offsets": [],
+    "pointer_counts": {
+      "all_pointers": 269261,
+      "lexical_noun_hypernyms": 0,
+      "noun_hypernym_symbols": 84427,
+      "semantic_noun_hypernyms": 84427,
+      "wrong_pos_noun_hypernyms": 0
+    },
+    "stale_index_lemmas": []
+  },
+  "limits": [
+    "selected noun synsets only; no contextual WSD",
+    "all-senses relation aggregation can conflict across senses",
+    "no benchmark rows, examples, model, sentence answer, H1/H2/H3, or speed claim"
+  ],
+  "reader": "independent strict parser; source-target filter and byte-offset validation",
+  "source_archive_sha256": "658b1ba191f5f98c2e9bae3e25c186013158f30ef779f191d2a44e5d25046dc8",
+  "status": "PASS_POINTER_AND_SELECTED_SEMANTICS_AUDIT"
+}

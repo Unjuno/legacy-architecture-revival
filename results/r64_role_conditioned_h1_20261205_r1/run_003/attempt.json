@@ -1,0 +1,9 @@
+{
+  "attempt": "run_003",
+  "status": "INTERRUPTED_NO_SCORE",
+  "date_utc": "2026-12-05",
+  "observed_artifacts": "All 11 model/vectorizer artifacts were fitted and saved. Evaluation failed before predictions.jsonl, metrics.json, or run_metadata.json was produced.",
+  "cause": "Confirmed runner bug: the cue baseline's list of prediction dictionaries was reconstructed by iterating each dictionary as a two-item iterable, producing string keys. eval_method then raised TypeError: string indices must be integers, not 'str'. The same bug also explains why the prior unlogged run_002 had only model files.",
+  "interpretation": "No model score was produced. Partial artifacts are retained only as audit provenance and are not evaluated evidence.",
+  "next_action": "Fix A prediction assembly to pass the already normalized dictionary list unchanged, then run in a new numbered directory."
+}

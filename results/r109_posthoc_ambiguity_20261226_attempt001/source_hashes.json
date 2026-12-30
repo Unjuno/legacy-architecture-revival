@@ -1,0 +1,18 @@
+{
+  "diagnostic_script": {
+    "path": "experiments/faustus_minimal/dfa_reconstruction/ambiguity_diagnostic.py",
+    "sha256": "5b9f6930da83df0196479a4822e3a216d9c79ebfe5b162a225147c6398007256"
+  },
+  "preregistered_r109_data": {
+    "path": "results/r109_dfa_direct_structure_20261226_attempt001/data.json",
+    "sha256": "6abfbb35c145f2343b29126a9f162d732ee5c753727c5c2c14c595bec7c9c0dd"
+  },
+  "saved_r109_metrics": {
+    "path": "results/r109_dfa_direct_structure_20261226_attempt001/metrics.json",
+    "sha256": "0b85f0a591e208b9754007a5ae332e92025350956cfad16da38f3e131cb06344"
+  },
+  "posthoc_protocol": {
+    "path": "research/R109_POSTHOC_AMBIGUITY_DIAGNOSTIC_20261226.md",
+    "sha256": "d3c6799f8ec48d8df5442aca9691e71979559144573e0dcac4eb006bbc9f1ccf"
+  }
+}

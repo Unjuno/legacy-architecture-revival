@@ -1,0 +1,24 @@
+{
+  "load_ns": 408666135,
+  "probe_ns": 858653477,
+  "votes": {
+    "{head} brought {tail} into the world.": 0,
+    "{head} draws a paycheck from {tail}.": 3,
+    "{head} forms a segment of {tail}.": 0,
+    "{head} holds a job with {tail}.": 3,
+    "{head} is one of {tail}\u2019s parents.": 0,
+    "{head} makes up a fraction of {tail}.": 1,
+    "{head} occupies a spot in {tail}.": 2,
+    "{head} stands within the boundaries of {tail}.": 2,
+    "{tail} calls {head} their parent.": 0,
+    "{tail} contains {head} as a constituent.": 1,
+    "{tail} grew up as the child of {head}.": 0,
+    "{tail} has {head} as one of its parts.": 1,
+    "{tail} has {head} on its payroll.": 3,
+    "{tail} is home to the site of {head}.": 2,
+    "{tail} is the company that hired {head}.": 3,
+    "{tail} is where {head} is situated.": 2
+  },
+  "commit": "e9e5f6f18da8900af6e1e4430ee4d8debedb76bd",
+  "setup": {}
+}

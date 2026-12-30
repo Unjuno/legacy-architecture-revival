@@ -1,0 +1,22 @@
+{
+  "attempt": "attempt_001",
+  "status": "FAIL_DATA_AUDIT",
+  "protocol_version": 1,
+  "data_generated": true,
+  "teacher_fitted": false,
+  "confirmation_generated": false,
+  "pre_generation_code_commit": "c15ecd41e85c60f2e6a9a2a07d2953f67ae62a03",
+  "generator_sha256": "e1cb8dcdfb9f1571f60a5ff600bbcae1cd57bf972d1125be98125520db9bb1a7",
+  "auditor_sha256": "4282ecbae39a40588a9c32a94308602beff482a3ed97ce8c325424b1590443b1",
+  "config_sha256": "37ccb7f959a76084482fc44184dbdf18899eb492fa1a5a6b4d93bd9bd058b1d4",
+  "audit_errors": 3638,
+  "cause": "The configuration required exactly N/2 random distractor edges for each of four base relations, but the v1 generator sampled odd entity counts and used floor(N/2). Exactly 3,638 of 7,200 train/development clusters had odd N and violated the required total edge count 2N+8 by two edges. An independent recount matches all 3,638 audit failures to odd-N clusters; no other audit error category was observed.",
+  "data_sha256": {
+    "train.jsonl": "3ed88e2728835678b9b6514bb367ee882dc9ae66afed938f8bbccec624f1e7fd",
+    "development.jsonl": "ea5e657fd78eaa478aa093f037a7a78e4c433e7aebc46f99f875f0077212900c",
+    "oracle_rule_table.json": "f905d53acaf5d43d0a8da8b56b01b12f90e5ebb0b3ed740cee922077140a16f7"
+  },
+  "audit": "data_audit.json reports FAIL, 3,638 errors, with first errors all edge_count_or_duplicate. Label closure, split separation, per-head query balance, and the reserved confirmation boundary passed.",
+  "interpretation": "Do not fit models on v1 data. Keep the generated files, audit and generator log unchanged as a failed data-feasibility attempt.",
+  "next_action": "Register configuration v2 with even-only entity counts and fresh rule/train/development seeds before regenerating."
+}

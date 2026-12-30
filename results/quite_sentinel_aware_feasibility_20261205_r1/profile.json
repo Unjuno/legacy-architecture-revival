@@ -1,0 +1,196 @@
+{
+  "command": "python scripts/derive_quite_sentinel_aware_feasibility.py --output results/quite_sentinel_aware_feasibility_20261205_r1/profile.json",
+  "criterion_change": "R51 remains FAIL. R56 treats only the repeated negative answers independently confirmed as InconsistentEvidenceError as undefined_posterior; these cases are counted separately and excluded from numeric posterior metrics, never mapped to a numeric value.",
+  "execution_date": "2026-12-05",
+  "frozen_split": {
+    "development_validation": [
+      "HAILFINDER"
+    ],
+    "excluded_from_this_split": [
+      "SACHS",
+      "WATER"
+    ],
+    "fit": [
+      "ALARM",
+      "ASIA",
+      "CHILD",
+      "INSURANCE",
+      "MUNIN"
+    ],
+    "reserved_custom_test_unopened": [
+      "DIABETES",
+      "HEPAR2"
+    ]
+  },
+  "group_profiles": {
+    "ALARM": {
+      "all_answers_finite": true,
+      "answerable_qe": 18,
+      "numeric_premises": 39,
+      "only_out_of_range_cases_are_confirmed_undefined": true,
+      "premise_aligned_subnetworks": 1,
+      "premise_blocks": 39,
+      "qe_aligned_subnetworks": 1,
+      "qe_blocks": 18,
+      "qe_parse_targets": 18,
+      "subnetworks": 1,
+      "undefined_posterior": 0
+    },
+    "ASIA": {
+      "all_answers_finite": true,
+      "answerable_qe": 8,
+      "numeric_premises": 18,
+      "only_out_of_range_cases_are_confirmed_undefined": true,
+      "premise_aligned_subnetworks": 1,
+      "premise_blocks": 18,
+      "qe_aligned_subnetworks": 1,
+      "qe_blocks": 8,
+      "qe_parse_targets": 8,
+      "subnetworks": 1,
+      "undefined_posterior": 0
+    },
+    "CHILD": {
+      "all_answers_finite": true,
+      "answerable_qe": 35,
+      "numeric_premises": 73,
+      "only_out_of_range_cases_are_confirmed_undefined": true,
+      "premise_aligned_subnetworks": 2,
+      "premise_blocks": 73,
+      "qe_aligned_subnetworks": 2,
+      "qe_blocks": 36,
+      "qe_parse_targets": 36,
+      "subnetworks": 2,
+      "undefined_posterior": 1
+    },
+    "HAILFINDER": {
+      "all_answers_finite": true,
+      "answerable_qe": 60,
+      "numeric_premises": 125,
+      "only_out_of_range_cases_are_confirmed_undefined": true,
+      "premise_aligned_subnetworks": 3,
+      "premise_blocks": 125,
+      "qe_aligned_subnetworks": 3,
+      "qe_blocks": 62,
+      "qe_parse_targets": 62,
+      "subnetworks": 3,
+      "undefined_posterior": 2
+    },
+    "INSURANCE": {
+      "all_answers_finite": true,
+      "answerable_qe": 69,
+      "numeric_premises": 286,
+      "only_out_of_range_cases_are_confirmed_undefined": true,
+      "premise_aligned_subnetworks": 3,
+      "premise_blocks": 286,
+      "qe_aligned_subnetworks": 3,
+      "qe_blocks": 71,
+      "qe_parse_targets": 71,
+      "subnetworks": 3,
+      "undefined_posterior": 2
+    },
+    "MUNIN": {
+      "all_answers_finite": true,
+      "answerable_qe": 17,
+      "numeric_premises": 14,
+      "only_out_of_range_cases_are_confirmed_undefined": true,
+      "premise_aligned_subnetworks": 1,
+      "premise_blocks": 14,
+      "qe_aligned_subnetworks": 1,
+      "qe_blocks": 20,
+      "qe_parse_targets": 20,
+      "subnetworks": 1,
+      "undefined_posterior": 3
+    },
+    "SACHS": {
+      "all_answers_finite": true,
+      "answerable_qe": 10,
+      "numeric_premises": 76,
+      "only_out_of_range_cases_are_confirmed_undefined": true,
+      "premise_aligned_subnetworks": 1,
+      "premise_blocks": 76,
+      "qe_aligned_subnetworks": 1,
+      "qe_blocks": 10,
+      "qe_parse_targets": 10,
+      "subnetworks": 1,
+      "undefined_posterior": 0
+    },
+    "WATER": {
+      "all_answers_finite": true,
+      "answerable_qe": 11,
+      "numeric_premises": 67,
+      "only_out_of_range_cases_are_confirmed_undefined": true,
+      "premise_aligned_subnetworks": 1,
+      "premise_blocks": 67,
+      "qe_aligned_subnetworks": 1,
+      "qe_blocks": 13,
+      "qe_parse_targets": 13,
+      "subnetworks": 1,
+      "undefined_posterior": 2
+    }
+  },
+  "hardware_observation": {
+    "cpu": "AMD EPYC 9V74, 5 visible logical CPUs",
+    "disk": "~16 GiB free on workspace filesystem",
+    "gpu": "NVIDIA tooling/device unavailable",
+    "memory": "17 GiB total; ~16 GiB available at observation",
+    "torch_installed": false,
+    "transformers_installed": false
+  },
+  "input_archives_verified": true,
+  "input_profile_sha256": {
+    "R51": "973f92e4f06482e0016a4d08a84f3a55ee2ddb6edb438bd1159c18debe224b2b",
+    "R52": "d0ec9e0e9743267e15279bfed7f28ce7c2e148c62f169f372beb3e374de27ac1",
+    "R53": "41e6e1bdcec364504c7d803f7a91aa5ac5c54517829a22b129b9806eea9ba64c",
+    "R55": "af4452bdb2191838271cde9541e82a444e1ae27c21768d64df8c7ddd71511f11"
+  },
+  "no_heldout_data_accessed": true,
+  "no_models_or_predictions": true,
+  "no_new_payloads_fetched": true,
+  "partitions": {
+    "development_validation": {
+      "answerable_qe": 60,
+      "numeric_premises": 125,
+      "premise_aligned_subnetworks": 3,
+      "premise_alignment_rate": 1.0,
+      "premise_blocks": 125,
+      "qe_aligned_subnetworks": 3,
+      "qe_alignment_rate": 1.0,
+      "qe_blocks": 62,
+      "qe_parse_targets": 62,
+      "remaining_numeric_answers_in_0_1": true,
+      "subnetworks": 3,
+      "undefined_posterior": 2
+    },
+    "fit": {
+      "answerable_qe": 147,
+      "numeric_premises": 430,
+      "premise_aligned_subnetworks": 8,
+      "premise_alignment_rate": 1.0,
+      "premise_blocks": 430,
+      "qe_aligned_subnetworks": 8,
+      "qe_alignment_rate": 1.0,
+      "qe_blocks": 153,
+      "qe_parse_targets": 153,
+      "remaining_numeric_answers_in_0_1": true,
+      "subnetworks": 8,
+      "undefined_posterior": 6
+    }
+  },
+  "plan_sha256": "1e6a6e269e8bcb08edcd7e6d0d62e6f50f658545068140dc6ae8f29b0297f260",
+  "preregister_commit": "d129fbb",
+  "run": "R56 QUITE sentinel-aware group feasibility",
+  "runner_sha256": "8a0415881ea97b94867259140c59b4be437490644abfb0a5d06b6af0b79cc5a1",
+  "runtime": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "source_commit": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+  "status": "PASS_FEASIBILITY_AFTER_SENTINEL_HANDLING",
+  "thresholds": {
+    "alignment": 1.0,
+    "fit_answerable_qe": 100,
+    "fit_numeric_premises": 150,
+    "validation_answerable_qe": 25,
+    "validation_numeric_premises": 30
+  }
+}

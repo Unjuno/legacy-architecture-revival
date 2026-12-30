@@ -1,0 +1,114 @@
+{
+  "confirmation_gate_probe": {
+    "exit_code": 1,
+    "interpretation": "H2 runner refused confirmation before reading its worlds path because development authorization was absent.",
+    "missing_confirmation_world_was_not_opened": true,
+    "stderr": "Traceback (most recent call last):\n  File \"/workspace/legacy-architecture-revival/scripts/run_controlled_property_h2.py\", line 333, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/workspace/legacy-architecture-revival/scripts/run_controlled_property_h2.py\", line 245, in main\n    dev_manifest, authorization = authorize_confirmation(args)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/legacy-architecture-revival/scripts/run_controlled_property_h2.py\", line 210, in authorize_confirmation\n    raise ValueError(\"confirmation requires registered mode, development manifest, and authorization\")\nValueError: confirmation requires registered mode, development manifest, and authorization\n"
+  },
+  "direct_raw_output": {
+    "groups": 15,
+    "parse_failure": 15,
+    "parse_success": 0,
+    "tamper_errors": 0
+  },
+  "extraction_replay": "PASS",
+  "prediction_count": 210,
+  "prediction_replay": "PASS",
+  "route_C_extraction": {
+    "false_negative": 120,
+    "false_positive": 0,
+    "gold_triples": 120,
+    "graph_exact_world_fraction": 0.0,
+    "graph_exact_worlds": 0,
+    "micro_f1": 0.0,
+    "micro_precision": 0.0,
+    "micro_recall": 0.0,
+    "mode": "graph",
+    "parse_errors": 5,
+    "parsed_triples": 0,
+    "scoped_world_count": 5,
+    "true_positive": 0
+  },
+  "route_accuracy": {
+    "C": {
+      "correct": 0,
+      "count": 105
+    },
+    "D": {
+      "correct": 0,
+      "count": 105
+    }
+  },
+  "runner": {
+    "environment": {
+      "device": "cpu",
+      "peak_rss_kib": 771172,
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "precision": "float32",
+      "python": "3.12.14",
+      "threads": 1,
+      "torch": "2.6.0+cpu"
+    },
+    "model": {
+      "model_id": "google/flan-t5-small",
+      "revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+      "weight_sha256": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749"
+    },
+    "selected_world_ids": [
+      "s11_development_n16_w000006",
+      "s11_development_n16_w000042",
+      "s11_development_n16_w000051",
+      "s11_development_n16_w000061",
+      "s11_development_n16_w000076"
+    ],
+    "status": "PASS_MECHANICS_ONLY"
+  },
+  "scope": "exploratory actual pinned FLAN C/D run on five generated synthetic H2 worlds; no registered H2 result",
+  "status": "PASS_MECHANICS_ONLY",
+  "timing_groups": 30,
+  "timing_replay": "PASS",
+  "timing_route_cells": {
+    "C|1": {
+      "answers": 5,
+      "answers_per_second": 0.1793912879983568,
+      "elapsed_cpu_ns": 27856085334,
+      "elapsed_wall_ns": 27872033563,
+      "worlds": 5
+    },
+    "C|16": {
+      "answers": 80,
+      "answers_per_second": 2.8702607171324597,
+      "elapsed_cpu_ns": 27856070609,
+      "elapsed_wall_ns": 27872032503,
+      "worlds": 5
+    },
+    "C|4": {
+      "answers": 20,
+      "answers_per_second": 0.7175655802100577,
+      "elapsed_cpu_ns": 27856056428,
+      "elapsed_wall_ns": 27872016930,
+      "worlds": 5
+    },
+    "D|1": {
+      "answers": 5,
+      "answers_per_second": 3.3794432660690004,
+      "elapsed_cpu_ns": 1479524924,
+      "elapsed_wall_ns": 1479533641,
+      "worlds": 5
+    },
+    "D|16": {
+      "answers": 80,
+      "answers_per_second": 4.818191488330462,
+      "elapsed_cpu_ns": 16587420661,
+      "elapsed_wall_ns": 16603740261,
+      "worlds": 5
+    },
+    "D|4": {
+      "answers": 20,
+      "answers_per_second": 4.403170196503537,
+      "elapsed_cpu_ns": 4537286106,
+      "elapsed_wall_ns": 4542181907,
+      "worlds": 5
+    }
+  }
+}

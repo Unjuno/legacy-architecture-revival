@@ -1,0 +1,30 @@
+{
+  "amendment": "R63 design audit R1a",
+  "dataset_generated": false,
+  "fixture_result": {
+    "derived": [
+      [
+        "contains",
+        "a",
+        "c"
+      ],
+      [
+        "contains",
+        "d",
+        "f"
+      ]
+    ],
+    "derived_count": 2,
+    "errors": [],
+    "negative_controls": {
+      "wrong_true_is_caught": true,
+      "wrong_unknown_is_caught": true
+    },
+    "query_count": 5,
+    "scope": "one application of a two-premise positive Horn rule; synthetic mechanics only",
+    "status": "PASS_ADVERSARIAL_FIXTURE"
+  },
+  "fixture_sha256": "e603cc1daf94c1f4316e41dfffb7bbe37633e8bdfb22d0da4ae731df0929b2e3",
+  "schema_sha256": "a445bc58e1dfc308f7fc6623dba65c20a21cecbfac83b7f9abdbcc1a5bb0035b",
+  "second_reviewer": "NOT_AVAILABLE"
+}

@@ -1,0 +1,293 @@
+{
+  "development_confirmation_test_accessed": false,
+  "efficiency_claim": false,
+  "fit_qes_checked": 153,
+  "limits": [
+    "Fit-only oracle conformity; answers are from official source JSON, not independent semantic annotation.",
+    "No learned representation, held-out generalization, H1/H2/H3, or efficiency tested."
+  ],
+  "mismatch_count": 20,
+  "mismatches": [
+    {
+      "expected_status": "numeric",
+      "gold_answer": 0.2486338,
+      "group": "ALARM",
+      "match": false,
+      "record_index": 2,
+      "result": {
+        "adapter_changes": 0,
+        "probability": 0.24668883199999997,
+        "status": "numeric"
+      },
+      "subnetwork": "alarm0"
+    },
+    {
+      "expected_status": "numeric",
+      "gold_answer": 0.042016807,
+      "group": "CHILD",
+      "match": false,
+      "record_index": 0,
+      "result": {
+        "adapter_changes": 0,
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "subnetwork": "child2"
+    },
+    {
+      "expected_status": "numeric",
+      "gold_answer": 0.53284889,
+      "group": "CHILD",
+      "match": false,
+      "record_index": 1,
+      "result": {
+        "adapter_changes": 0,
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "subnetwork": "child2"
+    },
+    {
+      "expected_status": "numeric",
+      "gold_answer": 0.50837767,
+      "group": "CHILD",
+      "match": false,
+      "record_index": 3,
+      "result": {
+        "adapter_changes": 0,
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "subnetwork": "child2"
+    },
+    {
+      "expected_status": "numeric",
+      "gold_answer": 0.53512244,
+      "group": "CHILD",
+      "match": false,
+      "record_index": 4,
+      "result": {
+        "adapter_changes": 0,
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "subnetwork": "child2"
+    },
+    {
+      "expected_status": "numeric",
+      "gold_answer": 0.95597484,
+      "group": "CHILD",
+      "match": false,
+      "record_index": 5,
+      "result": {
+        "adapter_changes": 0,
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "subnetwork": "child2"
+    },
+    {
+      "expected_status": "numeric",
+      "gold_answer": 0.15903472,
+      "group": "CHILD",
+      "match": false,
+      "record_index": 6,
+      "result": {
+        "adapter_changes": 0,
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "subnetwork": "child2"
+    },
+    {
+      "expected_status": "numeric",
+      "gold_answer": 0.40199337,
+      "group": "CHILD",
+      "match": false,
+      "record_index": 7,
+      "result": {
+        "adapter_changes": 0,
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "subnetwork": "child2"
+    },
+    {
+      "expected_status": "numeric",
+      "gold_answer": 0.34343458,
+      "group": "CHILD",
+      "match": false,
+      "record_index": 8,
+      "result": {
+        "adapter_changes": 0,
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "subnetwork": "child2"
+    },
+    {
+      "expected_status": "numeric",
+      "gold_answer": 0.067740259,
+      "group": "CHILD",
+      "match": false,
+      "record_index": 9,
+      "result": {
+        "adapter_changes": 0,
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "subnetwork": "child2"
+    },
+    {
+      "expected_status": "numeric",
+      "gold_answer": 0.40502622,
+      "group": "CHILD",
+      "match": false,
+      "record_index": 10,
+      "result": {
+        "adapter_changes": 0,
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "subnetwork": "child2"
+    },
+    {
+      "expected_status": "numeric",
+      "gold_answer": 0.0,
+      "group": "CHILD",
+      "match": false,
+      "record_index": 11,
+      "result": {
+        "adapter_changes": 0,
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "subnetwork": "child2"
+    },
+    {
+      "expected_status": "numeric",
+      "gold_answer": 0.62400218,
+      "group": "CHILD",
+      "match": false,
+      "record_index": 12,
+      "result": {
+        "adapter_changes": 0,
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "subnetwork": "child2"
+    },
+    {
+      "expected_status": "numeric",
+      "gold_answer": 0.91622326,
+      "group": "CHILD",
+      "match": false,
+      "record_index": 13,
+      "result": {
+        "adapter_changes": 0,
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "subnetwork": "child2"
+    },
+    {
+      "expected_status": "numeric",
+      "gold_answer": 0.04271376,
+      "group": "CHILD",
+      "match": false,
+      "record_index": 14,
+      "result": {
+        "adapter_changes": 0,
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "subnetwork": "child2"
+    },
+    {
+      "expected_status": "numeric",
+      "gold_answer": 0.047434433,
+      "group": "CHILD",
+      "match": false,
+      "record_index": 15,
+      "result": {
+        "adapter_changes": 0,
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "subnetwork": "child2"
+    },
+    {
+      "expected_status": "numeric",
+      "gold_answer": 0.11230556,
+      "group": "CHILD",
+      "match": false,
+      "record_index": 16,
+      "result": {
+        "adapter_changes": 0,
+        "probability": null,
+        "status": "inconsistent_evidence"
+      },
+      "subnetwork": "child2"
+    },
+    {
+      "expected_status": "numeric",
+      "gold_answer": 0.0,
+      "group": "INSURANCE",
+      "match": false,
+      "record_index": 2,
+      "result": {
+        "adapter_changes": 0,
+        "probability": 2.999999999999989e-06,
+        "status": "numeric"
+      },
+      "subnetwork": "insurance1"
+    },
+    {
+      "expected_status": "numeric",
+      "gold_answer": 0.0,
+      "group": "INSURANCE",
+      "match": false,
+      "record_index": 15,
+      "result": {
+        "adapter_changes": 0,
+        "probability": 1.4999999999999987e-05,
+        "status": "numeric"
+      },
+      "subnetwork": "insurance2"
+    },
+    {
+      "expected_status": "numeric",
+      "gold_answer": 0.0,
+      "group": "INSURANCE",
+      "match": false,
+      "record_index": 22,
+      "result": {
+        "adapter_changes": 0,
+        "probability": 3.5e-05,
+        "status": "numeric"
+      },
+      "subnetwork": "insurance2"
+    }
+  ],
+  "model_run": false,
+  "source_commit": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+  "source_json_sha256": {
+    "alarm0.json": "4c6948b938328f85c91b965b4b30e2599f3be3fdb7e054364ff69787cb3c0211",
+    "asia0.json": "1e14a1bf59a15acf2e2c1a50e343f359def1353bf889b1ade3a6a4ae457b1b63",
+    "child1.json": "4d7360cb17ecb2ba35db9123590a40918f9e2eda36c4b0cab26756b93844ec4b",
+    "child2.json": "74bbb2fd17fe0c53ef68b1a021530059f35a9608b53c6b6330b4d17adcef6938",
+    "insurance0.json": "4b9a2373b1b2b0cbba45bf65817b92e2844d5380fc0baa643a3e5433d1589113",
+    "insurance1.json": "ae8cbc406d4bd1207bb08393b4d4ae7629266b717660ae955392fbe924614164",
+    "insurance2.json": "f5b6d93d5bd01aa532353cd0b5e3843301d229b51622d6bbe597b4ae8fb0da46",
+    "munin0.json": "6ef527c745a3c3dd4ad0afd321e379aa765d32346f7df1e6000049c4a547f1e8"
+  },
+  "stage": "EXISTING_FIT_ONLY",
+  "status": "FAIL_FIT_GOLD_ANSWERS",
+  "status_cross_counts": {
+    "inconsistent_evidence|inconsistent_evidence|match": 6,
+    "numeric|inconsistent_evidence|mismatch": 16,
+    "numeric|numeric|match": 127,
+    "numeric|numeric|mismatch": 4
+  },
+  "study": "R80 fit-only official JSON answer cross-check"
+}

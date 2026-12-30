@@ -1,0 +1,14 @@
+{
+  "study_id": "R73",
+  "attempt": "validation_r1_finalization",
+  "status": "INCOMPLETE_ARCHIVE",
+  "exception": "KeyError: 'speed_draws'",
+  "cause": "The analysis section removed bootstrap arrays from the in-memory result map before the bootstrap_draws.jsonl writer consumed them.",
+  "workers_completed": 5,
+  "worker_returncodes": [0, 0, 0, 0, 0],
+  "analysis_json_written": true,
+  "bootstrap_draws_file_bytes": 0,
+  "test_member_accessed": false,
+  "task2_train_accessed": false,
+  "model_or_worker_rerun": false
+}

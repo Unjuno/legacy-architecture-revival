@@ -1,0 +1,222 @@
+{
+  "status": "RUNTIME_METADATA_CAPTURED",
+  "split": "eval",
+  "profile_sha256": "f485512007f64e76282143a6e1b77b0313e5f218e94298b8f045485b13ed1e38",
+  "predictions_sha256": "20211ceaa6f9ce0d6a7a2a2d2bb7465d979271c8c779f721fe0b7e8fd214d44a",
+  "host": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "executable": "/workspace/legacy-architecture-revival/.venv-r40/bin/python",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpus": 5,
+    "governor": "NOT_AVAILABLE",
+    "cpu0_current_frequency_khz": "NOT_AVAILABLE",
+    "nvidia_smi": "not used; CPU-only protocol",
+    "batch_size": 1,
+    "numeric_precision": "float32 features/weights where applicable",
+    "backend": "spaCy CPU + scikit-learn CPU",
+    "worker_thread_limits": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    }
+  },
+  "methods": {
+    "A": {
+      "latency_p50_ns": 161118,
+      "latency_p95_ns": 414541,
+      "throughput_per_second": 5245.393954001567,
+      "model_bytes": 22543,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 1.5720142982900143e-06,
+      "worker_wall_seconds": 1.894827628013445
+    },
+    "B": {
+      "latency_p50_ns": 74755234,
+      "latency_p95_ns": 203666944,
+      "throughput_per_second": 11.368373010461639,
+      "model_bytes": 15242296,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.5258088200062048,
+      "worker_wall_seconds": 11.011354937014403
+    },
+    "D": {
+      "latency_p50_ns": 67998247,
+      "latency_p95_ns": 205747769,
+      "throughput_per_second": 11.636685015368325,
+      "model_bytes": 15242296,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.3555862980138045,
+      "worker_wall_seconds": 10.619908501015743
+    },
+    "O": {
+      "latency_p50_ns": 0,
+      "latency_p95_ns": 0,
+      "throughput_per_second": null,
+      "model_bytes": null,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 1.201988197863102e-06,
+      "worker_wall_seconds": 1.674422765005147
+    },
+    "C_seed4101": {
+      "latency_p50_ns": 22078230,
+      "latency_p95_ns": 61335479,
+      "throughput_per_second": 37.65717239525674,
+      "model_bytes": 40445,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.3527771219960414,
+      "worker_wall_seconds": 4.75697978399694
+    },
+    "E_seed4101": {
+      "latency_p50_ns": 21860132,
+      "latency_p95_ns": 59089427,
+      "throughput_per_second": 37.167746751723655,
+      "model_bytes": 40445,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.3662425199872814,
+      "worker_wall_seconds": 4.854383586993208
+    },
+    "F_seed4101": {
+      "latency_p50_ns": 1689303,
+      "latency_p95_ns": 3824434,
+      "throughput_per_second": 530.9407951795163,
+      "model_bytes": 16792779,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.43113576297764666,
+      "worker_wall_seconds": 2.3223685400153045
+    },
+    "G_seed4101": {
+      "latency_p50_ns": 1722976,
+      "latency_p95_ns": 4082675,
+      "throughput_per_second": 506.52944311291924,
+      "model_bytes": 16792779,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.33201865101000294,
+      "worker_wall_seconds": 2.3281283540127333
+    },
+    "C_seed4102": {
+      "latency_p50_ns": 22059351,
+      "latency_p95_ns": 62448369,
+      "throughput_per_second": 38.086890362955906,
+      "model_bytes": 40445,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.33032531701610424,
+      "worker_wall_seconds": 4.675947026000358
+    },
+    "E_seed4102": {
+      "latency_p50_ns": 22202186,
+      "latency_p95_ns": 91379305,
+      "throughput_per_second": 31.54912839754579,
+      "model_bytes": 40445,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.34110159901320003,
+      "worker_wall_seconds": 5.3892907179833855
+    },
+    "F_seed4102": {
+      "latency_p50_ns": 1595895,
+      "latency_p95_ns": 3975196,
+      "throughput_per_second": 537.3069027124666,
+      "model_bytes": 16792780,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.4522903249890078,
+      "worker_wall_seconds": 2.5059432930138428
+    },
+    "G_seed4102": {
+      "latency_p50_ns": 1705005,
+      "latency_p95_ns": 3696895,
+      "throughput_per_second": 533.8383187586397,
+      "model_bytes": 16792780,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.44140105301630683,
+      "worker_wall_seconds": 2.4112801470037084
+    },
+    "C_seed4103": {
+      "latency_p50_ns": 22078481,
+      "latency_p95_ns": 63199147,
+      "throughput_per_second": 34.90364740630256,
+      "model_bytes": 40445,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.39239988298504613,
+      "worker_wall_seconds": 5.132566100015538
+    },
+    "E_seed4103": {
+      "latency_p50_ns": 21208866,
+      "latency_p95_ns": 65085761,
+      "throughput_per_second": 36.66505589498675,
+      "model_bytes": 40445,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.3565874129999429,
+      "worker_wall_seconds": 4.945598153019091
+    },
+    "F_seed4103": {
+      "latency_p50_ns": 1732903,
+      "latency_p95_ns": 5164369,
+      "throughput_per_second": 482.86855520711276,
+      "model_bytes": 16792779,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.37131181699805893,
+      "worker_wall_seconds": 2.4187568119959906
+    },
+    "G_seed4103": {
+      "latency_p50_ns": 1617633,
+      "latency_p95_ns": 3955758,
+      "throughput_per_second": 535.3234775891457,
+      "model_bytes": 16792779,
+      "process_peak_rss_bytes": 500432896,
+      "worker_init_seconds": 0.4425820499891415,
+      "worker_wall_seconds": 2.356164283992257
+    }
+  },
+  "energy": "NOT_RUN: no meter",
+  "pip_freeze": [
+    "annotated-doc==0.0.7",
+    "annotated-types==0.8.0",
+    "blis==0.7.11",
+    "catalogue==2.0.10",
+    "certifi==2026.11.20",
+    "charset-normalizer==3.5.3",
+    "click==8.1.8",
+    "cloudpathlib==0.26.0",
+    "confection==0.1.5",
+    "cymem==2.0.16",
+    "en_core_web_sm @ file:///tmp/en_core_web_sm-3.8.0-py3-none-any.whl#sha256=1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85",
+    "idna==3.21",
+    "Jinja2==3.1.6",
+    "joblib==1.4.2",
+    "langcodes==3.5.1",
+    "markdown-it-py==4.3.0",
+    "MarkupSafe==3.0.4",
+    "mdurl==0.1.2",
+    "murmurhash==1.0.16",
+    "numpy==1.26.4",
+    "packaging==26.4",
+    "preshed==3.0.16",
+    "pydantic==2.14.4",
+    "pydantic_core==2.50.5",
+    "Pygments==2.21.0",
+    "requests==2.34.2",
+    "rich==15.0.0",
+    "scikit-learn==1.6.1",
+    "scipy==1.14.1",
+    "setuptools==84.2.1",
+    "shellingham==1.5.4",
+    "smart_open==7.7.1",
+    "spacy==3.8.0",
+    "spacy-legacy==3.0.12",
+    "spacy-loggers==1.0.5",
+    "srsly==2.5.6",
+    "thinc==8.2.4",
+    "threadpoolctl==3.5.0",
+    "tqdm==4.70.1",
+    "typer==0.29.3",
+    "typer-slim==0.24.0",
+    "typing-inspection==0.4.5",
+    "typing_extensions==4.16.0",
+    "urllib3==2.8.0",
+    "wasabi==1.1.3",
+    "weasel==0.4.3",
+    "wrapt==2.5.2"
+  ],
+  "benchmark_script_sha256": "2036be797f815d42711a0fb0e5ffabbc819abde9bc018705e84ad4dac09bd35e"
+}

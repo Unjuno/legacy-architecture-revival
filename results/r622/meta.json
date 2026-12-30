@@ -1,0 +1,18 @@
+{
+  "load_ns": 1197283593,
+  "revision": "cd0c6bd529883f798e9422ab2256e1ad9bfa4ae0",
+  "cpu": [
+    2
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "forms": [
+    "{head} can be found inside {tail}.",
+    "{head} earns a salary from {tail}.",
+    "{head} is a constituent piece of {tail}.",
+    "{head} raised {tail} as their own child.",
+    "{tail} employs {head} as a worker.",
+    "{tail} includes the component {head}.",
+    "{tail} is the offspring of {head}.",
+    "{tail} is the place where {head} is based."
+  ]
+}

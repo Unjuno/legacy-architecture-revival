@@ -1,0 +1,7 @@
+{
+  "cpu": "model name\t: INTEL(R) XEON(R) PLATINUM 8573C",
+  "affinity": 0,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "revision": "626a25a169cb94e435a7b34f56d901a057cc85d6"
+}

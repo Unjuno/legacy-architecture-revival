@@ -1,0 +1,16 @@
+{
+  "config_sha256": "5a8ff56594314488251a0ddc664360fdac314ef712f8cacbe4b3bb482d8f42e9",
+  "errors": 0,
+  "extraction_sha256": "b398bfc237a72e3427d9193cb8bae9a26eab2d428c6f3a8cfbd1b94a2a0217f1",
+  "first_errors": [],
+  "oracle_sha256": "4a335382a76f6bf8c995e3934d35ce46fb2a216b04274a2c179e11ecb376ceb2",
+  "program_seed": 6733,
+  "runtime_table_sha256": {
+    "41": "9fa0794742447792b0c252d36fb4f550d749fd5ab6d7fad1cc853d09a092d7cf",
+    "53": "9fa0794742447792b0c252d36fb4f550d749fd5ab6d7fad1cc853d09a092d7cf",
+    "67": "9fa0794742447792b0c252d36fb4f550d749fd5ab6d7fad1cc853d09a092d7cf"
+  },
+  "status": "PASS",
+  "study_id": "R68",
+  "teacher_training_sha256": "317237fa73a2a6972e5478b0e7f435588a987c9a421eb13fdd87334201dce39d"
+}

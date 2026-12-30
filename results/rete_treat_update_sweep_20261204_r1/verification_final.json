@@ -1,0 +1,11 @@
+{
+  "status": "R6B_INDEPENDENT_AUDIT_PASS",
+  "cells": 40,
+  "methods": 3,
+  "repeats": 3,
+  "all_method_update_predictions_audited": 21600,
+  "unique_predictions_directly_verified": 2440,
+  "join_completion_insertions_verified": 300,
+  "mismatches": 0,
+  "memory_rows": 120
+}

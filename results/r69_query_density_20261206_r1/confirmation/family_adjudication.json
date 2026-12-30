@@ -1,0 +1,57 @@
+{
+  "lowest_registered_passing_q": 128,
+  "overall_goal_status": "ACTIVE",
+  "overall_status": "MIXED",
+  "query_count_statuses": {
+    "128": {
+      "errors": [],
+      "passing_programs": [
+        6713,
+        6733,
+        6761
+      ],
+      "program_statuses": {
+        "6713": "PASS",
+        "6733": "PASS",
+        "6761": "PASS"
+      },
+      "status": "PASS"
+    },
+    "256": {
+      "errors": [],
+      "passing_programs": [
+        6713,
+        6733,
+        6761
+      ],
+      "program_statuses": {
+        "6713": "PASS",
+        "6733": "PASS",
+        "6761": "PASS"
+      },
+      "status": "PASS"
+    },
+    "32": {
+      "errors": [],
+      "passing_programs": [],
+      "program_statuses": {
+        "6713": "FAIL",
+        "6733": "FAIL",
+        "6761": "FAIL"
+      },
+      "status": "FAIL"
+    },
+    "8": {
+      "errors": [],
+      "passing_programs": [],
+      "program_statuses": {
+        "6713": "FAIL",
+        "6733": "FAIL",
+        "6761": "FAIL"
+      },
+      "status": "FAIL"
+    }
+  },
+  "scope": "query-density scaling on three known synthetic programs; conditional H3 only",
+  "study_id": "R69"
+}

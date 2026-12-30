@@ -1,0 +1,74 @@
+{
+  "cluster_paired_mean_difference_sparse_minus_dense": {
+    "cluster_density_counts": [
+      [
+        12,
+        13
+      ],
+      [
+        13,
+        12
+      ]
+    ],
+    "clusters": 60,
+    "max": 2.21153846153846,
+    "mean": -0.49412393162393164,
+    "min": -3.7179487179487225,
+    "sample_sd": 1.3040476622084525
+  },
+  "density_rule": "sparse iff (graph_index + cluster_ordinal) % 2 == 0",
+  "generate_record_called": false,
+  "interpretation": "descriptive over fixed candidate seeds; no inferential claim or task outcome",
+  "labels_or_models_created": 0,
+  "per_split": {
+    "confirm": {
+      "dense": {
+        "mean_witness_facts": 38.112,
+        "n": 250
+      },
+      "sparse": {
+        "mean_witness_facts": 37.8,
+        "n": 250
+      }
+    },
+    "dev": {
+      "dense": {
+        "mean_witness_facts": 38.356,
+        "n": 250
+      },
+      "sparse": {
+        "mean_witness_facts": 37.468,
+        "n": 250
+      }
+    },
+    "fit": {
+      "dense": {
+        "mean_witness_facts": 38.216,
+        "n": 250
+      },
+      "sparse": {
+        "mean_witness_facts": 37.936,
+        "n": 250
+      }
+    }
+  },
+  "records_counted": 1500,
+  "records_or_graphs_generated": 0,
+  "status": "PASS_MECHANICS_ONLY_DESCRIPTIVE_COMPOSITION_AUDIT",
+  "witness_path_fact_distribution": {
+    "dense": {
+      "max": 50,
+      "mean_witness_facts": 38.228,
+      "min": 29,
+      "n": 750,
+      "population_sd": 3.218283600513375
+    },
+    "sparse": {
+      "max": 46,
+      "mean_witness_facts": 37.73466666666667,
+      "min": 30,
+      "n": 750,
+      "population_sd": 3.170320418436527
+    }
+  }
+}

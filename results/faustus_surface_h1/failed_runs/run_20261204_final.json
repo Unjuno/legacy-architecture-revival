@@ -1,0 +1,9 @@
+{
+  "status": "PREDICTIONS_IDENTICAL_AGGREGATION_FAILED",
+  "failure": "the previous bootstrap key-order fix changed tuple construction but the bootstrap lookup still used the old order",
+  "evaluation_predictions_written": true,
+  "duplicate_of": "../run_20261204_rerun1/",
+  "prediction_sha256": "7a161190adcc00dec5ed0ad7009313fba1c767a8e422bf1be978a2c72b6f47d3",
+  "edge_counts_sha256": "7b095be71e1e0ee08c653c8d1aa4cc56fe83db89f833b5a6d22e9a8f3f95e3ec",
+  "resolution": "Discard the byte-identical duplicate output directory and recompute aggregate metrics with the corrected summarizer against the already archived raw predictions."
+}

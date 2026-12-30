@@ -1,0 +1,21 @@
+{
+  "run_name": "WinoGrande v1.1 debiased train source preflight R42",
+  "executed_utc_date": "2026-12-05",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "commands": [
+    "python scripts/audit_winogrande_train_source.py --output results/winogrande_train_source_preflight_20261205_r1/profile.json",
+    "python scripts/audit_winogrande_train_duplicates.py --output results/winogrande_train_source_preflight_20261205_r1/duplicate_audit.json"
+  ],
+  "plan_commit": "3a86849",
+  "audit_script_commit": "c2ebd52",
+  "duplicate_script_commit": "6ca4afe",
+  "source_archive": "https://storage.googleapis.com/ai2-mosaic/public/winogrande/winogrande_1.1.zip",
+  "archive_size_bytes": 3395492,
+  "archive_etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+  "eval_or_test_payload_requested": false,
+  "source_text_saved": false,
+  "audit_script_sha256": "2a31fc4ffd07fcd30ad78db1eab9c09be55d1a28c1faa6eb15258e075b0c8464",
+  "duplicate_script_sha256": "fd4aa0192245481d1ef7eb1a08f7aa004ca3054bb6fdf3ab51dd10df47261013",
+  "plan_sha256": "c3928dbd31c585c0c5436354f55d7df352c2ac44b381d0bd0151b3a099b8c028"
+}

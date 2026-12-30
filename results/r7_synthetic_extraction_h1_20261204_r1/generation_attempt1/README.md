@@ -1,0 +1,3 @@
+# R7 generation attempt 1 — preserved failure
+
+Date: 2026-12-04. The preregistered generator stopped before writing any dataset file because an unconstrained distractor edge created an alternate answer for a generated relation path. The only output was the exception `RuntimeError: generator created ambiguous answer`; no test or validation record was scored, and no model was downloaded. This failed generation attempt is preserved. The generator is being amended to reject answer-changing distractors before accepting them. The task, sample counts, seeds, prompts, method definitions and decision thresholds remain unchanged. A corrected generator hash must be committed before retrying generation.

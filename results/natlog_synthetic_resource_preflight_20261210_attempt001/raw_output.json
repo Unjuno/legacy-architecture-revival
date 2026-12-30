@@ -1,0 +1,376 @@
+{
+  "dense_fits": [
+    {
+      "coef_finite": true,
+      "dimensions": 384,
+      "feature_bytes": 18432000,
+      "n_iter": [
+        3
+      ],
+      "rows": 12000,
+      "seconds": 0.03504414400049427,
+      "seed": 7301
+    },
+    {
+      "coef_finite": true,
+      "dimensions": 384,
+      "feature_bytes": 18432000,
+      "n_iter": [
+        3
+      ],
+      "rows": 12000,
+      "seconds": 0.05134452200036321,
+      "seed": 7302
+    },
+    {
+      "coef_finite": true,
+      "dimensions": 384,
+      "feature_bytes": 18432000,
+      "n_iter": [
+        3
+      ],
+      "rows": 12000,
+      "seconds": 0.03666976599924965,
+      "seed": 7303
+    },
+    {
+      "coef_finite": true,
+      "dimensions": 384,
+      "feature_bytes": 18432000,
+      "n_iter": [
+        3
+      ],
+      "rows": 12000,
+      "seconds": 0.041778337999858195,
+      "seed": 7304
+    },
+    {
+      "coef_finite": true,
+      "dimensions": 384,
+      "feature_bytes": 18432000,
+      "n_iter": [
+        3
+      ],
+      "rows": 12000,
+      "seconds": 0.04089548900083173,
+      "seed": 7305
+    }
+  ],
+  "environment": {
+    "cpu_count": 5,
+    "numpy": "1.26.4",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "threads": 5
+  },
+  "lexical_set_lookup": [
+    {
+      "approx_container_bytes": 1049008,
+      "entries_left": 10000,
+      "entries_right": 15000,
+      "hits": 2000,
+      "queries": 2000,
+      "queries_per_second": 9642783.151027022,
+      "seconds": 0.000207408998903702
+    },
+    {
+      "approx_container_bytes": 8389040,
+      "entries_left": 100000,
+      "entries_right": 150000,
+      "hits": 2000,
+      "queries": 2000,
+      "queries_per_second": 3808276.1495607663,
+      "seconds": 0.0005251719994703308
+    },
+    {
+      "approx_container_bytes": 100663728,
+      "entries_left": 1000000,
+      "entries_right": 1500000,
+      "hits": 2000,
+      "queries": 2000,
+      "queries_per_second": 515499.92281835806,
+      "seconds": 0.0038797289998910856
+    }
+  ],
+  "measurement_child_usage": {
+    "peak_rss_kib": 371016,
+    "system_cpu_seconds": 2.685542,
+    "user_cpu_seconds": 18.128716
+  },
+  "measurement_wall_seconds": 15.872004360000574,
+  "parser_child_usage": {
+    "peak_rss_kib": 391168,
+    "system_cpu_seconds": 3.235551,
+    "user_cpu_seconds": 21.987742
+  },
+  "parser_profile": {
+    "model_load_seconds": 0.3711992540011124,
+    "spacy_version": "3.8.0",
+    "warm_case_count": 40,
+    "warm_cases": [
+      {
+        "polarity": "up",
+        "repeat": 0,
+        "seconds": 0.008755997998378007
+      },
+      {
+        "polarity": "down",
+        "repeat": 0,
+        "seconds": 0.0056188139988080366
+      },
+      {
+        "polarity": "up",
+        "repeat": 1,
+        "seconds": 0.005277244999888353
+      },
+      {
+        "polarity": "down",
+        "repeat": 1,
+        "seconds": 0.004886172000624356
+      },
+      {
+        "polarity": "up",
+        "repeat": 2,
+        "seconds": 0.006641317999310559
+      },
+      {
+        "polarity": "down",
+        "repeat": 2,
+        "seconds": 0.006618573001105688
+      },
+      {
+        "polarity": "up",
+        "repeat": 3,
+        "seconds": 0.005842677001055563
+      },
+      {
+        "polarity": "down",
+        "repeat": 3,
+        "seconds": 0.005725441998947645
+      },
+      {
+        "polarity": "up",
+        "repeat": 4,
+        "seconds": 0.0054190559985727305
+      },
+      {
+        "polarity": "down",
+        "repeat": 4,
+        "seconds": 0.005263695000394364
+      },
+      {
+        "polarity": "up",
+        "repeat": 5,
+        "seconds": 0.005357883999749902
+      },
+      {
+        "polarity": "down",
+        "repeat": 5,
+        "seconds": 0.005084548000013456
+      },
+      {
+        "polarity": "up",
+        "repeat": 6,
+        "seconds": 0.0054854749996593455
+      },
+      {
+        "polarity": "down",
+        "repeat": 6,
+        "seconds": 0.005176353999559069
+      },
+      {
+        "polarity": "up",
+        "repeat": 7,
+        "seconds": 0.004887963999863132
+      },
+      {
+        "polarity": "down",
+        "repeat": 7,
+        "seconds": 0.005549824998524855
+      },
+      {
+        "polarity": "up",
+        "repeat": 8,
+        "seconds": 0.005378234998715925
+      },
+      {
+        "polarity": "down",
+        "repeat": 8,
+        "seconds": 0.005485104000399588
+      },
+      {
+        "polarity": "up",
+        "repeat": 9,
+        "seconds": 0.005039779998696758
+      },
+      {
+        "polarity": "down",
+        "repeat": 9,
+        "seconds": 0.005299897999066161
+      },
+      {
+        "polarity": "up",
+        "repeat": 10,
+        "seconds": 0.005567336000240175
+      },
+      {
+        "polarity": "down",
+        "repeat": 10,
+        "seconds": 0.005108363000545069
+      },
+      {
+        "polarity": "up",
+        "repeat": 11,
+        "seconds": 0.005592052999418229
+      },
+      {
+        "polarity": "down",
+        "repeat": 11,
+        "seconds": 0.0058251910013495944
+      },
+      {
+        "polarity": "up",
+        "repeat": 12,
+        "seconds": 0.005961293998552719
+      },
+      {
+        "polarity": "down",
+        "repeat": 12,
+        "seconds": 0.006429430999560282
+      },
+      {
+        "polarity": "up",
+        "repeat": 13,
+        "seconds": 0.0057274259997939225
+      },
+      {
+        "polarity": "down",
+        "repeat": 13,
+        "seconds": 0.005374198999561486
+      },
+      {
+        "polarity": "up",
+        "repeat": 14,
+        "seconds": 0.0053975240007275715
+      },
+      {
+        "polarity": "down",
+        "repeat": 14,
+        "seconds": 0.005123726001329487
+      },
+      {
+        "polarity": "up",
+        "repeat": 15,
+        "seconds": 0.0049420849991292926
+      },
+      {
+        "polarity": "down",
+        "repeat": 15,
+        "seconds": 0.004972258999259793
+      },
+      {
+        "polarity": "up",
+        "repeat": 16,
+        "seconds": 0.005182352999327122
+      },
+      {
+        "polarity": "down",
+        "repeat": 16,
+        "seconds": 0.004779011998834903
+      },
+      {
+        "polarity": "up",
+        "repeat": 17,
+        "seconds": 0.005245196998657775
+      },
+      {
+        "polarity": "down",
+        "repeat": 17,
+        "seconds": 0.005017626999688218
+      },
+      {
+        "polarity": "up",
+        "repeat": 18,
+        "seconds": 0.005044277999331825
+      },
+      {
+        "polarity": "down",
+        "repeat": 18,
+        "seconds": 0.004632362999473116
+      },
+      {
+        "polarity": "up",
+        "repeat": 19,
+        "seconds": 0.0052375559989741305
+      },
+      {
+        "polarity": "down",
+        "repeat": 19,
+        "seconds": 0.004752793000079691
+      }
+    ]
+  },
+  "parser_profile_wall_seconds": 3.6626069379999535,
+  "process_usage": {
+    "peak_rss_kib": 371016,
+    "system_cpu_seconds": 2.673258,
+    "user_cpu_seconds": 17.939577
+  },
+  "sparse_fits": [
+    {
+      "coef_finite": true,
+      "n_iter": [
+        5
+      ],
+      "nnz": 585520,
+      "rows": 12000,
+      "seconds": 2.4540372399987973,
+      "seed": 7301,
+      "vocabulary_size": 50000
+    },
+    {
+      "coef_finite": true,
+      "n_iter": [
+        6
+      ],
+      "nnz": 585488,
+      "rows": 12000,
+      "seconds": 2.1711573459997453,
+      "seed": 7302,
+      "vocabulary_size": 50000
+    },
+    {
+      "coef_finite": true,
+      "n_iter": [
+        7
+      ],
+      "nnz": 585355,
+      "rows": 12000,
+      "seconds": 2.1204502639993734,
+      "seed": 7303,
+      "vocabulary_size": 50000
+    },
+    {
+      "coef_finite": true,
+      "n_iter": [
+        5
+      ],
+      "nnz": 585273,
+      "rows": 12000,
+      "seconds": 2.181295747999684,
+      "seed": 7304,
+      "vocabulary_size": 50000
+    },
+    {
+      "coef_finite": true,
+      "n_iter": [
+        6
+      ],
+      "nnz": 585599,
+      "rows": 12000,
+      "seconds": 2.1522687159995257,
+      "seed": 7305,
+      "vocabulary_size": 50000
+    }
+  ]
+}

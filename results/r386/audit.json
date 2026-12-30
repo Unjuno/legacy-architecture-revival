@@ -1,0 +1,27 @@
+{
+  "B": {
+    "exact": 353,
+    "correct": 48693,
+    "gains": 0,
+    "losses": 0,
+    "changed_trace": 0
+  },
+  "H": {
+    "exact": 354,
+    "correct": 48702,
+    "gains": 1,
+    "losses": 0,
+    "changed_trace": 16,
+    "truncated": 42,
+    "changed_vs_S": 228,
+    "gains_vs_S": 13,
+    "losses_vs_S": 3
+  },
+  "S": {
+    "exact": 344,
+    "correct": 48569,
+    "gains": 3,
+    "losses": 12,
+    "changed_trace": 228
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "finalizer_case_count": 6,
+  "finalizer_mechanics_status": "PASS_MECHANICS_ONLY",
+  "manifest_case_count": 22,
+  "manifest_failed_cases": [],
+  "manifest_mechanics_status": "PASS_MECHANICS_ONLY",
+  "registered_inputs_accessed": false,
+  "registered_runner_invoked": false,
+  "route_models_loaded": false,
+  "scope": "synthetic contract mechanics and CLI/compile validation only; no registered data or route outputs",
+  "status": "IMPLEMENTED_NOT_RUN"
+}

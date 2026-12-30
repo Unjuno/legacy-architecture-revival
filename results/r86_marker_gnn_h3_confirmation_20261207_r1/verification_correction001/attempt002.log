@@ -1,0 +1,69 @@
+{
+  "status": "PASS_R86_INDEPENDENT_REPLAY_AND_BOOTSTRAP",
+  "H3_decision": "H3_PASS_NARROW_SYNTHETIC_TASK",
+  "marker_accuracy": 1.0,
+  "GNN_accuracy_by_seed": {
+    "8517": 0.9998984375,
+    "8529": 0.999734375,
+    "8543": 0.99988671875
+  },
+  "marker_exact": true,
+  "paired_marker_minus_gnn_95_ci": {
+    "8517": [
+      0.0,
+      0.00026953125
+    ],
+    "8529": [
+      7.8125e-06,
+      0.00066796875
+    ],
+    "8543": [
+      4.296875e-05,
+      0.00020703125
+    ],
+    "seed_macro_mean": [
+      2.6041666666666665e-05,
+      0.00036328125
+    ]
+  },
+  "quality_gate_pass": true,
+  "speed_gate_pass_Q256": true,
+  "peak_rss_vmhwm_kib_Q256": {
+    "marker": 191108,
+    "8517": 387992,
+    "8529": 388004,
+    "8543": 387992
+  },
+  "memory_measurements_crosschecked": true,
+  "memory_gate_pass": true,
+  "marker_learned_parameters": 0,
+  "GNN_parameter_count": 87169,
+  "GNN_parameter_bytes": 348676,
+  "checkpoint_bytes": {
+    "8517": 359996,
+    "8529": 359996,
+    "8543": 359996
+  },
+  "operation_counts": {
+    "marker_edge_initialization_visits": 37410,
+    "marker_bitset_closure_or_operations_including_edge_init": 496695,
+    "marker_fact_membership_checks": 807428,
+    "GNN_dense_multiply_adds_per_query": 1616448,
+    "GNN_total_multiply_adds_per_seed_at_Q256": 413810688000
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 86101,
+    "unit": "theories resampled with replacement within each of five fixed 200-theory generator clusters"
+  },
+  "prediction_replay_rows": {
+    "marker": 256000,
+    "gnn_per_seed": 256000
+  },
+  "repeat_subset_consistency_rows": 9436000,
+  "inputs_sha256": "a2432a7c7e4ba5aad860527ae6e485d4b634fb290adba806b5339e7bcd13834e",
+  "gold_sha256": "8b0567d139319613b231d8d5eb19782f3a74aa59570a91e9b3edfbf559eaeea3",
+  "benchmark_report_sha256": "ded4f87458c64cc1adaa48d2222c8a2d304c34a0d5ae663f4388df51f0401d4e",
+  "code_lock_sha256": "3e1092de4f9c54b5b5ac7c861fe100f416735cb8ff53ff7317285a9aeb5398a7",
+  "limitations": "One synthetic graph family and virtualized CPU. H1/H2 and historical cause NOT_TESTED. R85 dev stays closed."
+}

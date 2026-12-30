@@ -1,0 +1,14 @@
+{
+  "audit": "PASS",
+  "errors": [],
+  "train_questions": 9000,
+  "validation_questions": 1000,
+  "test_member_opened_by_verifier": false,
+  "accuracy_by_seed": {
+    "11": 1.0,
+    "22": 1.0,
+    "33": 1.0
+  },
+  "mean_accuracy": 1.0,
+  "adequacy": "PASS"
+}

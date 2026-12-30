@@ -1,0 +1,9 @@
+{
+  "attempt": 2,
+  "status": "INVALID_VERIFIER_PASS_PRESERVED",
+  "generator_sha256": "713dd029ef96f11ebbceba14e944e06b93e00e6eedfcce54554db7d88ffd065b",
+  "ir_sha256": "339be6951b6a8a2344b7b60d6431a70a57a8bb377ceb9c1a4e583a09c9c10af1",
+  "source_sha256": "c5e57edb750d9103b89753e08c495d35beec595643afb289b39b4ceba9a88f9d",
+  "verifier_bug": "The adapter expected true as constant IR but ProbLog AST encodes it as symbol IR; query_marker_adapter_changes was 0.",
+  "do_not_cite_pass": true
+}

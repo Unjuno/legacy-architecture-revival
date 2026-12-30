@@ -1,0 +1,15 @@
+{
+  "confirmation_accessed": false,
+  "fact_prediction_mismatches": 0,
+  "fact_prediction_rows": 10824,
+  "feature_cache_embedding_recomputed": false,
+  "feature_cache_hashes_verified": true,
+  "old_verifier_bug_corrected": "predicted relation labels are now passed to the typed-path executor",
+  "prediction_mismatches": 0,
+  "prediction_rows": 10800,
+  "python": "3.12.14",
+  "replayed_rows": 10800,
+  "status": "PASS_R61_H2_INDEPENDENT_REPLAY",
+  "summary_matches_replay": true,
+  "verifier_version": "v2-prediction-path-corrected"
+}

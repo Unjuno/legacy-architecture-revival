@@ -1,0 +1,31 @@
+{
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 20261205,
+  "classical_accuracy": 1.0,
+  "classical_minus_rgcn_accuracy": 0.0,
+  "classical_model_weight_bytes": 0,
+  "classical_peak_rss_bytes": 35504128,
+  "classical_run_sha256": "821b2f5ce4212e6b23e03182c3663e33f08e478364012ba4bebad1d63bb21a89",
+  "cluster_count": 20,
+  "confirmation_scored": true,
+  "h3_pass": true,
+  "memory_gate_pass": true,
+  "paired_seed_cluster_delta_95ci": [
+    0.0,
+    0.0
+  ],
+  "raw_latency_sha256": {
+    "classical": "9a3e3cfb8910b1552354a1aad79c837168e17201b3706918370a4a9771ea79cb",
+    "rgcn": "c1483ebc04ca044dc7adf7cbc33dbe48c8bd8fb12c1a3ca5bf9411348ae298eb"
+  },
+  "rgcn_accuracy": 1.0,
+  "rgcn_model_weight_bytes": 988446,
+  "rgcn_peak_rss_bytes": 261050368,
+  "rgcn_run_sha256": "0872055882feb867fb8e959ddc6c9773dce90e46529f923673e139000a23b861",
+  "seed_cluster_speedup_95ci": [
+    162.84857393395183,
+    175.05980646904558
+  ],
+  "speedup_rgcn_over_classical": 169.28735964819487,
+  "status": "R61_H3_CONFIRMATION_ANALYSIS"
+}

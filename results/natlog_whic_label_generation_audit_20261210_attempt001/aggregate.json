@@ -1,0 +1,21 @@
+{
+  "status": "PASS_AGGREGATE_PROXY_DIAGNOSTIC_EXPLORATORY",
+  "plan_committed_before_run": false,
+  "source_commit": "d3847c4009874017b39680d942755ebfcd0f6965",
+  "cross_split_pair_groups_removed": 1,
+  "common_noun_gated_counts": {"train": 15002, "dev": 1631},
+  "label_0_origin_proxy_counts": {
+    "train": {"exact_reversed_positive_counterpart": 3517, "no_exact_counterpart_found": 7968},
+    "dev": {"exact_reversed_positive_counterpart": 273, "no_exact_counterpart_found": 1085}
+  },
+  "dev_label_0_negative_recall": {
+    "B_seed7301": {"exact_reversed_positive_counterpart": 0.9963369963369964, "no_exact_counterpart_found": 0.9235023041474655},
+    "C_seed7301": {"exact_reversed_positive_counterpart": 1.0, "no_exact_counterpart_found": 1.0}
+  },
+  "dev_positive_count": 273,
+  "B_seed7301_true_positive_count": 33,
+  "C_seed7301_true_positive_count": 1,
+  "test_fetched": false,
+  "test_accessed": false,
+  "interpretation": "Proxy supports the paper's flipped-negative generation pattern but cannot recover all source origins or independently validate permutation negatives."
+}

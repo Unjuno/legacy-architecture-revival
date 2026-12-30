@@ -1,0 +1,18 @@
+{
+  "run": "R51 QUITE train-only source-group feasibility",
+  "execution_date": "2026-12-05",
+  "command": "python scripts/audit_quite_train_group_feasibility.py --output results/quite_train_group_feasibility_20261205_r1/profile.json",
+  "preregister_commit": "2d1646f",
+  "source_commit": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+  "metadata_git_blob_sha1": "0d568d0e7d92151994e374c2ffc55a6e6d3de55d",
+  "metadata_sha256": "19f9c3d23620f803f59d425f89f86c7a6875e84a8d1cf2a19831739b7f6d9818",
+  "runner_sha256": "b6114b246c0c092f9b6ba6bffb9fa01d2a77316f231cd642e8fade6f02ab4ace",
+  "plan_sha256": "e538c6dc678ce610435c2b2126f7c89d6e24344b4da3dc01369e69e0879e5376",
+  "selected_official_train_subnetworks": 13,
+  "payload_requests": 39,
+  "official_validation_or_test_payloads_requested": false,
+  "reserved_custom_test_groups_payloads_requested": false,
+  "retained_example_ids_or_text": false,
+  "retained_answer_values": false,
+  "models_fit_or_predictions_made": false
+}

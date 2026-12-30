@@ -1,0 +1,524 @@
+{
+  "bnlearn_bif_sha256": "701e6c561f71b55669070c29614f0724b761289aa2c4a35bcc97b638ee881fa2",
+  "bnma_dne_sha256": "20fee777c7679b74ee77e37bafd677d2da621b0bae476296e4e5b15f338b6f94",
+  "interpretation": "The two full-network candidate assets agree under the explicit node/state alignment; this does not establish that QUITE alarm0 was derived from this network.",
+  "maximum_absolute_difference": 0.0,
+  "mismatched_cpt_cells": 0,
+  "node_count": 37,
+  "nodes": [
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "ANAPHYLAXIS",
+      "parents": [],
+      "probability_cells": 2,
+      "states": [
+        "TRUE",
+        "FALSE"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "ARTCO2",
+      "parents": [
+        "VENTALV"
+      ],
+      "probability_cells": 12,
+      "states": [
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "BP",
+      "parents": [
+        "CO",
+        "TPR"
+      ],
+      "probability_cells": 27,
+      "states": [
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "CATECHOL",
+      "parents": [
+        "ARTCO2",
+        "INSUFFANESTH",
+        "SAO2",
+        "TPR"
+      ],
+      "probability_cells": 108,
+      "states": [
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "CO",
+      "parents": [
+        "HR",
+        "STROKEVOLUME"
+      ],
+      "probability_cells": 27,
+      "states": [
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "CVP",
+      "parents": [
+        "LVEDVOLUME"
+      ],
+      "probability_cells": 9,
+      "states": [
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "DISCONNECT",
+      "parents": [],
+      "probability_cells": 2,
+      "states": [
+        "TRUE",
+        "FALSE"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "ERRCAUTER",
+      "parents": [],
+      "probability_cells": 2,
+      "states": [
+        "TRUE",
+        "FALSE"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "ERRLOWOUTPUT",
+      "parents": [],
+      "probability_cells": 2,
+      "states": [
+        "TRUE",
+        "FALSE"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "EXPCO2",
+      "parents": [
+        "ARTCO2",
+        "VENTLUNG"
+      ],
+      "probability_cells": 48,
+      "states": [
+        "ZERO",
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "FIO2",
+      "parents": [],
+      "probability_cells": 2,
+      "states": [
+        "LOW",
+        "NORMAL"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "HISTORY",
+      "parents": [
+        "LVFAILURE"
+      ],
+      "probability_cells": 4,
+      "states": [
+        "TRUE",
+        "FALSE"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "HR",
+      "parents": [
+        "CATECHOL"
+      ],
+      "probability_cells": 6,
+      "states": [
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "HRBP",
+      "parents": [
+        "ERRLOWOUTPUT",
+        "HR"
+      ],
+      "probability_cells": 18,
+      "states": [
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "HREKG",
+      "parents": [
+        "ERRCAUTER",
+        "HR"
+      ],
+      "probability_cells": 18,
+      "states": [
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "HRSAT",
+      "parents": [
+        "ERRCAUTER",
+        "HR"
+      ],
+      "probability_cells": 18,
+      "states": [
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "HYPOVOLEMIA",
+      "parents": [],
+      "probability_cells": 2,
+      "states": [
+        "TRUE",
+        "FALSE"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "INSUFFANESTH",
+      "parents": [],
+      "probability_cells": 2,
+      "states": [
+        "TRUE",
+        "FALSE"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "INTUBATION",
+      "parents": [],
+      "probability_cells": 3,
+      "states": [
+        "NORMAL",
+        "ESOPHAGEAL",
+        "ONESIDED"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "KINKEDTUBE",
+      "parents": [],
+      "probability_cells": 2,
+      "states": [
+        "TRUE",
+        "FALSE"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "LVEDVOLUME",
+      "parents": [
+        "HYPOVOLEMIA",
+        "LVFAILURE"
+      ],
+      "probability_cells": 12,
+      "states": [
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "LVFAILURE",
+      "parents": [],
+      "probability_cells": 2,
+      "states": [
+        "TRUE",
+        "FALSE"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "MINVOL",
+      "parents": [
+        "INTUBATION",
+        "VENTLUNG"
+      ],
+      "probability_cells": 48,
+      "states": [
+        "ZERO",
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "MINVOLSET",
+      "parents": [],
+      "probability_cells": 3,
+      "states": [
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "PAP",
+      "parents": [
+        "PULMEMBOLUS"
+      ],
+      "probability_cells": 6,
+      "states": [
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "PCWP",
+      "parents": [
+        "LVEDVOLUME"
+      ],
+      "probability_cells": 9,
+      "states": [
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "PRESS",
+      "parents": [
+        "INTUBATION",
+        "KINKEDTUBE",
+        "VENTTUBE"
+      ],
+      "probability_cells": 96,
+      "states": [
+        "ZERO",
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "PULMEMBOLUS",
+      "parents": [],
+      "probability_cells": 2,
+      "states": [
+        "TRUE",
+        "FALSE"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "PVSAT",
+      "parents": [
+        "FIO2",
+        "VENTALV"
+      ],
+      "probability_cells": 24,
+      "states": [
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "SAO2",
+      "parents": [
+        "PVSAT",
+        "SHUNT"
+      ],
+      "probability_cells": 18,
+      "states": [
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "SHUNT",
+      "parents": [
+        "INTUBATION",
+        "PULMEMBOLUS"
+      ],
+      "probability_cells": 12,
+      "states": [
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "STROKEVOLUME",
+      "parents": [
+        "HYPOVOLEMIA",
+        "LVFAILURE"
+      ],
+      "probability_cells": 12,
+      "states": [
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "TPR",
+      "parents": [
+        "ANAPHYLAXIS"
+      ],
+      "probability_cells": 6,
+      "states": [
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "VENTALV",
+      "parents": [
+        "INTUBATION",
+        "VENTLUNG"
+      ],
+      "probability_cells": 48,
+      "states": [
+        "ZERO",
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "VENTLUNG",
+      "parents": [
+        "INTUBATION",
+        "KINKEDTUBE",
+        "VENTTUBE"
+      ],
+      "probability_cells": 96,
+      "states": [
+        "ZERO",
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "VENTMACH",
+      "parents": [
+        "MINVOLSET"
+      ],
+      "probability_cells": 12,
+      "states": [
+        "ZERO",
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    {
+      "max_abs_difference": 0.0,
+      "mismatched_cells": 0,
+      "node": "VENTTUBE",
+      "parents": [
+        "DISCONNECT",
+        "VENTMACH"
+      ],
+      "probability_cells": 32,
+      "states": [
+        "ZERO",
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    }
+  ],
+  "nodes_with_any_cpt_mismatch": 0,
+  "parent_sets_matching": 37,
+  "probability_cell_count": 752,
+  "study": "BNMA ALARM DNE vs bnlearn repository ALARM BIF structural/CPT comparison",
+  "tolerance": 1e-12
+}

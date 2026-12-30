@@ -1,0 +1,94 @@
+{
+  "input_missing_count": 9,
+  "observed_at_utc": "2026-12-07T08:29:27.860394+00:00",
+  "protocol": "R89 amendment 002; single-query diagnosis only; labels/text excluded",
+  "results": [
+    {
+      "api_candidate_count": 0,
+      "matched_source_count": 0,
+      "matches": [],
+      "search_saturated": false,
+      "text_sha256": "b4c1aaa3bf11e4a8faa2ddc79c279da37ad3d0c537677ce251893139b9cec606"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 9056142,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "dotheduyet1999"
+        }
+      ],
+      "search_saturated": false,
+      "text_sha256": "80b64c4484baebd09b1398eb5dc4eea24172bbbcca69ed142f022a93c451c549"
+    },
+    {
+      "api_candidate_count": 0,
+      "matched_source_count": 0,
+      "matches": [],
+      "search_saturated": false,
+      "text_sha256": "07af964d5ca7a6a7d9c353752fbe4aefe4c0514d041105cd0b66d7b7b65f4a2a"
+    },
+    {
+      "api_candidate_count": 0,
+      "matched_source_count": 0,
+      "matches": [],
+      "search_saturated": false,
+      "text_sha256": "5b803eb8f1ffa57ae1925768f3761c4ce4c601d1ecc761451de2d185aa701a9a"
+    },
+    {
+      "api_candidate_count": 0,
+      "matched_source_count": 0,
+      "matches": [],
+      "search_saturated": false,
+      "text_sha256": "9363c730244a752e2bbdd425617632c83dca7d49badbb73fec3fc98ad308dc52"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 8960064,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "dotheduyet1999"
+        }
+      ],
+      "search_saturated": false,
+      "text_sha256": "4105a622b8611dfeb83fd4eaa73b31265a8befa0d030a13f7cfac41a32185c09"
+    },
+    {
+      "api_candidate_count": 0,
+      "matched_source_count": 0,
+      "matches": [],
+      "search_saturated": false,
+      "text_sha256": "db7ded1bf1b8a4902a150e63671211513972289aba121d3c02282b384784e3ea"
+    },
+    {
+      "api_candidate_count": 0,
+      "matched_source_count": 0,
+      "matches": [],
+      "search_saturated": false,
+      "text_sha256": "8be0c911190eb317927be2a71c79864e47d8e02fe540036154e4fad560ad7e71"
+    },
+    {
+      "api_candidate_count": 0,
+      "matched_source_count": 0,
+      "matches": [],
+      "search_saturated": false,
+      "text_sha256": "30c51db7954768436003b44c4e3f1c5883a9946b7f18f28907137586a0b917e4"
+    }
+  ],
+  "single_query_match_count_distribution": {
+    "0": 7,
+    "1": 2
+  },
+  "source_git_blob_sha1": "cec20b3e72b39cc6de186126950a721550cc7ee3",
+  "status": "COMPLETE"
+}

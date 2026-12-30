@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "meaning": "source hashes, article counts, numeric-only per-article archive, bootstrap, resource criterion and FAIL decision agree; this is an archive verifier, not a refit",
+  "study_status": "FAIL",
+  "train_validation_article_counts": {
+    "train": 600,
+    "validation": 60
+  },
+  "test_articles": 60,
+  "paired_article_bootstrap_95_ci": [
+    2.1470925189635692,
+    2.216761134780731
+  ],
+  "wfa_bpb": 4.250004740214873,
+  "ngram_bpb": 2.093080493232983,
+  "wfa_perplexity": 19.02737635755533,
+  "ngram_perplexity": 4.266581164854585
+}

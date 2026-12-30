@@ -1,0 +1,58 @@
+{
+  "confirmation_accessed": false,
+  "data_manifest_sha256": "084f59cbef947cce30bb5da88a6fccc22b18106e3640edff4e0f97eb06044dd3",
+  "generator_sha256": "b4c86c4969955c6e27be4f45cc95cc9eb4f2bff2d612c060d869b033ec76befd",
+  "python": "3.12.14",
+  "raw_text_retained_in_audit": false,
+  "splits": {
+    "development": {
+      "facts": 3608,
+      "queries": 1200,
+      "relation_counts": {
+        "located_in": 900,
+        "parent_of": 873,
+        "part_of": 911,
+        "works_for": 924
+      },
+      "relation_share": {
+        "located_in": 0.24944567627494457,
+        "parent_of": 0.24196230598669624,
+        "part_of": 0.25249445676274945,
+        "works_for": 0.25609756097560976
+      },
+      "stories": 600,
+      "template_ids_used": [
+        6,
+        7
+      ]
+    },
+    "train": {
+      "facts": 36011,
+      "queries": 12000,
+      "relation_counts": {
+        "located_in": 8985,
+        "parent_of": 8890,
+        "part_of": 9043,
+        "works_for": 9093
+      },
+      "relation_share": {
+        "located_in": 0.24950709505428897,
+        "parent_of": 0.2468690122462581,
+        "part_of": 0.2511177140318236,
+        "works_for": 0.2525061786676293
+      },
+      "stories": 6000,
+      "template_ids_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "stage": "development",
+  "status": "PASS_R61_DATA_AUDIT",
+  "template_sha256": "9be387eb73214e178eb994bf42012710c62a9dee4d861a506476b67c0f8d578e"
+}

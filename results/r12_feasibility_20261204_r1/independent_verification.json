@@ -1,0 +1,34 @@
+{
+  "error_count": 0,
+  "errors": [],
+  "input_sha256": {
+    "train": "dedc6db82b960732bfa0b204acf76e508f28ea3796dc2147a0c7c4bb3b2954aa",
+    "validation": "0cb06c2c09bd0339d78f4e97ead2c2c6467e53fe4e71a9ae4f54378b71e1378b"
+  },
+  "metrics_recomputed": {
+    "A": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "total": 36798
+    },
+    "CLS": {
+      "accuracy": 0.5596499809772271,
+      "correct": 20594,
+      "total": 36798
+    },
+    "O": {
+      "accuracy": 1.0,
+      "correct": 36798,
+      "total": 36798
+    },
+    "SPAN": {
+      "accuracy": 0.8183325180716343,
+      "correct": 30113,
+      "total": 36798
+    }
+  },
+  "status": "PASS",
+  "test_member_present": false,
+  "validation_query_rows": 147192,
+  "validation_relation_rows": 23988
+}

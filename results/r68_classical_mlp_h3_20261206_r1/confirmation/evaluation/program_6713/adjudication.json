@@ -1,0 +1,89 @@
+{
+  "errors": [
+    "hard_gate:41",
+    "hard_gate:53",
+    "hard_gate:67"
+  ],
+  "overall_goal_status": "ACTIVE",
+  "overall_scope": "one of three fresh synthetic nonrecursive one-step programs",
+  "per_seed": {
+    "41": {
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "marker_accuracy": 1.0,
+      "marker_accuracy_pass": true,
+      "marker_peak_rss_kib": 47616,
+      "marker_table_bytes": 498,
+      "marker_throughput_clusters_s": 6769.902969966071,
+      "mlp_accuracy": 1.0,
+      "mlp_adequacy_pass": true,
+      "mlp_checkpoint_bytes": 24998,
+      "mlp_minus_marker_pp": 0.0,
+      "mlp_peak_rss_kib": 206504,
+      "mlp_throughput_clusters_s": 5454.847948592736,
+      "paired_ci_pass": true,
+      "point_retention_pass": true,
+      "rss_pass": true,
+      "size_pass": true,
+      "teacher_accuracy": 0.99921875,
+      "teacher_adequate": true,
+      "throughput_pass": false,
+      "timing_marker_over_mlp": 1.241080050950384
+    },
+    "53": {
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "marker_accuracy": 1.0,
+      "marker_accuracy_pass": true,
+      "marker_peak_rss_kib": 47616,
+      "marker_table_bytes": 498,
+      "marker_throughput_clusters_s": 6597.615896515661,
+      "mlp_accuracy": 1.0,
+      "mlp_adequacy_pass": true,
+      "mlp_checkpoint_bytes": 24998,
+      "mlp_minus_marker_pp": 0.0,
+      "mlp_peak_rss_kib": 206656,
+      "mlp_throughput_clusters_s": 5316.632691279268,
+      "paired_ci_pass": true,
+      "point_retention_pass": true,
+      "rss_pass": true,
+      "size_pass": true,
+      "teacher_accuracy": 0.99984375,
+      "teacher_adequate": true,
+      "throughput_pass": false,
+      "timing_marker_over_mlp": 1.2409388196663567
+    },
+    "67": {
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "marker_accuracy": 1.0,
+      "marker_accuracy_pass": true,
+      "marker_peak_rss_kib": 47616,
+      "marker_table_bytes": 498,
+      "marker_throughput_clusters_s": 6581.964796928978,
+      "mlp_accuracy": 1.0,
+      "mlp_adequacy_pass": true,
+      "mlp_checkpoint_bytes": 24998,
+      "mlp_minus_marker_pp": 0.0,
+      "mlp_peak_rss_kib": 206616,
+      "mlp_throughput_clusters_s": 5327.801220802013,
+      "paired_ci_pass": true,
+      "point_retention_pass": true,
+      "rss_pass": true,
+      "size_pass": true,
+      "teacher_accuracy": 0.9988020833333333,
+      "teacher_adequate": true,
+      "throughput_pass": false,
+      "timing_marker_over_mlp": 1.235399843978821
+    }
+  },
+  "program_seed": 6713,
+  "status": "FAIL",
+  "study_id": "R68"
+}

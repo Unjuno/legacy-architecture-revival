@@ -1,0 +1,13 @@
+{
+  "status": "PASS_LOOKUP_RESOURCE_PROFILE_ONLY",
+  "attempt": 2,
+  "data_benchmark_accessed": false,
+  "wordnet_database_used": "official WordNet 3.0 database only",
+  "payload_not_committed": true,
+  "query_pairs_structured": 10,
+  "exact_probe_labels_preregistered": false,
+  "semantic_label_review": "EXPLORATORY_POST_RUN_ONLY",
+  "warm_repetitions_per_pair": 1000,
+  "lexical_accuracy_claim": false,
+  "energy_measured": false
+}

@@ -1,0 +1,4 @@
+Command:
+PYTHONPATH=/tmp/legacy_revival_clingo_5_8_0 python scripts/check_boardgameqa_datalog_clingo_fixtures.py --clingo-path /tmp/legacy_revival_clingo_5_8_0 --output results/boardgameqa_datalog_clingo_20261209_attempt001/observed.json
+
+Outcome: process exited with segmentation fault (SIGSEGV) on the first fixture. Python faulthandler located the invalid access at clingo Model.symbols() in scripts/check_boardgameqa_datalog_clingo_fixtures.py. The initial runner retained clingo Model handles after advancing the iterator; those handles are only valid during the current model callback. No result JSON was written. The runner was corrected to copy shown symbols inside the active iteration. This was a harness failure, not a semantic or benchmark result. The corrected rerun is attempt002.

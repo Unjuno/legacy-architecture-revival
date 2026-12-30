@@ -1,0 +1,56 @@
+{
+  "status": "MAPPING_TRADEOFF_PASS",
+  "registered_pairs": 60,
+  "passed_pairs": 60,
+  "by_mapping": {
+    "random_predicates": {
+      "max_mean_work_ratio_mean": 1.8130194477602675,
+      "max_mean_work_ratio_median": 1.7411341682762986,
+      "max_mean_work_ratio_range": [
+        1.0918912128635136,
+        3.139685476410731
+      ],
+      "cross_owner_activations_mean": 25495.283333333333,
+      "cross_owner_activations_total": 1529717
+    },
+    "component_colocation": {
+      "max_mean_work_ratio_mean": 9.333333333333334,
+      "max_mean_work_ratio_median": 8.0,
+      "max_mean_work_ratio_range": [
+        4.0,
+        16.0
+      ],
+      "cross_owner_activations_mean": 0,
+      "cross_owner_activations_total": 0
+    },
+    "degree_greedy": {
+      "max_mean_work_ratio_mean": 1.3539474074157787,
+      "max_mean_work_ratio_median": 1.2666321921478443,
+      "max_mean_work_ratio_range": [
+        1.0139259603110131,
+        2.2006195437904816
+      ],
+      "cross_owner_activations_mean": 26697.233333333334,
+      "cross_owner_activations_total": 1601834
+    }
+  },
+  "by_partition_count": {
+    "4": {
+      "mean_colocation_minus_random_max_mean_ratio": 2.692310747220029,
+      "random_messages_mean": 22407.95,
+      "component_messages_mean": 0
+    },
+    "8": {
+      "mean_colocation_minus_random_max_mean_ratio": 6.193196248518233,
+      "random_messages_mean": 26089.15,
+      "component_messages_mean": 0
+    },
+    "16": {
+      "mean_colocation_minus_random_max_mean_ratio": 13.675434660980935,
+      "random_messages_mean": 27988.75,
+      "component_messages_mean": 0
+    }
+  },
+  "wall_seconds_descriptive": 6.293042625999078,
+  "peak_rss_kib_descriptive": 102192
+}

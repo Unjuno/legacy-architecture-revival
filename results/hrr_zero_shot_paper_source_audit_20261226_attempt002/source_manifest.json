@@ -1,0 +1,42 @@
+{
+  "commit": "5f776f151c49106c5c34204b3c0db00feb0a61e2",
+  "files": [
+    {
+      "bytes": 7606,
+      "git_blob_sha": "e53ced751cc92bef77e3ac150ad2e698d9de9e51",
+      "path": "author_final_aggregates.json",
+      "sha256": "bfb1087bcf62709370b2a6f83f7e4eb85912c6006b418f5971c7a00db1768112"
+    },
+    {
+      "bytes": 1683,
+      "git_blob_sha": "e43dd5f2ae95d273cb89cc25e8a25a4bd2f289e6",
+      "path": "author_hop2_seed_1.json",
+      "sha256": "fa939f24bf024a576c5ba99765378ecc1d7670ed7ea9fba40a18050064dee073"
+    },
+    {
+      "bytes": 1685,
+      "git_blob_sha": "15d9ac41c7219374625f0b935b856c3981a76c6d",
+      "path": "author_hop2_seed_2.json",
+      "sha256": "b4cbfcbd87e9e333fc056304e423515af7e0a3ca20c9aeca5b3a58ea419ab152"
+    },
+    {
+      "bytes": 1693,
+      "git_blob_sha": "928239d88ff8d99ea498724153f2e7e1536ed607",
+      "path": "author_hop2_seed_3.json",
+      "sha256": "8406b95972763704325f81d12d871e6e0952e0ab015e302c455b160cd1650d2b"
+    },
+    {
+      "bytes": 1682,
+      "git_blob_sha": "e10e9508c4eb9ae4a0e8520cdcb0e6b7fb2ce9bf",
+      "path": "author_hop2_seed_4.json",
+      "sha256": "d9dde44998d9f0a10fcdd8e418837a0f9c4256c7c44c4565eea544ddb40081ac"
+    },
+    {
+      "bytes": 1693,
+      "git_blob_sha": "8de5ebbc27e8ac3ad5839ed8db94752ccb43dbff",
+      "path": "author_hop2_seed_42.json",
+      "sha256": "ef467d48eb61a5eb94e458a2b82b91062de3677670f1f5ff359f0a8577e2dc77"
+    }
+  ],
+  "repository": "https://github.com/iamhero2709/holographic-memory"
+}

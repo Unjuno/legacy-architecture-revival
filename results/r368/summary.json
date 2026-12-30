@@ -1,0 +1,150 @@
+{
+  "arms": {
+    "A": {
+      "exact": 368,
+      "by_seed": [
+        124,
+        126,
+        118
+      ],
+      "accuracy": 0.9966634114583334,
+      "supply_ns": 1890231838,
+      "build_ns": 8607024598,
+      "reuse_ns": 11056010778,
+      "prior_ns": 0,
+      "total_ns": 11056010778,
+      "local_ns_min_median_max": [
+        3791302.0,
+        23987215.0,
+        139844008.0
+      ],
+      "long_tail": 1647
+    },
+    "P": {
+      "exact": 206,
+      "by_seed": [
+        72,
+        66,
+        68
+      ],
+      "accuracy": 0.9367472330729166,
+      "supply_ns": 191735189,
+      "build_ns": 8634676076,
+      "reuse_ns": 9128040245,
+      "prior_ns": 0,
+      "total_ns": 9128040245,
+      "local_ns_min_median_max": [
+        828087.0,
+        19615938.5,
+        124330170.0
+      ],
+      "long_tail": 3512
+    },
+    "H": {
+      "exact": 212,
+      "by_seed": [
+        75,
+        64,
+        73
+      ],
+      "accuracy": 0.9399820963541666,
+      "supply_ns": 241909813,
+      "build_ns": 4242518928,
+      "reuse_ns": 4749633942,
+      "prior_ns": 0,
+      "total_ns": 4749633942,
+      "local_ns_min_median_max": [
+        1080809.0,
+        9773820.5,
+        68669172.0
+      ],
+      "long_tail": 0
+    },
+    "F": {
+      "exact": 228,
+      "by_seed": [
+        77,
+        77,
+        74
+      ],
+      "accuracy": 0.9522908528645834,
+      "supply_ns": 455687148,
+      "build_ns": 6677503664,
+      "reuse_ns": 7438952138,
+      "prior_ns": 7920964520,
+      "total_ns": 15359916658,
+      "local_ns_min_median_max": [
+        1565868.0,
+        15311339.5,
+        110450650.0
+      ],
+      "long_tail": 2
+    },
+    "N": {
+      "exact": 224,
+      "by_seed": [
+        75,
+        72,
+        77
+      ],
+      "accuracy": 0.9510091145833334,
+      "supply_ns": 676574078,
+      "build_ns": 6123805686,
+      "reuse_ns": 7106803996,
+      "prior_ns": 7920964520,
+      "total_ns": 15027768516,
+      "local_ns_min_median_max": [
+        1396424.0,
+        14407684.0,
+        77511013.0
+      ],
+      "long_tail": 3
+    }
+  },
+  "tests": {
+    "N-P": {
+      "metric": "exact",
+      "delta": 0.046875,
+      "lo": -0.005208333333333333,
+      "hi": 0.1015625,
+      "decision": "UNCERTAIN",
+      "gains": 53,
+      "losses": 35,
+      "unchanged": 296,
+      "same_set": 0
+    },
+    "N-H": {
+      "metric": "exact",
+      "delta": 0.03125,
+      "lo": -0.018229166666666668,
+      "hi": 0.08854166666666667,
+      "decision": "UNCERTAIN",
+      "gains": 40,
+      "losses": 28,
+      "unchanged": 316,
+      "same_set": 0
+    },
+    "N-F": {
+      "metric": "exact",
+      "delta": -0.010416666666666666,
+      "lo": -0.03907552083333332,
+      "hi": 0.020833333333333332,
+      "decision": "UNCERTAIN",
+      "gains": 12,
+      "losses": 16,
+      "unchanged": 356,
+      "same_set": 17
+    },
+    "N-A": {
+      "metric": "accuracy",
+      "delta": -0.045654296875,
+      "lo": -0.0561932373046875,
+      "hi": -0.03603098551432293,
+      "decision": "FAIL",
+      "gains": 2,
+      "losses": 146,
+      "unchanged": 236,
+      "same_set": 0
+    }
+  }
+}

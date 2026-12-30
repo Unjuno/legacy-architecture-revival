@@ -1,0 +1,4 @@
+Command:
+python scripts/verify_r112_mlp_continuation.py --attempt results/r111_random_in_family_20261226_attempt001 --diagnostic results/r112_mlp_continuation_20261226_attempt001/continuation.json --out results/r112_mlp_continuation_20261226_attempt001/independent_audit.json
+
+Outcome: verifier exited nonzero before writing an audit report. AssertionError at verify_rows: it required every raw prediction to be grammar-valid, even though invalid predictions are an expected measured outcome. This is a verifier defect, not a model/result failure. The verifier was amended to recompute and compare the validity boolean instead of asserting validity. Diagnostic outputs were unchanged.

@@ -1,0 +1,13 @@
+{
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "affinity": 0,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "fit_ns": 1937847863,
+  "setup_ns": 1630136622,
+  "load_ns": 607037,
+  "cpu_s": 73.725978437,
+  "fallbacks": 0,
+  "compiler": "14.2.0",
+  "revision": "5db318709160a87f5c3b61e7f21c7e766806b37f"
+}

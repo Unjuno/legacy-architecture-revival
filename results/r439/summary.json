@@ -1,0 +1,386 @@
+{
+  "status": {
+    "T": "UNCERTAIN",
+    "B": "UNCERTAIN"
+  },
+  "blocks": [
+    {
+      "seed": 43901,
+      "fit": 41911,
+      "n": 20000,
+      "arms": {
+        "A": {
+          "solves": 20000,
+          "training_ns": 0,
+          "session_ns": 310370397,
+          "cpu_ns": 310370397,
+          "setup_ns": 72,
+          "mean": 0.0,
+          "maximum": 0.0,
+          "above": 0,
+          "extra": 0.0,
+          "avoidable_ns": 310370397.0,
+          "total_ns": 37432800376.38251
+        },
+        "L": {
+          "solves": 9220,
+          "training_ns": 0,
+          "session_ns": 141526615,
+          "cpu_ns": 141526615,
+          "setup_ns": 50,
+          "mean": 5.654886331061393e-05,
+          "maximum": 0.005995355986102094,
+          "above": 0,
+          "extra": 43.39998596018168,
+          "avoidable_ns": 144998613.87681454,
+          "total_ns": 37267428593.25932
+        },
+        "T": {
+          "solves": 0,
+          "training_ns": 82608416,
+          "session_ns": 11865582,
+          "cpu_ns": 94473998,
+          "setup_ns": 4942175,
+          "mean": 0.0011220847267442845,
+          "maximum": 0.03505929518957203,
+          "above": 313,
+          "extra": 650.5377519268964,
+          "avoidable_ns": 146517018.1541517,
+          "total_ns": 37268946997.53666,
+          "saving": -0.01047185374218218,
+          "passed": false
+        },
+        "B": {
+          "solves": 1196,
+          "training_ns": 82608416,
+          "session_ns": 32931358,
+          "cpu_ns": 115539774,
+          "setup_ns": 5869369,
+          "mean": 0.0009403235296188548,
+          "maximum": 0.03505929518957203,
+          "above": 237,
+          "extra": 395.10668489530553,
+          "avoidable_ns": 147148308.79162443,
+          "total_ns": 37269578288.17413,
+          "saving": -0.014825623896213225,
+          "passed": false
+        }
+      }
+    },
+    {
+      "seed": 43901,
+      "fit": 41911,
+      "n": 5000,
+      "arms": {
+        "A": {
+          "solves": 5000,
+          "training_ns": 0,
+          "session_ns": 83751395,
+          "cpu_ns": 83751395,
+          "setup_ns": 62,
+          "mean": 0.0,
+          "maximum": 0.0,
+          "above": 0,
+          "extra": 0.0,
+          "avoidable_ns": 83751395.0,
+          "total_ns": 23234530604.986015
+        },
+        "L": {
+          "solves": 210,
+          "training_ns": 0,
+          "session_ns": 4284890,
+          "cpu_ns": 4284890,
+          "setup_ns": 43,
+          "mean": 0.0010118701275328974,
+          "maximum": 0.007083079106272218,
+          "above": 0,
+          "extra": 296.87589458912976,
+          "avoidable_ns": 28034961.56713038,
+          "total_ns": 23178814171.553146
+        },
+        "T": {
+          "solves": 0,
+          "training_ns": 82608416,
+          "session_ns": 5820885,
+          "cpu_ns": 88429301,
+          "setup_ns": 4393153,
+          "mean": 0.0027805592155492583,
+          "maximum": 0.014443585681660216,
+          "above": 79,
+          "extra": 837.4748874418923,
+          "avoidable_ns": 155427291.99535137,
+          "total_ns": 23306206501.98137,
+          "saving": -4.544052258576387,
+          "passed": false
+        },
+        "B": {
+          "solves": 0,
+          "training_ns": 82608416,
+          "session_ns": 5581387,
+          "cpu_ns": 88189803,
+          "setup_ns": 4348512,
+          "mean": 0.0027805592155492583,
+          "maximum": 0.014443585681660216,
+          "above": 79,
+          "extra": 837.4748874418923,
+          "avoidable_ns": 155187793.99535137,
+          "total_ns": 23305967003.98137,
+          "saving": -4.535509425391953,
+          "passed": false
+        }
+      }
+    },
+    {
+      "seed": 43902,
+      "fit": 41912,
+      "n": 20000,
+      "arms": {
+        "A": {
+          "solves": 20000,
+          "training_ns": 0,
+          "session_ns": 342877940,
+          "cpu_ns": 342877940,
+          "setup_ns": 74,
+          "mean": 0.0,
+          "maximum": 0.0,
+          "above": 0,
+          "extra": 0.0,
+          "avoidable_ns": 342877940.0,
+          "total_ns": 37590351392.16079
+        },
+        "L": {
+          "solves": 9278,
+          "training_ns": 0,
+          "session_ns": 151267170,
+          "cpu_ns": 151267170,
+          "setup_ns": 60,
+          "mean": 5.8117641150453725e-05,
+          "maximum": 0.007520606341466806,
+          "above": 0,
+          "extra": 44.340239871060376,
+          "avoidable_ns": 154814389.18968484,
+          "total_ns": 37402287841.350464
+        },
+        "T": {
+          "solves": 0,
+          "training_ns": 93875867,
+          "session_ns": 12039151,
+          "cpu_ns": 105915018,
+          "setup_ns": 4626421,
+          "mean": 0.0011554314183908599,
+          "maximum": 0.04252562471182385,
+          "above": 366,
+          "extra": 690.9003734087568,
+          "avoidable_ns": 161187047.87270054,
+          "total_ns": 37408660500.033485,
+          "saving": -0.04116321949381385,
+          "passed": false
+        },
+        "B": {
+          "solves": 1171,
+          "training_ns": 93875867,
+          "session_ns": 34245770,
+          "cpu_ns": 128121637,
+          "setup_ns": 4559298,
+          "mean": 0.0009517335152635166,
+          "maximum": 0.04252562471182385,
+          "above": 254,
+          "extra": 402.6297016950649,
+          "avoidable_ns": 160332013.1356052,
+          "total_ns": 37407805465.29639,
+          "saving": -0.03564025265868498,
+          "passed": false
+        }
+      }
+    },
+    {
+      "seed": 43902,
+      "fit": 41912,
+      "n": 5000,
+      "arms": {
+        "A": {
+          "solves": 5000,
+          "training_ns": 0,
+          "session_ns": 163046999,
+          "cpu_ns": 163046999,
+          "setup_ns": 50,
+          "mean": 0.0,
+          "maximum": 0.0,
+          "above": 0,
+          "extra": 0.0,
+          "avoidable_ns": 163046999.0,
+          "total_ns": 23282568389.965984
+        },
+        "L": {
+          "solves": 210,
+          "training_ns": 0,
+          "session_ns": 7712444,
+          "cpu_ns": 7712444,
+          "setup_ns": 49,
+          "mean": 0.0009809229631065123,
+          "maximum": 0.006170796417402085,
+          "above": 0,
+          "extra": 287.36011064248976,
+          "avoidable_ns": 30701252.85139918,
+          "total_ns": 23150222643.817387
+        },
+        "T": {
+          "solves": 0,
+          "training_ns": 93875867,
+          "session_ns": 12860666,
+          "cpu_ns": 106736533,
+          "setup_ns": 9473961,
+          "mean": 0.0027296154748615775,
+          "maximum": 0.014228402859905662,
+          "above": 92,
+          "extra": 821.7853496541127,
+          "avoidable_ns": 172479360.97232902,
+          "total_ns": 23292000751.938313,
+          "saving": -4.617990959755522,
+          "passed": false
+        },
+        "B": {
+          "solves": 0,
+          "training_ns": 93875867,
+          "session_ns": 13007678,
+          "cpu_ns": 106883545,
+          "setup_ns": 9720231,
+          "mean": 0.0027296154748615775,
+          "maximum": 0.014228402859905662,
+          "above": 92,
+          "extra": 821.7853496541127,
+          "avoidable_ns": 172626372.97232902,
+          "total_ns": 23292147763.938313,
+          "saving": -4.622779428835646,
+          "passed": false
+        }
+      }
+    },
+    {
+      "seed": 43903,
+      "fit": 41913,
+      "n": 20000,
+      "arms": {
+        "A": {
+          "solves": 20000,
+          "training_ns": 0,
+          "session_ns": 303304010,
+          "cpu_ns": 303304010,
+          "setup_ns": 52,
+          "mean": 0.0,
+          "maximum": 0.0,
+          "above": 0,
+          "extra": 0.0,
+          "avoidable_ns": 303304010.0,
+          "total_ns": 37128714104.94392
+        },
+        "L": {
+          "solves": 9216,
+          "training_ns": 0,
+          "session_ns": 153265210,
+          "cpu_ns": 153265210,
+          "setup_ns": 61,
+          "mean": 5.9562019636976015e-05,
+          "maximum": 0.006851227135199095,
+          "above": 0,
+          "extra": 45.69382374750323,
+          "avoidable_ns": 156920715.89980027,
+          "total_ns": 36982330810.84372
+        },
+        "T": {
+          "solves": 0,
+          "training_ns": 78394467,
+          "session_ns": 13209812,
+          "cpu_ns": 91604279,
+          "setup_ns": 5126541,
+          "mean": 0.0011403534166670255,
+          "maximum": 0.030596954125504252,
+          "above": 322,
+          "extra": 638.9765354428523,
+          "avoidable_ns": 142722401.83542818,
+          "total_ns": 36968132496.77935,
+          "saving": 0.0904808137214862,
+          "passed": true
+        },
+        "B": {
+          "solves": 1102,
+          "training_ns": 78394467,
+          "session_ns": 30354291,
+          "cpu_ns": 108748758,
+          "setup_ns": 4158316,
+          "mean": 0.000972878003336149,
+          "maximum": 0.030596954125504252,
+          "above": 247,
+          "extra": 402.7475009972009,
+          "avoidable_ns": 140968558.07977608,
+          "total_ns": 36966378653.0237,
+          "saving": 0.10165743718764475,
+          "passed": true
+        }
+      }
+    },
+    {
+      "seed": 43903,
+      "fit": 41913,
+      "n": 5000,
+      "arms": {
+        "A": {
+          "solves": 5000,
+          "training_ns": 0,
+          "session_ns": 81058988,
+          "cpu_ns": 81058988,
+          "setup_ns": 34,
+          "mean": 0.0,
+          "maximum": 0.0,
+          "above": 0,
+          "extra": 0.0,
+          "avoidable_ns": 81058988.0,
+          "total_ns": 23249383969.873894
+        },
+        "L": {
+          "solves": 210,
+          "training_ns": 0,
+          "session_ns": 3998233,
+          "cpu_ns": 3998233,
+          "setup_ns": 34,
+          "mean": 0.0010065570720407225,
+          "maximum": 0.00680393311319733,
+          "above": 0,
+          "extra": 295.76257195889684,
+          "avoidable_ns": 27659238.756711747,
+          "total_ns": 23195984220.630604
+        },
+        "T": {
+          "solves": 0,
+          "training_ns": 78394467,
+          "session_ns": 6237213,
+          "cpu_ns": 84631680,
+          "setup_ns": 4771429,
+          "mean": 0.0027115476900407684,
+          "maximum": 0.01220347796972162,
+          "above": 35,
+          "extra": 812.9575375969866,
+          "avoidable_ns": 149668283.00775892,
+          "total_ns": 23317993264.881645,
+          "saving": -4.411149754489922,
+          "passed": false
+        },
+        "B": {
+          "solves": 0,
+          "training_ns": 78394467,
+          "session_ns": 8909166,
+          "cpu_ns": 87303633,
+          "setup_ns": 6453479,
+          "mean": 0.0027115476900407684,
+          "maximum": 0.01220347796972162,
+          "above": 35,
+          "extra": 812.9575375969866,
+          "avoidable_ns": 152340236.00775892,
+          "total_ns": 23320665217.881645,
+          "saving": -4.507752304672242,
+          "passed": false
+        }
+      }
+    }
+  ]
+}

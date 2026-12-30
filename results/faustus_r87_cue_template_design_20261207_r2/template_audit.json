@@ -1,0 +1,624 @@
+{
+  "status": "DESIGN_AUDIT_ONLY",
+  "template_count": 72,
+  "relation_accuracy": 1.0,
+  "direction_accuracy": 1.0,
+  "exact_edge_accuracy": 1.0,
+  "per_relation": {
+    "I": {
+      "n": 12,
+      "relation_correct": 12,
+      "direction_correct": 12,
+      "exact_correct": 12
+    },
+    "D": {
+      "n": 12,
+      "relation_correct": 12,
+      "direction_correct": 12,
+      "exact_correct": 12
+    },
+    "S": {
+      "n": 12,
+      "relation_correct": 12,
+      "direction_correct": 12,
+      "exact_correct": 12
+    },
+    "C": {
+      "n": 12,
+      "relation_correct": 12,
+      "direction_correct": 12,
+      "exact_correct": 12
+    },
+    "F": {
+      "n": 12,
+      "relation_correct": 12,
+      "direction_correct": 12,
+      "exact_correct": 12
+    },
+    "V": {
+      "n": 12,
+      "relation_correct": 12,
+      "direction_correct": 12,
+      "exact_correct": 12
+    }
+  },
+  "interpretation": "authored-template diagnostic only; not sampled data or H1 result",
+  "rows": [
+    {
+      "relation": "I",
+      "family": 0,
+      "predicted_relation": "I",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "I",
+      "family": 1,
+      "predicted_relation": "I",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "I",
+      "family": 2,
+      "predicted_relation": "I",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "I",
+      "family": 3,
+      "predicted_relation": "I",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "I",
+      "family": 4,
+      "predicted_relation": "I",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "I",
+      "family": 5,
+      "predicted_relation": "I",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "I",
+      "family": 6,
+      "predicted_relation": "I",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "I",
+      "family": 7,
+      "predicted_relation": "I",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "I",
+      "family": 8,
+      "predicted_relation": "I",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "I",
+      "family": 9,
+      "predicted_relation": "I",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "I",
+      "family": 10,
+      "predicted_relation": "I",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "I",
+      "family": 11,
+      "predicted_relation": "I",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "D",
+      "family": 0,
+      "predicted_relation": "D",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "D",
+      "family": 1,
+      "predicted_relation": "D",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "D",
+      "family": 2,
+      "predicted_relation": "D",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "D",
+      "family": 3,
+      "predicted_relation": "D",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "D",
+      "family": 4,
+      "predicted_relation": "D",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "D",
+      "family": 5,
+      "predicted_relation": "D",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "D",
+      "family": 6,
+      "predicted_relation": "D",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "D",
+      "family": 7,
+      "predicted_relation": "D",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "D",
+      "family": 8,
+      "predicted_relation": "D",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "D",
+      "family": 9,
+      "predicted_relation": "D",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "D",
+      "family": 10,
+      "predicted_relation": "D",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "D",
+      "family": 11,
+      "predicted_relation": "D",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "S",
+      "family": 0,
+      "predicted_relation": "S",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "S",
+      "family": 1,
+      "predicted_relation": "S",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "S",
+      "family": 2,
+      "predicted_relation": "S",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "S",
+      "family": 3,
+      "predicted_relation": "S",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "S",
+      "family": 4,
+      "predicted_relation": "S",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "S",
+      "family": 5,
+      "predicted_relation": "S",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "S",
+      "family": 6,
+      "predicted_relation": "S",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "S",
+      "family": 7,
+      "predicted_relation": "S",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "S",
+      "family": 8,
+      "predicted_relation": "S",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "S",
+      "family": 9,
+      "predicted_relation": "S",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "S",
+      "family": 10,
+      "predicted_relation": "S",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "S",
+      "family": 11,
+      "predicted_relation": "S",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "C",
+      "family": 0,
+      "predicted_relation": "C",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "C",
+      "family": 1,
+      "predicted_relation": "C",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "C",
+      "family": 2,
+      "predicted_relation": "C",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "C",
+      "family": 3,
+      "predicted_relation": "C",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "C",
+      "family": 4,
+      "predicted_relation": "C",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "C",
+      "family": 5,
+      "predicted_relation": "C",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "C",
+      "family": 6,
+      "predicted_relation": "C",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "C",
+      "family": 7,
+      "predicted_relation": "C",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "C",
+      "family": 8,
+      "predicted_relation": "C",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "C",
+      "family": 9,
+      "predicted_relation": "C",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "C",
+      "family": 10,
+      "predicted_relation": "C",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "C",
+      "family": 11,
+      "predicted_relation": "C",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "F",
+      "family": 0,
+      "predicted_relation": "F",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "F",
+      "family": 1,
+      "predicted_relation": "F",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "F",
+      "family": 2,
+      "predicted_relation": "F",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "F",
+      "family": 3,
+      "predicted_relation": "F",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "F",
+      "family": 4,
+      "predicted_relation": "F",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "F",
+      "family": 5,
+      "predicted_relation": "F",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "F",
+      "family": 6,
+      "predicted_relation": "F",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "F",
+      "family": 7,
+      "predicted_relation": "F",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "F",
+      "family": 8,
+      "predicted_relation": "F",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "F",
+      "family": 9,
+      "predicted_relation": "F",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "F",
+      "family": 10,
+      "predicted_relation": "F",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "F",
+      "family": 11,
+      "predicted_relation": "F",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "V",
+      "family": 0,
+      "predicted_relation": "V",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "V",
+      "family": 1,
+      "predicted_relation": "V",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "V",
+      "family": 2,
+      "predicted_relation": "V",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "V",
+      "family": 3,
+      "predicted_relation": "V",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "V",
+      "family": 4,
+      "predicted_relation": "V",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "V",
+      "family": 5,
+      "predicted_relation": "V",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "V",
+      "family": 6,
+      "predicted_relation": "V",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "V",
+      "family": 7,
+      "predicted_relation": "V",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "V",
+      "family": 8,
+      "predicted_relation": "V",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "V",
+      "family": 9,
+      "predicted_relation": "V",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    },
+    {
+      "relation": "V",
+      "family": 10,
+      "predicted_relation": "V",
+      "gold_source_first": false,
+      "predicted_source_first": false,
+      "exact_correct": true
+    },
+    {
+      "relation": "V",
+      "family": 11,
+      "predicted_relation": "V",
+      "gold_source_first": true,
+      "predicted_source_first": true,
+      "exact_correct": true
+    }
+  ]
+}

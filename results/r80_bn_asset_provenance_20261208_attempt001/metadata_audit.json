@@ -1,0 +1,64 @@
+{
+  "bif_or_cpt_payload_fetched": false,
+  "candidate_network_page_matches": {
+    "ALARM": [],
+    "ASIA": [],
+    "CHILD": [],
+    "INSURANCE": [],
+    "MUNIN": []
+  },
+  "exact_r80_subnetwork_to_bif_mapping_found": false,
+  "files_saved_from_external_sources": false,
+  "full_paper_source_mapping_found": false,
+  "legal_observation": "BN repository HTML pages link CC BY-SA 3.0 for page contents. The audit did not establish that this license explicitly covers linked BIF files. The QUITE paper acknowledges permission from bnlearn author Marco Scutari to use BNs, but that statement is for the paper authors and does not specify downstream redistribution rights for each original asset. Do not download, redistribute, or build a public derived asset until exact source mapping and applicable rights are documented.",
+  "limits": [
+    "Network name matches identify candidates only; the paper does not map each QUITE subnetwork to these exact BIF files.",
+    "MUNIN has multiple repository subnetwork variants and the R80 munin0 target is not identified as one of them.",
+    "The bnlearn package mirror contains its own GPL (>=2) license and selected RDA data objects; that package license does not establish the license of distinct linked repository assets."
+  ],
+  "network_groups_from_R80_fit": [
+    "ALARM",
+    "ASIA",
+    "CHILD",
+    "INSURANCE",
+    "MUNIN"
+  ],
+  "pages": {
+    "discrete-massive.html": {
+      "html_sha256": "fa45193904e67e3e3c1c3ec45e4bd91da81f7e904310e9cc36671572df05454e",
+      "network_entries": [],
+      "page_license_links": [
+        "https://creativecommons.org/licenses/by-sa/3.0/"
+      ],
+      "url": "https://www.bnlearn.com/bnrepository/discrete-massive.html"
+    },
+    "discrete-medium.html": {
+      "html_sha256": "cceb0f2a8cd36c9e0a2948368a070859042b3512d27decd3e60654a2cd1503c2",
+      "network_entries": [],
+      "page_license_links": [
+        "https://creativecommons.org/licenses/by-sa/3.0/"
+      ],
+      "url": "https://www.bnlearn.com/bnrepository/discrete-medium.html"
+    },
+    "discrete-small.html": {
+      "html_sha256": "fa24d194d5e8f4a4aab7ef88e96366cf624761c542fcedf0fd93aa9ee989fa65",
+      "network_entries": [],
+      "page_license_links": [
+        "https://creativecommons.org/licenses/by-sa/3.0/"
+      ],
+      "url": "https://www.bnlearn.com/bnrepository/discrete-small.html"
+    },
+    "discrete-verylarge.html": {
+      "html_sha256": "0e50c356064411c37d2e7e208f571fd907baccec8d531307d9f790d4b76d78b4",
+      "network_entries": [],
+      "page_license_links": [
+        "https://creativecommons.org/licenses/by-sa/3.0/"
+      ],
+      "url": "https://www.bnlearn.com/bnrepository/discrete-verylarge.html"
+    }
+  },
+  "per_download_bif_file_license_verified": false,
+  "source": "bnlearn.com/bnrepository",
+  "status": "METADATA_ONLY_SOURCE_CANDIDATES_IDENTIFIED; ASSET_RIGHTS_AND_SUBNETWORK_MAPPING_UNRESOLVED",
+  "study": "R80 Bayesian-network source asset provenance screen"
+}

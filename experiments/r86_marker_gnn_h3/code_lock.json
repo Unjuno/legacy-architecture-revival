@@ -1,0 +1,23 @@
+{
+  "experiments/r84_marker_reachability/marker_runtime.py": "ae8d14e5f2b150952003a4615c4de896d770b90671d8b62356ef27671f663845",
+  "experiments/r85_gnn_adequacy/code_lock.json": "1b4042e6ab581858c3f8242ade69eab19b94958d252bb16638ccd91b1181c823",
+  "experiments/r85_gnn_adequacy/common.py": "b8dc5322dc6f519ce558fd99935cc5bc8a80808c2d7b01b2a13b3508a0509c9f",
+  "experiments/r85_gnn_adequacy/generate_fit_dev.py": "48c1157ca38f7d399fa1eb969e44dca7a78948f9e9a84a00a666fea39d55cda8",
+  "experiments/r85_gnn_adequacy/model.py": "8bfb5864aed286e880e5e589edd2cbe14eded0b95b117159c26a863a2f247b56",
+  "experiments/r85_gnn_adequacy/verify_dev.py": "0a6a49052ec7755e67e1c2a21098875dc8975610a67d25be19ad4c192ca15907",
+  "experiments/r86_marker_gnn_h3/README.md": "9fe84b6797b98cb58ae2180f47418d21c4533599abbeaf8409d38d8936f51635",
+  "experiments/r86_marker_gnn_h3/audit_confirm.py": "abd6c4d608d521c5c982d4514f8673e9c22e5d12a6e00f04251b52a218a3a033",
+  "experiments/r86_marker_gnn_h3/benchmark.py": "21c317f82c4624a8870369442199333cb01695ed88aa038610a43d953d042b47",
+  "experiments/r86_marker_gnn_h3/common.py": "1e7e21fc1a9a1d20d51f371d14069871a7236eb99c90671d1763296c38a128ac",
+  "experiments/r86_marker_gnn_h3/environment.json": "af3311f12b52f0fdf42f530c353171290295c33d8abf17337e902b1c73aea813",
+  "experiments/r86_marker_gnn_h3/generate_confirm.py": "e6d0fdac1bebc28b9ae761553c77ad6b0dfdfc8e13c3a99b3cc03235d3d177fa",
+  "experiments/r86_marker_gnn_h3/mechanics_fixture.py": "a1fc8fa05cb454a1ae2a0ff878de3c432c219fdacf3c2d29c5c044e4f486229e",
+  "experiments/r86_marker_gnn_h3/route_worker.py": "5fedd1c2ee77eca0dc4e21acd81077669c70575e5f9d21268a2dc2612e201f47",
+  "experiments/r86_marker_gnn_h3/verify_h3.py": "d83b040eb4d93b34706691cfd4bb8d3424ed5b94a45194c18db507558f685d1e",
+  "research/R86_MARKER_GNN_H3_CONFIRMATION_PLAN.md": "a5d4e83dd781b64e7c323fb6713e42f8b955cf5deba7fff671d5d155f4973d91",
+  "results/r85_graph_equivariant_adequacy_20261207_r1/models/SHA256SUMS": "b28a8b8cbb9cf2d2c7748ceae9188d03c3aa52da5203519352c816d8e01f4aab",
+  "results/r85_graph_equivariant_adequacy_20261207_r1/models/seed_8517.pt": "c6e678ffe8f1d54f00cc2b837d4d7584de4db37061b611434cc8563e685365cc",
+  "results/r85_graph_equivariant_adequacy_20261207_r1/models/seed_8529.pt": "db867f4539f6aa3460150062fa25e5cc7c8f7a34dd300985dc4294696143d27a",
+  "results/r85_graph_equivariant_adequacy_20261207_r1/models/seed_8543.pt": "b28dbb8fd9a4f522eac6bd4534524daa0aa6532a74a37eef60e538821c69c063",
+  "results/r85_graph_equivariant_adequacy_20261207_r1/models/training_manifest.json": "cf95daaf59570f1589bbf11c63cc39d0dc924211db429c4b7b4bf2036a30e8ea"
+}

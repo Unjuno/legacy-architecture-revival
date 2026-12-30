@@ -1,0 +1,87 @@
+{
+  "schema": "r63-semantic-adversarial-fixture-v1",
+  "status": "HAND_AUTHORED_BEFORE_ANY_R63_V3_GENERATION",
+  "entities": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f"
+  ],
+  "rule": {
+    "body": [
+      [
+        "precedes",
+        "X",
+        "Y"
+      ],
+      [
+        "assigned_to",
+        "Y",
+        "Z"
+      ]
+    ],
+    "head": [
+      "contains",
+      "X",
+      "Z"
+    ]
+  },
+  "facts": [
+    [
+      "precedes",
+      "a",
+      "b"
+    ],
+    [
+      "assigned_to",
+      "b",
+      "c"
+    ],
+    [
+      "precedes",
+      "d",
+      "e"
+    ],
+    [
+      "assigned_to",
+      "e",
+      "f"
+    ]
+  ],
+  "expected_derived": [
+    [
+      "contains",
+      "a",
+      "c"
+    ],
+    [
+      "contains",
+      "d",
+      "f"
+    ]
+  ],
+  "expected_answers": {
+    "[\"contains\",\"a\",\"c\"]": "TRUE",
+    "[\"contains\",\"d\",\"f\"]": "TRUE",
+    "[\"contains\",\"a\",\"f\"]": "UNKNOWN",
+    "[\"contains\",\"f\",\"a\"]": "UNKNOWN",
+    "[\"precedes\",\"a\",\"c\"]": "UNKNOWN"
+  },
+  "deliberately_wrong_unknown": [
+    "contains",
+    "d",
+    "f"
+  ],
+  "deliberately_wrong_true": [
+    "contains",
+    "a",
+    "f"
+  ],
+  "purpose": "Independent oracle must accept both true paths, reject reverse/different-predicate queries, and demonstrate that a wrong UNKNOWN label is detected when a distractor path fires.",
+  "query_matching": {
+    "matched_true_unknown": "contains(a,c) TRUE and contains(a,f) UNKNOWN",
+    "matching_basis": "same predicate, same source entity a, both endpoints have degree 1 in observed facts; same one-step rule-head query family"
+  }
+}

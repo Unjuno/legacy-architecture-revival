@@ -1,0 +1,17 @@
+{
+  "errors": 0,
+  "first_errors": [],
+  "prediction_rows": 14400,
+  "rows_replayed": 600,
+  "sizes": [
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "source_sha256": "744c890143b7edff7ac14824e9948516f20909c6e5250eb5598d8eb843e3d926",
+  "status": "PASS",
+  "study_id": "R66b"
+}

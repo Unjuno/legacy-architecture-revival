@@ -1,0 +1,38 @@
+{
+  "analyzer_sha256": "df7907c60fa41ff19475a02d3c3d1dbc70696c93ff964eb2648ab22f987af1de",
+  "input_path": "/workspace/legacy-architecture-revival/results/r82_typed_ir_development_20261206_attempt002/B_typed_ir_seed17/predictions.jsonl",
+  "input_sha256": "a906ea44ac41407d704dbd5a1453f9ab00c727ca2ce3cc88be335a240604309e",
+  "invalid_by_alias_x_template_stratum": {
+    "heldout_development__heldout_development": {
+      "QE requires one query disjoint from evidence": 1,
+      "invalid or duplicate alias/value pair": 1,
+      "pairs must follow network schema order": 56
+    },
+    "heldout_development__seen_fit": {
+      "pairs must follow network schema order": 53
+    },
+    "seen_fit__heldout_development": {
+      "QE requires one query disjoint from evidence": 16,
+      "invalid or duplicate alias/value pair": 1,
+      "pairs must follow network schema order": 63
+    },
+    "seen_fit__seen_fit": {
+      "QE requires one query disjoint from evidence": 8,
+      "invalid or duplicate alias/value pair": 6,
+      "pairs must follow network schema order": 48
+    }
+  },
+  "invalid_by_exact_parser_error": {
+    "QE requires one query disjoint from evidence": 25,
+    "invalid or duplicate alias/value pair": 8,
+    "pairs must follow network schema order": 220
+  },
+  "invalid_by_kind": {
+    "qe": 253
+  },
+  "invalid_record_rows": 253,
+  "prediction_rows": 825,
+  "scope_limit": "Counts the frozen runner's saved parser outcomes. No output was repaired/reordered, no ProbLog route was rerun, and no hypothetical validity or accuracy was estimated. This does not revise the frozen FAIL_ADEQUACY result or permit use of the opened development set for tuning or confirmation.",
+  "status": "POSTHOC_DESCRIPTIVE_FAILURE_CLASSIFICATION",
+  "valid_record_rows": 572
+}

@@ -1,0 +1,16 @@
+{
+  "cmd": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "scripts/run_controlled_property_o.py",
+    "--worlds",
+    "/tmp/cp_five_seed_bundle_20261208/worlds.jsonl",
+    "--output-dir",
+    "/tmp/cp_five_seed_bundle_20261208/routes/o",
+    "--mode",
+    "mechanics-only"
+  ],
+  "elapsed_s": 0.27854851400479674,
+  "rc": 0,
+  "stderr": "",
+  "stdout": "{\"extraction_count\": 12480, \"prediction_count\": 8320, \"route\": \"O\", \"status\": \"PASS_MECHANICS_ONLY\", \"timing_group_count\": 505, \"world_count\": 505}\n"
+}

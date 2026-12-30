@@ -1,0 +1,41 @@
+{
+  "config_sha256": "91e8b78069110a62ee84d92114b500feb0762965ba254c3eda7b017b89c7c6b1",
+  "development_gate_sha256": {
+    "6713": "528ff3042e30fb1c09c1b313c8dc73e8738719e2da5197e200187d4682e4dd06",
+    "6733": "48eda5e6fe3f4616d0112bb2a0590f3c1b11b1f735e2bfda01ca8339a3cd46e9",
+    "6761": "b69f92d4e94a0d672cde650715536abc4af20f9370d432ecc87cf09f1b9bb07e"
+  },
+  "eligible_programs": [
+    6713,
+    6733,
+    6761
+  ],
+  "generator_sha256": "af26ef6f9acda5f05ed47e6aac1253008d836176a6dd71d7acd7cf1782e8b21a",
+  "ineligible_programs": [],
+  "programs": [
+    {
+      "clusters": 4800,
+      "data_sha256": "73a3362c301daa1f2c7fa46c6daf94b0022a74fc735d7f46dc8cb46f0b765065",
+      "oracle_sha256": "a6f8164e1ce3be71c93cff09558d18d62cd2ef1f648429f3c6d974119508672d",
+      "program_config_sha256": "f7369489fa386889e2a73dddee37bf96b6af987459aae7dc441684594c81f30b",
+      "program_seed": 6713
+    },
+    {
+      "clusters": 4800,
+      "data_sha256": "182cacf51509c0288f89a389c6fe4077eedb0872a3fba87b299906e3faaba767",
+      "oracle_sha256": "4a335382a76f6bf8c995e3934d35ce46fb2a216b04274a2c179e11ecb376ceb2",
+      "program_config_sha256": "5a8ff56594314488251a0ddc664360fdac314ef712f8cacbe4b3bb482d8f42e9",
+      "program_seed": 6733
+    },
+    {
+      "clusters": 4800,
+      "data_sha256": "103b05e70405d27284dd4c6d85847d98a42fada5a33261fadf149d049f9d046e",
+      "oracle_sha256": "1e67224cc222f6bc5cbbb042085d433ce2b3b4f36bc8edb78bc6dd632f8552e5",
+      "program_config_sha256": "338ea18d29357e36cb1ca62e1e4c9d438b7e5cab2b2241657c4f4ab537ae8771",
+      "program_seed": 6761
+    }
+  ],
+  "stage": "confirmation",
+  "study_id": "R68",
+  "warning": "oracle tables are auditor-only"
+}

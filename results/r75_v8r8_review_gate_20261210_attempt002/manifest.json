@@ -1,0 +1,8 @@
+{
+  "candidate_sha256": "d6725c732762b77d78f6947af44bc0aae6928c069b74d922d2ec2f9f8b3e0bdc",
+  "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/verify_faustus_r75_template_registry.py experiments/faustus_r75/template_registry_candidate_v8_r8.json",
+  "exit_code": 1,
+  "gate_output_sha256": "3a1630e0806644401dbca3eebbbc5a9e58c02c3585a23fc789ae35a8ed851f8d",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "validator_sha256": "c13c50e88ca4da5a0370bd35ea15b82b7627618541108c4d4c1859fe493ac962"
+}

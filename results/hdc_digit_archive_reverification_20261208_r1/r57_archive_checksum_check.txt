@@ -1,0 +1,14 @@
+./README.md: OK
+./checks/hdc_exact_reproduction_verifier.txt: OK
+./checks/hdc_pilot_verifier.txt: OK
+./checks/r30_validation_archive_checksum.txt: OK
+./checks/r32_invalid_dev_archive_checksum.txt: OK
+./metadata.json: OK
+./profile.json: OK
+./replays/r22_train_replay.json: OK
+./replays/r23_train_replay.json: OK
+./replays/r24_train_replay.json: OK
+./replays/r25_sparse_distillation_replay.json: OK
+./replays/r30_fewrel_validation_archived_independent_audit.json: OK
+./replays/r32_fire_test_archived_independent_audit.json: OK
+./replays/r32_fire_train_archived_independent_audit.json: OK

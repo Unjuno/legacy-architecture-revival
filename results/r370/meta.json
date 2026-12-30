@@ -1,0 +1,48 @@
+{
+  "cpu": 0,
+  "revision": "c9e525b73f6678202fc947714e57e6923849cc81",
+  "runs": [
+    {
+      "first": 369010000,
+      "mode": "R",
+      "wall_ns": 1469163448,
+      "bytes": 676,
+      "peak_kib": 1736
+    },
+    {
+      "first": 369010000,
+      "mode": "M",
+      "wall_ns": 1626061671,
+      "bytes": 676,
+      "peak_kib": 1740
+    },
+    {
+      "first": 369020000,
+      "mode": "M",
+      "wall_ns": 1633830958,
+      "bytes": 676,
+      "peak_kib": 1736
+    },
+    {
+      "first": 369020000,
+      "mode": "R",
+      "wall_ns": 1420351796,
+      "bytes": 676,
+      "peak_kib": 1740
+    },
+    {
+      "first": 369030000,
+      "mode": "R",
+      "wall_ns": 1800507001,
+      "bytes": 676,
+      "peak_kib": 1736
+    },
+    {
+      "first": 369030000,
+      "mode": "M",
+      "wall_ns": 1878515837,
+      "bytes": 676,
+      "peak_kib": 1736
+    }
+  ]
+}

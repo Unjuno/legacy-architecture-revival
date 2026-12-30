@@ -1,0 +1,33 @@
+{
+  "protocol": "research/R21B_FACTORED_SEARCH_PLAN.md",
+  "protocol_commit": "5289876151e016381ae4059dcf91ba684a570cc1",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "seeds": [
+    1103,
+    1201,
+    1301,
+    1409,
+    1511,
+    1601,
+    1709,
+    1801,
+    1901,
+    2003
+  ],
+  "nodes": [
+    200,
+    800
+  ],
+  "degrees": [
+    2,
+    8,
+    32
+  ],
+  "markers": 40,
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 20261205,
+  "code_sha256": "3e40505631c531df7444453afb13d8139db5f5ea69c8a5760e6a85a5c0c656c5",
+  "timing": "10 alternated paired full-route repetitions including JSON parse, graph build, recognition and factored candidate representation"
+}

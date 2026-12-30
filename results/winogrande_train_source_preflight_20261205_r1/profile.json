@@ -1,0 +1,96 @@
+{
+  "status": "PASS",
+  "archive_url": "https://storage.googleapis.com/ai2-mosaic/public/winogrande/winogrande_1.1.zip",
+  "archive_size": 3395492,
+  "archive_etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+  "archive_members_in_directory": 20,
+  "requested_train_members": [
+    "winogrande_1.1/train_debiased-labels.lst",
+    "winogrande_1.1/train_debiased.jsonl"
+  ],
+  "requested_ranges": [
+    {
+      "range": [
+        3395470,
+        3395491
+      ],
+      "bytes": 22,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 3395470-3395491/3395492"
+    },
+    {
+      "range": [
+        3393309,
+        3395469
+      ],
+      "bytes": 2161,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 3393309-3395469/3395492"
+    },
+    {
+      "range": [
+        77,
+        106
+      ],
+      "bytes": 30,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 77-106/3395492"
+    },
+    {
+      "range": [
+        179,
+        1955
+      ],
+      "bytes": 1777,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 179-1955/3395492"
+    },
+    {
+      "range": [
+        2792428,
+        2792457
+      ],
+      "bytes": 30,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 2792428-2792457/3395492"
+    },
+    {
+      "range": [
+        2792525,
+        3387485
+      ],
+      "bytes": 594961,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 2792525-3387485/3395492"
+    }
+  ],
+  "train_member_sha256_uncompressed": {
+    "winogrande_1.1/train_debiased-labels.lst": "7c0c139a0c9b738b0057f0430af285cced0ddeb38bd604261fd98bdee40da99f",
+    "winogrande_1.1/train_debiased.jsonl": "c6d40c05ee57ee9ca6c101afd6429b134b779e10bfaf2c3b89109d5f8ea75b89"
+  },
+  "train_schema_summary": {
+    "rows": 9248,
+    "labels": 9248,
+    "schema": [
+      "answer",
+      "option1",
+      "option2",
+      "qID",
+      "sentence"
+    ],
+    "identifier_field": "qID",
+    "unique_ids": 9248,
+    "label_counts": {
+      "1": 4654,
+      "2": 4594
+    },
+    "inline_answer_field": "answer",
+    "inline_answer_matches_separate_labels": true,
+    "sentences_with_exactly_one_blank": 9248,
+    "duplicate_normalized_question_option_sets": 2,
+    "empty_required_fields": {}
+  },
+  "dev_or_test_payload_requested": false,
+  "source_rows_saved": false,
+  "script_sha256": "2a31fc4ffd07fcd30ad78db1eab9c09be55d1a28c1faa6eb15258e075b0c8464"
+}

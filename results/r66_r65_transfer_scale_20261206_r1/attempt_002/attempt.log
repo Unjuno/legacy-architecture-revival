@@ -1,0 +1,3 @@
+Command: /tmp/r65env/bin/python scripts/evaluate_r66_scale.py --data results/r66_r65_transfer_scale_20261206_r1/data/scale.jsonl --output results/r66_r65_transfer_scale_20261206_r1/evaluation/metrics.json
+
+The fixed teacher/student routes ran and metrics plus predictions were written. Raw prediction archive (preserved losslessly as gzip) had 727200 rather than the registered 14400. There are 14400 unique (seed, query_id) keys, so duplicate rows are present. The append loop was indented inside the per-cluster metric loop, re-emitting accumulated output. The data hidden program seed is 7650, while fixed R65 artifacts come from seed 6530; this violates the scale-only comparison. Metrics values were not opened for analysis and are not accepted. Do not reuse this dataset.

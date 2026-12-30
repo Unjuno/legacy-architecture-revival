@@ -1,0 +1,9 @@
+{
+  "status": "FAIL",
+  "stage": "post-replay-integrity",
+  "errors": [
+    "code_hash:scripts/verify_r74_task02_validation.py",
+    "checksum_coverage"
+  ],
+  "interpretation": "Model replay and metric reproduction completed; found stale code hash and checksum coverage only."
+}

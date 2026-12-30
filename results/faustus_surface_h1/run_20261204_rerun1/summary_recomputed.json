@@ -1,0 +1,197 @@
+{
+  "status": "FAIL",
+  "synthetic_only": true,
+  "accuracy": {
+    "O": 1.0,
+    "A": 0.6666666666666666,
+    "B": 0.6666666666666666
+  },
+  "accuracy_by_class": {
+    "positive": {
+      "O": 1.0,
+      "A": 0.0,
+      "B": 0.0
+    },
+    "N1_near_miss": {
+      "O": 1.0,
+      "A": 1.0,
+      "B": 1.0
+    },
+    "N2_disjoint": {
+      "O": 1.0,
+      "A": 1.0,
+      "B": 1.0
+    }
+  },
+  "B_minus_A_pp": 0.0,
+  "per_model_seed_gain": {
+    "17": 0.0,
+    "23": 0.0,
+    "29": 0.0,
+    "31": 0.0,
+    "37": 0.0
+  },
+  "edge_micro": {
+    "A": {
+      "micro_precision": 0.0,
+      "micro_recall": 0.0,
+      "micro_f1": 0.0,
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 81000
+      }
+    },
+    "B": {
+      "micro_precision": 0.19447530864197532,
+      "micro_recall": 0.38895061728395064,
+      "micro_f1": 0.2593004115226337,
+      "counts": {
+        "tp": 31505,
+        "fp": 130495,
+        "fn": 49495
+      }
+    }
+  },
+  "relation_label_metrics": {
+    "metrics": {
+      "A": {
+        "macro_f1_8_labels": 0.0,
+        "micro_f1_8_labels": 0.0,
+        "accuracy": 0.0,
+        "per_label": {
+          "I": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "D": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "S": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "C": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "F": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "V": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "=": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "#": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "n_statements": 81000
+      },
+      "B": {
+        "macro_f1_8_labels": 0.2019378685582429,
+        "micro_f1_8_labels": 0.38895061728395064,
+        "accuracy": 0.38895061728395064,
+        "per_label": {
+          "I": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "D": {
+            "precision": 0.5714965878431995,
+            "recall": 0.6668518518518518,
+            "f1": 0.6155029484659431
+          },
+          "S": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "C": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "F": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "V": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "=": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "#": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "n_statements": 81000
+      }
+    },
+    "validation_selection": [
+      {
+        "model_seed": 17,
+        "selected_C": 0.1,
+        "validation_macro_f1": 0.7083333333333333
+      },
+      {
+        "model_seed": 23,
+        "selected_C": 0.1,
+        "validation_macro_f1": 0.7083333333333333
+      },
+      {
+        "model_seed": 29,
+        "selected_C": 0.1,
+        "validation_macro_f1": 0.7083333333333333
+      },
+      {
+        "model_seed": 31,
+        "selected_C": 0.1,
+        "validation_macro_f1": 0.7083333333333333
+      },
+      {
+        "model_seed": 37,
+        "selected_C": 0.1,
+        "validation_macro_f1": 0.7083333333333333
+      }
+    ],
+    "statement_prediction_sha256": "e5c55d07eb2932551e258388b6d0d59499f8dc060fe48891a9e36cd29f6a300a",
+    "analysis_script_sha256": "0785698b0bf00e5afecbb4525d0b6b07303c751a67ec1a30cc414216f3f6878d",
+    "status": "SYNTHETIC_TEST_CUE_FAMILY_ONLY"
+  },
+  "bootstrap": {
+    "method": "hierarchical paired bootstrap over model seeds then graphs within class x path-shape",
+    "replicates": 10000,
+    "seed": 314159,
+    "ci95_low": 0.0,
+    "ci95_high": 0.0
+  },
+  "prediction_rows": 20250,
+  "query_count_per_system": 6750,
+  "paired_queries_per_model_seed": 1350,
+  "aggregation_from_saved_raw_predictions": true
+}

@@ -1,0 +1,7 @@
+{
+  "attempt": "r63_train_feasibility_20261205_r1",
+  "note": "The initial verifier counted argument direction by comparing source and target strings, but all IDs have the same generated lexical layout. This is not a semantic orientation measure; preserve the original field but exclude it from scientific interpretation.",
+  "orientation_decision": "NOT_MEASURED",
+  "structural_replay": "PASS for 12,000 serialized rows; this is not an orientation or extraction result.",
+  "model_status": "NOT_RUN"
+}

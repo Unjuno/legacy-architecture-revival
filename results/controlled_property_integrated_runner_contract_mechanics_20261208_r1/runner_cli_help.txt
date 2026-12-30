@@ -1,0 +1,34 @@
+usage: run_controlled_property_inheritance.py [-h] --partition
+                                              {development,confirmation}
+                                              --routes ROUTES --fit-worlds
+                                              FIT_WORLDS --worlds WORLDS
+                                              --output-dir OUTPUT_DIR
+                                              --source-audit SOURCE_AUDIT
+                                              [--model-preflight MODEL_PREFLIGHT]
+                                              [--minilm-dir MINILM_DIR]
+                                              [--flan-dir FLAN_DIR]
+                                              [--development-worlds DEVELOPMENT_WORLDS]
+                                              [--development-manifest DEVELOPMENT_MANIFEST]
+                                              [--authorization AUTHORIZATION]
+
+Integrated registered runner for controlled property inheritance. This
+orchestration layer never generates evaluation data. It validates source and
+model provenance before opening world files, runs the frozen route slices,
+preserves raw outputs, performs independent audit/replay/statistics, and emits
+a schema-v2 manifest. It deliberately leaves confirmation authorization to the
+development finalizer and requires that authorization before confirmation.
+
+options:
+  -h, --help            show this help message and exit
+  --partition {development,confirmation}
+  --routes ROUTES       comma-separated registered route IDs; no F
+  --fit-worlds FIT_WORLDS
+  --worlds WORLDS
+  --output-dir OUTPUT_DIR
+  --source-audit SOURCE_AUDIT
+  --model-preflight MODEL_PREFLIGHT
+  --minilm-dir MINILM_DIR
+  --flan-dir FLAN_DIR
+  --development-worlds DEVELOPMENT_WORLDS
+  --development-manifest DEVELOPMENT_MANIFEST
+  --authorization AUTHORIZATION

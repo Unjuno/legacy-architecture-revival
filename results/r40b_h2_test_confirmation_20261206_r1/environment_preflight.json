@@ -1,0 +1,19 @@
+{
+  "C_artifact_hashes_check": "PASS",
+  "R40_source_archive_hash_check": "PASS",
+  "R40_train_source_hash_check": "PASS",
+  "corrected_canonical_verification": "PASS",
+  "model_version": "3.8.0",
+  "model_wheel_sha256": "1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85",
+  "model_wheel_version": "en_core_web_sm-3.8.0",
+  "original_R40_checker_first_attempt": "FAIL: installed spaCy/model artifact mismatch; its stored model-tree digest includes environment-specific Python bytecode; this failed invocation is retained and did not read the R40b test member",
+  "original_r40_freeze_commit": "7193367",
+  "original_source_code_hash_check": "PASS",
+  "package_lock_check": "PASS",
+  "r40_original_model_tree_hash": "c76f66236c59b15d4845365d5a2471d427317b9474dd1e8f68a9ef9165c54bab",
+  "r40b_canonical_model_tree_hash_excluding_pycache": "790f7d5c235e1667bda3fce5cad75fbbb2958d5b147702024cd948d494602502",
+  "spacy_version": "3.8.0",
+  "status": "R40_FROZEN_ENVIRONMENT_RECONSTRUCTED",
+  "study_id": "R40b",
+  "test_member_read": false
+}

@@ -1,0 +1,206 @@
+{
+  "amendment": "research/CONTROLLED_PROPERTY_INHERITANCE_AMENDMENT_004.md",
+  "data_boundary": {
+    "H1": "NOT_RUN",
+    "H2": "NOT_RUN",
+    "H3": "NOT_RUN",
+    "output_text_retained": false,
+    "registered_data_generated": false,
+    "registered_labels_read": false,
+    "task_accuracy_scored": false
+  },
+  "host": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "threads": 5
+  },
+  "profile": {
+    "model_id": "google/flan-t5-small",
+    "numpy": "2.3.5",
+    "output_text_retained": false,
+    "peak_rss_kib": 774460,
+    "profiles": {
+      "direct_q1": {
+        "input_tokens": 263,
+        "max_new_tokens": 8,
+        "median_process_cpu_seconds": 1.5398939374999987,
+        "median_wall_seconds": 0.3851393100048881,
+        "min_new_tokens": 8,
+        "observed_output_tokens": 8,
+        "output_token_ids_sha256": "36765838e53abe975b10bbb799d07da0d39ddb34aaf853b7e108fee5fc0b34f6",
+        "p95_process_cpu_seconds_empirical": 1.7356551684499981,
+        "process_cpu_seconds": [
+          1.5887323660000003,
+          1.524176064999999,
+          1.4354962459999996,
+          1.6751089579999991,
+          1.5918091270000012,
+          1.5556118099999985,
+          1.4228487909999998,
+          1.5191542089999999,
+          1.4544416210000009,
+          1.7851929769999977
+        ],
+        "question_count": 1,
+        "timed_repetitions": 10,
+        "wall_seconds": [
+          0.3981255760008935,
+          0.3833271350013092,
+          0.35293311698478647,
+          0.42810794300748967,
+          0.43940847701742314,
+          0.386951485008467,
+          0.36489351800992154,
+          0.36737854097737,
+          0.36794435101910494,
+          0.46981042600236833
+        ]
+      },
+      "direct_q16": {
+        "input_tokens": 398,
+        "max_new_tokens": 128,
+        "median_process_cpu_seconds": 15.464705596499982,
+        "median_wall_seconds": 3.872589803984738,
+        "min_new_tokens": 128,
+        "observed_output_tokens": 128,
+        "output_token_ids_sha256": "1ed0e4a672bd6d78c64f099a8621155d8a02cc05d9ad3b58600da5afd5472b6c",
+        "p95_process_cpu_seconds_empirical": 16.769134522299996,
+        "process_cpu_seconds": [
+          16.856115087999996,
+          15.331275043999995,
+          16.662824942,
+          15.182822491000024,
+          15.162882075999988,
+          15.79557119399999,
+          14.971498249999996,
+          16.000486701,
+          15.571065281999978,
+          15.358345910999986
+        ],
+        "question_count": 16,
+        "timed_repetitions": 10,
+        "wall_seconds": [
+          4.2127787740028,
+          3.846943624987034,
+          4.200940343987895,
+          3.8233217570232227,
+          3.794275933993049,
+          3.941457378998166,
+          3.753587237006286,
+          4.005819098005304,
+          3.898235982982442,
+          3.8334615570202004
+        ]
+      },
+      "direct_q4": {
+        "input_tokens": 290,
+        "max_new_tokens": 32,
+        "median_process_cpu_seconds": 4.561175670500006,
+        "median_wall_seconds": 1.139977290018578,
+        "min_new_tokens": 32,
+        "observed_output_tokens": 32,
+        "output_token_ids_sha256": "5606d48f1312fa65229525fec6896de74595edd6f370e577a1cda399f796fe5b",
+        "p95_process_cpu_seconds_empirical": 4.973365065850003,
+        "process_cpu_seconds": [
+          4.856359091000002,
+          4.600622758,
+          4.442670200000002,
+          4.885565537000005,
+          4.388073198000001,
+          4.491608531999994,
+          5.045201044000002,
+          4.765859404000004,
+          4.521728583000012,
+          4.299518343999992
+        ],
+        "question_count": 4,
+        "timed_repetitions": 10,
+        "wall_seconds": [
+          1.2458704610180575,
+          1.1407275040110108,
+          1.1392270760261454,
+          1.2263414769840892,
+          1.0979217370040715,
+          1.1213166830129921,
+          1.2690502610057592,
+          1.2060659069975372,
+          1.1244679810188245,
+          1.077683771000011
+        ]
+      },
+      "extract_24_records": {
+        "fact_sentences": 24,
+        "input_tokens": 284,
+        "max_new_tokens": 408,
+        "max_tokens_per_record": 17,
+        "median_process_cpu_seconds": 46.713363628000025,
+        "median_wall_seconds": 11.698368975994526,
+        "min_new_tokens": 408,
+        "observed_output_tokens": 408,
+        "output_token_ids_sha256": "dcccb6181db27cfe62cb73bebaaef3347501ff5af0aeb4e95f5b28da2bb48277",
+        "p95_process_cpu_seconds_empirical": 49.56897233974998,
+        "process_cpu_seconds": [
+          46.553042173999984,
+          45.910147578999954,
+          48.78672683999997,
+          47.787348366,
+          46.724175875000014,
+          46.69754230800004,
+          45.918742343000076,
+          46.702551381000035,
+          50.20899138499999,
+          47.69044145500004
+        ],
+        "timed_repetitions": 10,
+        "wall_seconds": [
+          11.63292594300583,
+          11.498417737020645,
+          12.268061964976368,
+          11.94856597299804,
+          11.687946413003374,
+          11.688303815986728,
+          11.49995040599606,
+          11.708434136002325,
+          12.639730868017068,
+          11.941504880000139
+        ]
+      }
+    },
+    "record_forms_checked": 3072,
+    "revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+    "threads": 5,
+    "token_counts_and_digests_only": true,
+    "tokenizer_max_record_tokens": 17,
+    "tokenizer_max_value_tokens": 3,
+    "torch": "2.6.0+cpu",
+    "transformers": "4.46.3",
+    "weight_bytes": 307867048,
+    "weight_sha256": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749"
+  },
+  "projection": {
+    "basis": "forced-full CPU decode medians \u00d7 350 KB samples per Q/extraction + attempt002 measured H1/H3 components",
+    "budget_decision": "NOT_RUN_BUDGET_EXCEEDED_LOWER_BOUND",
+    "h1_h3_non_t5_component_cpu_seconds": 8163.478379708,
+    "h2_direct_calls_per_q": 350,
+    "h2_direct_cpu_seconds": 7548.021321574995,
+    "h2_extraction_calls": 350,
+    "h2_extraction_cpu_seconds": 16349.67726980001,
+    "measured_subtotal_cpu_seconds": 32061.176971083005,
+    "measured_subtotal_with_1_5x_margin_cpu_seconds": 48091.765456624504,
+    "unmeasured_paths": [
+      "generation and independent audit at full counts",
+      "H1 finite-parser/marker/decoder and complete query inference",
+      "H2 graph validation/build and marker serving",
+      "H3 marker executor and all-Q MLP inference",
+      "independent result replay and bootstrap"
+    ]
+  },
+  "resources": {
+    "parent_peak_rss_kib": 774460,
+    "parent_process_cpu_seconds": 768.810247978,
+    "total_wall_seconds": 195.50328100199113
+  },
+  "scope": "forced-max decode resource probe only; no answer/extraction text inspected",
+  "status": "NOT_RUN_BUDGET_EXCEEDED_LOWER_BOUND",
+  "study_id": "controlled_property_inheritance_001"
+}

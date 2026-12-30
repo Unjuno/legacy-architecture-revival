@@ -1,0 +1,20 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+joblib==1.5.3
+numpy==2.3.5
+scikit-learn==1.8.0
+scipy==1.17.0
+safetensors==0.8.0
+threadpoolctl==3.6.0
+torch==2.6.0+cpu
+transformers==4.46.3
+# Constrain transitive packages to the versions observed in the validated smoke environment.
+certifi==2026.10.19
+charset-normalizer==3.5.2
+idna==3.18
+packaging==26.3
+PyYAML==6.0.3
+regex==2026.12.2
+requests==2.34.2
+setuptools==84.2.1
+tqdm==4.70.1
+urllib3==2.8.0

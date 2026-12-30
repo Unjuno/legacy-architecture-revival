@@ -1,0 +1,7 @@
+{
+  "status": "NOT_RUN_TOOL_UNAVAILABLE",
+  "command": "/usr/bin/time -v python experiments/r104_role_aware_pooling/generate_fit.py --split fit --output results/r104_fit_generation_20261208_r1/fit.jsonl",
+  "failure": "/usr/bin/time is absent in this container; shell exited 127 before the generator launched.",
+  "dataset_rows_written": 0,
+  "retry_policy": "Preserved this attempt. Retry only in a new attempt directory using available shell/Python resource accounting."
+}

@@ -1,0 +1,40 @@
+{
+  "directed_label_variant_counts": {
+    "#": 1796,
+    "#^-1": 1750,
+    "=": 1751,
+    "=^-1": 1745,
+    "C": 1777,
+    "C^-1": 1793,
+    "D": 1715,
+    "D^-1": 1711,
+    "F": 1772,
+    "F^-1": 1758,
+    "I": 1766,
+    "I^-1": 1713,
+    "S": 1758,
+    "S^-1": 1733,
+    "V": 1811,
+    "V^-1": 1683,
+    "X": 1782,
+    "X^-1": 1806
+  },
+  "edge_count_including_duplicates": {
+    "maximum": 61,
+    "median": 25.0,
+    "minimum": 6
+  },
+  "graphs": 1200,
+  "graphs_sha256": "d5e0407fe127a3ce93d670d2c752c5f047b1001dd4356ac850641c4213be228f",
+  "not_registered_hypothesis_test": true,
+  "per_graph_verification_sha256": "7f4f19232d8274315454def006d2e8945f2609f3af24c754342c1d894f5d1ed3",
+  "status": "DESCRIPTIVE_TOPOLOGY_COVERAGE",
+  "topology_counts": {
+    "branching_graphs_outdegree_ge_2": 1200,
+    "converging_graphs_indegree_ge_2": 1200,
+    "graphs_with_parallel_duplicate_edge": 798,
+    "graphs_with_registered_injected_cycle": 174,
+    "graphs_with_self_loop": 1056
+  },
+  "total_table3_candidates": 13
+}

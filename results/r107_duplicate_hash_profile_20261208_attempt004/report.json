@@ -1,0 +1,24 @@
+{
+  "status": "TEMPORARY_MECHANICS_COLLECTION_PROFILE_NOT_REGISTERED_DATA",
+  "record_count": 24,
+  "sparse_records": 24,
+  "dense_records": 0,
+  "registered_records_created": 0,
+  "labels_created": 0,
+  "models_created": 0,
+  "records_are_independently_hand_authored_fixture_copies": true,
+  "wl_hash_wall_seconds": 0.18504616399877705,
+  "wl_hashes_per_second": 129.69736568091525,
+  "wl_bucket_count": 1,
+  "max_wl_bucket_size": 24,
+  "pairs_unfiltered": 276,
+  "exact_duplicate_pairs_found": 276,
+  "complete_duplicate_pairs_wall_seconds": 2.4286676780029666,
+  "networkx_version": "3.7",
+  "limitations": [
+    "Temporary copies of one mechanics fixture with deterministic relabelings; not independent random graphs or registered data.",
+    "No dense records; no realistic collision distribution.",
+    "Only 24 records and exact isomorphism runtime includes hashing and pair loops.",
+    "No semantic labels, model, task correctness, or full-route cost."
+  ]
+}

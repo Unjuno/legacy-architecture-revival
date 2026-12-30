@@ -1,0 +1,223 @@
+{
+  "C": "Exact artifact parity alone could arise from converged optimization on a strongly identified objective; source-level solver behavior is needed to interpret it.",
+  "D": "This is a design audit, not a performance gate. A seed counts as a distinct stochastic replicate only if a registered stochastic mechanism actually depends on it and saved fits differ for reasons consistent with that mechanism.",
+  "H": "R104 seed labels may not induce distinct fits because LogisticRegression uses solver=lbfgs and the documented random_state scope excludes lbfgs.",
+  "T": "Inspect the frozen fit loop and installed sklearn 1.8.0 implementation/docs; compare saved coefficient, intercept, class and iteration arrays across seeds for F/B-mean/B-pair and both heads.",
+  "U": "Does not test predictive performance or generalization; deterministic equality applies to this frozen pipeline/configuration and installed numerical stack.",
+  "comparisons": {
+    "B_mean:17-29": {
+      "relation": {
+        "classes_equal": true,
+        "coef_exact_equal": true,
+        "intercept_exact_equal": true,
+        "n_iter_equal": true,
+        "random_state_left": 17,
+        "random_state_right": 29,
+        "solver_left": "lbfgs",
+        "solver_right": "lbfgs"
+      },
+      "source_first": {
+        "classes_equal": true,
+        "coef_exact_equal": true,
+        "intercept_exact_equal": true,
+        "n_iter_equal": true,
+        "random_state_left": 17,
+        "random_state_right": 29,
+        "solver_left": "lbfgs",
+        "solver_right": "lbfgs"
+      }
+    },
+    "B_mean:17-43": {
+      "relation": {
+        "classes_equal": true,
+        "coef_exact_equal": true,
+        "intercept_exact_equal": true,
+        "n_iter_equal": true,
+        "random_state_left": 17,
+        "random_state_right": 43,
+        "solver_left": "lbfgs",
+        "solver_right": "lbfgs"
+      },
+      "source_first": {
+        "classes_equal": true,
+        "coef_exact_equal": true,
+        "intercept_exact_equal": true,
+        "n_iter_equal": true,
+        "random_state_left": 17,
+        "random_state_right": 43,
+        "solver_left": "lbfgs",
+        "solver_right": "lbfgs"
+      }
+    },
+    "B_mean:29-43": {
+      "relation": {
+        "classes_equal": true,
+        "coef_exact_equal": true,
+        "intercept_exact_equal": true,
+        "n_iter_equal": true,
+        "random_state_left": 29,
+        "random_state_right": 43,
+        "solver_left": "lbfgs",
+        "solver_right": "lbfgs"
+      },
+      "source_first": {
+        "classes_equal": true,
+        "coef_exact_equal": true,
+        "intercept_exact_equal": true,
+        "n_iter_equal": true,
+        "random_state_left": 29,
+        "random_state_right": 43,
+        "solver_left": "lbfgs",
+        "solver_right": "lbfgs"
+      }
+    },
+    "B_pair:17-29": {
+      "relation": {
+        "classes_equal": true,
+        "coef_exact_equal": true,
+        "intercept_exact_equal": true,
+        "n_iter_equal": true,
+        "random_state_left": 17,
+        "random_state_right": 29,
+        "solver_left": "lbfgs",
+        "solver_right": "lbfgs"
+      },
+      "source_first": {
+        "classes_equal": true,
+        "coef_exact_equal": true,
+        "intercept_exact_equal": true,
+        "n_iter_equal": true,
+        "random_state_left": 17,
+        "random_state_right": 29,
+        "solver_left": "lbfgs",
+        "solver_right": "lbfgs"
+      }
+    },
+    "B_pair:17-43": {
+      "relation": {
+        "classes_equal": true,
+        "coef_exact_equal": true,
+        "intercept_exact_equal": true,
+        "n_iter_equal": true,
+        "random_state_left": 17,
+        "random_state_right": 43,
+        "solver_left": "lbfgs",
+        "solver_right": "lbfgs"
+      },
+      "source_first": {
+        "classes_equal": true,
+        "coef_exact_equal": true,
+        "intercept_exact_equal": true,
+        "n_iter_equal": true,
+        "random_state_left": 17,
+        "random_state_right": 43,
+        "solver_left": "lbfgs",
+        "solver_right": "lbfgs"
+      }
+    },
+    "B_pair:29-43": {
+      "relation": {
+        "classes_equal": true,
+        "coef_exact_equal": true,
+        "intercept_exact_equal": true,
+        "n_iter_equal": true,
+        "random_state_left": 29,
+        "random_state_right": 43,
+        "solver_left": "lbfgs",
+        "solver_right": "lbfgs"
+      },
+      "source_first": {
+        "classes_equal": true,
+        "coef_exact_equal": true,
+        "intercept_exact_equal": true,
+        "n_iter_equal": true,
+        "random_state_left": 29,
+        "random_state_right": 43,
+        "solver_left": "lbfgs",
+        "solver_right": "lbfgs"
+      }
+    },
+    "F:17-29": {
+      "relation": {
+        "classes_equal": true,
+        "coef_exact_equal": true,
+        "intercept_exact_equal": true,
+        "n_iter_equal": true,
+        "random_state_left": 17,
+        "random_state_right": 29,
+        "solver_left": "lbfgs",
+        "solver_right": "lbfgs"
+      },
+      "source_first": {
+        "classes_equal": true,
+        "coef_exact_equal": true,
+        "intercept_exact_equal": true,
+        "n_iter_equal": true,
+        "random_state_left": 17,
+        "random_state_right": 29,
+        "solver_left": "lbfgs",
+        "solver_right": "lbfgs"
+      }
+    },
+    "F:17-43": {
+      "relation": {
+        "classes_equal": true,
+        "coef_exact_equal": true,
+        "intercept_exact_equal": true,
+        "n_iter_equal": true,
+        "random_state_left": 17,
+        "random_state_right": 43,
+        "solver_left": "lbfgs",
+        "solver_right": "lbfgs"
+      },
+      "source_first": {
+        "classes_equal": true,
+        "coef_exact_equal": true,
+        "intercept_exact_equal": true,
+        "n_iter_equal": true,
+        "random_state_left": 17,
+        "random_state_right": 43,
+        "solver_left": "lbfgs",
+        "solver_right": "lbfgs"
+      }
+    },
+    "F:29-43": {
+      "relation": {
+        "classes_equal": true,
+        "coef_exact_equal": true,
+        "intercept_exact_equal": true,
+        "n_iter_equal": true,
+        "random_state_left": 29,
+        "random_state_right": 43,
+        "solver_left": "lbfgs",
+        "solver_right": "lbfgs"
+      },
+      "source_first": {
+        "classes_equal": true,
+        "coef_exact_equal": true,
+        "intercept_exact_equal": true,
+        "n_iter_equal": true,
+        "random_state_left": 29,
+        "random_state_right": 43,
+        "solver_left": "lbfgs",
+        "solver_right": "lbfgs"
+      }
+    }
+  },
+  "confirmation_read": false,
+  "development_rows_read": false,
+  "fit_helper_source_excerpt": "LogisticRegression(C=1.0,max_iter=2000,class_weight=None,solver='lbfgs',random_state=seed)",
+  "fit_loop_source_excerpt": "for seed in SEEDS:\n    for name,x in [('F',Xf),('B_mean',Xmean),('B_pair',Xpair)]:\n        pair,times,warns=fit_pair(x,x,yrel,ydir,seed)",
+  "fit_profile_sha256": "3ce004952e09cbe785ddd288146a8d92be224f8597891d6cd23691f403a0f370",
+  "fit_sha256": "0e2655196aad749a7b37d1b2c52041d848fbce6e59cdaa30caf87264da0d8a0f",
+  "fit_source_sha256": "b7efc70d789d9d25b832db2d51b617422c0631d2cc0138d9d3f9dbdcc643d9f9",
+  "interpretation": "The three registered values are stored on estimator objects, but the configured lbfgs solver does not use random_state to shuffle observations or initialize coefficients. The same fit examples, feature matrices and labels are reused for each value, and this solver path starts from zero coefficients. Exact coefficient/intercept equality is therefore expected under this implementation; the three fits are not independent stochastic replications. Previously observed seed-identical predictions should be described as deterministic pipeline behavior, not a failed seed-diversity event. Cluster-bootstrap uncertainty remains conditional on the single deterministic fitted route and does not represent seed variability.",
+  "model_refit": false,
+  "random_state_documentation_excerpt": "Used when ``solver`` == 'sag', 'saga' or 'liblinear' to shuffle the",
+  "saved_fit_source_sha256": "b7efc70d789d9d25b832db2d51b617422c0631d2cc0138d9d3f9dbdcc643d9f9",
+  "scikit_learn_documented_random_state_scope": "sag, saga, or liblinear; not lbfgs",
+  "scikit_learn_version": "1.8.0",
+  "sklearn_logistic_source_sha256": "683755f12d707f3109e7207c60b27aec76e9a98433bb1b02617f972ccc03edb8",
+  "status": "EXPLORATORY_SOURCE_AND_FIT_ARTIFACT_AUDIT",
+  "thresholds_changed": false
+}

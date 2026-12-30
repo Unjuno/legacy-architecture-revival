@@ -1,0 +1,79 @@
+{
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "affinity": 0,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "compiler": "14.2.0",
+  "revision": "22a1822a96d13f9555d3765d35136a43a0bc6af0",
+  "setup": 185917593,
+  "excluded": 85133,
+  "fits": {},
+  "sklearn": "1.8.0",
+  "load": [],
+  "runs": [
+    {
+      "first": 371010000,
+      "mode": "B",
+      "wall_ns": 1788430329,
+      "bytes": 676,
+      "peak_kib": 1740
+    },
+    {
+      "first": 371010000,
+      "mode": "A",
+      "wall_ns": 2080975261,
+      "bytes": 676,
+      "peak_kib": 1736
+    },
+    {
+      "first": 371010000,
+      "mode": "F",
+      "wall_ns": 1611935185,
+      "bytes": 676,
+      "peak_kib": 1740
+    },
+    {
+      "first": 371020000,
+      "mode": "A",
+      "wall_ns": 1955190390,
+      "bytes": 676,
+      "peak_kib": 1740
+    },
+    {
+      "first": 371020000,
+      "mode": "B",
+      "wall_ns": 1520627403,
+      "bytes": 676,
+      "peak_kib": 1740
+    },
+    {
+      "first": 371020000,
+      "mode": "F",
+      "wall_ns": 1390998482,
+      "bytes": 676,
+      "peak_kib": 1740
+    },
+    {
+      "first": 371030000,
+      "mode": "F",
+      "wall_ns": 1650210182,
+      "bytes": 676,
+      "peak_kib": 1740
+    },
+    {
+      "first": 371030000,
+      "mode": "A",
+      "wall_ns": 2007397520,
+      "bytes": 676,
+      "peak_kib": 1740
+    },
+    {
+      "first": 371030000,
+      "mode": "B",
+      "wall_ns": 1621056500,
+      "bytes": 676,
+      "peak_kib": 1736
+    }
+  ],
+  "cpu_s": 25.697857216
+}

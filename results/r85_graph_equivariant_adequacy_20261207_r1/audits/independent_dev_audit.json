@@ -1,0 +1,131 @@
+{
+  "H3_confirmation": "NOT_RUN",
+  "accuracy_by_seed": {
+    "8517": 0.9999375,
+    "8529": 0.9996875,
+    "8543": 0.99978125
+  },
+  "accuracy_cluster_bootstrap_95_ci": {
+    "8517": [
+      0.99984375,
+      1.0
+    ],
+    "8529": [
+      0.9990625,
+      1.0
+    ],
+    "8543": [
+      0.99940625,
+      1.0
+    ],
+    "seed_macro_mean": [
+      0.99946875,
+      0.9999895833333333
+    ]
+  },
+  "adequacy_decision": "COMPARATOR_ADEQUACY_PASS",
+  "bootstrap": {
+    "quantiles": "sorted percentile index floor(p*(R-1))",
+    "replicates": 10000,
+    "seed": 85001,
+    "unit": "theory; all its 32 queries stay together"
+  },
+  "data_label_mismatches": 0,
+  "dev_sha256": "61fba2319c26fa0925e7c4bd470c0f68b1350527ebfc34483051614d6960339d",
+  "gate": {
+    "candidate_pass": true,
+    "overall_per_seed": 0.95,
+    "stratum_per_seed": 0.9
+  },
+  "note": "Adequacy only. No marker-vs-GNN confirmation, efficiency result, or R84 failure-cause inference.",
+  "prediction_replay_mismatches": 0,
+  "prediction_sha256": {
+    "8517": "e0599147287f57a2048efe9fe64e583c8b89acb8abbbd7ba8b70363c794f08fc",
+    "8529": "6c368d809ac41ecfb3e381a2e48b3a3a214911ccd1fb6871c1c843b03e960318",
+    "8543": "90fd802d886a78e2864d3e72a3a675d966dbd12b9e661c89c7ef4055219c228b"
+  },
+  "status": "PASS_INDEPENDENT_NUMPY_BFS_REPLAY",
+  "stratum_accuracy_by_seed": {
+    "8517": {
+      "negative": {
+        "accuracy": 1.0,
+        "correct": 16000,
+        "total": 16000
+      },
+      "positive_depth_1": {
+        "accuracy": 0.9995,
+        "correct": 3998,
+        "total": 4000
+      },
+      "positive_depth_2": {
+        "accuracy": 1.0,
+        "correct": 4000,
+        "total": 4000
+      },
+      "positive_depth_3": {
+        "accuracy": 1.0,
+        "correct": 4000,
+        "total": 4000
+      },
+      "positive_depth_4": {
+        "accuracy": 1.0,
+        "correct": 4000,
+        "total": 4000
+      }
+    },
+    "8529": {
+      "negative": {
+        "accuracy": 0.999375,
+        "correct": 15990,
+        "total": 16000
+      },
+      "positive_depth_1": {
+        "accuracy": 1.0,
+        "correct": 4000,
+        "total": 4000
+      },
+      "positive_depth_2": {
+        "accuracy": 1.0,
+        "correct": 4000,
+        "total": 4000
+      },
+      "positive_depth_3": {
+        "accuracy": 1.0,
+        "correct": 4000,
+        "total": 4000
+      },
+      "positive_depth_4": {
+        "accuracy": 1.0,
+        "correct": 4000,
+        "total": 4000
+      }
+    },
+    "8543": {
+      "negative": {
+        "accuracy": 0.9996875,
+        "correct": 15995,
+        "total": 16000
+      },
+      "positive_depth_1": {
+        "accuracy": 0.9995,
+        "correct": 3998,
+        "total": 4000
+      },
+      "positive_depth_2": {
+        "accuracy": 1.0,
+        "correct": 4000,
+        "total": 4000
+      },
+      "positive_depth_3": {
+        "accuracy": 1.0,
+        "correct": 4000,
+        "total": 4000
+      },
+      "positive_depth_4": {
+        "accuracy": 1.0,
+        "correct": 4000,
+        "total": 4000
+      }
+    }
+  }
+}

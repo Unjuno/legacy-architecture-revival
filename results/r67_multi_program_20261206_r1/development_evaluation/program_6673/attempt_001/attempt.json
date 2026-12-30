@@ -1,0 +1,11 @@
+{
+  "study_id": "R67",
+  "attempt": 1,
+  "program_seed": 6673,
+  "status": "EVALUATOR_ABORTED_BEFORE_OUTPUT",
+  "data_generated_or_changed": false,
+  "training_or_extraction_changed": false,
+  "confirmation_accessed": false,
+  "failure": "The dev evaluator computed per-query predictions, then raised KeyError: 'runtime' when reading warmup settings from the R65-compatible per-program teacher config. The R67 global config stores runtime settings separately. No metrics or prediction files were written.",
+  "action": "Preserve this attempt, update evaluator to accept/read the frozen R67 global runtime config separately, commit the output-only correction, then rerun all three dev evaluations to keep the same runner source across programs."
+}

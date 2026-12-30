@@ -1,0 +1,17 @@
+{
+  "all_five_synthetic_heads_converged": true,
+  "feature_bytes_matches_16000x768xfloat32": true,
+  "five_fit_seconds_sum_matches_reported": true,
+  "limitations": [
+    "arithmetic checks only; no independent model reimplementation",
+    "linear test-phase projection assumes synthetic throughput transfers",
+    "does not verify convergence or cost on benchmark labels"
+  ],
+  "plan_sha256": "8630b718819e03a47d788832f12dfd7d873cd0bcf70d5b1c4a4c67fb91032e80",
+  "raw_output_sha256": "02665e3e2dc3bd2119f77c60cbfa8bac56895d47ffcf3db5e460035afc724301",
+  "runner_sha256": "61e981ed0cc3bda302cdbf7fadea5bee854467d7b4ee64232c9771b45fa10ce6",
+  "status": "PASS_STRUCTURAL_AND_ARITHMETIC_REPLAY",
+  "synthetic_workload_total_seconds": 173.9303960239995,
+  "test_phase_5695_pair_feature_projection_seconds": 48.96328159497928,
+  "train_dev_plus_test_feature_and_fit_projection_seconds": 222.89367761897876
+}

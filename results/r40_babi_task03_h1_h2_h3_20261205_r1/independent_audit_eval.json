@@ -1,0 +1,20 @@
+{
+  "audit": "PASS",
+  "split": "eval",
+  "train_sha256": "3177a5aa6de0b6a0f83a341f0929c5a0db85239cffa615dcf6fd36bd28e10258",
+  "stories": 20,
+  "saved_rows": 1600,
+  "expected_rows": 1600,
+  "missing_rows": 0,
+  "extra_rows": 0,
+  "replayed_rows": 1600,
+  "mismatches": 0,
+  "metric_recompute_errors": [],
+  "distillation_target_mismatches": 0,
+  "distillation_target_coverage_error": false,
+  "distillation_target_examples": [],
+  "unparsed_events_on_replay": 0,
+  "mismatch_examples": [],
+  "verifier_sha256": "baf13e5af5d98328c5b023564cbd8bad9c8da108341ce9b793e059d42931c219",
+  "validation_or_test_accessed": true
+}

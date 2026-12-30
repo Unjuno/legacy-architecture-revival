@@ -1,0 +1,846 @@
+{
+  "cases": [
+    {
+      "canonical_facts": [
+        [
+          "Bad",
+          "V",
+          "Shared"
+        ],
+        [
+          "Frame",
+          "S",
+          "patient"
+        ],
+        [
+          "Shared",
+          "D",
+          "Good"
+        ],
+        [
+          "event",
+          "I",
+          "Frame"
+        ],
+        [
+          "filler",
+          "I",
+          "Bad"
+        ],
+        [
+          "patient",
+          "C",
+          "Good"
+        ],
+        [
+          "patient",
+          "F",
+          "filler"
+        ]
+      ],
+      "decision_match": true,
+      "input_facts": [
+        [
+          "event",
+          "I",
+          "Frame"
+        ],
+        [
+          "Frame",
+          "S",
+          "patient"
+        ],
+        [
+          "patient",
+          "C",
+          "Good"
+        ],
+        [
+          "patient",
+          "F",
+          "filler"
+        ],
+        [
+          "filler",
+          "I",
+          "Bad"
+        ],
+        [
+          "Shared",
+          "D",
+          "Good"
+        ],
+        [
+          "Bad",
+          "V",
+          "Shared"
+        ]
+      ],
+      "input_sha256": "877878a2b670ab1dd327c6a490a54fe3234a14fa1e6f56b687d80393eb5a4336",
+      "name": "one_mapping",
+      "oracle_decision": {
+        "status": "ACCEPT",
+        "views": [
+          "Bad->Shared@patient"
+        ]
+      },
+      "oracle_pairs": [
+        [
+          "patient",
+          "Bad",
+          "Shared"
+        ]
+      ],
+      "path_match": true,
+      "runtime_decision": {
+        "status": "ACCEPT",
+        "views": [
+          "Bad->Shared@patient"
+        ]
+      },
+      "runtime_pairs": [
+        [
+          "patient",
+          "Bad",
+          "Shared"
+        ]
+      ]
+    },
+    {
+      "canonical_facts": [
+        [
+          "Bad",
+          "V",
+          "Shared"
+        ],
+        [
+          "Frame",
+          "S",
+          "patient"
+        ],
+        [
+          "Shared",
+          "D",
+          "Good"
+        ],
+        [
+          "event",
+          "I",
+          "Frame"
+        ],
+        [
+          "filler",
+          "I",
+          "Bad"
+        ],
+        [
+          "patient",
+          "C",
+          "Good"
+        ],
+        [
+          "patient",
+          "F",
+          "filler"
+        ]
+      ],
+      "decision_match": true,
+      "input_facts": [
+        [
+          "event",
+          "I",
+          "Frame"
+        ],
+        [
+          "Frame",
+          "S",
+          "patient"
+        ],
+        [
+          "patient",
+          "C",
+          "Good"
+        ],
+        [
+          "patient",
+          "F",
+          "filler"
+        ],
+        [
+          "filler",
+          "I",
+          "Bad"
+        ],
+        [
+          "Shared",
+          "D",
+          "Good"
+        ],
+        [
+          "Bad",
+          "V",
+          "Shared"
+        ],
+        [
+          "Bad",
+          "V",
+          "Shared"
+        ]
+      ],
+      "input_sha256": "877878a2b670ab1dd327c6a490a54fe3234a14fa1e6f56b687d80393eb5a4336",
+      "name": "duplicate_identical_v_fact",
+      "oracle_decision": {
+        "status": "ACCEPT",
+        "views": [
+          "Bad->Shared@patient"
+        ]
+      },
+      "oracle_pairs": [
+        [
+          "patient",
+          "Bad",
+          "Shared"
+        ]
+      ],
+      "path_match": true,
+      "runtime_decision": {
+        "status": "ACCEPT",
+        "views": [
+          "Bad->Shared@patient"
+        ]
+      },
+      "runtime_pairs": [
+        [
+          "patient",
+          "Bad",
+          "Shared"
+        ]
+      ]
+    },
+    {
+      "canonical_facts": [
+        [
+          "BadA",
+          "V",
+          "Shared"
+        ],
+        [
+          "BadB",
+          "V",
+          "Shared"
+        ],
+        [
+          "Frame",
+          "S",
+          "patient"
+        ],
+        [
+          "Shared",
+          "D",
+          "Good"
+        ],
+        [
+          "event",
+          "I",
+          "Frame"
+        ],
+        [
+          "filler",
+          "I",
+          "BadA"
+        ],
+        [
+          "filler",
+          "I",
+          "BadB"
+        ],
+        [
+          "patient",
+          "C",
+          "Good"
+        ],
+        [
+          "patient",
+          "F",
+          "filler"
+        ]
+      ],
+      "decision_match": true,
+      "input_facts": [
+        [
+          "event",
+          "I",
+          "Frame"
+        ],
+        [
+          "Frame",
+          "S",
+          "patient"
+        ],
+        [
+          "patient",
+          "C",
+          "Good"
+        ],
+        [
+          "patient",
+          "F",
+          "filler"
+        ],
+        [
+          "filler",
+          "I",
+          "BadA"
+        ],
+        [
+          "filler",
+          "I",
+          "BadB"
+        ],
+        [
+          "BadA",
+          "V",
+          "Shared"
+        ],
+        [
+          "BadB",
+          "V",
+          "Shared"
+        ],
+        [
+          "Shared",
+          "D",
+          "Good"
+        ]
+      ],
+      "input_sha256": "94715882f883cca16ff0e656620ee315560b8930516c1bd74267d8a18dabda03",
+      "name": "distinct_source_mappings_same_target",
+      "oracle_decision": {
+        "status": "DEFER",
+        "views": [
+          "BadA->Shared@patient",
+          "BadB->Shared@patient"
+        ]
+      },
+      "oracle_pairs": [
+        [
+          "patient",
+          "BadA",
+          "Shared"
+        ],
+        [
+          "patient",
+          "BadB",
+          "Shared"
+        ]
+      ],
+      "path_match": true,
+      "runtime_decision": {
+        "status": "DEFER",
+        "views": [
+          "BadA->Shared@patient",
+          "BadB->Shared@patient"
+        ]
+      },
+      "runtime_pairs": [
+        [
+          "patient",
+          "BadA",
+          "Shared"
+        ],
+        [
+          "patient",
+          "BadB",
+          "Shared"
+        ]
+      ]
+    },
+    {
+      "canonical_facts": [
+        [
+          "Bad",
+          "V",
+          "General"
+        ],
+        [
+          "Bad",
+          "V",
+          "Specific"
+        ],
+        [
+          "Frame",
+          "S",
+          "patient"
+        ],
+        [
+          "General",
+          "D",
+          "Good"
+        ],
+        [
+          "Specific",
+          "D",
+          "General"
+        ],
+        [
+          "event",
+          "I",
+          "Frame"
+        ],
+        [
+          "filler",
+          "I",
+          "Bad"
+        ],
+        [
+          "patient",
+          "C",
+          "Good"
+        ],
+        [
+          "patient",
+          "F",
+          "filler"
+        ]
+      ],
+      "decision_match": true,
+      "input_facts": [
+        [
+          "event",
+          "I",
+          "Frame"
+        ],
+        [
+          "Frame",
+          "S",
+          "patient"
+        ],
+        [
+          "patient",
+          "C",
+          "Good"
+        ],
+        [
+          "patient",
+          "F",
+          "filler"
+        ],
+        [
+          "filler",
+          "I",
+          "Bad"
+        ],
+        [
+          "General",
+          "D",
+          "Good"
+        ],
+        [
+          "Bad",
+          "V",
+          "General"
+        ],
+        [
+          "Specific",
+          "D",
+          "General"
+        ],
+        [
+          "General",
+          "D",
+          "Good"
+        ],
+        [
+          "Bad",
+          "V",
+          "Specific"
+        ]
+      ],
+      "input_sha256": "678b30b8b88e6b194d4a0bb0ec7f3e1177372f36f6985c3ce7f472ec7e0e259e",
+      "name": "specific_target_dominates_general",
+      "oracle_decision": {
+        "status": "ACCEPT",
+        "views": [
+          "Bad->Specific@patient"
+        ]
+      },
+      "oracle_pairs": [
+        [
+          "patient",
+          "Bad",
+          "General"
+        ],
+        [
+          "patient",
+          "Bad",
+          "Specific"
+        ]
+      ],
+      "path_match": true,
+      "runtime_decision": {
+        "status": "ACCEPT",
+        "views": [
+          "Bad->Specific@patient"
+        ]
+      },
+      "runtime_pairs": [
+        [
+          "patient",
+          "Bad",
+          "General"
+        ],
+        [
+          "patient",
+          "Bad",
+          "Specific"
+        ]
+      ]
+    },
+    {
+      "canonical_facts": [
+        [
+          "A",
+          "D",
+          "Good"
+        ],
+        [
+          "B",
+          "D",
+          "Good"
+        ],
+        [
+          "Bad",
+          "V",
+          "A"
+        ],
+        [
+          "Bad",
+          "V",
+          "B"
+        ],
+        [
+          "Frame",
+          "S",
+          "patient"
+        ],
+        [
+          "event",
+          "I",
+          "Frame"
+        ],
+        [
+          "filler",
+          "I",
+          "Bad"
+        ],
+        [
+          "patient",
+          "C",
+          "Good"
+        ],
+        [
+          "patient",
+          "F",
+          "filler"
+        ]
+      ],
+      "decision_match": true,
+      "input_facts": [
+        [
+          "event",
+          "I",
+          "Frame"
+        ],
+        [
+          "Frame",
+          "S",
+          "patient"
+        ],
+        [
+          "patient",
+          "C",
+          "Good"
+        ],
+        [
+          "patient",
+          "F",
+          "filler"
+        ],
+        [
+          "filler",
+          "I",
+          "Bad"
+        ],
+        [
+          "A",
+          "D",
+          "Good"
+        ],
+        [
+          "Bad",
+          "V",
+          "A"
+        ],
+        [
+          "B",
+          "D",
+          "Good"
+        ],
+        [
+          "Bad",
+          "V",
+          "B"
+        ]
+      ],
+      "input_sha256": "2aff84468f138631bf3ddb27a27dfb21a70823ce8a504a64fef097de0d32c837",
+      "name": "incomparable_target_tie",
+      "oracle_decision": {
+        "status": "DEFER",
+        "views": [
+          "Bad->A@patient",
+          "Bad->B@patient"
+        ]
+      },
+      "oracle_pairs": [
+        [
+          "patient",
+          "Bad",
+          "A"
+        ],
+        [
+          "patient",
+          "Bad",
+          "B"
+        ]
+      ],
+      "path_match": true,
+      "runtime_decision": {
+        "status": "DEFER",
+        "views": [
+          "Bad->A@patient",
+          "Bad->B@patient"
+        ]
+      },
+      "runtime_pairs": [
+        [
+          "patient",
+          "Bad",
+          "A"
+        ],
+        [
+          "patient",
+          "Bad",
+          "B"
+        ]
+      ]
+    },
+    {
+      "canonical_facts": [
+        [
+          "Frame",
+          "S",
+          "patient"
+        ],
+        [
+          "Shared",
+          "D",
+          "Good"
+        ],
+        [
+          "Shared",
+          "V",
+          "Bad"
+        ],
+        [
+          "event",
+          "I",
+          "Frame"
+        ],
+        [
+          "filler",
+          "I",
+          "Bad"
+        ],
+        [
+          "patient",
+          "C",
+          "Good"
+        ],
+        [
+          "patient",
+          "F",
+          "filler"
+        ]
+      ],
+      "decision_match": true,
+      "input_facts": [
+        [
+          "event",
+          "I",
+          "Frame"
+        ],
+        [
+          "Frame",
+          "S",
+          "patient"
+        ],
+        [
+          "patient",
+          "C",
+          "Good"
+        ],
+        [
+          "patient",
+          "F",
+          "filler"
+        ],
+        [
+          "filler",
+          "I",
+          "Bad"
+        ],
+        [
+          "Shared",
+          "D",
+          "Good"
+        ],
+        [
+          "Shared",
+          "V",
+          "Bad"
+        ]
+      ],
+      "input_sha256": "d78688e92a069046fb909e9438e23bcb878c646d1f8fced4b8df42a499dddbae",
+      "name": "reversed_v_negative_control",
+      "oracle_decision": {
+        "status": "NO_REPAIR",
+        "views": []
+      },
+      "oracle_pairs": [],
+      "path_match": true,
+      "runtime_decision": {
+        "status": "NO_REPAIR",
+        "views": []
+      },
+      "runtime_pairs": []
+    },
+    {
+      "canonical_facts": [
+        [
+          "Frame",
+          "S",
+          "patient"
+        ],
+        [
+          "Good",
+          "V",
+          "Shared"
+        ],
+        [
+          "Shared",
+          "D",
+          "Good"
+        ],
+        [
+          "event",
+          "I",
+          "Frame"
+        ],
+        [
+          "filler",
+          "I",
+          "Good"
+        ],
+        [
+          "patient",
+          "C",
+          "Good"
+        ],
+        [
+          "patient",
+          "F",
+          "filler"
+        ]
+      ],
+      "decision_match": true,
+      "input_facts": [
+        [
+          "event",
+          "I",
+          "Frame"
+        ],
+        [
+          "Frame",
+          "S",
+          "patient"
+        ],
+        [
+          "patient",
+          "C",
+          "Good"
+        ],
+        [
+          "patient",
+          "F",
+          "filler"
+        ],
+        [
+          "filler",
+          "I",
+          "Good"
+        ],
+        [
+          "Shared",
+          "D",
+          "Good"
+        ],
+        [
+          "Good",
+          "V",
+          "Shared"
+        ]
+      ],
+      "input_sha256": "09c93c588bdb72f23639b827d430935768a47df8f16637ed9357ef7b5dd7b38e",
+      "name": "no_violation_negative_control",
+      "oracle_decision": {
+        "status": "NO_VIOLATION",
+        "views": []
+      },
+      "oracle_pairs": [
+        [
+          "patient",
+          "Good",
+          "Shared"
+        ]
+      ],
+      "path_match": true,
+      "runtime_decision": {
+        "status": "NO_VIOLATION",
+        "views": []
+      },
+      "runtime_pairs": [
+        [
+          "patient",
+          "Good",
+          "Shared"
+        ]
+      ]
+    }
+  ],
+  "checks": {
+    "all_cases_match_independent_oracle": true,
+    "distinct_sources_same_target_defer_with_both_mappings": true,
+    "duplicate_identical_fact_is_idempotent": true,
+    "incomparable_target_mappings_deferred": true,
+    "no_violation_suppresses_view_application": true,
+    "reversed_v_has_no_candidate_path": true,
+    "specific_target_mapping_selected": true
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "registered_case_count": 7,
+  "scope": "data-free source-target mapping identity diagnostic under amendment003 only",
+  "source_commit": "53f8bf24b332c0f22cc125c3463b1de445be546b",
+  "status": "PASS_MAPPING_IDENTITY_MECHANICS",
+  "unique_canonical_graph_count": 6
+}

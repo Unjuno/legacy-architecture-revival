@@ -1,0 +1,13 @@
+# LogicNMR restricted-default semantic fixture preregistration (2026-12-10)
+
+## Scope
+
+This is a data-free, authored propositional fixture to check whether the primary paper's stated restricted default-logic rules produce unique extensions and the advertised labels/proof/retraction behavior on a tiny case. It is not a proof of the general uniqueness claim, a reproduction of the unlicensed corpus/generator, or a performance experiment. Protocol is written before running the fixture.
+
+- **H:** For the paper-compliant ground instance below, the Reiter extension is unique, yields the paper's T/F/M answer labels, and an update that defeats a previously applicable default retracts its conclusion. Two independently expressed finite procedures—iterative forward closure and exhaustive candidate-extension fixed-point checking—will agree.
+- **T:** Use one constant `a`; literals `bird(a)`, `injured(a)`, `fly(a)`, `swim(a)` and their negations. Defaults: `r1: bird(a) : ¬injured(a) / fly(a)` and `r2: injured(a) : / ¬fly(a)`. Initial facts `{bird(a)}`; one update adds `injured(a)`. Query `fly(a)` before and after update; query `swim(a)` for unknown. Enumerate all 2^8 literal sets as candidate extensions for each world and test Reiter `E = Γ(E)`; independently compute the least fixed-point closure. Check the paper's restriction that no rule concludes the negation of any justification (for `r1`, no rule concludes `injured(a)`). Check proof traces contain the rule whose conclusion is the answer literal.
+- **D:** PASS bounded fixture only if both solvers return the same unique extension at each step; before update query fly is T; after update fly is F with `¬fly` derivable; swim is M in both; and the proof chains use r1/r2 respectively. Any disagreement, multiple fixed points, or extra BOTH label is FAIL for this fixture. No result can establish the theorem for all theories.
+- **C:** This one-constant, two-rule case is tiny and directly encoded in the paper's formalism; it cannot validate all generation restrictions, ASP translation, first-order grounding, or arbitrary proof enumeration. Source-code or generator behavior may differ from the paper description. Recomputing the extension after an update does not establish that an incremental truth-maintenance implementation is correct or efficient.
+- **U:** The paper states the restriction entails a unique extension but provides no official implementation in the public repository. This bounded check can detect mistakes in the local transcription, not refute/verify the general theorem. No upstream data, code, or JSON is used.
+
+No randomness or model seeds apply: the finite state space is exhaustively enumerated.

@@ -1,0 +1,82 @@
+{
+  "environment": {
+    "cpu_count": 5,
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "energy": "NOT_MEASURED",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "threads": 1
+  },
+  "errors": [],
+  "fixture_results": [
+    {
+      "ast_sha256": "5f370da99ff6d39ccfe8a30c3675659257466a5e60e6cbac9b95397330babefe",
+      "canonical_sha256": "f2e8afed3ce277f363ae1739f60923db0130bed7b21e07af587b98f730e94f93",
+      "id": 0,
+      "match_clauses": 2,
+      "nodes": 3,
+      "query_sha256": "f2e8afed3ce277f363ae1739f60923db0130bed7b21e07af587b98f730e94f93"
+    },
+    {
+      "ast_sha256": "22543756cc007628d7c5488f7a3dae091d77e200fdb0fe594dafbd8530bc3f24",
+      "canonical_sha256": "d322124e1a8f5700df0cbfc6a3a4a1065f13484a791a86dc92c1ea863fe86188",
+      "id": 1,
+      "match_clauses": 1,
+      "nodes": 2,
+      "query_sha256": "d322124e1a8f5700df0cbfc6a3a4a1065f13484a791a86dc92c1ea863fe86188"
+    },
+    {
+      "ast_sha256": "0667342b4c04366bf85c2c84c98fc44e2bce3f43d6811f8c63eecf51f7b02d2d",
+      "canonical_sha256": "7470e3aa8c7aa52dfa53df09d34e398b4a838b9c711a6d1668e5738d13811bab",
+      "id": 2,
+      "match_clauses": 1,
+      "nodes": 2,
+      "query_sha256": "7470e3aa8c7aa52dfa53df09d34e398b4a838b9c711a6d1668e5738d13811bab"
+    }
+  ],
+  "parser_sha256": "ef8c3e2cc7e50e7ab52a6feccfebe6c190d7b7809b7b39276fdc8319d2d87fad",
+  "pole_graph_accessed": false,
+  "protocol_sha256": "eb30df7e77fecdf47a042176a1c02d5002fe0897909d171f6b46f4d94253bdbc",
+  "raw_examples_archived": false,
+  "registered_commit": "16a99ffeca51c0e14828703301cc465653ba7b9e",
+  "runner_sha256": "6b3bfafdf16b6d93aaf50a1eab63ce8cb0258cb29a9ba71e83776e89b246d05b",
+  "source_bytes": 1514016,
+  "source_commit": "b2f91718b1324fdf8c759131d0d7c47c0eb33373",
+  "source_git_blob": "f126b8ad663ca81c37547650efad99247a4288ce",
+  "source_path": "data/zograscope_train_v1.csv",
+  "source_repository": "interact-erc/ZOGRASCOPE",
+  "source_sha256": "b889c4b6866d0750b89bde4ef13a20cd920cb7da4ba83262106d43a38c62b77d",
+  "status": "PASS_MECHANICS_TRAIN_GRAMMAR",
+  "summary": {
+    "all_unique_node_counts_match": true,
+    "edge_occurrences": {
+      "1": 1509,
+      "2": 841,
+      "3": 441,
+      "4": 114
+    },
+    "errors": 0,
+    "limits": {
+      "1": 570
+    },
+    "match_clauses": {
+      "1": 2522,
+      "2": 376,
+      "3": 7
+    },
+    "node_count": {
+      "2": 1509,
+      "3": 841,
+      "4": 441,
+      "5": 114
+    },
+    "ordered": 570,
+    "parsed": 2905,
+    "return_kinds": {
+      "count_distinct": 1010,
+      "expr": 1895
+    },
+    "rows": 2905
+  },
+  "test_members_accessed": false
+}

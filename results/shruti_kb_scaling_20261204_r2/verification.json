@@ -1,0 +1,32 @@
+{
+  "status": "SCALING_AUDIT_PASS",
+  "verified_theories": 30,
+  "verified_records": 18000,
+  "checksum_checks": {
+    "environment.json": true,
+    "query_timings.jsonl": true,
+    "summary.json": true,
+    "theories.json": true
+  },
+  "registered_endpoint_ratios": [
+    {
+      "seed": 11,
+      "indexed_ratio": 1.0,
+      "scan_ratio": 15589.660194174758
+    },
+    {
+      "seed": 23,
+      "indexed_ratio": 1.0,
+      "scan_ratio": 15589.660194174758
+    },
+    {
+      "seed": 37,
+      "indexed_ratio": 1.0,
+      "scan_ratio": 15589.660194174758
+    }
+  ],
+  "failure_count": 0,
+  "first_failures": [],
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+}

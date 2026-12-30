@@ -1,0 +1,332 @@
+{
+  "common_ms": 9.61348678125,
+  "19101": {
+    "stop": 105,
+    "all": 123,
+    "ties": 23,
+    "T": {
+      "expected": 118.42857142857143,
+      "actual": 119,
+      "wins": 13.428571428571429,
+      "losses": 0.0,
+      "cutoff": 0,
+      "selection_ms": 0.275807,
+      "expected_extension_ms": 6.120667514285715,
+      "actual_extension_ms": 5.193759
+    },
+    "M": {
+      "expected": 119.875,
+      "actual": 120,
+      "wins": 14.875,
+      "losses": 0.0,
+      "cutoff": -1,
+      "selection_ms": 0.318462,
+      "expected_extension_ms": 6.242407375,
+      "actual_extension_ms": 5.139657
+    },
+    "R": {
+      "expected": 109.5,
+      "actual": 108,
+      "wins": 4.5,
+      "losses": 0.0,
+      "cutoff": 0,
+      "selection_ms": 0.006447,
+      "expected_extension_ms": 7.27599225,
+      "actual_extension_ms": 4.867702
+    },
+    "L": {
+      "expected": 122.0,
+      "actual": 122,
+      "wins": 17.0,
+      "losses": 0.0,
+      "cutoff": 932262322999191,
+      "selection_ms": 2.099518,
+      "expected_extension_ms": 5.476476,
+      "actual_extension_ms": 5.476476
+    },
+    "4": {
+      "expected": 123.0,
+      "actual": 123,
+      "wins": 18.0,
+      "losses": 0.0,
+      "cutoff": 351800,
+      "selection_ms": 3.204956,
+      "expected_extension_ms": 5.760374,
+      "actual_extension_ms": 5.760374
+    },
+    "9": {
+      "expected": 123.0,
+      "actual": 123,
+      "wins": 18.0,
+      "losses": 0.0,
+      "cutoff": 53944759,
+      "selection_ms": 1.573783,
+      "expected_extension_ms": 5.767311,
+      "actual_extension_ms": 5.767311
+    },
+    "19": {
+      "expected": 122.0,
+      "actual": 122,
+      "wins": 17.0,
+      "losses": 0.0,
+      "cutoff": 7153584785,
+      "selection_ms": 10.687433,
+      "expected_extension_ms": 5.476476,
+      "actual_extension_ms": 5.476476
+    },
+    "49": {
+      "expected": 122.0,
+      "actual": 122,
+      "wins": 17.0,
+      "losses": 0.0,
+      "cutoff": 4440539606996,
+      "selection_ms": 4.613971,
+      "expected_extension_ms": 5.445882,
+      "actual_extension_ms": 5.445882
+    },
+    "gain": 0.0166015625,
+    "ci": [
+      0.0,
+      0.03452620967741936
+    ]
+  },
+  "19102": {
+    "stop": 107,
+    "all": 122,
+    "ties": 14,
+    "T": {
+      "expected": 117.78947368421052,
+      "actual": 117,
+      "wins": 10.789473684210527,
+      "losses": 0.0,
+      "cutoff": 0,
+      "selection_ms": 0.322077,
+      "expected_extension_ms": 7.9746213157894745,
+      "actual_extension_ms": 8.060132
+    },
+    "M": {
+      "expected": 119.5,
+      "actual": 120,
+      "wins": 12.5,
+      "losses": 0.0,
+      "cutoff": -1,
+      "selection_ms": 0.234176,
+      "expected_extension_ms": 8.919006,
+      "actual_extension_ms": 9.194389
+    },
+    "R": {
+      "expected": 110.75,
+      "actual": 111,
+      "wins": 3.75,
+      "losses": 0.0,
+      "cutoff": 0,
+      "selection_ms": 0.00811,
+      "expected_extension_ms": 7.09245175,
+      "actual_extension_ms": 8.587268
+    },
+    "L": {
+      "expected": 121.0,
+      "actual": 121,
+      "wins": 14.0,
+      "losses": 0.0,
+      "cutoff": 505419184422645,
+      "selection_ms": 2.918252,
+      "expected_extension_ms": 6.910536,
+      "actual_extension_ms": 6.910536
+    },
+    "4": {
+      "expected": 120.0,
+      "actual": 120,
+      "wins": 13.0,
+      "losses": 0.0,
+      "cutoff": 261647,
+      "selection_ms": 2.872601,
+      "expected_extension_ms": 8.529048,
+      "actual_extension_ms": 8.529048
+    },
+    "9": {
+      "expected": 121.0,
+      "actual": 121,
+      "wins": 14.0,
+      "losses": 0.0,
+      "cutoff": 29145595,
+      "selection_ms": 4.289029,
+      "expected_extension_ms": 6.937606,
+      "actual_extension_ms": 6.937606
+    },
+    "19": {
+      "expected": 121.0,
+      "actual": 121,
+      "wins": 14.0,
+      "losses": 0.0,
+      "cutoff": 3878263551,
+      "selection_ms": 1.44341,
+      "expected_extension_ms": 6.910536,
+      "actual_extension_ms": 6.910536
+    },
+    "49": {
+      "expected": 121.0,
+      "actual": 121,
+      "wins": 14.0,
+      "losses": 0.0,
+      "cutoff": 2571259144239,
+      "selection_ms": 1.638949,
+      "expected_extension_ms": 7.854245,
+      "actual_extension_ms": 7.854245
+    },
+    "gain": 0.01171875,
+    "ci": [
+      -0.004743303571428571,
+      0.02901785714285714
+    ]
+  },
+  "19103": {
+    "stop": 105,
+    "all": 120,
+    "ties": 12,
+    "T": {
+      "expected": 115.0344827586207,
+      "actual": 117,
+      "wins": 10.379310344827587,
+      "losses": 0.3448275862068966,
+      "cutoff": 0,
+      "selection_ms": 0.205855,
+      "expected_extension_ms": 5.9304345517241375,
+      "actual_extension_ms": 4.979915
+    },
+    "M": {
+      "expected": 116.58064516129032,
+      "actual": 118,
+      "wins": 12.870967741935482,
+      "losses": 1.2903225806451613,
+      "cutoff": -1,
+      "selection_ms": 0.325343,
+      "expected_extension_ms": 5.010682032258065,
+      "actual_extension_ms": 5.008906
+    },
+    "R": {
+      "expected": 108.75,
+      "actual": 111,
+      "wins": 4.25,
+      "losses": 0.5,
+      "cutoff": 0,
+      "selection_ms": 0.007255,
+      "expected_extension_ms": 5.7077865,
+      "actual_extension_ms": 4.383549
+    },
+    "L": {
+      "expected": 117.0,
+      "actual": 117,
+      "wins": 14.0,
+      "losses": 2.0,
+      "cutoff": 349945678915755,
+      "selection_ms": 2.105347,
+      "expected_extension_ms": 5.019299,
+      "actual_extension_ms": 5.019299
+    },
+    "4": {
+      "expected": 119.0,
+      "actual": 119,
+      "wins": 15.0,
+      "losses": 1.0,
+      "cutoff": 205109,
+      "selection_ms": 3.979302,
+      "expected_extension_ms": 5.037119,
+      "actual_extension_ms": 5.037119
+    },
+    "9": {
+      "expected": 117.0,
+      "actual": 117,
+      "wins": 14.0,
+      "losses": 2.0,
+      "cutoff": 21985450,
+      "selection_ms": 5.114041,
+      "expected_extension_ms": 5.010784,
+      "actual_extension_ms": 5.010784
+    },
+    "19": {
+      "expected": 117.0,
+      "actual": 117,
+      "wins": 14.0,
+      "losses": 2.0,
+      "cutoff": 2685259311,
+      "selection_ms": 6.290601,
+      "expected_extension_ms": 5.019299,
+      "actual_extension_ms": 5.019299
+    },
+    "49": {
+      "expected": 117.0,
+      "actual": 117,
+      "wins": 14.0,
+      "losses": 2.0,
+      "cutoff": 1580300069333,
+      "selection_ms": 2.298465,
+      "expected_extension_ms": 4.949464,
+      "actual_extension_ms": 4.949464
+    },
+    "gain": 0.0032762096774193727,
+    "ci": [
+      -0.012784801136363636,
+      0.0234375
+    ]
+  },
+  "decision": "UNCERTAIN",
+  "gaps": {
+    "0": {
+      "n": 49,
+      "wrong": 42,
+      "absent": 6,
+      "wins": 32,
+      "losses": 0
+    },
+    "1": {
+      "n": 91,
+      "wrong": 23,
+      "absent": 3,
+      "wins": 16,
+      "losses": 2
+    },
+    "2": {
+      "n": 84,
+      "wrong": 2,
+      "absent": 0,
+      "wins": 2,
+      "losses": 0
+    },
+    "3": {
+      "n": 85,
+      "wrong": 0,
+      "absent": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "4": {
+      "n": 58,
+      "wrong": 0,
+      "absent": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "5": {
+      "n": 8,
+      "wrong": 0,
+      "absent": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "6": {
+      "n": 6,
+      "wrong": 0,
+      "absent": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "7": {
+      "n": 3,
+      "wrong": 0,
+      "absent": 0,
+      "wins": 0,
+      "losses": 0
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "status": "EXECUTED_PENDING_INDEPENDENT_AUDIT",
+  "cells": 120,
+  "primary_cells": 80,
+  "queries_per_cell": 512,
+  "claim_scope": "R34 project operationalization; H3 only; no CM-5 replication",
+  "primary_metric": "sequential / asynchronous complete_path_seconds",
+  "offline_oracle": "least fixed point of unary implication rules",
+  "method_errors": []
+}

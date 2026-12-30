@@ -1,0 +1,72 @@
+{
+  "revision": "4c3a4b371805a6ee565efb87124d2bb94f5513ff",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "cpu": [
+    0
+  ],
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "hardware": "model name\t: INTEL(R) XEON(R) PLATINUM 8573C\ncpu MHz\t\t: 2300.000",
+  "table": [
+    [
+      "Elaboration",
+      "Elaboration",
+      [
+        "Double Elaboration"
+      ]
+    ],
+    [
+      "Elaboration",
+      "Ref",
+      [
+        "Elaboration"
+      ]
+    ],
+    [
+      "Ref",
+      "Ref",
+      [
+        "Reference Resolution"
+      ]
+    ],
+    [
+      "Constraint",
+      "View",
+      [
+        "View Application"
+      ]
+    ],
+    [
+      "Elaboration",
+      "Filler",
+      [
+        "Concretion",
+        "Relation Concretion"
+      ]
+    ]
+  ],
+  "sparse_probe": [
+    [
+      "Elaboration",
+      "Ref",
+      [
+        "Elaboration"
+      ]
+    ],
+    [
+      "Constraint",
+      "View",
+      [
+        "View Application"
+      ]
+    ],
+    [
+      "Elaboration",
+      "Filler",
+      [
+        "Concretion",
+        "Relation Concretion"
+      ]
+    ]
+  ]
+}

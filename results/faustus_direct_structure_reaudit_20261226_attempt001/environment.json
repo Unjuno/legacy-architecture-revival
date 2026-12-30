@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-26",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "torch_available": false,
+  "r109_torch_dependent_pilot_verify": "NOT_RUN_MODULE_NOT_INSTALLED",
+  "r109_torch_free_independent_audit": "PASS",
+  "r109_statistics_replay": "PASS",
+  "r61_development_data_audit": "PASS_R61_DATA_AUDIT",
+  "r61_confirmation_data_audit": "PASS_R61_DATA_AUDIT",
+  "r61_manifest_check": {
+    "README.md": {
+      "recorded": "54ae3b23bf529e62b237b454e5d1aa28703a2ece8eabea8bb424e67511bc6e37",
+      "current": "0634743c4100311df615b4e6ed6dba9cab14176900420d44d6b91b07e862e52a",
+      "match": false
+    },
+    "template_audit.json": {
+      "recorded": "c3daf85c06be7b254c253739d23b0a5268a3d83fd6d9c459701c3d02bceb0056",
+      "current": "c3daf85c06be7b254c253739d23b0a5268a3d83fd6d9c459701c3d02bceb0056",
+      "match": true
+    },
+    "data_audit_dev.json": {
+      "recorded": "dc7c6758e3e5d40be755d568db29544376d22c8b0cebeeb9754ec7ee1ffabbbd",
+      "current": "dc7c6758e3e5d40be755d568db29544376d22c8b0cebeeb9754ec7ee1ffabbbd",
+      "match": true
+    }
+  },
+  "limits": [
+    "No R109 training or model rerun; CPU PyTorch unavailable.",
+    "No R61 model/scorer replay; ONNX model/fit dependencies and model directory are absent.",
+    "R61 confirmation was already opened and scored in the original registered cycle; this audit only rechecks its data structure.",
+    "R61 archived README hash mismatch is preserved; other two entries in its three-entry top-level manifest pass."
+  ]
+}

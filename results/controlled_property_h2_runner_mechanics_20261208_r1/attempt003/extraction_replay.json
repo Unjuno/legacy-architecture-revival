@@ -1,0 +1,32 @@
+{
+  "expected_h2_groups": [
+    "11:development"
+  ],
+  "expected_routes": [
+    "C",
+    "D"
+  ],
+  "extractions_sha256": "abcdf29b1df164299b12568c6586bf869d13cd17b4a01aeca1b794b9a0314848",
+  "integrity_errors": {},
+  "routes": {
+    "C": {
+      "false_negative": 120,
+      "false_positive": 0,
+      "gold_triples": 120,
+      "graph_exact_world_fraction": 0.0,
+      "graph_exact_worlds": 0,
+      "micro_f1": 0.0,
+      "micro_precision": 0.0,
+      "micro_recall": 0.0,
+      "mode": "graph",
+      "parse_errors": 5,
+      "parsed_triples": 0,
+      "scoped_world_count": 5,
+      "true_positive": 0
+    }
+  },
+  "scope": "independent parsing/replay of raw extraction strings within preregistered route/world scopes; no runtime validation",
+  "status": "PASS",
+  "world_count": 100,
+  "worlds_sha256": "c4300e4d5c1c7bfd4dd0df204b996c1aba594d3f039431a1480d8469fd383e05"
+}

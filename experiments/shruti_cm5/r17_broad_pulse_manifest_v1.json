@@ -1,0 +1,84 @@
+{
+  "protocol": "R17 SHRUTI broad-pulse transition extension",
+  "protocol_path": "research/R17_SHRUTI_BROAD_PULSE_PLAN.md",
+  "manifest_version": 1,
+  "status": "FROZEN_BEFORE_IMPLEMENTATION",
+  "sources": [
+    {
+      "citation": "Mani & Shastri (1992), A Connectionist Solution to the Multiple Instantiation Problem Using Temporal Synchrony, CogSci 14, pp. 974–980",
+      "location": "printed p. 975 / PDF p. 3, Fig. 2"
+    },
+    {
+      "citation": "Mani & Shastri (1992), Multiple Instantiation of Predicates in a Connectionist Rule-Based Reasoner, MS-CIS-92-05",
+      "location": "§2, printed pp. 2–3"
+    },
+    {
+      "citation": "Shastri & Ajjanagadde (1990), From Simple Associations to Systematic Reasoning, MS-CIS-90-05",
+      "location": "§5.1, printed pp. 15–16 / PDF pp. 17–18"
+    }
+  ],
+  "parameters": {
+    "pi_ticks": 12,
+    "interval_convention": "half-open [start,end)",
+    "time_resolution": "integer tick, project-defined",
+    "threshold_rule": "uninterrupted active duration >= pi_ticks",
+    "phase_rule": "emission observation at next period boundary, project-defined; phase not scored"
+  },
+  "cases": [
+    {
+      "id": "R17-short",
+      "input": {
+        "continuous_active_duration": 11
+      },
+      "expected": {
+        "emit": false
+      }
+    },
+    {
+      "id": "R17-full",
+      "input": {
+        "continuous_active_duration": 12
+      },
+      "expected": {
+        "emit": true,
+        "first_emission_tick": 12
+      }
+    },
+    {
+      "id": "R17-width-pi",
+      "input": {
+        "input_period": 12,
+        "input_width": 12,
+        "n_periods": 3
+      },
+      "expected": {
+        "output_period": 12,
+        "output_width": 12,
+        "n_periods": 3
+      }
+    },
+    {
+      "id": "R17-width-comparable",
+      "input": {
+        "input_period": 12,
+        "input_width": 9,
+        "n_periods": 3
+      },
+      "expected": {
+        "output_period": 12,
+        "output_width": 9,
+        "n_periods": 3
+      }
+    }
+  ],
+  "claims_excluded": [
+    "source-faithful circuit reproduction",
+    "Appendix B node-state reconstruction",
+    "biological timing calibration",
+    "runtime or memory advantage",
+    "H1",
+    "H2",
+    "H3",
+    "historical failure causation"
+  ]
+}

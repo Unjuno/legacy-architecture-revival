@@ -1,0 +1,1024 @@
+{"seed": 59501, "j": 0, "kind": "copies", "version": 0, "missing": {"Double Elaboration": 48, "Reference Resolution": 24}, "retained": 62, "total": 134}
+{"seed": 59501, "j": 0, "kind": "copies", "version": 1, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59501, "j": 0, "kind": "copies", "version": 2, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59501, "j": 0, "kind": "copies", "version": 3, "missing": {"Reference Resolution": 23, "Double Elaboration": 21}, "retained": 76, "total": 120}
+{"seed": 59501, "j": 0, "kind": "copies", "version": 4, "missing": {}, "retained": 16, "total": 16}
+{"seed": 59501, "j": 0, "kind": "copies", "version": 5, "missing": {}, "retained": 30, "total": 30}
+{"seed": 59501, "j": 0, "kind": "copies", "version": 6, "missing": {"Double Elaboration": 6, "Reference Resolution": 1}, "retained": 57, "total": 64}
+{"seed": 59501, "j": 0, "kind": "copies", "version": 7, "missing": {"Double Elaboration": 7, "Reference Resolution": 7}, "retained": 10, "total": 24}
+{"seed": 59501, "j": 0, "kind": "copies", "version": 8, "missing": {"Double Elaboration": 22, "Reference Resolution": 5}, "retained": 43, "total": 70}
+{"seed": 59501, "j": 0, "kind": "copies", "version": 9, "missing": {"Double Elaboration": 14, "Reference Resolution": 2}, "retained": 25, "total": 41}
+{"seed": 59501, "j": 0, "kind": "copies", "version": 10, "missing": {"Reference Resolution": 7, "Double Elaboration": 6}, "retained": 0, "total": 13}
+{"seed": 59501, "j": 0, "kind": "copies", "version": 11, "missing": {"Reference Resolution": 11, "Double Elaboration": 9}, "retained": 43, "total": 63}
+{"seed": 59501, "j": 0, "kind": "copies", "version": 12, "missing": {"Reference Resolution": 1, "Double Elaboration": 1}, "retained": 1, "total": 3}
+{"seed": 59501, "j": 0, "kind": "copies", "version": 13, "missing": {"Double Elaboration": 10, "Reference Resolution": 4}, "retained": 12, "total": 26}
+{"seed": 59501, "j": 0, "kind": "copies", "version": 14, "missing": {"Double Elaboration": 1}, "retained": 8, "total": 9}
+{"seed": 59501, "j": 0, "kind": "copies", "version": 15, "missing": {"Double Elaboration": 16, "Reference Resolution": 1}, "retained": 19, "total": 36}
+{"seed": 59501, "j": 0, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59501, "j": 0, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 610, "total": 802}
+{"seed": 59501, "j": 0, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 738, "total": 930}
+{"seed": 59501, "j": 0, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 744, "total": 936}
+{"seed": 59501, "j": 0, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 744, "total": 936}
+{"seed": 59501, "j": 0, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 738, "total": 930}
+{"seed": 59501, "j": 0, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 744, "total": 936}
+{"seed": 59501, "j": 0, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 744, "total": 936}
+{"seed": 59501, "j": 0, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 744, "total": 936}
+{"seed": 59501, "j": 0, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59501, "j": 0, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 616, "total": 808}
+{"seed": 59501, "j": 0, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59501, "j": 0, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59501, "j": 0, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59501, "j": 0, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 732, "total": 921}
+{"seed": 59501, "j": 0, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 732, "total": 921}
+{"seed": 59501, "j": 1, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 628, "total": 820}
+{"seed": 59501, "j": 1, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59501, "j": 1, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 34}, "retained": 646, "total": 776}
+{"seed": 59501, "j": 1, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 726, "total": 912}
+{"seed": 59501, "j": 1, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 726, "total": 912}
+{"seed": 59501, "j": 1, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 714, "total": 900}
+{"seed": 59501, "j": 1, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 730, "total": 916}
+{"seed": 59501, "j": 1, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 756, "total": 945}
+{"seed": 59501, "j": 1, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 94}, "retained": 760, "total": 950}
+{"seed": 59501, "j": 1, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 32, "Reference Resolution": 31}, "retained": 380, "total": 443}
+{"seed": 59501, "j": 1, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 640, "total": 832}
+{"seed": 59501, "j": 1, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 768, "total": 960}
+{"seed": 59501, "j": 1, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59501, "j": 1, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 756, "total": 945}
+{"seed": 59501, "j": 1, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 32, "Reference Resolution": 31}, "retained": 380, "total": 443}
+{"seed": 59501, "j": 1, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 88}, "retained": 746, "total": 930}
+{"seed": 59501, "j": 1, "kind": "copies", "version": 0, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59501, "j": 1, "kind": "copies", "version": 1, "missing": {"Reference Resolution": 13, "Double Elaboration": 15}, "retained": 53, "total": 81}
+{"seed": 59501, "j": 1, "kind": "copies", "version": 2, "missing": {"Double Elaboration": 5}, "retained": 0, "total": 5}
+{"seed": 59501, "j": 1, "kind": "copies", "version": 3, "missing": {"Double Elaboration": 11, "Reference Resolution": 5}, "retained": 17, "total": 33}
+{"seed": 59501, "j": 1, "kind": "copies", "version": 4, "missing": {"Reference Resolution": 6, "Double Elaboration": 10}, "retained": 29, "total": 45}
+{"seed": 59501, "j": 1, "kind": "copies", "version": 5, "missing": {"Reference Resolution": 6, "Double Elaboration": 11}, "retained": 17, "total": 34}
+{"seed": 59501, "j": 1, "kind": "copies", "version": 6, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59501, "j": 1, "kind": "copies", "version": 7, "missing": {"Reference Resolution": 20, "Double Elaboration": 34}, "retained": 106, "total": 160}
+{"seed": 59501, "j": 1, "kind": "copies", "version": 8, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59501, "j": 1, "kind": "copies", "version": 9, "missing": {"Double Elaboration": 9, "Reference Resolution": 4}, "retained": 29, "total": 42}
+{"seed": 59501, "j": 1, "kind": "copies", "version": 10, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59501, "j": 1, "kind": "copies", "version": 11, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59501, "j": 1, "kind": "copies", "version": 12, "missing": {"Double Elaboration": 6, "Reference Resolution": 5}, "retained": 30, "total": 41}
+{"seed": 59501, "j": 1, "kind": "copies", "version": 13, "missing": {"Double Elaboration": 6, "Reference Resolution": 5}, "retained": 45, "total": 56}
+{"seed": 59501, "j": 1, "kind": "copies", "version": 14, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59501, "j": 1, "kind": "copies", "version": 15, "missing": {"Reference Resolution": 1}, "retained": 4, "total": 5}
+{"seed": 59502, "j": 0, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 626, "total": 815}
+{"seed": 59502, "j": 0, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 624, "total": 810}
+{"seed": 59502, "j": 0, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 90, "Reference Resolution": 81}, "retained": 564, "total": 735}
+{"seed": 59502, "j": 0, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 93, "Reference Resolution": 84}, "retained": 712, "total": 889}
+{"seed": 59502, "j": 0, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 93, "Reference Resolution": 81}, "retained": 586, "total": 760}
+{"seed": 59502, "j": 0, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 93, "Reference Resolution": 84}, "retained": 712, "total": 889}
+{"seed": 59502, "j": 0, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 84}, "retained": 714, "total": 894}
+{"seed": 59502, "j": 0, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 82}, "retained": 606, "total": 784}
+{"seed": 59502, "j": 0, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 722, "total": 905}
+{"seed": 59502, "j": 0, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 622, "total": 805}
+{"seed": 59502, "j": 0, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 612, "total": 801}
+{"seed": 59502, "j": 0, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 736, "total": 925}
+{"seed": 59502, "j": 0, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 740, "total": 929}
+{"seed": 59502, "j": 0, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 726, "total": 912}
+{"seed": 59502, "j": 0, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 724, "total": 910}
+{"seed": 59502, "j": 0, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 744, "total": 933}
+{"seed": 59502, "j": 0, "kind": "copies", "version": 0, "missing": {"Double Elaboration": 1, "Reference Resolution": 7}, "retained": 10, "total": 18}
+{"seed": 59502, "j": 0, "kind": "copies", "version": 1, "missing": {"Reference Resolution": 2}, "retained": 4, "total": 6}
+{"seed": 59502, "j": 0, "kind": "copies", "version": 2, "missing": {"Double Elaboration": 2}, "retained": 9, "total": 11}
+{"seed": 59502, "j": 0, "kind": "copies", "version": 3, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59502, "j": 0, "kind": "copies", "version": 4, "missing": {}, "retained": 1, "total": 1}
+{"seed": 59502, "j": 0, "kind": "copies", "version": 5, "missing": {"Reference Resolution": 1, "Double Elaboration": 7}, "retained": 2, "total": 10}
+{"seed": 59502, "j": 0, "kind": "copies", "version": 6, "missing": {"Reference Resolution": 1}, "retained": 0, "total": 1}
+{"seed": 59502, "j": 0, "kind": "copies", "version": 7, "missing": {"Double Elaboration": 9}, "retained": 5, "total": 14}
+{"seed": 59502, "j": 0, "kind": "copies", "version": 8, "missing": {}, "retained": 1, "total": 1}
+{"seed": 59502, "j": 0, "kind": "copies", "version": 9, "missing": {"Reference Resolution": 1, "Double Elaboration": 1}, "retained": 0, "total": 2}
+{"seed": 59502, "j": 0, "kind": "copies", "version": 10, "missing": {"Double Elaboration": 7}, "retained": 10, "total": 17}
+{"seed": 59502, "j": 0, "kind": "copies", "version": 11, "missing": {"Double Elaboration": 4}, "retained": 14, "total": 18}
+{"seed": 59502, "j": 0, "kind": "copies", "version": 12, "missing": {"Double Elaboration": 1, "Reference Resolution": 1}, "retained": 4, "total": 6}
+{"seed": 59502, "j": 0, "kind": "copies", "version": 13, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59502, "j": 0, "kind": "copies", "version": 14, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59502, "j": 0, "kind": "copies", "version": 15, "missing": {"Reference Resolution": 1, "Double Elaboration": 1}, "retained": 0, "total": 2}
+{"seed": 59502, "j": 1, "kind": "copies", "version": 0, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59502, "j": 1, "kind": "copies", "version": 1, "missing": {"Double Elaboration": 13, "Reference Resolution": 1}, "retained": 32, "total": 46}
+{"seed": 59502, "j": 1, "kind": "copies", "version": 2, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59502, "j": 1, "kind": "copies", "version": 3, "missing": {"Double Elaboration": 5}, "retained": 5, "total": 10}
+{"seed": 59502, "j": 1, "kind": "copies", "version": 4, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59502, "j": 1, "kind": "copies", "version": 5, "missing": {"Double Elaboration": 18, "Reference Resolution": 4}, "retained": 16, "total": 38}
+{"seed": 59502, "j": 1, "kind": "copies", "version": 6, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59502, "j": 1, "kind": "copies", "version": 7, "missing": {"Double Elaboration": 16, "Reference Resolution": 2}, "retained": 9, "total": 27}
+{"seed": 59502, "j": 1, "kind": "copies", "version": 8, "missing": {"Reference Resolution": 1}, "retained": 2, "total": 3}
+{"seed": 59502, "j": 1, "kind": "copies", "version": 9, "missing": {}, "retained": 20, "total": 20}
+{"seed": 59502, "j": 1, "kind": "copies", "version": 10, "missing": {"Double Elaboration": 20, "Reference Resolution": 8}, "retained": 59, "total": 87}
+{"seed": 59502, "j": 1, "kind": "copies", "version": 11, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59502, "j": 1, "kind": "copies", "version": 12, "missing": {"Double Elaboration": 18, "Reference Resolution": 5}, "retained": 33, "total": 56}
+{"seed": 59502, "j": 1, "kind": "copies", "version": 13, "missing": {"Double Elaboration": 9, "Reference Resolution": 1}, "retained": 7, "total": 17}
+{"seed": 59502, "j": 1, "kind": "copies", "version": 14, "missing": {"Double Elaboration": 2, "Reference Resolution": 1}, "retained": 10, "total": 13}
+{"seed": 59502, "j": 1, "kind": "copies", "version": 15, "missing": {"Reference Resolution": 1}, "retained": 2, "total": 3}
+{"seed": 59502, "j": 1, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59502, "j": 1, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59502, "j": 1, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59502, "j": 1, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 622, "total": 814}
+{"seed": 59502, "j": 1, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 622, "total": 814}
+{"seed": 59502, "j": 1, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 500, "total": 692}
+{"seed": 59502, "j": 1, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59502, "j": 1, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 494, "total": 686}
+{"seed": 59502, "j": 1, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 610, "total": 802}
+{"seed": 59502, "j": 1, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 616, "total": 808}
+{"seed": 59502, "j": 1, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 744, "total": 936}
+{"seed": 59502, "j": 1, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59502, "j": 1, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 746, "total": 935}
+{"seed": 59502, "j": 1, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 752, "total": 941}
+{"seed": 59502, "j": 1, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 756, "total": 945}
+{"seed": 59502, "j": 1, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 744, "total": 933}
+{"seed": 59503, "j": 0, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 740, "total": 929}
+{"seed": 59503, "j": 0, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 742, "total": 931}
+{"seed": 59503, "j": 0, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 738, "total": 927}
+{"seed": 59503, "j": 0, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 746, "total": 935}
+{"seed": 59503, "j": 0, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 32}, "retained": 632, "total": 760}
+{"seed": 59503, "j": 0, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 740, "total": 929}
+{"seed": 59503, "j": 0, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 734, "total": 920}
+{"seed": 59503, "j": 0, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 740, "total": 929}
+{"seed": 59503, "j": 0, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59503, "j": 0, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59503, "j": 0, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59503, "j": 0, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 748, "total": 937}
+{"seed": 59503, "j": 0, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 746, "total": 935}
+{"seed": 59503, "j": 0, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 738, "total": 927}
+{"seed": 59503, "j": 0, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59503, "j": 0, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 32, "Reference Resolution": 31}, "retained": 374, "total": 437}
+{"seed": 59503, "j": 0, "kind": "copies", "version": 0, "missing": {"Double Elaboration": 30, "Reference Resolution": 18}, "retained": 100, "total": 148}
+{"seed": 59503, "j": 0, "kind": "copies", "version": 1, "missing": {}, "retained": 1, "total": 1}
+{"seed": 59503, "j": 0, "kind": "copies", "version": 2, "missing": {"Double Elaboration": 3}, "retained": 8, "total": 11}
+{"seed": 59503, "j": 0, "kind": "copies", "version": 3, "missing": {"Double Elaboration": 4}, "retained": 8, "total": 12}
+{"seed": 59503, "j": 0, "kind": "copies", "version": 4, "missing": {"Double Elaboration": 1}, "retained": 16, "total": 17}
+{"seed": 59503, "j": 0, "kind": "copies", "version": 5, "missing": {"Double Elaboration": 7, "Reference Resolution": 2}, "retained": 25, "total": 34}
+{"seed": 59503, "j": 0, "kind": "copies", "version": 6, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59503, "j": 0, "kind": "copies", "version": 7, "missing": {}, "retained": 4, "total": 4}
+{"seed": 59503, "j": 0, "kind": "copies", "version": 8, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59503, "j": 0, "kind": "copies", "version": 9, "missing": {}, "retained": 4, "total": 4}
+{"seed": 59503, "j": 0, "kind": "copies", "version": 10, "missing": {"Reference Resolution": 2}, "retained": 15, "total": 17}
+{"seed": 59503, "j": 0, "kind": "copies", "version": 11, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59503, "j": 0, "kind": "copies", "version": 12, "missing": {"Reference Resolution": 1}, "retained": 0, "total": 1}
+{"seed": 59503, "j": 0, "kind": "copies", "version": 13, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59503, "j": 0, "kind": "copies", "version": 14, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59503, "j": 0, "kind": "copies", "version": 15, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59503, "j": 1, "kind": "copies", "version": 0, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59503, "j": 1, "kind": "copies", "version": 1, "missing": {}, "retained": 40, "total": 40}
+{"seed": 59503, "j": 1, "kind": "copies", "version": 2, "missing": {}, "retained": 12, "total": 12}
+{"seed": 59503, "j": 1, "kind": "copies", "version": 3, "missing": {}, "retained": 32, "total": 32}
+{"seed": 59503, "j": 1, "kind": "copies", "version": 4, "missing": {"Double Elaboration": 16, "Reference Resolution": 8}, "retained": 83, "total": 107}
+{"seed": 59503, "j": 1, "kind": "copies", "version": 5, "missing": {"Double Elaboration": 36, "Reference Resolution": 9}, "retained": 88, "total": 133}
+{"seed": 59503, "j": 1, "kind": "copies", "version": 6, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59503, "j": 1, "kind": "copies", "version": 7, "missing": {}, "retained": 3, "total": 3}
+{"seed": 59503, "j": 1, "kind": "copies", "version": 8, "missing": {"Double Elaboration": 20, "Reference Resolution": 10}, "retained": 32, "total": 62}
+{"seed": 59503, "j": 1, "kind": "copies", "version": 9, "missing": {"Reference Resolution": 8, "Double Elaboration": 12}, "retained": 14, "total": 34}
+{"seed": 59503, "j": 1, "kind": "copies", "version": 10, "missing": {"Reference Resolution": 1}, "retained": 2, "total": 3}
+{"seed": 59503, "j": 1, "kind": "copies", "version": 11, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59503, "j": 1, "kind": "copies", "version": 12, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59503, "j": 1, "kind": "copies", "version": 13, "missing": {}, "retained": 14, "total": 14}
+{"seed": 59503, "j": 1, "kind": "copies", "version": 14, "missing": {"Reference Resolution": 2}, "retained": 9, "total": 11}
+{"seed": 59503, "j": 1, "kind": "copies", "version": 15, "missing": {"Double Elaboration": 14, "Reference Resolution": 8}, "retained": 52, "total": 74}
+{"seed": 59503, "j": 1, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 736, "total": 922}
+{"seed": 59503, "j": 1, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 736, "total": 922}
+{"seed": 59503, "j": 1, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 32, "Reference Resolution": 32}, "retained": 378, "total": 442}
+{"seed": 59503, "j": 1, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59503, "j": 1, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59503, "j": 1, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59503, "j": 1, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 32, "Reference Resolution": 31}, "retained": 374, "total": 437}
+{"seed": 59503, "j": 1, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 32, "Reference Resolution": 31}, "retained": 372, "total": 435}
+{"seed": 59503, "j": 1, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 752, "total": 941}
+{"seed": 59503, "j": 1, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 732, "total": 918}
+{"seed": 59503, "j": 1, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 740, "total": 926}
+{"seed": 59503, "j": 1, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 748, "total": 937}
+{"seed": 59503, "j": 1, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 742, "total": 928}
+{"seed": 59503, "j": 1, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 768, "total": 960}
+{"seed": 59503, "j": 1, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 748, "total": 934}
+{"seed": 59503, "j": 1, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 752, "total": 941}
+{"seed": 59504, "j": 0, "kind": "copies", "version": 0, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59504, "j": 0, "kind": "copies", "version": 1, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59504, "j": 0, "kind": "copies", "version": 2, "missing": {"Reference Resolution": 1, "Double Elaboration": 5}, "retained": 0, "total": 6}
+{"seed": 59504, "j": 0, "kind": "copies", "version": 3, "missing": {"Double Elaboration": 24, "Reference Resolution": 4}, "retained": 33, "total": 61}
+{"seed": 59504, "j": 0, "kind": "copies", "version": 4, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59504, "j": 0, "kind": "copies", "version": 5, "missing": {"Double Elaboration": 3}, "retained": 1, "total": 4}
+{"seed": 59504, "j": 0, "kind": "copies", "version": 6, "missing": {"Reference Resolution": 5, "Double Elaboration": 1}, "retained": 6, "total": 12}
+{"seed": 59504, "j": 0, "kind": "copies", "version": 7, "missing": {"Reference Resolution": 1, "Double Elaboration": 2}, "retained": 5, "total": 8}
+{"seed": 59504, "j": 0, "kind": "copies", "version": 8, "missing": {"Reference Resolution": 1}, "retained": 5, "total": 6}
+{"seed": 59504, "j": 0, "kind": "copies", "version": 9, "missing": {"Reference Resolution": 1}, "retained": 4, "total": 5}
+{"seed": 59504, "j": 0, "kind": "copies", "version": 10, "missing": {"Double Elaboration": 3}, "retained": 7, "total": 10}
+{"seed": 59504, "j": 0, "kind": "copies", "version": 11, "missing": {"Double Elaboration": 4}, "retained": 3, "total": 7}
+{"seed": 59504, "j": 0, "kind": "copies", "version": 12, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59504, "j": 0, "kind": "copies", "version": 13, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59504, "j": 0, "kind": "copies", "version": 14, "missing": {}, "retained": 3, "total": 3}
+{"seed": 59504, "j": 0, "kind": "copies", "version": 15, "missing": {"Double Elaboration": 1}, "retained": 8, "total": 9}
+{"seed": 59504, "j": 0, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59504, "j": 0, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59504, "j": 0, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59504, "j": 0, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59504, "j": 0, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59504, "j": 0, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 32, "Reference Resolution": 32}, "retained": 316, "total": 380}
+{"seed": 59504, "j": 0, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59504, "j": 0, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59504, "j": 0, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59504, "j": 0, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59504, "j": 0, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 32, "Reference Resolution": 32}, "retained": 382, "total": 446}
+{"seed": 59504, "j": 0, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59504, "j": 0, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 32, "Reference Resolution": 32}, "retained": 382, "total": 446}
+{"seed": 59504, "j": 0, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59504, "j": 0, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 754, "total": 943}
+{"seed": 59504, "j": 0, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 94, "Reference Resolution": 33}, "retained": 635, "total": 762}
+{"seed": 59504, "j": 1, "kind": "copies", "version": 0, "missing": {"Double Elaboration": 6, "Reference Resolution": 1}, "retained": 11, "total": 18}
+{"seed": 59504, "j": 1, "kind": "copies", "version": 1, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59504, "j": 1, "kind": "copies", "version": 2, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59504, "j": 1, "kind": "copies", "version": 3, "missing": {}, "retained": 24, "total": 24}
+{"seed": 59504, "j": 1, "kind": "copies", "version": 4, "missing": {}, "retained": 32, "total": 32}
+{"seed": 59504, "j": 1, "kind": "copies", "version": 5, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59504, "j": 1, "kind": "copies", "version": 6, "missing": {}, "retained": 26, "total": 26}
+{"seed": 59504, "j": 1, "kind": "copies", "version": 7, "missing": {"Double Elaboration": 12, "Reference Resolution": 2}, "retained": 15, "total": 29}
+{"seed": 59504, "j": 1, "kind": "copies", "version": 8, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59504, "j": 1, "kind": "copies", "version": 9, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59504, "j": 1, "kind": "copies", "version": 10, "missing": {}, "retained": 1, "total": 1}
+{"seed": 59504, "j": 1, "kind": "copies", "version": 11, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59504, "j": 1, "kind": "copies", "version": 12, "missing": {"Reference Resolution": 1, "Double Elaboration": 4}, "retained": 27, "total": 32}
+{"seed": 59504, "j": 1, "kind": "copies", "version": 13, "missing": {"Reference Resolution": 1, "Double Elaboration": 1}, "retained": 37, "total": 39}
+{"seed": 59504, "j": 1, "kind": "copies", "version": 14, "missing": {}, "retained": 14, "total": 14}
+{"seed": 59504, "j": 1, "kind": "copies", "version": 15, "missing": {}, "retained": 36, "total": 36}
+{"seed": 59504, "j": 1, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 750, "total": 939}
+{"seed": 59504, "j": 1, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 738, "total": 927}
+{"seed": 59504, "j": 1, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 726, "total": 912}
+{"seed": 59504, "j": 1, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 604, "total": 787}
+{"seed": 59504, "j": 1, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 738, "total": 921}
+{"seed": 59504, "j": 1, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 730, "total": 913}
+{"seed": 59504, "j": 1, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 740, "total": 926}
+{"seed": 59504, "j": 1, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 746, "total": 935}
+{"seed": 59504, "j": 1, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 746, "total": 929}
+{"seed": 59504, "j": 1, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 84}, "retained": 726, "total": 906}
+{"seed": 59504, "j": 1, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 93, "Reference Resolution": 84}, "retained": 724, "total": 901}
+{"seed": 59504, "j": 1, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 740, "total": 923}
+{"seed": 59504, "j": 1, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 732, "total": 915}
+{"seed": 59504, "j": 1, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 83}, "retained": 752, "total": 931}
+{"seed": 59504, "j": 1, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 768, "total": 960}
+{"seed": 59504, "j": 1, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59505, "j": 0, "kind": "copies", "version": 0, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59505, "j": 0, "kind": "copies", "version": 1, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59505, "j": 0, "kind": "copies", "version": 2, "missing": {"Double Elaboration": 6}, "retained": 24, "total": 30}
+{"seed": 59505, "j": 0, "kind": "copies", "version": 3, "missing": {}, "retained": 3, "total": 3}
+{"seed": 59505, "j": 0, "kind": "copies", "version": 4, "missing": {"Reference Resolution": 10, "Double Elaboration": 26}, "retained": 36, "total": 72}
+{"seed": 59505, "j": 0, "kind": "copies", "version": 5, "missing": {}, "retained": 16, "total": 16}
+{"seed": 59505, "j": 0, "kind": "copies", "version": 6, "missing": {}, "retained": 44, "total": 44}
+{"seed": 59505, "j": 0, "kind": "copies", "version": 7, "missing": {"Double Elaboration": 43, "Reference Resolution": 10}, "retained": 43, "total": 96}
+{"seed": 59505, "j": 0, "kind": "copies", "version": 8, "missing": {"Double Elaboration": 11}, "retained": 35, "total": 46}
+{"seed": 59505, "j": 0, "kind": "copies", "version": 9, "missing": {"Double Elaboration": 11}, "retained": 2, "total": 13}
+{"seed": 59505, "j": 0, "kind": "copies", "version": 10, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59505, "j": 0, "kind": "copies", "version": 11, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59505, "j": 0, "kind": "copies", "version": 12, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59505, "j": 0, "kind": "copies", "version": 13, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59505, "j": 0, "kind": "copies", "version": 14, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59505, "j": 0, "kind": "copies", "version": 15, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59505, "j": 0, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 93, "Reference Resolution": 84}, "retained": 688, "total": 865}
+{"seed": 59505, "j": 0, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 31, "Reference Resolution": 28}, "retained": 336, "total": 395}
+{"seed": 59505, "j": 0, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 93, "Reference Resolution": 84}, "retained": 692, "total": 869}
+{"seed": 59505, "j": 0, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 82}, "retained": 686, "total": 864}
+{"seed": 59505, "j": 0, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 93, "Reference Resolution": 78}, "retained": 682, "total": 853}
+{"seed": 59505, "j": 0, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 81}, "retained": 716, "total": 893}
+{"seed": 59505, "j": 0, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 752, "total": 941}
+{"seed": 59505, "j": 0, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 622, "total": 811}
+{"seed": 59505, "j": 0, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 748, "total": 934}
+{"seed": 59505, "j": 0, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 614, "total": 800}
+{"seed": 59505, "j": 0, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 752, "total": 941}
+{"seed": 59505, "j": 0, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 758, "total": 947}
+{"seed": 59505, "j": 0, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 35}, "retained": 642, "total": 773}
+{"seed": 59505, "j": 0, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 758, "total": 947}
+{"seed": 59505, "j": 0, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 84}, "retained": 724, "total": 904}
+{"seed": 59505, "j": 0, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 734, "total": 920}
+{"seed": 59505, "j": 1, "kind": "copies", "version": 0, "missing": {"Double Elaboration": 22, "Reference Resolution": 17}, "retained": 86, "total": 125}
+{"seed": 59505, "j": 1, "kind": "copies", "version": 1, "missing": {"Double Elaboration": 13, "Reference Resolution": 3}, "retained": 36, "total": 52}
+{"seed": 59505, "j": 1, "kind": "copies", "version": 2, "missing": {"Double Elaboration": 20, "Reference Resolution": 3}, "retained": 78, "total": 101}
+{"seed": 59505, "j": 1, "kind": "copies", "version": 3, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59505, "j": 1, "kind": "copies", "version": 4, "missing": {"Double Elaboration": 2}, "retained": 31, "total": 33}
+{"seed": 59505, "j": 1, "kind": "copies", "version": 5, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59505, "j": 1, "kind": "copies", "version": 6, "missing": {"Double Elaboration": 17, "Reference Resolution": 4}, "retained": 78, "total": 99}
+{"seed": 59505, "j": 1, "kind": "copies", "version": 7, "missing": {"Double Elaboration": 5, "Reference Resolution": 1}, "retained": 8, "total": 14}
+{"seed": 59505, "j": 1, "kind": "copies", "version": 8, "missing": {"Double Elaboration": 5, "Reference Resolution": 1}, "retained": 3, "total": 9}
+{"seed": 59505, "j": 1, "kind": "copies", "version": 9, "missing": {"Reference Resolution": 1, "Double Elaboration": 1}, "retained": 7, "total": 9}
+{"seed": 59505, "j": 1, "kind": "copies", "version": 10, "missing": {"Reference Resolution": 3}, "retained": 6, "total": 9}
+{"seed": 59505, "j": 1, "kind": "copies", "version": 11, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59505, "j": 1, "kind": "copies", "version": 12, "missing": {"Double Elaboration": 10}, "retained": 11, "total": 21}
+{"seed": 59505, "j": 1, "kind": "copies", "version": 13, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59505, "j": 1, "kind": "copies", "version": 14, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59505, "j": 1, "kind": "copies", "version": 15, "missing": {"Reference Resolution": 1}, "retained": 24, "total": 25}
+{"seed": 59505, "j": 1, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59505, "j": 1, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59505, "j": 1, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59505, "j": 1, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 744, "total": 936}
+{"seed": 59505, "j": 1, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59505, "j": 1, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 768, "total": 960}
+{"seed": 59505, "j": 1, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59505, "j": 1, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59505, "j": 1, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 622, "total": 814}
+{"seed": 59505, "j": 1, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 744, "total": 936}
+{"seed": 59505, "j": 1, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 744, "total": 936}
+{"seed": 59505, "j": 1, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59505, "j": 1, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59505, "j": 1, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59505, "j": 1, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59505, "j": 1, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 622, "total": 814}
+{"seed": 59506, "j": 0, "kind": "copies", "version": 0, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59506, "j": 0, "kind": "copies", "version": 1, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59506, "j": 0, "kind": "copies", "version": 2, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59506, "j": 0, "kind": "copies", "version": 3, "missing": {"Reference Resolution": 7, "Double Elaboration": 4}, "retained": 1, "total": 12}
+{"seed": 59506, "j": 0, "kind": "copies", "version": 4, "missing": {"Double Elaboration": 6}, "retained": 1, "total": 7}
+{"seed": 59506, "j": 0, "kind": "copies", "version": 5, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59506, "j": 0, "kind": "copies", "version": 6, "missing": {"Double Elaboration": 17, "Reference Resolution": 6}, "retained": 31, "total": 54}
+{"seed": 59506, "j": 0, "kind": "copies", "version": 7, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59506, "j": 0, "kind": "copies", "version": 8, "missing": {"Double Elaboration": 1}, "retained": 25, "total": 26}
+{"seed": 59506, "j": 0, "kind": "copies", "version": 9, "missing": {"Double Elaboration": 13}, "retained": 18, "total": 31}
+{"seed": 59506, "j": 0, "kind": "copies", "version": 10, "missing": {"Double Elaboration": 16, "Reference Resolution": 4}, "retained": 21, "total": 41}
+{"seed": 59506, "j": 0, "kind": "copies", "version": 11, "missing": {}, "retained": 10, "total": 10}
+{"seed": 59506, "j": 0, "kind": "copies", "version": 12, "missing": {"Double Elaboration": 3}, "retained": 16, "total": 19}
+{"seed": 59506, "j": 0, "kind": "copies", "version": 13, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59506, "j": 0, "kind": "copies", "version": 14, "missing": {"Double Elaboration": 3}, "retained": 15, "total": 18}
+{"seed": 59506, "j": 0, "kind": "copies", "version": 15, "missing": {"Double Elaboration": 3}, "retained": 27, "total": 30}
+{"seed": 59506, "j": 0, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 32, "Reference Resolution": 32}, "retained": 380, "total": 444}
+{"seed": 59506, "j": 0, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 32, "Reference Resolution": 32}, "retained": 382, "total": 446}
+{"seed": 59506, "j": 0, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 752, "total": 941}
+{"seed": 59506, "j": 0, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59506, "j": 0, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59506, "j": 0, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59506, "j": 0, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59506, "j": 0, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59506, "j": 0, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 768, "total": 960}
+{"seed": 59506, "j": 0, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59506, "j": 0, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59506, "j": 0, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 32, "Reference Resolution": 32}, "retained": 380, "total": 444}
+{"seed": 59506, "j": 0, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59506, "j": 0, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 750, "total": 939}
+{"seed": 59506, "j": 0, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 740, "total": 929}
+{"seed": 59506, "j": 0, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 81}, "retained": 702, "total": 879}
+{"seed": 59506, "j": 1, "kind": "copies", "version": 0, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59506, "j": 1, "kind": "copies", "version": 1, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59506, "j": 1, "kind": "copies", "version": 2, "missing": {"Reference Resolution": 1}, "retained": 0, "total": 1}
+{"seed": 59506, "j": 1, "kind": "copies", "version": 3, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59506, "j": 1, "kind": "copies", "version": 4, "missing": {"Reference Resolution": 1}, "retained": 0, "total": 1}
+{"seed": 59506, "j": 1, "kind": "copies", "version": 5, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59506, "j": 1, "kind": "copies", "version": 6, "missing": {"Double Elaboration": 5, "Reference Resolution": 2}, "retained": 12, "total": 19}
+{"seed": 59506, "j": 1, "kind": "copies", "version": 7, "missing": {"Reference Resolution": 1}, "retained": 1, "total": 2}
+{"seed": 59506, "j": 1, "kind": "copies", "version": 8, "missing": {}, "retained": 8, "total": 8}
+{"seed": 59506, "j": 1, "kind": "copies", "version": 9, "missing": {"Reference Resolution": 2, "Double Elaboration": 1}, "retained": 0, "total": 3}
+{"seed": 59506, "j": 1, "kind": "copies", "version": 10, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59506, "j": 1, "kind": "copies", "version": 11, "missing": {"Double Elaboration": 4, "Reference Resolution": 2}, "retained": 6, "total": 12}
+{"seed": 59506, "j": 1, "kind": "copies", "version": 12, "missing": {"Reference Resolution": 1}, "retained": 1, "total": 2}
+{"seed": 59506, "j": 1, "kind": "copies", "version": 13, "missing": {"Double Elaboration": 5}, "retained": 20, "total": 25}
+{"seed": 59506, "j": 1, "kind": "copies", "version": 14, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59506, "j": 1, "kind": "copies", "version": 15, "missing": {"Double Elaboration": 4, "Reference Resolution": 1}, "retained": 8, "total": 13}
+{"seed": 59506, "j": 1, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 726, "total": 912}
+{"seed": 59506, "j": 1, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 612, "total": 795}
+{"seed": 59506, "j": 1, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 84}, "retained": 582, "total": 762}
+{"seed": 59506, "j": 1, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 85}, "retained": 722, "total": 903}
+{"seed": 59506, "j": 1, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 84}, "retained": 722, "total": 902}
+{"seed": 59506, "j": 1, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 730, "total": 913}
+{"seed": 59506, "j": 1, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 714, "total": 897}
+{"seed": 59506, "j": 1, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 722, "total": 908}
+{"seed": 59506, "j": 1, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 736, "total": 922}
+{"seed": 59506, "j": 1, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 734, "total": 920}
+{"seed": 59506, "j": 1, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 84}, "retained": 710, "total": 890}
+{"seed": 59506, "j": 1, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 84}, "retained": 720, "total": 900}
+{"seed": 59506, "j": 1, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 84}, "retained": 706, "total": 886}
+{"seed": 59506, "j": 1, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 728, "total": 911}
+{"seed": 59506, "j": 1, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 720, "total": 903}
+{"seed": 59506, "j": 1, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 736, "total": 922}
+{"seed": 59507, "j": 0, "kind": "copies", "version": 0, "missing": {"Double Elaboration": 18, "Reference Resolution": 6}, "retained": 24, "total": 48}
+{"seed": 59507, "j": 0, "kind": "copies", "version": 1, "missing": {}, "retained": 34, "total": 34}
+{"seed": 59507, "j": 0, "kind": "copies", "version": 2, "missing": {"Double Elaboration": 1}, "retained": 1, "total": 2}
+{"seed": 59507, "j": 0, "kind": "copies", "version": 3, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59507, "j": 0, "kind": "copies", "version": 4, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59507, "j": 0, "kind": "copies", "version": 5, "missing": {}, "retained": 10, "total": 10}
+{"seed": 59507, "j": 0, "kind": "copies", "version": 6, "missing": {"Reference Resolution": 2, "Double Elaboration": 1}, "retained": 4, "total": 7}
+{"seed": 59507, "j": 0, "kind": "copies", "version": 7, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59507, "j": 0, "kind": "copies", "version": 8, "missing": {}, "retained": 3, "total": 3}
+{"seed": 59507, "j": 0, "kind": "copies", "version": 9, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59507, "j": 0, "kind": "copies", "version": 10, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59507, "j": 0, "kind": "copies", "version": 11, "missing": {}, "retained": 1, "total": 1}
+{"seed": 59507, "j": 0, "kind": "copies", "version": 12, "missing": {"Reference Resolution": 2, "Double Elaboration": 5}, "retained": 11, "total": 18}
+{"seed": 59507, "j": 0, "kind": "copies", "version": 13, "missing": {"Double Elaboration": 6, "Reference Resolution": 2}, "retained": 38, "total": 46}
+{"seed": 59507, "j": 0, "kind": "copies", "version": 14, "missing": {"Reference Resolution": 1, "Double Elaboration": 3}, "retained": 4, "total": 8}
+{"seed": 59507, "j": 0, "kind": "copies", "version": 15, "missing": {"Double Elaboration": 40, "Reference Resolution": 3}, "retained": 37, "total": 80}
+{"seed": 59507, "j": 0, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 752, "total": 941}
+{"seed": 59507, "j": 0, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59507, "j": 0, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 762, "total": 951}
+{"seed": 59507, "j": 0, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 752, "total": 941}
+{"seed": 59507, "j": 0, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 742, "total": 928}
+{"seed": 59507, "j": 0, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 742, "total": 928}
+{"seed": 59507, "j": 0, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 742, "total": 928}
+{"seed": 59507, "j": 0, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 740, "total": 929}
+{"seed": 59507, "j": 0, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 728, "total": 917}
+{"seed": 59507, "j": 0, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 93, "Reference Resolution": 90}, "retained": 712, "total": 895}
+{"seed": 59507, "j": 0, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 93, "Reference Resolution": 90}, "retained": 720, "total": 903}
+{"seed": 59507, "j": 0, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 93, "Reference Resolution": 90}, "retained": 728, "total": 911}
+{"seed": 59507, "j": 0, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 93, "Reference Resolution": 90}, "retained": 732, "total": 915}
+{"seed": 59507, "j": 0, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 93, "Reference Resolution": 90}, "retained": 720, "total": 903}
+{"seed": 59507, "j": 0, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 93, "Reference Resolution": 90}, "retained": 728, "total": 911}
+{"seed": 59507, "j": 0, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 93, "Reference Resolution": 93}, "retained": 738, "total": 924}
+{"seed": 59507, "j": 1, "kind": "copies", "version": 0, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59507, "j": 1, "kind": "copies", "version": 1, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59507, "j": 1, "kind": "copies", "version": 2, "missing": {}, "retained": 8, "total": 8}
+{"seed": 59507, "j": 1, "kind": "copies", "version": 3, "missing": {"Double Elaboration": 38, "Reference Resolution": 5}, "retained": 38, "total": 81}
+{"seed": 59507, "j": 1, "kind": "copies", "version": 4, "missing": {}, "retained": 26, "total": 26}
+{"seed": 59507, "j": 1, "kind": "copies", "version": 5, "missing": {}, "retained": 1, "total": 1}
+{"seed": 59507, "j": 1, "kind": "copies", "version": 6, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59507, "j": 1, "kind": "copies", "version": 7, "missing": {"Reference Resolution": 5, "Double Elaboration": 1}, "retained": 5, "total": 11}
+{"seed": 59507, "j": 1, "kind": "copies", "version": 8, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59507, "j": 1, "kind": "copies", "version": 9, "missing": {"Reference Resolution": 1}, "retained": 1, "total": 2}
+{"seed": 59507, "j": 1, "kind": "copies", "version": 10, "missing": {"Reference Resolution": 1}, "retained": 1, "total": 2}
+{"seed": 59507, "j": 1, "kind": "copies", "version": 11, "missing": {"Double Elaboration": 21, "Reference Resolution": 10}, "retained": 51, "total": 82}
+{"seed": 59507, "j": 1, "kind": "copies", "version": 12, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59507, "j": 1, "kind": "copies", "version": 13, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59507, "j": 1, "kind": "copies", "version": 14, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59507, "j": 1, "kind": "copies", "version": 15, "missing": {"Double Elaboration": 13, "Reference Resolution": 7}, "retained": 26, "total": 46}
+{"seed": 59507, "j": 1, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 752, "total": 941}
+{"seed": 59507, "j": 1, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 94}, "retained": 756, "total": 946}
+{"seed": 59507, "j": 1, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 748, "total": 937}
+{"seed": 59507, "j": 1, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 34}, "retained": 518, "total": 648}
+{"seed": 59507, "j": 1, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59507, "j": 1, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59507, "j": 1, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59507, "j": 1, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59507, "j": 1, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 634, "total": 826}
+{"seed": 59507, "j": 1, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 752, "total": 941}
+{"seed": 59507, "j": 1, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 750, "total": 939}
+{"seed": 59507, "j": 1, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 32, "Reference Resolution": 32}, "retained": 380, "total": 444}
+{"seed": 59507, "j": 1, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59507, "j": 1, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59507, "j": 1, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59507, "j": 1, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59508, "j": 0, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 730, "total": 916}
+{"seed": 59508, "j": 0, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 734, "total": 920}
+{"seed": 59508, "j": 0, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 758, "total": 947}
+{"seed": 59508, "j": 0, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 84}, "retained": 724, "total": 904}
+{"seed": 59508, "j": 0, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 82}, "retained": 726, "total": 904}
+{"seed": 59508, "j": 0, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 81}, "retained": 714, "total": 891}
+{"seed": 59508, "j": 0, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 81}, "retained": 732, "total": 909}
+{"seed": 59508, "j": 0, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 84}, "retained": 726, "total": 906}
+{"seed": 59508, "j": 0, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 736, "total": 919}
+{"seed": 59508, "j": 0, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 758, "total": 947}
+{"seed": 59508, "j": 0, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 752, "total": 941}
+{"seed": 59508, "j": 0, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 744, "total": 930}
+{"seed": 59508, "j": 0, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 756, "total": 945}
+{"seed": 59508, "j": 0, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 756, "total": 945}
+{"seed": 59508, "j": 0, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 746, "total": 935}
+{"seed": 59508, "j": 0, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 752, "total": 941}
+{"seed": 59508, "j": 0, "kind": "copies", "version": 0, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59508, "j": 0, "kind": "copies", "version": 1, "missing": {"Reference Resolution": 2}, "retained": 8, "total": 10}
+{"seed": 59508, "j": 0, "kind": "copies", "version": 2, "missing": {"Double Elaboration": 8, "Reference Resolution": 1}, "retained": 5, "total": 14}
+{"seed": 59508, "j": 0, "kind": "copies", "version": 3, "missing": {"Reference Resolution": 2, "Double Elaboration": 5}, "retained": 7, "total": 14}
+{"seed": 59508, "j": 0, "kind": "copies", "version": 4, "missing": {"Reference Resolution": 1, "Double Elaboration": 2}, "retained": 9, "total": 12}
+{"seed": 59508, "j": 0, "kind": "copies", "version": 5, "missing": {"Double Elaboration": 11, "Reference Resolution": 2}, "retained": 15, "total": 28}
+{"seed": 59508, "j": 0, "kind": "copies", "version": 6, "missing": {"Double Elaboration": 10}, "retained": 12, "total": 22}
+{"seed": 59508, "j": 0, "kind": "copies", "version": 7, "missing": {}, "retained": 12, "total": 12}
+{"seed": 59508, "j": 0, "kind": "copies", "version": 8, "missing": {"Double Elaboration": 4}, "retained": 6, "total": 10}
+{"seed": 59508, "j": 0, "kind": "copies", "version": 9, "missing": {"Double Elaboration": 16}, "retained": 21, "total": 37}
+{"seed": 59508, "j": 0, "kind": "copies", "version": 10, "missing": {"Double Elaboration": 10, "Reference Resolution": 1}, "retained": 20, "total": 31}
+{"seed": 59508, "j": 0, "kind": "copies", "version": 11, "missing": {"Reference Resolution": 1, "Double Elaboration": 4}, "retained": 27, "total": 32}
+{"seed": 59508, "j": 0, "kind": "copies", "version": 12, "missing": {"Double Elaboration": 2}, "retained": 2, "total": 4}
+{"seed": 59508, "j": 0, "kind": "copies", "version": 13, "missing": {"Double Elaboration": 1}, "retained": 5, "total": 6}
+{"seed": 59508, "j": 0, "kind": "copies", "version": 14, "missing": {"Double Elaboration": 21, "Reference Resolution": 2}, "retained": 22, "total": 45}
+{"seed": 59508, "j": 0, "kind": "copies", "version": 15, "missing": {"Reference Resolution": 8, "Double Elaboration": 9}, "retained": 8, "total": 25}
+{"seed": 59508, "j": 1, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59508, "j": 1, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 32, "Reference Resolution": 32}, "retained": 382, "total": 446}
+{"seed": 59508, "j": 1, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59508, "j": 1, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 32, "Reference Resolution": 32}, "retained": 380, "total": 444}
+{"seed": 59508, "j": 1, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 32, "Reference Resolution": 32}, "retained": 380, "total": 444}
+{"seed": 59508, "j": 1, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 88}, "retained": 712, "total": 896}
+{"seed": 59508, "j": 1, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 730, "total": 916}
+{"seed": 59508, "j": 1, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59508, "j": 1, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59508, "j": 1, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 744, "total": 933}
+{"seed": 59508, "j": 1, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59508, "j": 1, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59508, "j": 1, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 768, "total": 960}
+{"seed": 59508, "j": 1, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 750, "total": 936}
+{"seed": 59508, "j": 1, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 744, "total": 927}
+{"seed": 59508, "j": 1, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 82}, "retained": 722, "total": 900}
+{"seed": 59508, "j": 1, "kind": "copies", "version": 0, "missing": {"Reference Resolution": 13, "Double Elaboration": 10}, "retained": 19, "total": 42}
+{"seed": 59508, "j": 1, "kind": "copies", "version": 1, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59508, "j": 1, "kind": "copies", "version": 2, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59508, "j": 1, "kind": "copies", "version": 3, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59508, "j": 1, "kind": "copies", "version": 4, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59508, "j": 1, "kind": "copies", "version": 5, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59508, "j": 1, "kind": "copies", "version": 6, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59508, "j": 1, "kind": "copies", "version": 7, "missing": {"Double Elaboration": 4}, "retained": 4, "total": 8}
+{"seed": 59508, "j": 1, "kind": "copies", "version": 8, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59508, "j": 1, "kind": "copies", "version": 9, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59508, "j": 1, "kind": "copies", "version": 10, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59508, "j": 1, "kind": "copies", "version": 11, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59508, "j": 1, "kind": "copies", "version": 12, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59508, "j": 1, "kind": "copies", "version": 13, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59508, "j": 1, "kind": "copies", "version": 14, "missing": {"Reference Resolution": 2, "Double Elaboration": 6}, "retained": 8, "total": 16}
+{"seed": 59508, "j": 1, "kind": "copies", "version": 15, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59509, "j": 0, "kind": "copies", "version": 0, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59509, "j": 0, "kind": "copies", "version": 1, "missing": {"Reference Resolution": 2}, "retained": 6, "total": 8}
+{"seed": 59509, "j": 0, "kind": "copies", "version": 2, "missing": {}, "retained": 34, "total": 34}
+{"seed": 59509, "j": 0, "kind": "copies", "version": 3, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59509, "j": 0, "kind": "copies", "version": 4, "missing": {"Double Elaboration": 40, "Reference Resolution": 12}, "retained": 81, "total": 133}
+{"seed": 59509, "j": 0, "kind": "copies", "version": 5, "missing": {}, "retained": 24, "total": 24}
+{"seed": 59509, "j": 0, "kind": "copies", "version": 6, "missing": {"Double Elaboration": 11, "Reference Resolution": 2}, "retained": 32, "total": 45}
+{"seed": 59509, "j": 0, "kind": "copies", "version": 7, "missing": {"Reference Resolution": 3, "Double Elaboration": 14}, "retained": 10, "total": 27}
+{"seed": 59509, "j": 0, "kind": "copies", "version": 8, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59509, "j": 0, "kind": "copies", "version": 9, "missing": {"Reference Resolution": 2, "Double Elaboration": 4}, "retained": 18, "total": 24}
+{"seed": 59509, "j": 0, "kind": "copies", "version": 10, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59509, "j": 0, "kind": "copies", "version": 11, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59509, "j": 0, "kind": "copies", "version": 12, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59509, "j": 0, "kind": "copies", "version": 13, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59509, "j": 0, "kind": "copies", "version": 14, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59509, "j": 0, "kind": "copies", "version": 15, "missing": {"Double Elaboration": 1}, "retained": 37, "total": 38}
+{"seed": 59509, "j": 0, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 84}, "retained": 582, "total": 762}
+{"seed": 59509, "j": 0, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 84}, "retained": 722, "total": 902}
+{"seed": 59509, "j": 0, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 32, "Reference Resolution": 28}, "retained": 364, "total": 424}
+{"seed": 59509, "j": 0, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 750, "total": 939}
+{"seed": 59509, "j": 0, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 728, "total": 911}
+{"seed": 59509, "j": 0, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 730, "total": 913}
+{"seed": 59509, "j": 0, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 738, "total": 921}
+{"seed": 59509, "j": 0, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 740, "total": 923}
+{"seed": 59509, "j": 0, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 746, "total": 935}
+{"seed": 59509, "j": 0, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 730, "total": 916}
+{"seed": 59509, "j": 0, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 732, "total": 918}
+{"seed": 59509, "j": 0, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 746, "total": 935}
+{"seed": 59509, "j": 0, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 748, "total": 937}
+{"seed": 59509, "j": 0, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 758, "total": 947}
+{"seed": 59509, "j": 0, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 32, "Reference Resolution": 32}, "retained": 382, "total": 446}
+{"seed": 59509, "j": 0, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 768, "total": 960}
+{"seed": 59509, "j": 1, "kind": "copies", "version": 0, "missing": {"Reference Resolution": 4, "Double Elaboration": 30}, "retained": 23, "total": 57}
+{"seed": 59509, "j": 1, "kind": "copies", "version": 1, "missing": {"Reference Resolution": 26, "Double Elaboration": 27}, "retained": 123, "total": 176}
+{"seed": 59509, "j": 1, "kind": "copies", "version": 2, "missing": {}, "retained": 5, "total": 5}
+{"seed": 59509, "j": 1, "kind": "copies", "version": 3, "missing": {"Reference Resolution": 10, "Double Elaboration": 22}, "retained": 76, "total": 108}
+{"seed": 59509, "j": 1, "kind": "copies", "version": 4, "missing": {"Reference Resolution": 1}, "retained": 10, "total": 11}
+{"seed": 59509, "j": 1, "kind": "copies", "version": 5, "missing": {"Double Elaboration": 14, "Reference Resolution": 14}, "retained": 66, "total": 94}
+{"seed": 59509, "j": 1, "kind": "copies", "version": 6, "missing": {"Reference Resolution": 47, "Double Elaboration": 42}, "retained": 190, "total": 279}
+{"seed": 59509, "j": 1, "kind": "copies", "version": 7, "missing": {"Double Elaboration": 61, "Reference Resolution": 44}, "retained": 192, "total": 297}
+{"seed": 59509, "j": 1, "kind": "copies", "version": 8, "missing": {"Double Elaboration": 18, "Reference Resolution": 15}, "retained": 68, "total": 101}
+{"seed": 59509, "j": 1, "kind": "copies", "version": 9, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59509, "j": 1, "kind": "copies", "version": 10, "missing": {"Reference Resolution": 1}, "retained": 0, "total": 1}
+{"seed": 59509, "j": 1, "kind": "copies", "version": 11, "missing": {"Reference Resolution": 1}, "retained": 3, "total": 4}
+{"seed": 59509, "j": 1, "kind": "copies", "version": 12, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59509, "j": 1, "kind": "copies", "version": 13, "missing": {"Double Elaboration": 48, "Reference Resolution": 37}, "retained": 106, "total": 191}
+{"seed": 59509, "j": 1, "kind": "copies", "version": 14, "missing": {"Reference Resolution": 4}, "retained": 44, "total": 48}
+{"seed": 59509, "j": 1, "kind": "copies", "version": 15, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59509, "j": 1, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59509, "j": 1, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59509, "j": 1, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 762, "total": 951}
+{"seed": 59509, "j": 1, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 758, "total": 947}
+{"seed": 59509, "j": 1, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 768, "total": 960}
+{"seed": 59509, "j": 1, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 768, "total": 960}
+{"seed": 59509, "j": 1, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 762, "total": 951}
+{"seed": 59509, "j": 1, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59509, "j": 1, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 752, "total": 941}
+{"seed": 59509, "j": 1, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 756, "total": 945}
+{"seed": 59509, "j": 1, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 746, "total": 932}
+{"seed": 59509, "j": 1, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 744, "total": 930}
+{"seed": 59509, "j": 1, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 762, "total": 951}
+{"seed": 59509, "j": 1, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 752, "total": 941}
+{"seed": 59509, "j": 1, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59509, "j": 1, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59510, "j": 0, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 748, "total": 937}
+{"seed": 59510, "j": 0, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 750, "total": 936}
+{"seed": 59510, "j": 0, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 748, "total": 934}
+{"seed": 59510, "j": 0, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 756, "total": 945}
+{"seed": 59510, "j": 0, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 750, "total": 939}
+{"seed": 59510, "j": 0, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 750, "total": 939}
+{"seed": 59510, "j": 0, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 742, "total": 931}
+{"seed": 59510, "j": 0, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 744, "total": 933}
+{"seed": 59510, "j": 0, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 738, "total": 927}
+{"seed": 59510, "j": 0, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 722, "total": 908}
+{"seed": 59510, "j": 0, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 91}, "retained": 726, "total": 913}
+{"seed": 59510, "j": 0, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 718, "total": 904}
+{"seed": 59510, "j": 0, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 728, "total": 914}
+{"seed": 59510, "j": 0, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 738, "total": 924}
+{"seed": 59510, "j": 0, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 742, "total": 928}
+{"seed": 59510, "j": 0, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 738, "total": 927}
+{"seed": 59510, "j": 0, "kind": "copies", "version": 0, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59510, "j": 0, "kind": "copies", "version": 1, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59510, "j": 0, "kind": "copies", "version": 2, "missing": {"Double Elaboration": 4, "Reference Resolution": 4}, "retained": 13, "total": 21}
+{"seed": 59510, "j": 0, "kind": "copies", "version": 3, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59510, "j": 0, "kind": "copies", "version": 4, "missing": {"Reference Resolution": 1, "Double Elaboration": 2}, "retained": 4, "total": 7}
+{"seed": 59510, "j": 0, "kind": "copies", "version": 5, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59510, "j": 0, "kind": "copies", "version": 6, "missing": {"Double Elaboration": 4}, "retained": 18, "total": 22}
+{"seed": 59510, "j": 0, "kind": "copies", "version": 7, "missing": {"Double Elaboration": 1}, "retained": 8, "total": 9}
+{"seed": 59510, "j": 0, "kind": "copies", "version": 8, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59510, "j": 0, "kind": "copies", "version": 9, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59510, "j": 0, "kind": "copies", "version": 10, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59510, "j": 0, "kind": "copies", "version": 11, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59510, "j": 0, "kind": "copies", "version": 12, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59510, "j": 0, "kind": "copies", "version": 13, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59510, "j": 0, "kind": "copies", "version": 14, "missing": {"Double Elaboration": 2}, "retained": 4, "total": 6}
+{"seed": 59510, "j": 0, "kind": "copies", "version": 15, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59510, "j": 1, "kind": "copies", "version": 0, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59510, "j": 1, "kind": "copies", "version": 1, "missing": {}, "retained": 4, "total": 4}
+{"seed": 59510, "j": 1, "kind": "copies", "version": 2, "missing": {"Reference Resolution": 4, "Double Elaboration": 3}, "retained": 11, "total": 18}
+{"seed": 59510, "j": 1, "kind": "copies", "version": 3, "missing": {"Double Elaboration": 4}, "retained": 7, "total": 11}
+{"seed": 59510, "j": 1, "kind": "copies", "version": 4, "missing": {"Double Elaboration": 1}, "retained": 20, "total": 21}
+{"seed": 59510, "j": 1, "kind": "copies", "version": 5, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59510, "j": 1, "kind": "copies", "version": 6, "missing": {}, "retained": 3, "total": 3}
+{"seed": 59510, "j": 1, "kind": "copies", "version": 7, "missing": {}, "retained": 20, "total": 20}
+{"seed": 59510, "j": 1, "kind": "copies", "version": 8, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59510, "j": 1, "kind": "copies", "version": 9, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59510, "j": 1, "kind": "copies", "version": 10, "missing": {"Reference Resolution": 1}, "retained": 6, "total": 7}
+{"seed": 59510, "j": 1, "kind": "copies", "version": 11, "missing": {"Reference Resolution": 4, "Double Elaboration": 1}, "retained": 10, "total": 15}
+{"seed": 59510, "j": 1, "kind": "copies", "version": 12, "missing": {}, "retained": 1, "total": 1}
+{"seed": 59510, "j": 1, "kind": "copies", "version": 13, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59510, "j": 1, "kind": "copies", "version": 14, "missing": {"Double Elaboration": 12, "Reference Resolution": 1}, "retained": 43, "total": 56}
+{"seed": 59510, "j": 1, "kind": "copies", "version": 15, "missing": {}, "retained": 3, "total": 3}
+{"seed": 59510, "j": 1, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 640, "total": 832}
+{"seed": 59510, "j": 1, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59510, "j": 1, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59510, "j": 1, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 32, "Reference Resolution": 31}, "retained": 308, "total": 371}
+{"seed": 59510, "j": 1, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59510, "j": 1, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59510, "j": 1, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 752, "total": 941}
+{"seed": 59510, "j": 1, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 738, "total": 927}
+{"seed": 59510, "j": 1, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 604, "total": 793}
+{"seed": 59510, "j": 1, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 728, "total": 917}
+{"seed": 59510, "j": 1, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 728, "total": 917}
+{"seed": 59510, "j": 1, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 94, "Reference Resolution": 32}, "retained": 616, "total": 742}
+{"seed": 59510, "j": 1, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 606, "total": 795}
+{"seed": 59510, "j": 1, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 732, "total": 921}
+{"seed": 59510, "j": 1, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 608, "total": 797}
+{"seed": 59510, "j": 1, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 732, "total": 921}
+{"seed": 59511, "j": 0, "kind": "copies", "version": 0, "missing": {"Reference Resolution": 1, "Double Elaboration": 1}, "retained": 2, "total": 4}
+{"seed": 59511, "j": 0, "kind": "copies", "version": 1, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59511, "j": 0, "kind": "copies", "version": 2, "missing": {"Double Elaboration": 1}, "retained": 4, "total": 5}
+{"seed": 59511, "j": 0, "kind": "copies", "version": 3, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59511, "j": 0, "kind": "copies", "version": 4, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59511, "j": 0, "kind": "copies", "version": 5, "missing": {}, "retained": 10, "total": 10}
+{"seed": 59511, "j": 0, "kind": "copies", "version": 6, "missing": {}, "retained": 7, "total": 7}
+{"seed": 59511, "j": 0, "kind": "copies", "version": 7, "missing": {}, "retained": 14, "total": 14}
+{"seed": 59511, "j": 0, "kind": "copies", "version": 8, "missing": {"Reference Resolution": 10, "Double Elaboration": 21}, "retained": 28, "total": 59}
+{"seed": 59511, "j": 0, "kind": "copies", "version": 9, "missing": {}, "retained": 14, "total": 14}
+{"seed": 59511, "j": 0, "kind": "copies", "version": 10, "missing": {"Double Elaboration": 8, "Reference Resolution": 6}, "retained": 75, "total": 89}
+{"seed": 59511, "j": 0, "kind": "copies", "version": 11, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59511, "j": 0, "kind": "copies", "version": 12, "missing": {}, "retained": 24, "total": 24}
+{"seed": 59511, "j": 0, "kind": "copies", "version": 13, "missing": {}, "retained": 14, "total": 14}
+{"seed": 59511, "j": 0, "kind": "copies", "version": 14, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59511, "j": 0, "kind": "copies", "version": 15, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59511, "j": 0, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 634, "total": 826}
+{"seed": 59511, "j": 0, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59511, "j": 0, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59511, "j": 0, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59511, "j": 0, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59511, "j": 0, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59511, "j": 0, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59511, "j": 0, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 32, "Reference Resolution": 32}, "retained": 252, "total": 316}
+{"seed": 59511, "j": 0, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59511, "j": 0, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59511, "j": 0, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59511, "j": 0, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 32, "Reference Resolution": 32}, "retained": 380, "total": 444}
+{"seed": 59511, "j": 0, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59511, "j": 0, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59511, "j": 0, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59511, "j": 0, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 32, "Reference Resolution": 32}, "retained": 382, "total": 446}
+{"seed": 59511, "j": 1, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 634, "total": 826}
+{"seed": 59511, "j": 1, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59511, "j": 1, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 34}, "retained": 516, "total": 646}
+{"seed": 59511, "j": 1, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 32, "Reference Resolution": 31}, "retained": 377, "total": 440}
+{"seed": 59511, "j": 1, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 728, "total": 914}
+{"seed": 59511, "j": 1, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 91}, "retained": 742, "total": 929}
+{"seed": 59511, "j": 1, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 740, "total": 929}
+{"seed": 59511, "j": 1, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 738, "total": 927}
+{"seed": 59511, "j": 1, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 32, "Reference Resolution": 31}, "retained": 372, "total": 435}
+{"seed": 59511, "j": 1, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 88, "Reference Resolution": 30}, "retained": 598, "total": 716}
+{"seed": 59511, "j": 1, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 84}, "retained": 738, "total": 918}
+{"seed": 59511, "j": 1, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 86}, "retained": 726, "total": 908}
+{"seed": 59511, "j": 1, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 746, "total": 932}
+{"seed": 59511, "j": 1, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 84}, "retained": 722, "total": 902}
+{"seed": 59511, "j": 1, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 84}, "retained": 714, "total": 894}
+{"seed": 59511, "j": 1, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 84}, "retained": 728, "total": 908}
+{"seed": 59511, "j": 1, "kind": "copies", "version": 0, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59511, "j": 1, "kind": "copies", "version": 1, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59511, "j": 1, "kind": "copies", "version": 2, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59511, "j": 1, "kind": "copies", "version": 3, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59511, "j": 1, "kind": "copies", "version": 4, "missing": {"Reference Resolution": 1}, "retained": 1, "total": 2}
+{"seed": 59511, "j": 1, "kind": "copies", "version": 5, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59511, "j": 1, "kind": "copies", "version": 6, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59511, "j": 1, "kind": "copies", "version": 7, "missing": {}, "retained": 4, "total": 4}
+{"seed": 59511, "j": 1, "kind": "copies", "version": 8, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59511, "j": 1, "kind": "copies", "version": 9, "missing": {}, "retained": 28, "total": 28}
+{"seed": 59511, "j": 1, "kind": "copies", "version": 10, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59511, "j": 1, "kind": "copies", "version": 11, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59511, "j": 1, "kind": "copies", "version": 12, "missing": {"Double Elaboration": 20, "Reference Resolution": 14}, "retained": 46, "total": 80}
+{"seed": 59511, "j": 1, "kind": "copies", "version": 13, "missing": {"Double Elaboration": 1}, "retained": 3, "total": 4}
+{"seed": 59511, "j": 1, "kind": "copies", "version": 14, "missing": {"Double Elaboration": 10, "Reference Resolution": 1}, "retained": 49, "total": 60}
+{"seed": 59511, "j": 1, "kind": "copies", "version": 15, "missing": {"Reference Resolution": 2, "Double Elaboration": 5}, "retained": 14, "total": 21}
+{"seed": 59512, "j": 0, "kind": "copies", "version": 0, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59512, "j": 0, "kind": "copies", "version": 1, "missing": {"Double Elaboration": 6}, "retained": 60, "total": 66}
+{"seed": 59512, "j": 0, "kind": "copies", "version": 2, "missing": {"Double Elaboration": 1}, "retained": 3, "total": 4}
+{"seed": 59512, "j": 0, "kind": "copies", "version": 3, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59512, "j": 0, "kind": "copies", "version": 4, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59512, "j": 0, "kind": "copies", "version": 5, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59512, "j": 0, "kind": "copies", "version": 6, "missing": {"Double Elaboration": 27, "Reference Resolution": 1}, "retained": 25, "total": 53}
+{"seed": 59512, "j": 0, "kind": "copies", "version": 7, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59512, "j": 0, "kind": "copies", "version": 8, "missing": {}, "retained": 4, "total": 4}
+{"seed": 59512, "j": 0, "kind": "copies", "version": 9, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59512, "j": 0, "kind": "copies", "version": 10, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59512, "j": 0, "kind": "copies", "version": 11, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59512, "j": 0, "kind": "copies", "version": 12, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59512, "j": 0, "kind": "copies", "version": 13, "missing": {"Double Elaboration": 24, "Reference Resolution": 10}, "retained": 23, "total": 57}
+{"seed": 59512, "j": 0, "kind": "copies", "version": 14, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59512, "j": 0, "kind": "copies", "version": 15, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59512, "j": 0, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59512, "j": 0, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 32, "Reference Resolution": 32}, "retained": 382, "total": 446}
+{"seed": 59512, "j": 0, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59512, "j": 0, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59512, "j": 0, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 748, "total": 937}
+{"seed": 59512, "j": 0, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59512, "j": 0, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59512, "j": 0, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 32, "Reference Resolution": 32}, "retained": 380, "total": 444}
+{"seed": 59512, "j": 0, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 754, "total": 943}
+{"seed": 59512, "j": 0, "kind": "dense", "version": 9, "missing": {}, "retained": 128, "total": 128}
+{"seed": 59512, "j": 0, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59512, "j": 0, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59512, "j": 0, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 34}, "retained": 642, "total": 772}
+{"seed": 59512, "j": 0, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 754, "total": 940}
+{"seed": 59512, "j": 0, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 628, "total": 814}
+{"seed": 59512, "j": 0, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 768, "total": 960}
+{"seed": 59512, "j": 1, "kind": "copies", "version": 0, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59512, "j": 1, "kind": "copies", "version": 1, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59512, "j": 1, "kind": "copies", "version": 2, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59512, "j": 1, "kind": "copies", "version": 3, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59512, "j": 1, "kind": "copies", "version": 4, "missing": {}, "retained": 4, "total": 4}
+{"seed": 59512, "j": 1, "kind": "copies", "version": 5, "missing": {"Double Elaboration": 33, "Reference Resolution": 5}, "retained": 30, "total": 68}
+{"seed": 59512, "j": 1, "kind": "copies", "version": 6, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59512, "j": 1, "kind": "copies", "version": 7, "missing": {}, "retained": 26, "total": 26}
+{"seed": 59512, "j": 1, "kind": "copies", "version": 8, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59512, "j": 1, "kind": "copies", "version": 9, "missing": {"Double Elaboration": 16, "Reference Resolution": 8}, "retained": 16, "total": 40}
+{"seed": 59512, "j": 1, "kind": "copies", "version": 10, "missing": {"Reference Resolution": 3, "Double Elaboration": 11}, "retained": 9, "total": 23}
+{"seed": 59512, "j": 1, "kind": "copies", "version": 11, "missing": {"Reference Resolution": 9, "Double Elaboration": 16}, "retained": 23, "total": 48}
+{"seed": 59512, "j": 1, "kind": "copies", "version": 12, "missing": {"Double Elaboration": 11, "Reference Resolution": 1}, "retained": 73, "total": 85}
+{"seed": 59512, "j": 1, "kind": "copies", "version": 13, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59512, "j": 1, "kind": "copies", "version": 14, "missing": {"Double Elaboration": 1}, "retained": 23, "total": 24}
+{"seed": 59512, "j": 1, "kind": "copies", "version": 15, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59512, "j": 1, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 752, "total": 941}
+{"seed": 59512, "j": 1, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 746, "total": 935}
+{"seed": 59512, "j": 1, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 758, "total": 947}
+{"seed": 59512, "j": 1, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 94}, "retained": 756, "total": 946}
+{"seed": 59512, "j": 1, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 752, "total": 941}
+{"seed": 59512, "j": 1, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 756, "total": 945}
+{"seed": 59512, "j": 1, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59512, "j": 1, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59512, "j": 1, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 616, "total": 802}
+{"seed": 59512, "j": 1, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 732, "total": 918}
+{"seed": 59512, "j": 1, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 91}, "retained": 740, "total": 927}
+{"seed": 59512, "j": 1, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 94}, "retained": 754, "total": 944}
+{"seed": 59512, "j": 1, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59512, "j": 1, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 628, "total": 820}
+{"seed": 59512, "j": 1, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 744, "total": 936}
+{"seed": 59512, "j": 1, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59513, "j": 0, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 734, "total": 920}
+{"seed": 59513, "j": 0, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 704, "total": 887}
+{"seed": 59513, "j": 0, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 592, "total": 775}
+{"seed": 59513, "j": 0, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 702, "total": 885}
+{"seed": 59513, "j": 0, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 702, "total": 885}
+{"seed": 59513, "j": 0, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 702, "total": 885}
+{"seed": 59513, "j": 0, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 696, "total": 879}
+{"seed": 59513, "j": 0, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 32, "Reference Resolution": 30}, "retained": 358, "total": 420}
+{"seed": 59513, "j": 0, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 740, "total": 929}
+{"seed": 59513, "j": 0, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 748, "total": 937}
+{"seed": 59513, "j": 0, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 746, "total": 935}
+{"seed": 59513, "j": 0, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 740, "total": 929}
+{"seed": 59513, "j": 0, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 94}, "retained": 614, "total": 804}
+{"seed": 59513, "j": 0, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 738, "total": 927}
+{"seed": 59513, "j": 0, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 610, "total": 799}
+{"seed": 59513, "j": 0, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 600, "total": 786}
+{"seed": 59513, "j": 0, "kind": "copies", "version": 0, "missing": {"Double Elaboration": 8, "Reference Resolution": 3}, "retained": 9, "total": 20}
+{"seed": 59513, "j": 0, "kind": "copies", "version": 1, "missing": {"Double Elaboration": 7, "Reference Resolution": 3}, "retained": 10, "total": 20}
+{"seed": 59513, "j": 0, "kind": "copies", "version": 2, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59513, "j": 0, "kind": "copies", "version": 3, "missing": {"Reference Resolution": 1, "Double Elaboration": 10}, "retained": 0, "total": 11}
+{"seed": 59513, "j": 0, "kind": "copies", "version": 4, "missing": {}, "retained": 5, "total": 5}
+{"seed": 59513, "j": 0, "kind": "copies", "version": 5, "missing": {"Double Elaboration": 17, "Reference Resolution": 1}, "retained": 2, "total": 20}
+{"seed": 59513, "j": 0, "kind": "copies", "version": 6, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59513, "j": 0, "kind": "copies", "version": 7, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59513, "j": 0, "kind": "copies", "version": 8, "missing": {}, "retained": 1, "total": 1}
+{"seed": 59513, "j": 0, "kind": "copies", "version": 9, "missing": {"Double Elaboration": 3, "Reference Resolution": 1}, "retained": 14, "total": 18}
+{"seed": 59513, "j": 0, "kind": "copies", "version": 10, "missing": {"Double Elaboration": 3}, "retained": 18, "total": 21}
+{"seed": 59513, "j": 0, "kind": "copies", "version": 11, "missing": {"Reference Resolution": 1, "Double Elaboration": 11}, "retained": 6, "total": 18}
+{"seed": 59513, "j": 0, "kind": "copies", "version": 12, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59513, "j": 0, "kind": "copies", "version": 13, "missing": {}, "retained": 11, "total": 11}
+{"seed": 59513, "j": 0, "kind": "copies", "version": 14, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59513, "j": 0, "kind": "copies", "version": 15, "missing": {"Double Elaboration": 4}, "retained": 18, "total": 22}
+{"seed": 59513, "j": 1, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 81}, "retained": 708, "total": 885}
+{"seed": 59513, "j": 1, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 746, "total": 932}
+{"seed": 59513, "j": 1, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 756, "total": 945}
+{"seed": 59513, "j": 1, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 750, "total": 939}
+{"seed": 59513, "j": 1, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59513, "j": 1, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59513, "j": 1, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 634, "total": 826}
+{"seed": 59513, "j": 1, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 756, "total": 945}
+{"seed": 59513, "j": 1, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 752, "total": 941}
+{"seed": 59513, "j": 1, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 734, "total": 923}
+{"seed": 59513, "j": 1, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59513, "j": 1, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59513, "j": 1, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59513, "j": 1, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 752, "total": 941}
+{"seed": 59513, "j": 1, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59513, "j": 1, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 32, "Reference Resolution": 32}, "retained": 382, "total": 446}
+{"seed": 59513, "j": 1, "kind": "copies", "version": 0, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59513, "j": 1, "kind": "copies", "version": 1, "missing": {}, "retained": 20, "total": 20}
+{"seed": 59513, "j": 1, "kind": "copies", "version": 2, "missing": {"Reference Resolution": 1}, "retained": 5, "total": 6}
+{"seed": 59513, "j": 1, "kind": "copies", "version": 3, "missing": {}, "retained": 12, "total": 12}
+{"seed": 59513, "j": 1, "kind": "copies", "version": 4, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59513, "j": 1, "kind": "copies", "version": 5, "missing": {"Reference Resolution": 1}, "retained": 0, "total": 1}
+{"seed": 59513, "j": 1, "kind": "copies", "version": 6, "missing": {"Reference Resolution": 4, "Double Elaboration": 6}, "retained": 12, "total": 22}
+{"seed": 59513, "j": 1, "kind": "copies", "version": 7, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59513, "j": 1, "kind": "copies", "version": 8, "missing": {"Reference Resolution": 2, "Double Elaboration": 3}, "retained": 0, "total": 5}
+{"seed": 59513, "j": 1, "kind": "copies", "version": 9, "missing": {"Reference Resolution": 1}, "retained": 3, "total": 4}
+{"seed": 59513, "j": 1, "kind": "copies", "version": 10, "missing": {"Reference Resolution": 4, "Double Elaboration": 1}, "retained": 2, "total": 7}
+{"seed": 59513, "j": 1, "kind": "copies", "version": 11, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59513, "j": 1, "kind": "copies", "version": 12, "missing": {"Reference Resolution": 2}, "retained": 28, "total": 30}
+{"seed": 59513, "j": 1, "kind": "copies", "version": 13, "missing": {"Reference Resolution": 1, "Double Elaboration": 1}, "retained": 7, "total": 9}
+{"seed": 59513, "j": 1, "kind": "copies", "version": 14, "missing": {"Reference Resolution": 5, "Double Elaboration": 4}, "retained": 40, "total": 49}
+{"seed": 59513, "j": 1, "kind": "copies", "version": 15, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59514, "j": 0, "kind": "copies", "version": 0, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59514, "j": 0, "kind": "copies", "version": 1, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59514, "j": 0, "kind": "copies", "version": 2, "missing": {}, "retained": 5, "total": 5}
+{"seed": 59514, "j": 0, "kind": "copies", "version": 3, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59514, "j": 0, "kind": "copies", "version": 4, "missing": {"Reference Resolution": 2}, "retained": 0, "total": 2}
+{"seed": 59514, "j": 0, "kind": "copies", "version": 5, "missing": {"Double Elaboration": 4}, "retained": 1, "total": 5}
+{"seed": 59514, "j": 0, "kind": "copies", "version": 6, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59514, "j": 0, "kind": "copies", "version": 7, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59514, "j": 0, "kind": "copies", "version": 8, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59514, "j": 0, "kind": "copies", "version": 9, "missing": {"Reference Resolution": 2, "Double Elaboration": 1}, "retained": 4, "total": 7}
+{"seed": 59514, "j": 0, "kind": "copies", "version": 10, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59514, "j": 0, "kind": "copies", "version": 11, "missing": {"Reference Resolution": 1, "Double Elaboration": 2}, "retained": 4, "total": 7}
+{"seed": 59514, "j": 0, "kind": "copies", "version": 12, "missing": {"Double Elaboration": 1}, "retained": 0, "total": 1}
+{"seed": 59514, "j": 0, "kind": "copies", "version": 13, "missing": {"Double Elaboration": 2}, "retained": 13, "total": 15}
+{"seed": 59514, "j": 0, "kind": "copies", "version": 14, "missing": {}, "retained": 6, "total": 6}
+{"seed": 59514, "j": 0, "kind": "copies", "version": 15, "missing": {"Double Elaboration": 3}, "retained": 12, "total": 15}
+{"seed": 59514, "j": 0, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59514, "j": 0, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 730, "total": 916}
+{"seed": 59514, "j": 0, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 726, "total": 912}
+{"seed": 59514, "j": 0, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 724, "total": 910}
+{"seed": 59514, "j": 0, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 722, "total": 905}
+{"seed": 59514, "j": 0, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 84}, "retained": 712, "total": 892}
+{"seed": 59514, "j": 0, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 32, "Reference Resolution": 29}, "retained": 367, "total": 428}
+{"seed": 59514, "j": 0, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 32, "Reference Resolution": 27}, "retained": 366, "total": 425}
+{"seed": 59514, "j": 0, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 81}, "retained": 728, "total": 905}
+{"seed": 59514, "j": 0, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 31, "Reference Resolution": 29}, "retained": 366, "total": 426}
+{"seed": 59514, "j": 0, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 744, "total": 933}
+{"seed": 59514, "j": 0, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 32, "Reference Resolution": 31}, "retained": 372, "total": 435}
+{"seed": 59514, "j": 0, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 744, "total": 933}
+{"seed": 59514, "j": 0, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 740, "total": 929}
+{"seed": 59514, "j": 0, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 748, "total": 937}
+{"seed": 59514, "j": 0, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59514, "j": 1, "kind": "copies", "version": 0, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59514, "j": 1, "kind": "copies", "version": 1, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59514, "j": 1, "kind": "copies", "version": 2, "missing": {"Double Elaboration": 11}, "retained": 16, "total": 27}
+{"seed": 59514, "j": 1, "kind": "copies", "version": 3, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59514, "j": 1, "kind": "copies", "version": 4, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59514, "j": 1, "kind": "copies", "version": 5, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59514, "j": 1, "kind": "copies", "version": 6, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59514, "j": 1, "kind": "copies", "version": 7, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59514, "j": 1, "kind": "copies", "version": 8, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59514, "j": 1, "kind": "copies", "version": 9, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59514, "j": 1, "kind": "copies", "version": 10, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59514, "j": 1, "kind": "copies", "version": 11, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59514, "j": 1, "kind": "copies", "version": 12, "missing": {}, "retained": 1, "total": 1}
+{"seed": 59514, "j": 1, "kind": "copies", "version": 13, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59514, "j": 1, "kind": "copies", "version": 14, "missing": {"Reference Resolution": 6, "Double Elaboration": 1}, "retained": 0, "total": 7}
+{"seed": 59514, "j": 1, "kind": "copies", "version": 15, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59514, "j": 1, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 740, "total": 929}
+{"seed": 59514, "j": 1, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 736, "total": 925}
+{"seed": 59514, "j": 1, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 720, "total": 903}
+{"seed": 59514, "j": 1, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 32, "Reference Resolution": 31}, "retained": 376, "total": 439}
+{"seed": 59514, "j": 1, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 602, "total": 791}
+{"seed": 59514, "j": 1, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 728, "total": 917}
+{"seed": 59514, "j": 1, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 734, "total": 920}
+{"seed": 59514, "j": 1, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 92, "Reference Resolution": 32}, "retained": 614, "total": 738}
+{"seed": 59514, "j": 1, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 750, "total": 936}
+{"seed": 59514, "j": 1, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 91}, "retained": 752, "total": 939}
+{"seed": 59514, "j": 1, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 84}, "retained": 730, "total": 910}
+{"seed": 59514, "j": 1, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 93, "Reference Resolution": 85}, "retained": 722, "total": 900}
+{"seed": 59514, "j": 1, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 732, "total": 915}
+{"seed": 59514, "j": 1, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 93, "Reference Resolution": 90}, "retained": 738, "total": 921}
+{"seed": 59514, "j": 1, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 90, "Reference Resolution": 87}, "retained": 708, "total": 885}
+{"seed": 59514, "j": 1, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 90, "Reference Resolution": 84}, "retained": 716, "total": 890}
+{"seed": 59515, "j": 0, "kind": "copies", "version": 0, "missing": {"Reference Resolution": 4}, "retained": 2, "total": 6}
+{"seed": 59515, "j": 0, "kind": "copies", "version": 1, "missing": {"Reference Resolution": 3}, "retained": 22, "total": 25}
+{"seed": 59515, "j": 0, "kind": "copies", "version": 2, "missing": {"Reference Resolution": 1}, "retained": 0, "total": 1}
+{"seed": 59515, "j": 0, "kind": "copies", "version": 3, "missing": {"Double Elaboration": 10}, "retained": 41, "total": 51}
+{"seed": 59515, "j": 0, "kind": "copies", "version": 4, "missing": {}, "retained": 7, "total": 7}
+{"seed": 59515, "j": 0, "kind": "copies", "version": 5, "missing": {}, "retained": 8, "total": 8}
+{"seed": 59515, "j": 0, "kind": "copies", "version": 6, "missing": {"Double Elaboration": 9, "Reference Resolution": 1}, "retained": 20, "total": 30}
+{"seed": 59515, "j": 0, "kind": "copies", "version": 7, "missing": {"Double Elaboration": 4}, "retained": 16, "total": 20}
+{"seed": 59515, "j": 0, "kind": "copies", "version": 8, "missing": {"Reference Resolution": 1}, "retained": 13, "total": 14}
+{"seed": 59515, "j": 0, "kind": "copies", "version": 9, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59515, "j": 0, "kind": "copies", "version": 10, "missing": {"Double Elaboration": 3, "Reference Resolution": 1}, "retained": 3, "total": 7}
+{"seed": 59515, "j": 0, "kind": "copies", "version": 11, "missing": {"Reference Resolution": 1}, "retained": 0, "total": 1}
+{"seed": 59515, "j": 0, "kind": "copies", "version": 12, "missing": {"Reference Resolution": 2}, "retained": 9, "total": 11}
+{"seed": 59515, "j": 0, "kind": "copies", "version": 13, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59515, "j": 0, "kind": "copies", "version": 14, "missing": {"Reference Resolution": 2, "Double Elaboration": 3}, "retained": 2, "total": 7}
+{"seed": 59515, "j": 0, "kind": "copies", "version": 15, "missing": {"Double Elaboration": 2, "Reference Resolution": 3}, "retained": 18, "total": 23}
+{"seed": 59515, "j": 0, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 750, "total": 939}
+{"seed": 59515, "j": 0, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 756, "total": 945}
+{"seed": 59515, "j": 0, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 91}, "retained": 740, "total": 927}
+{"seed": 59515, "j": 0, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 748, "total": 934}
+{"seed": 59515, "j": 0, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 614, "total": 800}
+{"seed": 59515, "j": 0, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 91}, "retained": 740, "total": 927}
+{"seed": 59515, "j": 0, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 742, "total": 928}
+{"seed": 59515, "j": 0, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 91}, "retained": 754, "total": 941}
+{"seed": 59515, "j": 0, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59515, "j": 0, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59515, "j": 0, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59515, "j": 0, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59515, "j": 0, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59515, "j": 0, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59515, "j": 0, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59515, "j": 0, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 752, "total": 941}
+{"seed": 59515, "j": 1, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 740, "total": 923}
+{"seed": 59515, "j": 1, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 726, "total": 909}
+{"seed": 59515, "j": 1, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 32, "Reference Resolution": 30}, "retained": 368, "total": 430}
+{"seed": 59515, "j": 1, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 746, "total": 932}
+{"seed": 59515, "j": 1, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 738, "total": 924}
+{"seed": 59515, "j": 1, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 744, "total": 930}
+{"seed": 59515, "j": 1, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 92, "Reference Resolution": 33}, "retained": 620, "total": 745}
+{"seed": 59515, "j": 1, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 736, "total": 922}
+{"seed": 59515, "j": 1, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 740, "total": 923}
+{"seed": 59515, "j": 1, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 84}, "retained": 716, "total": 896}
+{"seed": 59515, "j": 1, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 81}, "retained": 708, "total": 885}
+{"seed": 59515, "j": 1, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 84}, "retained": 728, "total": 908}
+{"seed": 59515, "j": 1, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 716, "total": 899}
+{"seed": 59515, "j": 1, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 736, "total": 922}
+{"seed": 59515, "j": 1, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 734, "total": 920}
+{"seed": 59515, "j": 1, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 93, "Reference Resolution": 87}, "retained": 716, "total": 896}
+{"seed": 59515, "j": 1, "kind": "copies", "version": 0, "missing": {"Double Elaboration": 4}, "retained": 1, "total": 5}
+{"seed": 59515, "j": 1, "kind": "copies", "version": 1, "missing": {"Double Elaboration": 11}, "retained": 7, "total": 18}
+{"seed": 59515, "j": 1, "kind": "copies", "version": 2, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59515, "j": 1, "kind": "copies", "version": 3, "missing": {}, "retained": 3, "total": 3}
+{"seed": 59515, "j": 1, "kind": "copies", "version": 4, "missing": {"Double Elaboration": 1}, "retained": 0, "total": 1}
+{"seed": 59515, "j": 1, "kind": "copies", "version": 5, "missing": {"Reference Resolution": 1, "Double Elaboration": 2}, "retained": 3, "total": 6}
+{"seed": 59515, "j": 1, "kind": "copies", "version": 6, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59515, "j": 1, "kind": "copies", "version": 7, "missing": {"Reference Resolution": 3, "Double Elaboration": 4}, "retained": 4, "total": 11}
+{"seed": 59515, "j": 1, "kind": "copies", "version": 8, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59515, "j": 1, "kind": "copies", "version": 9, "missing": {}, "retained": 6, "total": 6}
+{"seed": 59515, "j": 1, "kind": "copies", "version": 10, "missing": {"Double Elaboration": 5, "Reference Resolution": 1}, "retained": 7, "total": 13}
+{"seed": 59515, "j": 1, "kind": "copies", "version": 11, "missing": {"Reference Resolution": 4, "Double Elaboration": 14}, "retained": 3, "total": 21}
+{"seed": 59515, "j": 1, "kind": "copies", "version": 12, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59515, "j": 1, "kind": "copies", "version": 13, "missing": {"Double Elaboration": 3}, "retained": 1, "total": 4}
+{"seed": 59515, "j": 1, "kind": "copies", "version": 14, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59515, "j": 1, "kind": "copies", "version": 15, "missing": {"Double Elaboration": 1}, "retained": 5, "total": 6}
+{"seed": 59516, "j": 0, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59516, "j": 0, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59516, "j": 0, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59516, "j": 0, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59516, "j": 0, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 748, "total": 937}
+{"seed": 59516, "j": 0, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 87}, "retained": 732, "total": 915}
+{"seed": 59516, "j": 0, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59516, "j": 0, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 750, "total": 942}
+{"seed": 59516, "j": 0, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59516, "j": 0, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 752, "total": 941}
+{"seed": 59516, "j": 0, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 742, "total": 931}
+{"seed": 59516, "j": 0, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 736, "total": 922}
+{"seed": 59516, "j": 0, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 734, "total": 920}
+{"seed": 59516, "j": 0, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 32, "Reference Resolution": 30}, "retained": 372, "total": 434}
+{"seed": 59516, "j": 0, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 754, "total": 943}
+{"seed": 59516, "j": 0, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 762, "total": 954}
+{"seed": 59516, "j": 0, "kind": "copies", "version": 0, "missing": {}, "retained": 5, "total": 5}
+{"seed": 59516, "j": 0, "kind": "copies", "version": 1, "missing": {"Reference Resolution": 3, "Double Elaboration": 27}, "retained": 17, "total": 47}
+{"seed": 59516, "j": 0, "kind": "copies", "version": 2, "missing": {"Double Elaboration": 3}, "retained": 4, "total": 7}
+{"seed": 59516, "j": 0, "kind": "copies", "version": 3, "missing": {"Reference Resolution": 1, "Double Elaboration": 2}, "retained": 10, "total": 13}
+{"seed": 59516, "j": 0, "kind": "copies", "version": 4, "missing": {"Double Elaboration": 14, "Reference Resolution": 9}, "retained": 20, "total": 43}
+{"seed": 59516, "j": 0, "kind": "copies", "version": 5, "missing": {"Double Elaboration": 19, "Reference Resolution": 11}, "retained": 32, "total": 62}
+{"seed": 59516, "j": 0, "kind": "copies", "version": 6, "missing": {"Double Elaboration": 18, "Reference Resolution": 13}, "retained": 32, "total": 63}
+{"seed": 59516, "j": 0, "kind": "copies", "version": 7, "missing": {"Reference Resolution": 2}, "retained": 3, "total": 5}
+{"seed": 59516, "j": 0, "kind": "copies", "version": 8, "missing": {}, "retained": 1, "total": 1}
+{"seed": 59516, "j": 0, "kind": "copies", "version": 9, "missing": {"Reference Resolution": 2, "Double Elaboration": 2}, "retained": 10, "total": 14}
+{"seed": 59516, "j": 0, "kind": "copies", "version": 10, "missing": {"Reference Resolution": 4, "Double Elaboration": 7}, "retained": 18, "total": 29}
+{"seed": 59516, "j": 0, "kind": "copies", "version": 11, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59516, "j": 0, "kind": "copies", "version": 12, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59516, "j": 0, "kind": "copies", "version": 13, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59516, "j": 0, "kind": "copies", "version": 14, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59516, "j": 0, "kind": "copies", "version": 15, "missing": {}, "retained": 2, "total": 2}
+{"seed": 59516, "j": 1, "kind": "copies", "version": 0, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59516, "j": 1, "kind": "copies", "version": 1, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59516, "j": 1, "kind": "copies", "version": 2, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59516, "j": 1, "kind": "copies", "version": 3, "missing": {}, "retained": 8, "total": 8}
+{"seed": 59516, "j": 1, "kind": "copies", "version": 4, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59516, "j": 1, "kind": "copies", "version": 5, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59516, "j": 1, "kind": "copies", "version": 6, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59516, "j": 1, "kind": "copies", "version": 7, "missing": {"Double Elaboration": 3}, "retained": 8, "total": 11}
+{"seed": 59516, "j": 1, "kind": "copies", "version": 8, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59516, "j": 1, "kind": "copies", "version": 9, "missing": {"Double Elaboration": 6, "Reference Resolution": 3}, "retained": 20, "total": 29}
+{"seed": 59516, "j": 1, "kind": "copies", "version": 10, "missing": {"Double Elaboration": 7, "Reference Resolution": 7}, "retained": 18, "total": 32}
+{"seed": 59516, "j": 1, "kind": "copies", "version": 11, "missing": {"Double Elaboration": 7, "Reference Resolution": 2}, "retained": 26, "total": 35}
+{"seed": 59516, "j": 1, "kind": "copies", "version": 12, "missing": {"Double Elaboration": 7}, "retained": 39, "total": 46}
+{"seed": 59516, "j": 1, "kind": "copies", "version": 13, "missing": {"Double Elaboration": 14, "Reference Resolution": 7}, "retained": 66, "total": 87}
+{"seed": 59516, "j": 1, "kind": "copies", "version": 14, "missing": {"Double Elaboration": 8}, "retained": 59, "total": 67}
+{"seed": 59516, "j": 1, "kind": "copies", "version": 15, "missing": {}, "retained": 0, "total": 0}
+{"seed": 59516, "j": 1, "kind": "dense", "version": 0, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 756, "total": 948}
+{"seed": 59516, "j": 1, "kind": "dense", "version": 1, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 752, "total": 941}
+{"seed": 59516, "j": 1, "kind": "dense", "version": 2, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 744, "total": 930}
+{"seed": 59516, "j": 1, "kind": "dense", "version": 3, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 736, "total": 922}
+{"seed": 59516, "j": 1, "kind": "dense", "version": 4, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 740, "total": 929}
+{"seed": 59516, "j": 1, "kind": "dense", "version": 5, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 746, "total": 935}
+{"seed": 59516, "j": 1, "kind": "dense", "version": 6, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 750, "total": 939}
+{"seed": 59516, "j": 1, "kind": "dense", "version": 7, "missing": {"Double Elaboration": 93, "Reference Resolution": 93}, "retained": 750, "total": 936}
+{"seed": 59516, "j": 1, "kind": "dense", "version": 8, "missing": {"Double Elaboration": 93, "Reference Resolution": 93}, "retained": 744, "total": 930}
+{"seed": 59516, "j": 1, "kind": "dense", "version": 9, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 624, "total": 813}
+{"seed": 59516, "j": 1, "kind": "dense", "version": 10, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 758, "total": 947}
+{"seed": 59516, "j": 1, "kind": "dense", "version": 11, "missing": {"Double Elaboration": 96, "Reference Resolution": 90}, "retained": 618, "total": 804}
+{"seed": 59516, "j": 1, "kind": "dense", "version": 12, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 764, "total": 953}
+{"seed": 59516, "j": 1, "kind": "dense", "version": 13, "missing": {"Double Elaboration": 96, "Reference Resolution": 96}, "retained": 640, "total": 832}
+{"seed": 59516, "j": 1, "kind": "dense", "version": 14, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 762, "total": 951}
+{"seed": 59516, "j": 1, "kind": "dense", "version": 15, "missing": {"Double Elaboration": 96, "Reference Resolution": 93}, "retained": 634, "total": 823}

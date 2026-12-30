@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "scripts/run_controlled_property_o.py",
+    "--worlds",
+    "/workspace/legacy-architecture-revival/results/controlled_property_integrated_mechanics_20261208_r1/attempt001/worlds.jsonl",
+    "--output-dir",
+    "/workspace/legacy-architecture-revival/results/controlled_property_integrated_mechanics_20261208_r1/attempt001/routes/o",
+    "--mode",
+    "mechanics-only"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "stdout": "{\"extraction_count\": 2496, \"prediction_count\": 1664, \"route\": \"O\", \"status\": \"PASS_MECHANICS_ONLY\", \"timing_group_count\": 101, \"world_count\": 101}\n"
+}

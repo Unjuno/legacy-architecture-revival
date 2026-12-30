@@ -1,0 +1,69 @@
+{
+  "BFS_marker_mismatches": 0,
+  "GNN_parameter_count": 87169,
+  "GNN_prediction_count_for_7_repeats_all_Q": 7077000,
+  "GNN_projected_inference_hours_only": 0.5938567333398438,
+  "Q_subsets": {
+    "1": {
+      "positive_depth_5": 1
+    },
+    "16": {
+      "negative": 8,
+      "positive_depth_5": 2,
+      "positive_depth_6": 2,
+      "positive_depth_7": 2,
+      "positive_depth_8": 2
+    },
+    "256": {
+      "negative": 128,
+      "positive_depth_5": 32,
+      "positive_depth_6": 32,
+      "positive_depth_7": 32,
+      "positive_depth_8": 32
+    },
+    "64": {
+      "negative": 32,
+      "positive_depth_5": 8,
+      "positive_depth_6": 8,
+      "positive_depth_7": 8,
+      "positive_depth_8": 8
+    }
+  },
+  "checkpoint_sha256": "c6e678ffe8f1d54f00cc2b837d4d7584de4db37061b611434cc8563e685365cc",
+  "conservative_2x_total_projected_wall_hours": 1.2041205204384495,
+  "edges": 31,
+  "fixture_GNN_batch1_query_median_ms": 0.272141,
+  "fixture_GNN_batch1_query_p95_ms": 0.431111,
+  "fixture_Q256_prediction_serialize_median_ms": 0.095404,
+  "fixture_Q256_timing_serialize_median_ms": 0.0132,
+  "fixture_filesystem_read_MB_s": 3828.8660191431704,
+  "fixture_filesystem_write_MB_s": 325.0627653979452,
+  "fixture_input_json_parse_median_ms": 0.184974,
+  "fixture_marker_full_path_seconds": 0.00022407899086829275,
+  "fixture_numpy_prediction_mismatches": 0,
+  "fixture_seed": 98600017,
+  "independent_candidate_selection_mismatches": 0,
+  "marker_fixture_prediction_mismatches": 0,
+  "nodes": 16,
+  "notes": "Single graph and 256 queries; filesystem rates use a disposable 32-MiB fixture file; doubled estimate remains extrapolation, not an H3 result.",
+  "projected_IO_hours": 0.0012387407682698966,
+  "projected_input_parse_hours": 0.005754746666666667,
+  "projected_input_read_bytes": 5583536000,
+  "projected_prediction_output_bytes": 900452000,
+  "projected_prediction_serialization_hours": 0.0010244072222222221,
+  "projected_timing_output_bytes": 75124000,
+  "projected_timing_serialization_hours": 0.0001856322222222222,
+  "query_count": 256,
+  "representative_input_row_bytes": 49852,
+  "representative_prediction_row_bytes_Q256": 24355,
+  "representative_timing_row_bytes_Q256": 1873,
+  "route_prediction_count_for_7_repeats_all_Q": 9436000,
+  "status": "MECHANICS_ONLY_NO_CONFIRM_DATA",
+  "strata": {
+    "negative": 128,
+    "positive_depth_5": 32,
+    "positive_depth_6": 32,
+    "positive_depth_7": 32,
+    "positive_depth_8": 32
+  }
+}

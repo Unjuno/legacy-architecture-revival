@@ -1,0 +1,130 @@
+{
+  "status": "PASS_R113_DATA_AND_OUTPUT_AUDIT",
+  "grammar_size": 56014,
+  "stage": "development",
+  "sample_offset": 0,
+  "data_rows_audited": 5120,
+  "output_audit": {
+    "seeds": {
+      "17": {
+        "A": {
+          "n": 512,
+          "equivalent": 234,
+          "equivalence_rate": 0.45703125
+        },
+        "B": {
+          "n": 512,
+          "valid": 307,
+          "equivalent": 0,
+          "mean_table_accuracy": 0.5381986912915852,
+          "table_exact": 0
+        },
+        "T": {
+          "n": 512,
+          "mean_table_accuracy": 0.7069395181017613,
+          "table_exact": 0,
+          "brier": 0.20335943129275486,
+          "log_loss": 0.9566934955364559
+        },
+        "K": {
+          "n": 512,
+          "mean_table_accuracy": 0.6840065435420744,
+          "table_exact": 0,
+          "brier": 0.20380204893418652,
+          "log_loss": 0.6534751008730382
+        },
+        "CT": {
+          "n": 512,
+          "equivalent": 251,
+          "equivalence_rate": 0.490234375
+        },
+        "CK": {
+          "n": 512,
+          "equivalent": 242,
+          "equivalence_rate": 0.47265625
+        }
+      },
+      "23": {
+        "A": {
+          "n": 512,
+          "equivalent": 234,
+          "equivalence_rate": 0.45703125
+        },
+        "B": {
+          "n": 512,
+          "valid": 298,
+          "equivalent": 0,
+          "mean_table_accuracy": 0.5329088184931507,
+          "table_exact": 0
+        },
+        "T": {
+          "n": 512,
+          "mean_table_accuracy": 0.7088735322896281,
+          "table_exact": 0,
+          "brier": 0.20243994976289031,
+          "log_loss": 0.9419932206801604
+        },
+        "K": {
+          "n": 512,
+          "mean_table_accuracy": 0.6840065435420744,
+          "table_exact": 0,
+          "brier": 0.20380204893418652,
+          "log_loss": 0.6534751008730382
+        },
+        "CT": {
+          "n": 512,
+          "equivalent": 251,
+          "equivalence_rate": 0.490234375
+        },
+        "CK": {
+          "n": 512,
+          "equivalent": 242,
+          "equivalence_rate": 0.47265625
+        }
+      },
+      "41": {
+        "A": {
+          "n": 512,
+          "equivalent": 234,
+          "equivalence_rate": 0.45703125
+        },
+        "B": {
+          "n": 512,
+          "valid": 314,
+          "equivalent": 0,
+          "mean_table_accuracy": 0.5566559136497065,
+          "table_exact": 0
+        },
+        "T": {
+          "n": 512,
+          "mean_table_accuracy": 0.7071764921722113,
+          "table_exact": 0,
+          "brier": 0.2033894663573007,
+          "log_loss": 0.9474795479036402
+        },
+        "K": {
+          "n": 512,
+          "mean_table_accuracy": 0.6840065435420744,
+          "table_exact": 0,
+          "brier": 0.20380204893418652,
+          "log_loss": 0.6534751008730382
+        },
+        "CT": {
+          "n": 512,
+          "equivalent": 242,
+          "equivalence_rate": 0.47265625
+        },
+        "CK": {
+          "n": 512,
+          "equivalent": 242,
+          "equivalence_rate": 0.47265625
+        }
+      }
+    },
+    "n": 512
+  },
+  "data_sha256": "3f1ef4428c54d94be55dff387ed89fe3c842f3cb0a3e5b8ab9f6e7bfed504ee3",
+  "dev_results_sha256": "aaf8c32190ff8e8010f92f9671ac0652f5fbc8beb1dcaba43013e1cf18df6fb8",
+  "runner_sha256": "5f48f7c1107a6a6ab5f7c09f5c6ec26fe2983b2c021036e2271ea7d91bdfb1cf",
+  "protocol_sha256": "2c85c05c1e831d7204c932cbf35708cbf08765ce483912d58f9888e752b9fedd"
+}

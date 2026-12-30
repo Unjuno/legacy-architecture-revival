@@ -1,0 +1,28 @@
+{
+  "training": [
+    {"id": "fit_01", "template": "If {x} holds, then {y} follows.", "label": "X_TO_Y"},
+    {"id": "fit_02", "template": "Whenever {x} holds, {y} follows.", "label": "X_TO_Y"},
+    {"id": "fit_03", "template": "{x} implies {y}.", "label": "X_TO_Y"},
+    {"id": "fit_04", "template": "From {x}, it follows logically that {y}.", "label": "X_TO_Y"},
+    {"id": "fit_05", "template": "{y} follows from {x}.", "label": "X_TO_Y"},
+    {"id": "fit_06", "template": "Given {x}, {y} is guaranteed.", "label": "X_TO_Y"},
+    {"id": "fit_07", "template": "Under the assumption {x}, {y} must hold.", "label": "X_TO_Y"},
+    {"id": "fit_08", "template": "{x} is a sufficient condition for {y}.", "label": "X_TO_Y"}
+  ],
+  "development_heldout": [
+    {"id": "dev_01", "template": "Provided that {x} is true, {y} must also be true.", "label": "X_TO_Y"},
+    {"id": "dev_02", "template": "Every truth assignment satisfying {x} also satisfies {y}.", "label": "X_TO_Y"},
+    {"id": "dev_03", "template": "There is no case in which {x} holds but {y} does not.", "label": "X_TO_Y"},
+    {"id": "dev_04", "template": "When {x} is satisfied, {y} is necessarily satisfied.", "label": "X_TO_Y"}
+  ],
+  "confirmation_heldout": [
+    {"id": "test_01", "template": "All interpretations satisfying {x} also satisfy {y}.", "label": "X_TO_Y"},
+    {"id": "test_02", "template": "The implication from {x} to {y} is valid.", "label": "X_TO_Y"},
+    {"id": "test_03", "template": "It is impossible for {x} to hold while {y} fails.", "label": "X_TO_Y"},
+    {"id": "test_04", "template": "In every possible world where {x} holds, {y} holds.", "label": "X_TO_Y"}
+  ],
+  "shared_controls": [
+    {"id": "no_edge_01", "template": "The record lists {x} alongside {y}.", "label": "NO_EDGE"}
+  ],
+  "caveat": "Authored semantic strings only; not validated against natural-language speakers or any external benchmark. This manifest is a pre-data design fixture, not an experiment corpus."
+}

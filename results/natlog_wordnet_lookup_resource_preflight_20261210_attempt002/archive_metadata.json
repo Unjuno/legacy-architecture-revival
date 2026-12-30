@@ -1,0 +1,55 @@
+{
+  "archive_url": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+  "official_directory": "https://wordnetcode.princeton.edu/3.0/",
+  "license_page": "https://wordnet.princeton.edu/license-and-commercial-use",
+  "current_version_page": "https://wordnet.princeton.edu/download/current-version",
+  "current_version_head_status": 403,
+  "http_status": 200,
+  "content_length": 10518425,
+  "etag": "\"a07f99-42fe72e257440\"",
+  "last_modified": "Mon, 07 May 2007 20:31:05 GMT",
+  "archive_bytes": 10518425,
+  "archive_sha256": "658b1ba191f5f98c2e9bae3e25c186013158f30ef779f191d2a44e5d25046dc8",
+  "archive_extracted_bytes": 35336540,
+  "database_file_count": 9,
+  "database_files": [
+    {
+      "name": "index.adj",
+      "bytes": 824127
+    },
+    {
+      "name": "index.adv",
+      "bytes": 162816
+    },
+    {
+      "name": "index.noun",
+      "bytes": 4786655
+    },
+    {
+      "name": "index.sense",
+      "bytes": 7294043
+    },
+    {
+      "name": "index.verb",
+      "bytes": 523980
+    },
+    {
+      "name": "data.adj",
+      "bytes": 3155426
+    },
+    {
+      "name": "data.adv",
+      "bytes": 516696
+    },
+    {
+      "name": "data.noun",
+      "bytes": 15300280
+    },
+    {
+      "name": "data.verb",
+      "bytes": 2772517
+    }
+  ],
+  "payload_in_repo": false,
+  "wn_current_version_page_access_note": "HEAD returned 403; versioned 3.0 archive route succeeded"
+}

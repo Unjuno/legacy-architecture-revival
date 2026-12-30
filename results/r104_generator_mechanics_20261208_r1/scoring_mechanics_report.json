@@ -1,0 +1,27 @@
+{
+  "decoder_gold_edges_used_only_as_static_fixture": true,
+  "fit_or_dev_metrics_computed": false,
+  "fixtures": [
+    {
+      "answers": {
+        "TRUE": true,
+        "UNKNOWN": false
+      },
+      "facts": 8,
+      "index": 0,
+      "orientation": "forward"
+    },
+    {
+      "answers": {
+        "TRUE": true,
+        "UNKNOWN": false
+      },
+      "facts": 8,
+      "index": 24,
+      "orientation": "reverse"
+    }
+  ],
+  "model_inference": false,
+  "predictions_produced": false,
+  "status": "PASS_SCORING_MECHANICS_ONLY"
+}

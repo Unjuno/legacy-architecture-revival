@@ -1,0 +1,3 @@
+PASS: singleton results update caller state before competition resolution; rejected/deferred items do not enter state
+PASS: adapter result order follows callback order; comparable decisions match pure agenda; held Double Elaboration stays out of state
+LIMIT: resolver and state mutation are fixtures, not reconstructed KODIAK semantics

@@ -1,0 +1,9 @@
+{
+  "attempt": "run_01",
+  "status": "NOT_RUN",
+  "timestamp_utc": "2026-12-04",
+  "reason": "The system launch command referenced /usr/bin/time, which is absent in this container; the shell exited before Python started.",
+  "model_runner_started": false,
+  "dataset_rows_scored": 0,
+  "log": "run.log"
+}

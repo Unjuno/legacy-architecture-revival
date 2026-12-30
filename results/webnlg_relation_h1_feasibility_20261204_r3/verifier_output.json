@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "verified": {
+    "source_files": 176,
+    "train_entries": 700,
+    "dev_entries": 297,
+    "train_lexicalizations": 498,
+    "dev_lexicalizations": 233,
+    "dev_predictions": 1165,
+    "methods": [
+      "A",
+      "B_seed17",
+      "B_seed23",
+      "B_seed29",
+      "O"
+    ],
+    "test_access": "NOT_ACCESSED"
+  },
+  "attempt": 3,
+  "timestamp_utc": "2026-12-04T17:40:45.015558+00:00"
+}

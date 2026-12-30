@@ -1,0 +1,148 @@
+{
+  "energy": "NOT_MEASURED",
+  "host": {
+    "backend": "CPU; spaCy / scikit-learn",
+    "batch_size": 1,
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "frequency_khz": "NOT_AVAILABLE",
+    "governor": "NOT_AVAILABLE",
+    "logical_cpus": 5,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "precision": "float32 where applicable",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "thread_limits": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "input_manifest_sha256": "a36c504650ccee0e81083ab31c4d7884455bf38aead50b54f301b3b825cbe923",
+  "member": "tasks_1-20_v1-2/en-valid/qa3_test.txt",
+  "member_sha256": "17795c977100baf8188f386522ae301b62d6c1a13efc01b3aea781e588b4d57f",
+  "offline_costs": "R40 fit/extraction costs retained in original R40 report; not repeated or charged to serving latency",
+  "r40_freeze_manifest_sha256": "4f7aeb1f65bcb38527c1437a3f6c95b966fbae4b77713b1c6abc4d4a06b5270b",
+  "r40_frozen_code_manifest_identity": "e01b7030743962c266cfdd9bf98444d8b1e747de7f182639bfff46c5729e6787",
+  "route_results": {
+    "C_seed4101": {
+      "coverage": {
+        "coverage": 1.0,
+        "event_sentences_seen": 50968,
+        "events_extracted": 50968
+      },
+      "init_seconds": 0.3699929840004188,
+      "metrics": {
+        "accuracy": 1.0,
+        "latency_p50_ns": 20347701,
+        "latency_p95_ns": 54450093,
+        "n": 1000,
+        "throughput_per_second": 41.135639519652365
+      },
+      "model_bytes": 40445,
+      "predictions": 1000,
+      "predictions_sha256": "1c222e0f410468b37fff60f8d03efad25055d1118f8eeb421cbff124e028f42d",
+      "process_peak_rss_bytes": 114585600,
+      "route": "C_seed4101",
+      "runtime_modules": {
+        "spacy": false,
+        "torch": false,
+        "transformers": false
+      },
+      "split": "test",
+      "stories": 200,
+      "study_id": "R40b",
+      "worker_wall_seconds_including_startup": 25.37785050400271
+    },
+    "C_seed4102": {
+      "coverage": {
+        "coverage": 1.0,
+        "event_sentences_seen": 50968,
+        "events_extracted": 50968
+      },
+      "init_seconds": 0.37627172700013034,
+      "metrics": {
+        "accuracy": 1.0,
+        "latency_p50_ns": 21049843,
+        "latency_p95_ns": 56554901,
+        "n": 1000,
+        "throughput_per_second": 39.70445121101872
+      },
+      "model_bytes": 40445,
+      "predictions": 1000,
+      "predictions_sha256": "92fa4f0c692316d14cf4b30e7890d6f2e49b3df8613006c90c0daab047d32645",
+      "process_peak_rss_bytes": 116027392,
+      "route": "C_seed4102",
+      "runtime_modules": {
+        "spacy": false,
+        "torch": false,
+        "transformers": false
+      },
+      "split": "test",
+      "stories": 200,
+      "study_id": "R40b",
+      "worker_wall_seconds_including_startup": 26.236269282999274
+    },
+    "C_seed4103": {
+      "coverage": {
+        "coverage": 1.0,
+        "event_sentences_seen": 50968,
+        "events_extracted": 50968
+      },
+      "init_seconds": 0.38988889000029303,
+      "metrics": {
+        "accuracy": 1.0,
+        "latency_p50_ns": 20239018,
+        "latency_p95_ns": 54994815,
+        "n": 1000,
+        "throughput_per_second": 40.88721162634133
+      },
+      "model_bytes": 40445,
+      "predictions": 1000,
+      "predictions_sha256": "ade57f3bfaba57f5abd5994566de9757233465f43f023e2ca03299c6e9ee3297",
+      "process_peak_rss_bytes": 114475008,
+      "route": "C_seed4103",
+      "runtime_modules": {
+        "spacy": false,
+        "torch": false,
+        "transformers": false
+      },
+      "split": "test",
+      "stories": 200,
+      "study_id": "R40b",
+      "worker_wall_seconds_including_startup": 25.498353556999064
+    },
+    "D": {
+      "coverage": {
+        "coverage": 1.0,
+        "event_sentences_seen": 50968,
+        "events_extracted": 50968
+      },
+      "init_seconds": 0.8464024060012889,
+      "metrics": {
+        "accuracy": 1.0,
+        "latency_p50_ns": 68082939,
+        "latency_p95_ns": 183428454,
+        "n": 1000,
+        "throughput_per_second": 12.291030140067846
+      },
+      "model_bytes": 15241693,
+      "predictions": 1000,
+      "predictions_sha256": "11c179bfb0544c52325305ac772d9b6559eb41cce793fefe5ba725e9e7f81121",
+      "process_peak_rss_bytes": 148135936,
+      "route": "D",
+      "runtime_modules": {
+        "spacy": true,
+        "torch": false,
+        "transformers": false
+      },
+      "split": "test",
+      "stories": 200,
+      "study_id": "R40b",
+      "worker_wall_seconds_including_startup": 82.91310893600166
+    }
+  },
+  "scoring_wall_seconds": 160.0458119060022,
+  "split": "test",
+  "status": "CONFIRMATION_SCORED",
+  "study_id": "R40b"
+}

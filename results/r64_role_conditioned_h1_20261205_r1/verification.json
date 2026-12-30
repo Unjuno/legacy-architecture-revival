@@ -1,0 +1,43 @@
+{
+  "cell_max": 100,
+  "cell_min": 100,
+  "development_sha256": "ddb1fe67d724d0b51b4b86510eb7cf1b3a150a7c6472ddc5806065f8902b4c20",
+  "entity_overlaps": {
+    "R63_confirmation": 0,
+    "R63_dev": 0,
+    "train": 0
+  },
+  "errors": 0,
+  "first_errors": [],
+  "labels": {
+    "TRUE": 4800,
+    "UNKNOWN": 4800
+  },
+  "manifest_sha256": "02d1040d4ba6b7b25f977f609ee89c377116ab1c88d8cd0cfd0aa1942c87421f",
+  "r63_confirmation_sha256": "7d9916ac375aabc4683b8cdf529ed7c3442cec8450c43b6087d7075b4d0ae44f",
+  "r63_dev_sha256": "2d8feaa5cdd94e68fa0a149293be60e899f3a3abe951e241dc52c2bb995b5bd8",
+  "rows": 4800,
+  "schema_orientation_cells": 48,
+  "status": "PASS",
+  "template_ids": {
+    "fact": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "query": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "rule": [
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "train_sha256": "056f0981de9c74792155abf47020761015b8acf2e9109a97c41c697adfcbd777"
+}

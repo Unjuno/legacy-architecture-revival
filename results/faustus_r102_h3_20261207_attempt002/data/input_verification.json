@@ -1,0 +1,20 @@
+{
+  "attempt": "R102_PREREGISTRATION_002",
+  "audit_manifest_sha256": "b3eef54d35e00d28974968ed5c968fb0a242e8db17cbf37fba2735cd6445a5ab",
+  "code_commit": "bae86b33a148fcc94fb0ee3a033d2065154829dc",
+  "confirmation": 120,
+  "development": 40,
+  "fit": 80,
+  "input_graphs": 240,
+  "input_labels_created": false,
+  "input_schema_audit": "independent normalizer; node range, duplicate canonicalization, exact origin count",
+  "inputs_manifest_sha256": "dff5569890bba8582613b37b4ca67f802838687445db53a7cab9ef90bec9fe54",
+  "prefix_labels_created": false,
+  "split_input_manifest_sha256": {
+    "confirmation": "ce2f760d765c319e823e27e9583554b5ffce749171f4f61c123b15f33a6fbbf4",
+    "development": "a74857ee2335fb353e87ece8e1a88cd139768bc914a86376a62a38f72368b3d6",
+    "fit": "802075f0319417d6e8599ce36c4c160ea6f413b39b7be76f37df9d8396807d3e"
+  },
+  "status": "PASS",
+  "witness_audit": "each planted witness is an edge subset and matches its registered Table-2 pattern"
+}

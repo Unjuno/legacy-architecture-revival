@@ -1,0 +1,23 @@
+{
+  "status": "LOCKED_INPUTS_PRE_EVALUATION",
+  "script_sha256": "aeec0b9a2b22281d7dd4ae9d6505d1a3464598d67da625776ae03d3f44e42db6",
+  "train_validation_sha256": "f4f8be781ce5d431e2d650e4aa77722f64148e4db63db284fc38d2b2e605a8be",
+  "locked_queries_sha256": "e02f513299652b8ef8c33e4dca6c94beb2783b7dfb31841621ae497dd9b99af6",
+  "query_count": 1350,
+  "train_validation_row_count": 16000,
+  "graph_seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "model_seeds": [
+    17,
+    23,
+    29,
+    31,
+    37
+  ],
+  "note": "No models were fit and no evaluation predictions or aggregate outcomes were inspected when these files were prepared."
+}

@@ -1,0 +1,81 @@
+{
+  "status": "SHAPE_ONLY_TRAINING_STEP_PREFLIGHT_NOT_R107_TRAINING",
+  "created_graph_records": 0,
+  "created_labels": 0,
+  "created_checkpoints": 0,
+  "semantic_training_examples": 0,
+  "measurement": {
+    "device": "CPU",
+    "torch_version": "2.6.0+cpu",
+    "threads": 1,
+    "timer": "perf_counter_ns",
+    "optimizer": "AdamW(lr=3e-4, weight_decay=1e-4)",
+    "loss": "binary_cross_entropy_with_logits with deterministic arithmetic target pattern",
+    "memory_maxrss_kib": 320072
+  },
+  "host": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "visible_cpus": 5
+  },
+  "shape_constants": {
+    "nodes": 80,
+    "relations": 12,
+    "width": 64,
+    "layers": 8,
+    "features": 4,
+    "batch_graphs": 4,
+    "queries_per_graph": 1056,
+    "densities": {
+      "sparse": 160,
+      "dense": 640
+    }
+  },
+  "cells": [
+    {
+      "density_shape": "sparse",
+      "primitive_fact_count_shape_only": 160,
+      "batch_graphs": 4,
+      "query_rows_per_graph": 1056,
+      "warmups": 2,
+      "repeats": 7,
+      "median_batch_step_ms": 36.693834,
+      "median_ms_per_graph": 9.1734585,
+      "samples_ns": [
+        36693834,
+        34625337,
+        35718750,
+        41462172,
+        38088482,
+        37995692,
+        34815065
+      ]
+    },
+    {
+      "density_shape": "dense",
+      "primitive_fact_count_shape_only": 640,
+      "batch_graphs": 4,
+      "query_rows_per_graph": 1056,
+      "warmups": 2,
+      "repeats": 7,
+      "median_batch_step_ms": 43.859806,
+      "median_ms_per_graph": 10.9649515,
+      "samples_ns": [
+        52848572,
+        43859806,
+        46898930,
+        49708967,
+        42010752,
+        42451212,
+        41937750
+      ]
+    }
+  ],
+  "limitations": [
+    "Deterministic regular edge indices may include self-loops, duplicate arcs, and unrealistic degree patterns; they are tensor operands, not valid R107 graph records.",
+    "The patterned target is not a task label and no model quality is assessed.",
+    "This measures one forward/backward/optimizer step at batch four; it does not include data loading, validation, checkpoint selection, Python training loop overhead, or a full 50-epoch run.",
+    "Multiplying this step time by the registered graph/epoch count is only a rough projection because batches, sampled fit-row counts, and parameter states vary."
+  ]
+}

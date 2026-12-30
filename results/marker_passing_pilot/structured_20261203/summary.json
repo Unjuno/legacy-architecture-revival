@@ -1,0 +1,18 @@
+{
+  "positive": {
+    "n": 120,
+    "accuracy": 1.0,
+    "median_edge_checks": 52.5,
+    "median_latency_ns": 5708.5
+  },
+  "negative": {
+    "n": 120,
+    "accuracy": 1.0,
+    "median_edge_checks": 29.5,
+    "median_latency_ns": 3345.0
+  },
+  "overall": {
+    "n": 240,
+    "accuracy": 1.0
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "status": "UNCERTAIN",
+  "ratio": 0.9468187965324412,
+  "ci": [
+    0.9369613861046928,
+    0.9562545697317083
+  ],
+  "mean_us": {
+    "filtered": 168.58802197265598,
+    "lazy": 152.40285302734378,
+    "pool_filtered": 153.93569189453137,
+    "pool_lazy": 145.74920654296864
+  },
+  "median_us": {
+    "filtered": 146.88299999999998,
+    "lazy": 132.497,
+    "pool_filtered": 136.042,
+    "pool_lazy": 126.548
+  },
+  "range_us": {
+    "filtered": [
+      75.823,
+      1170.721
+    ],
+    "lazy": [
+      69.633,
+      951.335
+    ],
+    "pool_filtered": [
+      27.782,
+      615.756
+    ],
+    "pool_lazy": [
+      28.373,
+      558.45
+    ]
+  },
+  "prefix_us": {
+    "1": {
+      "filtered": 125.85060937500002,
+      "lazy": 114.46303515624993,
+      "pool_filtered": 114.55842968749995,
+      "pool_lazy": 106.85204687500003
+    },
+    "3": {
+      "filtered": 139.67558203125006,
+      "lazy": 126.64238671874999,
+      "pool_filtered": 131.98902343749998,
+      "pool_lazy": 125.84999804687513
+    },
+    "6": {
+      "filtered": 156.71880273437498,
+      "lazy": 142.57957031249995,
+      "pool_filtered": 157.53591992187495,
+      "pool_lazy": 143.51874023437514
+    },
+    "24": {
+      "filtered": 252.10709374999996,
+      "lazy": 225.92641992187504,
+      "pool_filtered": 211.65939453125003,
+      "pool_lazy": 206.77604101562503
+    }
+  },
+  "mean_peak_bytes": {
+    "filtered": 40678.484375,
+    "lazy": 30555.828125,
+    "pool_filtered": 36985.984375,
+    "pool_lazy": 28191.15625
+  },
+  "max_peak_bytes": {
+    "filtered": 63360,
+    "lazy": 50512,
+    "pool_filtered": 63409,
+    "pool_lazy": 50557
+  },
+  "memory_ratio": 0.7622118682625978,
+  "memory_ci": [
+    0.7503234048125,
+    0.7749836607808827
+  ],
+  "48": {
+    "filtered": {
+      "mean_us": 131.7640986328125,
+      "mean_peak_bytes": 29197.0
+    },
+    "lazy": {
+      "mean_us": 120.0806181640625,
+      "mean_peak_bytes": 22967.125
+    },
+    "pool_filtered": {
+      "mean_us": 123.6075302734375,
+      "mean_peak_bytes": 26814.34375
+    },
+    "pool_lazy": {
+      "mean_us": 117.267248046875,
+      "mean_peak_bytes": 21402.375
+    }
+  },
+  "80": {
+    "filtered": {
+      "mean_us": 205.4119453125,
+      "mean_peak_bytes": 52159.96875
+    },
+    "lazy": {
+      "mean_us": 184.725087890625,
+      "mean_peak_bytes": 38144.53125
+    },
+    "pool_filtered": {
+      "mean_us": 184.263853515625,
+      "mean_peak_bytes": 47157.625
+    },
+    "pool_lazy": {
+      "mean_us": 174.2311650390625,
+      "mean_peak_bytes": 34979.9375
+    }
+  }
+}

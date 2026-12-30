@@ -1,0 +1,65 @@
+{
+  "bm25": {
+    "correct_support_titles": 7359,
+    "exact_two_title_accuracy": 0.3190371249364299,
+    "support_title_f1_at_2": 0.623749788099678,
+    "support_title_precision_at_2": 0.623749788099678,
+    "support_title_recall_at_2": 0.623749788099678,
+    "total_gold_support_titles": 11798
+  },
+  "eligible_n": 5899,
+  "h1": "NOT_TESTED",
+  "h2": "NOT_TESTED",
+  "h3": "UNCERTAIN",
+  "interpretation": "Applies only to supporting-document title retrieval for eligible HotpotQA bridge questions on this public split.",
+  "marker_passing": {
+    "correct_support_titles": 6382,
+    "exact_two_title_accuracy": 0.36260383115782335,
+    "support_title_f1_at_2": 0.5409391422274962,
+    "support_title_precision_at_2": 0.5409391422274962,
+    "support_title_recall_at_2": 0.5409391422274962,
+    "total_gold_support_titles": 11798
+  },
+  "marker_seed_miss_count": 2018,
+  "mean_method_work_counts": {
+    "bm25": {
+      "document_token_visits": 973.6916426512968,
+      "query_term_document_lookups": 170.63231056111206,
+      "query_token_count": 17.063231056111206,
+      "scored_term_matches": 86.46482454653331
+    },
+    "marker_passing": {
+      "directed_graph_edges": 3.6246821495168673,
+      "marker_edge_transitions": 0.9793185285641635,
+      "marker_states_expanded": 1.5119511781657908,
+      "question_title_phrase_checks": 10.0,
+      "seed_count": 0.7935243261569758,
+      "sentence_title_phrase_checks": 381.48313273436173
+    }
+  },
+  "median_per_query_latency_ms": {
+    "bm25": 0.315546,
+    "marker_passing": 0.881641,
+    "marker_speedup_ratio_bm25_over_marker": 0.35790758369903397,
+    "paired_speedup_ratio_95_ci": [
+      0.3562937875827055,
+      0.35820275069970153
+    ]
+  },
+  "p95_per_query_latency_ms": {
+    "bm25": 0.45374,
+    "marker_passing": 1.3041869999999998
+  },
+  "paired_accuracy_delta_95_ci": [
+    0.02661468045431429,
+    0.06051873198847262
+  ],
+  "paired_marker_minus_bm25_accuracy_delta": 0.043566706221393456,
+  "primary_metric": "exact_two_title_accuracy",
+  "study_status": "UNCERTAIN",
+  "throughput_queries_per_second_across_timed_passes": {
+    "bm25": 2929.6815917254994,
+    "marker_passing": 1063.3832973823485
+  },
+  "work_count_note": "Method-specific diagnostics; counts are not normalized compute units."
+}

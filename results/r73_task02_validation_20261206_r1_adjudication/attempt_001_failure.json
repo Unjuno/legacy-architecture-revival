@@ -1,0 +1,11 @@
+{
+  "study_id": "R73_postrun_integrity_audit",
+  "attempt": 1,
+  "status": "FAIL_AUDITOR_IMPLEMENTATION",
+  "failure": "KeyError: 'gold'",
+  "cause": "The independent auditor constructed expected rows with an `answer` key but compared the saved prediction schema's `gold` key.",
+  "model_or_worker_reexecuted": false,
+  "candidate_predictions_changed": false,
+  "new_audit_output_written": false,
+  "next": "Fix the audit-only row-field mapping, commit it, and use a fresh adjudication output directory."
+}

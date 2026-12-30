@@ -1,0 +1,58 @@
+{
+  "plan_commit": "457fa9e",
+  "script_sha256": "a51a6d613ad2116c0fc9033ceb1bd7640d187bcf7b3fc1512914cb27a8bf1ac5",
+  "source": {
+    "pi": [
+      0.6,
+      0.4
+    ],
+    "beta": [
+      0.54,
+      0.5
+    ],
+    "transitions": {
+      "a": [
+        [
+          0.28,
+          0.04
+        ],
+        [
+          0.02,
+          0.25
+        ]
+      ],
+      "b": [
+        [
+          0.12,
+          0.02
+        ],
+        [
+          0.08,
+          0.15
+        ]
+      ]
+    }
+  },
+  "basis": [
+    "",
+    "a",
+    "b"
+  ],
+  "rank": 3,
+  "seeds": [
+    41,
+    43,
+    47,
+    53,
+    59
+  ],
+  "sample_sizes": [
+    100,
+    500,
+    2000,
+    10000
+  ],
+  "training_sequences_sha256": "5791f15969065fbefaf88fd65f115c70aa83c016452fc058ffc4b6b80e628799",
+  "predictions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "fit_metrics_sha256": "4d46c78aa7ea432a2cfd40c2c50c44fec6e2357f49c65505fa3f758a31042213"
+}

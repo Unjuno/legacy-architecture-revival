@@ -1,0 +1,33 @@
+{
+  "minimum_cover": [
+    "",
+    "aaaaaa",
+    "aaaaab",
+    "baabaa"
+  ],
+  "leader": 23687,
+  "runner": 14618,
+  "gold": 23117,
+  "gold_rank": 3,
+  "losses": [
+    0,
+    4,
+    4
+  ],
+  "nearest": 15,
+  "probe": "baa",
+  "answers": [
+    0,
+    1,
+    0
+  ],
+  "observed": 0,
+  "covered": 7,
+  "widest": "baaaba",
+  "widest_covered": 11,
+  "widest_answers": [
+    0,
+    1,
+    0
+  ]
+}

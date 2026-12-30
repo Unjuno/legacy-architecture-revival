@@ -1,0 +1,141 @@
+{
+  "arms": {
+    "B": {
+      "exact": 350,
+      "correct": 48713,
+      "gains": 0,
+      "losses": 0,
+      "changed_trace": 0,
+      "skipped": 0,
+      "equalities": 0,
+      "peak_kib": [
+        16112,
+        16112,
+        16112,
+        16220,
+        16208,
+        16216,
+        16056,
+        16056,
+        16056
+      ],
+      "setup_ns": 176097131.0,
+      "native_ns": 2188873618.0,
+      "replica_ns": [
+        2259188364,
+        2236519956,
+        2263695101
+      ],
+      "task_ns_min_median_max": [
+        1099856.0,
+        3870099.5,
+        106575330.0
+      ],
+      "stage_ns_or_counts": {
+        "retrieval": 538833947.0,
+        "selection": 396409679.0,
+        "build": 1044657530.0,
+        "execute": 5490070.0,
+        "seed_ns": 14609181.0,
+        "visits": 1737134.0,
+        "total": 2012776487.0
+      }
+    },
+    "H": {
+      "exact": 350,
+      "correct": 48713,
+      "gains": 0,
+      "losses": 0,
+      "changed_trace": 0,
+      "skipped": 357,
+      "equalities": 2,
+      "peak_kib": [
+        16100,
+        16108,
+        16104,
+        16220,
+        16204,
+        16220,
+        16060,
+        16060,
+        16056
+      ],
+      "setup_ns": 172710009.0,
+      "native_ns": 1317929388.0,
+      "replica_ns": [
+        1358070638,
+        1419775170,
+        1363696939
+      ],
+      "task_ns_min_median_max": [
+        1036967.0,
+        2308620.5,
+        161077322.0
+      ],
+      "stage_ns_or_counts": {
+        "retrieval": 528149242.0,
+        "selection": 390652522.0,
+        "build": 205718065.0,
+        "execute": 5557552.0,
+        "seed_ns": 14690109.0,
+        "visits": 187564.0,
+        "total": 1145219379.0
+      }
+    },
+    "S": {
+      "exact": 350,
+      "correct": 48713,
+      "gains": 0,
+      "losses": 0,
+      "changed_trace": 0,
+      "skipped": 357,
+      "equalities": 2,
+      "peak_kib": [
+        16120,
+        16120,
+        16120,
+        16228,
+        16228,
+        16228,
+        16064,
+        16068,
+        16068
+      ],
+      "setup_ns": 163716447.0,
+      "native_ns": 1313886497.0,
+      "replica_ns": [
+        1424314534,
+        1337859233,
+        1349125436
+      ],
+      "task_ns_min_median_max": [
+        1027501.0,
+        2341923.5,
+        82033204.0
+      ],
+      "stage_ns_or_counts": {
+        "retrieval": 532987013.0,
+        "selection": 394890177.0,
+        "build": 202306791.0,
+        "execute": 5580369.0,
+        "seed_ns": 14737377.0,
+        "visits": 187564.0,
+        "total": 1150170050.0
+      }
+    }
+  },
+  "saving": {
+    "lo": 0.3668214717704645,
+    "hi": 0.4277920339691808,
+    "status": "FAIL"
+  },
+  "equivalence": "PASS",
+  "peak": {
+    "max_kib": {
+      "B": 16220,
+      "H": 16220,
+      "S": 16228
+    },
+    "status": "PASS"
+  }
+}

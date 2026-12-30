@@ -1,0 +1,84 @@
+{
+  "status": "PARKED_SOURCE_DATA_DISCREPANCY",
+  "source": {
+    "archive": "data/third_party/babi_v1.2/tasks_1-20_v1-2.tar.gz",
+    "archive_sha256": "0364ebde659f14d11bc21744516c5ec49d3d06cb692733f66680771244998898",
+    "member": "tasks_1-20_v1-2/en/qa16_basic-induction_train.txt",
+    "member_sha256": "20121005137e3d4b061a086eb177a456303d5742b764eb8da2d0e480b6af4d28",
+    "license": "CC BY 3.0; see adjacent source README and embedded LICENSE.txt"
+  },
+  "access_boundary": {
+    "opened_member_count": 1,
+    "opened_member": "tasks_1-20_v1-2/en/qa16_basic-induction_train.txt",
+    "test_member_opened": false,
+    "validation_member_opened": false
+  },
+  "line_count": 10000,
+  "story_count": 1000,
+  "question_count": 1000,
+  "story_fact_count": {
+    "min": 9,
+    "median": 9.0,
+    "max": 9
+  },
+  "unique_subject_names": 5,
+  "class_vocabulary": [
+    "frog",
+    "lion",
+    "rhino",
+    "swan"
+  ],
+  "property_vocabulary": [
+    "gray",
+    "green",
+    "white",
+    "yellow"
+  ],
+  "answer_counts": {
+    "gray": 226,
+    "green": 247,
+    "white": 247,
+    "yellow": 280
+  },
+  "query_support_fact_count": {
+    "3": 1000
+  },
+  "support_relation_role_signatures": {
+    "class/class/property": 1000
+  },
+  "surface_templates": {
+    "<ENTITY> is <PROPERTY>.": 4000,
+    "<ENTITY> is a <CLASS>.": 5000,
+    "What color is <ENTITY>?": 1000
+  },
+  "question_subject_has_class_fact_fraction": 1.0,
+  "question_subject_direct_answer_fact_count": 0,
+  "support_annotation_three_fact_inheritance_matches": 1000,
+  "same_class_candidate_property_fact_count": {
+    "1": 881,
+    "3": 104,
+    "4": 15
+  },
+  "same_class_distinct_candidate_property_count": {
+    "1": 914,
+    "2": 71,
+    "3": 15
+  },
+  "answer_appears_on_a_same_class_candidate": 1000,
+  "story_class_property_conflict_count": 330,
+  "official_generator_invariant": {
+    "class_color_conflict_story_count": 330,
+    "support_ids_equal_all_generator_witness_facts": 881,
+    "generator_source_commit": "ccd8fd6af76d35346109e7bb5f7de9138d055e01",
+    "generator_source_sha256": "03059ab19135b365e2c41ddf315e011e9c65090021d3ad69b642e010f4fa7e1f"
+  },
+  "notes": [
+    "Profile is descriptive and train-only; no model fit, validation, test, or architecture result.",
+    "Task16 property transfer can be encoded as two category memberships plus a property fact, but direct tuple/rule extraction remains a strong comparator."
+  ],
+  "decision": {
+    "candidate": "bAbI Task 16 Basic Induction",
+    "model_experiment": "NOT_RUN",
+    "reason": "Reference Induction.lua implies one color per class and support for all same-class witnesses, but released English train has 330/1000 class-color conflicts and only 881/1000 support sets match that source-implied complete witness set. Do not score any validation/test data until provenance/semantics are resolved."
+  }
+}

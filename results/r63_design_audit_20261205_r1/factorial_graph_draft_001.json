@@ -1,0 +1,120 @@
+{
+  "dataset_written": false,
+  "draft_code_sha256": "80f153d0239a7c87a3fbdc3e13ecdfd64caec7c25189e250511678d939ed0c04",
+  "generator_report": {
+    "bulk_generation": "NOT_IMPLEMENTED",
+    "dataset_written": false,
+    "errors": 0,
+    "first_errors": [],
+    "graphs": 48,
+    "matched_query_pairs": 48,
+    "orientation_counts": {
+      "assigned_to": {
+        "forward": 48,
+        "reverse": 48
+      },
+      "contains": {
+        "forward": 48,
+        "reverse": 48
+      },
+      "derived_from": {
+        "forward": 48,
+        "reverse": 48
+      },
+      "precedes": {
+        "forward": 48,
+        "reverse": 48
+      }
+    },
+    "role_counts": {
+      "assigned_to": {
+        "alternative_path1": 12,
+        "alternative_path2": 12,
+        "background": 48,
+        "path1": 12,
+        "path2": 12
+      },
+      "contains": {
+        "alternative_path1": 12,
+        "alternative_path2": 12,
+        "background": 48,
+        "path1": 12,
+        "path2": 12
+      },
+      "derived_from": {
+        "alternative_path1": 12,
+        "alternative_path2": 12,
+        "background": 48,
+        "path1": 12,
+        "path2": 12
+      },
+      "precedes": {
+        "alternative_path1": 12,
+        "alternative_path2": 12,
+        "background": 48,
+        "path1": 12,
+        "path2": 12
+      }
+    },
+    "status": "PASS_IN_MEMORY_DRAFT"
+  },
+  "independent_report": {
+    "cells": 48,
+    "dataset_generated": false,
+    "first_errors": [],
+    "matched_query_pairs": 48,
+    "mismatches": 0,
+    "observed_role_counts": {
+      "assigned_to": {
+        "alternative_path1": 12,
+        "alternative_path2": 12,
+        "background": 48,
+        "path1": 12,
+        "path2": 12
+      },
+      "contains": {
+        "alternative_path1": 12,
+        "alternative_path2": 12,
+        "background": 48,
+        "path1": 12,
+        "path2": 12
+      },
+      "derived_from": {
+        "alternative_path1": 12,
+        "alternative_path2": 12,
+        "background": 48,
+        "path1": 12,
+        "path2": 12
+      },
+      "precedes": {
+        "alternative_path1": 12,
+        "alternative_path2": 12,
+        "background": 48,
+        "path1": 12,
+        "path2": 12
+      }
+    },
+    "semantic_orientation_counts": {
+      "assigned_to": {
+        "forward": 48,
+        "reverse": 48
+      },
+      "contains": {
+        "forward": 48,
+        "reverse": 48
+      },
+      "derived_from": {
+        "forward": 48,
+        "reverse": 48
+      },
+      "precedes": {
+        "forward": 48,
+        "reverse": 48
+      }
+    },
+    "status": "PASS_INDEPENDENT_DRAFT_AUDIT"
+  },
+  "independent_verifier_sha256": "0aed11cc9ea5cb6b7390192786dc28826eb56a1aadb19f773b025abeb99c29fa",
+  "review_gate": "BLOCKED_SECOND_REVIEW_NOT_AVAILABLE",
+  "templates_rendered": false
+}

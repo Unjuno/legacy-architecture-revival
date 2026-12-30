@@ -1,0 +1,87 @@
+{
+  "ir": [
+    {
+      "child": "weather",
+      "p_true": 0.7,
+      "parents": [],
+      "type": "cpt"
+    },
+    {
+      "child": "road",
+      "p_true": 0.8,
+      "parents": [
+        [
+          "weather",
+          "true"
+        ]
+      ],
+      "type": "cpt"
+    },
+    {
+      "child": "road",
+      "p_true": 0.1,
+      "parents": [
+        [
+          "weather",
+          "false"
+        ]
+      ],
+      "type": "cpt"
+    }
+  ],
+  "program": "0.7::weather_true; 0.3::weather_false.\n0.8::road_true; 0.2::road_false :- weather_true.\n0.1::road_true; 0.9::road_false :- weather_false.\nevidence(weather_true, true).\nquery(road_true).\n",
+  "queries": [
+    {
+      "evidence": [
+        [
+          "weather",
+          "true"
+        ]
+      ],
+      "expected": 0.8,
+      "query": [
+        "road",
+        "true"
+      ]
+    },
+    {
+      "evidence": [
+        [
+          "weather",
+          "false"
+        ]
+      ],
+      "expected": 0.1,
+      "query": [
+        "road",
+        "true"
+      ]
+    },
+    {
+      "evidence": [],
+      "expected": 0.59,
+      "query": [
+        "road",
+        "true"
+      ]
+    },
+    {
+      "evidence": [],
+      "expected": 0.7,
+      "query": [
+        "weather",
+        "true"
+      ]
+    }
+  ],
+  "schema": {
+    "road": {
+      "false": "road_false",
+      "true": "road_true"
+    },
+    "weather": {
+      "false": "weather_false",
+      "true": "weather_true"
+    }
+  }
+}

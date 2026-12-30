@@ -1,0 +1,23 @@
+{
+  "status": "EXPLORATORY_SECONDARY_SEARCH_AUDIT",
+  "protocol": "research/R1_BFS_BASELINE_PLAN.md",
+  "protocol_commit": "3118e83c10d597071689fe4112acb0adfe48fde1",
+  "dataset_commit": "6d87300228568a9f7590a57fb8cecf4bd102e984",
+  "input_path": "results/faustus_representation_pilot/relation_task_v2_20261203/metrics.json",
+  "input_sha256": "b912ac81a7cfbf82dd6674cf9b5f76111c51955ae90303104e7069891da86f10",
+  "input_rows": 1620,
+  "exhaustive_path_prefix_cap_per_origin_graph": 10000,
+  "experiment_script_sha256": "0b26a24f7bd072c64d497198ee1e4d63bf42c24d508a92dd12819dc3dcc674c7",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "processor": "",
+  "timings_measured": false,
+  "limits": [
+    "secondary analysis of already inspected synthetic data",
+    "Double-Elaboration/Elaboration-path task only",
+    "marker engine covers five path properties while BFS baselines cover Elaboration only",
+    "work counts are not latency or energy",
+    "exhaustive results are censored if cap reached"
+  ]
+}

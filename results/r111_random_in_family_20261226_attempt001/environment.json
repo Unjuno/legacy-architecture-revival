@@ -1,0 +1,21 @@
+{
+  "registered_commit": "3716826",
+  "runner_sha256": "418299c52883db0b05bace3dd3dc71e74ff0fa50ad0c9f78881f61932b60df3c",
+  "wrapper_sha256": "4cd476dd2ffd4c77975757f387f921527bd55a2ca9d469c87b15a8043e189773",
+  "protocol_sha256": "650ed79056e6053dcbfaa68b20d958cc19a5aff491ca1bc95e425603127b8c57",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scikit_learn": "1.8.0",
+  "scipy": "1.17.0",
+  "joblib": "1.5.3",
+  "threadpoolctl": "3.6.0",
+  "cpu": "Intel(R) Xeon(R) Platinum 8573C",
+  "visible_cpu_count": 5,
+  "thread_limit": 1,
+  "batch_size": 1,
+  "input_target_dtype": "float32",
+  "coefficient_dtype_by_seed": {"17": "float32", "23": "float32", "41": "float32"},
+  "clock_condition": "not captured by runner; no fixed frequency claim",
+  "gpu": "not used",
+  "energy": "not measured"
+}

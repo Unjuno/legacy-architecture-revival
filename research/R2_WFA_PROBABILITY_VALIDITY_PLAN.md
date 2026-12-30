@@ -1,0 +1,19 @@
+# R2 fresh-stream quadratic-WFA probability-validity study
+
+Status: **registered before generating any new sequences or evaluating the estimator** (2026-12-04). This is a synthetic algorithmic follow-up to the finite-sample WFA study. It is not an NLP or efficiency benchmark.
+
+## H/T/D/C/U
+
+- **H:** Bailly-style quadratic spectral estimation, fitting a rank-3 WFA to square roots of empirical whole-string probabilities and squaring/normalizing the resulting series, yields a convergent probability distribution whose finite-support error decreases with sample size on the registered two-state source.
+- **T:** Use the source distribution and evaluation support from `R2_WFA_FINITE_SAMPLE_PLAN.md`; generate fresh independent streams with seeds `[41,43,47,53,59]`, nested sample sizes `[100,500,2000,10000]`, and no maximum-length cap. For each sample, estimate `q(x)=sqrt(count(x)/N)` from whole-string frequencies (zero for unseen strings). Form all prefix/suffix moments on the fixed ordered basis `P=S={ε,a,b}` using q on concatenated strings. Fit the ordinary spectral equations with fixed rank 3, which is the exact numerical rank of the source's 3×3 square-root Hankel block at tolerance `1e-12`. Form the QWA by Kronecker squaring initial/final vectors and symbol transitions. Normalize only if the spectral radius of the summed Kronecker transitions is `<1-1e-12` and the normalizer is finite and positive. Do not clip, smooth, or replace divergent fits. Evaluate all 511 strings of lengths 0–8 against the exact source distribution.
+- **D:** Report convergence rate, finite-support normalized L1 error, normalized support mass, nonnegative-score check, rank/singular values, and per-seed metrics. **PASS** only if all 20 fits converge and are finite/nonnegative, the mean L1 error is non-increasing at each sample size, and the paired mean reduction from N=100 to N=10,000 is at least 25% with a seed-paired bootstrap 95% CI lower bound above zero (10,000 replicates, bootstrap seed 271828). **FAIL** if at least 4/5 fits fail to converge at N=10,000, or if the CI upper bound is at or below zero. Otherwise **UNCERTAIN**. Convergence failures count against PASS; do not calculate their L1 as if they were valid distributions.
+- **C:** The source WFA and complete finite basis are known, giving the estimator favorable conditions. Rank 3 is fixed from the analytic square-root Hankel block, not selected using held-out outcomes. The QWA has up to 9 states after lifting; this study does not claim compactness.
+- **U:** One synthetic source, five seeds, nested sample sizes, finite-support evaluation, and a fixed basis. This is not a test of natural language, H1, H2, H3, basis discovery, historical causation, or deployment efficiency. Any comparison with the prior ordinary-WFA run is descriptive because the streams differ and the protocols estimate different functions (`p` versus `sqrt(p)`).
+
+## Reproduction and archival requirements
+
+Implementation must be committed before generating seed streams. Save all sequences, rank-3 parameters, predictions, convergence diagnostics, per-seed metrics, environment and timing metadata, hashes, and an independent verifier. Use one BLAS thread. Write to a new immutable output directory; never overwrite an existing run. The preceding post-hoc QWA experiment is retained as exploratory and is not included in the registered decision.
+
+## Primary source
+
+Bailly (2011), [“Quadratic Weighted Automata: Spectral Algorithm and Likelihood Maximization”](https://proceedings.mlr.press/v20/bailly11.html), COLT 2011, PMLR 20, 147–162. The square-root transform, spectral estimation assumptions, and convergence requirement motivate this protocol. The protocol's exact numerical choices and decision thresholds are project choices, not attributed to the paper.

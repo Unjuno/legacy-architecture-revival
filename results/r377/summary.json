@@ -1,0 +1,219 @@
+{
+  "arms": {
+    "M": {
+      "exact": 352,
+      "accuracy": 0.9927775065104166,
+      "by_seed": [
+        {
+          "seed": 37701,
+          "exact": 118,
+          "accuracy": 0.9923095703125,
+          "local_ns": 3315677441.0
+        },
+        {
+          "seed": 37702,
+          "exact": 115,
+          "accuracy": 0.992919921875,
+          "local_ns": 3425109196.0
+        },
+        {
+          "seed": 37703,
+          "exact": 119,
+          "accuracy": 0.99310302734375,
+          "local_ns": 3358111515.0
+        }
+      ],
+      "reuse_ns": 10173631834.0,
+      "prior_ns": 0,
+      "full_ns": 10173631834.0,
+      "setup_ns": 74733682,
+      "residual_ns": 6581402584.0,
+      "supply_less_wait_ns": 1407624543.0,
+      "solver_ns": 4864512092.0,
+      "execution_ns": 155592514.0,
+      "long_queries": 1010,
+      "trials_ns_min_median_max": [
+        12748938.0,
+        24104839.5,
+        114185818.0
+      ],
+      "replicate_total_ns": [
+        10428970024,
+        10510858188,
+        10462248795
+      ]
+    },
+    "B": {
+      "exact": 309,
+      "accuracy": 0.9783528645833334,
+      "by_seed": [
+        {
+          "seed": 37701,
+          "exact": 99,
+          "accuracy": 0.9730224609375,
+          "local_ns": 3224608518.0
+        },
+        {
+          "seed": 37702,
+          "exact": 102,
+          "accuracy": 0.97943115234375,
+          "local_ns": 3190848161.0
+        },
+        {
+          "seed": 37703,
+          "exact": 108,
+          "accuracy": 0.98260498046875,
+          "local_ns": 3246144979.0
+        }
+      ],
+      "reuse_ns": 9736335340.0,
+      "prior_ns": 0,
+      "full_ns": 9736335340.0,
+      "setup_ns": 74733682,
+      "residual_ns": 6146246022.0,
+      "supply_less_wait_ns": 1146681196.0,
+      "solver_ns": 4703859815.0,
+      "execution_ns": 154585929.0,
+      "long_queries": 813,
+      "trials_ns_min_median_max": [
+        12054108.0,
+        22535931.5,
+        147369010.0
+      ],
+      "replicate_total_ns": [
+        10176249106,
+        9842661776,
+        9914322452
+      ]
+    },
+    "N": {
+      "exact": 224,
+      "accuracy": 0.94256591796875,
+      "by_seed": [
+        {
+          "seed": 37701,
+          "exact": 77,
+          "accuracy": 0.93402099609375,
+          "local_ns": 2738325787.0
+        },
+        {
+          "seed": 37702,
+          "exact": 66,
+          "accuracy": 0.943603515625,
+          "local_ns": 2600697239.0
+        },
+        {
+          "seed": 37703,
+          "exact": 81,
+          "accuracy": 0.9500732421875,
+          "local_ns": 2629035439.0
+        }
+      ],
+      "reuse_ns": 7973717945.0,
+      "prior_ns": 7920964520,
+      "full_ns": 15894682465.0,
+      "setup_ns": 5659480,
+      "residual_ns": 4382953256.0,
+      "supply_less_wait_ns": 325188616.0,
+      "solver_ns": 3852147401.0,
+      "execution_ns": 159356288.0,
+      "long_queries": 21,
+      "trials_ns_min_median_max": [
+        10455992.0,
+        18100806.0,
+        90566093.0
+      ],
+      "replicate_total_ns": [
+        8092984234,
+        8169597020,
+        8183896569
+      ]
+    },
+    "H": {
+      "exact": 195,
+      "accuracy": 0.92510986328125,
+      "by_seed": [
+        {
+          "seed": 37701,
+          "exact": 68,
+          "accuracy": 0.92193603515625,
+          "local_ns": 2336633437.0
+        },
+        {
+          "seed": 37702,
+          "exact": 61,
+          "accuracy": 0.9276123046875,
+          "local_ns": 2014425305.0
+        },
+        {
+          "seed": 37703,
+          "exact": 66,
+          "accuracy": 0.92578125,
+          "local_ns": 2186563273.0
+        }
+      ],
+      "reuse_ns": 6538372289.0,
+      "prior_ns": 0,
+      "full_ns": 6538372289.0,
+      "setup_ns": 750274,
+      "residual_ns": 2946976719.0,
+      "supply_less_wait_ns": 169069525.0,
+      "solver_ns": 2586530102.0,
+      "execution_ns": 155913629.0,
+      "long_queries": 0,
+      "trials_ns_min_median_max": [
+        10192688.0,
+        14859983.0,
+        123030109.0
+      ],
+      "replicate_total_ns": [
+        6746675414,
+        6677539666,
+        6648382548
+      ]
+    }
+  },
+  "tests": {
+    "exact": {
+      "point": 0.07552083333333333,
+      "lo": 0.028645833333333332,
+      "hi": 0.12239583333333333,
+      "status": "UNCERTAIN"
+    },
+    "accuracy": {
+      "point": -0.050211588541666664,
+      "lo": -0.062988525390625,
+      "hi": -0.039326985677083336,
+      "status": "FAIL"
+    },
+    "reuse": {
+      "point": 0.21623682917716247,
+      "lo": 0.19228476934334976,
+      "hi": 0.2388781210868168,
+      "status": "PASS"
+    },
+    "full": {
+      "point": -0.5623410326173202,
+      "lo": -0.6000763424802669,
+      "hi": -0.5224947470311397,
+      "status": "FAIL"
+    }
+  },
+  "neural_exact_changes": {
+    "M": {
+      "gains": 2,
+      "losses": 130,
+      "unchanged": 252
+    },
+    "B": {
+      "gains": 15,
+      "losses": 100,
+      "unchanged": 269
+    },
+    "H": {
+      "gains": 48,
+      "losses": 19,
+      "unchanged": 317
+    }
+  }
+}

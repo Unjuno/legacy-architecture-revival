@@ -1,0 +1,7 @@
+{
+  "child_max_rss_kib": 147740,
+  "child_system_seconds": 0.7214579999999999,
+  "child_user_seconds": 0.901219,
+  "measurement_scope": "one process for model load, tokenization, parsing, adapter and JSON serialization over 8 synthetic sentences",
+  "wall_seconds_single_subprocess": 1.2132377569996606
+}

@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-07",
+  "status": "PASS_GUARD_ONLY",
+  "registration_input": {"status": "PRE-DATA"},
+  "generator_exit_code": 1,
+  "generator_output": "refusing to generate before a REGISTERED protocol record exists",
+  "generator_output_dir_created": false,
+  "trainer_exit_code": 1,
+  "trainer_output": "refusing head training before the H1 protocol is REGISTERED",
+  "trainer_output_dir_created": false,
+  "training_data_read": false,
+  "model_weights_loaded": false,
+  "corpus_generated": false,
+  "sha256": {
+    "experiments/r83_logic_inference/generator.py": "e67f1584a6413016ff8e35bb173f667e564e5242ab8e2b599bf1f32553b3a6ad",
+    "experiments/r83_logic_inference/train_head.py": "28a262590683238791e1e365e78e04d204dc9c5113c86bc0bce0db796bcade71"
+  },
+  "h1": "NOT_RUN",
+  "h2": "NOT_RUN",
+  "h3": "NOT_RUN"
+}

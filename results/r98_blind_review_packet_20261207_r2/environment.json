@@ -1,0 +1,20 @@
+{
+  "command": "python scripts/verify_r98_blind_review_packet_r2.py",
+  "date_utc": "2026-12-07",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "scope": "coverage, blank fields, opaque IDs, and no gold-seeded D sidecar; no semantic review performed",
+  "sha256": {
+    "experiments/faustus_r87_view_application/r98_semantic_contract_v2.json": "5cd59750c76de67fe090069853622889f18033c930fc928eab8e6d5c997dcd3f",
+    "research/R98_V2_BLIND_CASE_DECISIONS_R2.csv": "07ba8f3459a9feb7bc9c58997495154f72e39f6fb0da8feafb145b14f7d71f6c",
+    "research/R98_V2_BLIND_REVIEW_PACKET_MANIFEST_R2.json": "9712de71be9a6476c92d709b9e2f71d02bc7755805d1a1f7687bbb6265d297b8",
+    "research/R98_V2_BLIND_REVIEW_WORKBOOK_R2.csv": "be06ead317a20287a90b945221514c86a4abd32e6c15db0937bc0f9326c71754",
+    "research/R98_V2_BLIND_SEMANTIC_REVIEW_GUIDE_R2.md": "8b44afac693299d958ac07bb38f302898c7420dc6b804f1334f375d0aa4416c0",
+    "research/R98_V2_BLIND_SIDECAR_REVIEW_R2.csv": "454527335919ca6c8af068984d8311a4b89e2ff5de060d3cc014e615e6349140",
+    "results/r98_blind_review_packet_20261207_r2/verification_output.json": "82ee6109eb1a9d6b3159f63d7d4be549ddeaf77fbdef4ffbce3a5134f6fe3b0c",
+    "scripts/build_r98_blind_review_packet_r2.py": "f996ff862cec022cbc0e8bf986fdb3d47dbf58c6b2212e35cf0c92c3fd1c47c7",
+    "scripts/verify_r98_blind_review_packet_r2.py": "d11a9dc1976663225c01d2cbfe63e3671da80e0e1dc4f3b7c731ed42e9d7f111"
+  },
+  "status": "TWO_PHASE_PACKET_VERIFIED_AWAITING_INDEPENDENT_REVIEW",
+  "study_id": "R98_BLIND_REVIEW_PACKET_R2"
+}

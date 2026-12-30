@@ -1,0 +1,31 @@
+{
+  "access_boundary": {
+    "graph_dump_accessed": false,
+    "official_evaluation_members_accessed": false,
+    "raw_examples_archived": false,
+    "train_only": true
+  },
+  "independent_ast_parsers_agree_all_rows": true,
+  "rows": 2905,
+  "source": {
+    "bytes": 1514016,
+    "git_blob": "f126b8ad663ca81c37547650efad99247a4288ce",
+    "sha256": "b889c4b6866d0750b89bde4ef13a20cd920cb7da4ba83262106d43a38c62b77d"
+  },
+  "status": "TRAIN_ONLY_ENTITY_FIELD_AUDIT",
+  "summary": {
+    "distinct_condition_slots": 4099,
+    "empty_entities_rows": 92,
+    "empty_nl_bracketed_rows": 0,
+    "empty_nl_gold_linked_rows": 0,
+    "entity_map_exact_distinct_slot_rows": 2905,
+    "entity_map_lines": 4099,
+    "inline_bracket_slot_count": 4099,
+    "literal_condition_occurrences": 4140,
+    "malformed_entity_map_lines": 0,
+    "nl_bracketed_exact_distinct_slot_rows": 2905,
+    "nl_gold_linked_prefix_mapping_lines": 4099,
+    "repeated_condition_occurrences": 41,
+    "rows_with_condition_slots": 2813
+  }
+}

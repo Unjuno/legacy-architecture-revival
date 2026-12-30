@@ -1,0 +1,127 @@
+{
+  "H2_program_status": "PASS",
+  "H3_program_status": "PASS",
+  "bootstrap_sha256": "c9c62374ef0d36fefa39fc859964bbec6b44073f2b5dbe31ae8112fffd640011",
+  "errors": [],
+  "metrics_sha256": "9035797587b89f7a02c859cfaa04163007e5f2aca5f448ae396b6808a6a9dad2",
+  "per_seed": {
+    "41": {
+      "H2": {
+        "artifact_bytes": {
+          "marker": 498,
+          "teacher": 176823
+        },
+        "isolated_peak_rss_kib": {
+          "marker": 30592,
+          "teacher": 233484
+        },
+        "quality": true,
+        "resources": true,
+        "speed": true,
+        "speed_ci95": [
+          44.07482631505424,
+          46.428110613050144
+        ],
+        "status": "PASS"
+      },
+      "H3": {
+        "artifact_bytes": {
+          "marker": 498,
+          "mlp": 24998
+        },
+        "isolated_peak_rss_kib": {
+          "marker": 30592,
+          "mlp": 205880
+        },
+        "quality": true,
+        "resources": true,
+        "speed": true,
+        "speed_ci95": [
+          3.164187079513762,
+          3.34291439614753
+        ],
+        "status": "PASS"
+      }
+    },
+    "53": {
+      "H2": {
+        "artifact_bytes": {
+          "marker": 498,
+          "teacher": 176823
+        },
+        "isolated_peak_rss_kib": {
+          "marker": 30592,
+          "teacher": 232200
+        },
+        "quality": true,
+        "resources": true,
+        "speed": true,
+        "speed_ci95": [
+          45.56911700510723,
+          47.56812397501447
+        ],
+        "status": "PASS"
+      },
+      "H3": {
+        "artifact_bytes": {
+          "marker": 498,
+          "mlp": 24998
+        },
+        "isolated_peak_rss_kib": {
+          "marker": 30592,
+          "mlp": 205872
+        },
+        "quality": true,
+        "resources": true,
+        "speed": true,
+        "speed_ci95": [
+          3.1577984091499873,
+          3.3101905753455227
+        ],
+        "status": "PASS"
+      }
+    },
+    "67": {
+      "H2": {
+        "artifact_bytes": {
+          "marker": 498,
+          "teacher": 176823
+        },
+        "isolated_peak_rss_kib": {
+          "marker": 30592,
+          "teacher": 232252
+        },
+        "quality": true,
+        "resources": true,
+        "speed": true,
+        "speed_ci95": [
+          46.2052994191139,
+          47.895843905005606
+        ],
+        "status": "PASS"
+      },
+      "H3": {
+        "artifact_bytes": {
+          "marker": 498,
+          "mlp": 24998
+        },
+        "isolated_peak_rss_kib": {
+          "marker": 30592,
+          "mlp": 205876
+        },
+        "quality": true,
+        "resources": true,
+        "speed": true,
+        "speed_ci95": [
+          3.1581244597694424,
+          3.2873810771615943
+        ],
+        "status": "PASS"
+      }
+    }
+  },
+  "program_seed": 6841,
+  "query_count": 128,
+  "status": "PASS",
+  "study_id": "R70"
+}

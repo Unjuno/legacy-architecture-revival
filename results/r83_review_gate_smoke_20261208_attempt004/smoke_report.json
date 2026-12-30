@@ -1,0 +1,26 @@
+{
+  "limitations": [
+    "All fixture identities and judgments are synthetic and existed only in a temporary directory.",
+    "This does not establish that a real reviewer is independent or that any cue judgment is true.",
+    "No R83 data were generated, no model was loaded or trained, and no benchmark was scored."
+  ],
+  "rejected_cases": {
+    "blank_review_workbook": "independent semantic review gate: review response is incomplete for cue fit_01",
+    "non_approving_disposition": "independent semantic review gate: cue fit_01 is not approved (REVISE)",
+    "non_independent_declaration": "independent semantic review gate: reviewer independence is not declared",
+    "stale_source_hash": "independent semantic review gate: reviewed source file is missing or stale: experiments/r83_logic_inference/README.md"
+  },
+  "runner_wiring": [
+    "generator.py: review gate precedes generate_split(args.split",
+    "train_head.py: review gate precedes load_fit_rows(args.fit_inputs",
+    "evaluate.py: review gate precedes data_rows = read_jsonl(args.inputs)"
+  ],
+  "status": "PASS_REVIEW_GATE_MECHANICS_ONLY",
+  "synthetic_complete_fixture": {
+    "review_attestation_sha256": "28fe63826fa350e4654d9c7236962744cbe56e37a9bbf32cbb2d32c3c626f9cb",
+    "review_workbook_sha256": "57643815a217b992ee0fe2b42185fbb1315cd89dce2e0a4c13840bcafa25d227",
+    "reviewed_cues": 17,
+    "source_manifest_sha256": "704d92dc96bc9e2340f5ce04c1c424d9cf1c55850fa68a2027988141834aaa26",
+    "status": "PASS_INDEPENDENT_SEMANTIC_REVIEW"
+  }
+}

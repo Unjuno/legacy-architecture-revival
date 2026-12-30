@@ -1,0 +1,2604 @@
+{
+  "C_vs_F_word_presence_descriptive": [
+    {
+      "C_only": false,
+      "C_templates": 12,
+      "F_only": false,
+      "F_templates": 12,
+      "word": "sourceentity"
+    },
+    {
+      "C_only": false,
+      "C_templates": 12,
+      "F_only": false,
+      "F_templates": 12,
+      "word": "targetentity"
+    },
+    {
+      "C_only": false,
+      "C_templates": 6,
+      "F_only": false,
+      "F_templates": 11,
+      "word": "the"
+    },
+    {
+      "C_only": false,
+      "C_templates": 7,
+      "F_only": false,
+      "F_templates": 6,
+      "word": "for"
+    },
+    {
+      "C_only": false,
+      "C_templates": 6,
+      "F_only": false,
+      "F_templates": 7,
+      "word": "slot"
+    },
+    {
+      "C_only": false,
+      "C_templates": 4,
+      "F_only": false,
+      "F_templates": 9,
+      "word": "value"
+    },
+    {
+      "C_only": false,
+      "C_templates": 5,
+      "F_only": false,
+      "F_templates": 6,
+      "word": "relation"
+    },
+    {
+      "C_only": false,
+      "C_templates": 1,
+      "F_only": false,
+      "F_templates": 8,
+      "word": "object"
+    },
+    {
+      "C_only": false,
+      "C_templates": 7,
+      "F_only": false,
+      "F_templates": 2,
+      "word": "to"
+    },
+    {
+      "C_only": false,
+      "C_templates": 7,
+      "F_only": false,
+      "F_templates": 1,
+      "word": "of"
+    },
+    {
+      "C_only": true,
+      "C_templates": 7,
+      "F_only": false,
+      "F_templates": 0,
+      "word": "type"
+    },
+    {
+      "C_only": false,
+      "C_templates": 2,
+      "F_only": false,
+      "F_templates": 4,
+      "word": "is"
+    },
+    {
+      "C_only": true,
+      "C_templates": 5,
+      "F_only": false,
+      "F_templates": 0,
+      "word": "class"
+    },
+    {
+      "C_only": false,
+      "C_templates": 1,
+      "F_only": false,
+      "F_templates": 4,
+      "word": "in"
+    },
+    {
+      "C_only": false,
+      "C_templates": 1,
+      "F_only": false,
+      "F_templates": 4,
+      "word": "instance"
+    },
+    {
+      "C_only": false,
+      "C_templates": 0,
+      "F_only": true,
+      "F_templates": 4,
+      "word": "as"
+    },
+    {
+      "C_only": false,
+      "C_templates": 0,
+      "F_only": true,
+      "F_templates": 4,
+      "word": "recorded"
+    },
+    {
+      "C_only": false,
+      "C_templates": 0,
+      "F_only": true,
+      "F_templates": 3,
+      "word": "actual"
+    },
+    {
+      "C_only": true,
+      "C_templates": 3,
+      "F_only": false,
+      "F_templates": 0,
+      "word": "admissible"
+    },
+    {
+      "C_only": true,
+      "C_templates": 3,
+      "F_only": false,
+      "F_templates": 0,
+      "word": "all"
+    },
+    {
+      "C_only": true,
+      "C_templates": 3,
+      "F_only": false,
+      "F_templates": 0,
+      "word": "allowed"
+    },
+    {
+      "C_only": true,
+      "C_templates": 3,
+      "F_only": false,
+      "F_templates": 0,
+      "word": "be"
+    },
+    {
+      "C_only": true,
+      "C_templates": 3,
+      "F_only": false,
+      "F_templates": 0,
+      "word": "belong"
+    },
+    {
+      "C_only": true,
+      "C_templates": 3,
+      "F_only": false,
+      "F_templates": 0,
+      "word": "every"
+    },
+    {
+      "C_only": true,
+      "C_templates": 3,
+      "F_only": false,
+      "F_templates": 0,
+      "word": "must"
+    },
+    {
+      "C_only": false,
+      "C_templates": 0,
+      "F_only": true,
+      "F_templates": 3,
+      "word": "this"
+    }
+  ],
+  "counts": {
+    "exclusive_unigrams_by_label": {
+      "C": 32,
+      "D": 26,
+      "F": 14,
+      "I": 15,
+      "S": 16
+    },
+    "label_exclusive_unigrams": 103,
+    "lineages": 12,
+    "templates": 60,
+    "templates_per_label": {
+      "C": 12,
+      "D": 12,
+      "F": 12,
+      "I": 12,
+      "S": 12
+    },
+    "unique_unigrams": 146
+  },
+  "interpretation_limit": "Token presence is a small-corpus description, not evidence of entailment, naturalness, reviewer acceptance, held-out performance, or H1. The data are authored templates, not independent language samples.",
+  "registry_path": "/workspace/legacy-architecture-revival/experiments/faustus_r75/template_registry_candidate_v8_r7.json",
+  "registry_sha256": "3e9e1ddca1e0c41dbea473c2459bd5e96409d539ebe9f81420d7e041ca78dd50",
+  "scope": "60 template forms from the 12 registered train lineages only; no validation/confirmation text or corpus rows",
+  "script_sha256": "e317c779689f98d4fd2302d6236fab64aa489616811092449ac41231270a369f",
+  "status": "TRAIN_ONLY_LEXICAL_DESCRIPTION",
+  "top_exclusive_words_by_template_frequency": {
+    "C": [
+      {
+        "labels_present": [
+          "C"
+        ],
+        "lineages": [
+          "L002",
+          "L005",
+          "L011"
+        ],
+        "template_count": 3,
+        "token_count": 3,
+        "word": "admissible"
+      },
+      {
+        "labels_present": [
+          "C"
+        ],
+        "lineages": [
+          "L002",
+          "L007",
+          "L011"
+        ],
+        "template_count": 3,
+        "token_count": 3,
+        "word": "all"
+      },
+      {
+        "labels_present": [
+          "C"
+        ],
+        "lineages": [
+          "L003",
+          "L007",
+          "L009"
+        ],
+        "template_count": 3,
+        "token_count": 3,
+        "word": "allowed"
+      },
+      {
+        "labels_present": [
+          "C"
+        ],
+        "lineages": [
+          "L001",
+          "L008",
+          "L012"
+        ],
+        "template_count": 3,
+        "token_count": 3,
+        "word": "be"
+      },
+      {
+        "labels_present": [
+          "C"
+        ],
+        "lineages": [
+          "L002",
+          "L003",
+          "L007"
+        ],
+        "template_count": 3,
+        "token_count": 3,
+        "word": "belong"
+      },
+      {
+        "labels_present": [
+          "C"
+        ],
+        "lineages": [
+          "L001",
+          "L006",
+          "L010"
+        ],
+        "template_count": 3,
+        "token_count": 3,
+        "word": "every"
+      },
+      {
+        "labels_present": [
+          "C"
+        ],
+        "lineages": [
+          "L001",
+          "L003",
+          "L008"
+        ],
+        "template_count": 3,
+        "token_count": 3,
+        "word": "must"
+      },
+      {
+        "labels_present": [
+          "C"
+        ],
+        "lineages": [
+          "L003",
+          "L008"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "any"
+      },
+      {
+        "labels_present": [
+          "C"
+        ],
+        "lineages": [
+          "L005",
+          "L011"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "are"
+      },
+      {
+        "labels_present": [
+          "C"
+        ],
+        "lineages": [
+          "L004",
+          "L012"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "each"
+      },
+      {
+        "labels_present": [
+          "C"
+        ],
+        "lineages": [
+          "L002",
+          "L007"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "fillers"
+      },
+      {
+        "labels_present": [
+          "C"
+        ],
+        "lineages": [
+          "L005",
+          "L011"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "objects"
+      },
+      {
+        "labels_present": [
+          "C"
+        ],
+        "lineages": [
+          "L005",
+          "L009"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "only"
+      },
+      {
+        "labels_present": [
+          "C"
+        ],
+        "lineages": [
+          "L001",
+          "L008"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "permitted"
+      },
+      {
+        "labels_present": [
+          "C"
+        ],
+        "lineages": [
+          "L004",
+          "L010"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "possible"
+      },
+      {
+        "labels_present": [
+          "C"
+        ],
+        "lineages": [
+          "L002",
+          "L009"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "range"
+      },
+      {
+        "labels_present": [
+          "C"
+        ],
+        "lineages": [
+          "L006",
+          "L010"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "required"
+      },
+      {
+        "labels_present": [
+          "C"
+        ],
+        "lineages": [
+          "L002",
+          "L012"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "requires"
+      },
+      {
+        "labels_present": [
+          "C"
+        ],
+        "lineages": [
+          "L012"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "allowable"
+      },
+      {
+        "labels_present": [
+          "C"
+        ],
+        "lineages": [
+          "L002"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "condition"
+      }
+    ],
+    "D": [
+      {
+        "labels_present": [
+          "D"
+        ],
+        "lineages": [
+          "L002",
+          "L005",
+          "L008",
+          "L012"
+        ],
+        "template_count": 4,
+        "token_count": 4,
+        "word": "narrower"
+      },
+      {
+        "labels_present": [
+          "D"
+        ],
+        "lineages": [
+          "L002",
+          "L004",
+          "L006",
+          "L010"
+        ],
+        "template_count": 4,
+        "token_count": 4,
+        "word": "superclass"
+      },
+      {
+        "labels_present": [
+          "D"
+        ],
+        "lineages": [
+          "L001",
+          "L006",
+          "L010"
+        ],
+        "template_count": 3,
+        "token_count": 3,
+        "word": "broader"
+      },
+      {
+        "labels_present": [
+          "D"
+        ],
+        "lineages": [
+          "L001",
+          "L005",
+          "L011"
+        ],
+        "template_count": 3,
+        "token_count": 3,
+        "word": "hierarchy"
+      },
+      {
+        "labels_present": [
+          "D"
+        ],
+        "lineages": [
+          "L001",
+          "L003",
+          "L011"
+        ],
+        "template_count": 3,
+        "token_count": 3,
+        "word": "more"
+      },
+      {
+        "labels_present": [
+          "D"
+        ],
+        "lineages": [
+          "L006",
+          "L008"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "from"
+      },
+      {
+        "labels_present": [
+          "D"
+        ],
+        "lineages": [
+          "L003",
+          "L007"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "general"
+      },
+      {
+        "labels_present": [
+          "D"
+        ],
+        "lineages": [
+          "L004",
+          "L010"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "subclass"
+      },
+      {
+        "labels_present": [
+          "D"
+        ],
+        "lineages": [
+          "L002",
+          "L007"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "taxonomy"
+      },
+      {
+        "labels_present": [
+          "D"
+        ],
+        "lineages": [
+          "L001",
+          "L011"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "than"
+      },
+      {
+        "labels_present": [
+          "D"
+        ],
+        "lineages": [
+          "L010"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "above"
+      },
+      {
+        "labels_present": [
+          "D"
+        ],
+        "lineages": [
+          "L002"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "beneath"
+      },
+      {
+        "labels_present": [
+          "D"
+        ],
+        "lineages": [
+          "L009"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "defines"
+      },
+      {
+        "labels_present": [
+          "D"
+        ],
+        "lineages": [
+          "L008"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "descends"
+      },
+      {
+        "labels_present": [
+          "D"
+        ],
+        "lineages": [
+          "L012"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "generalizes"
+      },
+      {
+        "labels_present": [
+          "D"
+        ],
+        "lineages": [
+          "L006"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "inherits"
+      },
+      {
+        "labels_present": [
+          "D"
+        ],
+        "lineages": [
+          "L004"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "links"
+      },
+      {
+        "labels_present": [
+          "D"
+        ],
+        "lineages": [
+          "L011"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "makes"
+      },
+      {
+        "labels_present": [
+          "D"
+        ],
+        "lineages": [
+          "L004"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "ordering"
+      },
+      {
+        "labels_present": [
+          "D"
+        ],
+        "lineages": [
+          "L005"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "parent"
+      }
+    ],
+    "F": [
+      {
+        "labels_present": [
+          "F"
+        ],
+        "lineages": [
+          "L003",
+          "L004",
+          "L005",
+          "L009"
+        ],
+        "template_count": 4,
+        "token_count": 4,
+        "word": "recorded"
+      },
+      {
+        "labels_present": [
+          "F"
+        ],
+        "lineages": [
+          "L001",
+          "L005",
+          "L011"
+        ],
+        "template_count": 3,
+        "token_count": 3,
+        "word": "actual"
+      },
+      {
+        "labels_present": [
+          "F"
+        ],
+        "lineages": [
+          "L001",
+          "L006",
+          "L011"
+        ],
+        "template_count": 3,
+        "token_count": 3,
+        "word": "this"
+      },
+      {
+        "labels_present": [
+          "F"
+        ],
+        "lineages": [
+          "L006",
+          "L010"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "stored"
+      },
+      {
+        "labels_present": [
+          "F"
+        ],
+        "lineages": [
+          "L008"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "assigned"
+      },
+      {
+        "labels_present": [
+          "F"
+        ],
+        "lineages": [
+          "L004"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "assignment"
+      },
+      {
+        "labels_present": [
+          "F"
+        ],
+        "lineages": [
+          "L011"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "case"
+      },
+      {
+        "labels_present": [
+          "F"
+        ],
+        "lineages": [
+          "L007"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "concrete"
+      },
+      {
+        "labels_present": [
+          "F"
+        ],
+        "lineages": [
+          "L009"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "data"
+      },
+      {
+        "labels_present": [
+          "F"
+        ],
+        "lineages": [
+          "L004"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "gives"
+      },
+      {
+        "labels_present": [
+          "F"
+        ],
+        "lineages": [
+          "L007"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "occupying"
+      },
+      {
+        "labels_present": [
+          "F"
+        ],
+        "lineages": [
+          "L009"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "points"
+      },
+      {
+        "labels_present": [
+          "F"
+        ],
+        "lineages": [
+          "L003"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "serves"
+      },
+      {
+        "labels_present": [
+          "F"
+        ],
+        "lineages": [
+          "L002"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "stores"
+      }
+    ],
+    "I": [
+      {
+        "labels_present": [
+          "I"
+        ],
+        "lineages": [
+          "L001",
+          "L005",
+          "L007",
+          "L009",
+          "L011",
+          "L012"
+        ],
+        "template_count": 6,
+        "token_count": 6,
+        "word": "individual"
+      },
+      {
+        "labels_present": [
+          "I"
+        ],
+        "lineages": [
+          "L001",
+          "L007"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "among"
+      },
+      {
+        "labels_present": [
+          "I"
+        ],
+        "lineages": [
+          "L003",
+          "L011"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "belonging"
+      },
+      {
+        "labels_present": [
+          "I"
+        ],
+        "lineages": [
+          "L004",
+          "L012"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "list"
+      },
+      {
+        "labels_present": [
+          "I"
+        ],
+        "lineages": [
+          "L001",
+          "L002"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "members"
+      },
+      {
+        "labels_present": [
+          "I"
+        ],
+        "lineages": [
+          "L004"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "appears"
+      },
+      {
+        "labels_present": [
+          "I"
+        ],
+        "lineages": [
+          "L011"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "catalog"
+      },
+      {
+        "labels_present": [
+          "I"
+        ],
+        "lineages": [
+          "L001"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "catalogue"
+      },
+      {
+        "labels_present": [
+          "I"
+        ],
+        "lineages": [
+          "L009"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "extension"
+      },
+      {
+        "labels_present": [
+          "I"
+        ],
+        "lineages": [
+          "L003"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "identifies"
+      },
+      {
+        "labels_present": [
+          "I"
+        ],
+        "lineages": [
+          "L004"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "membership"
+      },
+      {
+        "labels_present": [
+          "I"
+        ],
+        "lineages": [
+          "L002"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "register"
+      },
+      {
+        "labels_present": [
+          "I"
+        ],
+        "lineages": [
+          "L008"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "registered"
+      },
+      {
+        "labels_present": [
+          "I"
+        ],
+        "lineages": [
+          "L010"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "roster"
+      },
+      {
+        "labels_present": [
+          "I"
+        ],
+        "lineages": [
+          "L008"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "within"
+      }
+    ],
+    "S": [
+      {
+        "labels_present": [
+          "S"
+        ],
+        "lineages": [
+          "L004",
+          "L010"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "called"
+      },
+      {
+        "labels_present": [
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L012"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "description"
+      },
+      {
+        "labels_present": [
+          "S"
+        ],
+        "lineages": [
+          "L004",
+          "L010"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "named"
+      },
+      {
+        "labels_present": [
+          "S"
+        ],
+        "lineages": [
+          "L009"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "attaches"
+      },
+      {
+        "labels_present": [
+          "S"
+        ],
+        "lineages": [
+          "L008"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "by"
+      },
+      {
+        "labels_present": [
+          "S"
+        ],
+        "lineages": [
+          "L007"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "declares"
+      },
+      {
+        "labels_present": [
+          "S"
+        ],
+        "lineages": [
+          "L004"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "defined"
+      },
+      {
+        "labels_present": [
+          "S"
+        ],
+        "lineages": [
+          "L006"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "field"
+      },
+      {
+        "labels_present": [
+          "S"
+        ],
+        "lineages": [
+          "L008"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "identified"
+      },
+      {
+        "labels_present": [
+          "S"
+        ],
+        "lineages": [
+          "L011"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "listed"
+      },
+      {
+        "labels_present": [
+          "S"
+        ],
+        "lineages": [
+          "L008"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "provides"
+      },
+      {
+        "labels_present": [
+          "S"
+        ],
+        "lineages": [
+          "L002"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "slots"
+      },
+      {
+        "labels_present": [
+          "S"
+        ],
+        "lineages": [
+          "L006"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "specification"
+      },
+      {
+        "labels_present": [
+          "S"
+        ],
+        "lineages": [
+          "L012"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "specifies"
+      },
+      {
+        "labels_present": [
+          "S"
+        ],
+        "lineages": [
+          "L010"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "structure"
+      },
+      {
+        "labels_present": [
+          "S"
+        ],
+        "lineages": [
+          "L004"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "with"
+      }
+    ]
+  },
+  "top_shared_words_by_template_frequency": {
+    "C": [
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L002",
+          "L003",
+          "L004",
+          "L005",
+          "L006",
+          "L007",
+          "L008",
+          "L009",
+          "L010",
+          "L011",
+          "L012"
+        ],
+        "template_count": 12,
+        "token_count": 12,
+        "word": "sourceentity"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L002",
+          "L003",
+          "L004",
+          "L005",
+          "L006",
+          "L007",
+          "L008",
+          "L009",
+          "L010",
+          "L011",
+          "L012"
+        ],
+        "template_count": 12,
+        "token_count": 12,
+        "word": "targetentity"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L004",
+          "L005",
+          "L008",
+          "L009",
+          "L010",
+          "L012"
+        ],
+        "template_count": 7,
+        "token_count": 9,
+        "word": "of"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L002",
+          "L003",
+          "L004",
+          "L006",
+          "L007",
+          "L011",
+          "L012"
+        ],
+        "template_count": 7,
+        "token_count": 8,
+        "word": "to"
+      },
+      {
+        "labels_present": [
+          "C",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L002",
+          "L003",
+          "L005",
+          "L007",
+          "L010",
+          "L011"
+        ],
+        "template_count": 7,
+        "token_count": 7,
+        "word": "for"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "I"
+        ],
+        "lineages": [
+          "L001",
+          "L003",
+          "L005",
+          "L007",
+          "L009",
+          "L010",
+          "L012"
+        ],
+        "template_count": 7,
+        "token_count": 7,
+        "word": "type"
+      },
+      {
+        "labels_present": [
+          "C",
+          "F",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L002",
+          "L005",
+          "L006",
+          "L008",
+          "L010"
+        ],
+        "template_count": 6,
+        "token_count": 6,
+        "word": "slot"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L002",
+          "L004",
+          "L007",
+          "L009",
+          "L010",
+          "L012"
+        ],
+        "template_count": 6,
+        "token_count": 6,
+        "word": "the"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L002",
+          "L004",
+          "L006",
+          "L008",
+          "L010"
+        ],
+        "template_count": 5,
+        "token_count": 5,
+        "word": "class"
+      },
+      {
+        "labels_present": [
+          "C",
+          "F",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L003",
+          "L005",
+          "L007",
+          "L011"
+        ],
+        "template_count": 5,
+        "token_count": 5,
+        "word": "relation"
+      },
+      {
+        "labels_present": [
+          "C",
+          "F"
+        ],
+        "lineages": [
+          "L001",
+          "L003",
+          "L006",
+          "L010"
+        ],
+        "template_count": 4,
+        "token_count": 4,
+        "word": "value"
+      },
+      {
+        "labels_present": [
+          "C",
+          "F"
+        ],
+        "lineages": [
+          "L004",
+          "L012"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "filler"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L006",
+          "L010"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "is"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L008"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "a"
+      },
+      {
+        "labels_present": [
+          "C",
+          "I"
+        ],
+        "lineages": [
+          "L001"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "an"
+      }
+    ],
+    "D": [
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L002",
+          "L003",
+          "L004",
+          "L005",
+          "L006",
+          "L007",
+          "L008",
+          "L009",
+          "L010",
+          "L011",
+          "L012"
+        ],
+        "template_count": 12,
+        "token_count": 12,
+        "word": "sourceentity"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L002",
+          "L003",
+          "L004",
+          "L005",
+          "L006",
+          "L007",
+          "L008",
+          "L009",
+          "L010",
+          "L011",
+          "L012"
+        ],
+        "template_count": 12,
+        "token_count": 12,
+        "word": "targetentity"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L002",
+          "L003",
+          "L004",
+          "L005",
+          "L007",
+          "L008",
+          "L009",
+          "L010",
+          "L011",
+          "L012"
+        ],
+        "template_count": 11,
+        "token_count": 14,
+        "word": "the"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L002",
+          "L003",
+          "L005",
+          "L006",
+          "L007",
+          "L008",
+          "L009",
+          "L011",
+          "L012"
+        ],
+        "template_count": 10,
+        "token_count": 15,
+        "word": "class"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L003",
+          "L007",
+          "L009",
+          "L011"
+        ],
+        "template_count": 4,
+        "token_count": 4,
+        "word": "a"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "I"
+        ],
+        "lineages": [
+          "L003",
+          "L004",
+          "L010",
+          "L012"
+        ],
+        "template_count": 4,
+        "token_count": 4,
+        "word": "type"
+      },
+      {
+        "labels_present": [
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L005",
+          "L007",
+          "L009"
+        ],
+        "template_count": 3,
+        "token_count": 3,
+        "word": "as"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L008",
+          "L012"
+        ],
+        "template_count": 3,
+        "token_count": 3,
+        "word": "in"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L003",
+          "L010"
+        ],
+        "template_count": 3,
+        "token_count": 3,
+        "word": "is"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L005",
+          "L007",
+          "L009"
+        ],
+        "template_count": 3,
+        "token_count": 3,
+        "word": "of"
+      },
+      {
+        "labels_present": [
+          "D",
+          "I"
+        ],
+        "lineages": [
+          "L006",
+          "L011"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "classification"
+      },
+      {
+        "labels_present": [
+          "D",
+          "F"
+        ],
+        "lineages": [
+          "L001",
+          "L011"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "specific"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "I"
+        ],
+        "lineages": [
+          "L008"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "category"
+      },
+      {
+        "labels_present": [
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L006"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "its"
+      },
+      {
+        "labels_present": [
+          "D",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L005"
+        ],
+        "template_count": 1,
+        "token_count": 1,
+        "word": "lists"
+      }
+    ],
+    "F": [
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L002",
+          "L003",
+          "L004",
+          "L005",
+          "L006",
+          "L007",
+          "L008",
+          "L009",
+          "L010",
+          "L011",
+          "L012"
+        ],
+        "template_count": 12,
+        "token_count": 12,
+        "word": "sourceentity"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L002",
+          "L003",
+          "L004",
+          "L005",
+          "L006",
+          "L007",
+          "L008",
+          "L009",
+          "L010",
+          "L011",
+          "L012"
+        ],
+        "template_count": 12,
+        "token_count": 12,
+        "word": "targetentity"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L002",
+          "L003",
+          "L004",
+          "L005",
+          "L006",
+          "L007",
+          "L008",
+          "L009",
+          "L010",
+          "L012"
+        ],
+        "template_count": 11,
+        "token_count": 17,
+        "word": "the"
+      },
+      {
+        "labels_present": [
+          "C",
+          "F"
+        ],
+        "lineages": [
+          "L001",
+          "L002",
+          "L003",
+          "L004",
+          "L006",
+          "L007",
+          "L009",
+          "L011",
+          "L012"
+        ],
+        "template_count": 9,
+        "token_count": 9,
+        "word": "value"
+      },
+      {
+        "labels_present": [
+          "C",
+          "F",
+          "I"
+        ],
+        "lineages": [
+          "L001",
+          "L002",
+          "L003",
+          "L005",
+          "L006",
+          "L008",
+          "L010",
+          "L011"
+        ],
+        "template_count": 8,
+        "token_count": 8,
+        "word": "object"
+      },
+      {
+        "labels_present": [
+          "C",
+          "F",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L002",
+          "L004",
+          "L005",
+          "L008",
+          "L010",
+          "L012"
+        ],
+        "template_count": 7,
+        "token_count": 7,
+        "word": "slot"
+      },
+      {
+        "labels_present": [
+          "C",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L002",
+          "L003",
+          "L005",
+          "L006",
+          "L010",
+          "L012"
+        ],
+        "template_count": 6,
+        "token_count": 6,
+        "word": "for"
+      },
+      {
+        "labels_present": [
+          "C",
+          "F",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L003",
+          "L005",
+          "L007",
+          "L009",
+          "L011"
+        ],
+        "template_count": 6,
+        "token_count": 6,
+        "word": "relation"
+      },
+      {
+        "labels_present": [
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L002",
+          "L003",
+          "L007",
+          "L011"
+        ],
+        "template_count": 4,
+        "token_count": 4,
+        "word": "as"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L009",
+          "L011",
+          "L012"
+        ],
+        "template_count": 4,
+        "token_count": 4,
+        "word": "in"
+      },
+      {
+        "labels_present": [
+          "C",
+          "F",
+          "I"
+        ],
+        "lineages": [
+          "L002",
+          "L006",
+          "L009",
+          "L012"
+        ],
+        "template_count": 4,
+        "token_count": 4,
+        "word": "instance"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L005",
+          "L006",
+          "L008"
+        ],
+        "template_count": 4,
+        "token_count": 4,
+        "word": "is"
+      },
+      {
+        "labels_present": [
+          "F",
+          "I"
+        ],
+        "lineages": [
+          "L002",
+          "L010"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "entry"
+      },
+      {
+        "labels_present": [
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L009",
+          "L011"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "its"
+      },
+      {
+        "labels_present": [
+          "F",
+          "I"
+        ],
+        "lineages": [
+          "L002",
+          "L008"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "particular"
+      }
+    ],
+    "I": [
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L002",
+          "L003",
+          "L004",
+          "L005",
+          "L006",
+          "L007",
+          "L008",
+          "L009",
+          "L010",
+          "L011",
+          "L012"
+        ],
+        "template_count": 12,
+        "token_count": 12,
+        "word": "sourceentity"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L002",
+          "L003",
+          "L004",
+          "L005",
+          "L006",
+          "L007",
+          "L008",
+          "L009",
+          "L010",
+          "L011",
+          "L012"
+        ],
+        "template_count": 12,
+        "token_count": 12,
+        "word": "targetentity"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L002",
+          "L003",
+          "L004",
+          "L005",
+          "L006",
+          "L007",
+          "L009",
+          "L010",
+          "L011"
+        ],
+        "template_count": 10,
+        "token_count": 14,
+        "word": "the"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L002",
+          "L005",
+          "L006",
+          "L007",
+          "L009",
+          "L012"
+        ],
+        "template_count": 7,
+        "token_count": 7,
+        "word": "class"
+      },
+      {
+        "labels_present": [
+          "C",
+          "F",
+          "I"
+        ],
+        "lineages": [
+          "L002",
+          "L004",
+          "L006",
+          "L008",
+          "L011",
+          "L012"
+        ],
+        "template_count": 6,
+        "token_count": 6,
+        "word": "object"
+      },
+      {
+        "labels_present": [
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L002",
+          "L003",
+          "L005",
+          "L008",
+          "L011"
+        ],
+        "template_count": 5,
+        "token_count": 5,
+        "word": "as"
+      },
+      {
+        "labels_present": [
+          "C",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L002",
+          "L004",
+          "L007",
+          "L010"
+        ],
+        "template_count": 4,
+        "token_count": 4,
+        "word": "for"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L004",
+          "L005",
+          "L009",
+          "L012"
+        ],
+        "template_count": 4,
+        "token_count": 4,
+        "word": "in"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L002",
+          "L009",
+          "L012"
+        ],
+        "template_count": 4,
+        "token_count": 4,
+        "word": "of"
+      },
+      {
+        "labels_present": [
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L002",
+          "L007",
+          "L012"
+        ],
+        "template_count": 3,
+        "token_count": 3,
+        "word": "its"
+      },
+      {
+        "labels_present": [
+          "C",
+          "I"
+        ],
+        "lineages": [
+          "L005",
+          "L008",
+          "L010"
+        ],
+        "template_count": 3,
+        "token_count": 3,
+        "word": "member"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L003",
+          "L006",
+          "L011"
+        ],
+        "template_count": 3,
+        "token_count": 3,
+        "word": "to"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L005",
+          "L008"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "a"
+      },
+      {
+        "labels_present": [
+          "C",
+          "I"
+        ],
+        "lineages": [
+          "L003",
+          "L011"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "an"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "I"
+        ],
+        "lineages": [
+          "L004",
+          "L008"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "category"
+      }
+    ],
+    "S": [
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L002",
+          "L003",
+          "L004",
+          "L005",
+          "L006",
+          "L007",
+          "L008",
+          "L009",
+          "L010",
+          "L011",
+          "L012"
+        ],
+        "template_count": 12,
+        "token_count": 12,
+        "word": "sourceentity"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L002",
+          "L003",
+          "L004",
+          "L005",
+          "L006",
+          "L007",
+          "L008",
+          "L009",
+          "L010",
+          "L011",
+          "L012"
+        ],
+        "template_count": 12,
+        "token_count": 12,
+        "word": "targetentity"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L002",
+          "L003",
+          "L005",
+          "L006",
+          "L007",
+          "L009",
+          "L010",
+          "L011",
+          "L012"
+        ],
+        "template_count": 9,
+        "token_count": 10,
+        "word": "the"
+      },
+      {
+        "labels_present": [
+          "C",
+          "F",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L002",
+          "L003",
+          "L005",
+          "L006",
+          "L008",
+          "L009",
+          "L010",
+          "L011"
+        ],
+        "template_count": 9,
+        "token_count": 9,
+        "word": "relation"
+      },
+      {
+        "labels_present": [
+          "F",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L002",
+          "L003",
+          "L006",
+          "L007",
+          "L008",
+          "L011"
+        ],
+        "template_count": 7,
+        "token_count": 8,
+        "word": "frame"
+      },
+      {
+        "labels_present": [
+          "C",
+          "F",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L004",
+          "L005",
+          "L007",
+          "L009",
+          "L011",
+          "L012"
+        ],
+        "template_count": 7,
+        "token_count": 7,
+        "word": "slot"
+      },
+      {
+        "labels_present": [
+          "C",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L002",
+          "L005",
+          "L007",
+          "L011",
+          "L012"
+        ],
+        "template_count": 5,
+        "token_count": 5,
+        "word": "for"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L004",
+          "L008",
+          "L010"
+        ],
+        "template_count": 3,
+        "token_count": 3,
+        "word": "a"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L004",
+          "L009",
+          "L012"
+        ],
+        "template_count": 3,
+        "token_count": 3,
+        "word": "class"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L006"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "in"
+      },
+      {
+        "labels_present": [
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L006",
+          "L010"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "includes"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L004",
+          "L011"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "is"
+      },
+      {
+        "labels_present": [
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L001",
+          "L002"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "its"
+      },
+      {
+        "labels_present": [
+          "C",
+          "D",
+          "F",
+          "I",
+          "S"
+        ],
+        "lineages": [
+          "L002",
+          "L010"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "of"
+      },
+      {
+        "labels_present": [
+          "F",
+          "S"
+        ],
+        "lineages": [
+          "L003",
+          "L008"
+        ],
+        "template_count": 2,
+        "token_count": 2,
+        "word": "position"
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "counts_by_role": {
+    "body1": {
+      "assigned_to": 6,
+      "contains": 6,
+      "derived_from": 6,
+      "precedes": 6
+    },
+    "body2": {
+      "assigned_to": 6,
+      "contains": 6,
+      "derived_from": 6,
+      "precedes": 6
+    },
+    "head": {
+      "assigned_to": 6,
+      "contains": 6,
+      "derived_from": 6,
+      "precedes": 6
+    }
+  },
+  "dataset_generated": false,
+  "errors": [],
+  "independent_reviewer_status": "NOT_AVAILABLE",
+  "schema_count": 24,
+  "schema_orientation_answer_cells": 96,
+  "status": "PASS_DESIGN_MATRIX",
+  "unused_counts": {
+    "assigned_to": 6,
+    "contains": 6,
+    "derived_from": 6,
+    "precedes": 6
+  }
+}

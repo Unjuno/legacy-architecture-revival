@@ -1,0 +1,23 @@
+{
+  "candidate_extension_count": 16,
+  "conclusion_differs_from_prerequisite": true,
+  "facts": [
+    "p(a)"
+  ],
+  "fixed_points": [],
+  "literal_self_excluding_other_rule_restriction_passes": true,
+  "reiter_extension_count": 0,
+  "rule": {
+    "conclusion": "not q(a)",
+    "justifications": [
+      "q(a)"
+    ],
+    "prerequisites": [
+      "p(a)"
+    ]
+  },
+  "scope": "authored finite propositional edge case; does not test upstream data/code or corpus occurrence",
+  "scope_ambiguity_demonstrated": true,
+  "strong_including_self_restriction_passes": false,
+  "syntax_bounds_pass": true
+}

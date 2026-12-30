@@ -1,0 +1,9 @@
+# FraCaS / NatLog source follow-up — attempt 002
+
+**Status: `ADVANCE_TO_H1_PROTOCOL_DRAFT_ONLY`; source payload `NOT_ACCESSED`; H1/H2/H3 `NOT_RUN`.**
+
+Primary-source follow-up distinguishes the 2007 NatLog conference paper from MacCartney's 2009 dissertation version. The 2007 paper reports 75 “applicable” FraCaS items at 76.00% accuracy and 183 used items overall at 59.56%; it excluded 12 degenerate and 151 multiple-premise items. It says the original 69 atomic training problems were custom-designed rather than sampled to estimate a natural distribution. The dissertation's later system uses 2,449 manually annotated atomic edits and explicitly encodes non-intersective adjective deletions such as `former`/`fake`. These are different versions and must not be conflated. They document representation and search-scope hypotheses, but do not prove historical cause.
+
+The official WHiC repo metadata is pinned at `d3847c4009874017b39680d942755ebfcd0f6965`; its README declares CC BY-SA 4.0, describes WordNet example contexts and official train/dev/test files, and its paper defines a 22,781-example context-sensitive directional hypernymy task. The public MiniLM model metadata is pinned at `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`, Apache-2.0, non-gated, with a 90,868,376-byte safetensors file. Repository trees and model metadata only were read; no data or model payload was fetched. HyperLex was not selected because its paper declares CC BY-NC-ND 4.0 and its task is uncontextualized graded word-pair judgments.
+
+The proposed A/B/C fixed-engine H1 comparison is a draft only. It requires data-free engine/parser/alignment audit, exact artifact hashes, WHiC pair-leakage controls, and a CPU budget profile before any payload. It is not a historical NatLog reproduction or full FAUSTUS result. See the [H1 protocol draft](../../research/FRACAS_WHiC_H1_PREREGISTRATION_DRAFT_20261210.md).

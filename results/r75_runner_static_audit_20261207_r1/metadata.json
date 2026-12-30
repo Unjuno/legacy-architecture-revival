@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-07",
+  "status": "STATIC_REVIEW_COMPLETE_NO_SCORING",
+  "study": "R75 FAUSTUS relation-structure H1 implementation",
+  "review_type": "source-level code/protocol trace",
+  "tests_run": false,
+  "data_or_model_assets_opened": false,
+  "files_reviewed": {
+    "scripts/run_faustus_r75_h1.py": "af29c0a6d50332b6b93679ccd9e107f3e153543aea996c8d3569bdd5031f48d2",
+    "scripts/verify_faustus_r75_h1.py": "007d5cf890dbf937825f1f52e31eee57aaa4ffd16ac61296dcdd1e60a445fd55",
+    "scripts/verify_faustus_r75_corpus.py": "4ac0108764bd451c7df619631cf3dc5e11e554edb9f1e08afc7d11a971fd1a79",
+    "scripts/verify_faustus_r75_template_registry.py": "d21b8895cfa3c6728850519c0ea2d6b914bc9c4f44769e6d01cf5ecc3f5c14b3",
+    "research/R75_PREREGISTRATION_AMENDMENT_001.md": "30937d3716b5882712796bb67694dafe47d82094260fc796d0bd3f8ee745ec1d",
+    "research/R75_PREREGISTRATION_AMENDMENT_005.md": "04a28e8bbcc533c84628411cb17250d12c00d37b5d279a289706b0f51ac306f5",
+    "research/R75_H1_RUNNER_IMPLEMENTATION.md": "8261cf4a885b221cc40db992490c63644e21fcbaf0771ea197c439e4d5f7cf5"
+  },
+  "findings": [
+    "Registry freeze and independent development archive checks precede model loading/fitting.",
+    "Confirmation requires and verifies a separate gate before scoring.",
+    "H1 verifier refits and replays model and graph outcomes, but does not reproduce OS timing or peak RSS.",
+    "R75 route time is composed from timed components; JSONL loading, model loading, offline fitting and training feature construction are outside it, while evaluation encoder calls are charged to B and array assembly is not separately timed.",
+    "No R75 H1/H2/H3 result exists; independent 140-form human semantic review remains the gate."
+  ],
+  "decision": "CONDITIONAL_STATIC_READINESS_ONLY",
+  "limitations": [
+    "Not an independent human semantic review.",
+    "Not a runtime test and not a real-archive verifier replay.",
+    "No speed, memory advantage, or historical-cause claim."
+  ]
+}

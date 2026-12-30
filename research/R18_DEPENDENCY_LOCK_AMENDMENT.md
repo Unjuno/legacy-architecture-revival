@@ -1,0 +1,3 @@
+# R18 dependency lock amendment
+
+Date: 2026-12-04, before data generation and model inference. The first dependency setup used exact direct pins but allowed the package resolver to choose transitive versions. That setup has not been used to generate or score R18 data. To make the run reproducible, `experiments/r18_minilm_h1/requirements-lock.txt` now pins the full Python 3.12 dependency closure and wheel SHA-256 hashes; it supersedes use of the direct-pins file for execution. The direct-pins file remains the lock input. The clean execution environment will be created from the hash lock, and its full `pip freeze` plus Python/pip/platform record will be archived before generation.

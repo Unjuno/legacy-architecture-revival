@@ -1,0 +1,24 @@
+{
+  "archive_integrity": {
+    "errors": [],
+    "listed_files": 69
+  },
+  "archive_sha256sums_file_sha256": "48fabce41550e116627e367f7f49ebea7e897970802f8ce1eac73d7330738fc4",
+  "matches_archived_verification": true,
+  "replay_wrapper_sha256": "5bcc272d0a74beb460bdaf14a61696da99e255931867216bb2c2b23cc3cd8b9f",
+  "scope_limit": "Replays only the archived exact-output audit in a temporary copy. It does not rerun timings or graph generation, re-adjudicate the preregistered latency bootstrap, establish semantic fidelity, or demonstrate general architectural superiority.",
+  "source_archive": "results/faustus_r21b_search_comparison_20261205_r1",
+  "source_file_count": 70,
+  "source_tree_unchanged_after_replay": true,
+  "status": "INDEPENDENT_ARCHIVE_REPLAY_PASS",
+  "verification_result": {
+    "error_count": 0,
+    "errors": [],
+    "expected_instances": 60,
+    "independent_audit": "PASS",
+    "instances": 60
+  },
+  "verifier_exit_code": 0,
+  "verifier_script_sha256": "ace07711083994b0a520f62a5ea26518d6fd4a10affe597c1c6740031e075fb8",
+  "verifier_stderr": ""
+}

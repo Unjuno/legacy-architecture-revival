@@ -1,0 +1,42 @@
+{
+  "correct_count": 1600,
+  "direct_teacher_output_group_count": 0,
+  "direct_teacher_output_group_failures": 0,
+  "direct_teacher_parse_failure_groups": 0,
+  "direct_teacher_parse_success_groups": 0,
+  "errors": {},
+  "expected_h2_groups": [],
+  "expected_prediction_rows": 1600,
+  "expected_routes": [
+    "O"
+  ],
+  "partition": "development",
+  "pooled_accuracy_descriptive_only": 1.0,
+  "prediction_count": 1600,
+  "predictions_path_sha256": "8535337ced4ebf07e18b09dbaa68c29d5745b98dcbc0009a62aedbbb8f00f1b6",
+  "route_cells": {
+    "O|all": {
+      "accuracy": 1.0,
+      "correct": 1600,
+      "count": 1600
+    }
+  },
+  "routes": {
+    "O": {
+      "accuracy": 1.0,
+      "correct": 1600,
+      "count": 1600
+    }
+  },
+  "scope": "independent replay of predictions and strict raw Direct-D output alignment; does not validate model generation quality",
+  "status": "PASS",
+  "strata": {
+    "O|all|11|development|16": {
+      "accuracy": 1.0,
+      "correct": 1600,
+      "count": 1600
+    }
+  },
+  "world_count": 100,
+  "worlds_path_sha256": "c4300e4d5c1c7bfd4dd0df204b996c1aba594d3f039431a1480d8469fd383e05"
+}

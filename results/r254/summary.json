@@ -1,0 +1,137 @@
+{
+  "reconstruct_ms": 6.4899952,
+  "16": {
+    "ask_ms": 1.8330299666666665,
+    "changed": 0,
+    "16": {
+      "accuracy": 0.9710762775541583,
+      "exact": 36,
+      "included": 36,
+      "majority": 45,
+      "gained": 0,
+      "lost": 0,
+      "better": 0,
+      "worse": 0,
+      "update_ms": 1.89314585
+    },
+    "1024": {
+      "accuracy": 0.9691596620299974,
+      "exact": 35,
+      "included": 44,
+      "majority": 42,
+      "gained": 0,
+      "lost": 0,
+      "better": 0,
+      "worse": 0,
+      "update_ms": 2.676950183333333
+    }
+  },
+  "64": {
+    "ask_ms": 3.0390129,
+    "changed": 58,
+    "16": {
+      "accuracy": 0.9674789454659034,
+      "exact": 35,
+      "included": 36,
+      "majority": 46,
+      "gained": 0,
+      "lost": 1,
+      "better": 5,
+      "worse": 12,
+      "update_ms": 1.8935981499999999
+    },
+    "1024": {
+      "accuracy": 0.9652259000115859,
+      "exact": 34,
+      "included": 45,
+      "majority": 44,
+      "gained": 1,
+      "lost": 2,
+      "better": 6,
+      "worse": 13,
+      "update_ms": 2.8253125
+    }
+  },
+  "256": {
+    "ask_ms": 5.054077866666666,
+    "changed": 58,
+    "16": {
+      "accuracy": 0.9724693321779798,
+      "exact": 34,
+      "included": 36,
+      "majority": 45,
+      "gained": 0,
+      "lost": 2,
+      "better": 7,
+      "worse": 10,
+      "update_ms": 1.9083072833333334
+    },
+    "1024": {
+      "accuracy": 0.9741195034564012,
+      "exact": 34,
+      "included": 43,
+      "majority": 42,
+      "gained": 1,
+      "lost": 2,
+      "better": 8,
+      "worse": 11,
+      "update_ms": 2.68569785
+    }
+  },
+  "1024": {
+    "ask_ms": 15.212901650000001,
+    "changed": 58,
+    "16": {
+      "accuracy": 0.9679108094722225,
+      "exact": 34,
+      "included": 36,
+      "majority": 46,
+      "gained": 0,
+      "lost": 2,
+      "better": 7,
+      "worse": 11,
+      "update_ms": 2.0903794833333333
+    },
+    "1024": {
+      "accuracy": 0.9742458102624915,
+      "exact": 34,
+      "included": 43,
+      "majority": 42,
+      "gained": 1,
+      "lost": 2,
+      "better": 9,
+      "worse": 10,
+      "update_ms": 2.7175907833333333
+    }
+  },
+  "blocks": [
+    {
+      "seed": 24901,
+      "n": 22,
+      "delta": 0.0022918941821804305,
+      "ci": [
+        -0.005330891398823389,
+        0.010788534420014529
+      ]
+    },
+    {
+      "seed": 24902,
+      "n": 21,
+      "delta": -0.002678949213918236,
+      "ci": [
+        -0.0069691415316587655,
+        0.00035120713383254436
+      ]
+    },
+    {
+      "seed": 24903,
+      "n": 17,
+      "delta": 0.018294420907879708,
+      "ci": [
+        -0.0008576598671549658,
+        0.04326760590930973
+      ]
+    }
+  ],
+  "H06": "UNCERTAIN"
+}

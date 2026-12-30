@@ -1,0 +1,41 @@
+{
+  "test_n": 154,
+  "bootstrap_replicates": 10000,
+  "interval": "two-sided percentile 95%, test DFA resampled as paired unit",
+  "baseline_equivalent": 59,
+  "seeds": {
+    "11": {
+      "model_equivalent": 1,
+      "paired_delta_pp": -37.66233766233766,
+      "ci95_pp": [
+        -46.103896103896105,
+        -29.87012987012987
+      ],
+      "model_valid": 122,
+      "model_observed_fit": 6,
+      "baseline_all_valid": 154
+    },
+    "22": {
+      "model_equivalent": 0,
+      "paired_delta_pp": -38.311688311688314,
+      "ci95_pp": [
+        -46.103896103896105,
+        -30.519480519480517
+      ],
+      "model_valid": 115,
+      "model_observed_fit": 3,
+      "baseline_all_valid": 154
+    },
+    "33": {
+      "model_equivalent": 0,
+      "paired_delta_pp": -38.311688311688314,
+      "ci95_pp": [
+        -46.103896103896105,
+        -31.16883116883117
+      ],
+      "model_valid": 109,
+      "model_observed_fit": 3,
+      "baseline_all_valid": 154
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "cpu_model": "NOT_MEASURED_FOR_THIS_NONBENCHMARK_PREFLIGHT",
+  "gpu": "NOT_USED",
+  "logical_cpus": 5,
+  "machine": "x86_64",
+  "memory": "NOT_MEASURED_FOR_THIS_NONBENCHMARK_PREFLIGHT",
+  "models_fit": false,
+  "network": "HTTPS requests to GitHub metadata and 25 pinned Aug payload URLs only",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "predictions_generated": false,
+  "processor": "NOT_AVAILABLE",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+}

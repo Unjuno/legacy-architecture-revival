@@ -1,0 +1,103 @@
+{
+  "schema": "lar-r98-view-application-semantic-contract-v2",
+  "status": "AUTHOR_DRAFT_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
+  "scope": "Four data-free minimal fixtures correcting R98 r1 endpoint, clause-scope, and compatibility-sidecar defects. Not benchmark rows, a split, or a model evaluation.",
+  "link_semantics": {
+    "I": "individual instance -> type",
+    "D": "subtype -> supertype",
+    "S": "frame type -> role slot",
+    "C": "role slot -> admissible filler type",
+    "F": "role slot -> actual filler individual",
+    "V": "source type -> contextual alternate type"
+  },
+  "decision_semantics": {
+    "violation": "actual filler type is disjoint from at least one active C target type, using only the explicit disjointness sidecar",
+    "repair": "V target is a subtype of every active C target type under D",
+    "accept": "exactly one repair candidate, or a unique most-specific candidate under D",
+    "otherwise": "NO_REPAIR when violation has no repair; DEFER when repairing candidates are tied or incomparable"
+  },
+  "cases": [
+    {
+      "id": "R98V2_C_SLOT_BINDING",
+      "entities": {"r": "role_slot", "Good": "type"},
+      "clauses": [
+        {"text": "Role slot r permits only fillers of type Good.", "edges": [["r", "C", "Good"]]}
+      ],
+      "disjointness": [],
+      "intended_check": "C originates at the explicit role-slot node r; Good is the admissible filler type."
+    },
+    {
+      "id": "R98V2_F_SLOT_BINDING",
+      "entities": {"r": "role_slot", "a": "individual"},
+      "clauses": [
+        {"text": "Role slot r is currently filled by entity a.", "edges": [["r", "F", "a"]]}
+      ],
+      "disjointness": [],
+      "intended_check": "F originates at the explicit role-slot node r and targets actual filler a."
+    },
+    {
+      "id": "R98V2_SINGLE_REPAIR",
+      "entities": {
+        "ev": "event_instance", "e": "type", "r": "role_slot", "a": "individual",
+        "Bad": "type", "Good": "type", "Repair": "type"
+      },
+      "clauses": [
+        {"text": "Event ev is an instance of frame type e.", "edges": [["ev", "I", "e"]]},
+        {"text": "Frame type e uses role slot r as its patient position.", "edges": [["e", "S", "r"]]},
+        {"text": "Role slot r is currently filled by entity a.", "edges": [["r", "F", "a"]]},
+        {"text": "Entity a is an instance of type Bad.", "edges": [["a", "I", "Bad"]]},
+        {"text": "Role slot r permits only fillers of type Good.", "edges": [["r", "C", "Good"]]},
+        {"text": "In this context, type Bad has the alternate view type Repair.", "edges": [["Bad", "V", "Repair"]]},
+        {"text": "Type Repair is a subtype of type Good.", "edges": [["Repair", "D", "Good"]]}
+      ],
+      "disjointness": [["Bad", "Good"]],
+      "mechanics": {"event": "ev", "filler": "a", "expected_decision": {"status": "ACCEPT", "views": ["Repair"]}},
+      "intended_check": "The event-instance I edge is required to reach the frame type before S reaches the slot; one explicit violation has one compatible repair."
+    },
+    {
+      "id": "R98V2_MULTI_CONSTRAINT_NO_REPAIR",
+      "entities": {
+        "ev": "event_instance", "e": "type", "r": "role_slot", "a": "individual",
+        "Bad": "type", "Good": "type", "Other": "type"
+      },
+      "clauses": [
+        {"text": "Event ev is an instance of frame type e.", "edges": [["ev", "I", "e"]]},
+        {"text": "Frame type e uses role slot r as its patient position.", "edges": [["e", "S", "r"]]},
+        {"text": "Role slot r is currently filled by entity a.", "edges": [["r", "F", "a"]]},
+        {"text": "Entity a is an instance of type Bad.", "edges": [["a", "I", "Bad"]]},
+        {"text": "Role slot r permits fillers of type Good.", "edges": [["r", "C", "Good"]]},
+        {"text": "Role slot r also permits fillers of type Other.", "edges": [["r", "C", "Other"]]},
+        {"text": "In this context, type Bad has the alternate view type Good.", "edges": [["Bad", "V", "Good"]]}
+      ],
+      "disjointness": [["Bad", "Good"]],
+      "mechanics": {"event": "ev", "filler": "a", "expected_decision": {"status": "NO_REPAIR", "views": []}},
+      "intended_check": "Bad conflicts with one active constraint, but the view target Good is not declared a subtype of Other; it must not be accepted as a repair."
+    },
+    {
+      "id": "R98V2_SPECIFIC_REPAIR",
+      "entities": {
+        "ev": "event_instance", "e": "type", "r": "role_slot", "a": "individual",
+        "Bad": "type", "Good": "type", "RepairOne": "type", "RepairTwo": "type"
+      },
+      "clauses": [
+        {"text": "Event ev is an instance of frame type e.", "edges": [["ev", "I", "e"]]},
+        {"text": "Frame type e uses role slot r as its patient position.", "edges": [["e", "S", "r"]]},
+        {"text": "Role slot r is currently filled by entity a.", "edges": [["r", "F", "a"]]},
+        {"text": "Entity a is an instance of type Bad.", "edges": [["a", "I", "Bad"]]},
+        {"text": "Role slot r permits only fillers of type Good.", "edges": [["r", "C", "Good"]]},
+        {"text": "The contextual views of Bad are RepairOne and RepairTwo.", "edges": [["Bad", "V", "RepairOne"], ["Bad", "V", "RepairTwo"]]},
+        {"text": "RepairOne is a subtype of Good.", "edges": [["RepairOne", "D", "Good"]]},
+        {"text": "RepairTwo is a subtype of RepairOne.", "edges": [["RepairTwo", "D", "RepairOne"]]}
+      ],
+      "disjointness": [["Bad", "Good"]],
+      "mechanics": {"event": "ev", "filler": "a", "expected_decision": {"status": "ACCEPT", "views": ["RepairTwo"]}},
+      "intended_check": "Both view targets repair the conflict; RepairTwo is uniquely more specific by the explicit D chain."
+    }
+  ],
+  "review_requirements": [
+    "Independent reviewer checks every clause-to-edge entailment and direction without using A-v1/A-v2 predictions.",
+    "Independent reviewer checks each declared disjointness fact and intended violation/repair decision.",
+    "A separate parser/oracle implementation must consume the written link and decision semantics, not import this JSON's edge arrays as parsed outputs.",
+    "Do not score the symbolic baseline, fit a model, generate split rows, or claim H1/H2/H3 until review and the preregistered competence gate pass."
+  ]
+}

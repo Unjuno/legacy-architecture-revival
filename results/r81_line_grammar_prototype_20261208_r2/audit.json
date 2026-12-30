@@ -1,0 +1,27 @@
+{
+  "aliases": [
+    "copper",
+    "cedar",
+    "harbor",
+    "comet"
+  ],
+  "all_tokenizer_roundtrips_exact": true,
+  "counts_by_type": {
+    "cpt": 608,
+    "qe": 216
+  },
+  "enumerated_ir_count": 824,
+  "errors": [],
+  "limitations": [
+    "Finite synthetic exhaustive domain over four aliases, two states, at most two parents, and eight frozen probabilities.",
+    "Does not assess learned decoding, language understanding, full corpus generation, or H1/H2/H3.",
+    "Independent semantic review and a new preregistration remain required before any data generation."
+  ],
+  "malformed_rejected": 8,
+  "malformed_total": 8,
+  "max_token_length": 23,
+  "model": "google/flan-t5-small",
+  "revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+  "status": "PASS_DATA_FREE_MECHANICS",
+  "tokenizer_class": "T5TokenizerFast"
+}

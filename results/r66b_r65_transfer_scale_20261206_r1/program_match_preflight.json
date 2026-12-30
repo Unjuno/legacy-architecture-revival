@@ -1,0 +1,15 @@
+{
+  "config_sha256": "4024883801b1ef944d00b53e778badd85e642a3b3efb611c8159a1bb9268cbc6",
+  "errors": [],
+  "extraction_sha256": "de24257ce4b955ab69d087d9217aa855758ba94c21d6c86eeed01ce3fe7ade1e",
+  "hidden_program_seed": 6530,
+  "source_sha256": "9164d50d9fb970eb171a2d1597b8f475c1ba616558a4a2c58ccfae021d76c8b1",
+  "status": "PASS",
+  "study_id": "R66b",
+  "teacher_program_seed": 6530,
+  "teacher_seeds": [
+    41,
+    53,
+    67
+  ]
+}

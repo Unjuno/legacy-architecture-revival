@@ -1,0 +1,84 @@
+{
+  "bootstrap_sha256": "5f4ce899031e254de72fac29ded593af6402adf8e344c707d5169f85a23fc845",
+  "memory_sha256": "92d0c47a57d453c1446393078fe89c71e564e56c4cbfe2c384b30884a9f40c39",
+  "metrics_sha256": "d2d2c740c493e00fa13c4853632feb3c84089b9a6bd5dfce39a2b79860e295b0",
+  "program_seed": 6713,
+  "query_count": 32,
+  "replay_sha256": "71c6d23ba493c2a466f4605c56111c0fcd0d1ad1b0fbd45fd5e730e67a4e6c92",
+  "seed_cells": {
+    "41": {
+      "accuracy_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "accuracy_diff_mlp_minus_marker_pp": 0.0,
+      "accuracy_marker": 1.0,
+      "accuracy_mlp": 1.0,
+      "integrity_status": "PASS",
+      "marker_bytes": 498,
+      "marker_peak_rss_kib": 21376,
+      "memory_status": "PASS",
+      "mlp_bytes": 24998,
+      "mlp_peak_rss_kib": 233128,
+      "quality_status": "PASS",
+      "replay_status": "PASS",
+      "speed_ci95": [
+        1.854142161281158,
+        2.0092504035416003
+      ],
+      "speed_mlp_over_marker": 1.9385694816742227,
+      "speed_status": "UNCERTAIN",
+      "status": "UNCERTAIN"
+    },
+    "53": {
+      "accuracy_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "accuracy_diff_mlp_minus_marker_pp": 0.0,
+      "accuracy_marker": 1.0,
+      "accuracy_mlp": 1.0,
+      "integrity_status": "PASS",
+      "marker_bytes": 498,
+      "marker_peak_rss_kib": 21376,
+      "memory_status": "PASS",
+      "mlp_bytes": 24998,
+      "mlp_peak_rss_kib": 233164,
+      "quality_status": "PASS",
+      "replay_status": "PASS",
+      "speed_ci95": [
+        1.9300797761610429,
+        1.9742828910007002
+      ],
+      "speed_mlp_over_marker": 1.9521895740802886,
+      "speed_status": "FAIL",
+      "status": "FAIL"
+    },
+    "67": {
+      "accuracy_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "accuracy_diff_mlp_minus_marker_pp": 0.0,
+      "accuracy_marker": 1.0,
+      "accuracy_mlp": 1.0,
+      "integrity_status": "PASS",
+      "marker_bytes": 498,
+      "marker_peak_rss_kib": 21376,
+      "memory_status": "PASS",
+      "mlp_bytes": 24998,
+      "mlp_peak_rss_kib": 233128,
+      "quality_status": "PASS",
+      "replay_status": "PASS",
+      "speed_ci95": [
+        1.9338955984901778,
+        1.9734036082361448
+      ],
+      "speed_mlp_over_marker": 1.9530659759882616,
+      "speed_status": "FAIL",
+      "status": "FAIL"
+    }
+  },
+  "status": "FAIL",
+  "study_id": "R69"
+}

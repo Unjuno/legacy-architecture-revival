@@ -1,0 +1,203 @@
+{
+  "code_freeze_sha256": "0e46ca78d19d6ecdc6803b9e403044375ada9c856fa66ef2038578868cd5ac5a",
+  "development_graphs": 3600,
+  "errors": [],
+  "fit_graphs": 3600,
+  "input_manifest_sha256": "f7515da4c16f7c3f183ce6fe22a32d2f4cb97e5bb08f0b966b01f6174a0fdf4f",
+  "label_manifest_sha256": "aed01d503b6bd3c0e41b68237d73be2ba9bea95459283f481ba99c83d5c84c05",
+  "status": "PASS",
+  "summary": [
+    {
+      "by_depth": {
+        "1": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        },
+        "2": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        },
+        "3": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        },
+        "4": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        }
+      },
+      "graphs": 1200,
+      "program_seed": 101,
+      "queries": 9600,
+      "split": "fit"
+    },
+    {
+      "by_depth": {
+        "1": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        },
+        "2": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        },
+        "3": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        },
+        "4": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        }
+      },
+      "graphs": 1200,
+      "program_seed": 101,
+      "queries": 9600,
+      "split": "development"
+    },
+    {
+      "by_depth": {
+        "1": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        },
+        "2": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        },
+        "3": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        },
+        "4": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        }
+      },
+      "graphs": 1200,
+      "program_seed": 202,
+      "queries": 9600,
+      "split": "fit"
+    },
+    {
+      "by_depth": {
+        "1": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        },
+        "2": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        },
+        "3": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        },
+        "4": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        }
+      },
+      "graphs": 1200,
+      "program_seed": 202,
+      "queries": 9600,
+      "split": "development"
+    },
+    {
+      "by_depth": {
+        "1": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        },
+        "2": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        },
+        "3": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        },
+        "4": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        }
+      },
+      "graphs": 1200,
+      "program_seed": 303,
+      "queries": 9600,
+      "split": "fit"
+    },
+    {
+      "by_depth": {
+        "1": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        },
+        "2": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        },
+        "3": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        },
+        "4": {
+          "correct": 2400,
+          "negative": 1200,
+          "positive": 1200,
+          "total": 2400
+        }
+      },
+      "graphs": 1200,
+      "program_seed": 303,
+      "queries": 9600,
+      "split": "development"
+    }
+  ]
+}

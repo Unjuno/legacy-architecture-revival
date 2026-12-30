@@ -1,0 +1,5 @@
+R117 registered run attempt001
+Command:
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 R117_REGISTERED_COMMIT=b902a0a python experiments/faustus_minimal/dfa_reconstruction/r117_dfa_data_diversity_transfer.py run-dev --data results/r117_dfa_data_diversity_transfer_20261226_attempt001/train_dev.json --out-dir results/r117_dfa_data_diversity_transfer_20261226_attempt001/run001
+Exit: 1
+Failure: AttributeError: imported R116 helper module has no attribute 'table_targets'. The failure occurred while preparing target matrices, before fitting a model or creating the run output directory. No predictions or metrics were generated. The task file is preserved byte-for-byte (SHA-256 ca16d746177662f9f881c307f8f222d506208761243363d455b19ab93830830c).

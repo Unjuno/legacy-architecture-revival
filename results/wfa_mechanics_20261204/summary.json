@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "sequences": 127,
+  "lengths": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "empty_string_value": 1,
+  "empty_dot_product": 1,
+  "mismatches": 0,
+  "max_abs_weight": 10
+}

@@ -1,0 +1,1411 @@
+{
+  "status": "CAPACITY_DIAGNOSTIC",
+  "confirmatory_h3": false,
+  "h1_h2": false,
+  "test_split": false,
+  "dimension_monotonic_at_16_32_by_seed": {
+    "17": true,
+    "23": true,
+    "29": true
+  },
+  "count_monotonic_at_1024_by_seed": {
+    "17": true,
+    "23": true,
+    "29": true
+  },
+  "cells": [
+    {
+      "dim": 128,
+      "seed": 17,
+      "n_facts": 1,
+      "episodes": 300,
+      "queries": 300,
+      "accuracy": 1.0,
+      "episode_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "elapsed_s": 0.021028354014561046,
+      "ms_per_query": 0.07009451338187014,
+      "queries_per_s": 14266.45184840742
+    },
+    {
+      "dim": 128,
+      "seed": 17,
+      "n_facts": 2,
+      "episodes": 300,
+      "queries": 600,
+      "accuracy": 0.995,
+      "episode_bootstrap_95ci": [
+        0.9883333333333333,
+        1.0
+      ],
+      "elapsed_s": 0.04288144005840877,
+      "ms_per_query": 0.07146906676401463,
+      "queries_per_s": 13992.067411512779
+    },
+    {
+      "dim": 128,
+      "seed": 17,
+      "n_facts": 4,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9733333333333334,
+      "episode_bootstrap_95ci": [
+        0.9633333333333334,
+        0.9816666666666667
+      ],
+      "elapsed_s": 0.08131540398971993,
+      "ms_per_query": 0.06776283665809994,
+      "queries_per_s": 14757.35151179605
+    },
+    {
+      "dim": 128,
+      "seed": 17,
+      "n_facts": 8,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.84,
+      "episode_bootstrap_95ci": [
+        0.8175,
+        0.8608333333333333
+      ],
+      "elapsed_s": 0.1214198809939262,
+      "ms_per_query": 0.10118323416160517,
+      "queries_per_s": 9883.060254852562
+    },
+    {
+      "dim": 128,
+      "seed": 17,
+      "n_facts": 16,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.6308333333333334,
+      "episode_bootstrap_95ci": [
+        0.6033333333333334,
+        0.6575
+      ],
+      "elapsed_s": 0.21587171900682733,
+      "ms_per_query": 0.1798930991723561,
+      "queries_per_s": 5558.85692447767
+    },
+    {
+      "dim": 128,
+      "seed": 17,
+      "n_facts": 32,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.425,
+      "episode_bootstrap_95ci": [
+        0.39666666666666667,
+        0.4533333333333333
+      ],
+      "elapsed_s": 0.3469077740155626,
+      "ms_per_query": 0.28908981167963554,
+      "queries_per_s": 3459.1326279882296
+    },
+    {
+      "dim": 128,
+      "seed": 23,
+      "n_facts": 1,
+      "episodes": 300,
+      "queries": 300,
+      "accuracy": 1.0,
+      "episode_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "elapsed_s": 0.021206312991125742,
+      "ms_per_query": 0.07068770997041914,
+      "queries_per_s": 14146.730745959552
+    },
+    {
+      "dim": 128,
+      "seed": 23,
+      "n_facts": 2,
+      "episodes": 300,
+      "queries": 600,
+      "accuracy": 0.9933333333333333,
+      "episode_bootstrap_95ci": [
+        0.9866666666666667,
+        0.9983333333333333
+      ],
+      "elapsed_s": 0.04154043493690551,
+      "ms_per_query": 0.06923405822817585,
+      "queries_per_s": 14443.758254128094
+    },
+    {
+      "dim": 128,
+      "seed": 23,
+      "n_facts": 4,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9733333333333334,
+      "episode_bootstrap_95ci": [
+        0.9641666666666666,
+        0.9816666666666667
+      ],
+      "elapsed_s": 0.09554168100657989,
+      "ms_per_query": 0.07961806750548324,
+      "queries_per_s": 12559.963226074668
+    },
+    {
+      "dim": 128,
+      "seed": 23,
+      "n_facts": 8,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.8375,
+      "episode_bootstrap_95ci": [
+        0.8166666666666667,
+        0.8566666666666667
+      ],
+      "elapsed_s": 0.12785508598972228,
+      "ms_per_query": 0.10654590499143524,
+      "queries_per_s": 9385.625849068396
+    },
+    {
+      "dim": 128,
+      "seed": 23,
+      "n_facts": 16,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.6608333333333334,
+      "episode_bootstrap_95ci": [
+        0.6366666666666667,
+        0.6841666666666667
+      ],
+      "elapsed_s": 0.20621677500821534,
+      "ms_per_query": 0.17184731250684612,
+      "queries_per_s": 5819.119225156121
+    },
+    {
+      "dim": 128,
+      "seed": 23,
+      "n_facts": 32,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.43083333333333335,
+      "episode_bootstrap_95ci": [
+        0.40166666666666667,
+        0.45916666666666667
+      ],
+      "elapsed_s": 0.36307125700841425,
+      "ms_per_query": 0.30255938084034517,
+      "queries_per_s": 3305.1363247192817
+    },
+    {
+      "dim": 128,
+      "seed": 29,
+      "n_facts": 1,
+      "episodes": 300,
+      "queries": 300,
+      "accuracy": 1.0,
+      "episode_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "elapsed_s": 0.019860469990817364,
+      "ms_per_query": 0.06620156663605789,
+      "queries_per_s": 15105.382709407542
+    },
+    {
+      "dim": 128,
+      "seed": 29,
+      "n_facts": 2,
+      "episodes": 300,
+      "queries": 600,
+      "accuracy": 0.9966666666666667,
+      "episode_bootstrap_95ci": [
+        0.9916666666666667,
+        1.0
+      ],
+      "elapsed_s": 0.04379203198914183,
+      "ms_per_query": 0.07298671998190306,
+      "queries_per_s": 13701.12261857977
+    },
+    {
+      "dim": 128,
+      "seed": 29,
+      "n_facts": 4,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.965,
+      "episode_bootstrap_95ci": [
+        0.955,
+        0.975
+      ],
+      "elapsed_s": 0.08309199599534622,
+      "ms_per_query": 0.06924332999612186,
+      "queries_per_s": 14441.824216946346
+    },
+    {
+      "dim": 128,
+      "seed": 29,
+      "n_facts": 8,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.8383333333333334,
+      "episode_bootstrap_95ci": [
+        0.8166666666666667,
+        0.8591666666666666
+      ],
+      "elapsed_s": 0.11576953995972872,
+      "ms_per_query": 0.09647461663310726,
+      "queries_per_s": 10365.42082155141
+    },
+    {
+      "dim": 128,
+      "seed": 29,
+      "n_facts": 16,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.6325,
+      "episode_bootstrap_95ci": [
+        0.6083333333333333,
+        0.6566666666666666
+      ],
+      "elapsed_s": 0.20442134400946088,
+      "ms_per_query": 0.17035112000788408,
+      "queries_per_s": 5870.228501894902
+    },
+    {
+      "dim": 128,
+      "seed": 29,
+      "n_facts": 32,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.4141666666666667,
+      "episode_bootstrap_95ci": [
+        0.3875,
+        0.44166666666666665
+      ],
+      "elapsed_s": 0.33246610403148225,
+      "ms_per_query": 0.2770550866929019,
+      "queries_per_s": 3609.39050763012
+    },
+    {
+      "dim": 256,
+      "seed": 17,
+      "n_facts": 1,
+      "episodes": 300,
+      "queries": 300,
+      "accuracy": 1.0,
+      "episode_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "elapsed_s": 0.02696993602148723,
+      "ms_per_query": 0.08989978673829077,
+      "queries_per_s": 11123.496910077462
+    },
+    {
+      "dim": 256,
+      "seed": 17,
+      "n_facts": 2,
+      "episodes": 300,
+      "queries": 600,
+      "accuracy": 0.9966666666666667,
+      "episode_bootstrap_95ci": [
+        0.9916666666666667,
+        1.0
+      ],
+      "elapsed_s": 0.046698037014721194,
+      "ms_per_query": 0.07783006169120199,
+      "queries_per_s": 12848.505812157686
+    },
+    {
+      "dim": 256,
+      "seed": 17,
+      "n_facts": 4,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9783333333333334,
+      "episode_bootstrap_95ci": [
+        0.97,
+        0.9858333333333333
+      ],
+      "elapsed_s": 0.08515407501909067,
+      "ms_per_query": 0.07096172918257555,
+      "queries_per_s": 14092.103046518589
+    },
+    {
+      "dim": 256,
+      "seed": 17,
+      "n_facts": 8,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.94,
+      "episode_bootstrap_95ci": [
+        0.9258333333333333,
+        0.9533333333333334
+      ],
+      "elapsed_s": 0.1241888089607528,
+      "ms_per_query": 0.10349067413396067,
+      "queries_per_s": 9662.70640681669
+    },
+    {
+      "dim": 256,
+      "seed": 17,
+      "n_facts": 16,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.8066666666666666,
+      "episode_bootstrap_95ci": [
+        0.785,
+        0.8283333333333334
+      ],
+      "elapsed_s": 0.21124493598836125,
+      "ms_per_query": 0.17603744665696772,
+      "queries_per_s": 5680.609546380393
+    },
+    {
+      "dim": 256,
+      "seed": 17,
+      "n_facts": 32,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.6083333333333333,
+      "episode_bootstrap_95ci": [
+        0.5816666666666667,
+        0.6358333333333334
+      ],
+      "elapsed_s": 0.40342553402660997,
+      "ms_per_query": 0.33618794502217497,
+      "queries_per_s": 2974.5266444162357
+    },
+    {
+      "dim": 256,
+      "seed": 23,
+      "n_facts": 1,
+      "episodes": 300,
+      "queries": 300,
+      "accuracy": 1.0,
+      "episode_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "elapsed_s": 0.030426388959313044,
+      "ms_per_query": 0.10142129653104348,
+      "queries_per_s": 9859.862121698627
+    },
+    {
+      "dim": 256,
+      "seed": 23,
+      "n_facts": 2,
+      "episodes": 300,
+      "queries": 600,
+      "accuracy": 0.9966666666666667,
+      "episode_bootstrap_95ci": [
+        0.9916666666666667,
+        1.0
+      ],
+      "elapsed_s": 0.043213054985244526,
+      "ms_per_query": 0.07202175830874089,
+      "queries_per_s": 13884.69295227739
+    },
+    {
+      "dim": 256,
+      "seed": 23,
+      "n_facts": 4,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9791666666666666,
+      "episode_bootstrap_95ci": [
+        0.9708333333333333,
+        0.9866666666666667
+      ],
+      "elapsed_s": 0.08557432398811216,
+      "ms_per_query": 0.07131193665676012,
+      "queries_per_s": 14022.897804798342
+    },
+    {
+      "dim": 256,
+      "seed": 23,
+      "n_facts": 8,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9358333333333333,
+      "episode_bootstrap_95ci": [
+        0.9216458333333333,
+        0.95
+      ],
+      "elapsed_s": 0.12834292499610456,
+      "ms_per_query": 0.10695243749675379,
+      "queries_per_s": 9349.95053320175
+    },
+    {
+      "dim": 256,
+      "seed": 23,
+      "n_facts": 16,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.8283333333333334,
+      "episode_bootstrap_95ci": [
+        0.8066666666666666,
+        0.8491666666666666
+      ],
+      "elapsed_s": 0.21769314897755976,
+      "ms_per_query": 0.1814109574812998,
+      "queries_per_s": 5512.34618836672
+    },
+    {
+      "dim": 256,
+      "seed": 23,
+      "n_facts": 32,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.6016666666666667,
+      "episode_bootstrap_95ci": [
+        0.5725,
+        0.63
+      ],
+      "elapsed_s": 0.3807293200152344,
+      "ms_per_query": 0.3172744333460287,
+      "queries_per_s": 3151.8455157380145
+    },
+    {
+      "dim": 256,
+      "seed": 29,
+      "n_facts": 1,
+      "episodes": 300,
+      "queries": 300,
+      "accuracy": 1.0,
+      "episode_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "elapsed_s": 0.021433379984955536,
+      "ms_per_query": 0.07144459994985179,
+      "queries_per_s": 13996.859114641518
+    },
+    {
+      "dim": 256,
+      "seed": 29,
+      "n_facts": 2,
+      "episodes": 300,
+      "queries": 600,
+      "accuracy": 0.9966666666666667,
+      "episode_bootstrap_95ci": [
+        0.9916666666666667,
+        1.0
+      ],
+      "elapsed_s": 0.04518683501009946,
+      "ms_per_query": 0.0753113916834991,
+      "queries_per_s": 13278.203703930521
+    },
+    {
+      "dim": 256,
+      "seed": 29,
+      "n_facts": 4,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9791666666666666,
+      "episode_bootstrap_95ci": [
+        0.9708333333333333,
+        0.9866666666666667
+      ],
+      "elapsed_s": 0.09041452001110883,
+      "ms_per_query": 0.0753454333425907,
+      "queries_per_s": 13272.204507114137
+    },
+    {
+      "dim": 256,
+      "seed": 29,
+      "n_facts": 8,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9341666666666667,
+      "episode_bootstrap_95ci": [
+        0.92,
+        0.9475
+      ],
+      "elapsed_s": 0.13636481298453873,
+      "ms_per_query": 0.11363734415378228,
+      "queries_per_s": 8799.924069386272
+    },
+    {
+      "dim": 256,
+      "seed": 29,
+      "n_facts": 16,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.8216666666666667,
+      "episode_bootstrap_95ci": [
+        0.8,
+        0.8425
+      ],
+      "elapsed_s": 0.2038953119990765,
+      "ms_per_query": 0.16991275999923042,
+      "queries_per_s": 5885.373176237789
+    },
+    {
+      "dim": 256,
+      "seed": 29,
+      "n_facts": 32,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.6125,
+      "episode_bootstrap_95ci": [
+        0.585,
+        0.6391875
+      ],
+      "elapsed_s": 0.3817662260044017,
+      "ms_per_query": 0.31813852167033474,
+      "queries_per_s": 3143.2848645604504
+    },
+    {
+      "dim": 512,
+      "seed": 17,
+      "n_facts": 1,
+      "episodes": 300,
+      "queries": 300,
+      "accuracy": 1.0,
+      "episode_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "elapsed_s": 0.027648949955619173,
+      "ms_per_query": 0.09216316651873058,
+      "queries_per_s": 10850.321639033173
+    },
+    {
+      "dim": 512,
+      "seed": 17,
+      "n_facts": 2,
+      "episodes": 300,
+      "queries": 600,
+      "accuracy": 0.9983333333333333,
+      "episode_bootstrap_95ci": [
+        0.995,
+        1.0
+      ],
+      "elapsed_s": 0.060536659009812865,
+      "ms_per_query": 0.10089443168302144,
+      "queries_per_s": 9911.349747642023
+    },
+    {
+      "dim": 512,
+      "seed": 17,
+      "n_facts": 4,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9833333333333333,
+      "episode_bootstrap_95ci": [
+        0.975,
+        0.99
+      ],
+      "elapsed_s": 0.10922339098760858,
+      "ms_per_query": 0.09101949248967381,
+      "queries_per_s": 10986.657611977458
+    },
+    {
+      "dim": 512,
+      "seed": 17,
+      "n_facts": 8,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9508333333333333,
+      "episode_bootstrap_95ci": [
+        0.9375,
+        0.9633333333333334
+      ],
+      "elapsed_s": 0.15677744606364286,
+      "ms_per_query": 0.13064787171970238,
+      "queries_per_s": 7654.16219060532
+    },
+    {
+      "dim": 512,
+      "seed": 17,
+      "n_facts": 16,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.8933333333333333,
+      "episode_bootstrap_95ci": [
+        0.8766666666666667,
+        0.9091666666666667
+      ],
+      "elapsed_s": 0.2648443930047506,
+      "ms_per_query": 0.22070366083729215,
+      "queries_per_s": 4530.962450764345
+    },
+    {
+      "dim": 512,
+      "seed": 17,
+      "n_facts": 32,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.7475,
+      "episode_bootstrap_95ci": [
+        0.7233125,
+        0.7716666666666666
+      ],
+      "elapsed_s": 0.4530928079766454,
+      "ms_per_query": 0.37757733998053783,
+      "queries_per_s": 2648.4640207792786
+    },
+    {
+      "dim": 512,
+      "seed": 23,
+      "n_facts": 1,
+      "episodes": 300,
+      "queries": 300,
+      "accuracy": 1.0,
+      "episode_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "elapsed_s": 0.02778856500663096,
+      "ms_per_query": 0.0926285500221032,
+      "queries_per_s": 10795.80755351755
+    },
+    {
+      "dim": 512,
+      "seed": 23,
+      "n_facts": 2,
+      "episodes": 300,
+      "queries": 600,
+      "accuracy": 0.9966666666666667,
+      "episode_bootstrap_95ci": [
+        0.9916666666666667,
+        1.0
+      ],
+      "elapsed_s": 0.054681166031514294,
+      "ms_per_query": 0.09113527671919049,
+      "queries_per_s": 10972.699441965138
+    },
+    {
+      "dim": 512,
+      "seed": 23,
+      "n_facts": 4,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9841666666666666,
+      "episode_bootstrap_95ci": [
+        0.9766666666666667,
+        0.9908333333333333
+      ],
+      "elapsed_s": 0.1084890059682948,
+      "ms_per_query": 0.090407504973579,
+      "queries_per_s": 11061.028620270445
+    },
+    {
+      "dim": 512,
+      "seed": 23,
+      "n_facts": 8,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9483333333333334,
+      "episode_bootstrap_95ci": [
+        0.935,
+        0.9608333333333333
+      ],
+      "elapsed_s": 0.1662753760065243,
+      "ms_per_query": 0.13856281333877024,
+      "queries_per_s": 7216.943535601534
+    },
+    {
+      "dim": 512,
+      "seed": 23,
+      "n_facts": 16,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.8866666666666667,
+      "episode_bootstrap_95ci": [
+        0.8683333333333333,
+        0.9041666666666667
+      ],
+      "elapsed_s": 0.27069005303201266,
+      "ms_per_query": 0.22557504419334387,
+      "queries_per_s": 4433.114503317505
+    },
+    {
+      "dim": 512,
+      "seed": 23,
+      "n_facts": 32,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.7591666666666667,
+      "episode_bootstrap_95ci": [
+        0.7358333333333333,
+        0.7833333333333333
+      ],
+      "elapsed_s": 0.48200892601380474,
+      "ms_per_query": 0.40167410501150397,
+      "queries_per_s": 2489.5804522209864
+    },
+    {
+      "dim": 512,
+      "seed": 29,
+      "n_facts": 1,
+      "episodes": 300,
+      "queries": 300,
+      "accuracy": 1.0,
+      "episode_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "elapsed_s": 0.027631232005660422,
+      "ms_per_query": 0.09210410668553475,
+      "queries_per_s": 10857.279180984156
+    },
+    {
+      "dim": 512,
+      "seed": 29,
+      "n_facts": 2,
+      "episodes": 300,
+      "queries": 600,
+      "accuracy": 0.9933333333333333,
+      "episode_bootstrap_95ci": [
+        0.9866666666666667,
+        0.9983333333333333
+      ],
+      "elapsed_s": 0.05594467502669431,
+      "ms_per_query": 0.09324112504449052,
+      "queries_per_s": 10724.881317367679
+    },
+    {
+      "dim": 512,
+      "seed": 29,
+      "n_facts": 4,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9825,
+      "episode_bootstrap_95ci": [
+        0.9741666666666666,
+        0.99
+      ],
+      "elapsed_s": 0.12138558695369284,
+      "ms_per_query": 0.10115465579474403,
+      "queries_per_s": 9885.85243203368
+    },
+    {
+      "dim": 512,
+      "seed": 29,
+      "n_facts": 8,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9441666666666667,
+      "episode_bootstrap_95ci": [
+        0.9316666666666666,
+        0.9558333333333333
+      ],
+      "elapsed_s": 0.15714558100080467,
+      "ms_per_query": 0.1309546508340039,
+      "queries_per_s": 7636.231272668465
+    },
+    {
+      "dim": 512,
+      "seed": 29,
+      "n_facts": 16,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.875,
+      "episode_bootstrap_95ci": [
+        0.8558333333333333,
+        0.8941666666666667
+      ],
+      "elapsed_s": 0.27207779503805796,
+      "ms_per_query": 0.22673149586504832,
+      "queries_per_s": 4410.503252689714
+    },
+    {
+      "dim": 512,
+      "seed": 29,
+      "n_facts": 32,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.705,
+      "episode_bootstrap_95ci": [
+        0.6791666666666667,
+        0.7291875
+      ],
+      "elapsed_s": 0.47362352697746246,
+      "ms_per_query": 0.39468627248121874,
+      "queries_per_s": 2533.6579195254008
+    },
+    {
+      "dim": 1024,
+      "seed": 17,
+      "n_facts": 1,
+      "episodes": 300,
+      "queries": 300,
+      "accuracy": 1.0,
+      "episode_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "elapsed_s": 0.034364272043603705,
+      "ms_per_query": 0.11454757347867901,
+      "queries_per_s": 8729.997237227659
+    },
+    {
+      "dim": 1024,
+      "seed": 17,
+      "n_facts": 2,
+      "episodes": 300,
+      "queries": 600,
+      "accuracy": 0.995,
+      "episode_bootstrap_95ci": [
+        0.9883333333333333,
+        1.0
+      ],
+      "elapsed_s": 0.06977786999414093,
+      "ms_per_query": 0.11629644999023488,
+      "queries_per_s": 8598.714750828314
+    },
+    {
+      "dim": 1024,
+      "seed": 17,
+      "n_facts": 4,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9825,
+      "episode_bootstrap_95ci": [
+        0.9741666666666666,
+        0.99
+      ],
+      "elapsed_s": 0.1424791970202932,
+      "ms_per_query": 0.11873266418357767,
+      "queries_per_s": 8422.282165368217
+    },
+    {
+      "dim": 1024,
+      "seed": 17,
+      "n_facts": 8,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9433333333333334,
+      "episode_bootstrap_95ci": [
+        0.93,
+        0.9558333333333333
+      ],
+      "elapsed_s": 0.21846428299249965,
+      "ms_per_query": 0.18205356916041637,
+      "queries_per_s": 5492.888739351497
+    },
+    {
+      "dim": 1024,
+      "seed": 17,
+      "n_facts": 16,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9025,
+      "episode_bootstrap_95ci": [
+        0.8866666666666667,
+        0.9183333333333333
+      ],
+      "elapsed_s": 0.35171661502317875,
+      "ms_per_query": 0.29309717918598227,
+      "queries_per_s": 3411.8376805170774
+    },
+    {
+      "dim": 1024,
+      "seed": 17,
+      "n_facts": 32,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.8025,
+      "episode_bootstrap_95ci": [
+        0.7783333333333333,
+        0.8258333333333333
+      ],
+      "elapsed_s": 0.599731292022625,
+      "ms_per_query": 0.4997760766855208,
+      "queries_per_s": 2000.8960945708495
+    },
+    {
+      "dim": 1024,
+      "seed": 23,
+      "n_facts": 1,
+      "episodes": 300,
+      "queries": 300,
+      "accuracy": 1.0,
+      "episode_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "elapsed_s": 0.0349751979993016,
+      "ms_per_query": 0.11658399333100533,
+      "queries_per_s": 8577.506838016772
+    },
+    {
+      "dim": 1024,
+      "seed": 23,
+      "n_facts": 2,
+      "episodes": 300,
+      "queries": 600,
+      "accuracy": 0.9966666666666667,
+      "episode_bootstrap_95ci": [
+        0.9916666666666667,
+        1.0
+      ],
+      "elapsed_s": 0.07255127300595632,
+      "ms_per_query": 0.12091878834326053,
+      "queries_per_s": 8270.013400739932
+    },
+    {
+      "dim": 1024,
+      "seed": 23,
+      "n_facts": 4,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.98,
+      "episode_bootstrap_95ci": [
+        0.9716666666666667,
+        0.9875
+      ],
+      "elapsed_s": 0.14313370898526045,
+      "ms_per_query": 0.11927809082105038,
+      "queries_per_s": 8383.76933363456
+    },
+    {
+      "dim": 1024,
+      "seed": 23,
+      "n_facts": 8,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9525,
+      "episode_bootstrap_95ci": [
+        0.94,
+        0.9641666666666666
+      ],
+      "elapsed_s": 0.21048726300432463,
+      "ms_per_query": 0.17540605250360386,
+      "queries_per_s": 5701.057550334269
+    },
+    {
+      "dim": 1024,
+      "seed": 23,
+      "n_facts": 16,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.91,
+      "episode_bootstrap_95ci": [
+        0.895,
+        0.9241666666666667
+      ],
+      "elapsed_s": 0.3617965210250986,
+      "ms_per_query": 0.30149710085424886,
+      "queries_per_s": 3316.7814787161906
+    },
+    {
+      "dim": 1024,
+      "seed": 23,
+      "n_facts": 32,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.8233333333333334,
+      "episode_bootstrap_95ci": [
+        0.8016666666666666,
+        0.845
+      ],
+      "elapsed_s": 0.629656178985897,
+      "ms_per_query": 0.5247134824882475,
+      "queries_per_s": 1905.8019917039162
+    },
+    {
+      "dim": 1024,
+      "seed": 29,
+      "n_facts": 1,
+      "episodes": 300,
+      "queries": 300,
+      "accuracy": 1.0,
+      "episode_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "elapsed_s": 0.04128974896593718,
+      "ms_per_query": 0.13763249655312393,
+      "queries_per_s": 7265.72593714462
+    },
+    {
+      "dim": 1024,
+      "seed": 29,
+      "n_facts": 2,
+      "episodes": 300,
+      "queries": 600,
+      "accuracy": 0.9966666666666667,
+      "episode_bootstrap_95ci": [
+        0.9916666666666667,
+        1.0
+      ],
+      "elapsed_s": 0.06920817096397514,
+      "ms_per_query": 0.11534695160662523,
+      "queries_per_s": 8669.496558611807
+    },
+    {
+      "dim": 1024,
+      "seed": 29,
+      "n_facts": 4,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9833333333333333,
+      "episode_bootstrap_95ci": [
+        0.975,
+        0.9908333333333333
+      ],
+      "elapsed_s": 0.14228776698291767,
+      "ms_per_query": 0.1185731391524314,
+      "queries_per_s": 8433.613271505383
+    },
+    {
+      "dim": 1024,
+      "seed": 29,
+      "n_facts": 8,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9475,
+      "episode_bootstrap_95ci": [
+        0.935,
+        0.96
+      ],
+      "elapsed_s": 0.23115806598798372,
+      "ms_per_query": 0.1926317216566531,
+      "queries_per_s": 5191.252984710382
+    },
+    {
+      "dim": 1024,
+      "seed": 29,
+      "n_facts": 16,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9091666666666667,
+      "episode_bootstrap_95ci": [
+        0.8933333333333333,
+        0.9258333333333333
+      ],
+      "elapsed_s": 0.3553495659471082,
+      "ms_per_query": 0.29612463828925684,
+      "queries_per_s": 3376.9564254332404
+    },
+    {
+      "dim": 1024,
+      "seed": 29,
+      "n_facts": 32,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.8175,
+      "episode_bootstrap_95ci": [
+        0.7958333333333333,
+        0.8383541666666667
+      ],
+      "elapsed_s": 0.6152367769645934,
+      "ms_per_query": 0.5126973141371611,
+      "queries_per_s": 1950.4685755628348
+    },
+    {
+      "dim": 2048,
+      "seed": 17,
+      "n_facts": 1,
+      "episodes": 300,
+      "queries": 300,
+      "accuracy": 1.0,
+      "episode_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "elapsed_s": 0.05784676700932323,
+      "ms_per_query": 0.1928225566977441,
+      "queries_per_s": 5186.115240487833
+    },
+    {
+      "dim": 2048,
+      "seed": 17,
+      "n_facts": 2,
+      "episodes": 300,
+      "queries": 600,
+      "accuracy": 0.9916666666666667,
+      "episode_bootstrap_95ci": [
+        0.9833333333333333,
+        0.9983333333333333
+      ],
+      "elapsed_s": 0.11100533299759263,
+      "ms_per_query": 0.18500888832932105,
+      "queries_per_s": 5405.145715053278
+    },
+    {
+      "dim": 2048,
+      "seed": 17,
+      "n_facts": 4,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9858333333333333,
+      "episode_bootstrap_95ci": [
+        0.9783333333333334,
+        0.9925
+      ],
+      "elapsed_s": 0.21910993094570586,
+      "ms_per_query": 0.18259160912142156,
+      "queries_per_s": 5476.702926337706
+    },
+    {
+      "dim": 2048,
+      "seed": 17,
+      "n_facts": 8,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9566666666666667,
+      "episode_bootstrap_95ci": [
+        0.945,
+        0.9675
+      ],
+      "elapsed_s": 0.3234141730099509,
+      "ms_per_query": 0.26951181084162573,
+      "queries_per_s": 3710.4125302606267
+    },
+    {
+      "dim": 2048,
+      "seed": 17,
+      "n_facts": 16,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9008333333333334,
+      "episode_bootstrap_95ci": [
+        0.8841666666666667,
+        0.9175
+      ],
+      "elapsed_s": 0.532636526015267,
+      "ms_per_query": 0.4438637716793892,
+      "queries_per_s": 2252.9435015983195
+    },
+    {
+      "dim": 2048,
+      "seed": 17,
+      "n_facts": 32,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.825,
+      "episode_bootstrap_95ci": [
+        0.8033333333333333,
+        0.8466666666666667
+      ],
+      "elapsed_s": 0.9530940129843657,
+      "ms_per_query": 0.7942450108203047,
+      "queries_per_s": 1259.0573266141002
+    },
+    {
+      "dim": 2048,
+      "seed": 23,
+      "n_facts": 1,
+      "episodes": 300,
+      "queries": 300,
+      "accuracy": 1.0,
+      "episode_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "elapsed_s": 0.05822584899215144,
+      "ms_per_query": 0.19408616330717146,
+      "queries_per_s": 5152.350806261984
+    },
+    {
+      "dim": 2048,
+      "seed": 23,
+      "n_facts": 2,
+      "episodes": 300,
+      "queries": 600,
+      "accuracy": 0.9966666666666667,
+      "episode_bootstrap_95ci": [
+        0.9916666666666667,
+        1.0
+      ],
+      "elapsed_s": 0.11435204299414181,
+      "ms_per_query": 0.19058673832356968,
+      "queries_per_s": 5246.954792322666
+    },
+    {
+      "dim": 2048,
+      "seed": 23,
+      "n_facts": 4,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9833333333333333,
+      "episode_bootstrap_95ci": [
+        0.9758333333333333,
+        0.9908333333333333
+      ],
+      "elapsed_s": 0.22918384898002842,
+      "ms_per_query": 0.19098654081669034,
+      "queries_per_s": 5235.971057038014
+    },
+    {
+      "dim": 2048,
+      "seed": 23,
+      "n_facts": 8,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9508333333333333,
+      "episode_bootstrap_95ci": [
+        0.9383333333333334,
+        0.9625
+      ],
+      "elapsed_s": 0.3312606580220745,
+      "ms_per_query": 0.2760505483517287,
+      "queries_per_s": 3622.5249541104113
+    },
+    {
+      "dim": 2048,
+      "seed": 23,
+      "n_facts": 16,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9158333333333334,
+      "episode_bootstrap_95ci": [
+        0.9,
+        0.9308333333333333
+      ],
+      "elapsed_s": 0.5459763269936957,
+      "ms_per_query": 0.4549802724947464,
+      "queries_per_s": 2197.897492383138
+    },
+    {
+      "dim": 2048,
+      "seed": 23,
+      "n_facts": 32,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.83,
+      "episode_bootstrap_95ci": [
+        0.8091666666666667,
+        0.85
+      ],
+      "elapsed_s": 0.9668406639939349,
+      "ms_per_query": 0.8057005533282791,
+      "queries_per_s": 1241.1559057134648
+    },
+    {
+      "dim": 2048,
+      "seed": 29,
+      "n_facts": 1,
+      "episodes": 300,
+      "queries": 300,
+      "accuracy": 1.0,
+      "episode_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "elapsed_s": 0.057791051989624975,
+      "ms_per_query": 0.19263683996541658,
+      "queries_per_s": 5191.1150545219
+    },
+    {
+      "dim": 2048,
+      "seed": 29,
+      "n_facts": 2,
+      "episodes": 300,
+      "queries": 600,
+      "accuracy": 0.995,
+      "episode_bootstrap_95ci": [
+        0.9883333333333333,
+        1.0
+      ],
+      "elapsed_s": 0.11222836202432518,
+      "ms_per_query": 0.18704727004054195,
+      "queries_per_s": 5346.242154634242
+    },
+    {
+      "dim": 2048,
+      "seed": 29,
+      "n_facts": 4,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9766666666666667,
+      "episode_bootstrap_95ci": [
+        0.9675,
+        0.985
+      ],
+      "elapsed_s": 0.23173713099458837,
+      "ms_per_query": 0.19311427582882362,
+      "queries_per_s": 5178.281075845472
+    },
+    {
+      "dim": 2048,
+      "seed": 29,
+      "n_facts": 8,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9475,
+      "episode_bootstrap_95ci": [
+        0.935,
+        0.9591666666666666
+      ],
+      "elapsed_s": 0.32940379898354877,
+      "ms_per_query": 0.274503165819624,
+      "queries_per_s": 3642.9452353095994
+    },
+    {
+      "dim": 2048,
+      "seed": 29,
+      "n_facts": 16,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.9058333333333334,
+      "episode_bootstrap_95ci": [
+        0.89,
+        0.9216666666666666
+      ],
+      "elapsed_s": 0.5660138069579261,
+      "ms_per_query": 0.4716781724649384,
+      "queries_per_s": 2120.089625462441
+    },
+    {
+      "dim": 2048,
+      "seed": 29,
+      "n_facts": 32,
+      "episodes": 300,
+      "queries": 1200,
+      "accuracy": 0.8416666666666667,
+      "episode_bootstrap_95ci": [
+        0.8208125,
+        0.8616666666666667
+      ],
+      "elapsed_s": 0.9708895640069386,
+      "ms_per_query": 0.8090746366724488,
+      "queries_per_s": 1235.97991418046
+    }
+  ],
+  "persistent_codebook_bytes_by_dim": {
+    "128": 20480,
+    "256": 40960,
+    "512": 81920,
+    "1024": 163840,
+    "2048": 327680
+  },
+  "episodic_memory_vector_bytes_by_dim": {
+    "128": 512,
+    "256": 1024,
+    "512": 2048,
+    "1024": 4096,
+    "2048": 8192
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "threads": 1,
+    "dims": [
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "counts": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "seeds": [
+      17,
+      23,
+      29
+    ],
+    "episodes_per_count": 300
+  }
+}

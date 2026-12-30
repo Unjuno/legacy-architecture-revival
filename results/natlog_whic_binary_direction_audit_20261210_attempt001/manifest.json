@@ -1,0 +1,14 @@
+{
+  "audit": "WHiC binary label vs Natural Logic directional-evidence contract",
+  "files": {
+    "experiments/natlog_h1/provider_interface_mechanics.py": "4335508ccb9e684fbb9001f2ac37a95481e4114ebfd93bbdb8ae40fee1433481",
+    "experiments/natlog_h1/whic_provider_adapters.py": "7f386e693824c7cd02e2e435794e6cae2db46c0d8a20476ff4c98871ea2e8a80",
+    "research/NATLOG_WHIC_LABEL_GENERATION_AUDIT_PREREGISTRATION_001_20261210.md": "f73a5989f5ab58aa52fd56c33b0a8c0c722772bed96fd1bc03c26c0ccc170b7d",
+    "research/NATLOG_WHIC_SCHEMA_SOURCE_AUDIT_20261210.md": "c82ab031b4231738c46c3261260de8ca6de316d6a1698fe1ffce3b59b396f0d7",
+    "results/natlog_whic_label_generation_audit_20261210_attempt001/independent_replay.json": "4b10d812ede50d75dcba207898762cb055a6bfd3070695c28a664f20180dd966"
+  },
+  "scope": "source and code inspection; no new corpus/model/fixture execution",
+  "source_paper": "Vyas & Carpuat (2017), DOI 10.18653/v1/S17-1004, sections 2.1 and 2.3",
+  "test_accessed": false,
+  "test_fetched": false
+}

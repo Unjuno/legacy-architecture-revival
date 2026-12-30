@@ -1,0 +1,20 @@
+# Controlled property-inheritance study — Amendment 007: remaining executor and analysis resource profile
+
+Registered 2026-12-08, before the resource-profile run and before any registered dataset generation, model fitting, label access, or task scoring. This adds data-free resource measurements and makes the previously unspecified bootstrap draw count explicit. It does not alter H1/H2/H3 estimands, quality thresholds, data counts, or any result decision rule.
+
+## Frozen analysis contract
+
+- Use 10,000 hierarchical paired-bootstrap replicates, with deterministic NumPy PCG64 seed `910007`. First resample the five study seeds with replacement; within each sampled seed, resample independent world clusters with replacement. For H2, the cluster is a selected KB world; for H1/H3 it is a world. Resample paired methods together. Never resample individual queries as independent units.
+- Compute percentile 95% intervals from the resulting replicate statistic. This only fixes computation; it does not change any previously registered CI thresholds or inferential target.
+
+## H / T / D / C / U
+
+- **H:** The remaining parsing, BIO span decoding, graph construction, query parsing, marker execution, H3 MLP inference, independent prediction-integrity replay, and 10,000-draw bootstrap paths fit within the remaining ~2,782 measured process-CPU-second allowance from Amendment 006.
+- **T:** On temporary synthetic development/confirmation worlds generated from profile-only seed `909091`, run strict parsers over valid-format fact triples, answer lines, and fixed query strings; synthesize perfectly aligned BIO tags from the profile world's own annotations and time the strict BIO decoder only; build sparse typed graphs and answer all registered H1/H3 query cells with marker passing. For H3, instantiate random, untrained heads with the exact 16/64-scale dimensions and time batch-one plus Q-batched forwards over all evaluation query counts. Generate profile-only route records and run an independent integrity replay that checks schema, unique IDs, order, and hashes but does not compare to gold answers. Profile the frozen 10,000-draw hierarchical bootstrap on deterministic dummy paired outcomes. Do not use MiniLM/FLAN, train weights, inspect registered labels, or compute task accuracy.
+- **D:** `PASS_REMAINING_PATHS_PROFILE_ONLY` only if every path runs, parser/decoder mechanics accept valid synthetic formats, replay succeeds, the bootstrap emits all fixed draws, all measured costs plus the generation/audit projection and attempt 003/002 components (with the shared 1.5× factor) stay ≤21,600 CPU-seconds, and peak RSS <12 GiB. Any path failure is `FAIL_PROFILE_MECHANICS`; missing or unbounded routes are `UNCERTAIN`; budget overrun is `NOT_RUN_BUDGET_EXCEEDED`. No result authorizes registered data until independent review of the actual experiment runner/scorer and a complete budget pass.
+- **C:** Synthetic BIO tags are oracle-aligned, valid teacher outputs are used to time parsers, and random MLP weights are used only for compute profiling; these timings do not establish extraction quality, trained H3 behavior, or correctness. A single profile seed cannot measure across-seed runtime variance. Batch-one MLP timings are backend-specific.
+- **U:** No H1/H2/H3 task outcome, teacher adequacy, answer/triple accuracy, attention-free end-to-end benefit, energy use, or historical failure cause is tested.
+
+## Data boundary and reproduction
+
+The profile seed is not in registered seeds `[11,22,33,44,55]`. Generated profile-only development and confirmation files stay in a temporary directory and are deleted. The only archived output is timing/count/hash metadata. The valid synthetic payloads are exercised as parser inputs, but no prediction is compared with a task label. Script and runtime code are hashed in `experiments/controlled_property_inheritance/CODE_SHA256SUMS`; this amendment is bound in `DESIGN_SHA256SUMS`. Archive the attempt under `results/controlled_property_inheritance_remaining_paths_profile_20261208_attempt001/`.

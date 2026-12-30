@@ -1,0 +1,38 @@
+{
+  "extractions_sha256": "00ace2290ff7ab5283046f6e64e046396b84910b8652b31316556b7f78b707f9",
+  "integrity_errors": {},
+  "routes": {
+    "A": {
+      "false_negative": 24,
+      "false_positive": 0,
+      "gold_triples": 24,
+      "graph_exact_world_fraction": 0.0,
+      "graph_exact_worlds": 0,
+      "micro_f1": 0.0,
+      "micro_precision": 0.0,
+      "micro_recall": 0.0,
+      "mode": "factwise",
+      "parse_errors": 24,
+      "parsed_triples": 0,
+      "true_positive": 0
+    },
+    "B": {
+      "false_negative": 24,
+      "false_positive": 0,
+      "gold_triples": 24,
+      "graph_exact_world_fraction": 0.0,
+      "graph_exact_worlds": 0,
+      "micro_f1": 0.0,
+      "micro_precision": 0.0,
+      "micro_recall": 0.0,
+      "mode": "factwise",
+      "parse_errors": 24,
+      "parsed_triples": 0,
+      "true_positive": 0
+    }
+  },
+  "scope": "independent parsing/replay of saved raw extraction strings; no model generation or serving cost validation",
+  "status": "PASS",
+  "world_count": 1,
+  "worlds_sha256": "4166c097ccb84ebbdd84a82db3664d78caeefd472d78889514dbf98afc431790"
+}

@@ -1,0 +1,20 @@
+{
+  "commands": {
+    "R22": "python scripts/verify_r22_fewrel_hdc.py --data /tmp/fewrel_train_wiki.json --archive results/fewrel_hdc_20261205_r1/train_only.json --report /tmp/r22_train_reverify.json",
+    "R23": "python scripts/verify_r23_fewrel_position_hdc.py --data /tmp/fewrel_train_wiki.json --archive results/fewrel_positional_hdc_20261205_r1/train_only.json --report /tmp/r23_train_reverify.json",
+    "R24": "/tmp/r30-audit-venv/bin/python scripts/verify_r24_fewrel_minilm_hdc.py --data /tmp/fewrel_train_wiki.json --model-dir /tmp/r30-audit/model --archive results/fewrel_minilm_hdc_20261205_r1/train_only.json --report /tmp/r24_train_reverify.json",
+    "R25": "/tmp/r30-audit-venv/bin/python scripts/verify_r25_fewrel_distillation.py --data /tmp/fewrel_train_wiki.json --result-dir results/fewrel_sparse_distillation_20261205_r1 --model-dir /tmp/r30-audit/model --output /tmp/r25_train_reverify.json"
+  },
+  "environment": {
+    "onnx_tokenizer_venv": {
+      "numpy": "2.3.5",
+      "onnxruntime": "1.32.0",
+      "python": "3.12.14",
+      "tokenizers": "0.23.3"
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "system_numpy": "2.3.5",
+    "system_python": "3.12.14"
+  },
+  "runtime_note": "Verifier wall time is not model inference latency. R24/R25 outputs replay archived route predictions/measurements; no new task evaluation or speed measurement."
+}

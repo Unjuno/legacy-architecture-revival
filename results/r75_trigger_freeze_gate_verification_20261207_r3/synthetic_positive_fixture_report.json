@@ -1,0 +1,1557 @@
+{
+  "fixture_kind": "SYNTHETIC_METADATA_ONLY",
+  "overlap_adjudication_count": 66,
+  "verifier_report": {
+    "bound_document_sha256": {
+      "amendment_001": "30937d3716b5882712796bb67694dafe47d82094260fc796d0bd3f8ee745ec1d",
+      "amendment_002": "cf3335a11c19921575f128a7f48f4f04074bdcbe0c4e7077d306e62008575f0e",
+      "amendment_003": "adcb01c4216ef9f6f47452efe0530b2114e1e32cc9f89058c8c3b045d841c5cf",
+      "amendment_004": "c36ed1d7042ae3ffc0bda54c8eebe15fc619d5a2afecc0ec1d47b02de142f08b",
+      "amendment_005": "04a28e8bbcc533c84628411cb17250d12c00d37b5d279a289706b0f51ac306f5",
+      "amendment_007": "c476e15e141ca25d1dcbd11691b846d4b4095ca9f3bfeb4b46c31d892ff5e9d1",
+      "amendment_008": "88c88aa2f2adcb6b7cdc7008bd6e3012dbf2d5701de247974a605cad25ccac2c",
+      "audit_spec": "74206d2a486231f276331e02d5bddc782d126787652e4b748225cacfa928b4ca",
+      "r75_plan": "4f1dfdf1b565b5260be84dccbc9f981b982c52339d89286a76237ad2bd98675c",
+      "source_crosswalk": "f04f993ce88dd28c3f3ea6b1c71d1d77b10dd233ad010c20748a9b8f952e9274"
+    },
+    "cross_split_trigger_overlap_adjudications": [
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "C",
+          "phrase": "all",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "confirmation"
+          ]
+        },
+        "label": "C",
+        "phrase": "all",
+        "split_pair": [
+          "train",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "C",
+          "phrase": "all",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "validation"
+          ]
+        },
+        "label": "C",
+        "phrase": "all",
+        "split_pair": [
+          "train",
+          "validation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "C",
+          "phrase": "all",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "validation",
+            "confirmation"
+          ]
+        },
+        "label": "C",
+        "phrase": "all",
+        "split_pair": [
+          "validation",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "C",
+          "phrase": "allowed",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "confirmation"
+          ]
+        },
+        "label": "C",
+        "phrase": "allowed",
+        "split_pair": [
+          "train",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "C",
+          "phrase": "allowed",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "validation"
+          ]
+        },
+        "label": "C",
+        "phrase": "allowed",
+        "split_pair": [
+          "train",
+          "validation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "C",
+          "phrase": "allowed",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "validation",
+            "confirmation"
+          ]
+        },
+        "label": "C",
+        "phrase": "allowed",
+        "split_pair": [
+          "validation",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "C",
+          "phrase": "every",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "confirmation"
+          ]
+        },
+        "label": "C",
+        "phrase": "every",
+        "split_pair": [
+          "train",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "C",
+          "phrase": "every",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "validation"
+          ]
+        },
+        "label": "C",
+        "phrase": "every",
+        "split_pair": [
+          "train",
+          "validation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "C",
+          "phrase": "every",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "validation",
+            "confirmation"
+          ]
+        },
+        "label": "C",
+        "phrase": "every",
+        "split_pair": [
+          "validation",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "C",
+          "phrase": "type",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "confirmation"
+          ]
+        },
+        "label": "C",
+        "phrase": "type",
+        "split_pair": [
+          "train",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "C",
+          "phrase": "type",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "validation"
+          ]
+        },
+        "label": "C",
+        "phrase": "type",
+        "split_pair": [
+          "train",
+          "validation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "C",
+          "phrase": "type",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "validation",
+            "confirmation"
+          ]
+        },
+        "label": "C",
+        "phrase": "type",
+        "split_pair": [
+          "validation",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "C",
+          "phrase": "value",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "confirmation"
+          ]
+        },
+        "label": "C",
+        "phrase": "value",
+        "split_pair": [
+          "train",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "C",
+          "phrase": "value",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "validation"
+          ]
+        },
+        "label": "C",
+        "phrase": "value",
+        "split_pair": [
+          "train",
+          "validation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "C",
+          "phrase": "value",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "validation",
+            "confirmation"
+          ]
+        },
+        "label": "C",
+        "phrase": "value",
+        "split_pair": [
+          "validation",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "D",
+          "phrase": "broader",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "confirmation"
+          ]
+        },
+        "label": "D",
+        "phrase": "broader",
+        "split_pair": [
+          "train",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "D",
+          "phrase": "broader",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "validation"
+          ]
+        },
+        "label": "D",
+        "phrase": "broader",
+        "split_pair": [
+          "train",
+          "validation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "D",
+          "phrase": "broader",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "validation",
+            "confirmation"
+          ]
+        },
+        "label": "D",
+        "phrase": "broader",
+        "split_pair": [
+          "validation",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "D",
+          "phrase": "class",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "confirmation"
+          ]
+        },
+        "label": "D",
+        "phrase": "class",
+        "split_pair": [
+          "train",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "D",
+          "phrase": "class",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "validation"
+          ]
+        },
+        "label": "D",
+        "phrase": "class",
+        "split_pair": [
+          "train",
+          "validation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "D",
+          "phrase": "class",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "validation",
+            "confirmation"
+          ]
+        },
+        "label": "D",
+        "phrase": "class",
+        "split_pair": [
+          "validation",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "D",
+          "phrase": "hierarchy",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "confirmation"
+          ]
+        },
+        "label": "D",
+        "phrase": "hierarchy",
+        "split_pair": [
+          "train",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "D",
+          "phrase": "hierarchy",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "validation"
+          ]
+        },
+        "label": "D",
+        "phrase": "hierarchy",
+        "split_pair": [
+          "train",
+          "validation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "D",
+          "phrase": "hierarchy",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "validation",
+            "confirmation"
+          ]
+        },
+        "label": "D",
+        "phrase": "hierarchy",
+        "split_pair": [
+          "validation",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "D",
+          "phrase": "subclass",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "confirmation"
+          ]
+        },
+        "label": "D",
+        "phrase": "subclass",
+        "split_pair": [
+          "train",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "D",
+          "phrase": "subclass",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "validation"
+          ]
+        },
+        "label": "D",
+        "phrase": "subclass",
+        "split_pair": [
+          "train",
+          "validation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "D",
+          "phrase": "subclass",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "validation",
+            "confirmation"
+          ]
+        },
+        "label": "D",
+        "phrase": "subclass",
+        "split_pair": [
+          "validation",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "F",
+          "phrase": "actual",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "confirmation"
+          ]
+        },
+        "label": "F",
+        "phrase": "actual",
+        "split_pair": [
+          "train",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "F",
+          "phrase": "actual",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "validation"
+          ]
+        },
+        "label": "F",
+        "phrase": "actual",
+        "split_pair": [
+          "train",
+          "validation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "F",
+          "phrase": "actual",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "validation",
+            "confirmation"
+          ]
+        },
+        "label": "F",
+        "phrase": "actual",
+        "split_pair": [
+          "validation",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "F",
+          "phrase": "object",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "confirmation"
+          ]
+        },
+        "label": "F",
+        "phrase": "object",
+        "split_pair": [
+          "train",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "F",
+          "phrase": "object",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "validation"
+          ]
+        },
+        "label": "F",
+        "phrase": "object",
+        "split_pair": [
+          "train",
+          "validation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "F",
+          "phrase": "object",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "validation",
+            "confirmation"
+          ]
+        },
+        "label": "F",
+        "phrase": "object",
+        "split_pair": [
+          "validation",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "F",
+          "phrase": "recorded",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "confirmation"
+          ]
+        },
+        "label": "F",
+        "phrase": "recorded",
+        "split_pair": [
+          "train",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "F",
+          "phrase": "recorded",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "validation"
+          ]
+        },
+        "label": "F",
+        "phrase": "recorded",
+        "split_pair": [
+          "train",
+          "validation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "F",
+          "phrase": "recorded",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "validation",
+            "confirmation"
+          ]
+        },
+        "label": "F",
+        "phrase": "recorded",
+        "split_pair": [
+          "validation",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "F",
+          "phrase": "specific",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "confirmation"
+          ]
+        },
+        "label": "F",
+        "phrase": "specific",
+        "split_pair": [
+          "train",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "F",
+          "phrase": "specific",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "validation"
+          ]
+        },
+        "label": "F",
+        "phrase": "specific",
+        "split_pair": [
+          "train",
+          "validation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "F",
+          "phrase": "specific",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "validation",
+            "confirmation"
+          ]
+        },
+        "label": "F",
+        "phrase": "specific",
+        "split_pair": [
+          "validation",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "F",
+          "phrase": "value",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "confirmation"
+          ]
+        },
+        "label": "F",
+        "phrase": "value",
+        "split_pair": [
+          "train",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "F",
+          "phrase": "value",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "validation"
+          ]
+        },
+        "label": "F",
+        "phrase": "value",
+        "split_pair": [
+          "train",
+          "validation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "F",
+          "phrase": "value",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "validation",
+            "confirmation"
+          ]
+        },
+        "label": "F",
+        "phrase": "value",
+        "split_pair": [
+          "validation",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "I",
+          "phrase": "class",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "confirmation"
+          ]
+        },
+        "label": "I",
+        "phrase": "class",
+        "split_pair": [
+          "train",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "I",
+          "phrase": "class",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "validation"
+          ]
+        },
+        "label": "I",
+        "phrase": "class",
+        "split_pair": [
+          "train",
+          "validation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "I",
+          "phrase": "class",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "validation",
+            "confirmation"
+          ]
+        },
+        "label": "I",
+        "phrase": "class",
+        "split_pair": [
+          "validation",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "I",
+          "phrase": "individual",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "confirmation"
+          ]
+        },
+        "label": "I",
+        "phrase": "individual",
+        "split_pair": [
+          "train",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "I",
+          "phrase": "individual",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "validation"
+          ]
+        },
+        "label": "I",
+        "phrase": "individual",
+        "split_pair": [
+          "train",
+          "validation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "I",
+          "phrase": "individual",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "validation",
+            "confirmation"
+          ]
+        },
+        "label": "I",
+        "phrase": "individual",
+        "split_pair": [
+          "validation",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "I",
+          "phrase": "instance",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "confirmation"
+          ]
+        },
+        "label": "I",
+        "phrase": "instance",
+        "split_pair": [
+          "train",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "I",
+          "phrase": "instance",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "validation"
+          ]
+        },
+        "label": "I",
+        "phrase": "instance",
+        "split_pair": [
+          "train",
+          "validation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "I",
+          "phrase": "instance",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "validation",
+            "confirmation"
+          ]
+        },
+        "label": "I",
+        "phrase": "instance",
+        "split_pair": [
+          "validation",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "I",
+          "phrase": "member",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "confirmation"
+          ]
+        },
+        "label": "I",
+        "phrase": "member",
+        "split_pair": [
+          "train",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "I",
+          "phrase": "member",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "validation"
+          ]
+        },
+        "label": "I",
+        "phrase": "member",
+        "split_pair": [
+          "train",
+          "validation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "I",
+          "phrase": "member",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "validation",
+            "confirmation"
+          ]
+        },
+        "label": "I",
+        "phrase": "member",
+        "split_pair": [
+          "validation",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "S",
+          "phrase": "class",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "confirmation"
+          ]
+        },
+        "label": "S",
+        "phrase": "class",
+        "split_pair": [
+          "train",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "S",
+          "phrase": "class",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "validation"
+          ]
+        },
+        "label": "S",
+        "phrase": "class",
+        "split_pair": [
+          "train",
+          "validation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "S",
+          "phrase": "class",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "validation",
+            "confirmation"
+          ]
+        },
+        "label": "S",
+        "phrase": "class",
+        "split_pair": [
+          "validation",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "S",
+          "phrase": "frame",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "confirmation"
+          ]
+        },
+        "label": "S",
+        "phrase": "frame",
+        "split_pair": [
+          "train",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "S",
+          "phrase": "frame",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "validation"
+          ]
+        },
+        "label": "S",
+        "phrase": "frame",
+        "split_pair": [
+          "train",
+          "validation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "S",
+          "phrase": "frame",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "validation",
+            "confirmation"
+          ]
+        },
+        "label": "S",
+        "phrase": "frame",
+        "split_pair": [
+          "validation",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "S",
+          "phrase": "relation",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "confirmation"
+          ]
+        },
+        "label": "S",
+        "phrase": "relation",
+        "split_pair": [
+          "train",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "S",
+          "phrase": "relation",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "validation"
+          ]
+        },
+        "label": "S",
+        "phrase": "relation",
+        "split_pair": [
+          "train",
+          "validation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "S",
+          "phrase": "relation",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "validation",
+            "confirmation"
+          ]
+        },
+        "label": "S",
+        "phrase": "relation",
+        "split_pair": [
+          "validation",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "S",
+          "phrase": "slot",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "confirmation"
+          ]
+        },
+        "label": "S",
+        "phrase": "slot",
+        "split_pair": [
+          "train",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "S",
+          "phrase": "slot",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "train",
+            "validation"
+          ]
+        },
+        "label": "S",
+        "phrase": "slot",
+        "split_pair": [
+          "train",
+          "validation"
+        ],
+        "status": "ACCEPTED"
+      },
+      {
+        "adjudication": {
+          "decision": "ACCEPT_NECESSARY_CUE",
+          "label": "S",
+          "phrase": "slot",
+          "rationale": "Synthetic gate fixture only; no real cue adjudication.",
+          "review_date": "2026-12-07",
+          "reviewer_role": "independent human synthetic fixture only",
+          "split_pair": [
+            "validation",
+            "confirmation"
+          ]
+        },
+        "label": "S",
+        "phrase": "slot",
+        "split_pair": [
+          "validation",
+          "confirmation"
+        ],
+        "status": "ACCEPTED"
+      }
+    ],
+    "errors": [],
+    "label_exclusive_word_count": 142,
+    "limits": [
+      "String and metadata checks do not establish natural-language entailment.",
+      "A normalized-string similarity ratio of 0.90 is a conservative near-duplicate review trigger; it requires a human DISTINCT rationale, not automatic acceptance.",
+      "Lexical exclusivity is descriptive; human semantic review is required."
+    ],
+    "lineage_counts": {
+      "confirmation": 8,
+      "train": 12,
+      "validation": 8
+    },
+    "near_duplicate_pairs_at_0_90_descriptive_only": [],
+    "normalized_unique_templates": 140,
+    "prior_cue_overlap_count": 0,
+    "prior_cue_overlaps": [],
+    "registry_path": "/tmp/r75-positive-gate-fixture-d50d0iy1/synthetic_candidate.json",
+    "registry_sha256": "48d481ce1a2b29509dfd85f4346d5a11bf4864a44ab2e1db2607a6364800fae5",
+    "review_errors": [],
+    "row_totals": {
+      "confirmation": {
+        "C": 1000,
+        "D": 1000,
+        "F": 1000,
+        "I": 1000,
+        "S": 1000
+      },
+      "train": {
+        "C": 2000,
+        "D": 2000,
+        "F": 2000,
+        "I": 2000,
+        "S": 2000
+      },
+      "validation": {
+        "C": 500,
+        "D": 500,
+        "F": 500,
+        "I": 500,
+        "S": 500
+      }
+    },
+    "scope": "registry metadata/review/overlap checks only; no corpus generation",
+    "status": "PASS_FREEZE_GATE",
+    "template_count": 140,
+    "trigger_inventories_by_split_and_label": {
+      "confirmation": {
+        "C": [
+          "all",
+          "allowed",
+          "every",
+          "type",
+          "value"
+        ],
+        "D": [
+          "broader",
+          "class",
+          "hierarchy",
+          "subclass"
+        ],
+        "F": [
+          "actual",
+          "object",
+          "recorded",
+          "specific",
+          "value"
+        ],
+        "I": [
+          "class",
+          "individual",
+          "instance",
+          "member"
+        ],
+        "S": [
+          "class",
+          "frame",
+          "relation",
+          "slot"
+        ]
+      },
+      "train": {
+        "C": [
+          "all",
+          "allowed",
+          "every",
+          "type",
+          "value"
+        ],
+        "D": [
+          "broader",
+          "class",
+          "hierarchy",
+          "subclass"
+        ],
+        "F": [
+          "actual",
+          "object",
+          "recorded",
+          "specific",
+          "value"
+        ],
+        "I": [
+          "class",
+          "individual",
+          "instance",
+          "member"
+        ],
+        "S": [
+          "class",
+          "frame",
+          "relation",
+          "slot"
+        ]
+      },
+      "validation": {
+        "C": [
+          "all",
+          "allowed",
+          "every",
+          "type",
+          "value"
+        ],
+        "D": [
+          "broader",
+          "class",
+          "hierarchy",
+          "subclass"
+        ],
+        "F": [
+          "actual",
+          "object",
+          "recorded",
+          "specific",
+          "value"
+        ],
+        "I": [
+          "class",
+          "individual",
+          "instance",
+          "member"
+        ],
+        "S": [
+          "class",
+          "frame",
+          "relation",
+          "slot"
+        ]
+      }
+    },
+    "validator_sha256": "c13c50e88ca4da5a0370bd35ea15b82b7627618541108c4d4c1859fe493ac962",
+    "warnings": []
+  }
+}

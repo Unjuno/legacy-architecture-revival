@@ -1,0 +1,14 @@
+{
+  "audit": "PASS",
+  "errors": [],
+  "train_questions": 10000,
+  "train_worlds": 1978,
+  "accuracy_by_seed": {
+    "11": 1.0,
+    "22": 1.0,
+    "33": 1.0
+  },
+  "mean_accuracy": 1.0,
+  "adequacy": "PASS",
+  "official_test_opened_by_verifier": false
+}

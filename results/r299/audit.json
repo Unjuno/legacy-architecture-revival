@@ -1,0 +1,27 @@
+{
+  "reasons": {
+    "exact": 320,
+    "strict": 20,
+    "absent": 29,
+    "tie": 15
+  },
+  "exact_changes": {
+    "unchanged": 380,
+    "broken": 2,
+    "fixed": 2
+  },
+  "group_ns": {
+    "student": 194696789,
+    "student_single": 179654382,
+    "teacher": 184882497,
+    "teacher_single": 133738206
+  },
+  "observed_ceiling": 1.029100960086796,
+  "equal_kernel_ceiling": 1.3824209440943152,
+  "target_in_cap": 353,
+  "mean_us": {
+    "pack": 55.67240625,
+    "compile": 591.5836354166667,
+    "build": 1570.3337916666667
+  }
+}

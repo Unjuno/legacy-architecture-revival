@@ -1,0 +1,54 @@
+{
+  "refit": [
+    {
+      "method": "assisted",
+      "seed": 11,
+      "iterations": 122,
+      "warnings": [
+        "lbfgs failed to converge after 122 iteration(s) (status=2):"
+      ]
+    },
+    {
+      "method": "assisted",
+      "seed": 22,
+      "iterations": 121,
+      "warnings": [
+        "lbfgs failed to converge after 121 iteration(s) (status=2):"
+      ]
+    },
+    {
+      "method": "assisted",
+      "seed": 33,
+      "iterations": 105,
+      "warnings": [
+        "lbfgs failed to converge after 105 iteration(s) (status=2):"
+      ]
+    },
+    {
+      "method": "direct",
+      "seed": 11,
+      "iterations": 60,
+      "warnings": [
+        "lbfgs failed to converge after 60 iteration(s) (status=2):"
+      ]
+    },
+    {
+      "method": "direct",
+      "seed": 22,
+      "iterations": 56,
+      "warnings": [
+        "lbfgs failed to converge after 56 iteration(s) (status=2):"
+      ]
+    },
+    {
+      "method": "direct",
+      "seed": 33,
+      "iterations": 63,
+      "warnings": [
+        "lbfgs failed to converge after 63 iteration(s) (status=2):"
+      ]
+    }
+  ],
+  "checked": 3072,
+  "predict_calls": 0
+}

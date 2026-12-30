@@ -1,0 +1,28 @@
+{
+  "bootstrap_replicates": 10000,
+  "draw_sha256": "b47a9bd0337d778717efa2387802466d6acf32014e87c39e29af2a9b40f7e0b1",
+  "endpoints": [
+    "query_weighted_B_minus_A",
+    "paired_speed_ratio"
+  ],
+  "equal_seed_point_means_by_endpoint": [
+    0.3333333333333333,
+    2.5263564051882197
+  ],
+  "intervals_95": [
+    [
+      -0.22000000000000003,
+      0.6023809523809524
+    ],
+    [
+      2.2924513483982762,
+      2.7964396698571887
+    ]
+  ],
+  "maximum_absolute_draw_difference": 0.0,
+  "nonpositive_denominator_rejected": true,
+  "pcg64_seed": 910007,
+  "reference_matches_all_draws_with_1e-14_tolerance": true,
+  "scope": "synthetic paired endpoint matrix; no registered rows or model results",
+  "status": "PASS_MECHANICS_ONLY"
+}

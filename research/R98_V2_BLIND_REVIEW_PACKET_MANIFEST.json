@@ -1,0 +1,32 @@
+{
+  "clause_rows": 24,
+  "contract_sha256": "5cd59750c76de67fe090069853622889f18033c930fc928eab8e6d5c997dcd3f",
+  "excluded_gold_fields": [
+    "declared edge arrays",
+    "intended checks",
+    "mechanics expectations",
+    "A-v1/A-v2 outputs"
+  ],
+  "included_fields": {
+    "case_packet": [
+      "opaque case_id",
+      "blank graph/violation/repair/outcome assessment fields"
+    ],
+    "clause_packet": [
+      "case_id",
+      "clause_id",
+      "text",
+      "blank reviewer edge/clarity/rationale fields"
+    ],
+    "sidecar_packet": [
+      "case_id",
+      "declared disjoint type pair",
+      "D assertions",
+      "blank reviewer assessment/rationale fields"
+    ]
+  },
+  "no_overwrite": true,
+  "schema": "lar-r98-blind-review-packet-v1",
+  "sidecar_rows": 3,
+  "status": "BLANK_PACKET_PENDING_INDEPENDENT_REVIEW"
+}

@@ -1,0 +1,52 @@
+{
+  "bootstrap": {
+    "41": {
+      "accuracy_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "accuracy_mlp_minus_marker_pp": 0.0,
+      "bootstrap_seed": 693414,
+      "resamples": 10000,
+      "speed_ci95": [
+        1.9366544992097916,
+        2.0046138913622116
+      ],
+      "speed_mlp_over_marker": 1.9693282597555195
+    },
+    "53": {
+      "accuracy_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "accuracy_mlp_minus_marker_pp": 0.0,
+      "bootstrap_seed": 693415,
+      "resamples": 10000,
+      "speed_ci95": [
+        0.9507881486764324,
+        1.9563706370848515
+      ],
+      "speed_mlp_over_marker": 1.4423979317553068
+    },
+    "67": {
+      "accuracy_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "accuracy_mlp_minus_marker_pp": 0.0,
+      "bootstrap_seed": 693416,
+      "resamples": 10000,
+      "speed_ci95": [
+        1.8902483567108053,
+        1.9287124935903344
+      ],
+      "speed_mlp_over_marker": 1.9093498607417185
+    }
+  },
+  "metrics_sha256": "9676d4d6fdb552114ffb332a44edb9383b9322ab21bb703ca2c2dd3507a61b4f",
+  "program_seed": 6761,
+  "query_count": 32,
+  "stage": "development",
+  "status": "PASS",
+  "study_id": "R69"
+}

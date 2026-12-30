@@ -1,0 +1,1090 @@
+{
+  "confirmation_scored": false,
+  "data_manifest_sha256": "8b8c0b1d274086227b2cb65fc9340a955666a340fb920eb30655aba1a7092c38",
+  "gold_oracle_exact": true,
+  "partial_or_full_summary_sha256": "2223c0daba53162d337ba6877a3308fae2cacc5c1b972695effae7d3a3d10e62",
+  "per_seed": [
+    {
+      "all_program_exact_match_rate": 0.0,
+      "answerable_qe": 60,
+      "gold_undefined_exact": true,
+      "method": "B_pretrained_flan_t5",
+      "numeric_accuracy": 0.0,
+      "oracle_numeric_accuracy": 1.0,
+      "premise_program_exact_match_rate": 0.0,
+      "qe_program_exact_match_rate": 0.0,
+      "query_results": [
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.02,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.020000000000000046,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:UnmatchedCharacter"
+          },
+          "record_index": 0,
+          "subnetwork": "hailfinder0"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.21,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.21,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:UnmatchedCharacter"
+          },
+          "record_index": 1,
+          "subnetwork": "hailfinder0"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.60606061,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.6060606060606063,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:UnmatchedCharacter"
+          },
+          "record_index": 2,
+          "subnetwork": "hailfinder0"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.15652174,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.15652173913043477,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:UnmatchedCharacter"
+          },
+          "record_index": 3,
+          "subnetwork": "hailfinder0"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.27027027,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.2702702702702703,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:UnmatchedCharacter"
+          },
+          "record_index": 4,
+          "subnetwork": "hailfinder0"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.35967399,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.35967399007795875,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:UnmatchedCharacter"
+          },
+          "record_index": 5,
+          "subnetwork": "hailfinder0"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.0,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.0,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:UnmatchedCharacter"
+          },
+          "record_index": 6,
+          "subnetwork": "hailfinder0"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.15,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.15,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:UnmatchedCharacter"
+          },
+          "record_index": 7,
+          "subnetwork": "hailfinder0"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.10872894,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.10872894333843798,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:UnmatchedCharacter"
+          },
+          "record_index": 8,
+          "subnetwork": "hailfinder0"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.17717931,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.17717930545712282,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:UnmatchedCharacter"
+          },
+          "record_index": 9,
+          "subnetwork": "hailfinder0"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 1.0,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 1.0,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:UnmatchedCharacter"
+          },
+          "record_index": 10,
+          "subnetwork": "hailfinder0"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.043478261,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.043478260869565216,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:UnmatchedCharacter"
+          },
+          "record_index": 11,
+          "subnetwork": "hailfinder0"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.215,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.21499999999999997,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:UnmatchedCharacter"
+          },
+          "record_index": 12,
+          "subnetwork": "hailfinder0"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.55555556,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.5555555555555558,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:UnmatchedCharacter"
+          },
+          "record_index": 13,
+          "subnetwork": "hailfinder0"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.055279943,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.05527994330262223,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:UnmatchedCharacter"
+          },
+          "record_index": 14,
+          "subnetwork": "hailfinder0"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.15,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.15,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:UnmatchedCharacter"
+          },
+          "record_index": 15,
+          "subnetwork": "hailfinder0"
+        },
+        {
+          "answer_status": "undefined_posterior",
+          "gold_answer": null,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": null,
+            "status": "inconsistent_evidence"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:UnmatchedCharacter"
+          },
+          "record_index": 16,
+          "subnetwork": "hailfinder0"
+        },
+        {
+          "answer_status": "undefined_posterior",
+          "gold_answer": null,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": null,
+            "status": "inconsistent_evidence"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:UnmatchedCharacter"
+          },
+          "record_index": 17,
+          "subnetwork": "hailfinder0"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.7,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.7,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 0,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.01,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.010000000000000014,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 1,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.25063694,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.2506369426751591,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 2,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.7,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.7,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 3,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.30016829,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.3001682909999999,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 4,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.05,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.05000000000000001,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 5,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.0,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.0,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 6,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.19769534,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.19769534031039815,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 7,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.82758621,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.8275862068965525,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 8,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.24737125,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.24737125000000001,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 9,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.0,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.0,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 10,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.035008051,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.035008050821043316,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 11,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.37873162,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.37873161672438893,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 12,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.16265383,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.16265382557517402,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 13,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.22683323,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.22683323016344895,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 14,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.19636761,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.19636760922910157,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 15,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.7,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.7,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 16,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.321252,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.32125200000000004,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 17,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.71656051,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.7165605095541396,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 18,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.0,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.0,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 19,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.19636761,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.19636760922910157,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 20,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.16916407,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.16916407170325432,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 21,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.39237448,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.39237448231071365,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 22,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.39604426,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.3960442606428269,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 23,
+          "subnetwork": "hailfinder2"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.32,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.32,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 0,
+          "subnetwork": "hailfinder3"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.12282032,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.12282031842304783,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 1,
+          "subnetwork": "hailfinder3"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.1198,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.1198,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 2,
+          "subnetwork": "hailfinder3"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.366,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.36600000000000005,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 3,
+          "subnetwork": "hailfinder3"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.046444122,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.04644412191582,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 4,
+          "subnetwork": "hailfinder3"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.31897927,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.31897926634768736,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 5,
+          "subnetwork": "hailfinder3"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.50387597,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.5038759689922481,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 6,
+          "subnetwork": "hailfinder3"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.15,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.15,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 7,
+          "subnetwork": "hailfinder3"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.15,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.15,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 8,
+          "subnetwork": "hailfinder3"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.38,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.38,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 9,
+          "subnetwork": "hailfinder3"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.35,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.3499999999999999,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 10,
+          "subnetwork": "hailfinder3"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.093559565,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.09355956506153658,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 11,
+          "subnetwork": "hailfinder3"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.1378,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.1378,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 12,
+          "subnetwork": "hailfinder3"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.53221289,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.5322128851540617,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 13,
+          "subnetwork": "hailfinder3"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.44033624,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.4403362350055341,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 14,
+          "subnetwork": "hailfinder3"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.38,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.38,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 15,
+          "subnetwork": "hailfinder3"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.72025723,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.7202572347266882,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 16,
+          "subnetwork": "hailfinder3"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.4128,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.4128,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 17,
+          "subnetwork": "hailfinder3"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.4,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.4,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 18,
+          "subnetwork": "hailfinder3"
+        },
+        {
+          "answer_status": "numeric",
+          "gold_answer": 0.05,
+          "gold_program_correct": true,
+          "gold_solver": {
+            "probability": 0.05000000000000001,
+            "status": "numeric"
+          },
+          "group": "HAILFINDER",
+          "predicted_correct": false,
+          "predicted_solver": {
+            "probability": null,
+            "status": "solver_error:ParseError"
+          },
+          "record_index": 19,
+          "subnetwork": "hailfinder3"
+        }
+      ],
+      "rmse_numeric_valid": null,
+      "seed": 23,
+      "solver_status_counts": {
+        "solver_error:ParseError": 44,
+        "solver_error:UnmatchedCharacter": 18
+      },
+      "solver_valid_count": 0,
+      "solver_valid_rate": 0.0,
+      "undefined_correct": 0,
+      "undefined_qe": 2
+    }
+  ],
+  "prediction_rows": 187,
+  "predictions_sha256": "ac35be8ab7ce70d17838aad8df2c25b32722124d631bdab78db2d3e722bf843c",
+  "problog_replayed_qes": 62,
+  "python": "3.12.14",
+  "status": "INDEPENDENT_PROBLOG_REPLAY_MATCH_PARTIAL",
+  "verifier_sha256": "10b29691834bfc50b302a17a87cfbaddb0ecec8a16a8fdd0a791b84f9eca5d8d"
+}

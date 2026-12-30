@@ -1,0 +1,91 @@
+{
+  "bootstrap": {
+    "replicates": 20000,
+    "rng": "random.Random(20261205)",
+    "unit": "seed cluster; repeats averaged within seed",
+    "percentile_indices": [
+      499,
+      19499
+    ]
+  },
+  "methods": {
+    "rete_style": {
+      "mean_end_to_end_seconds": 0.011405862470564899,
+      "seed_means": {
+        "11": 0.010968588328978512,
+        "23": 0.011822363005194347,
+        "37": 0.010441489668058542,
+        "41": 0.012794754011944557,
+        "59": 0.011002117338648532
+      },
+      "mean_tracemalloc_peak_bytes": 138038.2,
+      "mean_max_serialized_state_bytes": 10735.4,
+      "mean_process_peak_rss_kib": 14848
+    },
+    "treat_style": {
+      "mean_end_to_end_seconds": 0.015899510803380205,
+      "seed_means": {
+        "11": 0.01596785965860666,
+        "23": 0.015773458345696174,
+        "37": 0.016728412005856324,
+        "41": 0.015895260000737228,
+        "59": 0.015132564006004637
+      },
+      "mean_tracemalloc_peak_bytes": 134045.8,
+      "mean_max_serialized_state_bytes": 6220.2,
+      "mean_process_peak_rss_kib": 14720
+    },
+    "indexed_recompute": {
+      "mean_end_to_end_seconds": 0.16435999673170348,
+      "seed_means": {
+        "11": 0.1604729706790143,
+        "23": 0.16468149701540824,
+        "37": 0.1556858853024702,
+        "41": 0.17284013167227386,
+        "59": 0.16811949898935077
+      },
+      "mean_tracemalloc_peak_bytes": 146540.2,
+      "mean_max_serialized_state_bytes": 4996.6,
+      "mean_process_peak_rss_kib": 14720
+    }
+  },
+  "seed_level_speedups": {
+    "rete_style": {
+      "per_seed": {
+        "11": 14.630230059327872,
+        "23": 13.929659996318227,
+        "37": 14.910313590476209,
+        "41": 13.508671718965347,
+        "59": 15.2806495163232
+      },
+      "mean_speedup": 14.45190497628217,
+      "bootstrap_95_ci": [
+        13.873197748738095,
+        15.002431254585337
+      ],
+      "serialized_state_ratio_to_recompute": 2.148541007885362,
+      "peak_rss_ratio_to_recompute": 1.008695652173913
+    },
+    "treat_style": {
+      "per_seed": {
+        "11": 10.049748313796053,
+        "23": 10.44041791002301,
+        "37": 9.306674491754944,
+        "41": 10.873690122983675,
+        "59": 11.109782778558912
+      },
+      "mean_speedup": 10.35606272342332,
+      "bootstrap_95_ci": [
+        9.768692382408911,
+        10.881472742621638
+      ],
+      "serialized_state_ratio_to_recompute": 1.2448865228355281,
+      "peak_rss_ratio_to_recompute": 1.0
+    }
+  },
+  "registered_compound_decision": {
+    "rete_style": "FAIL_NARROW_SCREEN",
+    "treat_style": "FAIL_NARROW_SCREEN",
+    "reason": "latency gate passes, but serialized retained-state bytes exceed indexed recompute for both; RETE-style also has a 128 KiB higher process peak RSS. The frozen conjunction requires both memory measures <= baseline."
+  }
+}

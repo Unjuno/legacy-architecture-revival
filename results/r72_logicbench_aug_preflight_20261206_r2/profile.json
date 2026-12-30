@@ -1,0 +1,991 @@
+{
+  "evaluation_payload_accessed": false,
+  "families": [
+    {
+      "answer_counts": {
+        "no": 450,
+        "yes": 150
+      },
+      "bytes": 235312,
+      "distinct_exact_inputs": 596,
+      "duplicate_exact_inputs": 4,
+      "git_blob_sha1": "da1da02a2a19e330c7184e04f19e601536c05d5f",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/first_order_logic/bidirectional_dilemma/data_instances.json",
+      "queries": 600,
+      "samples": 150,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 150,
+        "$.samples[].qa_pairs[].answer|str": 750,
+        "$.samples[].qa_pairs[].question|str": 750,
+        "$.samples[].qa_pairs[]|object": 750,
+        "$.samples[].qa_pairs|array": 150,
+        "$.samples[]|object": 150,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "5d685fc98ffee9a52b4f2171ce2da3f30c036ef80f14ef96dd20731f4972886f",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "first_order_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 450,
+        "yes": 150
+      },
+      "bytes": 234668,
+      "distinct_exact_inputs": 600,
+      "duplicate_exact_inputs": 0,
+      "git_blob_sha1": "b4a3cea10d9285addd319f8b0de7846804a29c6a",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/first_order_logic/constructive_dillema/data_instances.json",
+      "queries": 600,
+      "samples": 150,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 150,
+        "$.samples[].qa_pairs[].answer|str": 750,
+        "$.samples[].qa_pairs[].question|str": 750,
+        "$.samples[].qa_pairs[]|object": 750,
+        "$.samples[].qa_pairs|array": 150,
+        "$.samples[]|object": 150,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "7448a293f70472c283bd50e2faad9b563d08e77ad8f576d3938bac6851207024",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "first_order_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 450,
+        "yes": 150
+      },
+      "bytes": 231750,
+      "distinct_exact_inputs": 598,
+      "duplicate_exact_inputs": 2,
+      "git_blob_sha1": "2e2469d9eeb84a9727c0cd36a0d3617c80dc809c",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/first_order_logic/destructive_dillema/data_instances.json",
+      "queries": 600,
+      "samples": 150,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 150,
+        "$.samples[].qa_pairs[].answer|str": 750,
+        "$.samples[].qa_pairs[].question|str": 750,
+        "$.samples[].qa_pairs[]|object": 750,
+        "$.samples[].qa_pairs|array": 150,
+        "$.samples[]|object": 150,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "7dc7f2551a8db9728cab947a5439b0ffd862ccd998478067bff5439a58c307d1",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "first_order_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 450,
+        "yes": 150
+      },
+      "bytes": 169799,
+      "distinct_exact_inputs": 600,
+      "duplicate_exact_inputs": 0,
+      "git_blob_sha1": "80ffeff28138123bf3b2727524cf06bb4608d2cb",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/first_order_logic/disjunctive_syllogism/data_instances.json",
+      "queries": 600,
+      "samples": 150,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 150,
+        "$.samples[].qa_pairs[].answer|str": 750,
+        "$.samples[].qa_pairs[].question|str": 750,
+        "$.samples[].qa_pairs[]|object": 750,
+        "$.samples[].qa_pairs|array": 150,
+        "$.samples[]|object": 150,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "b4283f271f70dfdb56006a08a26621057973c371e1dd126664173ceaf88b5357",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "first_order_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 150,
+        "yes": 150
+      },
+      "bytes": 67605,
+      "distinct_exact_inputs": 299,
+      "duplicate_exact_inputs": 1,
+      "git_blob_sha1": "23f360afb4da085e2f1d8eefa726ab40d1b19879",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/first_order_logic/existential_instantiation/data_instances.json",
+      "queries": 300,
+      "samples": 150,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 150,
+        "$.samples[].qa_pairs[].answer|str": 450,
+        "$.samples[].qa_pairs[].question|str": 450,
+        "$.samples[].qa_pairs[]|object": 450,
+        "$.samples[].qa_pairs|array": 150,
+        "$.samples[]|object": 150,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "f20d23f107a5854d623c3999c53ff2a51859092167c830879aa262c01285390b",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "first_order_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 450,
+        "yes": 150
+      },
+      "bytes": 148464,
+      "distinct_exact_inputs": 598,
+      "duplicate_exact_inputs": 2,
+      "git_blob_sha1": "cada3d8c02ea7ca7efa642872a189cfed1adda02",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/first_order_logic/hypothetical_syllogism/data_instances.json",
+      "queries": 600,
+      "samples": 150,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 150,
+        "$.samples[].qa_pairs[].answer|str": 750,
+        "$.samples[].qa_pairs[].question|str": 750,
+        "$.samples[].qa_pairs[]|object": 750,
+        "$.samples[].qa_pairs|array": 150,
+        "$.samples[]|object": 150,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "7dc3381dc73a24a3ed8404ddb6d6267fd5680856395a8fbe9b7062bc0ce3eb0f",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "first_order_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 450,
+        "yes": 150
+      },
+      "bytes": 127429,
+      "distinct_exact_inputs": 545,
+      "duplicate_exact_inputs": 55,
+      "git_blob_sha1": "2b3fceb0ce81df118564f143aa27bc04ce80ec62",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/first_order_logic/modus_ponens/data_instances.json",
+      "queries": 600,
+      "samples": 150,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 150,
+        "$.samples[].qa_pairs[].answer|str": 750,
+        "$.samples[].qa_pairs[].question|str": 750,
+        "$.samples[].qa_pairs[]|object": 750,
+        "$.samples[].qa_pairs|array": 150,
+        "$.samples[]|object": 150,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "5dfa9b85c950c0c8f70f5247d463009229800d8c639abbd0df71ca80a359bd87",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "first_order_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 450,
+        "yes": 150
+      },
+      "bytes": 138011,
+      "distinct_exact_inputs": 600,
+      "duplicate_exact_inputs": 0,
+      "git_blob_sha1": "d21b55a81802e3c9fed18d7525d674088b9c3ca7",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/first_order_logic/modus_tollens/data_instances.json",
+      "queries": 600,
+      "samples": 150,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 150,
+        "$.samples[].qa_pairs[].answer|str": 750,
+        "$.samples[].qa_pairs[].question|str": 750,
+        "$.samples[].qa_pairs[]|object": 750,
+        "$.samples[].qa_pairs|array": 150,
+        "$.samples[]|object": 150,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "5db9ad4a0d91090ddd39937b560ba4a84ee5267b79b31d436a83ccc7ef0087cb",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "first_order_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 150,
+        "yes": 150
+      },
+      "bytes": 64517,
+      "distinct_exact_inputs": 300,
+      "duplicate_exact_inputs": 0,
+      "git_blob_sha1": "71cf993cdd6bacaa2056f0ad52ce0ae1d43b5615",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/first_order_logic/universal_instantiation/data_instances.json",
+      "queries": 300,
+      "samples": 150,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 150,
+        "$.samples[].qa_pairs[].answer|str": 450,
+        "$.samples[].qa_pairs[].question|str": 450,
+        "$.samples[].qa_pairs[]|object": 450,
+        "$.samples[].qa_pairs|array": 150,
+        "$.samples[]|object": 150,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "e3d0333080e461232d2545d827e1de106302dbe66623a8f64614993e429c777b",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "first_order_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 150,
+        "yes": 150
+      },
+      "bytes": 77423,
+      "distinct_exact_inputs": 300,
+      "duplicate_exact_inputs": 0,
+      "git_blob_sha1": "49fb36044865f4311a946fe71e0b22083e5a0128",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/nm_logic/default_reasoning_default/data_instances.json",
+      "queries": 300,
+      "samples": 150,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 150,
+        "$.samples[].qa_pairs[].answer|str": 450,
+        "$.samples[].qa_pairs[].question|str": 450,
+        "$.samples[].qa_pairs[]|object": 450,
+        "$.samples[].qa_pairs|array": 150,
+        "$.samples[]|object": 150,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "b4cde6b789fa7da6385fef53efb2461bdec7a73b8d5c85d241fcee2062ded8c7",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "non_monotonic_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 150,
+        "yes": 150
+      },
+      "bytes": 78638,
+      "distinct_exact_inputs": 300,
+      "duplicate_exact_inputs": 0,
+      "git_blob_sha1": "22a571cf25745c8730bf558946f3b6cb6789f47e",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/nm_logic/default_reasoning_irr/data_instances.json",
+      "queries": 300,
+      "samples": 150,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 150,
+        "$.samples[].qa_pairs[].answer|str": 450,
+        "$.samples[].qa_pairs[].question|str": 450,
+        "$.samples[].qa_pairs[]|object": 450,
+        "$.samples[].qa_pairs|array": 150,
+        "$.samples[]|object": 150,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "b45cd0e9cafcccf504de0357dc6102e0954f38b9da2beb573051c7d7aebb6d7c",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "non_monotonic_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 150,
+        "yes": 150
+      },
+      "bytes": 79949,
+      "distinct_exact_inputs": 300,
+      "duplicate_exact_inputs": 0,
+      "git_blob_sha1": "a3072ea64f249ac5bfe17966d4145cbabe2e54c8",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/nm_logic/default_reasoning_open/data_instances.json",
+      "queries": 300,
+      "samples": 150,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 150,
+        "$.samples[].qa_pairs[].answer|str": 450,
+        "$.samples[].qa_pairs[].question|str": 450,
+        "$.samples[].qa_pairs[]|object": 450,
+        "$.samples[].qa_pairs|array": 150,
+        "$.samples[]|object": 150,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "04908ad885a45c25cb3ef0d2a306b20b6b205b28870a3d3b6ab528c6dcd0577c",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "non_monotonic_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 450,
+        "yes": 150
+      },
+      "bytes": 139870,
+      "distinct_exact_inputs": 600,
+      "duplicate_exact_inputs": 0,
+      "git_blob_sha1": "65a295f98a3c964da794580a23aeb1bdefb98d06",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/nm_logic/default_reasoning_several/data_instances.json",
+      "queries": 600,
+      "samples": 150,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 150,
+        "$.samples[].qa_pairs[].answer|str": 750,
+        "$.samples[].qa_pairs[].question|str": 750,
+        "$.samples[].qa_pairs[]|object": 750,
+        "$.samples[].qa_pairs|array": 150,
+        "$.samples[]|object": 150,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "2ebe102aa247ae9849afc5c06d4035ea246e94c540c012c2f2722cf6b162959e",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "non_monotonic_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 450,
+        "yes": 150
+      },
+      "bytes": 158659,
+      "distinct_exact_inputs": 600,
+      "duplicate_exact_inputs": 0,
+      "git_blob_sha1": "bb5d2cd7f520a3e1234dbac0c0f7dfea05cad4e3",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/nm_logic/reasoning_about_exceptions_1/data_instances.json",
+      "queries": 600,
+      "samples": 150,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 150,
+        "$.samples[].qa_pairs[].answer|str": 750,
+        "$.samples[].qa_pairs[].question|str": 750,
+        "$.samples[].qa_pairs[]|object": 750,
+        "$.samples[].qa_pairs|array": 150,
+        "$.samples[]|object": 150,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "a75f0236db07dd68859ce2a8f5c9ea26dcdc532ea1d8137ef702b821dcef7068",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "non_monotonic_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 150,
+        "yes": 150
+      },
+      "bytes": 74596,
+      "distinct_exact_inputs": 300,
+      "duplicate_exact_inputs": 0,
+      "git_blob_sha1": "773acd594562c8f297632a41af0d80828f582308",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/nm_logic/reasoning_about_exceptions_2/data_instances.json",
+      "queries": 300,
+      "samples": 150,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 150,
+        "$.samples[].qa_pairs[].answer|str": 450,
+        "$.samples[].qa_pairs[].question|str": 450,
+        "$.samples[].qa_pairs[]|object": 450,
+        "$.samples[].qa_pairs|array": 150,
+        "$.samples[]|object": 150,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "f222beb2b21d6df16058d4cf4918a789a382f0b06c1a378675cfa0c539625856",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "non_monotonic_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 150,
+        "yes": 150
+      },
+      "bytes": 76313,
+      "distinct_exact_inputs": 300,
+      "duplicate_exact_inputs": 0,
+      "git_blob_sha1": "2ce5338ba9188e6643f2544263919462ee238772",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/nm_logic/reasoning_about_exceptions_3/data_instances.json",
+      "queries": 300,
+      "samples": 150,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 150,
+        "$.samples[].qa_pairs[].answer|str": 450,
+        "$.samples[].qa_pairs[].question|str": 450,
+        "$.samples[].qa_pairs[]|object": 450,
+        "$.samples[].qa_pairs|array": 150,
+        "$.samples[]|object": 150,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "4c2e8c59c6e4fdb1909f2837dda977cec0fe311b3604e702e7231b9502d19212",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "non_monotonic_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 300,
+        "yes": 300
+      },
+      "bytes": 149846,
+      "distinct_exact_inputs": 600,
+      "duplicate_exact_inputs": 0,
+      "git_blob_sha1": "29465e1e885d838f84e70ef7ab3ae3ba51bd0567",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/nm_logic/reasoning_about_priority/data_instances.json",
+      "queries": 600,
+      "samples": 150,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 150,
+        "$.samples[].qa_pairs[].answer|str": 750,
+        "$.samples[].qa_pairs[].question|str": 750,
+        "$.samples[].qa_pairs[]|object": 750,
+        "$.samples[].qa_pairs|array": 150,
+        "$.samples[]|object": 150,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "11452dc35ecdcfa68a097bc68a662deeb1887d0d3c71e9f70121a0ea6f20a621",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "non_monotonic_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 450,
+        "yes": 150
+      },
+      "bytes": 229109,
+      "distinct_exact_inputs": 596,
+      "duplicate_exact_inputs": 4,
+      "git_blob_sha1": "e31a5baa09ed29e3cbeae357d249aedc7ebc86ac",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/propositional_logic/bidirectional_dilemma/data_instances.json",
+      "queries": 600,
+      "samples": 150,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 150,
+        "$.samples[].qa_pairs[].answer|str": 750,
+        "$.samples[].qa_pairs[].question|str": 750,
+        "$.samples[].qa_pairs[]|object": 750,
+        "$.samples[].qa_pairs|array": 150,
+        "$.samples[]|object": 150,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "a232fca813ae88480ebb55ea4c803ae014f438c85a3510e7c49b601012143c9d",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "propositional_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 450,
+        "yes": 150
+      },
+      "bytes": 237184,
+      "distinct_exact_inputs": 600,
+      "duplicate_exact_inputs": 0,
+      "git_blob_sha1": "6097ff4d6a49b3097b043807f9846652dcc944f2",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/propositional_logic/commutation/data_instances.json",
+      "queries": 600,
+      "samples": 150,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 150,
+        "$.samples[].qa_pairs[].answer|str": 750,
+        "$.samples[].qa_pairs[].question|str": 750,
+        "$.samples[].qa_pairs[]|object": 750,
+        "$.samples[].qa_pairs|array": 150,
+        "$.samples[]|object": 150,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "c59038c38801b88661f003a07bb41380e987914a4603679fa99da4c47c84a7d0",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "propositional_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 453,
+        "yes": 151
+      },
+      "bytes": 235101,
+      "distinct_exact_inputs": 604,
+      "duplicate_exact_inputs": 0,
+      "git_blob_sha1": "81220b5404ff7e12bc724502c4ae7388d0ac9f24",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/propositional_logic/constructive_dillema/data_instances.json",
+      "queries": 604,
+      "samples": 151,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 151,
+        "$.samples[].qa_pairs[].answer|str": 755,
+        "$.samples[].qa_pairs[].question|str": 755,
+        "$.samples[].qa_pairs[]|object": 755,
+        "$.samples[].qa_pairs|array": 151,
+        "$.samples[]|object": 151,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "326fd86a0c7b2662940fb2498fcd683f0efcbecedbc87cf4a0cd8de358b7f4b3",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "propositional_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 450,
+        "yes": 150
+      },
+      "bytes": 231919,
+      "distinct_exact_inputs": 598,
+      "duplicate_exact_inputs": 2,
+      "git_blob_sha1": "42ec2e9e79d2b5da036532db51c47c11f19ac407",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/propositional_logic/destructive_dillema/data_instances.json",
+      "queries": 600,
+      "samples": 150,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 150,
+        "$.samples[].qa_pairs[].answer|str": 750,
+        "$.samples[].qa_pairs[].question|str": 750,
+        "$.samples[].qa_pairs[]|object": 750,
+        "$.samples[].qa_pairs|array": 150,
+        "$.samples[]|object": 150,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "752092b7850d2a5721941c6a3acb857399e6efaa1722b2c9bb7445af31f5c0f9",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "propositional_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 453,
+        "yes": 151
+      },
+      "bytes": 176214,
+      "distinct_exact_inputs": 602,
+      "duplicate_exact_inputs": 2,
+      "git_blob_sha1": "dabdfd3f2f0dd04ab0345f3177631828f74f550b",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/propositional_logic/disjunctive_syllogism/data_instances.json",
+      "queries": 604,
+      "samples": 151,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 151,
+        "$.samples[].qa_pairs[].answer|str": 755,
+        "$.samples[].qa_pairs[].question|str": 755,
+        "$.samples[].qa_pairs[]|object": 755,
+        "$.samples[].qa_pairs|array": 151,
+        "$.samples[]|object": 151,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "97ec219d4b12655d2d2174de6b936103b9d2d6418083d80d7319498504473287",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "propositional_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 450,
+        "yes": 150
+      },
+      "bytes": 143356,
+      "distinct_exact_inputs": 597,
+      "duplicate_exact_inputs": 3,
+      "git_blob_sha1": "d8d47b52aa4d37c2e1ad9e7fa97ea7ccbdd322d1",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/propositional_logic/hypothetical_syllogism/data_instances.json",
+      "queries": 600,
+      "samples": 150,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 150,
+        "$.samples[].qa_pairs[].answer|str": 750,
+        "$.samples[].qa_pairs[].question|str": 750,
+        "$.samples[].qa_pairs[]|object": 750,
+        "$.samples[].qa_pairs|array": 150,
+        "$.samples[]|object": 150,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "252b541a1a84cd08ebde722b52c62e9e24e06b1809f30022c2e133fe15fe6113",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "propositional_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 450,
+        "yes": 150
+      },
+      "bytes": 174042,
+      "distinct_exact_inputs": 580,
+      "duplicate_exact_inputs": 20,
+      "git_blob_sha1": "02cb13c8888fc86ed428f98f55568fa1e22a4d7e",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/propositional_logic/material_implication/data_instances.json",
+      "queries": 600,
+      "samples": 150,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 150,
+        "$.samples[].qa_pairs[].answer|str": 750,
+        "$.samples[].qa_pairs[].question|str": 750,
+        "$.samples[].qa_pairs[]|object": 750,
+        "$.samples[].qa_pairs|array": 150,
+        "$.samples[]|object": 150,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "8480d1b7878ec302b00dfb3ff3fb1ad7ae39346380549474ef216ca56bd1c8eb",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "propositional_logic"
+    },
+    {
+      "answer_counts": {
+        "no": 450,
+        "yes": 150
+      },
+      "bytes": 138986,
+      "distinct_exact_inputs": 600,
+      "duplicate_exact_inputs": 0,
+      "git_blob_sha1": "9456262d090b99ca96be6beca9382ca76cb69585",
+      "malformed_samples_or_queries": 0,
+      "path": "data/LogicBench(Aug)/propositional_logic/modus_tollens/data_instances.json",
+      "queries": 600,
+      "samples": 150,
+      "schema_counts": {
+        "$.axiom|str": 1,
+        "$.data_samples[].context|str": 1,
+        "$.data_samples[].qa_pairs[].answer|str": 1,
+        "$.data_samples[].qa_pairs[].question|str": 1,
+        "$.data_samples[].qa_pairs[]|object": 1,
+        "$.data_samples[].qa_pairs|array": 1,
+        "$.data_samples[]|object": 1,
+        "$.data_samples|array": 1,
+        "$.samples[].context|str": 150,
+        "$.samples[].qa_pairs[].answer|str": 750,
+        "$.samples[].qa_pairs[].question|str": 750,
+        "$.samples[].qa_pairs[]|object": 750,
+        "$.samples[].qa_pairs|array": 150,
+        "$.samples[]|object": 150,
+        "$.type|str": 1,
+        "$|object": 1
+      },
+      "sha256": "a06ff5116e19b7ca89b18441d332aafc0e112c98a29ed459e1080e0e0129077b",
+      "top_level_keys": [
+        "axiom",
+        "data_samples",
+        "type"
+      ],
+      "type": "propositional_logic"
+    }
+  ],
+  "malformed_samples_or_queries": 0,
+  "models_fit": false,
+  "notes": "Aug-only schema and volume preflight; no H1/H2/H3 or benchmark claim.",
+  "payload_files": 25,
+  "predictions_generated": false,
+  "source_commit": "c014153303c98de4d5f09d41c3a235cd869be5c8",
+  "source_prefix": "data/LogicBench(Aug)/",
+  "status": "PASS_TRAIN_PREFLIGHT",
+  "study_id": "R72a",
+  "total_queries": 12908,
+  "total_samples": 3752
+}

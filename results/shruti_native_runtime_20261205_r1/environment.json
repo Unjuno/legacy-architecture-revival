@@ -1,0 +1,62 @@
+{
+  "source_commit": "035e00329aef439fa77e1fbe48588ab06289dccb",
+  "runner": "experiments/shruti_cm5/native_runtime.py",
+  "native_source": "experiments/shruti_cm5/native_runtime.cpp",
+  "binary_sha256": "67fce48b38ac0c5ed077631ab25f78bc8b1f9b7ee99d4c6f6cf40217d6a2d57f",
+  "source_sha256": "5ed228e970573371b729ff8f16a6712617381e101b4d685d55b1cf16eccb7a88",
+  "build_record": {
+    "status": "PASS",
+    "returncode": 0,
+    "seconds_offline": 3.0458159950212575,
+    "command": [
+      "g++",
+      "-O3",
+      "-std=c++20",
+      "-pthread",
+      "/workspace/legacy-architecture-revival/experiments/shruti_cm5/native_runtime.cpp",
+      "-lcrypto",
+      "-o",
+      "results/shruti_native_runtime_20261205_r1/native_runtime"
+    ],
+    "binary_sha256": "67fce48b38ac0c5ed077631ab25f78bc8b1f9b7ee99d4c6f6cf40217d6a2d57f",
+    "source_sha256": "5ed228e970573371b729ff8f16a6712617381e101b4d685d55b1cf16eccb7a88",
+    "gxx_version": "g++ (Debian 14.2.0-19) 14.2.0",
+    "openssl_version": "3.5.7"
+  },
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "logical_cpus_reported": 5,
+  "affinity_cpus_used": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "cgroup_cpu_max": "400000 100000",
+  "cgroup_memory_max": "17179869184",
+  "rss_method": "peak=max(root-process VmRSS samples at 5 ms target, native getrusage RUSAGE_SELF ru_maxrss); native workers are threads",
+  "per_method_timeout_seconds": 300,
+  "cell_count": 120,
+  "seeds": [
+    1103,
+    1201,
+    1301,
+    1409,
+    1511,
+    1601,
+    1709,
+    1801,
+    1901,
+    2003
+  ],
+  "sizes": [
+    1000,
+    10000
+  ],
+  "worker_counts": [
+    2,
+    4
+  ],
+  "whole_run_seconds_excluding_offline_build": 46.36180687099113
+}

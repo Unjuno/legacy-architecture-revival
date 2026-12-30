@@ -1,0 +1,205 @@
+{
+  "common_ms": 8.063583106770833,
+  "19001": {
+    "stop": 105,
+    "all": 122,
+    "ties": 21,
+    "T": {
+      "expected": 117.51401869158879,
+      "actual": 117,
+      "wins": 12.514018691588785,
+      "losses": 0.0,
+      "cutoff": 0,
+      "selection_ms": 0.252284,
+      "expected_extension_ms": 5.849990130841121,
+      "actual_extension_ms": 5.293005
+    },
+    "M": {
+      "expected": 118.6923076923077,
+      "actual": 117,
+      "wins": 13.692307692307693,
+      "losses": 0.0,
+      "cutoff": -1,
+      "selection_ms": 2.384349,
+      "expected_extension_ms": 5.489188153846154,
+      "actual_extension_ms": 5.61885
+    },
+    "R": {
+      "expected": 109.25,
+      "actual": 109,
+      "wins": 4.25,
+      "losses": 0.0,
+      "cutoff": 0,
+      "selection_ms": 0.078655,
+      "expected_extension_ms": 5.393724,
+      "actual_extension_ms": 5.758474
+    },
+    "L": {
+      "expected": 121.0,
+      "actual": 121,
+      "wins": 16.0,
+      "losses": 0.0,
+      "cutoff": 463253187080949,
+      "selection_ms": 7.426509,
+      "expected_extension_ms": 5.439097,
+      "actual_extension_ms": 5.439097
+    },
+    "gain": 0.009205382818116448,
+    "ci": [
+      0.0,
+      0.023310869618789875
+    ]
+  },
+  "19002": {
+    "stop": 107,
+    "all": 124,
+    "ties": 16,
+    "T": {
+      "expected": 118.0,
+      "actual": 119,
+      "wins": 11.0,
+      "losses": 0.0,
+      "cutoff": 0,
+      "selection_ms": 0.334289,
+      "expected_extension_ms": 5.185188857142857,
+      "actual_extension_ms": 5.03477
+    },
+    "M": {
+      "expected": 121.86956521739131,
+      "actual": 122,
+      "wins": 14.869565217391305,
+      "losses": 0.0,
+      "cutoff": -1,
+      "selection_ms": 0.222258,
+      "expected_extension_ms": 4.931859913043478,
+      "actual_extension_ms": 4.876063
+    },
+    "R": {
+      "expected": 111.25,
+      "actual": 111,
+      "wins": 4.25,
+      "losses": 0.0,
+      "cutoff": 0,
+      "selection_ms": 0.00611,
+      "expected_extension_ms": 5.2378875,
+      "actual_extension_ms": 5.198061
+    },
+    "L": {
+      "expected": 124.0,
+      "actual": 124,
+      "wins": 17.0,
+      "losses": 0.0,
+      "cutoff": 460205027667825,
+      "selection_ms": 3.297376,
+      "expected_extension_ms": 4.925658,
+      "actual_extension_ms": 4.925658
+    },
+    "gain": 0.030230978260869623,
+    "ci": [
+      0.009720799852264539,
+      0.055180263893564827
+    ]
+  },
+  "19003": {
+    "stop": 104,
+    "all": 120,
+    "ties": 21,
+    "T": {
+      "expected": 116.41121495327103,
+      "actual": 117,
+      "wins": 12.411214953271028,
+      "losses": 0.0,
+      "cutoff": 0,
+      "selection_ms": 0.241196,
+      "expected_extension_ms": 7.320650654205608,
+      "actual_extension_ms": 6.943523
+    },
+    "M": {
+      "expected": 117.57142857142857,
+      "actual": 117,
+      "wins": 13.571428571428571,
+      "losses": 0.0,
+      "cutoff": -1,
+      "selection_ms": 1.055579,
+      "expected_extension_ms": 7.618257071428573,
+      "actual_extension_ms": 7.038245
+    },
+    "R": {
+      "expected": 108.0,
+      "actual": 107,
+      "wins": 4.0,
+      "losses": 0.0,
+      "cutoff": 0,
+      "selection_ms": 0.007493,
+      "expected_extension_ms": 6.025999,
+      "actual_extension_ms": 5.744432
+    },
+    "L": {
+      "expected": 117.0,
+      "actual": 117,
+      "wins": 13.0,
+      "losses": 0.0,
+      "cutoff": 616487050177683,
+      "selection_ms": 3.02208,
+      "expected_extension_ms": 8.826998,
+      "actual_extension_ms": 8.826998
+    },
+    "gain": 0.009064168891855795,
+    "ci": [
+      0.0,
+      0.02280516862170088
+    ]
+  },
+  "decision": "UNCERTAIN",
+  "gaps": {
+    "0": {
+      "n": 58,
+      "wrong": 46,
+      "absent": 6,
+      "wins": 34,
+      "losses": 0
+    },
+    "1": {
+      "n": 77,
+      "wrong": 21,
+      "absent": 2,
+      "wins": 15,
+      "losses": 0
+    },
+    "2": {
+      "n": 84,
+      "wrong": 1,
+      "absent": 0,
+      "wins": 1,
+      "losses": 0
+    },
+    "3": {
+      "n": 84,
+      "wrong": 0,
+      "absent": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "4": {
+      "n": 58,
+      "wrong": 0,
+      "absent": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "5": {
+      "n": 14,
+      "wrong": 0,
+      "absent": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "6": {
+      "n": 9,
+      "wrong": 0,
+      "absent": 0,
+      "wins": 0,
+      "losses": 0
+    }
+  }
+}

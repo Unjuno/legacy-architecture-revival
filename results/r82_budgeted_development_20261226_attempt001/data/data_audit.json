@@ -1,0 +1,22 @@
+{
+  "confirmation_created": false,
+  "data_manifest_sha256": "ed3179ca1a6f0cf0fb8d5d026e96ec9584e9bf9b8b352da22120b35996646145",
+  "development_networks": 16,
+  "development_qes": 1024,
+  "development_rows": 1142,
+  "factorial_cells": {
+    "heldout_development|heldout_development": 256,
+    "heldout_development|seen_fit": 256,
+    "seen_fit|heldout_development": 256,
+    "seen_fit|seen_fit": 256
+  },
+  "fit_networks": 9,
+  "fit_rows": 1861,
+  "gold_oracle_exact": true,
+  "official_data_used": false,
+  "oracle_mismatches": 0,
+  "status": "DATA_AND_ORACLE_AUDIT_PASS",
+  "study": "R82 budgeted independent development data audit",
+  "typed_targets_tokenizer_roundtripped": 3003,
+  "unknown_tokens_in_typed_targets": 0
+}

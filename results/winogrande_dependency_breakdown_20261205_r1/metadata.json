@@ -1,0 +1,17 @@
+{
+  "run_name": "R45 WinoGrande train-only dependency failure breakdown",
+  "execution_date": "2026-12-05",
+  "command": ".venv-r40/bin/python scripts/audit_winogrande_dependency_breakdown.py --output results/winogrande_dependency_breakdown_20261205_r1/profile.json",
+  "plan_commit": "85dd02c",
+  "source_archive": "https://storage.googleapis.com/ai2-mosaic/public/winogrande/winogrande_1.1.zip",
+  "archive_etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+  "train_member_sha256": "c6d40c05ee57ee9ca6c101afd6429b134b779e10bfaf2c3b89109d5f8ea75b89",
+  "spacy_version": "3.8.0",
+  "model_version": "3.8.0",
+  "model_tree_sha256": "c76f66236c59b15d4845365d5a2471d427317b9474dd1e8f68a9ef9165c54bab",
+  "runner_sha256": "09849fbcff9c96e359d79f070bf6064365d1e39b491a7530474a92ba69bac0a2",
+  "plan_sha256": "b816adb2b941cd63ecf1cf8639fda1da43dd1cc9978e4cdf0b51cc8819e676d5",
+  "labels_used": false,
+  "dev_or_test_requested": false,
+  "source_text_saved": false
+}

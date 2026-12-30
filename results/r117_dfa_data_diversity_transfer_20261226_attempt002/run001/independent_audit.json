@@ -1,0 +1,143 @@
+{
+  "status": "PASS_R117_DATA_AND_OUTPUT_AUDIT",
+  "grammar_size": 56014,
+  "sample_offset": 0,
+  "train_n": 8192,
+  "dev_n": 512,
+  "test_rows_generated": false,
+  "updates_per_fit": 5120,
+  "presentations_per_fit": 655360,
+  "per_seed": {
+    "17": {
+      "table_high_minus_low": {
+        "mean": 0.06663557974559686,
+        "ci95": [
+          0.05877329607999021,
+          0.07442906448752445
+        ]
+      },
+      "equivalence_rates": {
+        "A": 0.4609375,
+        "C_low": 0.490234375,
+        "C_high": 0.44921875
+      },
+      "equivalence_contrasts": {
+        "C_high_minus_C_low": {
+          "mean": -0.041015625,
+          "ci95": [
+            -0.07421875,
+            -0.0078125
+          ]
+        },
+        "C_low_minus_A": {
+          "mean": 0.029296875,
+          "ci95": [
+            -0.005859375,
+            0.0625
+          ]
+        },
+        "C_high_minus_A": {
+          "mean": -0.01171875,
+          "ci95": [
+            -0.04296875,
+            0.01953125
+          ]
+        }
+      },
+      "candidate_counts_range": [
+        1,
+        956
+      ]
+    },
+    "23": {
+      "table_high_minus_low": {
+        "mean": 0.05952253546966732,
+        "ci95": [
+          0.051732586227984344,
+          0.06746890670865949
+        ]
+      },
+      "equivalence_rates": {
+        "A": 0.4609375,
+        "C_low": 0.47265625,
+        "C_high": 0.4609375
+      },
+      "equivalence_contrasts": {
+        "C_high_minus_C_low": {
+          "mean": -0.01171875,
+          "ci95": [
+            -0.04296875,
+            0.01953125
+          ]
+        },
+        "C_low_minus_A": {
+          "mean": 0.01171875,
+          "ci95": [
+            -0.021484375,
+            0.044921875
+          ]
+        },
+        "C_high_minus_A": {
+          "mean": 0.0,
+          "ci95": [
+            -0.033203125,
+            0.033203125
+          ]
+        }
+      },
+      "candidate_counts_range": [
+        1,
+        956
+      ]
+    },
+    "41": {
+      "table_high_minus_low": {
+        "mean": 0.06684962084148728,
+        "ci95": [
+          0.05862384952910958,
+          0.07494123425269081
+        ]
+      },
+      "equivalence_rates": {
+        "A": 0.4609375,
+        "C_low": 0.48828125,
+        "C_high": 0.458984375
+      },
+      "equivalence_contrasts": {
+        "C_high_minus_C_low": {
+          "mean": -0.029296875,
+          "ci95": [
+            -0.0625,
+            0.00390625
+          ]
+        },
+        "C_low_minus_A": {
+          "mean": 0.02734375,
+          "ci95": [
+            -0.009765625,
+            0.064453125
+          ]
+        },
+        "C_high_minus_A": {
+          "mean": -0.001953125,
+          "ci95": [
+            -0.03515625,
+            0.03125
+          ]
+        }
+      },
+      "candidate_counts_range": [
+        1,
+        956
+      ]
+    }
+  },
+  "H1_disposition": "SUPPORTS_DATA_DIVERSITY",
+  "H06_disposition": "UNCERTAIN",
+  "data_sha256": "19da7adacc24ec66c4c5c142e69f7a3c3f501347c8706e33c72ea831138d0ce4",
+  "results_sha256": "63b9e58413c317525f31fe2d0327a36174752a3b22b0c07ae015f36bb85f57aa",
+  "predictions_sha256": "c7676cb467cfa4e115056ae114032d33f052bb4de729f552710aed4ceb4232ca",
+  "runner_sha256": "0e17844cf953881e37ae425781f00393cef5141452ff41a232ab4717ffd4bf50",
+  "protocol_sha256": "9a675d2b18a466de6f3ad869d9cd33c0cb455f016c3614494c3517a2708f5b46",
+  "amendment_sha256": "a2c185f65f13907758ae8451c18fb52921a99dc3ea5d192abbc034300ab265a5"
+}

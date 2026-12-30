@@ -1,0 +1,7 @@
+{
+  "status": "PASS_SCHEMA_FEASIBILITY_EXACT_REPLAY",
+  "registered_commit": "931d54cea5a6a126714aeb73a31940e66e5a1591",
+  "runner_sha256": "2d85b118b076c420698a4b94a288912738792c55c9244536e0718b5977e1355a",
+  "profile_sha256": "b4225a2563f84acce08268a2c043ed631906e43993482db00ba0665fff67baeb",
+  "note": "All profile fields except the registration commit exactly match attempt_004, including source payload hashes and every aggregate."
+}

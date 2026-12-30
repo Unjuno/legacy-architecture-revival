@@ -1,0 +1,114 @@
+{
+  "arms": {
+    "C": {
+      "exact": 1413,
+      "by_seed": [
+        477,
+        474,
+        462
+      ],
+      "accuracy": 0.9918568929036459,
+      "repeated_tasks": 0,
+      "pair_errors": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "repeats": 0,
+      "total_ns": 18404630052,
+      "local_ns_min_median_max": [
+        2931028.0,
+        9916733.5,
+        214666580.0
+      ]
+    },
+    "R": {
+      "exact": 1409,
+      "by_seed": [
+        477,
+        472,
+        460
+      ],
+      "accuracy": 0.9914449055989584,
+      "repeated_tasks": 620,
+      "pair_errors": [
+        [
+          794,
+          6
+        ],
+        [
+          104,
+          3
+        ]
+      ],
+      "repeats": 907,
+      "total_ns": 18395969281,
+      "local_ns_min_median_max": [
+        3008004.0,
+        9911999.0,
+        196287420.0
+      ]
+    },
+    "P": {
+      "exact": 1383,
+      "by_seed": [
+        465,
+        464,
+        454
+      ],
+      "accuracy": 0.988525390625,
+      "repeated_tasks": 620,
+      "pair_errors": [
+        [
+          833,
+          0
+        ],
+        [
+          0,
+          107
+        ]
+      ],
+      "repeats": 940,
+      "total_ns": 18522024857,
+      "local_ns_min_median_max": [
+        2905264.0,
+        10203132.0,
+        193095033.0
+      ]
+    }
+  },
+  "contrasts": {
+    "R-C": {
+      "delta": -0.0026041666666666665,
+      "gains": 3,
+      "losses": 7,
+      "unchanged": 1526,
+      "lo": -0.0078125,
+      "hi": 0.0026041666666666665,
+      "decision": "FAIL"
+    },
+    "C-P": {
+      "delta": 0.01953125,
+      "gains": 32,
+      "losses": 2,
+      "unchanged": 1502,
+      "lo": 0.009765625,
+      "hi": 0.029947916666666668,
+      "decision": "UNCERTAIN"
+    },
+    "R-P": {
+      "delta": 0.016927083333333332,
+      "gains": 29,
+      "losses": 3,
+      "unchanged": 1504,
+      "lo": 0.007161458333333333,
+      "hi": 0.026692708333333332,
+      "decision": "UNCERTAIN"
+    }
+  }
+}

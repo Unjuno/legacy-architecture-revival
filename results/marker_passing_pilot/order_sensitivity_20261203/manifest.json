@@ -1,0 +1,35 @@
+{
+  "status": "SYNTHETIC_ORDER_SENSITIVITY_NOT_CONFIRMATORY",
+  "python": "3.12.14",
+  "seeds": [
+    71,
+    83,
+    97
+  ],
+  "neighbor_orders_per_query": 10,
+  "grid": {
+    "nodes": [
+      40,
+      80
+    ],
+    "out_degree": [
+      3,
+      6
+    ],
+    "path_lengths": [
+      3,
+      5,
+      7
+    ]
+  },
+  "queries_per_seed_cell": {
+    "positive": 10,
+    "negative": 10
+  },
+  "limitations": [
+    "synthetic task only",
+    "FIFO and LIFO share state-merging semantics",
+    "no learned model or FAUSTUS reproduction",
+    "wall clock uncontrolled"
+  ]
+}

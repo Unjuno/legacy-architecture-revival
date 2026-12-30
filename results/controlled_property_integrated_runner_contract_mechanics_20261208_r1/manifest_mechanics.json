@@ -1,0 +1,154 @@
+{
+  "cases": {
+    "artifact_byte_change_rejected": {
+      "errors": [
+        "artifact_predictions_hash_mismatch:data/development/predictions.jsonl",
+        "combined_route_outputs_mismatch:predictions",
+        "prediction_replay_hash_mismatch"
+      ],
+      "pass": true
+    },
+    "changed_loaded_weight_digest_rejected": {
+      "errors": [
+        "runner_loaded_model_weight_mismatch:minilm:model.safetensors"
+      ],
+      "pass": true
+    },
+    "changed_tokenizer_blob_rejected": {
+      "errors": [
+        "runner_loaded_model_git_blob_mismatch:minilm:tokenizer.json"
+      ],
+      "pass": true
+    },
+    "commit_tree_blob_resolves": {
+      "pass": true,
+      "sha256": "aa06b38573211dc3f8008ef1e67984a02f7fa21606cf78e47b5bee06b9857875"
+    },
+    "confirmation_authorization_manifest_hash_mismatch_rejected": {
+      "errors": [
+        "development_authorization_manifest_hash_mismatch"
+      ],
+      "pass": true
+    },
+    "confirmation_fit_config_change_rejected": {
+      "errors": [
+        "confirmation_fit_configuration_hash_mismatch",
+        "confirmation_fit_configuration_mismatch",
+        "fit_configuration_G_mismatch"
+      ],
+      "pass": true
+    },
+    "confirmation_fit_input_change_rejected": {
+      "errors": [
+        "confirmation_fit_worlds_differ_from_development",
+        "development_manifest_bundle_not_pass",
+        "route_report_fit_hash_mismatch:h3"
+      ],
+      "pass": true
+    },
+    "confirmation_learned_head_swap_rejected": {
+      "errors": [
+        "confirmation_learned_artifacts_mismatch"
+      ],
+      "pass": true
+    },
+    "confirmation_without_authorization_rejected": {
+      "errors": [
+        "development_authorization_not_pass"
+      ],
+      "pass": true
+    },
+    "cross_report_hash_mismatch_rejected": {
+      "errors": [
+        "prediction_replay_hash_mismatch",
+        "statistics_extraction_replay_hash_mismatch"
+      ],
+      "pass": true
+    },
+    "dataset_audit_role_omission_rejected": {
+      "errors": [
+        "dataset_audit_input_role_scope_mismatch",
+        "dataset_audit_worlds_hash_mismatch"
+      ],
+      "pass": true
+    },
+    "detached_route_report_rejected": {
+      "errors": [
+        "route_report_route_scope_mismatch:h3"
+      ],
+      "pass": true
+    },
+    "hash_bound_eligible_confirmation_bundle": {
+      "errors": [],
+      "pass": true
+    },
+    "missing_learned_head_rejected": {
+      "errors": [
+        "learned_artifact_scope_mismatch"
+      ],
+      "pass": true
+    },
+    "missing_loaded_model_file_rejected": {
+      "errors": [
+        "runner_loaded_model_file_scope_mismatch:minilm"
+      ],
+      "pass": true
+    },
+    "missing_registered_seed_rejected": {
+      "errors": [
+        "dataset_audit_world_inventory_mismatch",
+        "route_report_fit_hash_mismatch:h3",
+        "world_inventory_exact_count_mismatch"
+      ],
+      "pass": true
+    },
+    "missing_world_rejected_even_when_hashes_refresh": {
+      "errors": [
+        "dataset_audit_world_inventory_mismatch",
+        "route_report_fit_hash_mismatch:h3",
+        "world_inventory_exact_count_mismatch"
+      ],
+      "pass": true
+    },
+    "pinned_model_metadata_and_runner_hashes_pass_without_weight_copies": {
+      "errors": [],
+      "pass": true
+    },
+    "raw_extraction_change_rejected_by_independent_replay_hash": {
+      "errors": [
+        "combined_route_outputs_mismatch:extractions",
+        "extraction_replay_hash_mismatch"
+      ],
+      "pass": true
+    },
+    "train_evaluation_partition_leak_rejected": {
+      "errors": [
+        "dataset_audit_world_inventory_mismatch",
+        "extraction_replay_hash_mismatch",
+        "prediction_replay_hash_mismatch",
+        "route_report_world_hash_mismatch:h3",
+        "timing_replay_hash_mismatch",
+        "world_inventory_exact_count_mismatch",
+        "world_partition_leak:worlds:1"
+      ],
+      "pass": true
+    },
+    "valid_development_bundle": {
+      "errors": [],
+      "pass": true
+    },
+    "wrong_pinned_model_identity_rejected": {
+      "errors": [
+        "model_inventory_preflight_binding_mismatch",
+        "pinned_model_identity_mismatch:minilm",
+        "prediction_replay_partition_mismatch",
+        "runner_report_model_inventory_mismatch",
+        "statistics_extraction_replay_hash_mismatch",
+        "timing_replay_partition_mismatch"
+      ],
+      "pass": true
+    }
+  },
+  "scope": "temporary synthetic bundle files only; no registered data or model outputs",
+  "status": "PASS_MECHANICS_ONLY"
+}

@@ -1,0 +1,134 @@
+[
+  {
+    "nodes": 80,
+    "out_degree": 2,
+    "path_length": 2,
+    "n": 60,
+    "accuracy": 1.0,
+    "positive_fraction": 0.0,
+    "median_edge_checks": 2.0,
+    "median_states": 1.0,
+    "median_latency_ns": 556.0
+  },
+  {
+    "nodes": 80,
+    "out_degree": 2,
+    "path_length": 4,
+    "n": 60,
+    "accuracy": 1.0,
+    "positive_fraction": 0.0,
+    "median_edge_checks": 2.0,
+    "median_states": 1.0,
+    "median_latency_ns": 510.0
+  },
+  {
+    "nodes": 80,
+    "out_degree": 2,
+    "path_length": 6,
+    "n": 60,
+    "accuracy": 1.0,
+    "positive_fraction": 0.0,
+    "median_edge_checks": 2.0,
+    "median_states": 1.0,
+    "median_latency_ns": 471.0
+  },
+  {
+    "nodes": 80,
+    "out_degree": 6,
+    "path_length": 2,
+    "n": 60,
+    "accuracy": 1.0,
+    "positive_fraction": 0.06666666666666667,
+    "median_edge_checks": 12.0,
+    "median_states": 4.0,
+    "median_latency_ns": 1623.0
+  },
+  {
+    "nodes": 80,
+    "out_degree": 6,
+    "path_length": 4,
+    "n": 60,
+    "accuracy": 1.0,
+    "positive_fraction": 0.03333333333333333,
+    "median_edge_checks": 45.0,
+    "median_states": 12.0,
+    "median_latency_ns": 4411.0
+  },
+  {
+    "nodes": 80,
+    "out_degree": 6,
+    "path_length": 6,
+    "n": 60,
+    "accuracy": 1.0,
+    "positive_fraction": 0.13333333333333333,
+    "median_edge_checks": 99.0,
+    "median_states": 24.5,
+    "median_latency_ns": 10064.5
+  },
+  {
+    "nodes": 160,
+    "out_degree": 2,
+    "path_length": 2,
+    "n": 60,
+    "accuracy": 1.0,
+    "positive_fraction": 0.0,
+    "median_edge_checks": 2.0,
+    "median_states": 1.0,
+    "median_latency_ns": 656.0
+  },
+  {
+    "nodes": 160,
+    "out_degree": 2,
+    "path_length": 4,
+    "n": 60,
+    "accuracy": 1.0,
+    "positive_fraction": 0.0,
+    "median_edge_checks": 2.0,
+    "median_states": 1.0,
+    "median_latency_ns": 461.0
+  },
+  {
+    "nodes": 160,
+    "out_degree": 2,
+    "path_length": 6,
+    "n": 60,
+    "accuracy": 1.0,
+    "positive_fraction": 0.0,
+    "median_edge_checks": 2.0,
+    "median_states": 1.0,
+    "median_latency_ns": 451.0
+  },
+  {
+    "nodes": 160,
+    "out_degree": 6,
+    "path_length": 2,
+    "n": 60,
+    "accuracy": 1.0,
+    "positive_fraction": 0.03333333333333333,
+    "median_edge_checks": 15.0,
+    "median_states": 5.0,
+    "median_latency_ns": 1682.5
+  },
+  {
+    "nodes": 160,
+    "out_degree": 6,
+    "path_length": 4,
+    "n": 60,
+    "accuracy": 1.0,
+    "positive_fraction": 0.016666666666666666,
+    "median_edge_checks": 42.0,
+    "median_states": 11.0,
+    "median_latency_ns": 4416.5
+  },
+  {
+    "nodes": 160,
+    "out_degree": 6,
+    "path_length": 6,
+    "n": 60,
+    "accuracy": 1.0,
+    "positive_fraction": 0.15,
+    "median_edge_checks": 99.0,
+    "median_states": 23.0,
+    "median_latency_ns": 9544.0
+  }
+]

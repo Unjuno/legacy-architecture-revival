@@ -1,0 +1,3 @@
+# Interpretation addendum after pinned upstream source audit
+
+The query-marker adapter in this attempt is a local execution interpretation, not a normalization documented in the pinned QUITE repository. The upstream dataset loader aligns the saved target block and copies the JSON answer, while the official ProbLog evaluator consumes newly generated model output from natural language. The fit answer-generation procedure was not located in that repository. The adapter still demonstrates source/compiled route parity and reproduces the two checked ASIA labels, but this does not establish an official source convention or full fit-label validity. See [official metric and source audit](../r80_fit_metric_audit_20261208_attempt001/README.md).

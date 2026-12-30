@@ -1,0 +1,12 @@
+{
+  "study_id": "R68",
+  "attempt": 3,
+  "status": "MLP_TRAINING_MECHANICS_PASS",
+  "registered_data_generated": false,
+  "temporary_fixture_clusters": 32,
+  "model_parameters": 5569,
+  "seeds_run": [41, 53, 67],
+  "temporary_fixture_development_accuracy": {"41": 0.75, "53": 0.75, "67": 0.75},
+  "interpretation": "The fixed 100-epoch training/evaluation/checkpoint path ran end-to-end. Fixture labels were deliberately simple mechanics data and are not R68 evidence or an adequacy screen.",
+  "temporary_files": "Deleted automatically by the temporary-directory context manager after the smoke run."
+}

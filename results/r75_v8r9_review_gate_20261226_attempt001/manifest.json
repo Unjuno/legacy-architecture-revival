@@ -1,0 +1,23 @@
+{
+  "git_commit": "317311b7ffbe401f46411c7a56ddfe9ac83f3a44",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "candidate_sha256": "c81ba0b8303629c50600d3b947d9f9a25e1d4dc8541908e7eb429da9e4b88704",
+  "review_files": {
+    "research/R75_CANDIDATE_V8_R9_REVIEW_WORKBOOK.csv": "8f9c6bbd4bf4d90426da2e3c6ad11dd0daa837caf8d846443118219c8384559c",
+    "research/R75_CANDIDATE_V8_R9_TRIGGER_TAG_WORKSHEET.csv": "58a441f647f37298617205cb637f690da3d2871d5fac8f07df61533f8279f6ff",
+    "research/R75_CANDIDATE_V8_R9_TRIGGER_OVERLAP_WORKSHEET.csv": "9f79b40b071c773c5bfcec6d7b74f24067bf3378fca254f6e004fc5c0c983fea",
+    "scripts/verify_faustus_r75_template_registry.py": "c13c50e88ca4da5a0370bd35ea15b82b7627618541108c4d4c1859fe493ac962",
+    "scripts/verify_faustus_r75_review_intake.py": "0b477a0a699aecfcc460e27db237f427133d18a31a105b0bdd55a9b75daa828a",
+    "scripts/audit_faustus_r75_registry_completeness.py": "f60ff98e3e4b33c28e098f46030ce243bcb2122f122cca7eb1875e91e7c7fd50",
+    "research/R75_CANDIDATE_V8_R9_REVIEW_PACKET.md": "49af4f3dc76a1de4f4eb4a669218e618e0013be3680d591e0814f94868d63259"
+  },
+  "outputs": {
+    "completeness.json": "81ccf5bcf97f1cbfacb93d895e9e1de76e2f10ceef423a33f524e10ad0fead3a",
+    "pr_reviews.json": "99d8443c32edda96c15234de0f4d30a8f25f7be0a94ff55ed41aab55be21909a",
+    "intake.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "intake.json": "6101cdf5de2895fab988b71be08983c546f9c549bbc27ff84bb34c21b71ef602",
+    "registry_gate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "registry_gate.json": "128fe8958a3d3199f1d44c4bc2e55751325c098510a4a0cd022392b4dd0858da"
+  }
+}

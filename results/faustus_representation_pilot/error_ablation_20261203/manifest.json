@@ -1,0 +1,31 @@
+{
+  "status": "REGISTERED_SYNTHETIC_ERROR_ABLATION",
+  "python": "3.12.14",
+  "seeds": [
+    1111,
+    2222,
+    3333
+  ],
+  "queries_per_seed": 100,
+  "variants": [
+    "complete",
+    "drop_only",
+    "relabel_only",
+    "spurious_only",
+    "combined"
+  ],
+  "rates": {
+    "edge_drop": 0.25,
+    "surviving_edge_relabel": 0.15,
+    "spurious_links": 2
+  },
+  "bootstrap": {
+    "reps": 10000,
+    "seed": 20261203
+  },
+  "limitations": [
+    "synthetic only; complete graph is oracle",
+    "not natural-language understanding nor learned extraction",
+    "no H2/H3 comparisons"
+  ]
+}

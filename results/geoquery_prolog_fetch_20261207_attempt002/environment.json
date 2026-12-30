@@ -1,0 +1,15 @@
+{
+  "date_utc": "2026-12-07",
+  "environment_git_head": "e68626b10806aa3f4cfcbf87eff6bc02d8834856",
+  "network_or_external_compute": "public network only; no paid service or external compute",
+  "official_ftp_result": {
+    "result": "connection refused",
+    "error": "<urlopen error [Errno 111] Connection refused>",
+    "partial_bytes": 0,
+    "url": "ftp://ftp.cs.utexas.edu/pub/mooney/nl-ilp-data/geosystem/geoqueries880"
+  },
+  "payload_received": false,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "scope": "retry exact official URL only; no mirror; no model training or scoring"
+}

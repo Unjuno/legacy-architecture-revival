@@ -1,0 +1,152 @@
+{
+  "schema": "lar-r104-role-aware-pooling-template-manifest-v1",
+  "status": "FROZEN_PREGEN_AUDIT_V2",
+  "license": "CC0-1.0",
+  "relations": [
+    "contains",
+    "precedes",
+    "assigned_to",
+    "derived_from"
+  ],
+  "semantics": {
+    "contains": "contains(a,b): a is the outer container and b is a contained member",
+    "precedes": "precedes(a,b): event a occurs earlier than event b",
+    "assigned_to": "assigned_to(a,b): unit a is assigned to operator b",
+    "derived_from": "derived_from(a,b): artifact a has source b"
+  },
+  "composition": "For the one explicitly supplied rule p1(X,Y) AND p2(Y,Z) -> p3(X,Z), apply exactly one rule application over listed facts. TRUE means derivable; UNKNOWN means no derivation in this finite open-world task.",
+  "split_lineage": {
+    "fit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "development": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "confirmation": [
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "fact_templates": {
+    "contains": [
+      "Container {a} holds element {b}.",
+      "Element {b} belongs inside container {a}.",
+      "The record for {a} includes {b} as an inner item.",
+      "In the storage list, {b} is nested under {a}.",
+      "Registry entry {a} names {b} among its contents.",
+      "Item {b} is enclosed by unit {a}.",
+      "Package {a} has member {b} within it.",
+      "{a} is the outer container; {b} sits inside it.",
+      "The inventory links holder {a} to contained item {b}.",
+      "A containment record pairs parent {a} with inner entry {b}.",
+      "Within this catalogue, {a} surrounds listed element {b}.",
+      "The index records {b} as a component held by {a}.",
+      "Storage unit {a} keeps object {b} inside.",
+      "Object {b} is listed as part of container {a}.",
+      "The enclosure relation points from {a} toward {b}.",
+      "In the archive, {b} occupies a place within {a}."
+    ],
+    "precedes": [
+      "Event {a} is scheduled earlier than event {b}.",
+      "Milestone {b} comes after milestone {a} in the sequence.",
+      "The timeline places {a} ahead of {b}.",
+      "According to the run order, {b} follows {a}.",
+      "The log ranks {a} before {b} without claiming adjacency.",
+      "In the chronology, {a} occurs prior to {b}.",
+      "Event {b} is later in the schedule than event {a}.",
+      "The ordered list puts {a} in an earlier position than {b}.",
+      "Milestone {a} leads milestone {b} in time.",
+      "The dispatch record shows {b} after {a}.",
+      "Sequence data place {a} before the later event {b}.",
+      "Event {a} has an earlier timestamp than event {b}.",
+      "In the run sheet, {b} is listed following {a}.",
+      "The calendar orders {a} ahead of event {b}.",
+      "Event {b} is subsequent to event {a}.",
+      "The schedule places {a} at an earlier point than {b}."
+    ],
+    "assigned_to": [
+      "Unit {a} is assigned to operator {b}.",
+      "Operator {b} receives unit {a} as an assignment.",
+      "The routing table pairs workstation {a} with handler {b}.",
+      "For this roster, {b} is responsible for unit {a}.",
+      "The allocation record sends {a} to operator {b}.",
+      "Operator {b} is listed as the assignee of station {a}.",
+      "The schedule gives unit {a} to handler {b}.",
+      "Work item {a} falls under operator {b} in the assignment ledger.",
+      "The registry records {b} as the recipient for unit {a}.",
+      "Station {a} has operator {b} as its designated handler.",
+      "In the task list, {a} is allocated to {b}.",
+      "The duty chart names {b} for workstation {a}.",
+      "Unit {a} has been placed on operator {b}'s workload.",
+      "The dispatch sheet routes {a} into the care of {b}.",
+      "Operator {b} is linked as the person assigned unit {a}.",
+      "In this allocation, {a} goes to {b}."
+    ],
+    "derived_from": [
+      "Artifact {a} was derived from source {b}.",
+      "Source {b} is the origin used to produce artifact {a}.",
+      "The build record traces {a} back to {b}.",
+      "Document {a} takes its source material from {b}.",
+      "The lineage table lists {b} as the source of {a}.",
+      "Artifact {a} descends from input {b}.",
+      "The processing log says {a} was produced using {b}.",
+      "Source item {b} underlies the creation of {a}.",
+      "The catalog links output {a} to originating record {b}.",
+      "Record {a} has provenance in source {b}.",
+      "The conversion starts with {b} and yields artifact {a}.",
+      "Artifact {a} has {b} as its derivational source.",
+      "The production note identifies {b} as the input behind {a}.",
+      "The source entry for {a} points back to {b}.",
+      "Output {a} is based on source record {b}.",
+      "In the provenance map, {a} is the generated product and {b} its initiating record."
+    ]
+  },
+  "rule_templates": [
+    "Rule: if {p1} links X to Y and {p2} links Y to Z, add {p3} from X to Z.",
+    "Composition instruction: join {p1}(X,Y) with {p2}(Y,Z) to infer {p3}(X,Z).",
+    "Whenever X {p1} Y and Y {p2} Z, conclude X {p3} Z.",
+    "Rule card: a {p1} edge into Y followed by a {p2} edge out of Y licenses {p3} from X to Z.",
+    "For triples X,Y,Z, premises {p1}(X,Y) and {p2}(Y,Z) produce conclusion {p3}(X,Z).",
+    "The join rule maps path {p1} then {p2} onto relation {p3} between its endpoints.",
+    "Apply this schema: {p1}(x,y) AND {p2}(y,z) implies {p3}(x,z).",
+    "A two-edge chain with labels {p1}, {p2} yields an endpoint link labeled {p3}.",
+    "If the first leg is {p1} and the second leg is {p2}, write {p3} across the outer nodes.",
+    "Inference key: matching middle node in {p1}(x,y), {p2}(y,z) gives {p3}(x,z).",
+    "The rule joins an X-to-Y {p1} fact and a Y-to-Z {p2} fact into X-to-Z {p3}.",
+    "Under the listed schema, the ordered pair of premises {p1}, {p2} entails head {p3}.",
+    "Two relations compose here: {p1} from X to Y, then {p2} from Y to Z, so {p3} from X to Z.",
+    "Use the shared intermediate Y: {p1}(X,Y) plus {p2}(Y,Z) licenses {p3}(X,Z).",
+    "A path whose first relation is {p1} and next relation is {p2} supports the {p3} endpoint fact.",
+    "Declared rule: whenever the middle entity matches across {p1} and {p2}, infer {p3} on the endpoints."
+  ],
+  "query_templates": [
+    "Does {p} connect {a} to {b}?",
+    "Check whether an ordered {p} link runs from {a} toward {b}.",
+    "Is the pair ({a}, {b}) related by {p} in that direction?",
+    "Return TRUE if {a} reaches {b} under {p}; otherwise return UNKNOWN.",
+    "Is there a {p} edge whose start is {a} and whose end is {b}?",
+    "For relation {p}, test the ordered endpoints {a} then {b}.",
+    "Would the graph contain {p}({a}, {b}) after the rule is applied?",
+    "Determine whether {b} is the {p} target for source {a}.",
+    "Does the directed {p} path of one permitted rule step connect {a} with {b}?",
+    "Evaluate the proposition that {a} bears relation {p} to {b}.",
+    "Look for a {p} conclusion beginning at {a} and ending at {b}.",
+    "Is ({a}, {b}) an ordered argument pair of predicate {p}?",
+    "Report whether {p} holds from first argument {a} to second argument {b}.",
+    "Does the rule-closed graph license the directed fact {p}({a}, {b})?",
+    "Test the claim: the {p} successor of {a} is {b}.",
+    "Check for an allowed derivation of {p} from {a} to {b}."
+  ]
+}

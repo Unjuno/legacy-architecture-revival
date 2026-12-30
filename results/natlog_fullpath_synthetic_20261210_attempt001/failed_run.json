@@ -1,0 +1,8 @@
+{
+  "classification": "RUNNER_ERROR_NO_CASE_RESULT",
+  "exception": "KeyError: relation",
+  "exit_code": 1,
+  "measurement_scope": "runner attempted model load and first synthetic case; no structured per-case result was emitted",
+  "peak_rss_kib": 141340,
+  "wall_seconds_single_subprocess_rounded": 1.3082
+}

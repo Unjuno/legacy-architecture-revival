@@ -1,0 +1,48 @@
+{
+  "interpretation_limit": "Field presence and pending markers are not semantic judgments. This diagnostic neither substitutes for qualified independent review nor changes the FAIL_DO_NOT_GENERATE gate.",
+  "labels": {
+    "C": 28,
+    "D": 28,
+    "F": 28,
+    "I": 28,
+    "S": 28
+  },
+  "registry_path": "/workspace/legacy-architecture-revival/experiments/faustus_r75/template_registry_candidate_v8_r7.json",
+  "registry_sha256": "3e9e1ddca1e0c41dbea473c2459bd5e96409d539ebe9f81420d7e041ca78dd50",
+  "required_metadata_profile": {
+    "PENDING_REVIEW": {
+      "construction": 140,
+      "modifiers": 140,
+      "negation": 0,
+      "voice": 140
+    },
+    "missing_review_fields": {},
+    "missing_tag_fields": {},
+    "missing_top_level_fields": {},
+    "review_fields": {
+      "decision": {
+        "\"PENDING\"": 140
+      },
+      "rationale": {
+        "\"Candidate text authored for independent review; no entailment or naturalness review claimed.\"": 140
+      },
+      "review_date": {
+        "null": 140
+      },
+      "reviewer_role": {
+        "\"PENDING_INDEPENDENT_HUMAN_REVIEW\"": 140
+      },
+      "revisions": {
+        "[]": 140
+      }
+    }
+  },
+  "script_sha256": "f60ff98e3e4b33c28e098f46030ce243bcb2122f122cca7eb1875e91e7c7fd50",
+  "split_counts": {
+    "confirmation": 40,
+    "train": 60,
+    "validation": 40
+  },
+  "status": "DATA_FREE_METADATA_COMPLETENESS_DIAGNOSTIC",
+  "template_count": 140
+}

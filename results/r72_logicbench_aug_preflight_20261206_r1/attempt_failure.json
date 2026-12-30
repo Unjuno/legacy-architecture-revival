@@ -1,0 +1,17 @@
+{
+  "attempt": "r1",
+  "bytes": 235312,
+  "evaluation_payload_bytes_read": 0,
+  "evaluation_payload_requested": false,
+  "failure": "registered profiler expected top-level samples; the pinned author artifact uses data_samples",
+  "git_blob_sha1": "da1da02a2a19e330c7184e04f19e601536c05d5f",
+  "models_fit": false,
+  "predictions_generated": false,
+  "preservation": "source/ retains the one fetched Aug JSON exactly; no profile or metrics were written",
+  "requested_path": "data/LogicBench(Aug)/first_order_logic/bidirectional_dilemma/data_instances.json",
+  "requested_payload_count": 1,
+  "sha256": "5d685fc98ffee9a52b4f2171ce2da3f30c036ef80f14ef96dd20731f4972886f",
+  "source_commit": "c014153303c98de4d5f09d41c3a235cd869be5c8",
+  "status": "FAIL_SCHEMA_FIELD_BEFORE_PROFILE",
+  "study_id": "R72a"
+}

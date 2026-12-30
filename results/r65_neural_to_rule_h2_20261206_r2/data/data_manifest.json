@@ -1,0 +1,22 @@
+{
+  "config_sha256": "62a245e3f0ac03139e9444e26bc46bd5b90194fc5146205f2edb8eeb46a0ff0e",
+  "confirmation_generated": false,
+  "generator_sha256": "583581331db91b991f1b9dc6b50fa54a7feef7f98135e7854eeeb5d4e09a5713",
+  "oracle_rule_table_sha256": "e9c37cd6749b680c47e801837aaacc740f184e715b32d6d0e7394a0653e1a445",
+  "protocol_version": 2,
+  "splits": {
+    "development": {
+      "clusters": 1200,
+      "path": "development.jsonl",
+      "sha256": "02e8432596893a8b3d2ff72592513e39102a4b92f06018a32297b77ca2299953"
+    },
+    "train": {
+      "clusters": 6000,
+      "path": "train.jsonl",
+      "sha256": "cf1af576b9677d7bdd22bc517e57771871a49cf6ba0d86c490f821a81d537fe6"
+    }
+  },
+  "stage": "development",
+  "study_id": "R65",
+  "warning": "oracle_rule_table.json is for ideal diagnostic and independent audit only; teacher training, extraction and student runtime must not read it"
+}

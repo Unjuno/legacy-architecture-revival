@@ -1,0 +1,8 @@
+{
+  "status": "INVALID_BEFORE_MODEL_FIT",
+  "code_sha256": "5cc3e850575d5bf434623e0e134cbdc1a8d78f3b70f20727efec05eda39ea5f0",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "error": "TypeError: LogisticRegression.__init__() got an unexpected keyword argument 'multi_class'",
+  "metrics_computed": false
+}

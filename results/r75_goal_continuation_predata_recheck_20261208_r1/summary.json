@@ -1,0 +1,20 @@
+{
+  "cross_split_trigger_overlap_adjudications": 66,
+  "model_assets_loaded": false,
+  "oracle_cases": 5,
+  "oracle_fixture_status": "PASS",
+  "registry_gate_process_exit": 1,
+  "registry_gate_status": "FAIL_DO_NOT_GENERATE",
+  "runner_self_check": {
+    "corpus_rows_written": 0,
+    "marker_positive": true,
+    "model_assets_loaded": false,
+    "parser_a_label": "I",
+    "query_parse": "PASS",
+    "status": "RUNNER_DATA_FREE_FIXTURE_PASS"
+  },
+  "semantic_decision_review_errors": 140,
+  "task_rows_generated": 0,
+  "template_count": 140,
+  "validator_errors_total": 210
+}

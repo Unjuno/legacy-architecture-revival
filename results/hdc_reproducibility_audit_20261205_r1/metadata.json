@@ -1,0 +1,23 @@
+{
+  "audit_type": "retrospective reproduction and archive integrity audit; no new evaluation protocol or split",
+  "execution_date": "2026-12-05",
+  "fewrel_train_sha256": "8e9e58a05d559be773cbe18a8d4a16ba17e6d397663f9f05a056f894a94b92c1",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "public_evaluation_members_rerun": false,
+  "python": "3.12.14",
+  "results_bundles_included": [
+    "R22",
+    "R23",
+    "R24",
+    "R25",
+    "R32_test",
+    "R32_train"
+  ],
+  "run": "R57 HDC reproducibility audit",
+  "verified_checks": {
+    "hdc_exact_reproduction_verifier": 0,
+    "hdc_pilot_verifier": 0,
+    "r30_validation_archive_checksum": 0,
+    "r32_invalid_dev_archive_checksum": 0
+  }
+}

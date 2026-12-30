@@ -1,0 +1,14 @@
+{
+  "all_reviews_pending": true,
+  "candidate_sha256": "153f6aa87ce5a2bae91d1cd044cf170aa8d6bd5a729ceeb398905814dd3458be",
+  "changed_field": "surface_argument_order",
+  "changed_form": "R75V8-L020-D",
+  "new_value": [
+    "a",
+    "b"
+  ],
+  "output": "experiments/faustus_r75/template_registry_candidate_v8_r10.json",
+  "parent_sha256": "c81ba0b8303629c50600d3b947d9f9a25e1d4dc8541908e7eb429da9e4b88704",
+  "status": "DRAFT_REVIEW_CANDIDATE_PREPARED_NOT_FROZEN",
+  "task_rows_generated": 0
+}

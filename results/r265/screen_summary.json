@@ -1,0 +1,34 @@
+{
+  "blocks": [
+    {
+      "seed": 26501,
+      "attempts": 3483,
+      "selected": 256,
+      "questions": 175239,
+      "selected_s": 7.844454129,
+      "rejected_s": 29.672559228
+    },
+    {
+      "seed": 26502,
+      "attempts": 3086,
+      "selected": 256,
+      "questions": 155437,
+      "selected_s": 7.583146467,
+      "rejected_s": 24.089008925
+    },
+    {
+      "seed": 26503,
+      "attempts": 3436,
+      "selected": 256,
+      "questions": 172964,
+      "selected_s": 6.823214737,
+      "rejected_s": 25.022054953
+    }
+  ],
+  "attempts": 10005,
+  "fraction": 0.07676161919040479,
+  "build_s": 101.03443843900001,
+  "setup_s": 0.603520375,
+  "elapsed_s": 104.298960648,
+  "ms_per_selected_including_setup": 132.34109220572918
+}

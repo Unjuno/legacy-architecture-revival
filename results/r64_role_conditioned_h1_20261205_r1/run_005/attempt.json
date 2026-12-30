@@ -1,0 +1,9 @@
+{
+  "attempt": "run_005",
+  "status": "SCORED_ARCHIVE_INCOMPLETE_INDEPENDENT_REPLAY_FAILED",
+  "date_utc": "2026-12-05",
+  "primary_metrics": "Present in metrics.json: frozen H1 decision FAIL; A 68.906%, B 61.865%, C 50.563%, F 72.188%, O 100%. C minus A paired-cluster bootstrap mean -18.344 pp, 95% CI [-19.042, -17.635].",
+  "independent_replay": "FAILED before replay completion. The per-example prediction archive omitted the O oracle system although aggregate metrics included it; verifier raised KeyError 'O'.",
+  "interpretation": "Do not treat run_005 as independently verified. Preserve all artifacts and scores as provisional evidence only; a fresh run with complete O records is required.",
+  "next_action": "Persist per-example O facts and answers, rerun under a new attempt ID, and independently replay that archive."
+}

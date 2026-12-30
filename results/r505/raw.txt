@@ -1,0 +1,1 @@
+r505: scripts/r505.cpp:124: int main(): Assertion `k==t.picks[a] && serve(t,k)==t.wins[a]' failed.

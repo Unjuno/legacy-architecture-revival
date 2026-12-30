@@ -1,0 +1,123 @@
+{
+  "environment": {
+    "backend": "PyTorch CPU",
+    "batch_size": 1,
+    "cpu_model_name": "AMD EPYC 9V74 80-Core Processor",
+    "dtype": "model default",
+    "input_sha256": "836c71e3beff2be43556171f847c43fe52f9a1ce95f0674a18a17a01fa54c352",
+    "model": "Babelscape/rebel-large",
+    "peak_rss_bytes": 1993756672,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "revision": "44eb6cb4585df284ce6c4d6a7013f83fe473c052",
+    "script_sha256": "32e3657b66b96ba0063df2a58fc89ceb376c1dbca5efee6de7aacf737b718576",
+    "sentences": 20,
+    "threads": 1,
+    "torch": "2.6.0+cpu",
+    "transformers": "4.46.3",
+    "visible_cpus": 5,
+    "wall_seconds": 31.492973855005403
+  },
+  "outputs": [
+    {
+      "example_id": "validation-20261207-0000",
+      "output": "<s><triplet> Gimida <subj> Zotiqe <obj> capital of <triplet> Zotiqe <subj> Gimida <obj> capital</s>",
+      "text": "Gimida is the capital city of Zotiqe."
+    },
+    {
+      "example_id": "validation-20261207-0000",
+      "output": "<s><triplet> Gimida <subj> Webeqo <obj> located in the administrative territorial entity <triplet> Webeqo <subj> Gimida <obj> capital</s>",
+      "text": "Gimida is the capital city of Webeqo."
+    },
+    {
+      "example_id": "validation-20261207-0000",
+      "output": "<s><triplet> Gimida <subj> Duxigu <obj> child <triplet> Duxigu <subj> Gimida <obj> father</s>",
+      "text": "Gimida is the parent of Duxigu."
+    },
+    {
+      "example_id": "validation-20261207-0000",
+      "output": "<s><triplet> Duxigu <subj> Webeqo <obj> located in the administrative territorial entity <triplet> Webeqo <subj> Duxigu <obj> capital</s>",
+      "text": "Duxigu is the capital of Webeqo."
+    },
+    {
+      "example_id": "validation-20261207-0000",
+      "output": "<s><triplet> Lumica <subj> Gejequ <obj> located in the administrative territorial entity</s>",
+      "text": "Lumica is located in Gejequ."
+    },
+    {
+      "example_id": "validation-20261207-0000",
+      "output": "<s><triplet> Gimida <subj> Zotiqe <obj> employer</s>",
+      "text": "Gimida works for Zotiqe."
+    },
+    {
+      "example_id": "validation-20261207-0001",
+      "output": "<s><triplet> Sucane <subj> Gahewa <obj> owned by</s>",
+      "text": "Sucane is employed by Gahewa."
+    },
+    {
+      "example_id": "validation-20261207-0001",
+      "output": "<s><triplet> Gahewa <subj> Qezeju <obj> child <triplet> Qezeju <subj> Gahewa <obj> father</s>",
+      "text": "Gahewa is a parent to Qezeju."
+    },
+    {
+      "example_id": "validation-20261207-0001",
+      "output": "<s><triplet> Gidome <subj> Guqata <obj> employer</s>",
+      "text": "Gidome works for Guqata."
+    },
+    {
+      "example_id": "validation-20261207-0001",
+      "output": "<s><triplet> Guqata <subj> Sucane <obj> parent taxon</s>",
+      "text": "Sucane is the parent of Guqata."
+    },
+    {
+      "example_id": "validation-20261207-0001",
+      "output": "<s><triplet> Gidome <subj> Zipogo <obj> located in the administrative territorial entity <triplet> Zipogo <subj> Gidome <obj> capital</s>",
+      "text": "Gidome is the capital city of Zipogo."
+    },
+    {
+      "example_id": "validation-20261207-0001",
+      "output": "<s><triplet> Suhiwu <subj> Gahewa <obj> employer</s>",
+      "text": "Suhiwu works for Gahewa."
+    },
+    {
+      "example_id": "validation-20261207-0001",
+      "output": "<s><triplet> Guqata <subj> Suhiwu <obj> located in the administrative territorial entity <triplet> Suhiwu <subj> Guqata <obj> capital</s>",
+      "text": "Guqata is the capital of Suhiwu."
+    },
+    {
+      "example_id": "validation-20261207-0001",
+      "output": "<s><triplet> Suhiwu <subj> Lunupa <obj> located in the administrative territorial entity</s>",
+      "text": "Suhiwu lies within Lunupa."
+    },
+    {
+      "example_id": "validation-20261207-0002",
+      "output": "<s><triplet> Zomofa <subj> Linina <obj> located in the administrative territorial entity</s>",
+      "text": "Zomofa lies within Linina."
+    },
+    {
+      "example_id": "validation-20261207-0002",
+      "output": "<s><triplet> Fimapi <subj> Linina <obj> parent taxon</s>",
+      "text": "Linina is the parent of Fimapi."
+    },
+    {
+      "example_id": "validation-20261207-0002",
+      "output": "<s><triplet> Doxowi <subj> Linina <obj> located in the administrative territorial entity <triplet> Linina <subj> Doxowi <obj> capital</s>",
+      "text": "Doxowi is the capital city of Linina."
+    },
+    {
+      "example_id": "validation-20261207-0002",
+      "output": "<s><triplet> Linina <subj> Doxowi <obj> employer</s>",
+      "text": "Linina is employed by Doxowi."
+    },
+    {
+      "example_id": "validation-20261207-0002",
+      "output": "<s><triplet> Linina <subj> Mocade <obj> record label</s>",
+      "text": "Linina works for Mocade."
+    },
+    {
+      "example_id": "validation-20261207-0002",
+      "output": "<s><triplet> Mocade <subj> Nadofo <obj> employer</s>",
+      "text": "Mocade works for Nadofo."
+    }
+  ]
+}

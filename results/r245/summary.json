@@ -1,0 +1,180 @@
+{
+  "all": {
+    "16": {
+      "tasks": 768,
+      "majority": 685,
+      "included": 723,
+      "exact": 590,
+      "A": {
+        "correct": 47750,
+        "changed": 0,
+        "better": 0,
+        "worse": 0
+      },
+      "C": {
+        "correct": 47707,
+        "changed": 0,
+        "better": 0,
+        "worse": 0
+      }
+    },
+    "64": {
+      "tasks": 768,
+      "majority": 648,
+      "included": 744,
+      "exact": 588,
+      "A": {
+        "correct": 47771,
+        "changed": 97,
+        "better": 17,
+        "worse": 12
+      },
+      "C": {
+        "correct": 47710,
+        "changed": 121,
+        "better": 8,
+        "worse": 10
+      }
+    },
+    "256": {
+      "tasks": 768,
+      "majority": 638,
+      "included": 755,
+      "exact": 588,
+      "A": {
+        "correct": 47777,
+        "changed": 119,
+        "better": 20,
+        "worse": 14
+      },
+      "C": {
+        "correct": 47715,
+        "changed": 120,
+        "better": 9,
+        "worse": 9
+      }
+    },
+    "1024": {
+      "tasks": 768,
+      "majority": 638,
+      "included": 757,
+      "exact": 588,
+      "A": {
+        "correct": 47778,
+        "changed": 122,
+        "better": 20,
+        "worse": 14
+      },
+      "C": {
+        "correct": 47715,
+        "changed": 120,
+        "better": 9,
+        "worse": 9
+      }
+    }
+  },
+  "majority": {
+    "16": {
+      "tasks": 685,
+      "majority": 685,
+      "included": 655,
+      "exact": 580,
+      "A": {
+        "correct": 42811,
+        "changed": 0,
+        "better": 0,
+        "worse": 0
+      },
+      "C": {
+        "correct": 42811,
+        "changed": 0,
+        "better": 0,
+        "worse": 0
+      }
+    },
+    "64": {
+      "tasks": 685,
+      "majority": 648,
+      "included": 671,
+      "exact": 578,
+      "A": {
+        "correct": 42843,
+        "changed": 76,
+        "better": 14,
+        "worse": 3
+      },
+      "C": {
+        "correct": 42811,
+        "changed": 82,
+        "better": 6,
+        "worse": 5
+      }
+    },
+    "256": {
+      "tasks": 685,
+      "majority": 638,
+      "included": 678,
+      "exact": 578,
+      "A": {
+        "correct": 42846,
+        "changed": 93,
+        "better": 14,
+        "worse": 5
+      },
+      "C": {
+        "correct": 42814,
+        "changed": 85,
+        "better": 7,
+        "worse": 5
+      }
+    },
+    "1024": {
+      "tasks": 685,
+      "majority": 638,
+      "included": 678,
+      "exact": 578,
+      "A": {
+        "correct": 42847,
+        "changed": 96,
+        "better": 14,
+        "worse": 5
+      },
+      "C": {
+        "correct": 42814,
+        "changed": 85,
+        "better": 7,
+        "worse": 5
+      }
+    }
+  },
+  "blocks": [
+    {
+      "seed": 24201,
+      "n": 230,
+      "delta": -0.0005434782608695652,
+      "ci": [
+        -0.0033967391304347825,
+        0.001766304347826087
+      ]
+    },
+    {
+      "seed": 24202,
+      "n": 232,
+      "delta": 0.0010102370689655173,
+      "ci": [
+        -6.734913793103448e-05,
+        0.002491918103448276
+      ]
+    },
+    {
+      "seed": 24203,
+      "n": 223,
+      "delta": 0.0020319506726457397,
+      "ci": [
+        0.0002802690582959641,
+        0.00476457399103139
+      ]
+    }
+  ],
+  "H11": "UNCERTAIN"
+}

@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "scripts/verify_controlled_property_extractions.py",
+    "--worlds",
+    "/workspace/legacy-architecture-revival/results/controlled_property_integrated_mechanics_20261208_r1/attempt001/worlds.jsonl",
+    "--extractions",
+    "/workspace/legacy-architecture-revival/results/controlled_property_integrated_mechanics_20261208_r1/attempt001/extractions.jsonl",
+    "--report",
+    "/workspace/legacy-architecture-revival/results/controlled_property_integrated_mechanics_20261208_r1/attempt001/extraction_replay.json",
+    "--expected-routes",
+    "A,B,C,D,E,G,O",
+    "--expected-h2-groups",
+    "11:development"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "stdout": "{\"integrity_errors\": {}, \"routes\": {\"A\": {\"false_negative\": 2496, \"false_positive\": 0, \"gold_triples\": 2496, \"graph_exact_world_fraction\": 0.0, \"graph_exact_worlds\": 0, \"micro_f1\": 0.0, \"micro_precision\": 0.0, \"micro_recall\": 0.0, \"mode\": \"factwise\", \"parse_errors\": 2496, \"parsed_triples\": 0, \"scoped_world_count\": 101, \"true_positive\": 0}, \"B\": {\"false_negative\": 2496, \"false_positive\": 0, \"gold_triples\": 2496, \"graph_exact_world_fraction\": 0.0, \"graph_exact_worlds\": 0, \"micro_f1\": 0.0, \"micro_precision\": 0.0, \"micro_recall\": 0.0, \"mode\": \"factwise\", \"parse_errors\": 2496, \"parsed_triples\": 0, \"scoped_world_count\": 101, \"true_positive\": 0}, \"C\": {\"false_negative\": 120, \"false_positive\": 0, \"gold_triples\": 120, \"graph_exact_world_fraction\": 0.0, \"graph_exact_worlds\": 0, \"micro_f1\": 0.0, \"micro_precision\": 0.0, \"micro_recall\": 0.0, \"mode\": \"graph\", \"parse_errors\": 5, \"parsed_triples\": 0, \"scoped_world_count\": 5, \"true_positive\": 0}, \"O\": {\"false_negative\": 0, \"false_positive\": 0, \"gold_triples\": 2496, \"graph_exact_world_fraction\": 1.0, \"graph_exact_worlds\": 101, \"micro_f1\": 1.0, \"micro_precision\": 1.0, \"micro_recall\": 1.0, \"mode\": \"factwise\", \"parse_errors\": 0, \"parsed_triples\": 2496, \"scoped_world_count\": 101, \"true_positive\": 2496}}, \"status\": \"PASS\", \"world_count\": 101}\n"
+}

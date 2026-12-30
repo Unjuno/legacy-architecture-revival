@@ -1,0 +1,50 @@
+{
+  "compiled_cpts": [
+    "0.70::weather_true; 0.30::weather_false.",
+    "0.80::road_true; 0.20::road_false :- weather_true.",
+    "0.10::road_true; 0.90::road_false :- weather_false."
+  ],
+  "cpt_records": [
+    "type:cpt; child:weather; parents:none; p:true=0.70",
+    "type:cpt; child:road; parents:weather=true; p:true=0.80",
+    "type:cpt; child:road; parents:weather=false; p:true=0.10"
+  ],
+  "invalid_records_rejected": 4,
+  "queries": [
+    {
+      "compiled_qe": "evidence(weather_true, true).\nquery(road_true).",
+      "expected": 0.8,
+      "literal_program": "0.70::weather_true; 0.30::weather_false.\n0.80::road_true; 0.20::road_false :- weather_true.\n0.10::road_true; 0.90::road_false :- weather_false.\nevidence(weather_true, true).\nquery(road_true).\n",
+      "record": "type:qe; evidence:weather=true; query:road=true"
+    },
+    {
+      "compiled_qe": "evidence(weather_false, true).\nquery(road_true).",
+      "expected": 0.1,
+      "literal_program": "0.70::weather_true; 0.30::weather_false.\n0.80::road_true; 0.20::road_false :- weather_true.\n0.10::road_true; 0.90::road_false :- weather_false.\nevidence(weather_false, true).\nquery(road_true).\n",
+      "record": "type:qe; evidence:weather=false; query:road=true"
+    },
+    {
+      "compiled_qe": "query(road_true).",
+      "expected": 0.59,
+      "literal_program": "0.70::weather_true; 0.30::weather_false.\n0.80::road_true; 0.20::road_false :- weather_true.\n0.10::road_true; 0.90::road_false :- weather_false.\nquery(road_true).\n",
+      "record": "type:qe; evidence:none; query:road=true"
+    },
+    {
+      "compiled_qe": "query(weather_true).",
+      "expected": 0.7,
+      "literal_program": "0.70::weather_true; 0.30::weather_false.\n0.80::road_true; 0.20::road_false :- weather_true.\n0.10::road_true; 0.90::road_false :- weather_false.\nquery(weather_true).\n",
+      "record": "type:qe; evidence:none; query:weather=true"
+    }
+  ],
+  "schema": {
+    "road": {
+      "false": "road_false",
+      "true": "road_true"
+    },
+    "weather": {
+      "false": "weather_false",
+      "true": "weather_true"
+    }
+  },
+  "scope": "data-free mechanics only; no model or benchmark"
+}

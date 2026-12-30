@@ -1,0 +1,66 @@
+{
+  "dataset_generated": false,
+  "interpretation": "Schema slots are theoretical; observed_fact_relation_counts_per_cell are fixture-level only.",
+  "result": {
+    "cells": 48,
+    "dataset_generated": false,
+    "failed_cells": [],
+    "matched_cells": 48,
+    "observed_fact_relation_counts_per_cell": {
+      "assigned_to": 4,
+      "contains": 4,
+      "derived_from": 4,
+      "precedes": 4
+    },
+    "orientation_counts": {
+      "assigned_to": {
+        "forward": 42,
+        "reverse": 42
+      },
+      "contains": {
+        "forward": 42,
+        "reverse": 42
+      },
+      "derived_from": {
+        "forward": 42,
+        "reverse": 42
+      },
+      "precedes": {
+        "forward": 42,
+        "reverse": 42
+      }
+    },
+    "schema_count": 24,
+    "schema_slot_counts_not_observed_fact_counts": {
+      "assigned_to": {
+        "body1": 6,
+        "body2": 6,
+        "distractor": 6,
+        "head": 6
+      },
+      "contains": {
+        "body1": 6,
+        "body2": 6,
+        "distractor": 6,
+        "head": 6
+      },
+      "derived_from": {
+        "body1": 6,
+        "body2": 6,
+        "distractor": 6,
+        "head": 6
+      },
+      "precedes": {
+        "body1": 6,
+        "body2": 6,
+        "distractor": 6,
+        "head": 6
+      }
+    },
+    "status": "PASS_MECHANICS_ONLY"
+  },
+  "reviewer_gate": "BLOCKED_SECOND_REVIEW_NOT_AVAILABLE",
+  "schema_sha256": "a445bc58e1dfc308f7fc6623dba65c20a21cecbfac83b7f9abdbcc1a5bb0035b",
+  "script_sha256": "b70b9b2e6252748c02a8de24746a3868839cf3a334ab3b138fdc2258d1988d3b",
+  "stage": "design-only mechanics fixture 002"
+}

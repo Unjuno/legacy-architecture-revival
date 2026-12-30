@@ -1,0 +1,32 @@
+{
+  "17501": {
+    "D": {
+      "exact": 256,
+      "wrong_but_sample_perfect": 0
+    },
+    "H": {
+      "exact": 185,
+      "wrong_but_sample_perfect": 9
+    }
+  },
+  "17502": {
+    "D": {
+      "exact": 256,
+      "wrong_but_sample_perfect": 0
+    },
+    "H": {
+      "exact": 193,
+      "wrong_but_sample_perfect": 3
+    }
+  },
+  "17503": {
+    "D": {
+      "exact": 255,
+      "wrong_but_sample_perfect": 0
+    },
+    "H": {
+      "exact": 195,
+      "wrong_but_sample_perfect": 9
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "cases": [
+    {
+      "case_id": "W1",
+      "fallback_calls": 1,
+      "primary_calls": 1,
+      "result": {
+        "alignment_distance": 1,
+        "answer": "YES",
+        "edit_ops": [
+          "KEEP",
+          "SUB",
+          "KEEP",
+          "KEEP"
+        ],
+        "engine_trace": [
+          "tokenize_parse_and_label_normalization",
+          "premise_scope",
+          "token_alignment",
+          "lexical_provider_and_polarity_map",
+          "five_relation_composition",
+          "answer_decoding"
+        ],
+        "fallback_used": true,
+        "lexical_evidence": "LEFT_ENTAILS_RIGHT",
+        "polarity": "up",
+        "relation": "@",
+        "status": "PASS"
+      },
+      "route_seconds": 0.009254757998860441
+    },
+    {
+      "case_id": "W2",
+      "fallback_calls": 0,
+      "primary_calls": 1,
+      "result": {
+        "alignment_distance": 1,
+        "answer": "NO",
+        "edit_ops": [
+          "KEEP",
+          "SUB",
+          "KEEP",
+          "KEEP"
+        ],
+        "engine_trace": [
+          "tokenize_parse_and_label_normalization",
+          "premise_scope",
+          "token_alignment",
+          "lexical_provider_and_polarity_map",
+          "five_relation_composition",
+          "answer_decoding"
+        ],
+        "fallback_used": false,
+        "lexical_evidence": "LEFT_ENTAILS_RIGHT",
+        "polarity": "down",
+        "relation": "A",
+        "status": "PASS"
+      },
+      "route_seconds": 0.00533432699739933
+    },
+    {
+      "case_id": "W3",
+      "fallback_calls": 0,
+      "primary_calls": 1,
+      "result": {
+        "alignment_distance": 1,
+        "answer": "NO",
+        "edit_ops": [
+          "KEEP",
+          "SUB",
+          "KEEP",
+          "KEEP"
+        ],
+        "engine_trace": [
+          "tokenize_parse_and_label_normalization",
+          "premise_scope",
+          "token_alignment",
+          "lexical_provider_and_polarity_map",
+          "five_relation_composition",
+          "answer_decoding"
+        ],
+        "fallback_used": false,
+        "lexical_evidence": "RIGHT_ENTAILS_LEFT",
+        "polarity": "up",
+        "relation": "A",
+        "status": "PASS"
+      },
+      "route_seconds": 0.00513966799917398
+    },
+    {
+      "case_id": "S1",
+      "fallback_calls": 0,
+      "primary_calls": 0,
+      "result": {
+        "engine_trace": [
+          "tokenize_parse_and_label_normalization",
+          "premise_scope",
+          "token_alignment",
+          "lexical_provider_and_polarity_map",
+          "five_relation_composition",
+          "answer_decoding"
+        ],
+        "operators": [
+          "superlative:tall"
+        ],
+        "polarity": "nonmonotone",
+        "status": "UNSUPPORTED_SCOPE"
+      },
+      "route_seconds": 0.0062723049995838664
+    },
+    {
+      "case_id": "S2",
+      "fallback_calls": 0,
+      "primary_calls": 0,
+      "result": {
+        "engine_trace": [
+          "tokenize_parse_and_label_normalization",
+          "premise_scope",
+          "token_alignment",
+          "lexical_provider_and_polarity_map",
+          "five_relation_composition",
+          "answer_decoding"
+        ],
+        "operators": [
+          "the"
+        ],
+        "polarity": "unsupported",
+        "status": "UNSUPPORTED_SCOPE"
+      },
+      "route_seconds": 0.005834952997247456
+    }
+  ],
+  "cpu_count": 5,
+  "data_accessed": false,
+  "limitations": [
+    "authored mechanics cases",
+    "dog/animal relation already observed in prior WordNet preflight",
+    "no real learned B/C artifact loaded",
+    "not accuracy, coverage, H1/H2/H3 or efficiency evidence"
+  ],
+  "model_version": "3.8.0",
+  "parser_load_seconds": 0.5506790010003897,
+  "plan": "research/NATLOG_SHARED_EXECUTOR_WORDNET_INTEGRATION_PLAN_20261210.md",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "process_peak_rss_kib": 174464,
+  "process_wall_seconds": 0.9937134719984897,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "spacy_version": "3.8.0",
+  "status": "RUN_COMPLETE_PENDING_INDEPENDENT_REPLAY",
+  "wordnet_db_path": "/tmp/legacy-wn30/dict",
+  "wordnet_load_seconds": 0.4094786479981849,
+  "wordnet_resource": "licensed local Princeton WordNet 3.0 noun files only"
+}

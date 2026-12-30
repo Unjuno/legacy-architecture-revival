@@ -1,0 +1,92 @@
+{
+  "status": "PASS_INTEGRITY_AND_RECOMPUTED_PRIMARY_METRICS",
+  "locked_query_count": 1350,
+  "primary_accuracy": {
+    "O": 1.0,
+    "A": 0.6666666666666666,
+    "B": 0.6666666666666666
+  },
+  "primary_accuracy_by_class": {
+    "positive": {
+      "O": 1.0,
+      "A": 0.0,
+      "B": 0.0
+    },
+    "N1_near_miss": {
+      "O": 1.0,
+      "A": 1.0,
+      "B": 1.0
+    },
+    "N2_disjoint": {
+      "O": 1.0,
+      "A": 1.0,
+      "B": 1.0
+    }
+  },
+  "per_model_seed_B_minus_A": {
+    "17": 0.0,
+    "23": 0.0,
+    "29": 0.0,
+    "31": 0.0,
+    "37": 0.0
+  },
+  "bootstrap_ci95": {
+    "low": 0.0,
+    "high": 0.0
+  },
+  "edge_adjacency_metrics": {
+    "A": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 81000,
+      "micro_f1": 0.0
+    },
+    "B": {
+      "tp": 31505,
+      "fp": 130495,
+      "fn": 49495,
+      "micro_f1": 0.2593004115226337
+    }
+  },
+  "relation_label_metrics_recomputed": {
+    "A": {
+      "macro_f1": 0.0,
+      "micro_f1": 0.0,
+      "accuracy": 0.0,
+      "per_label_f1": {
+        "I": 0.0,
+        "D": 0.0,
+        "S": 0.0,
+        "C": 0.0,
+        "F": 0.0,
+        "V": 0.0,
+        "=": 0.0,
+        "#": 0.0
+      }
+    },
+    "B": {
+      "macro_f1": 0.2019378685582429,
+      "micro_f1": 0.38895061728395064,
+      "accuracy": 0.38895061728395064,
+      "per_label_f1": {
+        "I": 0.0,
+        "D": 0.6155029484659431,
+        "S": 1.0,
+        "C": 0.0,
+        "F": 0.0,
+        "V": 0.0,
+        "=": 0.0,
+        "#": 0.0
+      }
+    }
+  },
+  "locked_input_hashes_verified": true,
+  "pre_evaluation_script_hash_verified": true,
+  "posthoc_fullcue_accuracy": 1.0,
+  "limits": [
+    "synthetic task only",
+    "primary rule comparator only recognizes cue family 0",
+    "runtime, memory, model-size, and energy were not recorded",
+    "no H2, H3, or historical causation tested"
+  ]
+}

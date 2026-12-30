@@ -1,0 +1,97 @@
+{
+  "cases": {
+    "exact_graph": {
+      "pass": true,
+      "report": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "gold_triples": 4,
+        "graph_exact_world_fraction": 1.0,
+        "graph_exact_worlds": 1,
+        "micro_f1": 1.0,
+        "micro_precision": 1.0,
+        "micro_recall": 1.0,
+        "mode": "factwise",
+        "parse_errors": 0,
+        "parsed_triples": 4,
+        "true_positive": 4
+      }
+    },
+    "missing_fact_input_rejected": {
+      "errors": {
+        "missing_factwise_items:fixture": 1
+      },
+      "pass": true
+    },
+    "parse_error_is_false_negative": {
+      "pass": true,
+      "report": {
+        "false_negative": 1,
+        "false_positive": 0,
+        "gold_triples": 4,
+        "graph_exact_world_fraction": 0.0,
+        "graph_exact_worlds": 0,
+        "micro_f1": 0.8571428571428571,
+        "micro_precision": 1.0,
+        "micro_recall": 0.75,
+        "mode": "factwise",
+        "parse_errors": 1,
+        "parsed_triples": 3,
+        "true_positive": 3
+      }
+    },
+    "whole_graph_exact": {
+      "pass": true,
+      "report": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "gold_triples": 4,
+        "graph_exact_world_fraction": 1.0,
+        "graph_exact_worlds": 1,
+        "micro_f1": 1.0,
+        "micro_precision": 1.0,
+        "micro_recall": 1.0,
+        "mode": "graph",
+        "parse_errors": 0,
+        "parsed_triples": 4,
+        "true_positive": 4
+      }
+    },
+    "whole_graph_missing_line_scored": {
+      "pass": true,
+      "report": {
+        "false_negative": 1,
+        "false_positive": 0,
+        "gold_triples": 4,
+        "graph_exact_world_fraction": 0.0,
+        "graph_exact_worlds": 0,
+        "micro_f1": 0.8571428571428571,
+        "micro_precision": 1.0,
+        "micro_recall": 0.75,
+        "mode": "graph",
+        "parse_errors": 0,
+        "parsed_triples": 3,
+        "true_positive": 3
+      }
+    },
+    "wrong_triple_counted_as_quality_error": {
+      "pass": true,
+      "report": {
+        "false_negative": 1,
+        "false_positive": 1,
+        "gold_triples": 4,
+        "graph_exact_world_fraction": 0.0,
+        "graph_exact_worlds": 0,
+        "micro_f1": 0.75,
+        "micro_precision": 0.75,
+        "micro_recall": 0.75,
+        "mode": "factwise",
+        "parse_errors": 0,
+        "parsed_triples": 4,
+        "true_positive": 3
+      }
+    }
+  },
+  "scope": "temporary four-fact synthetic world; no model or registered data",
+  "status": "PASS_MECHANICS_ONLY"
+}

@@ -1,0 +1,89 @@
+{
+  "comparisons": {
+    "R22": {
+      "mismatched_fields": [],
+      "pass": true,
+      "stable_fields_compared": [
+        "contextual_independent_replay",
+        "dataset_sha256",
+        "episodes",
+        "runner_sha256",
+        "source_instances",
+        "split",
+        "status",
+        "train_only_accuracy"
+      ]
+    },
+    "R23": {
+      "mismatched_fields": [],
+      "pass": true,
+      "stable_fields_compared": [
+        "B_minus_A",
+        "H1_decision",
+        "accuracy_A",
+        "accuracy_B",
+        "archive_sha256",
+        "audit",
+        "dataset_sha256",
+        "episodes",
+        "queries",
+        "r22_excluded_ids",
+        "source_instances"
+      ]
+    },
+    "R24": {
+      "mismatched_fields": [],
+      "pass": true,
+      "stable_fields_compared": [
+        "C_adequacy",
+        "C_over_B_complete_path_time_ratio",
+        "H1_B_minus_A",
+        "H1_decision",
+        "H3_B_minus_C",
+        "H3_decision",
+        "accuracy",
+        "archive_sha256",
+        "audit",
+        "dataset_sha256",
+        "episodes",
+        "excluded_r22_ids",
+        "excluded_r23_ids",
+        "model_runtime_versions",
+        "queries",
+        "unique_examples"
+      ]
+    },
+    "R25": {
+      "mismatched_fields": [],
+      "pass": true,
+      "stable_fields_compared": [
+        "H2_decision",
+        "H2_failure_basis",
+        "accuracy",
+        "audit",
+        "fit_validity",
+        "fold_assignments",
+        "heldout_predictions",
+        "rss_measurement_status",
+        "serialized_bytes",
+        "split_ids_and_exclusions",
+        "student_minus_teacher",
+        "teacher_accuracy_deployment_eval_batches",
+        "teacher_accuracy_raw_mixed_train_eval_batches",
+        "teacher_online_minus_raw_prediction_count",
+        "teacher_over_student_cold_path_speed_ratio",
+        "verifier_sha256"
+      ]
+    },
+    "archived_output_file_hashes": {
+      "groups": [
+        "R22",
+        "R23",
+        "R24",
+        "R25"
+      ],
+      "pass": true
+    }
+  },
+  "status": "PASS_REVERIFICATION_MATCHES_R57"
+}

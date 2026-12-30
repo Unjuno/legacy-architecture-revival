@@ -1,0 +1,78 @@
+{
+  "status": "PASS_R111_DATA_AUDIT",
+  "grammar_size": 56014,
+  "split_counts": [
+    4096,
+    512
+  ],
+  "disjoint_targets": true,
+  "all_rows_match_independent_grammar": true,
+  "test_present": false,
+  "model_output_audit": {
+    "status": "PASS_R110_OUTPUT_AUDIT",
+    "arms": {},
+    "n": 512,
+    "seeds": {
+      "17": {
+        "A": {
+          "valid": 512,
+          "equivalent": 259,
+          "observed_fit": 512,
+          "n": 512
+        },
+        "B": {
+          "valid": 302,
+          "equivalent": 1,
+          "observed_fit": 2,
+          "n": 512
+        },
+        "C": {
+          "valid": 512,
+          "equivalent": 251,
+          "observed_fit": 512,
+          "n": 512
+        }
+      },
+      "23": {
+        "A": {
+          "valid": 512,
+          "equivalent": 259,
+          "observed_fit": 512,
+          "n": 512
+        },
+        "B": {
+          "valid": 276,
+          "equivalent": 0,
+          "observed_fit": 2,
+          "n": 512
+        },
+        "C": {
+          "valid": 512,
+          "equivalent": 247,
+          "observed_fit": 512,
+          "n": 512
+        }
+      },
+      "41": {
+        "A": {
+          "valid": 512,
+          "equivalent": 259,
+          "observed_fit": 512,
+          "n": 512
+        },
+        "B": {
+          "valid": 290,
+          "equivalent": 0,
+          "observed_fit": 2,
+          "n": 512
+        },
+        "C": {
+          "valid": 512,
+          "equivalent": 242,
+          "observed_fit": 512,
+          "n": 512
+        }
+      }
+    }
+  }
+}

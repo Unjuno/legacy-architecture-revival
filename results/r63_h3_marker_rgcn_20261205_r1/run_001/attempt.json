@@ -1,0 +1,6 @@
+{
+  "status": "IMPLEMENTATION_ERROR_BEFORE_CONFIRMATION_ACCESS",
+  "description": "The first train-only gate launch stopped at feature tensor construction because torch was not in module scope. The traceback occurred before the confirmation path was opened, hashed, parsed, or encoded. No gate metric or confirmation prediction was produced.",
+  "preserved_as": "run_001",
+  "authoritative_run": "run_002"
+}

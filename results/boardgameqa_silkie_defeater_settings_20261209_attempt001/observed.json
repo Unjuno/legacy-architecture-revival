@@ -1,0 +1,294 @@
+{
+  "commit": "d74187b5807e9f7a284e7540cff393e7c12e81f9",
+  "counterhypotheses": "The difference may be invariant to these settings, or may be caused by a variant/source interpretation issue rather than either flag.",
+  "decision_rule": "Descriptive diagnosis only; no settings are selected post hoc for a pass.",
+  "hypothesis": "The F8 Silkie discrepancy may depend on team-defeat or ambiguity mode.",
+  "python": "3.12.14",
+  "rows": [
+    {
+      "case": "F8_team=True_ambiguity=True",
+      "defeasibly_provable": [
+        [
+          "a",
+          "x",
+          ""
+        ],
+        [
+          "b",
+          "x",
+          ""
+        ],
+        [
+          "q",
+          "x",
+          ""
+        ]
+      ],
+      "query_results": {
+        "-q(x)": {
+          "expected": "UNKNOWN",
+          "match": false,
+          "observed": "DISPROVED"
+        },
+        "q(x)": {
+          "expected": "UNKNOWN",
+          "match": false,
+          "observed": "PROVED"
+        }
+      },
+      "settings": {
+        "ambiguityPropagation": true,
+        "teamDefeat": true
+      },
+      "supportable": [
+        [
+          "a",
+          "x",
+          ""
+        ],
+        [
+          "b",
+          "x",
+          ""
+        ],
+        [
+          "q",
+          "x",
+          ""
+        ]
+      ],
+      "unsupportable": [
+        [
+          "-a",
+          "x",
+          ""
+        ],
+        [
+          "-b",
+          "x",
+          ""
+        ],
+        [
+          "-q",
+          "x",
+          ""
+        ]
+      ]
+    },
+    {
+      "case": "F8_team=True_ambiguity=False",
+      "defeasibly_provable": [
+        [
+          "a",
+          "x",
+          ""
+        ],
+        [
+          "b",
+          "x",
+          ""
+        ],
+        [
+          "q",
+          "x",
+          ""
+        ]
+      ],
+      "query_results": {
+        "-q(x)": {
+          "expected": "UNKNOWN",
+          "match": false,
+          "observed": "DISPROVED"
+        },
+        "q(x)": {
+          "expected": "UNKNOWN",
+          "match": false,
+          "observed": "PROVED"
+        }
+      },
+      "settings": {
+        "ambiguityPropagation": false,
+        "teamDefeat": true
+      },
+      "supportable": [
+        [
+          "a",
+          "x",
+          ""
+        ],
+        [
+          "b",
+          "x",
+          ""
+        ],
+        [
+          "q",
+          "x",
+          ""
+        ]
+      ],
+      "unsupportable": [
+        [
+          "-a",
+          "x",
+          ""
+        ],
+        [
+          "-b",
+          "x",
+          ""
+        ],
+        [
+          "-q",
+          "x",
+          ""
+        ]
+      ]
+    },
+    {
+      "case": "F8_team=False_ambiguity=True",
+      "defeasibly_provable": [
+        [
+          "a",
+          "x",
+          ""
+        ],
+        [
+          "b",
+          "x",
+          ""
+        ],
+        [
+          "q",
+          "x",
+          ""
+        ]
+      ],
+      "query_results": {
+        "-q(x)": {
+          "expected": "UNKNOWN",
+          "match": false,
+          "observed": "DISPROVED"
+        },
+        "q(x)": {
+          "expected": "UNKNOWN",
+          "match": false,
+          "observed": "PROVED"
+        }
+      },
+      "settings": {
+        "ambiguityPropagation": true,
+        "teamDefeat": false
+      },
+      "supportable": [
+        [
+          "a",
+          "x",
+          ""
+        ],
+        [
+          "b",
+          "x",
+          ""
+        ],
+        [
+          "q",
+          "x",
+          ""
+        ]
+      ],
+      "unsupportable": [
+        [
+          "-a",
+          "x",
+          ""
+        ],
+        [
+          "-b",
+          "x",
+          ""
+        ],
+        [
+          "-q",
+          "x",
+          ""
+        ]
+      ]
+    },
+    {
+      "case": "F8_team=False_ambiguity=False",
+      "defeasibly_provable": [
+        [
+          "a",
+          "x",
+          ""
+        ],
+        [
+          "b",
+          "x",
+          ""
+        ],
+        [
+          "q",
+          "x",
+          ""
+        ]
+      ],
+      "query_results": {
+        "-q(x)": {
+          "expected": "UNKNOWN",
+          "match": false,
+          "observed": "DISPROVED"
+        },
+        "q(x)": {
+          "expected": "UNKNOWN",
+          "match": false,
+          "observed": "PROVED"
+        }
+      },
+      "settings": {
+        "ambiguityPropagation": false,
+        "teamDefeat": false
+      },
+      "supportable": [
+        [
+          "a",
+          "x",
+          ""
+        ],
+        [
+          "b",
+          "x",
+          ""
+        ],
+        [
+          "q",
+          "x",
+          ""
+        ]
+      ],
+      "unsupportable": [
+        [
+          "-a",
+          "x",
+          ""
+        ],
+        [
+          "-b",
+          "x",
+          ""
+        ],
+        [
+          "-q",
+          "x",
+          ""
+        ]
+      ]
+    }
+  ],
+  "scope": "one authored ground theory; no BoardgameQA data",
+  "source_sha256": "3aef6e8520bf31860d051ef52827a6b2c0780128ed2a7a9f3dbfa083e4a0db34",
+  "status": "DIAGNOSTIC_COMPLETE",
+  "test": "Run the same F8 facts/rules and expected labels under the full 2x2 settings matrix.",
+  "uncertainty": "Single minimal fixture and related Billington implementation; not exact Maher conformance."
+}

@@ -1,0 +1,23 @@
+{
+  "audit_sha256": "18425b03d3d21045dc91f8b0f437de434cefbdd00a2eaeab7cb6eae95e8d3670",
+  "errors": [],
+  "metrics_sha256": "9ea2f4beb437d7b480cf4fa8a16f2271fff62bfd09fcbf2c3f3658facfebe15f",
+  "program_seed": 6713,
+  "query_count": 8,
+  "route_accuracies": {
+    "41": {
+      "marker": 1.0,
+      "mlp": 1.0
+    },
+    "53": {
+      "marker": 1.0,
+      "mlp": 1.0
+    },
+    "67": {
+      "marker": 1.0,
+      "mlp": 1.0
+    }
+  },
+  "status": "PASS",
+  "study_id": "R69"
+}

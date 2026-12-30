@@ -1,0 +1,639 @@
+{
+  "status": "SYNTHETIC_SEARCH_BASELINE_AUDIT_NOT_CONFIRMATORY",
+  "python": "3.12.14",
+  "seeds": [
+    131,
+    149,
+    167
+  ],
+  "configurations": [
+    {
+      "seed": 131,
+      "nodes": 40,
+      "out_degree": 3,
+      "path_length": 3,
+      "query_count": 20,
+      "graph_edges": 150
+    },
+    {
+      "seed": 131,
+      "nodes": 40,
+      "out_degree": 3,
+      "path_length": 5,
+      "query_count": 20,
+      "graph_edges": 170
+    },
+    {
+      "seed": 131,
+      "nodes": 40,
+      "out_degree": 3,
+      "path_length": 7,
+      "query_count": 20,
+      "graph_edges": 190
+    },
+    {
+      "seed": 131,
+      "nodes": 40,
+      "out_degree": 6,
+      "path_length": 3,
+      "query_count": 20,
+      "graph_edges": 270
+    },
+    {
+      "seed": 131,
+      "nodes": 40,
+      "out_degree": 6,
+      "path_length": 5,
+      "query_count": 20,
+      "graph_edges": 290
+    },
+    {
+      "seed": 131,
+      "nodes": 40,
+      "out_degree": 6,
+      "path_length": 7,
+      "query_count": 20,
+      "graph_edges": 310
+    },
+    {
+      "seed": 131,
+      "nodes": 80,
+      "out_degree": 3,
+      "path_length": 3,
+      "query_count": 20,
+      "graph_edges": 270
+    },
+    {
+      "seed": 131,
+      "nodes": 80,
+      "out_degree": 3,
+      "path_length": 5,
+      "query_count": 20,
+      "graph_edges": 290
+    },
+    {
+      "seed": 131,
+      "nodes": 80,
+      "out_degree": 3,
+      "path_length": 7,
+      "query_count": 20,
+      "graph_edges": 310
+    },
+    {
+      "seed": 131,
+      "nodes": 80,
+      "out_degree": 6,
+      "path_length": 3,
+      "query_count": 20,
+      "graph_edges": 510
+    },
+    {
+      "seed": 131,
+      "nodes": 80,
+      "out_degree": 6,
+      "path_length": 5,
+      "query_count": 20,
+      "graph_edges": 530
+    },
+    {
+      "seed": 131,
+      "nodes": 80,
+      "out_degree": 6,
+      "path_length": 7,
+      "query_count": 20,
+      "graph_edges": 550
+    },
+    {
+      "seed": 149,
+      "nodes": 40,
+      "out_degree": 3,
+      "path_length": 3,
+      "query_count": 20,
+      "graph_edges": 150
+    },
+    {
+      "seed": 149,
+      "nodes": 40,
+      "out_degree": 3,
+      "path_length": 5,
+      "query_count": 20,
+      "graph_edges": 170
+    },
+    {
+      "seed": 149,
+      "nodes": 40,
+      "out_degree": 3,
+      "path_length": 7,
+      "query_count": 20,
+      "graph_edges": 190
+    },
+    {
+      "seed": 149,
+      "nodes": 40,
+      "out_degree": 6,
+      "path_length": 3,
+      "query_count": 20,
+      "graph_edges": 270
+    },
+    {
+      "seed": 149,
+      "nodes": 40,
+      "out_degree": 6,
+      "path_length": 5,
+      "query_count": 20,
+      "graph_edges": 290
+    },
+    {
+      "seed": 149,
+      "nodes": 40,
+      "out_degree": 6,
+      "path_length": 7,
+      "query_count": 20,
+      "graph_edges": 310
+    },
+    {
+      "seed": 149,
+      "nodes": 80,
+      "out_degree": 3,
+      "path_length": 3,
+      "query_count": 20,
+      "graph_edges": 270
+    },
+    {
+      "seed": 149,
+      "nodes": 80,
+      "out_degree": 3,
+      "path_length": 5,
+      "query_count": 20,
+      "graph_edges": 290
+    },
+    {
+      "seed": 149,
+      "nodes": 80,
+      "out_degree": 3,
+      "path_length": 7,
+      "query_count": 20,
+      "graph_edges": 310
+    },
+    {
+      "seed": 149,
+      "nodes": 80,
+      "out_degree": 6,
+      "path_length": 3,
+      "query_count": 20,
+      "graph_edges": 510
+    },
+    {
+      "seed": 149,
+      "nodes": 80,
+      "out_degree": 6,
+      "path_length": 5,
+      "query_count": 20,
+      "graph_edges": 530
+    },
+    {
+      "seed": 149,
+      "nodes": 80,
+      "out_degree": 6,
+      "path_length": 7,
+      "query_count": 20,
+      "graph_edges": 550
+    },
+    {
+      "seed": 167,
+      "nodes": 40,
+      "out_degree": 3,
+      "path_length": 3,
+      "query_count": 20,
+      "graph_edges": 150
+    },
+    {
+      "seed": 167,
+      "nodes": 40,
+      "out_degree": 3,
+      "path_length": 5,
+      "query_count": 20,
+      "graph_edges": 170
+    },
+    {
+      "seed": 167,
+      "nodes": 40,
+      "out_degree": 3,
+      "path_length": 7,
+      "query_count": 20,
+      "graph_edges": 190
+    },
+    {
+      "seed": 167,
+      "nodes": 40,
+      "out_degree": 6,
+      "path_length": 3,
+      "query_count": 20,
+      "graph_edges": 270
+    },
+    {
+      "seed": 167,
+      "nodes": 40,
+      "out_degree": 6,
+      "path_length": 5,
+      "query_count": 20,
+      "graph_edges": 290
+    },
+    {
+      "seed": 167,
+      "nodes": 40,
+      "out_degree": 6,
+      "path_length": 7,
+      "query_count": 20,
+      "graph_edges": 310
+    },
+    {
+      "seed": 167,
+      "nodes": 80,
+      "out_degree": 3,
+      "path_length": 3,
+      "query_count": 20,
+      "graph_edges": 270
+    },
+    {
+      "seed": 167,
+      "nodes": 80,
+      "out_degree": 3,
+      "path_length": 5,
+      "query_count": 20,
+      "graph_edges": 290
+    },
+    {
+      "seed": 167,
+      "nodes": 80,
+      "out_degree": 3,
+      "path_length": 7,
+      "query_count": 20,
+      "graph_edges": 310
+    },
+    {
+      "seed": 167,
+      "nodes": 80,
+      "out_degree": 6,
+      "path_length": 3,
+      "query_count": 20,
+      "graph_edges": 510
+    },
+    {
+      "seed": 167,
+      "nodes": 80,
+      "out_degree": 6,
+      "path_length": 5,
+      "query_count": 20,
+      "graph_edges": 530
+    },
+    {
+      "seed": 167,
+      "nodes": 80,
+      "out_degree": 6,
+      "path_length": 7,
+      "query_count": 20,
+      "graph_edges": 550
+    }
+  ],
+  "index_builds": [
+    {
+      "seed": 131,
+      "nodes": 40,
+      "out_degree": 3,
+      "path_length": 3,
+      "graph_edges": 150,
+      "index_entries": 150,
+      "build_time_ns": 117934
+    },
+    {
+      "seed": 131,
+      "nodes": 40,
+      "out_degree": 3,
+      "path_length": 5,
+      "graph_edges": 170,
+      "index_entries": 170,
+      "build_time_ns": 74360
+    },
+    {
+      "seed": 131,
+      "nodes": 40,
+      "out_degree": 3,
+      "path_length": 7,
+      "graph_edges": 190,
+      "index_entries": 190,
+      "build_time_ns": 148049
+    },
+    {
+      "seed": 131,
+      "nodes": 40,
+      "out_degree": 6,
+      "path_length": 3,
+      "graph_edges": 270,
+      "index_entries": 270,
+      "build_time_ns": 46679
+    },
+    {
+      "seed": 131,
+      "nodes": 40,
+      "out_degree": 6,
+      "path_length": 5,
+      "graph_edges": 290,
+      "index_entries": 290,
+      "build_time_ns": 32938
+    },
+    {
+      "seed": 131,
+      "nodes": 40,
+      "out_degree": 6,
+      "path_length": 7,
+      "graph_edges": 310,
+      "index_entries": 310,
+      "build_time_ns": 24045
+    },
+    {
+      "seed": 131,
+      "nodes": 80,
+      "out_degree": 3,
+      "path_length": 3,
+      "graph_edges": 270,
+      "index_entries": 270,
+      "build_time_ns": 126035
+    },
+    {
+      "seed": 131,
+      "nodes": 80,
+      "out_degree": 3,
+      "path_length": 5,
+      "graph_edges": 290,
+      "index_entries": 290,
+      "build_time_ns": 739100
+    },
+    {
+      "seed": 131,
+      "nodes": 80,
+      "out_degree": 3,
+      "path_length": 7,
+      "graph_edges": 310,
+      "index_entries": 310,
+      "build_time_ns": 40090
+    },
+    {
+      "seed": 131,
+      "nodes": 80,
+      "out_degree": 6,
+      "path_length": 3,
+      "graph_edges": 510,
+      "index_entries": 510,
+      "build_time_ns": 35893
+    },
+    {
+      "seed": 131,
+      "nodes": 80,
+      "out_degree": 6,
+      "path_length": 5,
+      "graph_edges": 530,
+      "index_entries": 530,
+      "build_time_ns": 183651
+    },
+    {
+      "seed": 131,
+      "nodes": 80,
+      "out_degree": 6,
+      "path_length": 7,
+      "graph_edges": 550,
+      "index_entries": 550,
+      "build_time_ns": 80018
+    },
+    {
+      "seed": 149,
+      "nodes": 40,
+      "out_degree": 3,
+      "path_length": 3,
+      "graph_edges": 150,
+      "index_entries": 150,
+      "build_time_ns": 13110
+    },
+    {
+      "seed": 149,
+      "nodes": 40,
+      "out_degree": 3,
+      "path_length": 5,
+      "graph_edges": 170,
+      "index_entries": 170,
+      "build_time_ns": 14592
+    },
+    {
+      "seed": 149,
+      "nodes": 40,
+      "out_degree": 3,
+      "path_length": 7,
+      "graph_edges": 190,
+      "index_entries": 190,
+      "build_time_ns": 15423
+    },
+    {
+      "seed": 149,
+      "nodes": 40,
+      "out_degree": 6,
+      "path_length": 3,
+      "graph_edges": 270,
+      "index_entries": 270,
+      "build_time_ns": 57125
+    },
+    {
+      "seed": 149,
+      "nodes": 40,
+      "out_degree": 6,
+      "path_length": 5,
+      "graph_edges": 290,
+      "index_entries": 290,
+      "build_time_ns": 44886
+    },
+    {
+      "seed": 149,
+      "nodes": 40,
+      "out_degree": 6,
+      "path_length": 7,
+      "graph_edges": 310,
+      "index_entries": 310,
+      "build_time_ns": 96162
+    },
+    {
+      "seed": 149,
+      "nodes": 80,
+      "out_degree": 3,
+      "path_length": 3,
+      "graph_edges": 270,
+      "index_entries": 270,
+      "build_time_ns": 76684
+    },
+    {
+      "seed": 149,
+      "nodes": 80,
+      "out_degree": 3,
+      "path_length": 5,
+      "graph_edges": 290,
+      "index_entries": 290,
+      "build_time_ns": 56813
+    },
+    {
+      "seed": 149,
+      "nodes": 80,
+      "out_degree": 3,
+      "path_length": 7,
+      "graph_edges": 310,
+      "index_entries": 310,
+      "build_time_ns": 100499
+    },
+    {
+      "seed": 149,
+      "nodes": 80,
+      "out_degree": 6,
+      "path_length": 3,
+      "graph_edges": 510,
+      "index_entries": 510,
+      "build_time_ns": 120628
+    },
+    {
+      "seed": 149,
+      "nodes": 80,
+      "out_degree": 6,
+      "path_length": 5,
+      "graph_edges": 530,
+      "index_entries": 530,
+      "build_time_ns": 176480
+    },
+    {
+      "seed": 149,
+      "nodes": 80,
+      "out_degree": 6,
+      "path_length": 7,
+      "graph_edges": 550,
+      "index_entries": 550,
+      "build_time_ns": 84594
+    },
+    {
+      "seed": 167,
+      "nodes": 40,
+      "out_degree": 3,
+      "path_length": 3,
+      "graph_edges": 150,
+      "index_entries": 150,
+      "build_time_ns": 13290
+    },
+    {
+      "seed": 167,
+      "nodes": 40,
+      "out_degree": 3,
+      "path_length": 5,
+      "graph_edges": 170,
+      "index_entries": 170,
+      "build_time_ns": 13240
+    },
+    {
+      "seed": 167,
+      "nodes": 40,
+      "out_degree": 3,
+      "path_length": 7,
+      "graph_edges": 190,
+      "index_entries": 190,
+      "build_time_ns": 194967
+    },
+    {
+      "seed": 167,
+      "nodes": 40,
+      "out_degree": 6,
+      "path_length": 3,
+      "graph_edges": 270,
+      "index_entries": 270,
+      "build_time_ns": 31627
+    },
+    {
+      "seed": 167,
+      "nodes": 40,
+      "out_degree": 6,
+      "path_length": 5,
+      "graph_edges": 290,
+      "index_entries": 290,
+      "build_time_ns": 31817
+    },
+    {
+      "seed": 167,
+      "nodes": 40,
+      "out_degree": 6,
+      "path_length": 7,
+      "graph_edges": 310,
+      "index_entries": 310,
+      "build_time_ns": 59438
+    },
+    {
+      "seed": 167,
+      "nodes": 80,
+      "out_degree": 3,
+      "path_length": 3,
+      "graph_edges": 270,
+      "index_entries": 270,
+      "build_time_ns": 92156
+    },
+    {
+      "seed": 167,
+      "nodes": 80,
+      "out_degree": 3,
+      "path_length": 5,
+      "graph_edges": 290,
+      "index_entries": 290,
+      "build_time_ns": 149451
+    },
+    {
+      "seed": 167,
+      "nodes": 80,
+      "out_degree": 3,
+      "path_length": 7,
+      "graph_edges": 310,
+      "index_entries": 310,
+      "build_time_ns": 157543
+    },
+    {
+      "seed": 167,
+      "nodes": 80,
+      "out_degree": 6,
+      "path_length": 3,
+      "graph_edges": 510,
+      "index_entries": 510,
+      "build_time_ns": 58977
+    },
+    {
+      "seed": 167,
+      "nodes": 80,
+      "out_degree": 6,
+      "path_length": 5,
+      "graph_edges": 530,
+      "index_entries": 530,
+      "build_time_ns": 185744
+    },
+    {
+      "seed": 167,
+      "nodes": 80,
+      "out_degree": 6,
+      "path_length": 7,
+      "graph_edges": 550,
+      "index_entries": 550,
+      "build_time_ns": 130132
+    }
+  ],
+  "methods": [
+    "recursive exhaustive DFS",
+    "deque FIFO state search",
+    "LIFO merged-state search",
+    "layer-set DP with adjacency scans",
+    "layer-set DP with per-node/per-label index"
+  ],
+  "limitations": [
+    "synthetic fixed-label reachability only",
+    "not FAUSTUS or language inference",
+    "query latency excludes graph/index construction; index construction recorded separately",
+    "Python wall-clock uncontrolled; edge visits count different work units for indexed vs scan methods",
+    "three graph seeds; no H3 inference"
+  ]
+}

@@ -1,0 +1,19 @@
+# R4b: keyed-feature baseline adequacy diagnostic
+
+Status: **VALIDATION-ONLY EXPLORATORY DIAGNOSTIC; NOT_CONFIRMATORY.** It uses the previously inspected R4 train/validation records to diagnose why the frozen sparse MLP failed its 95% adequacy gate. It has no test input and must not be cited as H3 or as a general learned-representation result.
+
+## H/T/D/C/U
+
+- **H:** A query-conditioned key-match representation that marks the object value attached to the exact queried `(subject, relation)` pair will permit a small linear classifier to exceed the fixed 95% validation adequacy threshold at 16 facts. This tests whether the original MLP's bag-of-facts input obscured a keyed retrieval operation; it does not show that a neural readout learned the key match.
+- **T:** Read only `train.jsonl` and `validation.jsonl` from `results/hrr_assoc_memory_20261204/working/`, with SHA-256 values from that archive. The feature builder receives facts and only the query subject/relation, never the query's stored answer. For each query, it emits a 16-dimensional sparse object vector whose active entries are the objects on facts with a matching key. Fit a fixed multinomial logistic regression (`C=1`, `lbfgs`, `max_iter=1000`, `random_state=11`) on train features; evaluate on existing validation records. Compare accuracy and complete feature-build-plus-predict time with (a) the exact dictionary executor and (b) the already viewed 1,024-unit MLP, without refitting or choosing candidates. Report each fact-count stratum and the primary 16-fact group. Do not read or create test data.
+- **D:** Mechanics gate requires exactly one feature value per query and equality with dictionary predictions on every train and validation row; violation is FAIL and invalidates the diagnostic. The readout is `ADEQUATE_ON_VIEWED_VALIDATION` only if its 16-fact exact accuracy is at least 95%; otherwise `INADEQUATE`. Either outcome remains exploratory because the validation set was previously used to tune the MLP. No speed/architecture advantage threshold is applied; report end-to-end timing, fit time, parameter bytes, and direct dictionary timing descriptively.
+- **C:** The feature transform performs an explicit keyed match and is answer-bearing on this generator; the dictionary is the natural algorithmic solution. A perfect linear readout would demonstrate representation alignment, not an independent learned reasoning ability. The original MLP uses episode facts plus query key but must learn the match from examples.
+- **U:** Fixed vocabulary (16 entities, 4 relations), generated one-hop tasks, previously inspected data, one seed/model, no fresh split, no teacher, and no natural language. This cannot establish H1 on text, H2, H3, or historical causation.
+
+## Data boundary and reproduction
+
+The source archive's registered test generation was gated and no `test.jsonl` exists. The script must abort if one appears in the archive. It reads only the archived train and validation JSONL files; output goes to a new dated result directory. Preserve prior R4 and R4 tuning archives unchanged. Record input hashes, code hash, exact feature definition, environment, raw per-query predictions, metrics, timing and output checksums.
+
+## Run record
+
+Attempt r2 exposed a runner indentation defect: timing collection was performed for all methods but only the final method (`MLP1024`) was stored. Preserve r2 as incomplete; do not use its timings comparatively. The corrected r3 was run after that defect was found, so its timing is a validation-only exploratory diagnostic, not a preregistered confirmation. The independent replay audit passes all 19,000 rows. The corrected result confirms that keyed feature construction itself executes exact lookup and therefore cannot be attributed to learned reasoning or HRR. Full outputs and method times are in the r2/r3 result archives.

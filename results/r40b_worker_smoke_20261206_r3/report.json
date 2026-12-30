@@ -1,0 +1,24 @@
+{
+  "C_answer": "kitchen",
+  "C_model_bytes": 40445,
+  "C_worker_peak_rss_bytes": 111960064,
+  "D_answer": "kitchen",
+  "D_model_bytes": 15242262,
+  "D_worker_peak_rss_bytes": 146055168,
+  "expected_C_runtime_modules": {
+    "spacy": false,
+    "torch": false,
+    "transformers": false
+  },
+  "expected_D_runtime_modules": {
+    "spacy": true,
+    "torch": false,
+    "transformers": false
+  },
+  "fixture_count": 1,
+  "future_fact_excluded": true,
+  "runner_sha256": "382a15fd98481613576d7431e166a7c355bb6b3f2a22098035fda6502ec7890a",
+  "scope": "project-authored fixture only; official test not opened",
+  "smoke_script_sha256": "d021d6b0cc9fe2d58be63a75903e869fc48250aed39b79dbcc549ee678fcc52e",
+  "status": "PASS_SYNTHETIC_ONLY"
+}

@@ -1,0 +1,16 @@
+{
+  "accuracy": 0.8864583333333333,
+  "audit_revision": 2,
+  "bootstrap_ci95": [
+    0.8629707112970711,
+    0.9069037656903766
+  ],
+  "errors": [],
+  "eval_payload_opened": false,
+  "manifest_file_count": 6,
+  "model_reload_replay": "PASS",
+  "source_files": 8,
+  "status": "PASS",
+  "study_id": "R72b",
+  "validation_predictions": 960
+}

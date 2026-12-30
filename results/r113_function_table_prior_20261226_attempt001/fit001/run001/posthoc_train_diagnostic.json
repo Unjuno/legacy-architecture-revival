@@ -1,0 +1,67 @@
+{
+  "status": "POSTHOC_TRAIN_RESUBSTITUTION_AND_MAJORITY_DIAGNOSTIC",
+  "scope": "R113 training rows used to fit the saved B/T models; per-string majority is fitted on train and scored on viewed dev",
+  "data_sha256": "3f1ef4428c54d94be55dff387ed89fe3c842f3cb0a3e5b8ab9f6e7bfed504ee3",
+  "runner_sha256": "5f48f7c1107a6a6ab5f7c09f5c6ec26fe2983b2c021036e2271ea7d91bdfb1cf",
+  "train_n": 4096,
+  "dev_n": 512,
+  "seeds": {
+    "17": {
+      "model_sha256": {
+        "B": "abc27f4b1ee2d2f6647948f5974c359345d0b80d823dc341db916e227c26ea7f",
+        "T": "38a4619fda4380b238dfd727bb3e96796bce0c35ecba987ffc96dc952f1556bf"
+      },
+      "n": 4096,
+      "B_valid_n": 4093,
+      "B_equivalent_n": 4077,
+      "B_canonical_exact_n": 4077,
+      "B_membership_accuracy": 0.9990573591915362,
+      "T_membership_accuracy": 0.8873307737585616,
+      "T_exact_table_n": 4
+    },
+    "23": {
+      "model_sha256": {
+        "B": "2b470d20be2e24fb5fe0cadc8ec88a6e4262d6715249b9ddbc6feeb5e57202af",
+        "T": "313a9cc79a7b9e0920af7dff8ea4132f56be24f623bf4b2be472829d9db4e4db"
+      },
+      "n": 4096,
+      "B_valid_n": 4090,
+      "B_equivalent_n": 4076,
+      "B_canonical_exact_n": 4076,
+      "B_membership_accuracy": 0.9990482815557731,
+      "T_membership_accuracy": 0.8872820411876223,
+      "T_exact_table_n": 6
+    },
+    "41": {
+      "model_sha256": {
+        "B": "b11dceadbd612457bfeedd5684a173fe95d7175b8f5c13508b65f3b494c76360",
+        "T": "2a70da64d3e4f20b6e1ceafeb87e98a347a8ef6df4632592e1eea96c3c2a892e"
+      },
+      "n": 4096,
+      "B_valid_n": 4094,
+      "B_equivalent_n": 4082,
+      "B_canonical_exact_n": 4082,
+      "B_membership_accuracy": 0.9993139218444228,
+      "T_membership_accuracy": 0.8882208598336595,
+      "T_exact_table_n": 4
+    }
+  },
+  "per_word_majority": {
+    "train_resub_accuracy": 0.5052788840814579,
+    "dev_accuracy": 0.49806598581213307,
+    "train_positive_bit_rate": 0.5030410079806752,
+    "dev_positive_bit_rate": 0.49357112279843446,
+    "per_word_train_rate_range": [
+      0.486083984375,
+      0.521484375
+    ]
+  },
+  "elapsed_seconds": 11.752806611999404,
+  "limits": [
+    "post-hoc, not preregistered",
+    "training numbers are resubstitution, not held-out evidence",
+    "development set was already viewed",
+    "no test data accessed",
+    "no model retraining, tuning, or threshold selection"
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "case_results": [
+    {
+      "case_id": "E01-fresh-two-argument-binding",
+      "manifest_final_match": true,
+      "observed_final_match": true,
+      "oracle_final": {
+        "banks": [
+          {
+            "bank": 1,
+            "binding": [
+              2,
+              5
+            ]
+          }
+        ],
+        "decision": "allocated",
+        "enabled_ensembles": [
+          1,
+          2
+        ]
+      },
+      "status": "PASS",
+      "trace_match": true
+    },
+    {
+      "case_id": "E02-first-argument-mismatch",
+      "manifest_final_match": true,
+      "observed_final_match": true,
+      "oracle_final": {
+        "banks": [],
+        "decision": "rejected_argument_1",
+        "enabled_ensembles": [
+          1
+        ]
+      },
+      "status": "PASS",
+      "trace_match": true
+    },
+    {
+      "case_id": "E03-second-argument-mismatch",
+      "manifest_final_match": true,
+      "observed_final_match": true,
+      "oracle_final": {
+        "banks": [],
+        "decision": "rejected_argument_2",
+        "enabled_ensembles": [
+          1
+        ]
+      },
+      "status": "PASS",
+      "trace_match": true
+    },
+    {
+      "case_id": "E04-duplicate-routes-existing-bank",
+      "manifest_final_match": true,
+      "observed_final_match": true,
+      "oracle_final": {
+        "banks": [
+          {
+            "bank": 1,
+            "binding": [
+              2,
+              5
+            ]
+          }
+        ],
+        "decision": "duplicate_routed_to_1",
+        "enabled_ensembles": [
+          1,
+          2
+        ]
+      },
+      "status": "PASS",
+      "trace_match": true
+    },
+    {
+      "case_id": "E05-fresh-binding-uses-next-bank",
+      "manifest_final_match": true,
+      "observed_final_match": true,
+      "oracle_final": {
+        "banks": [
+          {
+            "bank": 1,
+            "binding": [
+              2,
+              5
+            ]
+          },
+          {
+            "bank": 2,
+            "binding": [
+              3,
+              7
+            ]
+          }
+        ],
+        "decision": "allocated",
+        "enabled_ensembles": [
+          1,
+          2,
+          3
+        ]
+      },
+      "status": "PASS",
+      "trace_match": true
+    },
+    {
+      "case_id": "E06-fresh-binding-overflows-full-switch",
+      "manifest_final_match": true,
+      "observed_final_match": true,
+      "oracle_final": {
+        "banks": [
+          {
+            "bank": 1,
+            "binding": [
+              2,
+              5
+            ]
+          },
+          {
+            "bank": 2,
+            "binding": [
+              3,
+              7
+            ]
+          }
+        ],
+        "decision": "overflow",
+        "enabled_ensembles": [
+          1,
+          2
+        ]
+      },
+      "status": "PASS",
+      "trace_match": true
+    }
+  ],
+  "decision": "PASS_BOUNDED_EVENT_TRANSITIONS",
+  "duplicate_cases": [],
+  "extra_cases": [],
+  "failed_cases": 0,
+  "manifest_version": 1,
+  "missing_cases": [],
+  "observed_rows": 6,
+  "passed_cases": 6,
+  "registered_cases": 6
+}

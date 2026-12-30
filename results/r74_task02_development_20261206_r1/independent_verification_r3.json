@@ -1,0 +1,10 @@
+{
+  "study_id": "R74",
+  "status": "FAIL",
+  "errors": [
+    "run_code_hash_mismatch:scripts/run_r74_task02_validation.py"
+  ],
+  "stage": "archive-finalization",
+  "routes_replayed": 0,
+  "interpretation": "The validation runner was edited after the execution commit; the run manifest therefore does not bind to the final runner source. Preserve the recorded measurements as exploratory only; no gate and no test access."
+}

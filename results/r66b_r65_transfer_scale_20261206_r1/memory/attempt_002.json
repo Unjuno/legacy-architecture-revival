@@ -1,0 +1,10 @@
+{
+  "attempt": 2,
+  "study_id": "R66b",
+  "status": "ADJUDICATION_SCRIPT_ABORTED_BEFORE_REPORT",
+  "failure": "Frozen adjudicator had report-writing statements dedented outside main(), raising NameError after all inputs were loaded and per-cell decisions computed in process memory.",
+  "accuracy_or_latency_outputs_changed": false,
+  "memory_outputs_changed": false,
+  "action": "Preserve this tool failure; freeze a minimal indentation correction in a diagnostic/adjudication-only amendment, commit and push it, then rerun the same frozen adjudication against the exact audited inputs.",
+  "failed_command": "/tmp/r65env/bin/python scripts/adjudicate_r66b_scale.py --metrics results/r66b_r65_transfer_scale_20261206_r1/evaluation/metrics.json --bootstrap results/r66b_r65_transfer_scale_20261206_r1/evaluation/paired_bootstrap.json --data-audit results/r66b_r65_transfer_scale_20261206_r1/data_audit.json --outcome-audit results/r66b_r65_transfer_scale_20261206_r1/evaluation/independent_verification.json --memory-audit results/r66b_r65_transfer_scale_20261206_r1/memory/independent_verification.json --memory results/r66b_r65_transfer_scale_20261206_r1/memory/measurements.jsonl --report results/r66b_r65_transfer_scale_20261206_r1/evaluation/adjudication.json"
+}

@@ -1,0 +1,121 @@
+{
+  "graph_records": 1620,
+  "unique_base_graphs": 810,
+  "target_candidate_accuracy": {
+    "exhaustive": {
+      "n": 1612,
+      "capped_graph_records": 8,
+      "accuracy": 0.8387096774193549,
+      "candidate_set_matches_marker": 1612
+    },
+    "bfs": {
+      "n": 1620,
+      "capped_graph_records": 0,
+      "accuracy": 0.837037037037037,
+      "candidate_set_matches_marker": 1620
+    },
+    "marker": {
+      "n": 1620,
+      "capped_graph_records": 0,
+      "accuracy": 0.837037037037037,
+      "candidate_set_matches_marker": 1620
+    },
+    "search_work": {
+      "exhaustive": {
+        "n_graph_records": 1612,
+        "state_or_prefix_expansions": {
+          "sum": 43048,
+          "mean": 26.70471464019851,
+          "median": 14.0,
+          "max": 8636
+        },
+        "edge_attempts_or_extensions": {
+          "sum": 39824,
+          "mean": 24.70471464019851,
+          "median": 12.0,
+          "max": 8634
+        }
+      },
+      "bfs": {
+        "n_graph_records": 1620,
+        "state_or_prefix_expansions": {
+          "sum": 13334,
+          "mean": 8.230864197530865,
+          "median": 8.0,
+          "max": 16
+        },
+        "edge_attempts_or_extensions": {
+          "sum": 14264,
+          "mean": 8.804938271604938,
+          "median": 9.0,
+          "max": 16
+        }
+      },
+      "marker": {
+        "n_graph_records": 1620,
+        "state_or_prefix_expansions": {
+          "sum": 13428,
+          "mean": 8.28888888888889,
+          "median": 8.0,
+          "max": 16
+        },
+        "edge_attempts_or_extensions": {
+          "sum": 14327,
+          "mean": 8.843827160493827,
+          "median": 9.0,
+          "max": 16
+        }
+      }
+    }
+  },
+  "search_work": {
+    "exhaustive": {
+      "n_graph_records": 1612,
+      "state_or_prefix_expansions": {
+        "sum": 43048,
+        "mean": 26.70471464019851,
+        "median": 14.0,
+        "max": 8636
+      },
+      "edge_attempts_or_extensions": {
+        "sum": 39824,
+        "mean": 24.70471464019851,
+        "median": 12.0,
+        "max": 8634
+      }
+    },
+    "bfs": {
+      "n_graph_records": 1620,
+      "state_or_prefix_expansions": {
+        "sum": 13334,
+        "mean": 8.230864197530865,
+        "median": 8.0,
+        "max": 16
+      },
+      "edge_attempts_or_extensions": {
+        "sum": 14264,
+        "mean": 8.804938271604938,
+        "median": 9.0,
+        "max": 16
+      }
+    },
+    "marker": {
+      "n_graph_records": 1620,
+      "state_or_prefix_expansions": {
+        "sum": 13428,
+        "mean": 8.28888888888889,
+        "median": 8.0,
+        "max": 16
+      },
+      "edge_attempts_or_extensions": {
+        "sum": 14327,
+        "mean": 8.843827160493827,
+        "median": 9.0,
+        "max": 16
+      }
+    }
+  },
+  "exhaustive_cap_records": 8,
+  "bfs_marker_exact_candidate_set_agreement": 1620,
+  "exhaustive_marker_exact_candidate_set_agreement_completed": 1612
+}

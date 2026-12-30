@@ -1,0 +1,56 @@
+{
+  "index_ns": 8447170,
+  "static_ns": 11488796,
+  "exact": {
+    "mean": 283.7681366666667,
+    "median": 50.865,
+    "minimum": 38.507,
+    "maximum": 3726.512,
+    "feasible": 63.31463432835821,
+    "impossible": 2130.0662187499997,
+    "first": 268
+  },
+  "rare": {
+    "mean": 90.68035333333333,
+    "median": 42.0475,
+    "minimum": 34.892,
+    "maximum": 1352.688,
+    "feasible": 54.56395149253732,
+    "impossible": 393.15521875,
+    "first": 268
+  },
+  "assist": {
+    "mean": 115.53298,
+    "median": 67.816,
+    "minimum": 37.816,
+    "maximum": 1216.857,
+    "feasible": 77.08671268656717,
+    "impossible": 437.52046875,
+    "first": 157
+  },
+  "direct": {
+    "mean": 122.24839333333333,
+    "median": 73.033,
+    "minimum": 23.074,
+    "maximum": 1171.94,
+    "feasible": 85.98407462686566,
+    "impossible": 425.9620625,
+    "first": 7
+  },
+  "full": {
+    "mean": 99.46396,
+    "median": 50.695,
+    "minimum": 41.011,
+    "maximum": 2009.914,
+    "feasible": 58.04527985074627,
+    "impossible": 446.34540625,
+    "first": 238
+  },
+  "ci": [
+    0.2790908909081612,
+    0.3787595445688135
+  ],
+  "ratio": 0.31955791231012176,
+  "decision": "PASS",
+  "index_tasks": 44
+}

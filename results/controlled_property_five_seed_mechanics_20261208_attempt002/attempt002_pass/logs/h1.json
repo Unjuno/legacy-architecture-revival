@@ -1,0 +1,18 @@
+{
+  "cmd": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "scripts/run_controlled_property_h1.py",
+    "--fit-worlds",
+    "/tmp/cp_five_seed_bundle_20261208_attempt002/fit_worlds.jsonl",
+    "--worlds",
+    "/tmp/cp_five_seed_bundle_20261208_attempt002/worlds.jsonl",
+    "--output-dir",
+    "/tmp/cp_five_seed_bundle_20261208_attempt002/routes/h1",
+    "--mode",
+    "mechanics-only"
+  ],
+  "elapsed_s": 63.0301154589979,
+  "rc": 0,
+  "stderr": "\nFetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]\nFetching 6 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 6/6 [00:00<00:00, 2947.51it/s]\n",
+  "stdout": "{\"extraction_rows\": 24960, \"heads\": 5, \"partition\": \"development\", \"prediction_rows\": 16640, \"status\": \"PASS_MECHANICS_ONLY\", \"timing_rows\": 1010}\n"
+}

@@ -1,0 +1,28 @@
+{
+  "allowlisted_metadata": {
+    "id": 1541980,
+    "is_unapproved": false,
+    "lang": "vie",
+    "license": "CC BY 2.0 FR",
+    "owner": "Aomori"
+  },
+  "decision": "FAIL_OR_UNCERTAIN",
+  "observed_at_utc": "2026-12-07T08:36:39.756793+00:00",
+  "openapi_sha256": "104db4d699cc5d94887189cafd3c5c607b7ca3340d01463fc5325a41ec98fea0",
+  "openapi_url": "https://downloads.tatoeba.org/api/openapi-unstable.json",
+  "protocol": "R89 amendment 003; one-record endpoint contract probe; sentence text discarded",
+  "raw_text_written": false,
+  "request_status": 200,
+  "requested_sentence_id": 1541980,
+  "response_data_field_names": [
+    "id",
+    "is_unapproved",
+    "lang",
+    "license",
+    "owner",
+    "script",
+    "text"
+  ],
+  "returned_related_or_translation_field_names": [],
+  "returned_sentence_id_matches_request": true
+}

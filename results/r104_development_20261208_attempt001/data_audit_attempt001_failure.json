@@ -1,0 +1,9 @@
+{
+  "status": "FAIL_AUDITOR_IMPLEMENTATION",
+  "stage": "independent full development data audit",
+  "failure": "KeyError: 'facts'",
+  "cause": "the global ID uniqueness loop mapped singular field names although the row keys are plural",
+  "development_file_sha256": "7b669dc4f9c1075b30fd3db4c80d1ce1582a9113b8d7fd3280998ebd9b981cb9",
+  "rows_were_modified_or_regenerated": false,
+  "follow_up": "corrected field mapping; full audit replay is data_audit_replay.json"
+}

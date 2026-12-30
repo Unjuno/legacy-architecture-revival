@@ -1,0 +1,14 @@
+{
+  "clusters_replayed": 4800,
+  "errors": 0,
+  "first_errors": [],
+  "oracle_perfect": true,
+  "prediction_rows": 115200,
+  "source_sha256": "bc2573d0be1be310072b31b30220a26a6872092de08b0a2127eb5d5128703481",
+  "status": "PASS",
+  "teacher_seeds": [
+    41,
+    53,
+    67
+  ]
+}

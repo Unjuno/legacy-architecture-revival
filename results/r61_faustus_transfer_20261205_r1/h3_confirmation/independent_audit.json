@@ -1,0 +1,14 @@
+{
+  "classical_prediction_errors": 0,
+  "confirmation_accessed": true,
+  "latency_row_counts": {
+    "classical": 12000,
+    "classical_hashes": true,
+    "rgcn": 36000,
+    "rgcn_hashes": true
+  },
+  "prediction_mismatches": 0,
+  "replayed_rows": 12000,
+  "rgcn_prediction_rows": 12000,
+  "status": "PASS_R61_H3_CONFIRMATION_REPLAY"
+}

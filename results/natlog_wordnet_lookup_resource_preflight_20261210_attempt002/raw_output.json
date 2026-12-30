@@ -1,0 +1,136 @@
+{
+  "ancestor_cache_info": {
+    "currsize": 28,
+    "hits": 182154,
+    "maxsize": null,
+    "misses": 28
+  },
+  "archive_bytes": 10518425,
+  "archive_sha256": "658b1ba191f5f98c2e9bae3e25c186013158f30ef779f191d2a44e5d25046dc8",
+  "data_noun_edges_seconds": 0.21518845399987185,
+  "first_query_seconds_after_index_load": 5.999900167807937e-05,
+  "index_noun_seconds": 0.31466244100010954,
+  "limits": [
+    "noun-only all-senses relation screen",
+    "hand-authored pairs only",
+    "warm repeated pair cache profile, not unique-lemma production rate",
+    "uses only index.noun/data.noun and @/@i noun links",
+    "no WHiC/FraCaS rows or WordNet example sentences queried",
+    "no five-label answer mapping, accuracy, H1/H2/H3 or energy result"
+  ],
+  "noun_hypernym_edges": 84427,
+  "noun_lemma_count": 117798,
+  "noun_synset_count": 82115,
+  "probe_count": 10,
+  "probe_results": [
+    {
+      "categories": [
+        "LEFT_ENTAILS_RIGHT"
+      ],
+      "first_observation_seconds": 5.999900167807937e-05,
+      "left": "dog",
+      "left_sense_count": 7,
+      "right": "animal",
+      "right_sense_count": 1
+    },
+    {
+      "categories": [
+        "RIGHT_ENTAILS_LEFT"
+      ],
+      "first_observation_seconds": 5.187999704503454e-06,
+      "left": "animal",
+      "left_sense_count": 1,
+      "right": "dog",
+      "right_sense_count": 7
+    },
+    {
+      "categories": [
+        "LEFT_ENTAILS_RIGHT"
+      ],
+      "first_observation_seconds": 3.1656998544349335e-05,
+      "left": "poodle",
+      "left_sense_count": 1,
+      "right": "dog",
+      "right_sense_count": 7
+    },
+    {
+      "categories": [
+        "LEFT_ENTAILS_RIGHT"
+      ],
+      "first_observation_seconds": 5.1467000957927667e-05,
+      "left": "oak",
+      "left_sense_count": 2,
+      "right": "tree",
+      "right_sense_count": 3
+    },
+    {
+      "categories": [
+        "RIGHT_ENTAILS_LEFT"
+      ],
+      "first_observation_seconds": 2.6230009098071605e-06,
+      "left": "tree",
+      "left_sense_count": 3,
+      "right": "oak",
+      "right_sense_count": 2
+    },
+    {
+      "categories": [
+        "EQUIVALENT"
+      ],
+      "first_observation_seconds": 3.43510000675451e-05,
+      "left": "car",
+      "left_sense_count": 5,
+      "right": "automobile",
+      "right_sense_count": 1
+    },
+    {
+      "categories": [
+        "EQUIVALENT"
+      ],
+      "first_observation_seconds": 2.152999513782561e-06,
+      "left": "automobile",
+      "left_sense_count": 1,
+      "right": "car",
+      "right_sense_count": 5
+    },
+    {
+      "categories": [
+        "NO_DIRECT_SYNSET_OR_HYPERNYM"
+      ],
+      "first_observation_seconds": 7.385999924736097e-05,
+      "left": "dog",
+      "left_sense_count": 7,
+      "right": "cat",
+      "right_sense_count": 8
+    },
+    {
+      "categories": [
+        "RIGHT_ENTAILS_LEFT"
+      ],
+      "first_observation_seconds": 4.207000529277138e-06,
+      "left": "entity",
+      "left_sense_count": 1,
+      "right": "dog",
+      "right_sense_count": 7
+    },
+    {
+      "categories": [
+        "NO_DIRECT_SYNSET_OR_HYPERNYM"
+      ],
+      "first_observation_seconds": 2.1939995349384844e-06,
+      "left": "unknownlemmalegacyprobe",
+      "left_sense_count": 0,
+      "right": "dog",
+      "right_sense_count": 7
+    }
+  ],
+  "process_peak_rss_kib": 54780,
+  "reader": "project_minimal_wordnet_3.0_noun_index_and_hypernym_parser",
+  "status": "PASS_LOOKUP_RESOURCE_PROFILE_ONLY",
+  "warm_queries_per_second": 398870.27174814313,
+  "warm_query_count": 10000,
+  "warm_query_median_ms": 0.0016929989214986563,
+  "warm_query_p95_ms": 0.007041000571916811,
+  "warm_query_total_seconds": 0.025070808000236866,
+  "wordnet_version": "3.0"
+}

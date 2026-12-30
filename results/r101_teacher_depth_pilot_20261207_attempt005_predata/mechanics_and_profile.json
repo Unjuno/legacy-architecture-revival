@@ -1,0 +1,52 @@
+{
+  "environment": {
+    "cpu_count_visible": 5,
+    "cpu_quota": "400000 100000",
+    "numpy": "2.3.5",
+    "peak_rss_kib": 336284,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "profile_cpu_seconds": 1.689234178,
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "torch": "2.6.0+cpu"
+  },
+  "labels_generated": false,
+  "model_fits": 0,
+  "profile": {
+    "cap_seconds": 14400,
+    "development_step_cpu_seconds": 0.028848227333333327,
+    "nodes_per_query": 64,
+    "parameters": 175505,
+    "profile_graphs": 8,
+    "projected_steps_each": 54000,
+    "projected_total_cpu_seconds": 8929.793430000005,
+    "queries_per_batch": 160,
+    "queries_per_graph": 20,
+    "train_step_cpu_seconds": 0.13651831766666675,
+    "within_cap": true
+  },
+  "schema": [
+    {
+      "graph_edges": 46,
+      "probe_pairs_audited": 64,
+      "program_seed": 404,
+      "status": "PASS",
+      "strata": 10
+    },
+    {
+      "graph_edges": 46,
+      "probe_pairs_audited": 64,
+      "program_seed": 505,
+      "status": "PASS",
+      "strata": 10
+    },
+    {
+      "graph_edges": 46,
+      "probe_pairs_audited": 64,
+      "program_seed": 606,
+      "status": "PASS",
+      "strata": 10
+    }
+  ],
+  "status": "PASS_DATA_FREE_SCHEMA_AND_BUDGET",
+  "task_rows_generated": 0
+}

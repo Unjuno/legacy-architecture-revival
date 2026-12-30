@@ -1,0 +1,23 @@
+{
+  "study": "R13 StepGame-style fresh-world H1 feasibility",
+  "split": "validation",
+  "status": "GENERATED_MECHANICS_ONLY_MODEL_NOT_RUN",
+  "seed": 2026120403,
+  "n_stories": 1000,
+  "hop_counts": {
+    "1": 200,
+    "2": 200,
+    "3": 200,
+    "4": 200,
+    "5": 200
+  },
+  "source_commit": "5e6aff1563a6d7f46ee1f1aeff98b94e68c29005",
+  "worktree_commit": "30fdc43fddb17289295c97c3f13441b98198c439",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "generator_sha256": "b48093cfef620ac623361808acd14a8962a77a0c4be16cc9cfc3d71f4c0cf7f9",
+  "manifest_sha256": "4ddfc60c3c7e3c8916f85096fbd685fdeae31b9054709b29a6f66e02e798aa51",
+  "inventory_sha256": "dbc9dbce754d1f27725696ceffc3935aa5fc775402bd0982e2ebf940b0ea81af",
+  "stories_sha256": "6804917cfc013676bc259d361c752df8479aa9101de38773f799a8a4686fda88",
+  "stories_file": "stories.jsonl"
+}

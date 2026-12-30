@@ -1,0 +1,5 @@
+python3 scripts/run_r40_babi_task03_train_mechanics.py
+Traceback (most recent call last):
+  File "scripts/run_r40_babi_task03_train_mechanics.py", line 7, in <module>
+    from experiments.babi_task03_h1_h2_h3.core import answer_story,fixture_check,parse_stories
+ModuleNotFoundError: No module named 'experiments'

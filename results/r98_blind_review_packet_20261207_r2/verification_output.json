@@ -1,0 +1,11 @@
+{
+  "all_response_fields_blank": true,
+  "case_rows": 5,
+  "clause_coverage_exact": true,
+  "clause_rows": 24,
+  "contract_sha256": "5cd59750c76de67fe090069853622889f18033c930fc928eab8e6d5c997dcd3f",
+  "gold_D_edges_excluded_from_sidecar": true,
+  "opaque_case_ids": true,
+  "sidecar_rows": 3,
+  "status": "BLIND_PACKET_R2_VERIFICATION_PASS"
+}

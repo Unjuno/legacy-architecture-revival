@@ -1,0 +1,5 @@
+python3 scripts/audit_r39_babi_task03_train.py
+Traceback (most recent call last):
+  File "scripts/audit_r39_babi_task03_train.py", line 60, in audit
+    member=tf.getmember(MEMBER)
+KeyError: "filename 'tasks_1-20_v1-2/en-valid/qa3_three-supporting-facts_train.txt' not found"

@@ -1,0 +1,8 @@
+{
+  "status": "PASS_SCHEMA_FEASIBILITY",
+  "registered_commit": "96c2e91a087fb3ae7332f0a834fe8b5ab69da89a",
+  "runner_sha256": "2d85b118b076c420698a4b94a288912738792c55c9244536e0718b5977e1355a",
+  "protocol_sha256": "7cb6a015ca1357b026f03fe83bc22b36d8da29050738a6905bf0f4e146025fca",
+  "data_requested": "Pinned official-train numeric premise JSON and ProbLog premise blocks for five frozen R56 fit groups only.",
+  "note": "No WEP, QE, HAILFINDER, official validation/test, or reserved custom-test data accessed. No model fit or prediction."
+}

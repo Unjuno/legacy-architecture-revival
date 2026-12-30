@@ -1,0 +1,19 @@
+{"assertion": "SA-01", "case_id": "SA01-A", "observed": {"period": 12, "width": 3}}
+{"assertion": "SA-01", "case_id": "SA01-B", "observed": {"period": 12, "width": 3}}
+{"assertion": "SA-02", "case_id": "SA02-short", "observed": {"emit": false}}
+{"assertion": "SA-02", "case_id": "SA02-full", "observed": {"emit": true}}
+{"assertion": "SA-02", "case_id": "SA02-interrupted", "observed": {"emit": false}}
+{"assertion": "SA-03", "case_id": "SA03-any-first", "observed": {"emit": true}}
+{"assertion": "SA-03", "case_id": "SA03-any-second", "observed": {"emit": true}}
+{"assertion": "SA-04", "case_id": "SA04-overlap", "observed": {"blocked": true}}
+{"assertion": "SA-04", "case_id": "SA04-disjoint", "observed": {"blocked": false}}
+{"assertion": "SA-05", "case_id": "SA05-disabled", "observed": {"select": false}}
+{"assertion": "SA-06", "case_id": "SA06-match", "observed": {"survivors": [2]}}
+{"assertion": "SA-06", "case_id": "SA06-mismatch", "observed": {"survivors": []}}
+{"assertion": "SA-07", "case_id": "SA07-all-bound", "observed": {"selector_indices": [1, 2]}}
+{"assertion": "SA-07", "case_id": "SA07-first-unbound", "observed": {"selector_indices": []}}
+{"assertion": "SA-07", "case_id": "SA07-mixed-first", "observed": {"selector_indices": [1, 2]}}
+{"assertion": "SA-08", "case_id": "SA08-next-ensemble", "observed": {"enabled_ensemble": 2}}
+{"assertion": "SA-09", "case_id": "SA09-duplicate", "observed": {"route": 1}}
+{"assertion": "SA-10", "case_id": "SA10-priority", "observed": {"allocations": [[1, ["A", "B"]], [2, ["C", "D"]], [3, ["E", "F"]]], "overflow": [["G", "H"]]}}
+{"assertion": "SA-11", "case_id": "SA11-duplicate-after-allocation", "observed": {"route": 2}}

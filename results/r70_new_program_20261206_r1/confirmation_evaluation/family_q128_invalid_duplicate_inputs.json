@@ -1,0 +1,308 @@
+{
+  "H2": "FAIL",
+  "H3": "FAIL",
+  "cells": {
+    "H2": [
+      {
+        "model_seed": "41",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "41",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "41",
+        "program_seed": 6841,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6841,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6841,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "41",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "41",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "41",
+        "program_seed": 6841,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6841,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6841,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "41",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "41",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "41",
+        "program_seed": 6841,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6841,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6841,
+        "status": "PASS"
+      }
+    ],
+    "H3": [
+      {
+        "model_seed": "41",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "41",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "41",
+        "program_seed": 6841,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6841,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6841,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "41",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "41",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "41",
+        "program_seed": 6841,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6841,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6841,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "41",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6803,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "41",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6827,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "41",
+        "program_seed": 6841,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "53",
+        "program_seed": 6841,
+        "status": "PASS"
+      },
+      {
+        "model_seed": "67",
+        "program_seed": 6841,
+        "status": "PASS"
+      }
+    ]
+  },
+  "errors": [
+    "duplicate:(6803, '41')",
+    "duplicate:(6803, '53')",
+    "duplicate:(6803, '67')",
+    "duplicate:(6827, '41')",
+    "duplicate:(6827, '53')",
+    "duplicate:(6827, '67')",
+    "duplicate:(6841, '41')",
+    "duplicate:(6841, '53')",
+    "duplicate:(6841, '67')",
+    "duplicate:(6803, '41')",
+    "duplicate:(6803, '53')",
+    "duplicate:(6803, '67')",
+    "duplicate:(6827, '41')",
+    "duplicate:(6827, '53')",
+    "duplicate:(6827, '67')",
+    "duplicate:(6841, '41')",
+    "duplicate:(6841, '53')",
+    "duplicate:(6841, '67')"
+  ],
+  "query_count": 128,
+  "report_sha256": {
+    "results/r70_new_program_20261206_r1/confirmation_evaluation/program_6803_q128/adjudication.json": "15dc00dc89c4434d09f45d282b72f9a19240099fe00399f961d65fd675fa6059",
+    "results/r70_new_program_20261206_r1/confirmation_evaluation/program_6827_q128/adjudication.json": "6b7d47fee3c3af52b370e5ffce97a70b6c5a970c2f297b3e166ea79fac699b92",
+    "results/r70_new_program_20261206_r1/confirmation_evaluation/program_6841_q128/adjudication.json": "e9b6bb222c7f9a9abb3ba16326cf0a5892af9a87b332ae043e1237aaf472aee2"
+  },
+  "status": "FAIL",
+  "study_id": "R70"
+}

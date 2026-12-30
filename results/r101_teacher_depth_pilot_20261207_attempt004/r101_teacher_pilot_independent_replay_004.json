@@ -1,0 +1,92 @@
+{
+  "all_probe_tables_recovered": false,
+  "development_cells_passed": 36,
+  "development_cells_recomputed": 36,
+  "development_rows": 86400,
+  "probe_rows": 576,
+  "probe_tables_replayed": [
+    {
+      "correct_head_labels": 252,
+      "exact_pair_vectors": 60,
+      "exact_table_recovery": false,
+      "head_labels": 256,
+      "model_seed": 41001,
+      "pairs": 64,
+      "program_seed": 101
+    },
+    {
+      "correct_head_labels": 252,
+      "exact_pair_vectors": 60,
+      "exact_table_recovery": false,
+      "head_labels": 256,
+      "model_seed": 41003,
+      "pairs": 64,
+      "program_seed": 101
+    },
+    {
+      "correct_head_labels": 251,
+      "exact_pair_vectors": 59,
+      "exact_table_recovery": false,
+      "head_labels": 256,
+      "model_seed": 41007,
+      "pairs": 64,
+      "program_seed": 101
+    },
+    {
+      "correct_head_labels": 253,
+      "exact_pair_vectors": 61,
+      "exact_table_recovery": false,
+      "head_labels": 256,
+      "model_seed": 41001,
+      "pairs": 64,
+      "program_seed": 202
+    },
+    {
+      "correct_head_labels": 253,
+      "exact_pair_vectors": 61,
+      "exact_table_recovery": false,
+      "head_labels": 256,
+      "model_seed": 41003,
+      "pairs": 64,
+      "program_seed": 202
+    },
+    {
+      "correct_head_labels": 246,
+      "exact_pair_vectors": 59,
+      "exact_table_recovery": false,
+      "head_labels": 256,
+      "model_seed": 41007,
+      "pairs": 64,
+      "program_seed": 202
+    },
+    {
+      "correct_head_labels": 251,
+      "exact_pair_vectors": 60,
+      "exact_table_recovery": false,
+      "head_labels": 256,
+      "model_seed": 41001,
+      "pairs": 64,
+      "program_seed": 303
+    },
+    {
+      "correct_head_labels": 251,
+      "exact_pair_vectors": 60,
+      "exact_table_recovery": false,
+      "head_labels": 256,
+      "model_seed": 41003,
+      "pairs": 64,
+      "program_seed": 303
+    },
+    {
+      "correct_head_labels": 253,
+      "exact_pair_vectors": 61,
+      "exact_table_recovery": false,
+      "head_labels": 256,
+      "model_seed": 41007,
+      "pairs": 64,
+      "program_seed": 303
+    }
+  ],
+  "screen_status": "FAIL_ADEQUACY",
+  "status": "PASS_INDEPENDENT_REPLAY"
+}

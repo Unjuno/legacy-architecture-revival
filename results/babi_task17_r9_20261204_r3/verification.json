@@ -1,0 +1,59 @@
+{
+  "H1": {
+    "95_CI_pp": [
+      13.266666666666666,
+      20.833333333333336
+    ],
+    "B_minus_A_pp": 17.033333333333335,
+    "status": "FAIL"
+  },
+  "H2": {
+    "95_CI_pp": [
+      -2.1999999999999997,
+      6.133333333333333
+    ],
+    "B_minus_C_pp": 1.9333333333333313,
+    "B_over_C_median_story_latency_ratio": 2758.1103245856357,
+    "B_peak_rss_kib": 714812,
+    "C_peak_rss_kib": 714812,
+    "latency_ratio_story_bootstrap_95_CI": [
+      2616.056046431047,
+      2780.6996231884054
+    ],
+    "status": "FAIL"
+  },
+  "H3": "NOT_TESTED",
+  "error_count": 0,
+  "errors": [],
+  "fact_rows": 1500,
+  "metrics": {
+    "canonical": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "O": 1.0
+    },
+    "paraphrase": {
+      "A": 0.48,
+      "B": 0.6503333333333333,
+      "C": 0.631,
+      "O": 1.0
+    }
+  },
+  "query_rows": 24000,
+  "relation_macro_f1": {
+    "canonical": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "O": 1.0
+    },
+    "paraphrase": {
+      "A": 0.0,
+      "B": 0.48574472369541316,
+      "C": 0.3688524590163934,
+      "O": 1.0
+    }
+  },
+  "status": "R9_INDEPENDENT_AUDIT_PASS"
+}

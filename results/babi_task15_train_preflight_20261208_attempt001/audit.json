@@ -1,0 +1,34 @@
+{
+  "archive_sha256_preverified_before_train_access": "0364ebde659f14d11bc21744516c5ec49d3d06cb692733f66680771244998898",
+  "complete_story_count": 250,
+  "error_categories": {
+    "answer_not_two_edge_composition": 758,
+    "duplicate_actor_query": 305,
+    "membership_class_coverage_mismatch": 237,
+    "membership_map_not_four_unique_actors_and_animals": 237,
+    "query_actor_coverage_not_four": 224
+  },
+  "error_total": 1761,
+  "limitations": [
+    "Train-only source-alignment audit; no H1, H2, H3, generalization, or efficiency result.",
+    "A pass does not establish the official test member's content or a historical generator/data identity.",
+    "The parser grammar is fixed from the source paper's examples and the inspected task semantics; no post-data grammar repair is permitted."
+  ],
+  "member_bytes": 87688,
+  "member_sha256": "e856ebfdcce4dd7d617c1d10f985e96a0850c0ca18e9a19a017cb710d135ed3d",
+  "model_or_checkpoint_loaded": false,
+  "parsed_fact_type_counts": {
+    "fear": 1000,
+    "membership": 1000
+  },
+  "parser_sha256": "bdca48fcc642b897475259a25a9f57cf2d13356ff02aed7f0dde3cf56f345d76",
+  "query_count": 1000,
+  "query_count_matching_two_edge_answer": 242,
+  "query_count_with_exact_support_path": 1000,
+  "raw_example_content_written": false,
+  "source_member": "tasks_1-20_v1-2/en/qa15_basic-deduction_train.txt",
+  "status": "FAIL_SOURCE_ALIGNMENT",
+  "story_count": 250,
+  "test_or_nontrain_members_read": false,
+  "total_rows": 3000
+}

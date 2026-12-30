@@ -1,0 +1,20 @@
+{
+  "A": {
+    "repeated": 92,
+    "constant": 302,
+    "flips": 202,
+    "visited": 6788014
+  },
+  "D": {
+    "repeated": 32,
+    "constant": 24,
+    "flips": 144,
+    "visited": 6135291
+  },
+  "F": {
+    "repeated": 485,
+    "constant": 24,
+    "flips": 142,
+    "visited": 6080654
+  }
+}

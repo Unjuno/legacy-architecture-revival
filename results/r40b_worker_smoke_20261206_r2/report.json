@@ -1,0 +1,22 @@
+{
+  "C_answer": "kitchen",
+  "C_model_bytes": 40445,
+  "C_worker_peak_rss_bytes": 112644096,
+  "D_answer": "kitchen",
+  "D_model_bytes": 15242262,
+  "D_worker_peak_rss_bytes": 147480576,
+  "expected_C_runtime_modules": {
+    "spacy": false,
+    "torch": false,
+    "transformers": false
+  },
+  "expected_D_runtime_modules": {
+    "spacy": true,
+    "torch": false,
+    "transformers": false
+  },
+  "fixture_count": 1,
+  "future_fact_excluded": true,
+  "scope": "project-authored fixture only; official test not opened",
+  "status": "PASS_SYNTHETIC_ONLY"
+}

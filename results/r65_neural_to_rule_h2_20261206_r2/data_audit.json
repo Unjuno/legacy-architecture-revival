@@ -1,0 +1,81 @@
+{
+  "auditor_sha256": "a80a1f359f93195411a332146fb9bf2b54b9954532b074200b7fd84de716c7de",
+  "config_sha256": "62a245e3f0ac03139e9444e26bc46bd5b90194fc5146205f2edb8eeb46a0ff0e",
+  "confirmation_generated": false,
+  "data_files_sha256": {
+    "development.jsonl": "02e8432596893a8b3d2ff72592513e39102a4b92f06018a32297b77ca2299953",
+    "oracle_rule_table.json": "e9c37cd6749b680c47e801837aaacc740f184e715b32d6d0e7394a0653e1a445",
+    "train.jsonl": "cf1af576b9677d7bdd22bc517e57771871a49cf6ba0d86c490f821a81d537fe6"
+  },
+  "data_manifest_sha256": "eb3e5cb72fb3a482896e0b4c9613098e293162a47f55baa8007ada973548ab78",
+  "errors": 0,
+  "first_errors": [],
+  "generator_sha256": "583581331db91b991f1b9dc6b50fa54a7feef7f98135e7854eeeb5d4e09a5713",
+  "oracle_head_counts": {
+    "4": 4,
+    "5": 4,
+    "6": 4,
+    "7": 4
+  },
+  "oracle_pairs": 16,
+  "splits": {
+    "development": {
+      "clusters": 1200,
+      "entities": {
+        "max": 38,
+        "min": 24
+      },
+      "entity_count_total": 37310,
+      "facts_per_cluster": {
+        "max": 84,
+        "min": 56
+      },
+      "positive_query_path_multiplicity": {
+        "max": 3,
+        "mean": 1.0239583333333333,
+        "min": 1
+      },
+      "query_labels": {
+        "FALSE": 4800,
+        "TRUE": 4800
+      },
+      "relation_fact_counts": {
+        "0": 21190,
+        "1": 21013,
+        "2": 21002,
+        "3": 21015
+      }
+    },
+    "train": {
+      "clusters": 6000,
+      "entities": {
+        "max": 22,
+        "min": 16
+      },
+      "entity_count_total": 113796,
+      "facts_per_cluster": {
+        "max": 52,
+        "min": 40
+      },
+      "positive_query_path_multiplicity": {
+        "max": 4,
+        "mean": 1.04925,
+        "min": 1
+      },
+      "query_labels": {
+        "FALSE": 24000,
+        "TRUE": 24000
+      },
+      "relation_fact_counts": {
+        "0": 68802,
+        "1": 68890,
+        "2": 69113,
+        "3": 68787
+      }
+    }
+  },
+  "stage": "development_data_audit_v2",
+  "status": "PASS",
+  "study_id": "R65",
+  "train_development_entity_overlap": 0
+}

@@ -1,0 +1,32 @@
+{
+  "class_bits_per_split": 3168000,
+  "fit_sampling_contract": {
+    "all_negative_query_tuples_sampled_per_graph": 256,
+    "all_positive_query_tuples_included": true,
+    "class_positive_count_at_weight_cap_boundary": 12800.0,
+    "minimum_positive_query_rows_per_split": 2500,
+    "minimum_total_fit_rows_per_split": 130500,
+    "positive_weight_cap": 10,
+    "sampled_negative_rows_per_split": 128000,
+    "sampled_negative_to_minimum_class_positive_ratio": 256.0
+  },
+  "graphs_per_split": 500,
+  "interpretation": "Candidate-proposal support lower bounds only. Noise may add positives; this does not define semantic correctness, actual prevalence, model adequacy, or an acceptance threshold.",
+  "minimum_overall_positive_bit_prevalence": 0.000946969696969697,
+  "minimum_per_class_query_prevalence": 0.000946969696969697,
+  "minimum_planted_positive_bits_by_class_per_split": {
+    "Concretion": 500,
+    "Double Elaboration": 500,
+    "Elaboration": 500,
+    "Reference Resolution": 500,
+    "Relation Concretion": 500,
+    "View Application": 500
+  },
+  "minimum_planted_positive_query_tuples_per_split": 2500,
+  "planted_pair_types_per_graph": 5,
+  "planted_positive_bits_per_graph": 6,
+  "queries_per_graph": 1056,
+  "query_tuples_per_split": 528000,
+  "registered_records_or_labels_created": 0,
+  "status": "PASS_ARITHMETIC_ONLY_NOT_LABEL_RESULT"
+}

@@ -1,0 +1,425 @@
+{
+  "observed_at_utc": "2026-12-07T08:15:56.832734+00:00",
+  "protocol": "R89 amendment 001; labels/tokens ignored; no training or scoring",
+  "queries_completed": 25,
+  "queries_total": 378,
+  "sentence_metadata": [
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 8795610,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "dotheduyet1999"
+        }
+      ],
+      "punctuation_insensitive_sha256": "ff7dbb9247c765d3920235e2e313d7695c3bc8fe6d2676cee222f456e755a23c",
+      "search_saturated": false,
+      "text_sha256": "40e4312813a162d4d3eb0e2a57e118ace6ebd2913d5c3d0b00ff5d7e928e78b7"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 9007237,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "dotheduyet1999"
+        }
+      ],
+      "punctuation_insensitive_sha256": "44bcf2279fbedec50e0f6c4e7392618a12d6bc968435fd5ae78f7e98f798782e",
+      "search_saturated": false,
+      "text_sha256": "c90545d164b2558f83b23598be2743e014d965e2b692be18ace8a9fe40e5c946"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 5149405,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "truongap"
+        }
+      ],
+      "punctuation_insensitive_sha256": "4b8c32927e496f0abf9287cc565c30d78f1fa6cc2758b4ae5038cfe2b9020bd0",
+      "search_saturated": false,
+      "text_sha256": "cea1e94bdc5bb11417c99847b087e8e6e5708b8f0bee713a07de3dff3b4a6f99"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 9548590,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "Alex_do"
+        }
+      ],
+      "punctuation_insensitive_sha256": "2f74527171f5ad288038955213463c0caa306dc947dd520fedfcb44db3d10d03",
+      "search_saturated": false,
+      "text_sha256": "42533f0829e0f5cb7fe56ea825371419970982f6e1e130f501943d4d48b52005"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 8964424,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "dotheduyet1999"
+        }
+      ],
+      "punctuation_insensitive_sha256": "3d5f07900bb4b60d51e36d866e57fd4eb2464282da964ff09aac8243c1069439",
+      "search_saturated": false,
+      "text_sha256": "5544d084061dd7c9d73238cf5f09b574cc4ed562a185b7ae3a12d70992b8b4c9"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 1577531,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "trieuho"
+        }
+      ],
+      "punctuation_insensitive_sha256": "7c0b55fdb2856c35ea29a3e932143964dec759ca9cc79a5471b1dfc5aec68e12",
+      "search_saturated": false,
+      "text_sha256": "35d79f35255a9f3241e9200966b3c8e997319a6d389110979a01ef75278f0c5e"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 5147707,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "truongap"
+        }
+      ],
+      "punctuation_insensitive_sha256": "b44e533df4390a2771b8225897a299c03f7367410f42ad73ae06c7d45078bcd1",
+      "search_saturated": false,
+      "text_sha256": "7ba4f703b26eb83ab115d1acc1ca8a0231e722dc9eb504bc2abb1c3d0b15554c"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 5758786,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "yippe"
+        }
+      ],
+      "punctuation_insensitive_sha256": "31df5bdfce5ee21b02b30ac9499d09d997e2a00f615ab1318981c0d2fc2397e1",
+      "search_saturated": false,
+      "text_sha256": "6d8124a5937c0879280c6879eb5ef9596ef459281fa42671ace0290f1ef4c7fc"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 8992164,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "dotheduyet1999"
+        }
+      ],
+      "punctuation_insensitive_sha256": "0a72fadb82f7506c38b342485bb6ff221a609934d30d74b74fd62a78bf76da89",
+      "search_saturated": false,
+      "text_sha256": "698d598056cf0f406f9cce74c8ffb60c3da684954243c1c82f1c35285ff5e2a3"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 1573871,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "trieuho"
+        }
+      ],
+      "punctuation_insensitive_sha256": "9c24e44c0913f5cf0b9357bb0a1efe418b9c4e7771b2bfe89c975d3c9a4f45a1",
+      "search_saturated": false,
+      "text_sha256": "46d4752f8852c940373a77b72a4dea1e4372ecb15c9857721355ccc8e12a602a"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 1542971,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "Aomori"
+        }
+      ],
+      "punctuation_insensitive_sha256": "6cb4f015eba9b090a4b09a73f6390b080a8fd40f1c83ca6b3a38a62e7f623d06",
+      "search_saturated": false,
+      "text_sha256": "8c1707c1666017cea93f8ceddd1a27d2349a6d8aeee4d9317a4c0c4ecd5ee0f1"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 5150478,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "truongap"
+        }
+      ],
+      "punctuation_insensitive_sha256": "42b26de0564257283a7944a52870606d46e4521029beef7e3be1d08162032577",
+      "search_saturated": false,
+      "text_sha256": "de561c98cadd365bb0369dd56a2046e088d4d328a5de31665ab37c5cfbed53f4"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 8978154,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "dotheduyet1999"
+        }
+      ],
+      "punctuation_insensitive_sha256": "515f768476558a7567174ad42918a53b1302dec25190bf633242ddaaaae7f149",
+      "search_saturated": false,
+      "text_sha256": "e583082f6e1dcd3947deced9e2340933dea26d9a1baf09d056228c7ea0cfc7ae"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 5404899,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "Vienna"
+        }
+      ],
+      "punctuation_insensitive_sha256": "8884c989ff19140a5188c6ddbfb133b6e6bf4376ae31f5c57d1d574db1ec3cd2",
+      "search_saturated": false,
+      "text_sha256": "b815c62f78003efaf2db2987c6b8924521996f206cc9c2f16daf7d75c8857d1d"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 8976436,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "dotheduyet1999"
+        }
+      ],
+      "punctuation_insensitive_sha256": "156873f4c092e0e9c2c87dae3874e98629d39f5665d73d8d3e173e31a9e791ec",
+      "search_saturated": false,
+      "text_sha256": "cc4cdb31746517b5535476ceee6e8442c92660c074d81f705d6dc4c33c194661"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 8961751,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "dotheduyet1999"
+        }
+      ],
+      "punctuation_insensitive_sha256": "a6bcac254c2f2a7499df6c666653d12df80b6733e44f9c102a3f1069a7f9a731",
+      "search_saturated": false,
+      "text_sha256": "e12671dd9dadc0fc564d40495569fa9d3fcbbdda3280aeab0dadaaba14fe285b"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 1548750,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "trieuho"
+        }
+      ],
+      "punctuation_insensitive_sha256": "790ce652d37a5a62b3ce085755e63b2781433df60bcc951a13ff13a9d7df9580",
+      "search_saturated": false,
+      "text_sha256": "52d762321dd9bcb181168dc5dcf7f1eae9b62685881fda18eabe6ee07f1a60aa"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 5147692,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "truongap"
+        }
+      ],
+      "punctuation_insensitive_sha256": "bb5699aa0eb4b0704069562cf2558f1eee4ebcae12f5f6037ac98c76c76c5f37",
+      "search_saturated": false,
+      "text_sha256": "e158d985dc0154037887b6be7c8e4a593fa6511970bf3f16ec7554c2838042fe"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 3344405,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "autuno"
+        }
+      ],
+      "punctuation_insensitive_sha256": "db42955b2a9a89bf6ca31a202d7c1af45202b3657db1a65de88bafbcce81af1f",
+      "search_saturated": false,
+      "text_sha256": "ebf19e493de1b06ee8589dec445887ffcf64628fe92ee3c4f2e24b9f8256616b"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 1542170,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "Aomori"
+        }
+      ],
+      "punctuation_insensitive_sha256": "b81063c79da97743910eb1ea25ccfd4d0ee0b9ffa2201e79f0b37b4b0b840fa5",
+      "search_saturated": false,
+      "text_sha256": "fe813138c115b6bb0a66d4469562be0d33b1e48990ee2db3a92755b57750e237"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 8987531,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "dotheduyet1999"
+        }
+      ],
+      "punctuation_insensitive_sha256": "216ec51b9b8ad59280d38035105f60b4e3f16ecf596823a1a1acc568b9591f78",
+      "search_saturated": false,
+      "text_sha256": "c388b09fafb31d0f81430556eb35c5ae4e75f6075069c7fbf629dfde85a5998c"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 5763258,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "yippe"
+        }
+      ],
+      "punctuation_insensitive_sha256": "9ae2beb81e7d6cb856db9ccc1fa2650d16d966360ae78ad5cfb12ce08c93d691",
+      "search_saturated": false,
+      "text_sha256": "ca7693134ad193f9746669d5a948e9514adf08eccca6a5359e23ca74c6f1495d"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 5147340,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "truongap"
+        }
+      ],
+      "punctuation_insensitive_sha256": "ad6a1e03455110da129910eda592b7eff93a042078b6281f11b9800234bb66ac",
+      "search_saturated": false,
+      "text_sha256": "26ee5d3a5d1fefe89c1059871559d5ec44e556fe0b45869ae26b96c3a30d413b"
+    },
+    {
+      "api_candidate_count": 0,
+      "matched_source_count": 0,
+      "matches": [],
+      "punctuation_insensitive_sha256": "b87cfc487ae3b3419a231689316a7d453ee1a3677751de9b08dd748ab9722b50",
+      "search_saturated": false,
+      "text_sha256": "30c51db7954768436003b44c4e3f1c5883a9946b7f18f28907137586a0b917e4"
+    },
+    {
+      "api_candidate_count": 1,
+      "matched_source_count": 1,
+      "matches": [
+        {
+          "id": 6275262,
+          "is_unapproved": false,
+          "lang": "vie",
+          "license": "CC BY 2.0 FR",
+          "match_mode": "punctuation_normalized",
+          "owner": "moriole"
+        }
+      ],
+      "punctuation_insensitive_sha256": "2626031d93f390b51ead9d200f59bd001179c847d3089ca37327effb77579718",
+      "search_saturated": false,
+      "text_sha256": "25fecf12369d5af053c4625031729ae131370b9f436edb12a22751f501cc4271"
+    }
+  ],
+  "status": "INCOMPLETE_CHECKPOINT"
+}

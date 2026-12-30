@@ -1,0 +1,173 @@
+{
+  "H2": {
+    "Q128:seed41": {
+      "adequacy_pass": true,
+      "descriptive_speed_ci95": [
+        46.4277308800582,
+        48.46742560896036
+      ],
+      "development_retention_ci95_pp": [
+        -0.10937500000000001,
+        -0.04947916666666667
+      ],
+      "marker_accuracy": 1.0,
+      "teacher_accuracy": 0.99921875
+    },
+    "Q128:seed53": {
+      "adequacy_pass": true,
+      "descriptive_speed_ci95": [
+        44.76077036470807,
+        47.0847663161391
+      ],
+      "development_retention_ci95_pp": [
+        -0.09375,
+        -0.0390625
+      ],
+      "marker_accuracy": 1.0,
+      "teacher_accuracy": 0.9993489583333334
+    },
+    "Q128:seed67": {
+      "adequacy_pass": true,
+      "descriptive_speed_ci95": [
+        44.11784900800914,
+        46.44285223320761
+      ],
+      "development_retention_ci95_pp": [
+        -0.10937500000000001,
+        -0.046875
+      ],
+      "marker_accuracy": 1.0,
+      "teacher_accuracy": 0.9992447916666667
+    },
+    "Q256:seed41": {
+      "adequacy_pass": true,
+      "descriptive_speed_ci95": [
+        76.57380163693887,
+        81.0505187970429
+      ],
+      "development_retention_ci95_pp": [
+        -0.07421875,
+        -0.03385416666666667
+      ],
+      "marker_accuracy": 1.0,
+      "teacher_accuracy": 0.9994661458333334
+    },
+    "Q256:seed53": {
+      "adequacy_pass": true,
+      "descriptive_speed_ci95": [
+        74.23011505250695,
+        76.43704977831769
+      ],
+      "development_retention_ci95_pp": [
+        -0.053385416666666664,
+        -0.0234375
+      ],
+      "marker_accuracy": 1.0,
+      "teacher_accuracy": 0.9996223958333333
+    },
+    "Q256:seed67": {
+      "adequacy_pass": true,
+      "descriptive_speed_ci95": [
+        77.26937067572068,
+        81.4691742561759
+      ],
+      "development_retention_ci95_pp": [
+        -0.078125,
+        -0.040364583333333336
+      ],
+      "marker_accuracy": 1.0,
+      "teacher_accuracy": 0.9994140625
+    }
+  },
+  "H2_errors": [],
+  "H2_status": "PASS_DEV_GATES",
+  "H3": {
+    "Q128:seed41": {
+      "adequacy_pass": true,
+      "descriptive_speed_ci95": [
+        3.215346946762353,
+        3.35033300916547
+      ],
+      "development_retention_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "marker_accuracy": 1.0,
+      "mlp_accuracy": 1.0
+    },
+    "Q128:seed53": {
+      "adequacy_pass": true,
+      "descriptive_speed_ci95": [
+        3.175134256779574,
+        3.3460811063421283
+      ],
+      "development_retention_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "marker_accuracy": 1.0,
+      "mlp_accuracy": 1.0
+    },
+    "Q128:seed67": {
+      "adequacy_pass": true,
+      "descriptive_speed_ci95": [
+        3.0998138458808517,
+        3.27143925795402
+      ],
+      "development_retention_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "marker_accuracy": 1.0,
+      "mlp_accuracy": 1.0
+    },
+    "Q256:seed41": {
+      "adequacy_pass": true,
+      "descriptive_speed_ci95": [
+        4.130912199287258,
+        4.486548273641347
+      ],
+      "development_retention_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "marker_accuracy": 1.0,
+      "mlp_accuracy": 1.0
+    },
+    "Q256:seed53": {
+      "adequacy_pass": true,
+      "descriptive_speed_ci95": [
+        4.167637522596019,
+        4.317039364954326
+      ],
+      "development_retention_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "marker_accuracy": 1.0,
+      "mlp_accuracy": 1.0
+    },
+    "Q256:seed67": {
+      "adequacy_pass": true,
+      "descriptive_speed_ci95": [
+        4.171250802667375,
+        4.544640964458464
+      ],
+      "development_retention_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "marker_accuracy": 1.0,
+      "mlp_accuracy": 1.0
+    }
+  },
+  "H3_errors": [],
+  "H3_status": "PASS_DEV_GATES",
+  "confirmation_authorized_H2": true,
+  "confirmation_authorized_H3": true,
+  "program_seed": 6841,
+  "scope": "development adequacy only; performance and speed estimates are descriptive and cannot substitute for confirmation criteria",
+  "shared_errors": [],
+  "status": "RECORDED",
+  "study_id": "R70"
+}

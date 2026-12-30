@@ -1,0 +1,58 @@
+{
+  "integrity_ok_after_preregistered_train_dev_exclusion": true,
+  "license": "CC BY-SA 4.0; raw rows remain outside Git",
+  "limits": [
+    "does not audit train/test or dev/test overlap; test is sealed",
+    "does not assess POS, semantic accuracy, model quality or coverage",
+    "does not fit a model or authorize any test access"
+  ],
+  "model_fit_or_prediction": false,
+  "registered_plan": "research/NATLOG_WHIC_TRAIN_DEV_INTEGRITY_AMENDMENT_001_20261210.md",
+  "row_text_or_ids_emitted": false,
+  "source_commit": "d3847c4009874017b39680d942755ebfcd0f6965",
+  "splits": {
+    "dev": {
+      "bytes": 162799,
+      "common_A_B_C_eligible_rows": 1217,
+      "cross_split_overlap_groups_excluded": 1,
+      "cross_split_overlap_rows_excluded": 6,
+      "eligible_negative_count": 1014,
+      "eligible_positive_count": 203,
+      "git_blob": "218291676128b058fb5553a89cb4e78d9274d597",
+      "label_counts": {
+        "0": 1421,
+        "1": 283
+      },
+      "remaining_after_pair_exclusion": 1698,
+      "remaining_pair_keys_after_exclusion": 158,
+      "rows": 1704,
+      "rows_excluded_for_missing_or_repeated_exact_target": 481,
+      "sha256": "48718ab116fdc3e47b97e5f0f80ee40086a3af918db022c3f50ad318f1e29186",
+      "unique_unordered_pair_keys": 159,
+      "within_split_repeated_pair_groups": 159
+    },
+    "train": {
+      "bytes": 1521231,
+      "common_A_B_C_eligible_rows": 11475,
+      "cross_split_overlap_groups_excluded": 1,
+      "cross_split_overlap_rows_excluded": 6,
+      "eligible_negative_count": 8706,
+      "eligible_positive_count": 2769,
+      "git_blob": "a504076cb1a35cebac32ea11bf6bd2984c58bb91",
+      "label_counts": {
+        "0": 12023,
+        "1": 3693
+      },
+      "remaining_after_pair_exclusion": 15710,
+      "remaining_pair_keys_after_exclusion": 2144,
+      "rows": 15716,
+      "rows_excluded_for_missing_or_repeated_exact_target": 4235,
+      "sha256": "4055318b5ee5bde0fb3c240dd7f939840dd0fd88a4c58822242b8cbc47a10972",
+      "unique_unordered_pair_keys": 2145,
+      "within_split_repeated_pair_groups": 2145
+    }
+  },
+  "status": "PASS_TRAIN_DEV_INTEGRITY_ONLY",
+  "test_accessed": false,
+  "unique_unordered_pair_keys_overlapping": 1
+}

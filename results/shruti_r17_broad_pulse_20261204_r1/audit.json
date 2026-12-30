@@ -1,0 +1,91 @@
+{
+  "case_results": [
+    {
+      "case_id": "R17-short",
+      "manifest_expected": {
+        "emit": false
+      },
+      "observed": {
+        "emit": false
+      },
+      "oracle_expected": {
+        "emit": false
+      },
+      "pass": true
+    },
+    {
+      "case_id": "R17-full",
+      "manifest_expected": {
+        "emit": true,
+        "first_emission_tick": 12
+      },
+      "observed": {
+        "emit": true,
+        "first_emission_tick": 12
+      },
+      "oracle_expected": {
+        "emit": true,
+        "first_emission_tick": 12
+      },
+      "pass": true
+    },
+    {
+      "case_id": "R17-width-pi",
+      "manifest_expected": {
+        "n_periods": 3,
+        "output_period": 12,
+        "output_width": 12
+      },
+      "observed": {
+        "n_periods": 3,
+        "output_period": 12,
+        "output_width": 12
+      },
+      "oracle_expected": {
+        "n_periods": 3,
+        "output_period": 12,
+        "output_width": 12
+      },
+      "pass": true
+    },
+    {
+      "case_id": "R17-width-comparable",
+      "manifest_expected": {
+        "n_periods": 3,
+        "output_period": 12,
+        "output_width": 9
+      },
+      "observed": {
+        "n_periods": 3,
+        "output_period": 12,
+        "output_width": 9
+      },
+      "oracle_expected": {
+        "n_periods": 3,
+        "output_period": 12,
+        "output_width": 9
+      },
+      "pass": true
+    }
+  ],
+  "claim_boundary": [
+    "source-faithful circuit reproduction",
+    "Appendix B node-state reconstruction",
+    "biological timing calibration",
+    "runtime or memory advantage",
+    "H1",
+    "H2",
+    "H3",
+    "historical failure causation"
+  ],
+  "decision": "PASS_R17_BROAD_PULSE_MECHANICS",
+  "duplicates": [],
+  "extra": [],
+  "failures": [],
+  "manifest_version": 1,
+  "missing": [],
+  "n_fail": 0,
+  "n_observed": 4,
+  "n_pass": 4,
+  "n_registered": 4
+}

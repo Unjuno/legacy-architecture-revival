@@ -1,0 +1,24 @@
+{
+  "mismatched_density_rejected": true,
+  "per_split_density_counts": {
+    "confirm": {
+      "dense": 250,
+      "sparse": 250
+    },
+    "dev": {
+      "dense": 250,
+      "sparse": 250
+    },
+    "fit": {
+      "dense": 250,
+      "sparse": 250
+    }
+  },
+  "prototype_rejected_without_explicit_audit_flag": true,
+  "records_checked_arithmetically": 1500,
+  "records_or_labels_generated": 0,
+  "registered_generation_enabled": false,
+  "rule": "sparse iff (graph_index + cluster_ordinal) % 2 == 0",
+  "status": "PASS_MECHANICS_ONLY",
+  "unique_graph_ids": 1500
+}

@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "validation_stories": 1000,
+  "validation_edges": 3000,
+  "feature_dimensions": 2304,
+  "relation_output_mismatches": 0,
+  "story_path_output_mismatches": 0,
+  "A_relation_accuracy": 0.9163333333333333,
+  "A_relation_coverage": 0.9163333333333333,
+  "A_path_accuracy": 0.776,
+  "A_path_abstentions": 224,
+  "B_relation_accuracy": {
+    "17": 0.4066666666666667,
+    "23": 0.405,
+    "41": 0.4066666666666667
+  },
+  "B_path_accuracy": {
+    "17": 0.327,
+    "23": 0.325,
+    "41": 0.325
+  },
+  "O_path_accuracy": 1.0,
+  "mean_B_path_accuracy": 0.3256666666666667,
+  "model_checkpoint_files_verified": 4,
+  "candidate_gate_pass": false,
+  "reserved_test_generated": false,
+  "validation_answer_counts": {
+    "above": 116,
+    "lower-left": 131,
+    "overlap": 43,
+    "right": 126,
+    "below": 116,
+    "left": 121,
+    "upper-left": 120,
+    "upper-right": 118,
+    "lower-right": 109
+  }
+}

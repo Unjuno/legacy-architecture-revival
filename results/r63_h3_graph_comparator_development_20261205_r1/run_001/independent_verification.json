@@ -1,0 +1,28 @@
+{
+  "adequacy_pass": true,
+  "confirmation_accessed": false,
+  "development_only": true,
+  "errors": 0,
+  "first_errors": [],
+  "heldout_clusters": 2400,
+  "mean_query_accuracy": 1.0,
+  "per_seed": {
+    "11": {
+      "cluster_accuracy_mean": 1.0,
+      "cluster_accuracy_min": 1.0,
+      "query_accuracy": 1.0
+    },
+    "23": {
+      "cluster_accuracy_mean": 1.0,
+      "cluster_accuracy_min": 1.0,
+      "query_accuracy": 1.0
+    },
+    "37": {
+      "cluster_accuracy_mean": 1.0,
+      "cluster_accuracy_min": 1.0,
+      "query_accuracy": 1.0
+    }
+  },
+  "status": "PASS_INDEPENDENT_REPLAY",
+  "train_sha256": "056f0981de9c74792155abf47020761015b8acf2e9109a97c41c697adfcbd777"
+}

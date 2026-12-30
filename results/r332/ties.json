@@ -1,0 +1,32 @@
+{
+  "32": {
+    "stages": {
+      "missing": 179,
+      "recoverable_tie": 49,
+      "exact": 134,
+      "mask_at_minimum": 5,
+      "strict": 17
+    },
+    "time_only_index_crossing": 72.96376304912867
+  },
+  "128": {
+    "stages": {
+      "missing": 103,
+      "exact": 180,
+      "strict": 32,
+      "mask_at_minimum": 6,
+      "recoverable_tie": 63
+    },
+    "time_only_index_crossing": 16.644231612188943
+  },
+  "512": {
+    "stages": {
+      "recoverable_tie": 85,
+      "exact": 195,
+      "strict": 48,
+      "mask_at_minimum": 6,
+      "missing": 50
+    },
+    "time_only_index_crossing": 4.592614746136418
+  }
+}

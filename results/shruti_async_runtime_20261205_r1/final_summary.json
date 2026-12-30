@@ -1,0 +1,21 @@
+{
+  "status": "FAIL_NARROW_H3",
+  "execution_status": "120/120 cells complete; no method errors or timeouts",
+  "independent_audit": "R34_INDEPENDENT_AUDIT_PASS",
+  "analysis_status": "FAIL_NARROW_H3",
+  "balanced_cells": 80,
+  "seed_clusters": 10,
+  "saved_answer_rows": 122880,
+  "input_files": 60,
+  "speedup_mean": 0.06941823015941814,
+  "speedup_95_ci": [
+    0.06783687643795265,
+    0.07101128146074101
+  ],
+  "peak_rss_ratio_mean": 0.9409006324344052,
+  "peak_rss_ratio_95_ci": [
+    0.9321001087336064,
+    0.9510073735001201
+  ],
+  "overall_research_goal": "ACTIVE"
+}

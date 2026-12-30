@@ -1,0 +1,1 @@
+{"checked_sources":["experiments/faustus_r102/common.py","experiments/faustus_r102/model.py","experiments/faustus_r102/route.py","experiments/faustus_r102/train.py","experiments/faustus_r102/confirm.py"],"forbidden_source_tokens":[],"serving_input_contract":["nodes","edges","origins"],"status":"PASS"}

@@ -1,0 +1,17 @@
+{
+  "run_name": "R50 QUITE candidate split metadata audit",
+  "execution_date": "2026-12-05",
+  "python": "3.12.14",
+  "platform": "Linux 6.18.64 x86_64",
+  "command": ".venv-r40/bin/python scripts/audit_quite_metadata.py --output results/quite_candidate_audit_20261205_r1/profile.json",
+  "plan_commit": "80d2b7b",
+  "source_repository": "https://github.com/boschresearch/quite-emnlp24",
+  "source_commit": "2d5197b867452da937ab9cd44091ec962da8a0b4",
+  "metadata_path": "data/quite-corpus/Metadata.csv",
+  "metadata_git_blob_sha1": "0d568d0e7d92151994e374c2ffc55a6e6d3de55d",
+  "metadata_sha256": "19f9c3d23620f803f59d425f89f86c7a6875e84a8d1cf2a19831739b7f6d9818",
+  "runner_sha256": "9d7072727ebc57d29e8f9876cb1d39f32a2827e36fecf066d3734e1f77a30eec",
+  "plan_sha256": "c0748d5c03f77cd51737a7f5d68b2c2624905909639aa9907a5932887f828a0f",
+  "example_payload_requested": false,
+  "dev_or_test_examples_requested": false
+}

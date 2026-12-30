@@ -1,0 +1,19 @@
+{
+  "run_name": "R48 WinoGrande train-only tokenizer mismatch audit",
+  "execution_date": "2026-12-05",
+  "python": "3.12.14",
+  "platform": "Linux 6.18.64 x86_64",
+  "command": ".venv-r40/bin/python scripts/audit_winogrande_tokenizer_mismatch.py --output results/winogrande_tokenizer_mismatch_20261205_r1/profile.json",
+  "plan_commit": "2ba91a0",
+  "source_archive": "https://storage.googleapis.com/ai2-mosaic/public/winogrande/winogrande_1.1.zip",
+  "archive_etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+  "train_member_sha256": "c6d40c05ee57ee9ca6c101afd6429b134b779e10bfaf2c3b89109d5f8ea75b89",
+  "spacy_version": "3.8.0",
+  "model_version": "3.8.0",
+  "model_tree_sha256": "c76f66236c59b15d4845365d5a2471d427317b9474dd1e8f68a9ef9165c54bab",
+  "runner_sha256": "a91454219c5b45a37f3de0ea3443c897edf5b8edbd750713e9990151089b0e6f",
+  "plan_sha256": "0e4b4d2fe58da2cc13efc2c5b138c9f796841cef065f9fbb90fe8562632ad92e",
+  "labels_used": false,
+  "dev_or_test_requested": false,
+  "source_text_saved": false
+}

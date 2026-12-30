@@ -1,0 +1,42 @@
+{
+  "census": {
+    "direct": 48,
+    "enumerate": 48,
+    "greedy": 48,
+    "random": 442,
+    "unique": 128
+  },
+  "H08": "PASS",
+  "H06": "PASS",
+  "gains": 48,
+  "losses": 0,
+  "extra": 3,
+  "errors": 0,
+  "table": {
+    "mean": 5660077.083333333,
+    "ci": [
+      5308127.470833333,
+      6047612.7046875
+    ],
+    "status": "PASS"
+  },
+  "known": {
+    "mean": -735465.0,
+    "ci": [
+      -799886.1177083333,
+      -671630.2515625
+    ],
+    "status": "FAIL"
+  },
+  "service_ns": {
+    "known": 649797.0,
+    "table": 7272962.5,
+    "descriptor": 727166.0
+  },
+  "build_ns": {
+    "direct": 50324.5,
+    "enumerate": 110350.0,
+    "greedy": 1021881.5,
+    "table": 187917.0
+  }
+}

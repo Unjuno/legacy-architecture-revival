@@ -1,0 +1,22 @@
+{
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "networkx": "3.7",
+    "threadpoolctl": "3.6.0",
+    "torch": "2.6.0+cpu"
+  },
+  "registered_runtime": {
+    "numpy": "2.3.5",
+    "networkx": "3.7",
+    "torch": "2.10.0 CPU build"
+  },
+  "status": "AMENDED_AND_PINNED_BEFORE_DATA; PIP_FREEZE_SNAPSHOT_PRESENT",
+  "pip_freeze_snapshot": "experiments/r84_marker_reachability/pip-freeze.txt",
+  "installed_artifact_hashes": "experiments/r84_marker_reachability/installed_artifacts.json",
+  "notes": [
+    "NetworkX is used only for offline graph generation/isomorphism verification, not timed serving.",
+    "PyTorch is used only for training/export; serving is NumPy float32.",
+    "Exact installed package inventory is snapshotted in pip-freeze.txt. Module entrypoint hashes are recorded in installed_artifacts.json. These do not recover the original distribution wheel hashes."
+  ]
+}

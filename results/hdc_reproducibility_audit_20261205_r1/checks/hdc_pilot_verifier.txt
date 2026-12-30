@@ -1,0 +1,10 @@
+$ python scripts/verify_hdc.py results/hdc_digits_pilot
+PASS: 21 rows, 3 seeds, 450 test examples, 9450 predictions
+A_raw_HDC accuracy=85.26% batch1_us=12.03
+B_teacher_HDC accuracy=96.44% batch1_us=309.90
+C_distilled_HDC accuracy=96.07% batch1_us=18.54
+D_attention_teacher accuracy=96.67% batch1_us=273.49
+E_plain_MLP_HDC accuracy=92.96% batch1_us=17.26
+F_plain_MLP accuracy=96.37% batch1_us=7.99
+G_distilled_MLP accuracy=97.78% batch1_us=7.80
+Perturbed predictions, peak RSS and energy are not archived.

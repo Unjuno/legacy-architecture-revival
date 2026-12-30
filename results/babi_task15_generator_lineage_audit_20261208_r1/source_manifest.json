@@ -1,0 +1,70 @@
+{
+  "audit_scope": "source and code history only; no dataset payload opened",
+  "retrieved_utc_date": "2026-12-08",
+  "outcome": "DOCUMENTED_LINEAGE_NOT_FOUND",
+  "partial_finding": "REWRITE_RELATION_DOCUMENTED",
+  "sources": [
+    {
+      "role": "pinned_upstream_repository_readme",
+      "url": "https://github.com/facebookarchive/bAbI-tasks/blob/ccd8fd6af76d35346109e7bb5f7de9138d055e01/README.rst",
+      "raw_url": "https://raw.githubusercontent.com/facebookarchive/bAbI-tasks/ccd8fd6af76d35346109e7bb5f7de9138d055e01/README.rst",
+      "sha256": "5f908b9e3a44083221fe5e195eba3f67bf5cbf7a1ad305c7d19cf88ede3cae3b",
+      "bytes": 9014,
+      "relevant_lines": [4, 5, 43, 49, 76, 78],
+      "finding": "README says repository is a rewrite of the original code used to generate the public dataset and cannot produce exactly the same dataset."
+    },
+    {
+      "role": "path_commit_history_api",
+      "url": "https://api.github.com/repos/facebookarchive/bAbI-tasks/commits?path=lua/babi/tasks/Deduction.lua&per_page=100",
+      "sha256": "b27d148930956db4e0d717de4b13a8dc4c2505789866f28a8db2efb05a94a850",
+      "bytes": 6556,
+      "http_status": 200,
+      "commits": [
+        {"sha": "d26e56c634a33fb2d9d42da476bd99e9130080d5", "author_date": "2015-09-16T00:38:30Z", "message": "Initial release", "raw_file_sha256": "aa9e5436cb8787694f7408cdbe5f1ce309202d68abab4e1b7bfecb4334092a99"},
+        {"sha": "c14e4d5837b22d9e87ba62c6b461b75f12b00a6a", "author_date": "2016-08-03T22:13:19Z", "message": "updated babi to use torch.class instead of \"require class\"", "raw_file_sha256": "c60e7b47c5005a39fc3611f9247993573bd50deb11de8f28b5eed3235b2e9b9a"}
+      ]
+    },
+    {
+      "role": "pinned_generator_source",
+      "url": "https://github.com/facebookarchive/bAbI-tasks/blob/ccd8fd6af76d35346109e7bb5f7de9138d055e01/lua/babi/tasks/Deduction.lua",
+      "sha256": "c60e7b47c5005a39fc3611f9247993573bd50deb11de8f28b5eed3235b2e9b9a",
+      "bytes": 2351,
+      "git_blob": "91d5254a87f867d109a88c90fefbd78f65d09d4d",
+      "finding": "Pinned source bytes equal 2016 commit; initial-to-2016 diff changes API/import/class setup, not assignment/fact/query generation block."
+    },
+    {
+      "role": "pinned_dataset_card",
+      "url": "https://huggingface.co/datasets/facebook/babi_qa/tree/021d7aeb7307b7856dd0632f92827bc607dc2f1b",
+      "raw_url": "https://huggingface.co/datasets/facebook/babi_qa/resolve/021d7aeb7307b7856dd0632f92827bc607dc2f1b/README.md",
+      "sha256": "bf7ca1f8db223dc784ad5bad81d1576606a0c1a75b40641ee1f7da85ba7a7b00",
+      "bytes": 105707,
+      "relevant_line": 4910,
+      "finding": "Names the GitHub generation-code repository but does not identify exact generator revision or Task 15 archive lineage."
+    },
+    {
+      "role": "pinned_dataset_loader",
+      "url": "https://huggingface.co/datasets/facebook/babi_qa/tree/021d7aeb7307b7856dd0632f92827bc607dc2f1b",
+      "raw_url": "https://huggingface.co/datasets/facebook/babi_qa/resolve/021d7aeb7307b7856dd0632f92827bc607dc2f1b/babi_qa.py",
+      "sha256": "7f00920d8ab12d4483fd67450891ccb560bcb8d8c4499f83723afacd88379e5a",
+      "bytes": 41310,
+      "relevant_lines": [47, 763],
+      "finding": "Identifies original v1.2 tarball URL and loader version 1.2.0, with no generator revision binding."
+    },
+    {
+      "role": "upstream_repo_metadata_api",
+      "url": "https://api.github.com/repos/facebookarchive/bAbI-tasks",
+      "sha256": "553532fc8636f5a61bbfc8cd256d624d7123da17d706bd9555f19bd8d752c095",
+      "bytes": 6784,
+      "http_status": 200,
+      "finding": "Reports repository created 2015-09-16, archived, source-code license metadata NOASSERTION; does not identify archive lineage."
+    }
+  ],
+  "data_boundary": {
+    "new_dataset_members_opened": false,
+    "test_or_variants_opened": false,
+    "model_loaded": false,
+    "h1": "NOT_RUN",
+    "h2": "NOT_RUN",
+    "h3": "NOT_RUN"
+  }
+}

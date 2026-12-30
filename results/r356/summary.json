@@ -1,0 +1,175 @@
+{
+  "arms": {
+    "U": {
+      "exact": 286,
+      "by_seed": [
+        100,
+        90,
+        96
+      ],
+      "accuracy": 0.867279052734375,
+      "local_ns_min_median_max": [
+        12623797.0,
+        22276035.0,
+        121852946.0
+      ],
+      "online_ns": 18027813492,
+      "setup_load_ns": 196844990,
+      "prior_data_fit_ns": 0,
+      "total_ns": 18224658482,
+      "covered": 306,
+      "distinct": 1084.3684895833333,
+      "observed_errors": 4.60546875
+    },
+    "S": {
+      "exact": 325,
+      "by_seed": [
+        113,
+        110,
+        102
+      ],
+      "accuracy": 0.8804728190104166,
+      "local_ns_min_median_max": [
+        15189421.0,
+        22694226.0,
+        79680508.0
+      ],
+      "online_ns": 18184570553,
+      "setup_load_ns": 214272690,
+      "prior_data_fit_ns": 19319326467,
+      "total_ns": 37718169710,
+      "covered": 341,
+      "distinct": 1084.3424479166667,
+      "observed_errors": 4.41015625
+    },
+    "T": {
+      "exact": 312,
+      "by_seed": [
+        108,
+        102,
+        102
+      ],
+      "accuracy": 0.8763529459635416,
+      "local_ns_min_median_max": [
+        14019259.0,
+        22714984.5,
+        94958393.0
+      ],
+      "online_ns": 18276912825,
+      "setup_load_ns": 204929789,
+      "prior_data_fit_ns": 59499993000,
+      "total_ns": 77981835614,
+      "covered": 333,
+      "distinct": 1084.6184895833333,
+      "observed_errors": 4.427083333333333
+    },
+    "J": {
+      "exact": 704,
+      "by_seed": [
+        235,
+        228,
+        241
+      ],
+      "accuracy": 0.991790771484375,
+      "local_ns_min_median_max": [
+        14193200.0,
+        22545888.5,
+        62540756.0
+      ],
+      "online_ns": 18009611997,
+      "setup_load_ns": 196844990,
+      "prior_data_fit_ns": 0,
+      "total_ns": 18206456987,
+      "covered": 749,
+      "distinct": 1059.8658854166667,
+      "observed_errors": 2.6354166666666665
+    },
+    "K": {
+      "exact": 695,
+      "by_seed": [
+        231,
+        226,
+        238
+      ],
+      "accuracy": 0.989105224609375,
+      "local_ns_min_median_max": [
+        16302264.0,
+        24467970.0,
+        137486661.0
+      ],
+      "online_ns": 19756027712,
+      "setup_load_ns": 196844990,
+      "prior_data_fit_ns": 0,
+      "total_ns": 19952872702,
+      "covered": 751,
+      "distinct": 1041.0247395833333,
+      "observed_errors": 2.6341145833333335
+    },
+    "B": {
+      "exact": 702,
+      "by_seed": [
+        234,
+        228,
+        240
+      ],
+      "accuracy": 0.9917500813802084,
+      "local_ns_min_median_max": [
+        3889498.0,
+        7642536.0,
+        46119773.0
+      ],
+      "online_ns": 6324752429,
+      "setup_load_ns": 196844990,
+      "prior_data_fit_ns": 0,
+      "total_ns": 6521597419
+    }
+  },
+  "contrasts": {
+    "S-U": {
+      "delta": 0.05078125,
+      "lo": 0.014322916666666666,
+      "hi": 0.08854166666666667,
+      "decision": "PASS",
+      "gains": 111,
+      "losses": 72,
+      "unchanged": 585
+    },
+    "T-U": {
+      "delta": 0.033854166666666664,
+      "lo": -0.006510416666666667,
+      "hi": 0.07291666666666667,
+      "decision": "UNCERTAIN",
+      "gains": 116,
+      "losses": 90,
+      "unchanged": 562
+    },
+    "S-J": {
+      "delta": -0.4934895833333333,
+      "lo": -0.5377604166666666,
+      "hi": -0.4505208333333333,
+      "decision": "FAIL",
+      "gains": 6,
+      "losses": 385,
+      "unchanged": 377
+    },
+    "T-J": {
+      "delta": -0.5104166666666666,
+      "lo": -0.5546875,
+      "hi": -0.46484375,
+      "decision": "FAIL",
+      "gains": 4,
+      "losses": 396,
+      "unchanged": 368
+    },
+    "T-S": {
+      "delta": -0.016927083333333332,
+      "lo": -0.061197916666666664,
+      "hi": 0.028645833333333332,
+      "decision": "UNCERTAIN",
+      "gains": 86,
+      "losses": 99,
+      "unchanged": 583
+    }
+  },
+  "setup_ns": 196844990
+}

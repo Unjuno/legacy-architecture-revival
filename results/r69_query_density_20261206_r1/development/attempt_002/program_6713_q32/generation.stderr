@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/legacy-architecture-revival/experiments/r69_query_density/generate_data.py", line 51, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/workspace/legacy-architecture-revival/experiments/r69_query_density/generate_data.py", line 18, in main
+    if out.exists() and any(out.iterdir()): raise FileExistsError(f'refusing to overwrite {out}')
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileExistsError: refusing to overwrite results/r69_query_density_20261206_r1/development/program_6713_q32

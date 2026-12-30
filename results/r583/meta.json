@@ -1,0 +1,12 @@
+{
+  "threshold": 131,
+  "fit_ns": 12016593,
+  "label_ns": 6543286951,
+  "revision": "f6ff3a2b0bfaa8b1a7acb7c3320c7560779dfe4e",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "cpu": [
+    0
+  ],
+  "hardware": "model name\t: INTEL(R) XEON(R) PLATINUM 8573C\ncpu MHz\t\t: 2300.000"
+}

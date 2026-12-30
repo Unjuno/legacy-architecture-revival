@@ -1,0 +1,26 @@
+{
+  "H2_H3_test_not_run": true,
+  "all_H1_predictions_match": true,
+  "audit": "PASS_R32_INDEPENDENT_H1_TEST_REPLAY",
+  "bootstrap_draws_match": true,
+  "decision": "H1_PASS_PUBLIC_TEST",
+  "dev_source": {
+    "bytes": 1012325,
+    "git_blob_sha1": "8371a5447df1e785a4a044a76f0b01c9b9dfd97b",
+    "sha256": "f4020d173bf9e60b32c3f99ea3a0b1a5332639790928fcae2df39967d2dedccf"
+  },
+  "groups": 452,
+  "test_pairs": 13653,
+  "test_rows": 454,
+  "test_source": {
+    "bytes": 999405,
+    "git_blob_sha1": "21df89d9f8f7f7e1cab37bdcac66cbb9919eca50",
+    "sha256": "87f59e4ec9844961fda348214f0861abdcce40c091356174a27a38ef0f035c2b"
+  },
+  "test_verifier_sha256": "ef74e41eb77cec326aba566066f57858d307575cd5b7964cfad25217ecf23589",
+  "train_source": {
+    "bytes": 5445985,
+    "git_blob_sha1": "342d7f02b88a86657610bffc5f72e2c18b23b7e4",
+    "sha256": "34c4fe9b6cc59338aceda1493ddc5a3385d2f007056825329f9b00c80f8f1372"
+  }
+}

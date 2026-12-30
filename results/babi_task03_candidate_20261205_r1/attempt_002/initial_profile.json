@@ -1,0 +1,41 @@
+{
+  "status": "PARK_OR_NARROW",
+  "source_archive": "data/third_party/babi_v1.2/tasks_1-20_v1-2.tar.gz",
+  "source_archive_sha256": "0364ebde659f14d11bc21744516c5ec49d3d06cb692733f66680771244998898",
+  "source_member": "tasks_1-20_v1-2/en-valid/qa3_train.txt",
+  "train_member_sha256": "3177a5aa6de0b6a0f83a341f0929c5a0db85239cffa615dcf6fd36bd28e10258",
+  "license": "CC BY 3.0; attribution: Facebook, Inc.; Weston et al. (2015); identify modifications",
+  "nonblank_source_rows": 14142,
+  "story_count": 180,
+  "question_count": 900,
+  "support_count_distribution": {
+    "3": 900
+  },
+  "question_template_distribution": {
+    "other": 900
+  },
+  "support_reference_valid_count": 900,
+  "support_reference_invalid_count": 0,
+  "single_token_answers": true,
+  "answer_vocabulary_size": 6,
+  "unique_query_answer_support_tuples": 658,
+  "duplicate_query_answer_support_tuples": 242,
+  "conditions": {
+    "at_least_200_questions": true,
+    "at_least_50_stories": true,
+    "at_least_80pct_exactly_three_supports": true,
+    "at_least_95pct_support_refs_valid": true,
+    "at_least_90pct_documented_question_template": false,
+    "all_answers_one_nonempty_token": true,
+    "zero_source_format_errors": true
+  },
+  "error_count": 0,
+  "errors": [],
+  "fixture": {
+    "status": "PASS",
+    "stories": 2,
+    "questions": 2,
+    "invalid_support_detected": true
+  },
+  "scope": "English train member only; no model; no validation/test access"
+}

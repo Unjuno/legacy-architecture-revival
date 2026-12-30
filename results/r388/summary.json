@@ -1,0 +1,156 @@
+{
+  "arms": {
+    "B": {
+      "exact": 346,
+      "correct": 48615,
+      "gains": 0,
+      "losses": 0,
+      "changed_trace": 0,
+      "bank_exact": 347,
+      "bank_gains": 3,
+      "bank_losses": 2,
+      "missing": 9,
+      "loss_missing": 0,
+      "peak_kib": [
+        15784,
+        15784,
+        15760,
+        16216,
+        16216,
+        16188,
+        16208,
+        16192,
+        16208
+      ],
+      "setup_ns": 165248562.0,
+      "native_ns": 2881328596.0,
+      "replica_ns": [
+        2852446711,
+        3646744564,
+        2928588536
+      ],
+      "task_ns_min_median_max": [
+        1132458.0,
+        4864895.5,
+        109633565.0
+      ],
+      "stage_ns_or_counts": {
+        "retrieval": 554374489.0,
+        "selection": 414080105.0,
+        "build": 1690450029.0,
+        "execute": 5207488.0,
+        "seed_ns": 21110441.0,
+        "visits": 2176573.0,
+        "total": 2716080034.0
+      }
+    },
+    "H": {
+      "exact": 346,
+      "correct": 48587,
+      "gains": 12,
+      "losses": 12,
+      "changed_trace": 203,
+      "changed_membership": 233,
+      "truncated": 261,
+      "changed_vs_S": 132,
+      "gains_vs_S": 10,
+      "losses_vs_S": 4,
+      "bank_exact": 346,
+      "bank_gains": 2,
+      "bank_losses": 2,
+      "missing": 9,
+      "loss_missing": 0,
+      "peak_kib": [
+        15800,
+        15796,
+        15800,
+        15608,
+        15612,
+        15612,
+        15868,
+        15868,
+        15868
+      ],
+      "setup_ns": 198786811.0,
+      "native_ns": 3209567704.0,
+      "replica_ns": [
+        3329899258,
+        3409608775,
+        3330328828
+      ],
+      "task_ns_min_median_max": [
+        1172193.0,
+        4691260.0,
+        113654906.0
+      ],
+      "stage_ns_or_counts": {
+        "retrieval": 608104458.0,
+        "selection": 252047369.0,
+        "build": 2025324236.0,
+        "execute": 5352971.0,
+        "seed_ns": 22665293.0,
+        "visits": 2309800.0,
+        "total": 3010780893.0
+      }
+    },
+    "S": {
+      "exact": 340,
+      "correct": 48399,
+      "gains": 7,
+      "losses": 13,
+      "changed_trace": 203,
+      "bank_exact": 340,
+      "bank_gains": 1,
+      "bank_losses": 1,
+      "missing": 9,
+      "loss_missing": 0,
+      "peak_kib": [
+        15676,
+        15672,
+        15676,
+        15584,
+        15584,
+        15580,
+        15724,
+        15724,
+        15724
+      ],
+      "setup_ns": 178611198.0,
+      "native_ns": 2715440509.0,
+      "replica_ns": [
+        2784686252,
+        3054985914,
+        2741035292
+      ],
+      "task_ns_min_median_max": [
+        1102328.0,
+        4339981.5,
+        99257689.0
+      ],
+      "stage_ns_or_counts": {
+        "retrieval": 558952949.0,
+        "selection": 204104572.0,
+        "build": 1735778311.0,
+        "execute": 5201523.0,
+        "seed_ns": 20138577.0,
+        "visits": 2254627.0,
+        "total": 2536829311.0
+      }
+    }
+  },
+  "exact": {
+    "lo": -0.02864583333333337,
+    "hi": 0.02864583333333337,
+    "status": "UNCERTAIN"
+  },
+  "gain_vs_S": {
+    "lo": -0.0078125,
+    "hi": 0.04166666666666663,
+    "status": "UNCERTAIN"
+  },
+  "saving_vs_S": {
+    "lo": -0.3126858767628114,
+    "hi": -0.05990598812801861,
+    "status": "FAIL"
+  }
+}

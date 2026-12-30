@@ -1,0 +1,129 @@
+{
+  "cost_fixture": {
+    "batch_theories": 16,
+    "collator_included": true,
+    "edge_count_per_graph": 35,
+    "last_loss": 5.87574286328163e-05,
+    "maxrss_kib": 453268,
+    "node_count": 16,
+    "projection_18_900_steps_hours": 0.4747437509844167,
+    "queries_per_optimizer_step": 512,
+    "queries_per_theory": 32,
+    "seconds": 4.521369056994445,
+    "seconds_per_step": 0.0904273811398889,
+    "status": "MECHANICS_ONLY_NO_STUDY_DATA",
+    "steps": 50,
+    "warmup_steps": 5
+  },
+  "environment": {
+    "cuda": false,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "threads": 1,
+    "torch": "2.6.0+cpu"
+  },
+  "fit_collator_fixture": {
+    "edge_count_per_graph": 35,
+    "finite_loss": true,
+    "fixture_theories": 16,
+    "logit_shape": [
+      512
+    ],
+    "parameter_gradients_finite": true,
+    "queries_per_theory": 32,
+    "status": "MECHANICS_ONLY_NO_FIT",
+    "tensor_shapes": [
+      [
+        512,
+        16,
+        16
+      ],
+      [
+        512,
+        16,
+        16
+      ],
+      [
+        512,
+        16
+      ],
+      [
+        512,
+        16
+      ],
+      [
+        512
+      ]
+    ]
+  },
+  "fixture_contract": "No R84 rows read; no R85 fit/dev/confirmation examples generated; synthetic labels in cost path are only load-shaping placeholders.",
+  "hand_authored_cases": [
+    {
+      "expected": 1,
+      "id": "reachable_depth1",
+      "initial_prediction": 1
+    },
+    {
+      "expected": 1,
+      "id": "reachable_depth4",
+      "initial_prediction": 1
+    },
+    {
+      "expected": 1,
+      "id": "reachable_depth8",
+      "initial_prediction": 1
+    },
+    {
+      "expected": 0,
+      "id": "unreachable",
+      "initial_prediction": 1
+    }
+  ],
+  "numpy_replay_max_abs_logit_error": 3.725290298461914e-09,
+  "numpy_replay_rows": [
+    {
+      "abs_logit_difference": 0.0,
+      "id": "reachable_depth1"
+    },
+    {
+      "abs_logit_difference": 1.862645149230957e-09,
+      "id": "reachable_depth4"
+    },
+    {
+      "abs_logit_difference": 0.0,
+      "id": "reachable_depth8"
+    },
+    {
+      "abs_logit_difference": 3.725290298461914e-09,
+      "id": "unreachable"
+    }
+  ],
+  "parameter_count": 87169,
+  "permutation_equivariance_max_abs_logit_error": 0.0,
+  "permutation_equivariance_rows": [
+    {
+      "absolute_difference": 0.0,
+      "id": "reachable_depth1",
+      "logit_original": 0.01039067655801773,
+      "logit_permuted": 0.01039067655801773
+    },
+    {
+      "absolute_difference": 0.0,
+      "id": "reachable_depth4",
+      "logit_original": 0.0025079119950532913,
+      "logit_permuted": 0.0025079119950532913
+    },
+    {
+      "absolute_difference": 0.0,
+      "id": "reachable_depth8",
+      "logit_original": 0.004787776619195938,
+      "logit_permuted": 0.004787776619195938
+    },
+    {
+      "absolute_difference": 0.0,
+      "id": "unreachable",
+      "logit_original": 0.012911353260278702,
+      "logit_permuted": 0.012911353260278702
+    }
+  ]
+}

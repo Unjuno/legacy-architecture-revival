@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/legacy-architecture-revival/experiments/natlog_h1/run_synthetic_full_path_attempt001.py", line 227, in <module>
+    print(json.dumps(run(), indent=2, sort_keys=True))
+                     ^^^^^
+  File "/workspace/legacy-architecture-revival/experiments/natlog_h1/run_synthetic_full_path_attempt001.py", line 200, in run
+    rows = [execute_case(nlp, table, case) for case in CASES]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/legacy-architecture-revival/experiments/natlog_h1/run_synthetic_full_path_attempt001.py", line 176, in execute_case
+    matches = {key: observed[key] == value for key, value in expected.items()}
+                    ~~~~~~~~^^^^^
+KeyError: 'relation'

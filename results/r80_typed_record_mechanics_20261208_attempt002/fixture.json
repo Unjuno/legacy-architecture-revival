@@ -1,0 +1,33 @@
+{
+  "benchmark_claim": false,
+  "compiled_qes": [
+    "query(state(road,safe)).",
+    "evidence(not state(weather,cloudy),true).\nquery(state(road,safe)).",
+    "evidence(not state(weather,sunny),true).\nquery(not state(road,safe))."
+  ],
+  "compiled_rules": [
+    "0.700::state(weather,sunny); 0.200::state(weather,cloudy).",
+    "0.800::state(road,safe) :- state(weather,sunny).",
+    "0.400::state(road,safe) :- not state(weather,cloudy)."
+  ],
+  "expected_answer_count": 3,
+  "independent_oracle_qe_suffixes": [
+    "query(road_safe).\n",
+    "evidence(not weather_cloudy,true).\nquery(road_safe).\n",
+    "evidence(not weather_sunny,true).\nquery(not road_safe).\n"
+  ],
+  "independent_oracle_rules": "0.700::weather_sunny; 0.200::weather_cloudy.\n0.800::road_safe :- weather_sunny.\n0.400::road_safe :- not weather_cloudy.\n",
+  "invalid_records_rejected": 6,
+  "qe_records": [
+    "type:qe; evidence:none; query:road=safe",
+    "type:qe; evidence:not weather=cloudy; query:road=safe",
+    "type:qe; evidence:not weather=sunny; query:not road=safe"
+  ],
+  "records": [
+    "type:ad; body:none; outcomes:weather=sunny@0.700,weather=cloudy@0.200; residual:0.100",
+    "type:rule; p:0.800; head:road=safe; body:weather=sunny",
+    "type:rule; p:0.400; head:road=safe; body:not weather=cloudy"
+  ],
+  "scope": "project-authored synthetic mechanics; no dataset, labels, model, or benchmark",
+  "status": "FIXTURE_GENERATED_AWAITING_INDEPENDENT_SOLVER_REPLAY"
+}

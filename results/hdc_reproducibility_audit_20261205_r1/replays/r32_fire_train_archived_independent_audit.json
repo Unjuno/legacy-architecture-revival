@@ -1,0 +1,19 @@
+{
+  "A_B_OOF_scores_thresholds_predictions_match": true,
+  "A_B_prototypes_match": true,
+  "OOF_metrics_match": true,
+  "audit": "PASS_R32_INDEPENDENT_CORRECTED_TRAIN_H1_REPLAY",
+  "dev_opened_by_verifier": false,
+  "elapsed_s": 1808.8146493019885,
+  "pair_ids_and_targets_match": true,
+  "pairs": 69019,
+  "rows": 2117,
+  "sentence_groups": 2109,
+  "source": {
+    "bytes": 5445985,
+    "git_blob_sha1": "342d7f02b88a86657610bffc5f72e2c18b23b7e4",
+    "sha256": "34c4fe9b6cc59338aceda1493ddc5a3385d2f007056825329f9b00c80f8f1372"
+  },
+  "test_opened": false,
+  "verifier_sha256": "2442259ea6e135e2f9637e732d868f3acc25a55d2294e2e619d7f6aff6bf0d9e"
+}

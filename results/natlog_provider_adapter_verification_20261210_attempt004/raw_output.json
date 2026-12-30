@@ -1,0 +1,107 @@
+{
+  "learned_synthetic_checks": {
+    "B_minilm_head": {
+      "binary_predictions": true,
+      "direct_prediction": 0,
+      "evidence_valid": true,
+      "exactly_two_swapped_calls": true,
+      "feature_shape": [
+        12,
+        768
+      ],
+      "finite_coefficients": true,
+      "observed_direction_calls": [
+        [
+          "token0",
+          "target0"
+        ],
+        [
+          "target0",
+          "token0"
+        ]
+      ],
+      "prediction_count": 12,
+      "query_evidence": "FALLBACK_REQUIRED",
+      "reverse_feature_prediction": 0
+    },
+    "C_tfidf": {
+      "evidence_valid": true,
+      "query_evidence": "FALLBACK_REQUIRED",
+      "rows": 12,
+      "vocabulary_size": 180
+    }
+  },
+  "miniLM_encoder_loaded": false,
+  "new_lexical_queries_added": false,
+  "registered_plan": "research/NATLOG_PROVIDER_ADAPTER_AMENDMENT_001_20261210.md",
+  "seconds": 0.4077536830009194,
+  "status": "PASS_DATA_FREE_PROVIDER_ADAPTERS",
+  "synthetic_fit_only": true,
+  "whic_fracas_payload_accessed": false,
+  "wordnet_example_sentences_used": false,
+  "wordnet_existing_registered_cases": [
+    {
+      "expected": "LEFT_ENTAILS_RIGHT",
+      "left": "sparrow",
+      "observed": "LEFT_ENTAILS_RIGHT",
+      "pass": true,
+      "right": "bird"
+    },
+    {
+      "expected": "RIGHT_ENTAILS_LEFT",
+      "left": "bird",
+      "observed": "RIGHT_ENTAILS_LEFT",
+      "pass": true,
+      "right": "sparrow"
+    },
+    {
+      "expected": "LEFT_ENTAILS_RIGHT",
+      "left": "salmon",
+      "observed": "LEFT_ENTAILS_RIGHT",
+      "pass": true,
+      "right": "fish"
+    },
+    {
+      "expected": "RIGHT_ENTAILS_LEFT",
+      "left": "fish",
+      "observed": "RIGHT_ENTAILS_LEFT",
+      "pass": true,
+      "right": "salmon"
+    },
+    {
+      "expected": "LEFT_ENTAILS_RIGHT",
+      "left": "dolphin",
+      "observed": "LEFT_ENTAILS_RIGHT",
+      "pass": true,
+      "right": "mammal"
+    },
+    {
+      "expected": "RIGHT_ENTAILS_LEFT",
+      "left": "mammal",
+      "observed": "RIGHT_ENTAILS_LEFT",
+      "pass": true,
+      "right": "dolphin"
+    },
+    {
+      "expected": "LEFT_ENTAILS_RIGHT",
+      "left": "robin",
+      "observed": "LEFT_ENTAILS_RIGHT",
+      "pass": true,
+      "right": "bird"
+    },
+    {
+      "expected": "RIGHT_ENTAILS_LEFT",
+      "left": "bird",
+      "observed": "RIGHT_ENTAILS_LEFT",
+      "pass": true,
+      "right": "robin"
+    },
+    {
+      "expected": "OOV",
+      "left": "legacy_unseen_wn_audit_probe_2026",
+      "observed": "OOV",
+      "pass": true,
+      "right": "fish"
+    }
+  ]
+}

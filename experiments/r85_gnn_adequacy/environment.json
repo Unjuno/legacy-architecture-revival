@@ -1,0 +1,19 @@
+{
+  "captured_utc_date": "2026-12-07",
+  "cpu_model": "AMD EPYC 9V74 virtualized host",
+  "cuda_available": false,
+  "device": "CPU",
+  "energy": "NOT_MEASURED",
+  "kernel": "6.18.64",
+  "networkx": "3.7",
+  "note": "Cloud virtualized environment; clock/governor and physical power measurement unavailable.",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "precision": "float32",
+  "python": "3.12.14",
+  "status": "pre_data_environment_snapshot",
+  "torch": "2.6.0+cpu",
+  "torch_interop_threads": 1,
+  "torch_intraop_threads": 1,
+  "visible_cpus": 5
+}

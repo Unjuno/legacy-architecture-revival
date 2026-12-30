@@ -1,0 +1,21 @@
+{
+  "analysis_implementation_changed": false,
+  "attempt_001_and_002_failures_preserved": true,
+  "attempt_001_verifier_sha256": "8b4284fc0e04afec6be15c8597ece63484c9452fafbed3a5cd178e5ba20ca9c3",
+  "attempt_002_failure_sha256": "fa587baddfc19fe3dd654978309a7b6694c240ba189cf725149ce4ffe3f0f878",
+  "benchmark_report_sha256": "ded4f87458c64cc1adaa48d2222c8a2d304c34a0d5ae663f4388df51f0401d4e",
+  "code_lock_sha256": "3e1092de4f9c54b5b5ac7c861fe100f416735cb8ff53ff7317285a9aeb5398a7",
+  "corrected_verifier_patch_sha256": "596413b719bbc397dbbbe400d50fde98bb6b48693918817aef92d69e593f179d",
+  "corrected_verifier_sha256": "047fd4403d912226404b5bddac9eb224772268574710457017231bec6e718a8a",
+  "correction_patch_sha256": "69c7aaa5a2cad27b9465bf446b25a7de000810c91bb10a564d23bfb71a2f3294",
+  "correction_scope": "report-artifact dictionary key formatting only; no changes to route outputs or analysis logic",
+  "data_audit_sha256": "bdaf2c0e1f1e0b679d3bacb38673ae12ed50a1272eab10425a136229f96520ff",
+  "final_corrected_verifier_sha256": "047fd4403d912226404b5bddac9eb224772268574710457017231bec6e718a8a",
+  "final_report_sha256": "56dce4dffc6db58493291e5a96915b3cc1b097ed70554e54c032c25604a443ea",
+  "final_report_status": "H3_PASS_NARROW_SYNTHETIC_TASK",
+  "frozen_analysis_logic_unchanged": true,
+  "original_frozen_verifier_sha256": "d83b040eb4d93b34706691cfd4bb8d3424ed5b94a45194c18db507558f685d1e",
+  "outcome_reviewed_before_correction": false,
+  "report_format_changed": true,
+  "status": "TWO_POST_RUN_JSON_REPORT_SERIALIZATION_CORRECTIONS"
+}

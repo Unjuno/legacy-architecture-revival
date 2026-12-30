@@ -1,0 +1,39 @@
+{
+  "cross_split_overlap_pair_groups": 1,
+  "parser_model": "en_core_web_sm 3.8.0",
+  "payload_rows_emitted": false,
+  "source_commit": "d3847c4009874017b39680d942755ebfcd0f6965",
+  "splits": {
+    "dev": {
+      "eligible": 1631,
+      "negative": 1358,
+      "negative_proxy_counts": {
+        "EXACT_REVERSED_POSITIVE_COUNTERPART": 273,
+        "NO_EXACT_COUNTERPART_FOUND": 1085
+      },
+      "positive": 273,
+      "seed7301_negative_recall": {
+        "B": {
+          "exact_reversed_positive_counterpart": 0.9963369963369964,
+          "no_exact_counterpart_found": 0.9235023041474655
+        },
+        "C": {
+          "exact_reversed_positive_counterpart": 1.0,
+          "no_exact_counterpart_found": 1.0
+        }
+      }
+    },
+    "train": {
+      "eligible": 15002,
+      "negative": 11485,
+      "negative_proxy_counts": {
+        "EXACT_REVERSED_POSITIVE_COUNTERPART": 3517,
+        "NO_EXACT_COUNTERPART_FOUND": 7968
+      },
+      "positive": 3517
+    }
+  },
+  "status": "PASS_INDEPENDENT_LABEL_PROXY_REPLAY",
+  "test_accessed": false,
+  "test_fetched": false
+}

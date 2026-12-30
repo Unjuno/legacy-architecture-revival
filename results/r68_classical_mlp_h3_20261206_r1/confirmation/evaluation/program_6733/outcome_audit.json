@@ -1,0 +1,13 @@
+{
+  "bootstrap_sha256": "29f131acb612e0c1cce33654404bc45d5c479ad564bb1dd2d358f980b5912182",
+  "data_sha256": "182cacf51509c0288f89a389c6fe4077eedb0872a3fba87b299906e3faaba767",
+  "errors": 0,
+  "first_errors": [],
+  "metrics_sha256": "11bc96622e2cb59c7684fc0ccc63a2217ac096ac5339650991ab928172f5d91b",
+  "prediction_rows": 115200,
+  "predictions_sha256": "014296aa51932fa0592960d0ac4ae1e7ecbfcb2d6bfdd7e1b78bad46a05c5a8a",
+  "program_seed": 6733,
+  "replayed_queries": 115200,
+  "status": "PASS",
+  "study_id": "R68"
+}

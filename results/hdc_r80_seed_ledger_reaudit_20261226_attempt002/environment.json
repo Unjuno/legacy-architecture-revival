@@ -1,0 +1,10 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "not reported",
+  "git_commit": "6a36ed3bc7298873a52488d3ecf49b24ddef1238",
+  "network_or_paid_api": false,
+  "models_loaded": false,
+  "task_rows_loaded": false,
+  "problog_replay": false
+}

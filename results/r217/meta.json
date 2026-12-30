@@ -1,0 +1,15 @@
+{
+  "data_ns": 194329628,
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "numpy": "2.3.5",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "setup_ns": 3341616193,
+  "setup_peak_KiB": 287116,
+  "prepare_ns": 22552958,
+  "index_bytes": 4325376,
+  "prepare_peak_KiB": 287116,
+  "panel_ns": 22664129,
+  "panel_bytes": 3213500,
+  "panel_peak_KiB": 287116,
+  "peak_KiB": 287116
+}

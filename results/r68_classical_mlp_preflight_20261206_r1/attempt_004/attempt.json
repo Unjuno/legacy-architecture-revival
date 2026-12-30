@@ -1,0 +1,9 @@
+{
+  "study_id": "R68",
+  "attempt": 4,
+  "status": "FIXTURE_RUNNER_IMPORT_ABORTED",
+  "registered_data_generated": false,
+  "failure": "The mechanics script was launched by path and the repository root was not on sys.path, so its experiments namespace import failed before any assertions ran.",
+  "impact": "No research data or outcomes were accessed.",
+  "action": "Add the repository root to sys.path and rerun the same fixtures."
+}

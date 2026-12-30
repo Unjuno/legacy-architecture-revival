@@ -1,0 +1,93 @@
+{
+  "arms": {
+    "A": {
+      "exact": 364,
+      "by_seed": [
+        122,
+        118,
+        124
+      ],
+      "accuracy": 0.9944254557291666,
+      "total_ns": 7061840619,
+      "local_ns_min_median_max": [
+        2932381.0,
+        15475348.0,
+        102502077.0
+      ],
+      "supply_ns": 1048373930,
+      "acquire_ns": 328457635,
+      "build_ns": 5766979202,
+      "weight_ns": 2725451,
+      "execute_ns": 164464746
+    },
+    "G": {
+      "exact": 317,
+      "by_seed": [
+        103,
+        108,
+        106
+      ],
+      "accuracy": 0.9796549479166666,
+      "total_ns": 7260972511,
+      "local_ns_min_median_max": [
+        3888268.0,
+        15271612.5,
+        97846181.0
+      ],
+      "supply_ns": 1386368399,
+      "acquire_ns": 671375231,
+      "build_ns": 5630288003,
+      "weight_ns": 3233336,
+      "execute_ns": 161785483
+    },
+    "F": {
+      "exact": 286,
+      "by_seed": [
+        92,
+        96,
+        98
+      ],
+      "accuracy": 0.9696248372395834,
+      "total_ns": 6245184652,
+      "local_ns_min_median_max": [
+        2930765.0,
+        13326997.5,
+        101418181.0
+      ],
+      "supply_ns": 962353191,
+      "acquire_ns": 239321755,
+      "build_ns": 5032650660,
+      "weight_ns": 3251272,
+      "execute_ns": 167632239
+    }
+  },
+  "tests": {
+    "G-F_exact": {
+      "delta": 0.08072916666666667,
+      "lo": 0.028645833333333332,
+      "hi": 0.13541666666666666,
+      "status": "UNCERTAIN",
+      "exact_gains": 49,
+      "exact_losses": 18,
+      "exact_same": 317
+    },
+    "G-A_accuracy": {
+      "delta": -0.0147705078125,
+      "lo": -0.0211181640625,
+      "hi": -0.008870442708333334,
+      "status": "UNCERTAIN",
+      "exact_gains": 2,
+      "exact_losses": 49,
+      "exact_same": 333
+    },
+    "G-A_time": {
+      "delta": -0.028198298820881318,
+      "lo": -0.07413779884324553,
+      "hi": 0.017758852804441706,
+      "status": "FAIL",
+      "exact_gains": 2,
+      "exact_losses": 49,
+      "exact_same": 333
+    }
+  }
+}

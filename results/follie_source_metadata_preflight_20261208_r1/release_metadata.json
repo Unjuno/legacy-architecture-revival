@@ -1,0 +1,117 @@
+{
+  "checked_at_utc": "2026-12-08T07:54:44.662337+00:00",
+  "checker_sha256": "a3d5044d0cc9aa89b24cb9847e1789c676cfa50defb92631f44e3289aafa6abf",
+  "checks": {
+    "hf_test_equals_paper_test_source_sum": true,
+    "hf_total_equals_paper_table4": true,
+    "hf_train_equals_paper_sick_train": true,
+    "hf_validation_equals_paper_dev_source_sum": true,
+    "no_dataset_row_payload_requested": true,
+    "split_rows_sum_to_total": true
+  },
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "github": {
+    "commit_date": "2026-09-07T17:36:22Z",
+    "dataset_files_requested": false,
+    "default_branch": "main",
+    "html_url": "https://github.com/mskandalis/follie-dataset",
+    "metadata_paths_only": [
+      {
+        "blob_sha": "7d9bd9227766a571978ef5512366e74d6fc0308f",
+        "path": "LICENSE",
+        "size_bytes": 1299
+      },
+      {
+        "blob_sha": "eda4c1d62c533dde0a85cb6136bc2ab15753748e",
+        "path": "README.md",
+        "size_bytes": 4378
+      },
+      {
+        "blob_sha": "7c13b9332f9fad95333909f00230581de440b0b3",
+        "path": "daccord_test_fr_fol.tsv",
+        "size_bytes": 1052064
+      },
+      {
+        "blob_sha": "668024cdcfc921b5e2dbee0fb4b764035d187c0f",
+        "path": "fracas_test_fr_fol.tsv",
+        "size_bytes": 244565
+      },
+      {
+        "blob_sha": "94faf308b267e68d898e4635fa97079f9d187a61",
+        "path": "gqnli_test_fr_fol.tsv",
+        "size_bytes": 219414
+      },
+      {
+        "blob_sha": "3e72780811941d98bfca5ca968548990d1fac243",
+        "path": "rte3_dev_fr_fol.tsv",
+        "size_bytes": 849558
+      },
+      {
+        "blob_sha": "fd60dceffefa08725303cc3ef5635297f58a49b7",
+        "path": "rte3_test_fr_fol.tsv",
+        "size_bytes": 772630
+      },
+      {
+        "blob_sha": "5ae3ce193787c1c8ae318d3ce24ef7c43770954c",
+        "path": "sick_train-dev-test_fr_fol.tsv",
+        "size_bytes": 4430892
+      },
+      {
+        "blob_sha": "b3e54f6c39392e5c9cec55483cee66c9e3417319",
+        "path": "xnli_dev_fr_fol.tsv",
+        "size_bytes": 1632350
+      },
+      {
+        "blob_sha": "0efd30212d9f9cb37d4a71ea67dd839b6e469bc1",
+        "path": "xnli_test_fr_fol.tsv",
+        "size_bytes": 3233824
+      }
+    ],
+    "pinned_commit": "ff57bb25eb063bcb97e505608c85e66e89cd690b",
+    "repository": "mskandalis/follie-dataset",
+    "repository_license": "BSD-2-Clause",
+    "tree_truncated": false
+  },
+  "huggingface": {
+    "columns": 22,
+    "dataset": "maximoss/follie",
+    "gated": false,
+    "license": "cc-by-nc-sa-4.0",
+    "parquet_urls_requested": false,
+    "private": false,
+    "revision": "7fdca9873c0e988b08a4f426c70209cc9aef018b",
+    "revision_matches_api": true,
+    "row_payload_requested": false,
+    "split_rows": {
+      "test": 11966,
+      "train": 4423,
+      "validation": 3594
+    },
+    "splits": [
+      {
+        "config": "default",
+        "dataset": "maximoss/follie",
+        "split": "train"
+      },
+      {
+        "config": "default",
+        "dataset": "maximoss/follie",
+        "split": "validation"
+      },
+      {
+        "config": "default",
+        "dataset": "maximoss/follie",
+        "split": "test"
+      }
+    ],
+    "total_rows": 19983
+  },
+  "paper_table4_source_counts": {
+    "test_daccord_fracas_gqnli_rte3_sick_xnli": 11966,
+    "train_sick_fr": 4423,
+    "validation_rte3_dev_sick_dev_xnli_dev": 3594
+  }
+}

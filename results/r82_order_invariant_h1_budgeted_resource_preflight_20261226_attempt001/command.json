@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/tmp/legacy-r82-followup-venv/bin/python",
+    "experiments/r82_typed_ir/profile_followup_resources.py",
+    "--model-dir",
+    "/tmp/legacy-r82-followup-model",
+    "--epochs",
+    "2",
+    "--fit-rows",
+    "1899"
+  ],
+  "cwd": ".",
+  "exit_code": 0
+}

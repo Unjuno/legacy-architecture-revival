@@ -1,0 +1,23 @@
+{
+  "bnma_asset_sha256": "20fee777c7679b74ee77e37bafd677d2da621b0bae476296e4e5b15f338b6f94",
+  "candidate_minus_fit_target_execution": 0.0,
+  "candidate_minus_gold": -0.0019449680000000191,
+  "evidence": {
+    "VENTMACH": "NORMAL"
+  },
+  "evidence_mass": 0.8380000000000001,
+  "fit_target_ProbLog_execution": 0.24668883199999997,
+  "limits": [
+    "Shares only the DNE parser with the full-joint comparison script; inference is an independent algorithm.",
+    "Does not establish whether BNMA record 79 is QUITE's authoritative source version.",
+    "The official gold-label discrepancy remains unexplained."
+  ],
+  "method": "Float64 factor construction, evidence restriction, multiplication, and sum elimination; no full-joint enumeration.",
+  "official_fit_gold": 0.2486338,
+  "posterior": 0.24668883199999997,
+  "query": {
+    "node": "PRESS",
+    "state": "LOW"
+  },
+  "study": "Independent factor variable-elimination check of QUITE ALARM/alarm0 QE index 2"
+}

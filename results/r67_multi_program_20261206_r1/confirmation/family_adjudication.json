@@ -1,0 +1,224 @@
+{
+  "errors": [],
+  "overall_goal_status": "ACTIVE",
+  "program_family_status": "PASS",
+  "program_reports": {
+    "6673": {
+      "errors": [],
+      "overall_goal_status": "ACTIVE",
+      "overall_scope": "one of three independently sampled synthetic balanced one-step programs",
+      "per_seed": {
+        "41": {
+          "ci95_pp": [
+            -0.026041666666666668,
+            -0.002604166666666667
+          ],
+          "paired_ci_pass": true,
+          "point_retention_pass": true,
+          "rss_pass": true,
+          "size_pass": true,
+          "student_accuracy": 1.0,
+          "student_peak_rss_kib": 47616,
+          "table_bytes": 498,
+          "teacher_accuracy": 0.9998697916666667,
+          "teacher_accuracy_pass": true,
+          "teacher_checkpoint_bytes": 176823,
+          "teacher_minus_student_pp": -0.013020833333333334,
+          "teacher_peak_rss_kib": 213048,
+          "throughput_pass": true,
+          "throughput_ratio_student_over_teacher": 10.852097426351703
+        },
+        "53": {
+          "ci95_pp": [
+            -0.08854166666666666,
+            -0.0390625
+          ],
+          "paired_ci_pass": true,
+          "point_retention_pass": true,
+          "rss_pass": true,
+          "size_pass": true,
+          "student_accuracy": 1.0,
+          "student_peak_rss_kib": 47616,
+          "table_bytes": 498,
+          "teacher_accuracy": 0.999375,
+          "teacher_accuracy_pass": true,
+          "teacher_checkpoint_bytes": 176823,
+          "teacher_minus_student_pp": -0.0625,
+          "teacher_peak_rss_kib": 213280,
+          "throughput_pass": true,
+          "throughput_ratio_student_over_teacher": 10.3592094449535
+        },
+        "67": {
+          "ci95_pp": [
+            -0.08333333333333334,
+            -0.03385416666666667
+          ],
+          "paired_ci_pass": true,
+          "point_retention_pass": true,
+          "rss_pass": true,
+          "size_pass": true,
+          "student_accuracy": 1.0,
+          "student_peak_rss_kib": 47488,
+          "table_bytes": 498,
+          "teacher_accuracy": 0.9994270833333333,
+          "teacher_accuracy_pass": true,
+          "teacher_checkpoint_bytes": 176823,
+          "teacher_minus_student_pp": -0.057291666666666664,
+          "teacher_peak_rss_kib": 213076,
+          "throughput_pass": true,
+          "throughput_ratio_student_over_teacher": 10.368274527196851
+        }
+      },
+      "program_seed": 6673,
+      "status": "PASS",
+      "study_id": "R67"
+    },
+    "6689": {
+      "errors": [],
+      "overall_goal_status": "ACTIVE",
+      "overall_scope": "one of three independently sampled synthetic balanced one-step programs",
+      "per_seed": {
+        "41": {
+          "ci95_pp": [
+            -0.026041666666666668,
+            -0.002604166666666667
+          ],
+          "paired_ci_pass": true,
+          "point_retention_pass": true,
+          "rss_pass": true,
+          "size_pass": true,
+          "student_accuracy": 1.0,
+          "student_peak_rss_kib": 47616,
+          "table_bytes": 498,
+          "teacher_accuracy": 0.9998697916666667,
+          "teacher_accuracy_pass": true,
+          "teacher_checkpoint_bytes": 176823,
+          "teacher_minus_student_pp": -0.013020833333333334,
+          "teacher_peak_rss_kib": 213148,
+          "throughput_pass": true,
+          "throughput_ratio_student_over_teacher": 10.551982867501636
+        },
+        "53": {
+          "ci95_pp": [
+            -0.09375,
+            -0.04166666666666667
+          ],
+          "paired_ci_pass": true,
+          "point_retention_pass": true,
+          "rss_pass": true,
+          "size_pass": true,
+          "student_accuracy": 1.0,
+          "student_peak_rss_kib": 47616,
+          "table_bytes": 498,
+          "teacher_accuracy": 0.9993229166666666,
+          "teacher_accuracy_pass": true,
+          "teacher_checkpoint_bytes": 176823,
+          "teacher_minus_student_pp": -0.06770833333333334,
+          "teacher_peak_rss_kib": 213248,
+          "throughput_pass": true,
+          "throughput_ratio_student_over_teacher": 10.37168055096775
+        },
+        "67": {
+          "ci95_pp": [
+            -0.14583333333333334,
+            -0.08072916666666667
+          ],
+          "paired_ci_pass": true,
+          "point_retention_pass": true,
+          "rss_pass": true,
+          "size_pass": true,
+          "student_accuracy": 1.0,
+          "student_peak_rss_kib": 47616,
+          "table_bytes": 498,
+          "teacher_accuracy": 0.9988802083333334,
+          "teacher_accuracy_pass": true,
+          "teacher_checkpoint_bytes": 176823,
+          "teacher_minus_student_pp": -0.11197916666666667,
+          "teacher_peak_rss_kib": 213232,
+          "throughput_pass": true,
+          "throughput_ratio_student_over_teacher": 10.648166955254396
+        }
+      },
+      "program_seed": 6689,
+      "status": "PASS",
+      "study_id": "R67"
+    },
+    "6701": {
+      "errors": [],
+      "overall_goal_status": "ACTIVE",
+      "overall_scope": "one of three independently sampled synthetic balanced one-step programs",
+      "per_seed": {
+        "41": {
+          "ci95_pp": [
+            -0.11197916666666667,
+            -0.05468750000000001
+          ],
+          "paired_ci_pass": true,
+          "point_retention_pass": true,
+          "rss_pass": true,
+          "size_pass": true,
+          "student_accuracy": 1.0,
+          "student_peak_rss_kib": 47616,
+          "table_bytes": 498,
+          "teacher_accuracy": 0.9991666666666666,
+          "teacher_accuracy_pass": true,
+          "teacher_checkpoint_bytes": 176823,
+          "teacher_minus_student_pp": -0.08333333333333334,
+          "teacher_peak_rss_kib": 213108,
+          "throughput_pass": true,
+          "throughput_ratio_student_over_teacher": 11.067534996826716
+        },
+        "53": {
+          "ci95_pp": [
+            -0.09635416666666667,
+            -0.04427083333333333
+          ],
+          "paired_ci_pass": true,
+          "point_retention_pass": true,
+          "rss_pass": true,
+          "size_pass": true,
+          "student_accuracy": 1.0,
+          "student_peak_rss_kib": 47616,
+          "table_bytes": 498,
+          "teacher_accuracy": 0.999296875,
+          "teacher_accuracy_pass": true,
+          "teacher_checkpoint_bytes": 176823,
+          "teacher_minus_student_pp": -0.0703125,
+          "teacher_peak_rss_kib": 213004,
+          "throughput_pass": true,
+          "throughput_ratio_student_over_teacher": 10.527052103734011
+        },
+        "67": {
+          "ci95_pp": [
+            -0.07291666666666667,
+            -0.028645833333333332
+          ],
+          "paired_ci_pass": true,
+          "point_retention_pass": true,
+          "rss_pass": true,
+          "size_pass": true,
+          "student_accuracy": 1.0,
+          "student_peak_rss_kib": 47616,
+          "table_bytes": 498,
+          "teacher_accuracy": 0.9995052083333333,
+          "teacher_accuracy_pass": true,
+          "teacher_checkpoint_bytes": 176823,
+          "teacher_minus_student_pp": -0.04947916666666667,
+          "teacher_peak_rss_kib": 213260,
+          "throughput_pass": true,
+          "throughput_ratio_student_over_teacher": 10.361351376465096
+        }
+      },
+      "program_seed": 6701,
+      "status": "PASS",
+      "study_id": "R67"
+    }
+  },
+  "program_statuses": {
+    "6673": "PASS",
+    "6689": "PASS",
+    "6701": "PASS"
+  },
+  "scope": "three independently sampled synthetic balanced nonrecursive one-step rule programs",
+  "study_id": "R67"
+}

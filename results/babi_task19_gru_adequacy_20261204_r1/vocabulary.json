@@ -1,0 +1,20 @@
+{
+  "<BOS>": 0,
+  "<D>": 1,
+  "<O>": 2,
+  "<PAD>": 3,
+  "<Q>": 4,
+  "<S>": 5,
+  "<SRC>": 6,
+  "<TGT>": 7,
+  "bathroom": 8,
+  "bedroom": 9,
+  "east": 10,
+  "garden": 11,
+  "hallway": 12,
+  "kitchen": 13,
+  "north": 14,
+  "office": 15,
+  "south": 16,
+  "west": 17
+}

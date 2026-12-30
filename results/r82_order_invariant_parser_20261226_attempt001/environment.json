@@ -1,0 +1,9 @@
+{
+  "base_head": "8ba7c84b53ef9ec6f5e69d7f4e1b06a54aa062dc",
+  "worktree_dirty_during_run": true,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "logical_cpus": 5,
+  "dependencies": "Python standard library plus repository parser/compiler; no model or external data"
+}

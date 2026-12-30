@@ -1,0 +1,26 @@
+{
+  "one": {
+    "n": 152,
+    "eligible": 130,
+    "exact": {
+      "consensus": 130,
+      "long": 130
+    }
+  },
+  "two": {
+    "n": 69,
+    "eligible": 52,
+    "exact": {
+      "consensus": 25,
+      "long": 25
+    }
+  },
+  "many": {
+    "n": 163,
+    "eligible": 97,
+    "exact": {
+      "consensus": 19,
+      "long": 15
+    }
+  }
+}

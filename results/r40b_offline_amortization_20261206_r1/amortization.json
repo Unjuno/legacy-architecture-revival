@@ -1,0 +1,77 @@
+{
+  "does_not_change_registered_r40b_h2": "PASS",
+  "inputs": {
+    "results/r40_babi_task03_h1_h2_h3_20261205_r1/profile.json": "f485512007f64e76282143a6e1b77b0313e5f218e94298b8f045485b13ed1e38",
+    "results/r40b_h2_test_confirmation_20261206_r1/predictions_C_seed4101.jsonl": "1c222e0f410468b37fff60f8d03efad25055d1118f8eeb421cbff124e028f42d",
+    "results/r40b_h2_test_confirmation_20261206_r1/predictions_C_seed4102.jsonl": "92fa4f0c692316d14cf4b30e7890d6f2e49b3df8613006c90c0daab047d32645",
+    "results/r40b_h2_test_confirmation_20261206_r1/predictions_C_seed4103.jsonl": "ade57f3bfaba57f5abd5994566de9757233465f43f023e2ca03299c6e9ee3297",
+    "results/r40b_h2_test_confirmation_20261206_r1/predictions_D.jsonl": "11c179bfb0544c52325305ac772d9b6559eb41cce793fefe5ba725e9e7f81121",
+    "results/r40b_h2_test_confirmation_20261206_r1/profile.json": "1506f560610d2d8d78ad963b7f8ff84ba1695d2005fd599cbbf9ba373dd1d9bd"
+  },
+  "limitations": [
+    "The break-even values are post-hoc point estimates, not a preregistered decision gate or independent confirmation.",
+    "One small synthetic test release and one CPU/backend do not support workload-general predictions.",
+    "Teacher labeling cost is counted as incremental in the main scenario; the alternative excludes it only if those labels or teacher outputs already exist.",
+    "Per-query sample timings are replay data from the already-scored test and are not used to tune models or gates.",
+    "No energy, monetary cost, opportunity cost, maintenance cost, or model-development labor is included."
+  ],
+  "per_seed": {
+    "4101": {
+      "break_even_formula": "ceil((offline + C non-query overhead - D non-query overhead)/(D mean query - C mean query))",
+      "incremental_teacher_plus_student_offline_seconds": 70.29858633497497,
+      "queries_to_break_even_excluding_teacher_label_extraction": 26,
+      "queries_to_break_even_including_teacher_label_extraction": 1224,
+      "student_correct": 1000,
+      "student_fit_seconds": 1.9459731959796045,
+      "student_mean_measured_query_seconds": 0.024309820187,
+      "student_median_measured_query_seconds": 0.020345843,
+      "student_worker_non_query_overhead_seconds": 1.0680303170027088,
+      "teacher_mean_measured_query_seconds": 0.081360145456,
+      "teacher_median_measured_query_seconds": 0.06806644249999999,
+      "teacher_train_label_extraction_seconds": 68.35261313899537,
+      "teacher_worker_non_query_overhead_seconds": 1.5529634800016652,
+      "test_queries": 1000
+    },
+    "4102": {
+      "break_even_formula": "ceil((offline + C non-query overhead - D non-query overhead)/(D mean query - C mean query))",
+      "incremental_teacher_plus_student_offline_seconds": 69.52096967500984,
+      "queries_to_break_even_excluding_teacher_label_extraction": 12,
+      "queries_to_break_even_including_teacher_label_extraction": 1229,
+      "student_correct": 1000,
+      "student_fit_seconds": 1.1683565360144712,
+      "student_mean_measured_query_seconds": 0.025186092982,
+      "student_median_measured_query_seconds": 0.021043979499999997,
+      "student_worker_non_query_overhead_seconds": 1.0501763009992722,
+      "teacher_mean_measured_query_seconds": 0.081360145456,
+      "teacher_median_measured_query_seconds": 0.06806644249999999,
+      "teacher_train_label_extraction_seconds": 68.35261313899537,
+      "teacher_worker_non_query_overhead_seconds": 1.5529634800016652,
+      "test_queries": 1000
+    },
+    "4103": {
+      "break_even_formula": "ceil((offline + C non-query overhead - D non-query overhead)/(D mean query - C mean query))",
+      "incremental_teacher_plus_student_offline_seconds": 69.50966536300257,
+      "queries_to_break_even_excluding_teacher_label_extraction": 12,
+      "queries_to_break_even_including_teacher_label_extraction": 1213,
+      "student_correct": 1000,
+      "student_fit_seconds": 1.1570522240072023,
+      "student_mean_measured_query_seconds": 0.024457524987,
+      "student_median_measured_query_seconds": 0.020236399500000002,
+      "student_worker_non_query_overhead_seconds": 1.0408285699990643,
+      "teacher_mean_measured_query_seconds": 0.081360145456,
+      "teacher_median_measured_query_seconds": 0.06806644249999999,
+      "teacher_train_label_extraction_seconds": 68.35261313899537,
+      "teacher_worker_non_query_overhead_seconds": 1.5529634800016652,
+      "test_queries": 1000
+    }
+  },
+  "scope": "One 200-story/1,000-query synthetic bAbI Task 3 test member, one CPU host; arithmetic on archived measurements only.",
+  "status": "POSTHOC_DESCRIPTIVE_ONLY",
+  "study_ids": [
+    "R40",
+    "R40b"
+  ],
+  "teacher_test_correct": 1000,
+  "teacher_test_queries": 1000,
+  "teacher_train_label_extraction_seconds": 68.35261313899537
+}

@@ -1,0 +1,20 @@
+{
+  "D": {
+    "ties": 492,
+    "stable": 5440,
+    "reverse": 5429,
+    "uniform_expected": 5437.495263232907,
+    "oracle": 5641,
+    "reverse_gains": 87,
+    "reverse_losses": 98
+  },
+  "Q": {
+    "ties": 629,
+    "stable": 5358,
+    "reverse": 5379,
+    "uniform_expected": 5364.221002051114,
+    "oracle": 5621,
+    "reverse_gains": 155,
+    "reverse_losses": 134
+  }
+}

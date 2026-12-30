@@ -1,0 +1,67 @@
+{
+  "archive": "results/r84_fit_dev_20261207_r1",
+  "imports_generator_or_marker": false,
+  "independent_implementation": "stdlib deque BFS plus NetworkX exact DiGraphMatcher",
+  "isomorphism_pair_checks_after_WL_filter": 0,
+  "split_reports": [
+    {
+      "clusters": 5,
+      "queries": 32000,
+      "split": "fit",
+      "theories": 1000
+    },
+    {
+      "clusters": 5,
+      "queries": 32000,
+      "split": "dev",
+      "theories": 1000
+    },
+    {
+      "fit_rows": 32000,
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "status": "PASS_TRAINING_ARCHIVE_INTEGRITY"
+    },
+    {
+      "accuracy": 0.6925625,
+      "correct": 22162,
+      "file": "dev_predictions_seed_17.jsonl",
+      "predictions_sha256": "b37e7e95396f55c58b27016a2429db99b61eadc36f4c0d915da008ce7bda0797",
+      "rows": 32000,
+      "status": "PASS_INDEPENDENT_DEV_REPLAY"
+    },
+    {
+      "rows": 32000,
+      "status": "PASS_NUMPY_FRESH_PROCESS_REPLAY"
+    },
+    {
+      "accuracy": 0.69165625,
+      "correct": 22133,
+      "file": "dev_predictions_seed_29.jsonl",
+      "predictions_sha256": "79a2dd2a1f32fefd2a1f812323d06587a61f27c1c1616ef968329b310d315a72",
+      "rows": 32000,
+      "status": "PASS_INDEPENDENT_DEV_REPLAY"
+    },
+    {
+      "rows": 32000,
+      "status": "PASS_NUMPY_FRESH_PROCESS_REPLAY"
+    },
+    {
+      "accuracy": 0.6841875,
+      "correct": 21894,
+      "file": "dev_predictions_seed_43.jsonl",
+      "predictions_sha256": "e071ff869f910d9cdcd1c1f055fe55ab90bec7072df0adc29f10768324f34061",
+      "rows": 32000,
+      "status": "PASS_INDEPENDENT_DEV_REPLAY"
+    },
+    {
+      "rows": 32000,
+      "status": "PASS_NUMPY_FRESH_PROCESS_REPLAY"
+    }
+  ],
+  "stage": "fit_dev",
+  "status": "PASS_DATA_AUDIT"
+}

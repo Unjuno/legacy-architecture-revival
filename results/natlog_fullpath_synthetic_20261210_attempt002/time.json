@@ -1,0 +1,8 @@
+{
+  "child_wall_seconds": 1.2864,
+  "child_peak_rss_kib": 141340,
+  "model_load_seconds": 0.4553,
+  "case_full_route_seconds": {"U1": 0.0088093, "D1": 0.0051959},
+  "measurement_scope": "process startup and two synthetic end-to-end sentence-pair requests; no repeated-run confidence interval",
+  "precision": "wall rounded to four decimals; per-case values rounded to seven decimals"
+}

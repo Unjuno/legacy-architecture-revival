@@ -1,0 +1,81 @@
+{
+  "auditor_sha256": "c6c7ca600dbd1e0d0d6cfb1084b1a0660f0386d82d787412eb7c944c867993f8",
+  "config_sha256": "50675275b0ae777327efe983b631a046a23a639d5d291e56988a12342a8a51e3",
+  "confirmation_generated": false,
+  "data_files_sha256": {
+    "development.jsonl": "51faa737015e6bec702a88a5990ff012f06a9c657d1311c7b21e11170b1af755",
+    "oracle_rule_table.json": "90c2e9cbb3bc60bad8c0bad6337a570306b3058b0f3363073feb192d189e6bac",
+    "train.jsonl": "d4274bc731e953bc9b1b249ac945f8f4eb0c7bf2fd41b9544bff73d46aa3530a"
+  },
+  "data_manifest_sha256": "d85728ff879572241d490a941fb7d18b7237fa6c238798a534d0353a18721712",
+  "errors": 0,
+  "first_errors": [],
+  "generator_sha256": "bb81b8bd3119015923b45f33197986b80c658a377be69720cbd0cc1e3df35bee",
+  "oracle_head_counts": {
+    "4": 4,
+    "5": 4,
+    "6": 4,
+    "7": 4
+  },
+  "oracle_pairs": 16,
+  "splits": {
+    "development": {
+      "clusters": 1200,
+      "entities": {
+        "max": 38,
+        "min": 24
+      },
+      "entity_count_total": 37326,
+      "facts_per_cluster": {
+        "max": 84,
+        "min": 56
+      },
+      "positive_query_path_multiplicity": {
+        "max": 3,
+        "mean": 1.0327083333333333,
+        "min": 1
+      },
+      "query_labels": {
+        "FALSE": 4800,
+        "TRUE": 4800
+      },
+      "relation_fact_counts": {
+        "0": 21041,
+        "1": 21105,
+        "2": 21081,
+        "3": 21025
+      }
+    },
+    "train": {
+      "clusters": 6000,
+      "entities": {
+        "max": 22,
+        "min": 16
+      },
+      "entity_count_total": 114092,
+      "facts_per_cluster": {
+        "max": 52,
+        "min": 40
+      },
+      "positive_query_path_multiplicity": {
+        "max": 4,
+        "mean": 1.0512083333333333,
+        "min": 1
+      },
+      "query_labels": {
+        "FALSE": 24000,
+        "TRUE": 24000
+      },
+      "relation_fact_counts": {
+        "0": 69124,
+        "1": 69003,
+        "2": 68905,
+        "3": 69152
+      }
+    }
+  },
+  "stage": "development_data_audit_v2",
+  "status": "PASS",
+  "study_id": "R65",
+  "train_development_entity_overlap": 0
+}

@@ -1,0 +1,73 @@
+{
+  "registered_commit": "1763b5313a7ad58e666581d5f34b5448415855ac",
+  "test_member_previously_unopened": true,
+  "test_member_path": "tasks_1-20_v1-2/en-10k/qa18_size-reasoning_test.txt",
+  "source_archive_sha256": "0364ebde659f14d11bc21744516c5ec49d3d06cb692733f66680771244998898",
+  "checkpoint_sha256": "0d40525a12156a6cc0f281784bd1b0bd457ee6ef231c180406571ee680b193ff",
+  "checkpoint_path": "results/babi_task18_rgcn_adequacy_20261205_r1/rgcn_seed11.pt",
+  "runner_sha256": "d936979f2bb83b62c5d9e169d086e480165ca145329943da74ed75ffec1a1bf7",
+  "worker_order_seed": 20261209,
+  "worker_order": [
+    "marker",
+    "rgcn",
+    "bfs"
+  ],
+  "workers": [
+    {
+      "method": "marker",
+      "command": [
+        "/workspace/legacy-architecture-revival/.venv-r7/bin/python",
+        "/workspace/legacy-architecture-revival/experiments/r26_babi_task18/h3_confirm.py",
+        "--worker",
+        "marker",
+        "--run",
+        "results/babi_task18_h3_20261205_r1/workers/marker",
+        "--registered-commit",
+        "1763b5313a7ad58e666581d5f34b5448415855ac",
+        "--allowed-output-root",
+        "results/babi_task18_h3_20261205_r1"
+      ],
+      "coordinator_wall_seconds": 0.5300510090019088,
+      "stdout": "{\n  \"method\": \"marker\",\n  \"questions\": 1000,\n  \"accuracy\": 1.0,\n  \"peak_rss_kib\": 28672,\n  \"parser_seconds\": 0.0017754290747689083\n}",
+      "test_member_sha256": "d34f70eb7228a276fcb3a7854174fe562c5634f4fb454a39fc3d1ad9934be3ef"
+    },
+    {
+      "method": "rgcn",
+      "command": [
+        "/workspace/legacy-architecture-revival/.venv-r7/bin/python",
+        "/workspace/legacy-architecture-revival/experiments/r26_babi_task18/h3_confirm.py",
+        "--worker",
+        "rgcn",
+        "--run",
+        "results/babi_task18_h3_20261205_r1/workers/rgcn",
+        "--registered-commit",
+        "1763b5313a7ad58e666581d5f34b5448415855ac",
+        "--allowed-output-root",
+        "results/babi_task18_h3_20261205_r1"
+      ],
+      "coordinator_wall_seconds": 2.933163300011074,
+      "stdout": "{\n  \"method\": \"rgcn\",\n  \"questions\": 1000,\n  \"accuracy\": 1.0,\n  \"peak_rss_kib\": 214616,\n  \"parser_seconds\": 0.0016232271009357646\n}",
+      "test_member_sha256": "d34f70eb7228a276fcb3a7854174fe562c5634f4fb454a39fc3d1ad9934be3ef"
+    },
+    {
+      "method": "bfs",
+      "command": [
+        "/workspace/legacy-architecture-revival/.venv-r7/bin/python",
+        "/workspace/legacy-architecture-revival/experiments/r26_babi_task18/h3_confirm.py",
+        "--worker",
+        "bfs",
+        "--run",
+        "results/babi_task18_h3_20261205_r1/workers/bfs",
+        "--registered-commit",
+        "1763b5313a7ad58e666581d5f34b5448415855ac",
+        "--allowed-output-root",
+        "results/babi_task18_h3_20261205_r1"
+      ],
+      "coordinator_wall_seconds": 0.4630134330072906,
+      "stdout": "{\n  \"method\": \"bfs\",\n  \"questions\": 1000,\n  \"accuracy\": 1.0,\n  \"peak_rss_kib\": 28672,\n  \"parser_seconds\": 0.0016149668663274497\n}",
+      "test_member_sha256": "d34f70eb7228a276fcb3a7854174fe562c5634f4fb454a39fc3d1ad9934be3ef"
+    }
+  ],
+  "worker_failures": [],
+  "all_test_member_hashes_equal": true
+}

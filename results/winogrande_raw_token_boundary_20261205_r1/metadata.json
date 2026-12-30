@@ -1,0 +1,19 @@
+{
+  "run_name": "R49 WinoGrande train-only raw-token boundary audit",
+  "execution_date": "2026-12-05",
+  "python": "3.12.14",
+  "platform": "Linux 6.18.64 x86_64",
+  "command": ".venv-r40/bin/python scripts/audit_winogrande_raw_token_boundary.py --output results/winogrande_raw_token_boundary_20261205_r1/profile.json",
+  "plan_commit": "975464f",
+  "source_archive": "https://storage.googleapis.com/ai2-mosaic/public/winogrande/winogrande_1.1.zip",
+  "archive_etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+  "train_member_sha256": "c6d40c05ee57ee9ca6c101afd6429b134b779e10bfaf2c3b89109d5f8ea75b89",
+  "spacy_version": "3.8.0",
+  "model_version": "3.8.0",
+  "model_tree_sha256": "c76f66236c59b15d4845365d5a2471d427317b9474dd1e8f68a9ef9165c54bab",
+  "runner_sha256": "e937dedbef133d1127df78ecf5bc5734d4a260e0e7a40ca83336a9d1ba766746",
+  "plan_sha256": "839fc42b46182caf89d3f93c2657dc614f56b1b5be8d0029515ccfe1f02311b5",
+  "labels_used": false,
+  "dev_or_test_requested": false,
+  "source_text_saved": false
+}

@@ -1,0 +1,73 @@
+{
+  "accepted_halves_mismatches": 0,
+  "candidate_vector_mismatches": 0,
+  "candidate_vectors_compared": 191250,
+  "checked_graphs_total": 128981,
+  "families": [
+    {
+      "candidate_targets_per_graph": 2,
+      "checked_graphs_by_fact_count": {
+        "0": 1,
+        "1": 72,
+        "2": 2556,
+        "3": 59640
+      },
+      "checked_graphs_total": 62269,
+      "max_facts": 3,
+      "name": "four_nodes_up_to_three_facts",
+      "node_count": 4,
+      "possible_graphs_by_fact_count": {
+        "0": 1,
+        "1": 72,
+        "2": 2556,
+        "3": 59640
+      },
+      "possible_graphs_total": 62269,
+      "primitive_fact_universe_size": 72
+    },
+    {
+      "candidate_targets_per_graph": 1,
+      "checked_graphs_by_fact_count": {
+        "0": 1,
+        "1": 36,
+        "2": 630,
+        "3": 7140,
+        "4": 58905
+      },
+      "checked_graphs_total": 66712,
+      "max_facts": 4,
+      "name": "three_nodes_up_to_four_facts",
+      "node_count": 3,
+      "possible_graphs_by_fact_count": {
+        "0": 1,
+        "1": 36,
+        "2": 630,
+        "3": 7140,
+        "4": 58905
+      },
+      "possible_graphs_total": 66712,
+      "primitive_fact_universe_size": 36
+    }
+  ],
+  "generator_called": false,
+  "git_commit": "b043f5fe7093f14b24a508eaeb1477a90b1e60b0",
+  "mismatch_example": null,
+  "possible_graphs_total": 128981,
+  "randomness_used": false,
+  "registered_or_prototype_ids_used": false,
+  "relation_labels": [
+    "I",
+    "D",
+    "S",
+    "C",
+    "F",
+    "V"
+  ],
+  "sha256": {
+    "auditor.py": "a87efec9cc7f1e125eba2db74139cbb970e12ea60c1dbcf974bd097916640489",
+    "check_r107_small_graph_oracle_parity.py": "1b1a58e707db6e9d12138b6a710d6bb12f70eef836b999b56dc0c42999427276",
+    "contracts.py": "3600fba05146fcbd62d4bc6a34806fe74b4b9d84ceef6ad812428374a08b74fe"
+  },
+  "shared_specification_limit": "Both implementations encode the same Norvig Table-2/Table-3 transcription; parity is algorithmic only and is not semantic validation.",
+  "status": "PASS_EXHAUSTIVE_TINY_GRAPH_PARITY"
+}

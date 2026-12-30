@@ -1,0 +1,9 @@
+{
+  "attempt": "run_002",
+  "status": "INTERRUPTED_NO_SCORE",
+  "date_utc": "2026-12-05",
+  "observed_artifacts": "Eleven fitted model/vectorizer joblib artifacts exist under models/. No predictions.jsonl, metrics.json, or run_metadata.json was produced. The prior command session exited and can no longer be queried.",
+  "interpretation": "The frozen runner did not reach its scoring/archive stage. Partial models are retained as provenance only; they are not a result and are not used as scored evidence.",
+  "cause": "UNKNOWN. The available session returned truncated output and the process disappeared; no trustworthy exit code or traceback is available.",
+  "next_action": "Repeat once in a fresh run directory with stdout/stderr redirected to a persistent log; inspect artifacts before any further rerun."
+}

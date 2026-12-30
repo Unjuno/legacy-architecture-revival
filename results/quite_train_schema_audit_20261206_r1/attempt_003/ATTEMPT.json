@@ -1,0 +1,6 @@
+{
+  "status": "PREFLIGHT_REFUSED_DIRTY_WORKTREE",
+  "registered_commit": "516ad3829edaa75f62042a17c864e113bab04180",
+  "data_requested": false,
+  "note": "The runner stopped at its clean-commit guard because the successful preliminary attempt_002 output had not yet been committed. No network requests or data access occurred."
+}

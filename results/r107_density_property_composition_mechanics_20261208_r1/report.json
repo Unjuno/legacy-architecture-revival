@@ -1,0 +1,171 @@
+{
+  "density_rule": "sparse iff (graph_index + cluster_ordinal) % 2 == 0",
+  "generate_record_called": false,
+  "interpretation": "descriptive over fixed candidate seeds; no inferential test or task outcome",
+  "labels_or_models_created": 0,
+  "paired_cluster_differences": {
+    "Constraint": {
+      "clusters": 60,
+      "max": 0.7179487179487181,
+      "mean_sparse_minus_dense": -0.04070512820512818,
+      "min": -0.7692307692307692,
+      "sample_sd": 0.3324333138311063
+    },
+    "Elaboration": {
+      "clusters": 60,
+      "max": 0.5801282051282053,
+      "mean_sparse_minus_dense": -0.013167735042735067,
+      "min": -0.47916666666666696,
+      "sample_sd": 0.2287458549475686
+    },
+    "Filler": {
+      "clusters": 60,
+      "max": 0.6538461538461537,
+      "mean_sparse_minus_dense": -0.0039529914529914615,
+      "min": -0.7820512820512824,
+      "sample_sd": 0.3298025563688447
+    },
+    "Ref": {
+      "clusters": 60,
+      "max": 0.561965811965812,
+      "mean_sparse_minus_dense": 0.02147435897435895,
+      "min": -0.5705128205128205,
+      "sample_sd": 0.23442144091911207
+    },
+    "View": {
+      "clusters": 60,
+      "max": 1.198717948717948,
+      "mean_sparse_minus_dense": 0.06634615384615386,
+      "min": -1.1089743589743595,
+      "sample_sd": 0.4756914595522365
+    }
+  },
+  "per_property_path_length": {
+    "dense": {
+      "Constraint": {
+        "max": 4,
+        "mean_edges": 3.010666666666667,
+        "min": 2,
+        "path_instance_n": 750,
+        "population_sd": 0.7965882806625321
+      },
+      "Elaboration": {
+        "max": 7,
+        "mean_edges": 5.000666666666667,
+        "min": 3,
+        "path_instance_n": 3000,
+        "population_sd": 1.1584470447782909
+      },
+      "Filler": {
+        "max": 5,
+        "mean_edges": 3.972,
+        "min": 3,
+        "path_instance_n": 750,
+        "population_sd": 0.8297887281310427
+      },
+      "Ref": {
+        "max": 3,
+        "mean_edges": 1.9906666666666666,
+        "min": 1,
+        "path_instance_n": 2250,
+        "population_sd": 0.8194317814464145
+      },
+      "View": {
+        "max": 7,
+        "mean_edges": 4.958666666666667,
+        "min": 3,
+        "path_instance_n": 750,
+        "population_sd": 1.1875569693937027
+      }
+    },
+    "sparse": {
+      "Constraint": {
+        "max": 4,
+        "mean_edges": 2.972,
+        "min": 2,
+        "path_instance_n": 750,
+        "population_sd": 0.8184636013083701
+      },
+      "Elaboration": {
+        "max": 7,
+        "mean_edges": 4.987333333333333,
+        "min": 3,
+        "path_instance_n": 3000,
+        "population_sd": 1.160964924343348
+      },
+      "Filler": {
+        "max": 5,
+        "mean_edges": 3.968,
+        "min": 3,
+        "path_instance_n": 750,
+        "population_sd": 0.8352500623565775
+      },
+      "Ref": {
+        "max": 3,
+        "mean_edges": 2.012888888888889,
+        "min": 1,
+        "path_instance_n": 2250,
+        "population_sd": 0.8144872203409734
+      },
+      "View": {
+        "max": 7,
+        "mean_edges": 5.024,
+        "min": 3,
+        "path_instance_n": 750,
+        "population_sd": 1.1544510961202876
+      }
+    }
+  },
+  "per_split_record_means": {
+    "confirm": {
+      "dense": {
+        "Constraint": 2.968,
+        "Elaboration": 20.104,
+        "Filler": 4.008,
+        "Ref": 5.788,
+        "View": 4.936
+      },
+      "sparse": {
+        "Constraint": 2.96,
+        "Elaboration": 19.928,
+        "Filler": 3.992,
+        "Ref": 6.084,
+        "View": 5
+      }
+    },
+    "dev": {
+      "dense": {
+        "Constraint": 3,
+        "Elaboration": 20.024,
+        "Filler": 3.964,
+        "Ref": 6.092,
+        "View": 4.976
+      },
+      "sparse": {
+        "Constraint": 2.94,
+        "Elaboration": 19.912,
+        "Filler": 3.964,
+        "Ref": 5.964,
+        "View": 5.048
+      }
+    },
+    "fit": {
+      "dense": {
+        "Constraint": 3.064,
+        "Elaboration": 19.88,
+        "Filler": 3.944,
+        "Ref": 6.036,
+        "View": 4.964
+      },
+      "sparse": {
+        "Constraint": 3.016,
+        "Elaboration": 20.008,
+        "Filler": 3.948,
+        "Ref": 6.068,
+        "View": 5.024
+      }
+    }
+  },
+  "records_or_graphs_generated": 0,
+  "status": "PASS_MECHANICS_ONLY_DESCRIPTIVE_PROPERTY_COMPOSITION_AUDIT"
+}

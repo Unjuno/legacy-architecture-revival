@@ -1,0 +1,48 @@
+{
+  "status": "H3_PASS_NARROW_SYNTHETIC_TASK",
+  "primary_method": "marker",
+  "accuracy": {
+    "marker": 1.0,
+    "bfs": 1.0,
+    "rgcn": 1.0,
+    "O": 1.0
+  },
+  "marker_minus_rgcn_accuracy_95ci": [
+    0.0,
+    0.0
+  ],
+  "rgcn_over_marker_complete_path_speedup": 20.2037775107233,
+  "speedup_story_cluster_95ci": [
+    19.669357632137558,
+    20.673821541914023
+  ],
+  "marker_model_bytes": 0,
+  "rgcn_checkpoint_bytes": 344948,
+  "marker_peak_rss_kib": 36916,
+  "rgcn_peak_rss_kib": 238456,
+  "quality_gate": true,
+  "speed_gate": true,
+  "storage_gate": true,
+  "memory_gate": true,
+  "criteria": {
+    "minimum_each_accuracy": 0.95,
+    "accuracy_noninferiority_margin": -0.01,
+    "minimum_speedup_lower_ci": 2.0,
+    "bootstrap_reps": 10000,
+    "quality_seed": 20261209,
+    "speed_seed": 20261210
+  },
+  "method_throughput_qps": {
+    "marker": 66423.7900601223,
+    "bfs": 43583.53654452415,
+    "rgcn": 3287.6916222655586
+  },
+  "method_mean_complete_path_ms_per_question": {
+    "marker": 0.0150548470524622,
+    "bfs": 0.022944443688694655,
+    "rgcn": 0.3041647803059147
+  },
+  "test_questions": 1000,
+  "test_stories": 1000,
+  "h1_h2_historical_causation": "NOT_TESTED"
+}

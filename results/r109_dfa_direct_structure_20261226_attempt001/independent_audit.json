@@ -1,0 +1,30 @@
+{
+  "data_unique_canonical_targets": 1028,
+  "data_observations": "PASS",
+  "independent_product_bfs": "PASS",
+  "baseline_outputs": "PASS",
+  "reported_metric_crosschecks": "PASS",
+  "seeds": {
+    "11": {
+      "valid": 122,
+      "equivalent": 1,
+      "exact": 1,
+      "observed_fit": 6,
+      "n": 154
+    },
+    "22": {
+      "valid": 115,
+      "equivalent": 0,
+      "exact": 0,
+      "observed_fit": 3,
+      "n": 154
+    },
+    "33": {
+      "valid": 109,
+      "equivalent": 0,
+      "exact": 0,
+      "observed_fit": 3,
+      "n": 154
+    }
+  }
+}

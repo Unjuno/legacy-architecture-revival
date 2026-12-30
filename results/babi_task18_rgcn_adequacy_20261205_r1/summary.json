@@ -1,0 +1,108 @@
+{
+  "status": "COMPARATOR_ADEQUACY_PASS",
+  "confirmatory_h3": false,
+  "test_member_accessed_hashed_or_parsed": false,
+  "mean_score_accuracy": 1.0,
+  "minimum_seed_score_accuracy": 1.0,
+  "mean_gate": 0.95,
+  "per_seed_gate": 0.9,
+  "candidate_metrics": [
+    {
+      "seed": 11,
+      "fit_questions": 8009,
+      "stop_questions": 994,
+      "score_questions": 997,
+      "best_epoch": 1,
+      "best_stop_accuracy": 1.0,
+      "score_accuracy": 1.0,
+      "score_story_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "fit_seconds": 2.3866011909994995,
+      "model_bytes": 138416,
+      "parameter_bytes_fp32": 135176
+    },
+    {
+      "seed": 22,
+      "fit_questions": 7997,
+      "stop_questions": 1010,
+      "score_questions": 993,
+      "best_epoch": 1,
+      "best_stop_accuracy": 1.0,
+      "score_accuracy": 1.0,
+      "score_story_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "fit_seconds": 2.262072666999302,
+      "model_bytes": 138416,
+      "parameter_bytes_fp32": 135176
+    },
+    {
+      "seed": 33,
+      "fit_questions": 7999,
+      "stop_questions": 1005,
+      "score_questions": 996,
+      "best_epoch": 1,
+      "best_stop_accuracy": 1.0,
+      "score_accuracy": 1.0,
+      "score_story_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "fit_seconds": 2.3945808400021633,
+      "model_bytes": 138416,
+      "parameter_bytes_fp32": 135176
+    }
+  ],
+  "train_member": "tasks_1-20_v1-2/en-10k/qa18_size-reasoning_train.txt",
+  "train_member_sha256": "9e7c15107067d2070170ef12579a8bfe34dfc35a7ac9ebd13f2001dc1a7488f9",
+  "archive_sha256": "0364ebde659f14d11bc21744516c5ec49d3d06cb692733f66680771244998898",
+  "questions": 10000,
+  "worlds": 1978,
+  "max_entities_train_derived": 6,
+  "semantics": "prefix facts; directed smaller-to-larger; query label by transitive reachability",
+  "classical_oracle": "train-score rows checked exact against prefix reachability for all seed splits",
+  "architecture": {
+    "name": "two-layer single-relation R-GCN",
+    "width": 128,
+    "node_features": [
+      "is_query_source",
+      "is_query_target"
+    ],
+    "attention": false,
+    "entity_name_embeddings": false,
+    "relations": [
+      "smaller_to_larger"
+    ],
+    "aggregation": "sum",
+    "readout": "query-target node",
+    "classes": [
+      "no",
+      "yes"
+    ],
+    "optimizer": "Adam lr 0.001",
+    "batch_size": 128,
+    "max_epochs": 100,
+    "patience": 10,
+    "gradient_norm_cap": 1.0,
+    "seeds": [
+      11,
+      22,
+      33
+    ],
+    "story_split": "10% score, next 10% stop, remaining 80% fit"
+  },
+  "timing": {
+    "train_parse_seconds": 0.02596256999822799,
+    "graph_encoding_seconds": 0.37491280600079335
+  },
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.6.0+cpu",
+    "numpy": "2.5.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "threads": 1
+  }
+}

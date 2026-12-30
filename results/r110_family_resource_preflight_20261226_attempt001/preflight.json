@@ -1,0 +1,66 @@
+{
+  "status": "PASS_PRE_DATA_RESOURCE_AND_GRAMMAR_PREFLIGHT",
+  "date": "2026-12-26",
+  "task_data_generated": false,
+  "external_model_or_api_used": false,
+  "grammar": {
+    "four_states": true,
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "canonical_minimal_dfas": 56014,
+    "counts_by_self_loop_count": {
+      "0": 8486,
+      "1": 20240,
+      "2": 18056,
+      "3": 7640,
+      "4": 1496,
+      "5": 96,
+      "6": 0,
+      "7": 0,
+      "8": 0
+    }
+  },
+  "catalog_mechanics": {
+    "enumeration_seconds": 0.659,
+    "outcome_table_seconds": 1.837,
+    "outcome_table_bytes": 28623154
+  },
+  "synthetic_mlp_resource_probe": {
+    "shape_X": [
+      4096,
+      1022
+    ],
+    "shape_y": [
+      4096,
+      36
+    ],
+    "labels": "random synthetic binary arrays, no task mapping",
+    "seed": 17,
+    "max_iter": 80,
+    "actual_iter": 80,
+    "wall_seconds": 7.906939464,
+    "process_cpu_seconds": 7.922705,
+    "peak_rss_kib": 141420,
+    "loss": 0.09792182524688542,
+    "convergence_warning": "maximum iterations on random labels; resource only"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "Intel(R) Xeon(R) Platinum 8573C",
+    "visible_cpus": 5,
+    "threads": "one BLAS/OpenMP thread during MLP probe",
+    "numpy": "2.3.5",
+    "scikit_learn": "1.8.0",
+    "scipy": "1.17.0",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "limits": [
+    "No R110 train/development/test task rows were generated or accessed.",
+    "Probe outputs were random and are not task labels or model evidence.",
+    "No H1/H2/H3, H08/H10/H06 task result."
+  ]
+}

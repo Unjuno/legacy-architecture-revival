@@ -1,0 +1,1 @@
+{"status":"INVALID_GATE_IMPLEMENTATION_NO_ARTIFACT","failure":"FileNotFoundError: inferred data manifest path was wrong","confirmation_accessed":false,"fixed_by":"prepare_r61_dev_gate.py --data-manifest"}

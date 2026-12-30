@@ -1,0 +1,11 @@
+{
+  "classification": "OUTPUT_CONTRACT_INCOMPATIBILITY",
+  "command": "python scripts/verify_r87_view_application_mechanics.py",
+  "exit_code": 1,
+  "first_reached_case": "one_repair",
+  "oracle_output": {"status": "ACCEPT", "views": ["Repair1"]},
+  "runtime_output": {"status": "ACCEPT", "views": ["Bad->Repair1@patient"]},
+  "interpretation": "The verifier asserts amendment002 target-only view identifiers and terminates on the first assertion. This does not test the remaining ten cases under amendment003. The prior 11-case pass remains scoped to the earlier output contract.",
+  "current_attempt003_scope": "Seven cases compared with the amendment003 source-target identity oracle; all path and decision comparisons pass.",
+  "next_step": "Add or adapt a full regression verifier that checks all prior mechanics cases using source-target-slot mapping identifiers, then archive its result under a new immutable attempt."
+}

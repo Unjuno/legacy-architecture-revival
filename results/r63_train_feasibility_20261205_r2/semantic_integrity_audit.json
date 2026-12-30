@@ -1,0 +1,118 @@
+{
+  "archive": "r63_train_feasibility_20261205_r2",
+  "audit": "Independent one-step open-world execution over observed gold facts and frozen two-premise rule; no generator import.",
+  "decision": "FAIL_LABEL_INTEGRITY",
+  "first_mismatches": [
+    {
+      "derived_by_rule": true,
+      "label": "UNKNOWN",
+      "query": [
+        "contains",
+        "tr6302_000419_e5",
+        "tr6302_000419_e7"
+      ],
+      "row": 419
+    },
+    {
+      "derived_by_rule": true,
+      "label": "UNKNOWN",
+      "query": [
+        "contains",
+        "tr6302_000647_e5",
+        "tr6302_000647_e7"
+      ],
+      "row": 647
+    },
+    {
+      "derived_by_rule": true,
+      "label": "UNKNOWN",
+      "query": [
+        "contains",
+        "tr6302_000701_e5",
+        "tr6302_000701_e7"
+      ],
+      "row": 701
+    },
+    {
+      "derived_by_rule": true,
+      "label": "UNKNOWN",
+      "query": [
+        "contains",
+        "tr6302_001037_e5",
+        "tr6302_001037_e7"
+      ],
+      "row": 1037
+    },
+    {
+      "derived_by_rule": true,
+      "label": "UNKNOWN",
+      "query": [
+        "contains",
+        "tr6302_001319_e5",
+        "tr6302_001319_e7"
+      ],
+      "row": 1319
+    },
+    {
+      "derived_by_rule": true,
+      "label": "UNKNOWN",
+      "query": [
+        "contains",
+        "tr6302_001475_e5",
+        "tr6302_001475_e7"
+      ],
+      "row": 1475
+    },
+    {
+      "derived_by_rule": true,
+      "label": "UNKNOWN",
+      "query": [
+        "contains",
+        "tr6302_001673_e5",
+        "tr6302_001673_e7"
+      ],
+      "row": 1673
+    },
+    {
+      "derived_by_rule": true,
+      "label": "UNKNOWN",
+      "query": [
+        "contains",
+        "tr6302_001685_e5",
+        "tr6302_001685_e7"
+      ],
+      "row": 1685
+    },
+    {
+      "derived_by_rule": true,
+      "label": "UNKNOWN",
+      "query": [
+        "contains",
+        "tr6302_001751_e5",
+        "tr6302_001751_e7"
+      ],
+      "row": 1751
+    },
+    {
+      "derived_by_rule": true,
+      "label": "UNKNOWN",
+      "query": [
+        "contains",
+        "tr6302_002099_e5",
+        "tr6302_002099_e7"
+      ],
+      "row": 2099
+    }
+  ],
+  "label_counts": {
+    "TRUE": 6000,
+    "UNKNOWN": 6000
+  },
+  "label_mismatches": 43,
+  "mismatches_by_label": {
+    "TRUE": 0,
+    "UNKNOWN": 43
+  },
+  "rows": 12000,
+  "sha256": "c5691869fbdb635f9823eb87e859bc5d9e6d580de6d43af71f162be7f5ca3f72"
+}

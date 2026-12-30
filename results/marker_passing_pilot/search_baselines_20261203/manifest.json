@@ -1,0 +1,40 @@
+{
+  "status": "SYNTHETIC_SEARCH_BASELINE_COMPARISON_NOT_CONFIRMATORY",
+  "python": "3.12.14",
+  "seeds": [
+    71,
+    83,
+    97
+  ],
+  "grid": {
+    "nodes": [
+      40,
+      80
+    ],
+    "out_degree": [
+      3,
+      6
+    ],
+    "path_lengths": [
+      3,
+      5,
+      7
+    ]
+  },
+  "per_seed_cell": {
+    "positive": 10,
+    "negative": 10
+  },
+  "methods": [
+    "exhaustive recursive DFS",
+    "FIFO layered BFS with visited state merge and early target exit",
+    "LIFO state propagation with visited state merge and early target exit"
+  ],
+  "limitations": [
+    "not FAUSTUS reproduction",
+    "synthetic fixed-pattern reachability only",
+    "no learned model baseline",
+    "uncontrolled Python timing",
+    "FIFO/LIFO share same state-merging semantics"
+  ]
+}

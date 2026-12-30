@@ -1,0 +1,362 @@
+[
+  {
+    "cell_id": "s107_k16_sparse",
+    "seed": 107,
+    "k": 16,
+    "stratum": "sparse",
+    "complete_path_seconds_ratio": 1.6669683087369704,
+    "median_query_batch_seconds_ratio": 0.9874947296489835,
+    "peak_rss_kib_ratio": 1.0
+  },
+  {
+    "cell_id": "s107_k16_dense",
+    "seed": 107,
+    "k": 16,
+    "stratum": "dense",
+    "complete_path_seconds_ratio": 1.0962482561919136,
+    "median_query_batch_seconds_ratio": 1.042033929449732,
+    "peak_rss_kib_ratio": 1.0
+  },
+  {
+    "cell_id": "s107_k64_sparse",
+    "seed": 107,
+    "k": 64,
+    "stratum": "sparse",
+    "complete_path_seconds_ratio": 1.1023956898736025,
+    "median_query_batch_seconds_ratio": 1.2074672114837213,
+    "peak_rss_kib_ratio": 0.9936696340257171
+  },
+  {
+    "cell_id": "s107_k64_dense",
+    "seed": 107,
+    "k": 64,
+    "stratum": "dense",
+    "complete_path_seconds_ratio": 1.1512799416459838,
+    "median_query_batch_seconds_ratio": 1.0287672702630781,
+    "peak_rss_kib_ratio": 1.0062905445252606
+  },
+  {
+    "cell_id": "s107_k256_sparse",
+    "seed": 107,
+    "k": 256,
+    "stratum": "sparse",
+    "complete_path_seconds_ratio": 1.181559143327815,
+    "median_query_batch_seconds_ratio": 0.9610355670072687,
+    "peak_rss_kib_ratio": 0.9938259695157244
+  },
+  {
+    "cell_id": "s107_k256_dense",
+    "seed": 107,
+    "k": 256,
+    "stratum": "dense",
+    "complete_path_seconds_ratio": 1.0878672726269725,
+    "median_query_batch_seconds_ratio": 0.8943250025671368,
+    "peak_rss_kib_ratio": 1.0061361457334612
+  },
+  {
+    "cell_id": "s107_k1024_sparse",
+    "seed": 107,
+    "k": 1024,
+    "stratum": "sparse",
+    "complete_path_seconds_ratio": 1.6887679076378994,
+    "median_query_batch_seconds_ratio": 1.048262763388473,
+    "peak_rss_kib_ratio": 0.9939747693466391
+  },
+  {
+    "cell_id": "s107_k1024_dense",
+    "seed": 107,
+    "k": 1024,
+    "stratum": "dense",
+    "complete_path_seconds_ratio": 0.9036707753291195,
+    "median_query_batch_seconds_ratio": 0.9227054678217425,
+    "peak_rss_kib_ratio": 1.005989144675276
+  },
+  {
+    "cell_id": "s211_k16_sparse",
+    "seed": 211,
+    "k": 16,
+    "stratum": "sparse",
+    "complete_path_seconds_ratio": 1.1655909772039361,
+    "median_query_batch_seconds_ratio": 1.0092311793467583,
+    "peak_rss_kib_ratio": 0.9941165655451369
+  },
+  {
+    "cell_id": "s211_k16_dense",
+    "seed": 211,
+    "k": 16,
+    "stratum": "dense",
+    "complete_path_seconds_ratio": 1.4828677891580968,
+    "median_query_batch_seconds_ratio": 1.0594270764478486,
+    "peak_rss_kib_ratio": 1.005849022116615
+  },
+  {
+    "cell_id": "s211_k64_sparse",
+    "seed": 211,
+    "k": 64,
+    "stratum": "sparse",
+    "complete_path_seconds_ratio": 1.372540002099786,
+    "median_query_batch_seconds_ratio": 0.9565011594742908,
+    "peak_rss_kib_ratio": 0.9942518412071133
+  },
+  {
+    "cell_id": "s211_k64_dense",
+    "seed": 211,
+    "k": 64,
+    "stratum": "dense",
+    "complete_path_seconds_ratio": 1.6667623189061234,
+    "median_query_batch_seconds_ratio": 1.2599834480160048,
+    "peak_rss_kib_ratio": 1.0057153063046973
+  },
+  {
+    "cell_id": "s211_k256_sparse",
+    "seed": 211,
+    "k": 256,
+    "stratum": "sparse",
+    "complete_path_seconds_ratio": 1.1232386685473705,
+    "median_query_batch_seconds_ratio": 0.9742623199976306,
+    "peak_rss_kib_ratio": 0.9944124323380479
+  },
+  {
+    "cell_id": "s211_k256_dense",
+    "seed": 211,
+    "k": 256,
+    "stratum": "dense",
+    "complete_path_seconds_ratio": 1.0570563023149921,
+    "median_query_batch_seconds_ratio": 0.9572291197011792,
+    "peak_rss_kib_ratio": 1.0055565202292065
+  },
+  {
+    "cell_id": "s211_k1024_sparse",
+    "seed": 211,
+    "k": 1024,
+    "stratum": "sparse",
+    "complete_path_seconds_ratio": 1.2343041418135183,
+    "median_query_batch_seconds_ratio": 0.9563692300452665,
+    "peak_rss_kib_ratio": 0.9945345858240819
+  },
+  {
+    "cell_id": "s211_k1024_dense",
+    "seed": 211,
+    "k": 1024,
+    "stratum": "dense",
+    "complete_path_seconds_ratio": 1.0264019365340769,
+    "median_query_batch_seconds_ratio": 1.009434063942571,
+    "peak_rss_kib_ratio": 1.0054063186349045
+  },
+  {
+    "cell_id": "s307_k16_sparse",
+    "seed": 307,
+    "k": 16,
+    "stratum": "sparse",
+    "complete_path_seconds_ratio": 1.0322509221407035,
+    "median_query_batch_seconds_ratio": 1.1162642493937622,
+    "peak_rss_kib_ratio": 0.9947081197287911
+  },
+  {
+    "cell_id": "s307_k16_dense",
+    "seed": 307,
+    "k": 16,
+    "stratum": "dense",
+    "complete_path_seconds_ratio": 1.0088912254017999,
+    "median_query_batch_seconds_ratio": 1.0777924389593898,
+    "peak_rss_kib_ratio": 1.0052364588447062
+  },
+  {
+    "cell_id": "s307_k64_sparse",
+    "seed": 307,
+    "k": 64,
+    "stratum": "sparse",
+    "complete_path_seconds_ratio": 1.2742967411686454,
+    "median_query_batch_seconds_ratio": 1.2328508653701278,
+    "peak_rss_kib_ratio": 0.9897942911816298
+  },
+  {
+    "cell_id": "s307_k64_dense",
+    "seed": 307,
+    "k": 64,
+    "stratum": "dense",
+    "complete_path_seconds_ratio": 1.00294450128424,
+    "median_query_batch_seconds_ratio": 0.979499921940875,
+    "peak_rss_kib_ratio": 1.0050769474853245
+  },
+  {
+    "cell_id": "s307_k256_sparse",
+    "seed": 307,
+    "k": 256,
+    "stratum": "sparse",
+    "complete_path_seconds_ratio": 1.1724948061845961,
+    "median_query_batch_seconds_ratio": 0.9247729759477411,
+    "peak_rss_kib_ratio": 0.9950241020059089
+  },
+  {
+    "cell_id": "s307_k256_dense",
+    "seed": 307,
+    "k": 256,
+    "stratum": "dense",
+    "complete_path_seconds_ratio": 1.1782596564977934,
+    "median_query_batch_seconds_ratio": 0.8306197328458702,
+    "peak_rss_kib_ratio": 1.0099025220485842
+  },
+  {
+    "cell_id": "s307_k1024_sparse",
+    "seed": 307,
+    "k": 1024,
+    "stratum": "sparse",
+    "complete_path_seconds_ratio": 1.139834758846005,
+    "median_query_batch_seconds_ratio": 0.952834630930086,
+    "peak_rss_kib_ratio": 0.9951683527102522
+  },
+  {
+    "cell_id": "s307_k1024_dense",
+    "seed": 307,
+    "k": 1024,
+    "stratum": "dense",
+    "complete_path_seconds_ratio": 0.9010981272578471,
+    "median_query_batch_seconds_ratio": 0.9043214133121436,
+    "peak_rss_kib_ratio": 1.0096168294515402
+  },
+  {
+    "cell_id": "s401_k16_sparse",
+    "seed": 401,
+    "k": 16,
+    "stratum": "sparse",
+    "complete_path_seconds_ratio": 1.026182615921183,
+    "median_query_batch_seconds_ratio": 1.11292521995945,
+    "peak_rss_kib_ratio": 0.990608950843727
+  },
+  {
+    "cell_id": "s401_k16_dense",
+    "seed": 401,
+    "k": 16,
+    "stratum": "dense",
+    "complete_path_seconds_ratio": 0.9939728543375987,
+    "median_query_batch_seconds_ratio": 0.8577804009302599,
+    "peak_rss_kib_ratio": 1.0046735796699284
+  },
+  {
+    "cell_id": "s401_k64_sparse",
+    "seed": 401,
+    "k": 64,
+    "stratum": "sparse",
+    "complete_path_seconds_ratio": 1.3051478413420858,
+    "median_query_batch_seconds_ratio": 1.0189343465261622,
+    "peak_rss_kib_ratio": 0.9908243727598566
+  },
+  {
+    "cell_id": "s401_k64_dense",
+    "seed": 401,
+    "k": 64,
+    "stratum": "dense",
+    "complete_path_seconds_ratio": 1.1513817760480902,
+    "median_query_batch_seconds_ratio": 0.9982709094835076,
+    "peak_rss_kib_ratio": 1.0045461002983378
+  },
+  {
+    "cell_id": "s401_k256_sparse",
+    "seed": 401,
+    "k": 256,
+    "stratum": "sparse",
+    "complete_path_seconds_ratio": 1.083111955008358,
+    "median_query_batch_seconds_ratio": 1.021930491101562,
+    "peak_rss_kib_ratio": 0.9955350913910981
+  },
+  {
+    "cell_id": "s401_k256_dense",
+    "seed": 401,
+    "k": 256,
+    "stratum": "dense",
+    "complete_path_seconds_ratio": 0.9788531189569275,
+    "median_query_batch_seconds_ratio": 0.8794895149394545,
+    "peak_rss_kib_ratio": 1.0044253906790208
+  },
+  {
+    "cell_id": "s401_k1024_sparse",
+    "seed": 401,
+    "k": 1024,
+    "stratum": "sparse",
+    "complete_path_seconds_ratio": 1.0172376555471059,
+    "median_query_batch_seconds_ratio": 0.972327300922741,
+    "peak_rss_kib_ratio": 0.9913408199161142
+  },
+  {
+    "cell_id": "s401_k1024_dense",
+    "seed": 401,
+    "k": 1024,
+    "stratum": "dense",
+    "complete_path_seconds_ratio": 0.8251877956454087,
+    "median_query_batch_seconds_ratio": 0.7899740986707183,
+    "peak_rss_kib_ratio": 1.0043109255018188
+  },
+  {
+    "cell_id": "s503_k16_sparse",
+    "seed": 503,
+    "k": 16,
+    "stratum": "sparse",
+    "complete_path_seconds_ratio": 1.2199201980088519,
+    "median_query_batch_seconds_ratio": 1.0474823292920867,
+    "peak_rss_kib_ratio": 0.9957621507085155
+  },
+  {
+    "cell_id": "s503_k16_dense",
+    "seed": 503,
+    "k": 16,
+    "stratum": "dense",
+    "complete_path_seconds_ratio": 1.0307008489746836,
+    "median_query_batch_seconds_ratio": 1.02192221609692,
+    "peak_rss_kib_ratio": 1.0041846475742122
+  },
+  {
+    "cell_id": "s503_k64_sparse",
+    "seed": 503,
+    "k": 64,
+    "stratum": "sparse",
+    "complete_path_seconds_ratio": 1.2073902429254009,
+    "median_query_batch_seconds_ratio": 0.8507853271212078,
+    "peak_rss_kib_ratio": 0.9918022287690534
+  },
+  {
+    "cell_id": "s503_k64_dense",
+    "seed": 503,
+    "k": 64,
+    "stratum": "dense",
+    "complete_path_seconds_ratio": 1.500008878563374,
+    "median_query_batch_seconds_ratio": 0.9776058739903225,
+    "peak_rss_kib_ratio": 1.0040655571083725
+  },
+  {
+    "cell_id": "s503_k256_sparse",
+    "seed": 503,
+    "k": 256,
+    "stratum": "sparse",
+    "complete_path_seconds_ratio": 1.0996111458216922,
+    "median_query_batch_seconds_ratio": 0.7632666277924115,
+    "peak_rss_kib_ratio": 0.9959994999374921
+  },
+  {
+    "cell_id": "s503_k256_dense",
+    "seed": 503,
+    "k": 256,
+    "stratum": "dense",
+    "complete_path_seconds_ratio": 0.7786407956547229,
+    "median_query_batch_seconds_ratio": 0.9067123501787845,
+    "peak_rss_kib_ratio": 1.0079691196613123
+  },
+  {
+    "cell_id": "s503_k1024_sparse",
+    "seed": 503,
+    "k": 1024,
+    "stratum": "sparse",
+    "complete_path_seconds_ratio": 1.12235896793749,
+    "median_query_batch_seconds_ratio": 0.9799371993458814,
+    "peak_rss_kib_ratio": 0.9922169524504438
+  },
+  {
+    "cell_id": "s503_k1024_dense",
+    "seed": 503,
+    "k": 1024,
+    "stratum": "dense",
+    "complete_path_seconds_ratio": 1.1528594331490558,
+    "median_query_batch_seconds_ratio": 0.835237467517176,
+    "peak_rss_kib_ratio": 1.0038764385221077
+  }
+]

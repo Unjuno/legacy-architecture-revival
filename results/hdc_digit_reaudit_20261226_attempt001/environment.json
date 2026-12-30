@@ -1,0 +1,31 @@
+{
+  "audit_date": "2026-12-26",
+  "audit_kind": "saved-artifact verifier replay; no model fit",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "pilot_verifier_exit_code": 0,
+  "reproduction_verifier_exit_code": 0,
+  "historical_run02_measurement": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "/workspace/legacy-architecture-revival/experiments/hdc_digits/hdc_revival.py",
+      "--out",
+      "/workspace/legacy-architecture-revival/results/hdc_digits_reproduction_20261204/run_02",
+      "--seeds",
+      "11",
+      "22",
+      "33"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 42.61588212700008,
+    "child_peak_rss_kib": 430324,
+    "platform": "linux",
+    "ru_maxrss_units": "KiB on Linux"
+  },
+  "current_reproduction_verifier_wall_seconds": 0.2,
+  "limits": [
+    "No fresh model training: current Python cannot import torch and /tmp/lar-torch is absent.",
+    "Current verifier checks saved run_02 predictions/metrics against historical archive; it does not execute the model.",
+    "Timing printed by verifier is saved run_02 metadata; it is not current inference timing."
+  ]
+}

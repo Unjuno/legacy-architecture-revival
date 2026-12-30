@@ -1,0 +1,37 @@
+{
+  "status": "POST_HOC_EXPLORATORY_ONLY",
+  "reuse": "same source WFA, sample streams, ranks and bases as the registered WFA; no confirmatory claim",
+  "transform": "QWA with symbol matrices A_sigma tensor A_sigma; normalize by alpha_Q (I - sum A_sigma_Q)^-1 beta_Q when spectral radius < 1 and normalizer finite positive",
+  "source_support_mass_length_0_to_8": 0.9987222677581441,
+  "by_sample_size": {
+    "100": {
+      "convergent_fits": 5,
+      "total_fits": 5,
+      "mean_normalized_l1_error_if_convergent": 0.6924189385252806,
+      "mean_support_mass_if_convergent": 0.9999960289749967,
+      "mean_spectral_radius": 0.24287244170524178
+    },
+    "500": {
+      "convergent_fits": 5,
+      "total_fits": 5,
+      "mean_normalized_l1_error_if_convergent": 0.7204852761775117,
+      "mean_support_mass_if_convergent": 0.9999548112581248,
+      "mean_spectral_radius": 0.34395746297933555
+    },
+    "2000": {
+      "convergent_fits": 4,
+      "total_fits": 5,
+      "mean_normalized_l1_error_if_convergent": 0.7152167385915655,
+      "mean_support_mass_if_convergent": 0.9999999901968477,
+      "mean_spectral_radius": 0.4890743081094002
+    },
+    "10000": {
+      "convergent_fits": 5,
+      "total_fits": 5,
+      "mean_normalized_l1_error_if_convergent": 0.7131052716763197,
+      "mean_support_mass_if_convergent": 0.9999901353553297,
+      "mean_spectral_radius": 0.3718164799438529
+    }
+  },
+  "note": "QWA scores are nonnegative by squaring, but an infinite-string distribution is available only for convergent fits; this diagnostic does not update the registered primary status."
+}

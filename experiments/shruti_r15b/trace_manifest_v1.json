@@ -1,0 +1,101 @@
+{
+  "manifest": "SHRUTI R15b bounded event transitions",
+  "version": 1,
+  "tick_semantics": "project-defined integer ticks; registered events avoid equal-tick conflicts",
+  "phase_semantics": "opaque identity labels; no historical numeric phase transform is claimed",
+  "cases": [
+    {
+      "id": "E01-fresh-two-argument-binding",
+      "capacity": 3,
+      "initial_banks": [],
+      "enabled_ensembles": [1],
+      "candidate_phases": [2, 5],
+      "selected_phases": [2, 5],
+      "expected_events": [
+        {"tick": 0, "event": "candidate_start"},
+        {"tick": 0, "event": "selector_accept", "argument": 1, "phase": 2},
+        {"tick": 1, "event": "selector_accept", "argument": 2, "phase": 5},
+        {"tick": 2, "event": "latch_transfer", "binding": [2, 5]},
+        {"tick": 2, "event": "bank_allocate", "bank": 1, "binding": [2, 5]},
+        {"tick": 3, "event": "enable_ensemble", "ensemble": 2}
+      ],
+      "expected_final": {"banks": [{"bank": 1, "binding": [2, 5]}], "enabled_ensembles": [1, 2], "decision": "allocated"}
+    },
+    {
+      "id": "E02-first-argument-mismatch",
+      "capacity": 3,
+      "initial_banks": [],
+      "enabled_ensembles": [1],
+      "candidate_phases": [3, 5],
+      "selected_phases": [2, 5],
+      "expected_events": [
+        {"tick": 0, "event": "candidate_start"},
+        {"tick": 0, "event": "selector_reject", "argument": 1, "phase": 3, "selected_phase": 2}
+      ],
+      "expected_final": {"banks": [], "enabled_ensembles": [1], "decision": "rejected_argument_1"}
+    },
+    {
+      "id": "E03-second-argument-mismatch",
+      "capacity": 3,
+      "initial_banks": [],
+      "enabled_ensembles": [1],
+      "candidate_phases": [2, 7],
+      "selected_phases": [2, 5],
+      "expected_events": [
+        {"tick": 0, "event": "candidate_start"},
+        {"tick": 0, "event": "selector_accept", "argument": 1, "phase": 2},
+        {"tick": 1, "event": "selector_reject", "argument": 2, "phase": 7, "selected_phase": 5}
+      ],
+      "expected_final": {"banks": [], "enabled_ensembles": [1], "decision": "rejected_argument_2"}
+    },
+    {
+      "id": "E04-duplicate-routes-existing-bank",
+      "capacity": 3,
+      "initial_banks": [{"bank": 1, "binding": [2, 5]}],
+      "enabled_ensembles": [1, 2],
+      "candidate_phases": [2, 5],
+      "selected_phases": [2, 5],
+      "expected_events": [
+        {"tick": 0, "event": "candidate_start"},
+        {"tick": 0, "event": "selector_accept", "argument": 1, "phase": 2},
+        {"tick": 1, "event": "selector_accept", "argument": 2, "phase": 5},
+        {"tick": 2, "event": "latch_transfer", "binding": [2, 5]},
+        {"tick": 2, "event": "duplicate_route", "bank": 1, "binding": [2, 5]}
+      ],
+      "expected_final": {"banks": [{"bank": 1, "binding": [2, 5]}], "enabled_ensembles": [1, 2], "decision": "duplicate_routed_to_1"}
+    },
+    {
+      "id": "E05-fresh-binding-uses-next-bank",
+      "capacity": 3,
+      "initial_banks": [{"bank": 1, "binding": [2, 5]}],
+      "enabled_ensembles": [1, 2],
+      "candidate_phases": [3, 7],
+      "selected_phases": [3, 7],
+      "expected_events": [
+        {"tick": 0, "event": "candidate_start"},
+        {"tick": 0, "event": "selector_accept", "argument": 1, "phase": 3},
+        {"tick": 1, "event": "selector_accept", "argument": 2, "phase": 7},
+        {"tick": 2, "event": "latch_transfer", "binding": [3, 7]},
+        {"tick": 2, "event": "bank_allocate", "bank": 2, "binding": [3, 7]},
+        {"tick": 3, "event": "enable_ensemble", "ensemble": 3}
+      ],
+      "expected_final": {"banks": [{"bank": 1, "binding": [2, 5]}, {"bank": 2, "binding": [3, 7]}], "enabled_ensembles": [1, 2, 3], "decision": "allocated"}
+    },
+    {
+      "id": "E06-fresh-binding-overflows-full-switch",
+      "capacity": 2,
+      "initial_banks": [{"bank": 1, "binding": [2, 5]}, {"bank": 2, "binding": [3, 7]}],
+      "enabled_ensembles": [1, 2],
+      "candidate_phases": [4, 9],
+      "selected_phases": [4, 9],
+      "expected_events": [
+        {"tick": 0, "event": "candidate_start"},
+        {"tick": 0, "event": "selector_accept", "argument": 1, "phase": 4},
+        {"tick": 1, "event": "selector_accept", "argument": 2, "phase": 9},
+        {"tick": 2, "event": "latch_transfer", "binding": [4, 9]},
+        {"tick": 2, "event": "overflow", "binding": [4, 9]}
+      ],
+      "expected_final": {"banks": [{"bank": 1, "binding": [2, 5]}, {"bank": 2, "binding": [3, 7]}], "enabled_ensembles": [1, 2], "decision": "overflow"}
+    }
+  ]
+}

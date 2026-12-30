@@ -1,0 +1,47 @@
+{
+  "schema": "project-defined formal View Application query families v1",
+  "note": "Protocol metadata only; this file contains no rendered statements, sampled ontology IDs, or query rows. Disjointness is symmetric and inherited by descendants of either declared type through the parents listed below.",
+  "split_families": {
+    "train": ["NF0", "NR0", "AC0", "DE0", "NF1", "NR1", "AC1", "DE1"],
+    "development": ["NF2", "NR2", "AC2", "DE2"],
+    "confirmation": ["NF3", "NR3", "AC3", "DE3"]
+  },
+  "status_codes": {
+    "NF": "NO_VIOLATION",
+    "NR": "NO_REPAIR",
+    "AC": "ACCEPT",
+    "DE": "DEFER"
+  },
+  "type_rules": {
+    "Bad": {"parents": [], "disjoint_with": ["Good", "OtherExpected"]},
+    "BadLeaf": {"parents": ["Bad"], "disjoint_with": []},
+    "Good": {"parents": [], "disjoint_with": []},
+    "OtherExpected": {"parents": [], "disjoint_with": []},
+    "Repair1": {"parents": ["Good"], "disjoint_with": []},
+    "Repair2": {"parents": ["Repair1"], "disjoint_with": []},
+    "OtherTarget": {"parents": ["OtherExpected"], "disjoint_with": []},
+    "OtherTarget2": {"parents": ["OtherExpected"], "disjoint_with": []},
+    "Both": {"parents": ["Good", "OtherExpected"], "disjoint_with": []},
+    "A": {"parents": ["Good"], "disjoint_with": []},
+    "B": {"parents": ["Good"], "disjoint_with": []},
+    "C": {"parents": ["Good"], "disjoint_with": []}
+  },
+  "families": [
+    {"id": "NF0", "split": "train", "gold_status": "NO_VIOLATION", "actual_type": "Good", "constraints": ["Good"], "views": []},
+    {"id": "NR0", "split": "train", "gold_status": "NO_REPAIR", "actual_type": "BadLeaf", "constraints": ["Good"], "views": []},
+    {"id": "AC0", "split": "train", "gold_status": "ACCEPT", "actual_type": "BadLeaf", "constraints": ["Good"], "views": ["Repair1"]},
+    {"id": "DE0", "split": "train", "gold_status": "DEFER", "actual_type": "BadLeaf", "constraints": ["Good"], "views": ["A", "B"]},
+    {"id": "NF1", "split": "train", "gold_status": "NO_VIOLATION", "actual_type": "Good", "constraints": ["Good"], "views": ["Repair1", "Repair2"]},
+    {"id": "NR1", "split": "train", "gold_status": "NO_REPAIR", "actual_type": "BadLeaf", "constraints": ["Good", "OtherExpected"], "views": ["OtherTarget"]},
+    {"id": "AC1", "split": "train", "gold_status": "ACCEPT", "actual_type": "BadLeaf", "constraints": ["Good", "OtherExpected"], "views": ["Both", "OtherTarget"]},
+    {"id": "DE1", "split": "train", "gold_status": "DEFER", "actual_type": "BadLeaf", "constraints": ["Good"], "views": ["A", "B", "Repair1"]},
+    {"id": "NF2", "split": "development", "gold_status": "NO_VIOLATION", "actual_type": "Good", "constraints": ["Good", "OtherExpected"], "views": ["Repair1", "OtherTarget"]},
+    {"id": "NR2", "split": "development", "gold_status": "NO_REPAIR", "actual_type": "BadLeaf", "constraints": ["Good", "OtherExpected"], "views": ["OtherTarget", "OtherTarget2"]},
+    {"id": "AC2", "split": "development", "gold_status": "ACCEPT", "actual_type": "BadLeaf", "constraints": ["Good"], "views": ["Repair1", "Repair2"]},
+    {"id": "DE2", "split": "development", "gold_status": "DEFER", "actual_type": "BadLeaf", "constraints": ["Good"], "views": ["A", "B"]},
+    {"id": "NF3", "split": "confirmation", "gold_status": "NO_VIOLATION", "actual_type": "Good", "constraints": ["Good", "OtherExpected"], "views": ["Both", "OtherTarget"]},
+    {"id": "NR3", "split": "confirmation", "gold_status": "NO_REPAIR", "actual_type": "BadLeaf", "constraints": ["Good"], "views": []},
+    {"id": "AC3", "split": "confirmation", "gold_status": "ACCEPT", "actual_type": "BadLeaf", "constraints": ["Good", "OtherExpected"], "views": ["Both", "OtherTarget"]},
+    {"id": "DE3", "split": "confirmation", "gold_status": "DEFER", "actual_type": "BadLeaf", "constraints": ["Good"], "views": ["A", "B", "C"]}
+  ]
+}

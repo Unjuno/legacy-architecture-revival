@@ -1,0 +1,15 @@
+{
+  "device": "cpu",
+  "model": "distilbert/distilbert-base-uncased",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+  "seed_values": [
+    17,
+    23,
+    41
+  ],
+  "threads": 1,
+  "torch": "2.10.0+cpu",
+  "transformers": "4.57.1"
+}

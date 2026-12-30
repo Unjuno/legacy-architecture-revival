@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "scripts/run_controlled_property_h3.py",
+    "--fit-worlds",
+    "/workspace/legacy-architecture-revival/results/controlled_property_integrated_mechanics_20261208_r1/attempt001/fit_worlds.jsonl",
+    "--worlds",
+    "/workspace/legacy-architecture-revival/results/controlled_property_integrated_mechanics_20261208_r1/attempt001/worlds.jsonl",
+    "--output-dir",
+    "/workspace/legacy-architecture-revival/results/controlled_property_integrated_mechanics_20261208_r1/attempt001/routes/h3",
+    "--mode",
+    "mechanics-only"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "stdout": "{\"learned_heads\": 2, \"partition\": \"development\", \"prediction_rows\": 4362, \"status\": \"PASS_MECHANICS_ONLY\", \"timing_rows\": 606}\n"
+}

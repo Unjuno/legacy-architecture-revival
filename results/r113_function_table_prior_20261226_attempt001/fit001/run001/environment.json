@@ -1,0 +1,86 @@
+{
+  "repo_head_before_archive": "e9591bddb32884d17fd52524b4e62740a599a46e",
+  "registered_commit": "aab2122",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scikit_learn": "1.8.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "visible_cpu_count": 5,
+  "threadpool_info": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libgomp",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+      "version": null
+    }
+  ],
+  "thread_env": {
+    "OPENBLAS_NUM_THREADS": null,
+    "OMP_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null
+  },
+  "models": {
+    "17": {
+      "B": {
+        "path": "results/r113_function_table_prior_20261226_attempt001/fit001/run001/models/b_seed_17.joblib",
+        "sha256": "abc27f4b1ee2d2f6647948f5974c359345d0b80d823dc341db916e227c26ea7f",
+        "bytes": 2274023
+      },
+      "T": {
+        "path": "results/r113_function_table_prior_20261226_attempt001/fit001/run001/models/t_seed_17.joblib",
+        "sha256": "38a4619fda4380b238dfd727bb3e96796bce0c35ecba987ffc96dc952f1556bf",
+        "bytes": 2768083
+      }
+    },
+    "23": {
+      "B": {
+        "path": "results/r113_function_table_prior_20261226_attempt001/fit001/run001/models/b_seed_23.joblib",
+        "sha256": "2b470d20be2e24fb5fe0cadc8ec88a6e4262d6715249b9ddbc6feeb5e57202af",
+        "bytes": 2274023
+      },
+      "T": {
+        "path": "results/r113_function_table_prior_20261226_attempt001/fit001/run001/models/t_seed_23.joblib",
+        "sha256": "313a9cc79a7b9e0920af7dff8ea4132f56be24f623bf4b2be472829d9db4e4db",
+        "bytes": 2768083
+      }
+    },
+    "41": {
+      "B": {
+        "path": "results/r113_function_table_prior_20261226_attempt001/fit001/run001/models/b_seed_41.joblib",
+        "sha256": "b11dceadbd612457bfeedd5684a173fe95d7175b8f5c13508b65f3b494c76360",
+        "bytes": 2274023
+      },
+      "T": {
+        "path": "results/r113_function_table_prior_20261226_attempt001/fit001/run001/models/t_seed_41.joblib",
+        "sha256": "2a70da64d3e4f20b6e1ceafeb87e98a347a8ef6df4632592e1eea96c3c2a892e",
+        "bytes": 2768083
+      }
+    }
+  },
+  "external_model_or_api_calls": 0,
+  "gpu": false,
+  "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 R113_REGISTERED_COMMIT=aab2122 python experiments/faustus_minimal/dfa_reconstruction/r113_function_table_prior.py run-dev --data results/r113_function_table_prior_20261226_attempt001/fit001/run001/train_dev.json --out-dir results/r113_function_table_prior_20261226_attempt001/fit001/run001"
+}

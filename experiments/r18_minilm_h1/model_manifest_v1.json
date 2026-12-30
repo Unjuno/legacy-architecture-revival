@@ -1,0 +1,51 @@
+{
+  "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+  "immutable_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "license": "Apache-2.0 (model card front matter at the pinned revision)",
+  "model_card_training_data": "one-billion sentence pairs; listed sources include S2ORC, MS MARCO, SNLI, MultiNLI, Natural Questions, TriviaQA and others",
+  "artifacts": [
+    {
+      "path": "onnx/model_quint8_avx2.onnx",
+      "size_bytes": 23046789,
+      "sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+      "type": "x86 AVX2 quantized ONNX encoder"
+    },
+    {
+      "path": "tokenizer.json",
+      "size_bytes": 466247,
+      "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+      "type": "Hugging Face fast tokenizer JSON"
+    },
+    {
+      "path": "config.json",
+      "size_bytes": 612,
+      "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+      "type": "BERT model config"
+    },
+    {
+      "path": "modules.json",
+      "size_bytes": 349,
+      "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+      "type": "sentence-transformer module order"
+    },
+    {
+      "path": "1_Pooling/config.json",
+      "size_bytes": 190,
+      "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23",
+      "type": "published pooling config"
+    },
+    {
+      "path": "sentence_bert_config.json",
+      "size_bytes": 53,
+      "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7",
+      "type": "sentence encoder sequence config"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 10502,
+      "sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0",
+      "type": "pinned model card"
+    }
+  ],
+  "integrity": "SHA-256 values for compact files computed from exact immutable-revision downloads; ONNX hash is Hub LFS SHA-256 and must be checked again after download."
+}

@@ -1,0 +1,23 @@
+{
+  "batch_size": 1,
+  "clock_governor": null,
+  "confirmation_read_guard": "sys.addaudithook installed in trainer",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "cpu_quota": "400000 100000",
+  "deterministic_algorithms": true,
+  "device": "cpu",
+  "dtype": "float32",
+  "freeze_manifest_sha256": "a23e09c12f5c88ebed4317a16e2798c74fcfad45476706104cf2dcef72a9a26e",
+  "frozen_source_commit": "bae86b33a148fcc94fb0ee3a033d2065154829dc",
+  "git_head_freeze_wrapper": "37a072b",
+  "machine": "x86_64",
+  "memory_limit_bytes": 17179869184,
+  "mkldnn_enabled": true,
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "recorded_utc": "2026-12-08T00:15:20.711424+00:00",
+  "threads_inter": 1,
+  "threads_intra": 1,
+  "torch": "2.6.0+cpu"
+}

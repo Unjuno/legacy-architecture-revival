@@ -1,0 +1,38 @@
+{
+  "corrected_file_sha256": "7791e2bb10d068b8d76f3199aae2bebdea5a64336742d3537caab36730c22c6a",
+  "correction": "recompute closure(original['edges'], program) once per input graph in the independent label auditor before query target checks.",
+  "data_generation_authorized": false,
+  "finding": "audit_labels referenced closure_map without defining it in function scope; local in replay_label_queries is not visible.",
+  "findings": [
+    {
+      "correction": "Recompute independent closure once per graph before per-query adjudication.",
+      "file": "scripts/audit_r101_teacher_pilot002_data.py",
+      "finding": "Independent label auditor referenced undefined closure_map in audit_labels scope."
+    },
+    {
+      "correction": "Bind predictions to source request/target/audit rows; enforce coverage, identity, label/stratum agreement, finite logits and threshold consistency.",
+      "files": [
+        "experiments/r101_teacher_pilot002/score.py",
+        "scripts/replay_r101_teacher_pilot002.py"
+      ],
+      "finding": "Score replay trusted saved labels/strata and did not enforce exact graph/query inventories or input identity."
+    }
+  ],
+  "independent_attestation_received": false,
+  "independent_closure_source": "scripts/audit_r101_teacher_pilot002_mechanics.py",
+  "limitations": [
+    "author-side source trace is not independent review",
+    "corrected source must be frozen and reviewed at its new exact commit",
+    "no task behavior or label correctness was evaluated"
+  ],
+  "model_loaded_or_run": false,
+  "no_pilot_rows_labels_or_models_generated": true,
+  "pilot_rows_or_labels_accessed_or_generated": false,
+  "pre_correction_commit": "a063787bd0a3c8ca2a3374fd7c55114b45ee7e64",
+  "production_closure_source": "experiments/r101_teacher_pilot002/mechanics.py::closure_depth",
+  "replay_file_sha256": "78780048b4a473ad2251968b292292c4e4241b3bbad2be088c16e493e9e15346",
+  "review_inventory_count": 28,
+  "score_file_sha256": "0d0ad96e9cee33f6bf89faf7f3246279ed350aa51c874f1b483fd3a075549559",
+  "status": "AUTHOR_SIDE_BLOCKING_DEFECTS_CORRECTED_REVIEW_PENDING",
+  "study_id": "R101_TEACHER_DEPTH_PILOT_002"
+}

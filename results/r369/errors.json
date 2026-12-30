@@ -1,0 +1,37 @@
+{
+  "A": {
+    "tail_flips": 187,
+    "tied_misses": 4,
+    "strict_misses": 9
+  },
+  "P": {
+    "tail_flips": 324,
+    "tied_misses": 72,
+    "strict_misses": 116
+  },
+  "H": {
+    "tail_flips": 50,
+    "tied_misses": 88,
+    "strict_misses": 96
+  },
+  "F": {
+    "tail_flips": 50,
+    "tied_misses": 82,
+    "strict_misses": 70
+  },
+  "N": {
+    "tail_flips": 53,
+    "tied_misses": 78,
+    "strict_misses": 69
+  },
+  "U": {
+    "tail_flips": 299,
+    "tied_misses": 77,
+    "strict_misses": 83
+  },
+  "V": {
+    "tail_flips": 295,
+    "tied_misses": 71,
+    "strict_misses": 81
+  }
+}

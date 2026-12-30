@@ -1,0 +1,227 @@
+{
+  "environment": {
+    "device": "cpu",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "threads": 1,
+    "torch": "2.6.0+cpu"
+  },
+  "fit_configuration": {
+    "G": {
+      "architecture": {
+        "activation": "ReLU",
+        "dropout": 0.0,
+        "hidden_features": 128,
+        "input": "flattened_entity_category_and_category_value_adjacency_plus_query_one_hot",
+        "output": "value_class",
+        "type": "mlp"
+      },
+      "batch_size": 512,
+      "epochs": 20,
+      "learning_rate": 0.001,
+      "optimizer": "AdamW",
+      "seed_policy": "registered_seed_per_head_scale",
+      "threads": 1,
+      "training_precision": "float32",
+      "weight_decay": 0.01
+    }
+  },
+  "input_hashes": {
+    "fit_worlds": "8e4071535e261694c7b4cf6f755a896ed3998491ddd0788cfb9cddfddb33de33",
+    "worlds": "9c9eaeceb4f5cce069186ee4a8de235ecd63e6e131012005d793b201927160df"
+  },
+  "learned_artifacts": [
+    {
+      "bytes": 111424,
+      "format": "safetensors",
+      "path": "models/G/seed_11/scale_16/head.safetensors",
+      "route": "G",
+      "scale_entities": 16,
+      "seed": 11,
+      "sha256": "b7d164553a5be1154af276d19bbd30dfc1eb58501155e00b60561cbe442903d0"
+    },
+    {
+      "bytes": 1622952,
+      "format": "safetensors",
+      "path": "models/G/seed_11/scale_64/head.safetensors",
+      "route": "G",
+      "scale_entities": 64,
+      "seed": 11,
+      "sha256": "7c460ddba7db64f4caf876b608e405d2b13cedd0beeb7c94534404ceed053c44"
+    },
+    {
+      "bytes": 111424,
+      "format": "safetensors",
+      "path": "models/G/seed_22/scale_16/head.safetensors",
+      "route": "G",
+      "scale_entities": 16,
+      "seed": 22,
+      "sha256": "8b9e0e659bb3c2e99bfc78116d051da55d5e7a3844b31f43c2fb53d225893033"
+    },
+    {
+      "bytes": 1622952,
+      "format": "safetensors",
+      "path": "models/G/seed_22/scale_64/head.safetensors",
+      "route": "G",
+      "scale_entities": 64,
+      "seed": 22,
+      "sha256": "fcfe653c210368ec478aec149e8012d30cd84494d0b123a030ebf3d47ff76baa"
+    },
+    {
+      "bytes": 111424,
+      "format": "safetensors",
+      "path": "models/G/seed_33/scale_16/head.safetensors",
+      "route": "G",
+      "scale_entities": 16,
+      "seed": 33,
+      "sha256": "d34e23f2e4b3623fb5d27d8a7bf1f4e996c64e7f07245ced52285fc6d16b4e02"
+    },
+    {
+      "bytes": 1622952,
+      "format": "safetensors",
+      "path": "models/G/seed_33/scale_64/head.safetensors",
+      "route": "G",
+      "scale_entities": 64,
+      "seed": 33,
+      "sha256": "dddc29dd1a30491d64ce506c5796be6bfec0a39a64a90760c45b70a845fd5151"
+    },
+    {
+      "bytes": 111424,
+      "format": "safetensors",
+      "path": "models/G/seed_44/scale_16/head.safetensors",
+      "route": "G",
+      "scale_entities": 16,
+      "seed": 44,
+      "sha256": "91e2d5741689102ed43fcfeaf88404b80a03486bdb28d10007368ca7efe17fee"
+    },
+    {
+      "bytes": 1622952,
+      "format": "safetensors",
+      "path": "models/G/seed_44/scale_64/head.safetensors",
+      "route": "G",
+      "scale_entities": 64,
+      "seed": 44,
+      "sha256": "427c357f06029620a6004558808fe580ffd81a00489346edeef1987e2b065846"
+    },
+    {
+      "bytes": 111424,
+      "format": "safetensors",
+      "path": "models/G/seed_55/scale_16/head.safetensors",
+      "route": "G",
+      "scale_entities": 16,
+      "seed": 55,
+      "sha256": "7d598fd5e18a84e6a6511c0e5692da6a3b7916aa656a0d72defc348e6b135e97"
+    },
+    {
+      "bytes": 1622952,
+      "format": "safetensors",
+      "path": "models/G/seed_55/scale_64/head.safetensors",
+      "route": "G",
+      "scale_entities": 64,
+      "seed": 55,
+      "sha256": "5aaa4b08f8819bffa51643f52a091ba15506757969a447e97a3cc9c95fbd23bc"
+    }
+  ],
+  "output_hashes": {
+    "extractions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "predictions.jsonl": "365fad3c9d24b24ab47490f05f1e723d4a5da51a7212785a5aea2023777ce1ab",
+    "timing_records.jsonl": "b2707158f92e5698e332a4f12ab1199d7efaac191d6e236303434d8acd4489b4"
+  },
+  "partition": "development",
+  "routes": [
+    "E",
+    "G"
+  ],
+  "scope": "H3 structured graph/query lane only; no text extraction, H1, H2, or efficiency adjudication",
+  "status": "PASS_MECHANICS_ONLY",
+  "study_id": "controlled_property_inheritance_001",
+  "training_reports": {
+    "11:16": {
+      "fit_world_count": 1,
+      "parameter_count": 27784,
+      "process_cpu_ns": 711285440,
+      "wall_ns": 713748843
+    },
+    "11:64": {
+      "fit_world_count": 1,
+      "parameter_count": 405664,
+      "process_cpu_ns": 97987629,
+      "wall_ns": 97985225
+    },
+    "22:16": {
+      "fit_world_count": 1,
+      "parameter_count": 27784,
+      "process_cpu_ns": 12056981,
+      "wall_ns": 12055667
+    },
+    "22:64": {
+      "fit_world_count": 1,
+      "parameter_count": 405664,
+      "process_cpu_ns": 81544948,
+      "wall_ns": 81587812
+    },
+    "33:16": {
+      "fit_world_count": 1,
+      "parameter_count": 27784,
+      "process_cpu_ns": 11527183,
+      "wall_ns": 11524740
+    },
+    "33:64": {
+      "fit_world_count": 1,
+      "parameter_count": 405664,
+      "process_cpu_ns": 87810206,
+      "wall_ns": 87843743
+    },
+    "44:16": {
+      "fit_world_count": 1,
+      "parameter_count": 27784,
+      "process_cpu_ns": 12225432,
+      "wall_ns": 12224310
+    },
+    "44:64": {
+      "fit_world_count": 1,
+      "parameter_count": 405664,
+      "process_cpu_ns": 84357435,
+      "wall_ns": 84400974
+    },
+    "55:16": {
+      "fit_world_count": 1,
+      "parameter_count": 27784,
+      "process_cpu_ns": 11320975,
+      "wall_ns": 11319382
+    },
+    "55:64": {
+      "fit_world_count": 1,
+      "parameter_count": 405664,
+      "process_cpu_ns": 82071882,
+      "wall_ns": 82069505
+    }
+  },
+  "warmup_profile": {
+    "16": {
+      "prediction_rows_discarded": 42,
+      "process_cpu_ns": 501006,
+      "profile_partition": "train",
+      "profile_seed": 909091,
+      "routes": [
+        "E",
+        "G"
+      ],
+      "timing_rows_discarded": 6,
+      "wall_ns": 502164
+    },
+    "64": {
+      "prediction_rows_discarded": 162,
+      "process_cpu_ns": 2120837,
+      "profile_partition": "train",
+      "profile_seed": 909091,
+      "routes": [
+        "E",
+        "G"
+      ],
+      "timing_rows_discarded": 6,
+      "wall_ns": 2122366
+    }
+  }
+}

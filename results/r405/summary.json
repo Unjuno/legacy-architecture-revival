@@ -1,0 +1,46 @@
+{
+  "flagged": 87,
+  "changed": 87,
+  "flagged_errors": 21,
+  "flagged_errors_inside": 8,
+  "screen_ns": 1367800060,
+  "unique_screen_ns": 520672767,
+  "B": {
+    "exact": 350,
+    "gains": 0,
+    "losses": 0,
+    "choice_ns": 289891,
+    "solve_ns": 1310601392
+  },
+  "T": {
+    "exact": 345,
+    "gains": 1,
+    "losses": 6,
+    "choice_ns": 794563555,
+    "solve_ns": 1214086691
+  },
+  "R": {
+    "exact": 344,
+    "gains": 0,
+    "losses": 6,
+    "choice_ns": 3931500,
+    "solve_ns": 1291402955
+  },
+  "late": {
+    "exact": 356,
+    "gains": 7,
+    "losses": 1
+  },
+  "T-B": {
+    "delta": -0.013020833333333334,
+    "lo": -0.026041666666666668,
+    "hi": -0.0026041666666666665,
+    "status": "FAIL"
+  },
+  "T-R": {
+    "delta": 0.0026041666666666665,
+    "lo": 0.0,
+    "hi": 0.0078125,
+    "status": "FAIL"
+  }
+}

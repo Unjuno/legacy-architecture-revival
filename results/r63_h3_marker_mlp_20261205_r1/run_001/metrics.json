@@ -1,0 +1,28 @@
+{
+  "adequacy_gate": {
+    "mean": 0.48499999999999993,
+    "min_seed": 0.48104166666666665,
+    "pass": false,
+    "per_seed": {
+      "11": {
+        "cluster_accuracy_mean": 0.4822916666666667,
+        "cluster_accuracy_min": 0.0,
+        "query_accuracy": 0.4822916666666667
+      },
+      "23": {
+        "cluster_accuracy_mean": 0.49166666666666664,
+        "cluster_accuracy_min": 0.0,
+        "query_accuracy": 0.49166666666666664
+      },
+      "37": {
+        "cluster_accuracy_mean": 0.48104166666666665,
+        "cluster_accuracy_min": 0.0,
+        "query_accuracy": 0.48104166666666665
+      }
+    }
+  },
+  "evaluation": {
+    "confirmation_scored": false
+  },
+  "status": "NOT_RUN_INADEQUATE_MLP"
+}

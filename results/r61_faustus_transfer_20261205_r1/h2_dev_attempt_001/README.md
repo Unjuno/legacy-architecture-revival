@@ -1,0 +1,3 @@
+# R61 H2 independent-verifier attempt 001
+
+**INVALID_VERIFIER_IMPLEMENTATION_NO_AUDIT_RESULT.** After about 90 seconds, source review found that the verifier’s path-answer routine ignored predicted relation labels and read gold relations instead. The run was interrupted before an audit file was produced. This is an audit-code defect, not a model result. The corrected independent replay is `../h2_dev_attempt_002/independent_audit_v2.json`; it uses the runner’s SHA-256-pinned feature cache, independently reloads models, regenerates all predictions, and applies predicted fact labels to the typed-path executor. It does not independently recompute encoder embeddings.

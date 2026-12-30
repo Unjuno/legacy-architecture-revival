@@ -1,0 +1,73 @@
+{
+  "attempt": "R102-001",
+  "status": "NOT_RUN_CONFIRMATION / DEV_SCREEN_FAIL",
+  "overall_goal": "ACTIVE",
+  "H1": "NOT_RUN",
+  "H2": "NOT_RUN",
+  "historical_cause": "NOT_ESTABLISHED",
+  "development_gate": {
+    "required_micro_f1": 0.99,
+    "required_exact_per_marker_accuracy": 0.99,
+    "K8": {
+      "mean_micro_f1": 0.5481001968018195,
+      "mean_exact_per_marker_accuracy": 0.000125,
+      "qualifies": false,
+      "median_dev_full_route_ns": 96709097.0,
+      "model_seed_metrics": [
+        {
+          "micro_f1_macro_cells": 0.5471799739588232,
+          "exact_accuracy_macro_cells": 0.000625
+        },
+        {
+          "micro_f1_macro_cells": 0.5489566964038511,
+          "exact_accuracy_macro_cells": 0.0
+        },
+        {
+          "micro_f1_macro_cells": 0.537534541842579,
+          "exact_accuracy_macro_cells": 0.0
+        },
+        {
+          "micro_f1_macro_cells": 0.5608530200896633,
+          "exact_accuracy_macro_cells": 0.0
+        },
+        {
+          "micro_f1_macro_cells": 0.5459767517141813,
+          "exact_accuracy_macro_cells": 0.0
+        }
+      ]
+    },
+    "K16": {
+      "mean_micro_f1": 0.5683528343183551,
+      "mean_exact_per_marker_accuracy": 0.00025,
+      "qualifies": false,
+      "median_dev_full_route_ns": 184696212.0,
+      "model_seed_metrics": [
+        {
+          "micro_f1_macro_cells": 0.550764957093929,
+          "exact_accuracy_macro_cells": 0.00125
+        },
+        {
+          "micro_f1_macro_cells": 0.559225670651789,
+          "exact_accuracy_macro_cells": 0.0
+        },
+        {
+          "micro_f1_macro_cells": 0.5730043336878495,
+          "exact_accuracy_macro_cells": 0.0
+        },
+        {
+          "micro_f1_macro_cells": 0.5926009469917317,
+          "exact_accuracy_macro_cells": 0.0
+        },
+        {
+          "micro_f1_macro_cells": 0.5661682631664764,
+          "exact_accuracy_macro_cells": 0.0
+        }
+      ]
+    }
+  },
+  "confirmation": "NOT_RUN_BY_PREREGISTERED_GATE",
+  "offline_training_seconds": 5709.063949125004,
+  "frozen_code_commit": "93195f87838c9c828c9130b2d4e72f79856663ec",
+  "independent_data_verification": "PASS_ZERO_ERRORS",
+  "confirm_targets_read_by_training": false
+}

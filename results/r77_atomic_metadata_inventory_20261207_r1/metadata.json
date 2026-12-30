@@ -1,0 +1,29 @@
+{
+  "audit_date": "2026-12-07",
+  "candidate": "R77 ATOMIC 2020",
+  "access_scope": "repository metadata and loader source only; no dataset payload or examples",
+  "hub": {
+    "repo_id": "allenai/atomic",
+    "revision": "5cd968cca3ad16bb3323948d038182b1d5f77902",
+    "last_modified": "2025-01-13T15:13:50Z",
+    "card_license": "cc-by-4.0",
+    "readme_languages": ["en"],
+    "readme_splits": ["train", "test", "dev"],
+    "file_inventory": [".gitattributes", "README.md", "atomic.py"]
+  },
+  "loader": {
+    "path": "https://huggingface.co/datasets/allenai/atomic/resolve/main/atomic.py",
+    "bytes": 5874,
+    "sha256": "2161b3eac1835444c8d2a136fd35a5fe14ef920ed383418f1e1d78120efd2aa8",
+    "source_archive_url": "https://homes.cs.washington.edu/~msap/atomic/data/atomic_data.tgz",
+    "csv_members": ["v4_atomic_trn.csv", "v4_atomic_dev.csv", "v4_atomic_tst.csv"],
+    "schema_fields": ["event", "oEffect", "oReact", "oWant", "xAttr", "xEffect", "xIntent", "xNeed", "xReact", "xWant", "prefix", "split"]
+  },
+  "decision": "METADATA_PREFLIGHT_PASS; NOT_ADVANCED_FOR_MULTI_HOP_SEMANTIC_INFERENCE",
+  "reason": "The primary source supplies no sound composition axioms for context-dependent or defeasible event relations; raw path chaining would assign unsupported entailment semantics.",
+  "next_gate": "Define and independently review a defensible task semantics and labels before any payload access; otherwise park R77 for semantic inference.",
+  "h1": "NOT_RUN",
+  "h2": "NOT_RUN",
+  "h3": "NOT_RUN",
+  "historical_cause": "NOT_ESTABLISHED"
+}

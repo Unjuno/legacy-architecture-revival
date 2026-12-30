@@ -1,0 +1,9 @@
+{
+  "status": "FAILED_BEFORE_METRICS",
+  "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python experiments/faustus_minimal/surface_extraction_h1.py --data results/faustus_surface_h1/locked_inputs_20261204 --out results/faustus_surface_h1/run_20261204",
+  "failure": "scikit-learn Pipeline.predict received a scalar string instead of an iterable of documents during batch-size-one extraction",
+  "traceback_tail": "ValueError: Iterable over raw text documents expected, string object received.",
+  "evaluation_predictions_written": false,
+  "input_manifest": "../locked_inputs_20261204/input_manifest.json",
+  "resolution": "Wrap each batch-size-one test statement in a one-element list before calling Pipeline.predict; rerun to a new immutable output directory."
+}

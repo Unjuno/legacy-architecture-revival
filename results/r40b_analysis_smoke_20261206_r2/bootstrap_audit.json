@@ -1,0 +1,23 @@
+{
+  "analysis_sha256": "d431ab043642e425a2423654437e47b63e14c3b3d09e5ea6b3cf703cff2a2c51",
+  "errors": [],
+  "per_seed": {
+    "4101": {
+      "clusters": 3,
+      "quality_draws": 10000,
+      "speed_draws": 10000
+    },
+    "4102": {
+      "clusters": 3,
+      "quality_draws": 10000,
+      "speed_draws": 10000
+    },
+    "4103": {
+      "clusters": 3,
+      "quality_draws": 10000,
+      "speed_draws": 10000
+    }
+  },
+  "status": "PASS",
+  "study_id": "R40b"
+}

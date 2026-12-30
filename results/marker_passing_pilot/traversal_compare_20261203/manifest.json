@@ -1,0 +1,40 @@
+{
+  "status": "SYNTHETIC_MECHANISM_COMPARISON_NOT_CONFIRMATORY",
+  "python": "3.12.14",
+  "seeds": [
+    71,
+    83,
+    97
+  ],
+  "grid": {
+    "nodes": [
+      40,
+      80
+    ],
+    "out_degree": [
+      3,
+      6
+    ],
+    "path_lengths": [
+      3,
+      5,
+      7
+    ]
+  },
+  "per_seed_cell": {
+    "positives": 10,
+    "negatives": 10
+  },
+  "methods": [
+    "recursive path enumeration DFS",
+    "state-merged traversal over (node, pattern-position)"
+  ],
+  "negative_generation": "rejected only when DFS found a matching path",
+  "limitations": [
+    "not a FAUSTUS reproduction",
+    "no learned or language representations",
+    "same exact task semantics; not a contemporary model comparison",
+    "timing uncontrolled; algorithmic operation counts are primary",
+    "synthetic fixed relation-pattern task"
+  ]
+}

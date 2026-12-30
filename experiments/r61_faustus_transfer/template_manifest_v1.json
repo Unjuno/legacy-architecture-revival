@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "status": "FROZEN_BEFORE_DATA_GENERATION",
+  "relation_labels": ["parent_of", "part_of", "located_in", "works_for"],
+  "source_to_target_order": "The first named entity is the directed relation source/head and the second named entity is the target/tail, regardless of their textual order in the sentence.",
+  "split_template_ids": {
+    "train": [0, 1, 2, 3, 4, 5],
+    "development": [6, 7],
+    "confirmation": [8, 9, 10, 11]
+  },
+  "templates": {
+    "parent_of": [
+      "{head} is the biological parent of {tail}.",
+      "{tail} is a child of {head}.",
+      "{head} is a parent to {tail}.",
+      "{head} is one of {tail}'s parents.",
+      "{tail} has {head} as a biological parent.",
+      "{tail}'s parent is {head}.",
+      "{head} is the parent who gave birth to {tail}.",
+      "{tail} is a child born to {head}.",
+      "{head} parented {tail}.",
+      "{head} is {tail}'s biological parent.",
+      "{tail} is the biological child of {head}.",
+      "{head} is the biological mother or father of {tail}."
+    ],
+    "part_of": [
+      "{head} is a constituent of {tail}.",
+      "{tail} is built partly from {head}.",
+      "{head} makes up one component in {tail}.",
+      "{tail} has {head} as one of its components.",
+      "{head} is a subpart of {tail}.",
+      "{tail} is composed partly of {head}.",
+      "{head} constitutes one piece of {tail}.",
+      "{head} is incorporated into {tail} as a part.",
+      "{head} is a component contained in {tail}.",
+      "{tail} includes {head} among its constituent parts.",
+      "{head} goes into the composition of {tail}.",
+      "{head} forms one portion of {tail}."
+    ],
+    "located_in": [
+      "{head} sits within {tail}.",
+      "{head} is situated somewhere within {tail}.",
+      "{tail} surrounds the location occupied by {head}.",
+      "{head} has a position inside {tail}.",
+      "{head} occurs on the premises of {tail}.",
+      "{tail} is the site that contains {head}.",
+      "{head} is present at {tail}.",
+      "{head} lies in the area of {tail}.",
+      "{head} can be found on the grounds belonging to {tail}.",
+      "{head} resides within {tail}.",
+      "{head} is positioned inside {tail}.",
+      "{tail} houses {head}."
+    ],
+    "works_for": [
+      "{head} is a staff member of {tail}.",
+      "{tail} has {head} in its employ.",
+      "{head} works as part of the staff at {tail}.",
+      "{tail} is the organization that employs {head}.",
+      "{head} is employed at the organization called {tail}.",
+      "{head} serves on {tail}'s staff.",
+      "{head} is hired as an employee by {tail}.",
+      "{head} has an employment relationship with {tail}.",
+      "{head} provides labor as an employee of {tail}.",
+      "{tail} hires {head} onto its staff.",
+      "{head} holds a job with {tail}.",
+      "{tail} is where {head} is employed."
+    ]
+  },
+  "semantic_review": {
+    "status": "PREGENERATION_PROJECT_REVIEW_RECORDED",
+    "note": "Before generation, each template was reviewed for the intended directed relation and explicit head/tail identity. The wording is project-authored; directional semantics and head/tail references were reviewed before generation. Any remaining model errors will be reported by template stratum rather than edited after seeing outcomes. These are project-authored sentences, not benchmark text."
+  }
+}

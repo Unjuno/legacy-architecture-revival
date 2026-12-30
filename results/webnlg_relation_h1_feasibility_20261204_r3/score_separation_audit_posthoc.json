@@ -1,0 +1,131 @@
+{
+  "classes": 155,
+  "data_boundary": "previously opened R8 train/dev only; no confirmation or official test data",
+  "dev_pair_rows": 2334,
+  "environment": {
+    "base_model_file_sha256": {
+      "config.json": "69c94b0222d5d1f4b0ad027ca7416cdafb98378cbbb8305d0bf47c9365c60c83",
+      "model.safetensors": "5e3f1108e3cb34ee048634875d8482665b65ac713291a7e32396fb18f6ff0063",
+      "tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+      "tokenizer_config.json": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    "model_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+    "tokenizers": "0.20.3",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.46.3"
+  },
+  "hypotheses": {
+    "H1": "NOT_CONFIRMED",
+    "H2": "NOT_RUN",
+    "H3": "NOT_RUN"
+  },
+  "input_sha256": {
+    "dev_records": "ab5617209ec971360cee66fff0eb88b2eec00871765ffa34ef186dca64ebbc93",
+    "train_records": "5a582d5d08e674fd3deb61d35f34fb4183e1f6079001d894c4fcc9530b6081d4"
+  },
+  "results_by_seed": {
+    "17": {
+      "auc": {
+        "micro_seen_property": 0.6872159985012253
+      },
+      "checkpoint_sha256": {
+        "distilbert_seed17_shard00.pt": "3bfead2f275c46be636835a72f8adc4885372892f1f8e6ee27d40d96dd0b615c",
+        "distilbert_seed17_shard01.pt": "39311c261df1006d79c6b921db366c20b724e344f0b2ee01998ee26770d8bd43"
+      },
+      "gold": {
+        "negative_classified_slots": 358921,
+        "negative_score_max": 0.024306410923600197,
+        "negative_score_p99": 0.016537225618958474,
+        "positive_labels": 515,
+        "positive_score_max": 0.023945998400449753,
+        "positive_score_min": 0.006451008375734091,
+        "positive_score_p50": 0.012873154133558273,
+        "positive_score_p90": 0.01648935191333294
+      },
+      "replayed_pair_rows": 2334,
+      "replayed_positive_labels": 0,
+      "saved_0_5_prediction_replay": "PASS",
+      "threshold_0_5": {
+        "fn": 515,
+        "fp": 0,
+        "positive_micro_f1": 0.0,
+        "positive_predictions": 0,
+        "tp": 0
+      },
+      "threshold_sweep_exploratory_only": {
+        "argmax_threshold_not_for_use": 0.022,
+        "maximum_micro_f1": 0.03051643192488263
+      }
+    },
+    "23": {
+      "auc": {
+        "micro_seen_property": 0.6984372145824447
+      },
+      "checkpoint_sha256": {
+        "distilbert_seed23_shard00.pt": "1c230a1eb0de0973d75e96a762bc2ed16ffca1a1e8712284c6f008f2421c229c",
+        "distilbert_seed23_shard01.pt": "195ff91bf691ebcf2cfb6ef7e0610387349d3fdf2e6097d601572763a7e77867"
+      },
+      "gold": {
+        "negative_classified_slots": 358921,
+        "negative_score_max": 0.03134883567690849,
+        "negative_score_p99": 0.017259440943598745,
+        "positive_labels": 515,
+        "positive_score_max": 0.031142065301537514,
+        "positive_score_min": 0.006813052576035261,
+        "positive_score_p50": 0.012073231860995293,
+        "positive_score_p90": 0.018503307178616524
+      },
+      "replayed_pair_rows": 2334,
+      "replayed_positive_labels": 0,
+      "saved_0_5_prediction_replay": "PASS",
+      "threshold_0_5": {
+        "fn": 515,
+        "fp": 0,
+        "positive_micro_f1": 0.0,
+        "positive_predictions": 0,
+        "tp": 0
+      },
+      "threshold_sweep_exploratory_only": {
+        "argmax_threshold_not_for_use": 0.022,
+        "maximum_micro_f1": 0.05149617258176757
+      }
+    },
+    "29": {
+      "auc": {
+        "micro_seen_property": 0.7589779728957312
+      },
+      "checkpoint_sha256": {
+        "distilbert_seed29_shard00.pt": "06548e053da26a5059ef8fb8c8038b07a750ab505897c8e75f0ba6955ab43d27",
+        "distilbert_seed29_shard01.pt": "5c5e6ce6f2c4f8aa7a9bae85efd32f30e4ca23100a590718f8a1f7ed6a5caf8c"
+      },
+      "gold": {
+        "negative_classified_slots": 358921,
+        "negative_score_max": 0.03303302451968193,
+        "negative_score_p99": 0.01897619925439357,
+        "positive_labels": 515,
+        "positive_score_max": 0.032463595271110535,
+        "positive_score_min": 0.007958932779729366,
+        "positive_score_p50": 0.013042470440268517,
+        "positive_score_p90": 0.021483513340353966
+      },
+      "replayed_pair_rows": 2334,
+      "replayed_positive_labels": 0,
+      "saved_0_5_prediction_replay": "PASS",
+      "threshold_0_5": {
+        "fn": 515,
+        "fp": 0,
+        "positive_micro_f1": 0.0,
+        "positive_predictions": 0,
+        "tp": 0
+      },
+      "threshold_sweep_exploratory_only": {
+        "argmax_threshold_not_for_use": 0.021,
+        "maximum_micro_f1": 0.08025477707006369
+      }
+    }
+  },
+  "status": "EXPLORATORY_DESCRIPTIVE_ONLY",
+  "study_id": "R8_POSTHOC_SCORE_SEPARATION_AUDIT",
+  "warning": "This viewed-dev diagnostic does not revise R8 gates, select a deployable threshold, or authorize confirmatory claims."
+}

@@ -1,0 +1,1058 @@
+{
+  "ad_outcome_count_histogram": {
+    "premise": {
+      "2": 14,
+      "3": 51,
+      "4": 182,
+      "5": 42,
+      "6": 2
+    }
+  },
+  "argument_values_by_signature_and_position": {
+    "premise": {
+      "accident/2": {
+        "arg0": {
+          "car": 159
+        },
+        "arg1": {
+          "mild": 40,
+          "moderate": 40,
+          "none": 40,
+          "severe": 39
+        }
+      },
+      "age/2": {
+        "arg0": {
+          "child": 36,
+          "driver": 99
+        },
+        "arg1": {
+          "'0-3-days'": 12,
+          "'11-30-days'": 12,
+          "'4-10-days'": 12,
+          "adolescent": 33,
+          "adult": 33,
+          "senior": 33
+        }
+      },
+      "birth_asphyxia/1": {
+        "arg0": {
+          "child": 1
+        }
+      },
+      "bronchitis/1": {
+        "arg0": {
+          "person": 6
+        }
+      },
+      "car_anti_theft/1": {
+        "arg0": {
+          "car": 56
+        }
+      },
+      "car_mileage/2": {
+        "arg0": {
+          "car": 72
+        },
+        "arg1": {
+          "1000000": 18,
+          "20000": 18,
+          "5000": 18,
+          "50000": 18
+        }
+      },
+      "car_value/2": {
+        "arg0": {
+          "car": 240
+        },
+        "arg1": {
+          "10000": 48,
+          "1000000": 48,
+          "20000": 48,
+          "5000": 48,
+          "50000": 48
+        }
+      },
+      "cardiac_mixing/2": {
+        "arg0": {
+          "child": 48
+        },
+        "arg1": {
+          "complete": 12,
+          "mild": 12,
+          "none": 12,
+          "transposition": 12
+        }
+      },
+      "cushioning/2": {
+        "arg0": {
+          "car": 72
+        },
+        "arg1": {
+          "excellent": 18,
+          "fair": 18,
+          "good": 18,
+          "poor": 18
+        }
+      },
+      "differential_diagnosis_severity/2": {
+        "arg0": {
+          "patient": 16
+        },
+        "arg1": {
+          "mild": 4,
+          "moderate": 4,
+          "none": 4,
+          "severe": 4
+        }
+      },
+      "differential_diagnosis_type/2": {
+        "arg0": {
+          "patient": 15
+        },
+        "arg1": {
+          "mixed": 5,
+          "motor": 5,
+          "sensory": 5
+        }
+      },
+      "disease/2": {
+        "arg0": {
+          "child": 42
+        },
+        "arg1": {
+          "fallot": 7,
+          "lung_disease": 6,
+          "lung_issues": 1,
+          "paivs": 7,
+          "pfc": 7,
+          "tapvd": 7,
+          "tga": 7
+        }
+      },
+      "driving_skills/2": {
+        "arg0": {
+          "car": 27,
+          "driver": 18
+        },
+        "arg1": {
+          "excellent": 9,
+          "expert": 6,
+          "normal": 15,
+          "poor": 9,
+          "substandard": 6
+        }
+      },
+      "duct_flow/2": {
+        "arg0": {
+          "child": 30
+        },
+        "arg1": {
+          "left_to_right": 10,
+          "none": 10,
+          "right_to_left": 10
+        }
+      },
+      "dyspnoea/1": {
+        "arg0": {
+          "person": 4
+        }
+      },
+      "either/1": {
+        "arg0": {
+          "person": 10
+        }
+      },
+      "good_student/1": {
+        "arg0": {
+          "driver": 12
+        }
+      },
+      "grunting/1": {
+        "arg0": {
+          "child": 8
+        }
+      },
+      "grunting_symptoms_reported/1": {
+        "arg0": {
+          "child": 2
+        }
+      },
+      "has_airbag/1": {
+        "arg0": {
+          "car": 16
+        }
+      },
+      "has_anti_lock_brakes/1": {
+        "arg0": {
+          "car": 34
+        }
+      },
+      "home_base_location/2": {
+        "arg0": {
+          "car": 104
+        },
+        "arg1": {
+          "city": 26,
+          "rural": 26,
+          "secure": 26,
+          "suburb": 26
+        }
+      },
+      "hypoxia/2": {
+        "arg0": {
+          "child": 42
+        },
+        "arg1": {
+          "mild": 14,
+          "moderate": 14,
+          "severe": 14
+        }
+      },
+      "insurance_liability_cost/2": {
+        "arg0": {
+          "car": 16
+        },
+        "arg1": {
+          "1000": 4,
+          "10000": 4,
+          "100000": 4,
+          "1000000": 4
+        }
+      },
+      "intubation/1": {
+        "arg0": {
+          "esophagus": 9,
+          "normal": 9,
+          "onesided": 9
+        }
+      },
+      "lower_body_o2/2": {
+        "arg0": {
+          "child": 18
+        },
+        "arg1": {
+          "'5-12'": 6,
+          "'<5'": 6,
+          "'>12'": 6
+        }
+      },
+      "lung_parenchyma/2": {
+        "arg0": {
+          "child": 24
+        },
+        "arg1": {
+          "abnormal": 8,
+          "congested": 8,
+          "normal": 8
+        }
+      },
+      "lungcancer/1": {
+        "arg0": {
+          "person": 6
+        }
+      },
+      "medical_cost/2": {
+        "arg0": {
+          "driver": 192
+        },
+        "arg1": {
+          "1000": 48,
+          "10000": 48,
+          "100000": 48,
+          "1000000": 48
+        }
+      },
+      "minvolset/1": {
+        "arg0": {
+          "high": 2,
+          "low": 2,
+          "normal": 2
+        }
+      },
+      "model_type/2": {
+        "arg0": {
+          "car": 70
+        },
+        "arg1": {
+          "economy": 14,
+          "family_sedan": 14,
+          "luxury": 14,
+          "sport": 14,
+          "super_luxury": 14
+        }
+      },
+      "other_car/1": {
+        "arg0": {
+          "driver": 4
+        }
+      },
+      "other_car_cost/2": {
+        "arg0": {
+          "car": 44
+        },
+        "arg1": {
+          "1000": 11,
+          "10000": 11,
+          "100000": 11,
+          "1000000": 11
+        }
+      },
+      "oxygen_distribution/2": {
+        "arg0": {
+          "child": 30
+        },
+        "arg1": {
+          "equal": 15,
+          "unequal": 15
+        }
+      },
+      "pressure/1": {
+        "arg0": {
+          "high": 24,
+          "low": 24,
+          "normal": 24,
+          "zero": 24
+        }
+      },
+      "risk_aversion/2": {
+        "arg0": {
+          "car": 36,
+          "driver": 60
+        },
+        "arg1": {
+          "adventurous": 24,
+          "cautious": 24,
+          "normal": 24,
+          "psychopathic": 24
+        }
+      },
+      "senior_driver_training/1": {
+        "arg0": {
+          "driver": 18
+        }
+      },
+      "sensory_neuron_involvement_severity/2": {
+        "arg0": {
+          "patient": 48
+        },
+        "arg1": {
+          "mild": 12,
+          "moderate": 12,
+          "none": 12,
+          "severe": 12
+        }
+      },
+      "sick/1": {
+        "arg0": {
+          "child": 24
+        }
+      },
+      "smokes/1": {
+        "arg0": {
+          "person": 5
+        }
+      },
+      "socio_economic_class/2": {
+        "arg0": {
+          "car": 36,
+          "driver": 40
+        },
+        "arg1": {
+          "middle_class": 19,
+          "prole": 19,
+          "upper_middle_class": 19,
+          "wealthy": 19
+        }
+      },
+      "stolen/1": {
+        "arg0": {
+          "car": 40
+        }
+      },
+      "tuberculosis/1": {
+        "arg0": {
+          "person": 6
+        }
+      },
+      "vehicle_finish/2": {
+        "arg0": {
+          "car": 20
+        },
+        "arg1": {
+          "eggshell": 7,
+          "football": 7,
+          "tank": 6
+        }
+      },
+      "vehicle_year/2": {
+        "arg0": {
+          "car": 64
+        },
+        "arg1": {
+          "current": 32,
+          "older": 32
+        }
+      },
+      "ventilatormachine/1": {
+        "arg0": {
+          "high": 5,
+          "low": 5,
+          "normal": 5,
+          "zero": 5
+        }
+      },
+      "ventilatortube/1": {
+        "arg0": {
+          "high": 14,
+          "low": 14,
+          "normal": 14,
+          "zero": 14
+        }
+      },
+      "visits_asia/1": {
+        "arg0": {
+          "person": 3
+        }
+      },
+      "xray/1": {
+        "arg0": {
+          "person": 2
+        }
+      }
+    },
+    "qe": {
+      "accident/2": {
+        "arg0": {
+          "car": 17
+        },
+        "arg1": {
+          "mild": 3,
+          "moderate": 9,
+          "none": 2,
+          "severe": 3
+        }
+      },
+      "age/2": {
+        "arg0": {
+          "child": 16,
+          "driver": 12
+        },
+        "arg1": {
+          "'0-3-days'": 8,
+          "'11-30-days'": 4,
+          "'4-10-days'": 4,
+          "adolescent": 5,
+          "adult": 1,
+          "senior": 6
+        }
+      },
+      "bronchitis/1": {
+        "arg0": {
+          "person": 2
+        }
+      },
+      "car_anti_theft/1": {
+        "arg0": {
+          "car": 16
+        }
+      },
+      "car_mileage/2": {
+        "arg0": {
+          "car": 13
+        },
+        "arg1": {
+          "1000000": 3,
+          "20000": 5,
+          "5000": 5
+        }
+      },
+      "car_value/2": {
+        "arg0": {
+          "car": 14
+        },
+        "arg1": {
+          "10000": 1,
+          "1000000": 4,
+          "20000": 4,
+          "50000": 5
+        }
+      },
+      "cardiac_mixing/2": {
+        "arg0": {
+          "person": 9
+        },
+        "arg1": {
+          "abnormal": 2,
+          "complete": 1,
+          "mild": 1,
+          "none": 3,
+          "transposition": 2
+        }
+      },
+      "cushioning/2": {
+        "arg0": {
+          "car": 16
+        },
+        "arg1": {
+          "excellent": 3,
+          "fair": 5,
+          "good": 5,
+          "poor": 3
+        }
+      },
+      "differential_diagnosis_severity/2": {
+        "arg0": {
+          "patient": 15
+        },
+        "arg1": {
+          "mild": 2,
+          "moderate": 4,
+          "none": 3,
+          "severe": 6
+        }
+      },
+      "differential_diagnosis_type/2": {
+        "arg0": {
+          "patient": 13
+        },
+        "arg1": {
+          "mixed": 4,
+          "motor": 4,
+          "sensory": 5
+        }
+      },
+      "driving_skills/2": {
+        "arg0": {
+          "driver": 19
+        },
+        "arg1": {
+          "expert": 5,
+          "normal": 9,
+          "substandard": 5
+        }
+      },
+      "duct_flow/2": {
+        "arg0": {
+          "person": 12
+        },
+        "arg1": {
+          "left_to_right": 2,
+          "none": 8,
+          "right_to_left": 2
+        }
+      },
+      "dyspnoea/1": {
+        "arg0": {
+          "person": 1
+        }
+      },
+      "either/1": {
+        "arg0": {
+          "person": 2
+        }
+      },
+      "good_student/1": {
+        "arg0": {
+          "driver": 16
+        }
+      },
+      "grunting/1": {
+        "arg0": {
+          "child": 16
+        }
+      },
+      "grunting_symptoms_reported/1": {
+        "arg0": {
+          "child": 13
+        }
+      },
+      "has_airbag/1": {
+        "arg0": {
+          "car": 17
+        }
+      },
+      "has_anti_lock_brakes/1": {
+        "arg0": {
+          "car": 19
+        }
+      },
+      "home_base_location/2": {
+        "arg0": {
+          "car": 12
+        },
+        "arg1": {
+          "city": 1,
+          "rural": 2,
+          "secure": 5,
+          "suburb": 4
+        }
+      },
+      "hypoxia/2": {
+        "arg0": {
+          "person": 12
+        },
+        "arg1": {
+          "mild": 3,
+          "moderate": 2,
+          "severe": 7
+        }
+      },
+      "insurance_liability_cost/2": {
+        "arg0": {
+          "car": 15
+        },
+        "arg1": {
+          "1000": 3,
+          "10000": 2,
+          "100000": 5,
+          "1000000": 5
+        }
+      },
+      "intubation/1": {
+        "arg0": {
+          "esophagus": 1,
+          "normal": 7,
+          "onesided": 2
+        }
+      },
+      "lower_body_o2/2": {
+        "arg0": {
+          "person": 13
+        },
+        "arg1": {
+          "'5-12'": 5,
+          "'<5'": 6,
+          "'>12'": 2
+        }
+      },
+      "lungcancer/1": {
+        "arg0": {
+          "person": 4
+        }
+      },
+      "medical_cost/2": {
+        "arg0": {
+          "driver": 14
+        },
+        "arg1": {
+          "1000": 4,
+          "10000": 1,
+          "100000": 4,
+          "1000000": 5
+        }
+      },
+      "minvolset/1": {
+        "arg0": {
+          "high": 4,
+          "low": 2,
+          "normal": 4
+        }
+      },
+      "other_car/1": {
+        "arg0": {
+          "driver": 17
+        }
+      },
+      "other_car_cost/2": {
+        "arg0": {
+          "car": 13
+        },
+        "arg1": {
+          "1000": 5,
+          "10000": 4,
+          "100000": 1,
+          "1000000": 3
+        }
+      },
+      "oxygen_distribution/2": {
+        "arg0": {
+          "person": 8
+        },
+        "arg1": {
+          "equal": 3,
+          "unequal": 5
+        }
+      },
+      "pressure/1": {
+        "arg0": {
+          "high": 3,
+          "low": 4,
+          "normal": 5,
+          "zero": 1
+        }
+      },
+      "risk_aversion/2": {
+        "arg0": {
+          "driver": 16
+        },
+        "arg1": {
+          "adventurous": 4,
+          "cautious": 1,
+          "normal": 6,
+          "psychopathic": 5
+        }
+      },
+      "senior_driver_training/1": {
+        "arg0": {
+          "driver": 14
+        }
+      },
+      "sensory_neuron_involvement_severity/2": {
+        "arg0": {
+          "patient": 17
+        },
+        "arg1": {
+          "mild": 2,
+          "moderate": 7,
+          "none": 4,
+          "severe": 4
+        }
+      },
+      "sick/1": {
+        "arg0": {
+          "child": 12
+        }
+      },
+      "smokes/1": {
+        "arg0": {
+          "person": 3
+        }
+      },
+      "socio_economic_class/2": {
+        "arg0": {
+          "driver": 17
+        },
+        "arg1": {
+          "middle_class": 5,
+          "prole": 8,
+          "upper_middle_class": 3,
+          "wealthy": 1
+        }
+      },
+      "stolen/1": {
+        "arg0": {
+          "car": 16
+        }
+      },
+      "tuberculosis/1": {
+        "arg0": {
+          "person": 6
+        }
+      },
+      "ventilatormachine/1": {
+        "arg0": {
+          "high": 4,
+          "low": 2,
+          "normal": 1
+        }
+      },
+      "ventilatortube/1": {
+        "arg0": {
+          "high": 3,
+          "low": 2,
+          "normal": 2,
+          "zero": 4
+        }
+      },
+      "visits_asia/1": {
+        "arg0": {
+          "person": 5
+        }
+      }
+    }
+  },
+  "conditional_body_length_histogram": {
+    "premise": {
+      "1": 42,
+      "2": 187,
+      "3": 176
+    }
+  },
+  "constant_arguments_by_kind": {
+    "premise": {
+      "'0-3-days'": 12,
+      "'11-30-days'": 12,
+      "'4-10-days'": 12,
+      "'5-12'": 6,
+      "'<5'": 6,
+      "'>12'": 6,
+      "1000": 63,
+      "10000": 111,
+      "100000": 63,
+      "1000000": 129,
+      "20000": 66,
+      "5000": 66,
+      "50000": 66,
+      "abnormal": 8,
+      "adolescent": 33,
+      "adult": 33,
+      "adventurous": 24,
+      "car": 1106,
+      "cautious": 24,
+      "child": 305,
+      "city": 26,
+      "complete": 12,
+      "congested": 8,
+      "current": 32,
+      "driver": 443,
+      "economy": 14,
+      "eggshell": 7,
+      "equal": 15,
+      "esophagus": 9,
+      "excellent": 27,
+      "expert": 6,
+      "fair": 18,
+      "fallot": 7,
+      "family_sedan": 14,
+      "football": 7,
+      "good": 18,
+      "high": 45,
+      "left_to_right": 10,
+      "low": 45,
+      "lung_disease": 6,
+      "lung_issues": 1,
+      "luxury": 14,
+      "middle_class": 19,
+      "mild": 82,
+      "mixed": 5,
+      "moderate": 70,
+      "motor": 5,
+      "none": 78,
+      "normal": 101,
+      "older": 32,
+      "onesided": 9,
+      "paivs": 7,
+      "patient": 79,
+      "person": 42,
+      "pfc": 7,
+      "poor": 27,
+      "prole": 19,
+      "psychopathic": 24,
+      "right_to_left": 10,
+      "rural": 26,
+      "secure": 26,
+      "senior": 33,
+      "sensory": 5,
+      "severe": 69,
+      "sport": 14,
+      "substandard": 6,
+      "suburb": 26,
+      "super_luxury": 14,
+      "tank": 6,
+      "tapvd": 7,
+      "tga": 7,
+      "transposition": 12,
+      "unequal": 15,
+      "upper_middle_class": 19,
+      "wealthy": 19,
+      "zero": 43
+    },
+    "qe": {
+      "'0-3-days'": 8,
+      "'11-30-days'": 4,
+      "'4-10-days'": 4,
+      "'5-12'": 5,
+      "'<5'": 6,
+      "'>12'": 2,
+      "1000": 12,
+      "10000": 8,
+      "100000": 10,
+      "1000000": 20,
+      "20000": 9,
+      "5000": 5,
+      "50000": 5,
+      "abnormal": 2,
+      "adolescent": 5,
+      "adult": 1,
+      "adventurous": 4,
+      "car": 168,
+      "cautious": 1,
+      "child": 57,
+      "city": 1,
+      "complete": 1,
+      "driver": 125,
+      "equal": 3,
+      "esophagus": 1,
+      "excellent": 3,
+      "expert": 5,
+      "fair": 5,
+      "good": 5,
+      "high": 14,
+      "left_to_right": 2,
+      "low": 10,
+      "middle_class": 5,
+      "mild": 11,
+      "mixed": 4,
+      "moderate": 22,
+      "motor": 4,
+      "none": 20,
+      "normal": 34,
+      "onesided": 2,
+      "patient": 45,
+      "person": 77,
+      "poor": 3,
+      "prole": 8,
+      "psychopathic": 5,
+      "right_to_left": 2,
+      "rural": 2,
+      "secure": 5,
+      "senior": 6,
+      "sensory": 5,
+      "severe": 20,
+      "substandard": 5,
+      "suburb": 4,
+      "transposition": 2,
+      "unequal": 5,
+      "upper_middle_class": 3,
+      "wealthy": 1,
+      "zero": 5
+    }
+  },
+  "counts_by_kind": {
+    "premise": {
+      "annotated_disjunction_groups": 291,
+      "annotated_disjunction_outcomes": 1131,
+      "conditional_body_literals": 944,
+      "conditional_clauses": 405,
+      "max_top_level_terms_per_row": 1,
+      "negated_body_literals": 76,
+      "probabilistic_atoms": 1270,
+      "rows": 430,
+      "target_rows_with_not_token": 74,
+      "top_level_terms": 430
+    },
+    "qe": {
+      "evidence_facts": 391,
+      "max_top_level_terms_per_row": 7,
+      "negated_evidence_facts": 79,
+      "negated_query_terms": 24,
+      "query_terms": 153,
+      "rows": 153,
+      "target_rows_with_not_token": 75,
+      "top_level_terms": 544
+    }
+  },
+  "fit_rows": 583,
+  "limits": [
+    "AST parser acceptance is not proof the proposed typed IR preserves semantics.",
+    "Counts are descriptive, fit-only, and do not estimate held-out alias resolution or task accuracy.",
+    "No model, prediction, development, confirmation, or test records were accessed."
+  ],
+  "parse_errors": [],
+  "predicate_signatures_by_kind": {
+    "premise": {
+      "accident/2": 159,
+      "age/2": 135,
+      "birth_asphyxia/1": 1,
+      "bronchitis/1": 6,
+      "car_anti_theft/1": 56,
+      "car_mileage/2": 72,
+      "car_value/2": 240,
+      "cardiac_mixing/2": 48,
+      "cushioning/2": 72,
+      "differential_diagnosis_severity/2": 16,
+      "differential_diagnosis_type/2": 15,
+      "disease/2": 42,
+      "driving_skills/2": 45,
+      "duct_flow/2": 30,
+      "dyspnoea/1": 4,
+      "either/1": 10,
+      "good_student/1": 12,
+      "grunting/1": 8,
+      "grunting_symptoms_reported/1": 2,
+      "has_airbag/1": 16,
+      "has_anti_lock_brakes/1": 34,
+      "home_base_location/2": 104,
+      "hypoxia/2": 42,
+      "insurance_liability_cost/2": 16,
+      "intubation/1": 27,
+      "kinkedtube/0": 1,
+      "lower_body_o2/2": 18,
+      "lung_parenchyma/2": 24,
+      "lungcancer/1": 6,
+      "medical_cost/2": 192,
+      "minvolset/1": 6,
+      "model_type/2": 70,
+      "other_car/1": 4,
+      "other_car_cost/2": 44,
+      "oxygen_distribution/2": 30,
+      "pressure/1": 96,
+      "risk_aversion/2": 96,
+      "senior_driver_training/1": 18,
+      "sensory_neuron_involvement_severity/2": 48,
+      "sick/1": 24,
+      "smokes/1": 5,
+      "socio_economic_class/2": 76,
+      "stolen/1": 40,
+      "tuberculosis/1": 6,
+      "vehicle_finish/2": 20,
+      "vehicle_year/2": 64,
+      "ventilatordisconnected/0": 1,
+      "ventilatormachine/1": 20,
+      "ventilatortube/1": 56,
+      "visits_asia/1": 3,
+      "xray/1": 2
+    },
+    "qe": {
+      "accident/2": 17,
+      "age/2": 28,
+      "bronchitis/1": 2,
+      "car_anti_theft/1": 16,
+      "car_mileage/2": 13,
+      "car_value/2": 14,
+      "cardiac_mixing/2": 9,
+      "cushioning/2": 16,
+      "differential_diagnosis_severity/2": 15,
+      "differential_diagnosis_type/2": 13,
+      "driving_skills/2": 19,
+      "duct_flow/2": 12,
+      "dyspnoea/1": 1,
+      "either/1": 2,
+      "good_student/1": 16,
+      "grunting/1": 16,
+      "grunting_symptoms_reported/1": 13,
+      "has_airbag/1": 17,
+      "has_anti_lock_brakes/1": 19,
+      "home_base_location/2": 12,
+      "hypoxia/2": 12,
+      "insurance_liability_cost/2": 15,
+      "intubation/1": 10,
+      "lower_body_o2/2": 13,
+      "lungcancer/1": 4,
+      "medical_cost/2": 14,
+      "minvolset/1": 10,
+      "other_car/1": 17,
+      "other_car_cost/2": 13,
+      "oxygen_distribution/2": 8,
+      "pressure/1": 13,
+      "risk_aversion/2": 16,
+      "senior_driver_training/1": 14,
+      "sensory_neuron_involvement_severity/2": 17,
+      "sick/1": 12,
+      "smokes/1": 3,
+      "socio_economic_class/2": 17,
+      "stolen/1": 16,
+      "tuberculosis/1": 6,
+      "ventilatormachine/1": 7,
+      "ventilatortube/1": 11,
+      "visits_asia/1": 5
+    }
+  },
+  "problog_version": "2.3.0",
+  "scope": "existing train rows only; no development/confirmation/test/model/prediction files",
+  "source_path": "/workspace/legacy-architecture-revival/results/r80_quite_h1_schema_archive_20261206_r2/train.jsonl",
+  "source_sha256": "c5e57edb750d9103b89753e08c495d35beec595643afb289b39b4ceba9a88f9d",
+  "status": "FIT_ONLY_AST_DESCRIPTIVE",
+  "top_level_ast_types_by_kind": {
+    "premise": {
+      "AnnotatedDisjunction": 271,
+      "Clause": 134,
+      "Or": 20,
+      "Term": 5
+    },
+    "qe": {
+      "Term": 544
+    }
+  }
+}

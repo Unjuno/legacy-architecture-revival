@@ -1,0 +1,1191 @@
+{
+  "census": {
+    "bidirectional_conflict_pairs": 461,
+    "distinct_equivalent_lemma_pairs": 104962,
+    "distinct_lemma_pairs_with_any_hypernym_direction": 2307158,
+    "elapsed_seconds_descriptive_only": 2.584803044999717,
+    "equivalent_plus_direction_pairs": 1266,
+    "process_peak_rss_kib_descriptive_only": 337892
+  },
+  "examples": [
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abnormality",
+      "left_sense_count": 4,
+      "right": "subnormality",
+      "right_sense_count": 2,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "05646535",
+            "05646218"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "14505667",
+            "14501726"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "absorption",
+      "left_sense_count": 6,
+      "right": "abstraction",
+      "right_sense_count": 6,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "05700087",
+            "00002137"
+          ],
+          [
+            "05704266",
+            "00002137"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "05700625",
+            "05700087"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abstract_thought",
+      "left_sense_count": 1,
+      "right": "abstraction",
+      "right_sense_count": 6,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "05772356",
+            "00002137"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "05780104",
+            "05772356"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "act",
+      "right_sense_count": 5,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "00392848",
+            "00030358"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "00030358",
+            "00002137"
+          ],
+          [
+            "06532095",
+            "00002137"
+          ],
+          [
+            "06892016",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "action",
+      "right_sense_count": 10,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "00392848",
+            "00037396"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "00037396",
+            "00002137"
+          ],
+          [
+            "00576451",
+            "00002137"
+          ],
+          [
+            "00952963",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "art",
+      "right_sense_count": 4,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "02669001",
+            "02743547"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "00933420",
+            "00002137"
+          ],
+          [
+            "05638987",
+            "00002137"
+          ],
+          [
+            "06998748",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "attribute",
+      "right_sense_count": 2,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "05700625",
+            "00024264"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "00024264",
+            "00002137"
+          ],
+          [
+            "05849040",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "cerebration",
+      "right_sense_count": 1,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "05780104",
+            "05770926"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "05770926",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "change",
+      "right_sense_count": 10,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "00392848",
+            "00191142"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "00191142",
+            "00002137"
+          ],
+          [
+            "04752034",
+            "00002137"
+          ],
+          [
+            "07296428",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "change_of_integrity",
+      "right_sense_count": 1,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "00392848",
+            "00376063"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "00376063",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "cognition",
+      "right_sense_count": 1,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "05780104",
+            "00023271"
+          ],
+          [
+            "05854150",
+            "00023271"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "00023271",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "cognitive_content",
+      "right_sense_count": 1,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "05854150",
+            "05809192"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "05809192",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "cognitive_operation",
+      "right_sense_count": 1,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "05780104",
+            "05701363"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "05701363",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "cognitive_process",
+      "right_sense_count": 1,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "05780104",
+            "05701363"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "05701363",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "cognitive_state",
+      "right_sense_count": 1,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "05700625",
+            "05669934"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "05669934",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "concept",
+      "right_sense_count": 1,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "05854150",
+            "05835747"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "05835747",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "conception",
+      "right_sense_count": 4,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "05854150",
+            "05835747"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "05633385",
+            "00002137"
+          ],
+          [
+            "05835747",
+            "00002137"
+          ],
+          [
+            "07328942",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "condition",
+      "right_sense_count": 8,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "05700625",
+            "13920835"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "05798863",
+            "00002137"
+          ],
+          [
+            "05822746",
+            "00002137"
+          ],
+          [
+            "06755568",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "conjecture",
+      "right_sense_count": 3,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "05780104",
+            "05773923"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "05773923",
+            "00002137"
+          ],
+          [
+            "05891783",
+            "00002137"
+          ],
+          [
+            "06782680",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "construct",
+      "right_sense_count": 1,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "05854150",
+            "05835747"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "05835747",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "content",
+      "right_sense_count": 7,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "05854150",
+            "05809192"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "05809192",
+            "00002137"
+          ],
+          [
+            "06598915",
+            "00002137"
+          ],
+          [
+            "07955057",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "creation",
+      "right_sense_count": 6,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "02669001",
+            "03129123"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "00237869",
+            "00002137"
+          ],
+          [
+            "00240184",
+            "00002137"
+          ],
+          [
+            "00908492",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "deed",
+      "right_sense_count": 2,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "00392848",
+            "00030358"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "00030358",
+            "00002137"
+          ],
+          [
+            "06545137",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "engrossment",
+      "right_sense_count": 3,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "05700625",
+            "05700087"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "04865722",
+            "00002137"
+          ],
+          [
+            "05700087",
+            "00002137"
+          ],
+          [
+            "05704266",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "BIDIRECTIONAL",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "event",
+      "right_sense_count": 4,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "00392848",
+            "00029378"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "00029378",
+            "00002137"
+          ],
+          [
+            "13943400",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": []
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "abasement",
+      "left_sense_count": 2,
+      "right": "degradation",
+      "right_sense_count": 2,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "00273449",
+            "00271263"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [],
+        "shared_synsets": [
+          "14440623"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "abasement",
+      "left_sense_count": 2,
+      "right": "humiliation",
+      "right_sense_count": 4,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "14440623",
+            "14440488"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [],
+        "shared_synsets": [
+          "00273449"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "abnegation",
+      "left_sense_count": 2,
+      "right": "denial",
+      "right_sense_count": 5,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "07204665",
+            "07204401"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [],
+        "shared_synsets": [
+          "00205649"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "abode",
+      "left_sense_count": 2,
+      "right": "domicile",
+      "right_sense_count": 2,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "08559155",
+            "08558963"
+          ]
+        ],
+        "shared_synsets": [
+          "03259505"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "abode",
+      "left_sense_count": 2,
+      "right": "home",
+      "right_sense_count": 9,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "08559508",
+            "08558963"
+          ]
+        ],
+        "shared_synsets": [
+          "03259505"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "abode",
+      "left_sense_count": 2,
+      "right": "residence",
+      "right_sense_count": 4,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "03719053",
+            "03259505"
+          ],
+          [
+            "04079244",
+            "03259505"
+          ]
+        ],
+        "shared_synsets": [
+          "08558963"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "abortion",
+      "left_sense_count": 2,
+      "right": "miscarriage",
+      "right_sense_count": 2,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "00230475",
+            "00230324"
+          ]
+        ],
+        "shared_synsets": [
+          "07319652"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "about-face",
+      "left_sense_count": 2,
+      "right": "reversal",
+      "right_sense_count": 8,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "00346936",
+            "00346693"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [],
+        "shared_synsets": [
+          "00163406"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "abstract",
+      "left_sense_count": 2,
+      "right": "abstraction",
+      "right_sense_count": 6,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "05854150",
+            "00002137"
+          ],
+          [
+            "06468951",
+            "00002137"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [],
+        "shared_synsets": [
+          "05854150"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "abstract_entity",
+      "left_sense_count": 1,
+      "right": "abstraction",
+      "right_sense_count": 6,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "00392848",
+            "00002137"
+          ],
+          [
+            "05700625",
+            "00002137"
+          ],
+          [
+            "05780104",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": [
+          "00002137"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "abstractedness",
+      "left_sense_count": 1,
+      "right": "abstraction",
+      "right_sense_count": 6,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "05700625",
+            "00002137"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [],
+        "shared_synsets": [
+          "05700625"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "generalisation",
+      "right_sense_count": 4,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "05756414",
+            "00002137"
+          ],
+          [
+            "05774415",
+            "00002137"
+          ],
+          [
+            "05780104",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": [
+          "05780104"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "abstraction",
+      "left_sense_count": 6,
+      "right": "generalization",
+      "right_sense_count": 4,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "05756414",
+            "00002137"
+          ],
+          [
+            "05774415",
+            "00002137"
+          ],
+          [
+            "05780104",
+            "00002137"
+          ]
+        ],
+        "shared_synsets": [
+          "05780104"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "accent",
+      "left_sense_count": 5,
+      "right": "stress",
+      "right_sense_count": 5,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "14435187",
+            "14434866"
+          ]
+        ],
+        "shared_synsets": [
+          "07085375"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "acceptance",
+      "left_sense_count": 7,
+      "right": "acceptation",
+      "right_sense_count": 3,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "14412725",
+            "13932421"
+          ]
+        ],
+        "shared_synsets": [
+          "00180413"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "access",
+      "left_sense_count": 6,
+      "right": "approach",
+      "right_sense_count": 9,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "00281132",
+            "00280853"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [],
+        "shared_synsets": [
+          "02671062"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "access",
+      "left_sense_count": 6,
+      "right": "entree",
+      "right_sense_count": 4,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "03290771",
+            "02671062"
+          ]
+        ],
+        "shared_synsets": [
+          "05176188"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "accommodation",
+      "left_sense_count": 6,
+      "right": "adjustment",
+      "right_sense_count": 5,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "00193225",
+            "00199707"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [],
+        "shared_synsets": [
+          "07369604"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "accomplishment",
+      "left_sense_count": 2,
+      "right": "attainment",
+      "right_sense_count": 3,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "00048656",
+            "00035189"
+          ],
+          [
+            "00062806",
+            "00035189"
+          ]
+        ],
+        "shared_synsets": [
+          "05637558"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "accord",
+      "left_sense_count": 4,
+      "right": "agreement",
+      "right_sense_count": 6,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "06773434",
+            "06770275"
+          ],
+          [
+            "07176804",
+            "07175241"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [],
+        "shared_synsets": [
+          "13971065"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "account",
+      "left_sense_count": 10,
+      "right": "accounting",
+      "right_sense_count": 5,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [],
+        "right_sense_to_left_sense_hypernym_paths": [
+          [
+            "06739509",
+            "06738281"
+          ]
+        ],
+        "shared_synsets": [
+          "13354985"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "accusation",
+      "left_sense_count": 2,
+      "right": "charge",
+      "right_sense_count": 15,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "07234230",
+            "06561942"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [],
+        "shared_synsets": [
+          "06730780"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "acerbity",
+      "left_sense_count": 3,
+      "right": "bitterness",
+      "right_sense_count": 4,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "04995009",
+            "04994824"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [],
+        "shared_synsets": [
+          "04643397"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "acidity",
+      "left_sense_count": 3,
+      "right": "sour",
+      "right_sense_count": 3,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "05716961",
+            "05716744"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [],
+        "shared_synsets": [
+          "04993882"
+        ]
+      }
+    },
+    {
+      "category": "EQUIVALENCE_PLUS_DIRECTION",
+      "left": "acidity",
+      "left_sense_count": 3,
+      "right": "sourness",
+      "right_sense_count": 3,
+      "witnesses": {
+        "left_sense_to_right_sense_hypernym_paths": [
+          [
+            "05716961",
+            "05716744"
+          ]
+        ],
+        "right_sense_to_left_sense_hypernym_paths": [],
+        "shared_synsets": [
+          "04993882"
+        ]
+      }
+    }
+  ],
+  "hypothesis": "existential all-senses noun aggregation produces at least one contradiction",
+  "limits": [
+    "exhaustive census over WordNet 3.0 noun senses only",
+    "contradictory categories arise from different senses; not an inconsistency in WordNet",
+    "no contextual WSD, benchmark data, H1/H2/H3, accuracy, or efficiency comparison"
+  ],
+  "source": {
+    "data_noun_bytes": 15300280,
+    "noun_lemma_count": 117798,
+    "noun_synset_count": 82115,
+    "semantic_hypernym_pointers": 84427
+  },
+  "source_archive_sha256": "658b1ba191f5f98c2e9bae3e25c186013158f30ef779f191d2a44e5d25046dc8",
+  "status": "PASS_ALL_SENSES_CONFLICT_EXISTS"
+}

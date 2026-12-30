@@ -1,0 +1,28 @@
+{
+  "generation_ns": 94993575,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "B": {
+    "build_ns": 15457255560,
+    "scan_ns": [
+      12857772123
+    ],
+    "child_highwater_KiB": 156204
+  },
+  "W": {
+    "build_ns": 21775151435,
+    "scan_ns": [
+      15946403463
+    ],
+    "child_highwater_KiB": 156204
+  },
+  "R": {
+    "build_ns": 36722272846,
+    "scan_ns": [
+      14818287651,
+      16442889873
+    ],
+    "child_highwater_KiB": 180588
+  }
+}

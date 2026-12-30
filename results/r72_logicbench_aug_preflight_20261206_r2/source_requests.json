@@ -1,0 +1,168 @@
+{
+  "explicitly_not_requested": [
+    "data/LogicBench(Eval)/",
+    "Hugging Face payload files"
+  ],
+  "license_sha256": "ced23c914856647130c3c3ba99ac0577e2c27b0a6b2adbe055661a31153dc902",
+  "license_url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/LICENSE",
+  "readme_sha256": "82a384a496a8c63eab94413b5483da2c0ee65ff779c87df21a3aba32a73a1a51",
+  "readme_url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/README.md",
+  "requested_payload_urls": [
+    {
+      "bytes": 235312,
+      "git_blob_sha1": "da1da02a2a19e330c7184e04f19e601536c05d5f",
+      "path": "data/LogicBench(Aug)/first_order_logic/bidirectional_dilemma/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/first_order_logic/bidirectional_dilemma/data_instances.json"
+    },
+    {
+      "bytes": 234668,
+      "git_blob_sha1": "b4a3cea10d9285addd319f8b0de7846804a29c6a",
+      "path": "data/LogicBench(Aug)/first_order_logic/constructive_dillema/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/first_order_logic/constructive_dillema/data_instances.json"
+    },
+    {
+      "bytes": 231750,
+      "git_blob_sha1": "2e2469d9eeb84a9727c0cd36a0d3617c80dc809c",
+      "path": "data/LogicBench(Aug)/first_order_logic/destructive_dillema/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/first_order_logic/destructive_dillema/data_instances.json"
+    },
+    {
+      "bytes": 169799,
+      "git_blob_sha1": "80ffeff28138123bf3b2727524cf06bb4608d2cb",
+      "path": "data/LogicBench(Aug)/first_order_logic/disjunctive_syllogism/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/first_order_logic/disjunctive_syllogism/data_instances.json"
+    },
+    {
+      "bytes": 67605,
+      "git_blob_sha1": "23f360afb4da085e2f1d8eefa726ab40d1b19879",
+      "path": "data/LogicBench(Aug)/first_order_logic/existential_instantiation/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/first_order_logic/existential_instantiation/data_instances.json"
+    },
+    {
+      "bytes": 148464,
+      "git_blob_sha1": "cada3d8c02ea7ca7efa642872a189cfed1adda02",
+      "path": "data/LogicBench(Aug)/first_order_logic/hypothetical_syllogism/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/first_order_logic/hypothetical_syllogism/data_instances.json"
+    },
+    {
+      "bytes": 127429,
+      "git_blob_sha1": "2b3fceb0ce81df118564f143aa27bc04ce80ec62",
+      "path": "data/LogicBench(Aug)/first_order_logic/modus_ponens/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/first_order_logic/modus_ponens/data_instances.json"
+    },
+    {
+      "bytes": 138011,
+      "git_blob_sha1": "d21b55a81802e3c9fed18d7525d674088b9c3ca7",
+      "path": "data/LogicBench(Aug)/first_order_logic/modus_tollens/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/first_order_logic/modus_tollens/data_instances.json"
+    },
+    {
+      "bytes": 64517,
+      "git_blob_sha1": "71cf993cdd6bacaa2056f0ad52ce0ae1d43b5615",
+      "path": "data/LogicBench(Aug)/first_order_logic/universal_instantiation/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/first_order_logic/universal_instantiation/data_instances.json"
+    },
+    {
+      "bytes": 77423,
+      "git_blob_sha1": "49fb36044865f4311a946fe71e0b22083e5a0128",
+      "path": "data/LogicBench(Aug)/nm_logic/default_reasoning_default/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/nm_logic/default_reasoning_default/data_instances.json"
+    },
+    {
+      "bytes": 78638,
+      "git_blob_sha1": "22a571cf25745c8730bf558946f3b6cb6789f47e",
+      "path": "data/LogicBench(Aug)/nm_logic/default_reasoning_irr/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/nm_logic/default_reasoning_irr/data_instances.json"
+    },
+    {
+      "bytes": 79949,
+      "git_blob_sha1": "a3072ea64f249ac5bfe17966d4145cbabe2e54c8",
+      "path": "data/LogicBench(Aug)/nm_logic/default_reasoning_open/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/nm_logic/default_reasoning_open/data_instances.json"
+    },
+    {
+      "bytes": 139870,
+      "git_blob_sha1": "65a295f98a3c964da794580a23aeb1bdefb98d06",
+      "path": "data/LogicBench(Aug)/nm_logic/default_reasoning_several/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/nm_logic/default_reasoning_several/data_instances.json"
+    },
+    {
+      "bytes": 158659,
+      "git_blob_sha1": "bb5d2cd7f520a3e1234dbac0c0f7dfea05cad4e3",
+      "path": "data/LogicBench(Aug)/nm_logic/reasoning_about_exceptions_1/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/nm_logic/reasoning_about_exceptions_1/data_instances.json"
+    },
+    {
+      "bytes": 74596,
+      "git_blob_sha1": "773acd594562c8f297632a41af0d80828f582308",
+      "path": "data/LogicBench(Aug)/nm_logic/reasoning_about_exceptions_2/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/nm_logic/reasoning_about_exceptions_2/data_instances.json"
+    },
+    {
+      "bytes": 76313,
+      "git_blob_sha1": "2ce5338ba9188e6643f2544263919462ee238772",
+      "path": "data/LogicBench(Aug)/nm_logic/reasoning_about_exceptions_3/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/nm_logic/reasoning_about_exceptions_3/data_instances.json"
+    },
+    {
+      "bytes": 149846,
+      "git_blob_sha1": "29465e1e885d838f84e70ef7ab3ae3ba51bd0567",
+      "path": "data/LogicBench(Aug)/nm_logic/reasoning_about_priority/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/nm_logic/reasoning_about_priority/data_instances.json"
+    },
+    {
+      "bytes": 229109,
+      "git_blob_sha1": "e31a5baa09ed29e3cbeae357d249aedc7ebc86ac",
+      "path": "data/LogicBench(Aug)/propositional_logic/bidirectional_dilemma/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/propositional_logic/bidirectional_dilemma/data_instances.json"
+    },
+    {
+      "bytes": 237184,
+      "git_blob_sha1": "6097ff4d6a49b3097b043807f9846652dcc944f2",
+      "path": "data/LogicBench(Aug)/propositional_logic/commutation/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/propositional_logic/commutation/data_instances.json"
+    },
+    {
+      "bytes": 235101,
+      "git_blob_sha1": "81220b5404ff7e12bc724502c4ae7388d0ac9f24",
+      "path": "data/LogicBench(Aug)/propositional_logic/constructive_dillema/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/propositional_logic/constructive_dillema/data_instances.json"
+    },
+    {
+      "bytes": 231919,
+      "git_blob_sha1": "42ec2e9e79d2b5da036532db51c47c11f19ac407",
+      "path": "data/LogicBench(Aug)/propositional_logic/destructive_dillema/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/propositional_logic/destructive_dillema/data_instances.json"
+    },
+    {
+      "bytes": 176214,
+      "git_blob_sha1": "dabdfd3f2f0dd04ab0345f3177631828f74f550b",
+      "path": "data/LogicBench(Aug)/propositional_logic/disjunctive_syllogism/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/propositional_logic/disjunctive_syllogism/data_instances.json"
+    },
+    {
+      "bytes": 143356,
+      "git_blob_sha1": "d8d47b52aa4d37c2e1ad9e7fa97ea7ccbdd322d1",
+      "path": "data/LogicBench(Aug)/propositional_logic/hypothetical_syllogism/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/propositional_logic/hypothetical_syllogism/data_instances.json"
+    },
+    {
+      "bytes": 174042,
+      "git_blob_sha1": "02cb13c8888fc86ed428f98f55568fa1e22a4d7e",
+      "path": "data/LogicBench(Aug)/propositional_logic/material_implication/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/propositional_logic/material_implication/data_instances.json"
+    },
+    {
+      "bytes": 138986,
+      "git_blob_sha1": "9456262d090b99ca96be6beca9382ca76cb69585",
+      "path": "data/LogicBench(Aug)/propositional_logic/modus_tollens/data_instances.json",
+      "url": "https://raw.githubusercontent.com/Mihir3009/LogicBench/c014153303c98de4d5f09d41c3a235cd869be5c8/data/LogicBench(Aug)/propositional_logic/modus_tollens/data_instances.json"
+    }
+  ],
+  "tree_git_sha": "c014153303c98de4d5f09d41c3a235cd869be5c8",
+  "tree_response_sha256": "481677df153b75f521d99ecc746fe0c485269e42764b94d631179bf1c6cd1eef",
+  "tree_url": "https://api.github.com/repos/Mihir3009/LogicBench/git/trees/c014153303c98de4d5f09d41c3a235cd869be5c8?recursive=1",
+  "upstream_readme_archive_normalization": "Trailing ASCII spaces/tabs trimmed from copied README lines; original fetched-byte SHA256 retained above.",
+  "upstream_readme_archive_sha256": "08bea99985864309320de9a10b5f595f8ef404186684b98c5f858a925910ed01",
+  "upstream_readme_original_sha256": "82a384a496a8c63eab94413b5483da2c0ee65ff779c87df21a3aba32a73a1a51"
+}

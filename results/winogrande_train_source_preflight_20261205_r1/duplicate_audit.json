@@ -1,0 +1,100 @@
+{
+  "status": "DESCRIPTIVE_TRAIN_ONLY",
+  "rows": 9248,
+  "ordered_sentence_options": {
+    "groups_with_duplicates": 2,
+    "excess_rows": 2,
+    "max_group_size": 2,
+    "groups_with_multiple_winner_texts": 0,
+    "groups_with_mixed_ordering": 0,
+    "label_position_counts_in_repeated_groups": {
+      "1": 2,
+      "2": 2
+    }
+  },
+  "sentence_options_order_invariant": {
+    "groups_with_duplicates": 2,
+    "excess_rows": 2,
+    "max_group_size": 2,
+    "groups_with_multiple_winner_texts": 0,
+    "groups_with_mixed_ordering": 0,
+    "label_position_counts_in_repeated_groups": {
+      "1": 2,
+      "2": 2
+    }
+  },
+  "sentence_only": {
+    "groups_with_duplicates": 2,
+    "excess_rows": 2,
+    "max_group_size": 2,
+    "groups_with_multiple_winner_texts": 0,
+    "groups_with_mixed_ordering": 0,
+    "label_position_counts_in_repeated_groups": {
+      "1": 2,
+      "2": 2
+    }
+  },
+  "requested_train_members": [
+    "winogrande_1.1/train_debiased-labels.lst",
+    "winogrande_1.1/train_debiased.jsonl"
+  ],
+  "requested_ranges": [
+    {
+      "range": [
+        3395470,
+        3395491
+      ],
+      "bytes": 22,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 3395470-3395491/3395492"
+    },
+    {
+      "range": [
+        3393309,
+        3395469
+      ],
+      "bytes": 2161,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 3393309-3395469/3395492"
+    },
+    {
+      "range": [
+        77,
+        106
+      ],
+      "bytes": 30,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 77-106/3395492"
+    },
+    {
+      "range": [
+        179,
+        1955
+      ],
+      "bytes": 1777,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 179-1955/3395492"
+    },
+    {
+      "range": [
+        2792428,
+        2792457
+      ],
+      "bytes": 30,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 2792428-2792457/3395492"
+    },
+    {
+      "range": [
+        2792525,
+        3387485
+      ],
+      "bytes": 594961,
+      "etag": "\"0b094021c14b2141eacfdc8e7bf96f03\"",
+      "content_range": "bytes 2792525-3387485/3395492"
+    }
+  ],
+  "dev_or_test_payload_requested": false,
+  "text_or_ids_saved": false,
+  "script_sha256": "fd4aa0192245481d1ef7eb1a08f7aa004ca3054bb6fdf3ab51dd10df47261013"
+}

@@ -1,0 +1,40 @@
+{
+  "backend": "python_sparse_dict_marker",
+  "claim_boundary": "oracle-input diagnostic only; excludes text acquisition and cannot count as deployable performance",
+  "clock_policy": "wall_perf_counter_ns_and_process_time_ns; frequency_unspecified",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "device": "cpu",
+  "extraction_count": 12480,
+  "extractions_sha256": "0bd4a3c959cb3ce8dc784f9ec07c4336dcb76d3b75330fffc243b948e5950f98",
+  "mode": "mechanics-only",
+  "partition": "development",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "precision": "exact_symbolic",
+  "prediction_count": 8320,
+  "predictions_sha256": "4469948f8930a3cfaf8c6a74f4f4cf5db91cc6528a4111e992672c8fbf54efd7",
+  "python": "3.12.14",
+  "route": "O",
+  "status": "PASS_MECHANICS_ONLY",
+  "threads": 1,
+  "timing_group_count": 505,
+  "timing_records_sha256": "c71c797f9307a8914c8ce15dec10c9ebe13c72252fe17c15bcdea3be6491c48d",
+  "warmup_profile": {
+    "entities": [
+      16,
+      64
+    ],
+    "extraction_rows_discarded": 120,
+    "prediction_rows_discarded": 80,
+    "process_cpu_ns": 144816,
+    "profile_partition": "train",
+    "profile_seed": 909091,
+    "routes": [
+      "O"
+    ],
+    "timing_group_count_discarded": 2,
+    "timing_rows_discarded": 2,
+    "wall_ns": 147432
+  },
+  "world_count": 505,
+  "worlds_sha256": "395d425d76709df966e3be73909c4310e6eb211c0bbc4ef7061c58090b370af8"
+}

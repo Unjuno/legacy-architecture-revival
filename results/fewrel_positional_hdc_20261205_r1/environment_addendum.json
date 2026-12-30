@@ -1,0 +1,31 @@
+{
+  "collected_after_run": true,
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "logical_cpu_count": 5,
+  "machine": "x86_64",
+  "note": "Thread pool inventory was collected after the archived run and may differ from active settings during it; do not use this addendum to make a timing comparison claim.",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "same_workspace_environment": true,
+  "threadpools_at_collection": [
+    {
+      "architecture": "SkylakeX",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+      "internal_api": "openblas",
+      "num_threads": 5,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.30"
+    }
+  ],
+  "timing_conditions_missing_from_runner": [
+    "explicit thread limits",
+    "warmup protocol",
+    "batch-1 vs batch-128 sweep",
+    "clock frequency/pinning",
+    "method-isolated peak RSS"
+  ],
+  "train_run_archive_sha256": "23e137cd9ece6537d3cb8168c401586b10a78ffb8205f6ea9d597cbdbab999d7"
+}

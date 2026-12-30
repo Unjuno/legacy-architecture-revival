@@ -1,0 +1,6 @@
+{"batch_size": 1, "clusters": 4800, "disk_and_process_startup_included_in_peak_rss": true, "peak_rss_kib": 224664, "queries": 38400, "route": "teacher", "seed": 41, "streaming_input": true, "weights_or_table_resident": true}
+{"batch_size": 1, "clusters": 4800, "disk_and_process_startup_included_in_peak_rss": true, "peak_rss_kib": 9600, "queries": 38400, "route": "student", "seed": 41, "streaming_input": true, "weights_or_table_resident": true}
+{"batch_size": 1, "clusters": 4800, "disk_and_process_startup_included_in_peak_rss": true, "peak_rss_kib": 224880, "queries": 38400, "route": "teacher", "seed": 53, "streaming_input": true, "weights_or_table_resident": true}
+{"batch_size": 1, "clusters": 4800, "disk_and_process_startup_included_in_peak_rss": true, "peak_rss_kib": 9600, "queries": 38400, "route": "student", "seed": 53, "streaming_input": true, "weights_or_table_resident": true}
+{"batch_size": 1, "clusters": 4800, "disk_and_process_startup_included_in_peak_rss": true, "peak_rss_kib": 224616, "queries": 38400, "route": "teacher", "seed": 67, "streaming_input": true, "weights_or_table_resident": true}
+{"batch_size": 1, "clusters": 4800, "disk_and_process_startup_included_in_peak_rss": true, "peak_rss_kib": 9600, "queries": 38400, "route": "student", "seed": 67, "streaming_input": true, "weights_or_table_resident": true}

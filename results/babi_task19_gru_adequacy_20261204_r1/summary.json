@@ -1,0 +1,249 @@
+{
+  "status": "COMPARATOR_ADEQUACY_FAIL",
+  "confirmatory_h3": false,
+  "test_member_accessed_or_hashed": false,
+  "selected_width": 256,
+  "selected_width_mean_validation_accuracy": 0.21,
+  "validation_accuracy_by_width_mean": {
+    "64": 0.11266666666666668,
+    "128": 0.15633333333333332,
+    "256": 0.21
+  },
+  "threshold": 0.95,
+  "selection_rule": "highest three-seed external validation mean; ties choose smaller width",
+  "train": {
+    "path": "tasks_1-20_v1-2/en-valid-10k/qa19_train.txt",
+    "bytes": 2227487,
+    "sha256": "59854cc0f60642e16f5c8d887dd4d4b1a44b072e2499f1605119f0f88309097d",
+    "lines": 54000,
+    "stories": 9000,
+    "questions": 9000,
+    "input_parse_seconds": 0.1161756467045052,
+    "parse_seconds_including_gold": 0.1394983849968412
+  },
+  "validation": {
+    "path": "tasks_1-20_v1-2/en-valid-10k/qa19_valid.txt",
+    "bytes": 247559,
+    "sha256": "b188a6a68134cc3662e8b4efa1e0d8d1e594400063c69b4f090f9a5825593719",
+    "lines": 6000,
+    "stories": 1000,
+    "questions": 1000,
+    "input_parse_seconds": 0.007548403671535198,
+    "parse_seconds_including_gold": 0.009505848000117112,
+    "n": 1000
+  },
+  "candidate_metrics": [
+    {
+      "width": 64,
+      "seed": 11,
+      "best_internal_epoch": 4,
+      "best_internal_holdout_accuracy": 0.12333333333333334,
+      "epochs_run": 14,
+      "fit_seconds": 25.820680821998394,
+      "validation_exact_accuracy": 0.113,
+      "validation_story_cluster_bootstrap_95ci": [
+        0.094,
+        0.134
+      ],
+      "model_file_bytes": 158042,
+      "parameter_bytes": 153872,
+      "validation_inference_median_seconds": 0.049343113001668826,
+      "predict_ms_per_question": 0.049343113001668826,
+      "parser_seconds_validation_shared": 0.007548403671535198,
+      "end_to_end_ms_per_question_including_shared_parse": 0.05689151667320402,
+      "internal_train_loss_last": 1.2234397716286742
+    },
+    {
+      "width": 64,
+      "seed": 22,
+      "best_internal_epoch": 9,
+      "best_internal_holdout_accuracy": 0.13666666666666666,
+      "epochs_run": 19,
+      "fit_seconds": 33.47840560000623,
+      "validation_exact_accuracy": 0.108,
+      "validation_story_cluster_bootstrap_95ci": [
+        0.089,
+        0.127
+      ],
+      "model_file_bytes": 158042,
+      "parameter_bytes": 153872,
+      "validation_inference_median_seconds": 0.04842654100502841,
+      "predict_ms_per_question": 0.04842654100502841,
+      "parser_seconds_validation_shared": 0.007548403671535198,
+      "end_to_end_ms_per_question_including_shared_parse": 0.05597494467656361,
+      "internal_train_loss_last": 1.2112878662862896
+    },
+    {
+      "width": 64,
+      "seed": 33,
+      "best_internal_epoch": 7,
+      "best_internal_holdout_accuracy": 0.13111111111111112,
+      "epochs_run": 17,
+      "fit_seconds": 29.84071150499949,
+      "validation_exact_accuracy": 0.117,
+      "validation_story_cluster_bootstrap_95ci": [
+        0.098,
+        0.138
+      ],
+      "model_file_bytes": 158042,
+      "parameter_bytes": 153872,
+      "validation_inference_median_seconds": 0.05279312699713046,
+      "predict_ms_per_question": 0.05279312699713046,
+      "parser_seconds_validation_shared": 0.007548403671535198,
+      "end_to_end_ms_per_question_including_shared_parse": 0.060341530668665655,
+      "internal_train_loss_last": 1.2194340219026731
+    },
+    {
+      "width": 128,
+      "seed": 11,
+      "best_internal_epoch": 36,
+      "best_internal_holdout_accuracy": 0.18444444444444444,
+      "epochs_run": 46,
+      "fit_seconds": 169.94600204799644,
+      "validation_exact_accuracy": 0.187,
+      "validation_story_cluster_bootstrap_95ci": [
+        0.163,
+        0.212
+      ],
+      "model_file_bytes": 506217,
+      "parameter_bytes": 502032,
+      "validation_inference_median_seconds": 0.12478041499707615,
+      "predict_ms_per_question": 0.12478041499707615,
+      "parser_seconds_validation_shared": 0.007548403671535198,
+      "end_to_end_ms_per_question_including_shared_parse": 0.13232881866861135,
+      "internal_train_loss_last": 0.3061693334432296
+    },
+    {
+      "width": 128,
+      "seed": 22,
+      "best_internal_epoch": 6,
+      "best_internal_holdout_accuracy": 0.12555555555555556,
+      "epochs_run": 16,
+      "fit_seconds": 60.9377737169998,
+      "validation_exact_accuracy": 0.107,
+      "validation_story_cluster_bootstrap_95ci": [
+        0.088,
+        0.126
+      ],
+      "model_file_bytes": 506217,
+      "parameter_bytes": 502032,
+      "validation_inference_median_seconds": 0.11961899499874562,
+      "predict_ms_per_question": 0.11961899499874562,
+      "parser_seconds_validation_shared": 0.007548403671535198,
+      "end_to_end_ms_per_question_including_shared_parse": 0.12716739867028082,
+      "internal_train_loss_last": 1.1989074486273306
+    },
+    {
+      "width": 128,
+      "seed": 33,
+      "best_internal_epoch": 37,
+      "best_internal_holdout_accuracy": 0.20666666666666667,
+      "epochs_run": 47,
+      "fit_seconds": 172.58233790499798,
+      "validation_exact_accuracy": 0.175,
+      "validation_story_cluster_bootstrap_95ci": [
+        0.152,
+        0.199
+      ],
+      "model_file_bytes": 506217,
+      "parameter_bytes": 502032,
+      "validation_inference_median_seconds": 0.09945304300345015,
+      "predict_ms_per_question": 0.09945304300345015,
+      "parser_seconds_validation_shared": 0.007548403671535198,
+      "end_to_end_ms_per_question_including_shared_parse": 0.10700144667498535,
+      "internal_train_loss_last": 0.20069286543645976
+    },
+    {
+      "width": 256,
+      "seed": 11,
+      "best_internal_epoch": 21,
+      "best_internal_holdout_accuracy": 0.22,
+      "epochs_run": 31,
+      "fit_seconds": 327.9433330230022,
+      "validation_exact_accuracy": 0.224,
+      "validation_story_cluster_bootstrap_95ci": [
+        0.199,
+        0.25
+      ],
+      "model_file_bytes": 1792361,
+      "parameter_bytes": 1788176,
+      "validation_inference_median_seconds": 0.2717354409978725,
+      "predict_ms_per_question": 0.2717354409978725,
+      "parser_seconds_validation_shared": 0.007548403671535198,
+      "end_to_end_ms_per_question_including_shared_parse": 0.2792838446694077,
+      "internal_train_loss_last": 0.1150518740180098
+    },
+    {
+      "width": 256,
+      "seed": 22,
+      "best_internal_epoch": 17,
+      "best_internal_holdout_accuracy": 0.22333333333333333,
+      "epochs_run": 27,
+      "fit_seconds": 285.3251974130035,
+      "validation_exact_accuracy": 0.199,
+      "validation_story_cluster_bootstrap_95ci": [
+        0.174,
+        0.224
+      ],
+      "model_file_bytes": 1792361,
+      "parameter_bytes": 1788176,
+      "validation_inference_median_seconds": 0.2728225660030148,
+      "predict_ms_per_question": 0.2728225660030148,
+      "parser_seconds_validation_shared": 0.007548403671535198,
+      "end_to_end_ms_per_question_including_shared_parse": 0.28037096967455,
+      "internal_train_loss_last": 0.22419864346215754
+    },
+    {
+      "width": 256,
+      "seed": 33,
+      "best_internal_epoch": 19,
+      "best_internal_holdout_accuracy": 0.2311111111111111,
+      "epochs_run": 29,
+      "fit_seconds": 310.0962463390024,
+      "validation_exact_accuracy": 0.207,
+      "validation_story_cluster_bootstrap_95ci": [
+        0.182,
+        0.233
+      ],
+      "model_file_bytes": 1792361,
+      "parameter_bytes": 1788176,
+      "validation_inference_median_seconds": 0.2827919670016854,
+      "predict_ms_per_question": 0.2827919670016854,
+      "parser_seconds_validation_shared": 0.007548403671535198,
+      "end_to_end_ms_per_question_including_shared_parse": 0.2903403706732206,
+      "internal_train_loss_last": 0.1765111298840723
+    }
+  ],
+  "classical_validation_accuracy": {
+    "bfs": 1.0,
+    "marker": 1.0
+  },
+  "model": {
+    "architecture": "single-layer unidirectional GRU encoder + single-layer GRU decoder, 32-dimensional embedding, no attention, two-step greedy output",
+    "widths": [
+      64,
+      128,
+      256
+    ],
+    "seeds": [
+      11,
+      22,
+      33
+    ],
+    "train_derived_direction_output_inventory": [
+      "east",
+      "north",
+      "south",
+      "west"
+    ],
+    "parameters": "Adam lr=0.001; batch 128; max 100 epochs; train-story 10% internal holdout; patience 10; gradient norm cap 1.0"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.6.0+cpu",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "torch_threads": 1,
+    "peak_rss_kib": 406660
+  }
+}

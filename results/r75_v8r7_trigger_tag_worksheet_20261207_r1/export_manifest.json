@@ -1,0 +1,14 @@
+{
+  "note": "Reference inventory/match columns are provided only after the reviewer-recording fields; exact template text is primary. No approval or semantic decision is populated.",
+  "registry_sha256": "3e9e1ddca1e0c41dbea473c2459bd5e96409d539ebe9f81420d7e041ca78dd50",
+  "review_answer_cells_blank": true,
+  "row_count": 140,
+  "rows_by_split": {
+    "confirmation": 40,
+    "train": 60,
+    "validation": 40
+  },
+  "script_sha256": "8dbd68f9d0bbeafacb1ad78b92a38471ee7a97739d359cf28c7880c8c9688ea1",
+  "status": "BLANK_ADDITIVE_REVIEW_AID",
+  "worksheet_sha256": "97bf75c86043e3af3f50e369f068777d25372c2b2fbdd6ec95aa01c2d2763bf0"
+}

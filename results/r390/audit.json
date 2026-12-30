@@ -1,0 +1,29 @@
+{
+  "B": {
+    "exact": 354,
+    "correct": 48774,
+    "gains": 0,
+    "losses": 0,
+    "changed_trace": 0,
+    "skipped": 0,
+    "equalities": 0
+  },
+  "H": {
+    "exact": 354,
+    "correct": 48774,
+    "gains": 0,
+    "losses": 0,
+    "changed_trace": 0,
+    "skipped": 348,
+    "equalities": 2
+  },
+  "S": {
+    "exact": 354,
+    "correct": 48774,
+    "gains": 0,
+    "losses": 0,
+    "changed_trace": 0,
+    "skipped": 346,
+    "equalities": 2
+  }
+}

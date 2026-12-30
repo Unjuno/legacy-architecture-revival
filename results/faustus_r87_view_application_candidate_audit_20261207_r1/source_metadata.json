@@ -1,0 +1,49 @@
+{
+  "audit_date_utc": "2026-12-07",
+  "status": "metadata_and_paper_audit_only",
+  "release_csv_rows_downloaded_or_inspected": false,
+  "examples_reproduced_in_the_paper_read_as_source_content": true,
+  "candidate": {
+    "name": "ConMeC",
+    "paper": {
+      "title": "ConMeC: A Dataset for Metonymy Resolution with Common Nouns",
+      "authors": ["Saptarshi Ghosh", "Tianyu Jiang"],
+      "venue": "NAACL-HLT 2025",
+      "arxiv": "2502.06087",
+      "public_url": "https://arxiv.org/abs/2502.06087",
+      "audited_claims": [
+        "6000 Wikipedia-derived sentences",
+        "target common noun and literal/metonymic annotation",
+        "six broad metonymy categories",
+        "two annotators; disagreements adjudicated",
+        "overall Cohen kappa 0.83"
+      ]
+    },
+    "authors_repository": {
+      "url": "https://github.com/SaptGhosh/ConMeC",
+      "observed_head": "fd495c74c8f33794fb46d1f105ddd094f6d98b9c",
+      "license_file": "Apache-2.0"
+    },
+    "hugging_face_dataset": {
+      "url": "https://huggingface.co/datasets/CincyNLP/ConMeC",
+      "observed_revision": "2549b20cd5293b576023e0a79d951ed80e0ac3ea",
+      "private": false,
+      "gated": false,
+      "declared_card_license": "apache-2.0",
+      "declared_fields": [
+        "full sentence",
+        "target noun",
+        "binary metonymic/literal label",
+        "metonymy category",
+        "context and document metadata"
+      ]
+    },
+    "scope_limit": "Published labels do not include resolved source-to-referent mappings, violated type/slot constraints, repairing-view links, or competing-view outcomes.",
+    "rights_caveat": "The card declares Apache-2.0. Underlying Wikipedia text attribution and share-alike obligations were not independently adjudicated."
+  },
+  "decision": "ADVANCE_TO_FORMAL_TASK_PREREGISTRATION; ConMeC_NOT_ADOPTED_FOR_END_TO_END_VIEW_INFERENCE",
+  "performance_metrics": null,
+  "H1": "NOT_RUN",
+  "H2": "NOT_RUN",
+  "H3": "NOT_RUN"
+}

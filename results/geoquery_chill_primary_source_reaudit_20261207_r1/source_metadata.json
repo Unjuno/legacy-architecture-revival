@@ -1,0 +1,42 @@
+{
+  "method": "Downloaded author-hosted PDF bytes; checked metadata with pdfinfo; extracted text with pdftotext -layout; matched statements to printed page numbers in page footers.",
+  "not_accessed": [
+    "GeoQuery Prolog data",
+    "GeoQuery examples or labels",
+    "WASP XML",
+    "CHILL software archive",
+    "benchmark or model outputs"
+  ],
+  "scope": "author-hosted primary papers only; no corpus payload accessed",
+  "sources": [
+    {
+      "bytes": 170324,
+      "checked_pages": {
+        "1052": "Geoquery task formalism; designed from 50 sample sentences; executable interpreter; operator classes: introduce, co-reference, conjoin.",
+        "1053": "250 stories; 225 train / 25 test; answer/denotation accuracy after query execution; set-order insensitive answers.",
+        "1054": "Reported result prose and need for automated lexicon construction; not a causal ablation."
+      },
+      "id": "zelle_mooney_1996_aaai",
+      "pdf_pages": 6,
+      "printed_pages": "1050-1055",
+      "sha256": "5dd67cb8c007c2560078c2253c174e8fa486df157080130a61a04aad01d14240",
+      "title": "Learning to Parse Database Queries Using Inductive Logic Programming",
+      "url": "https://www.cs.utexas.edu/~ml/papers/chill-aaai-96.pdf"
+    },
+    {
+      "bytes": 498260,
+      "checked_sections": {
+        "p27": "ILP complexity discussion and Prolog proof-search constant costs; thousands-of-sentences practicality concern.",
+        "p47": "1996 GeoQuery induction timing under 25 CPU minutes on SPARCstation 5, as reported in the 1997 note.",
+        "p51, section 7": "Larger training, induction efficiency, stronger language-specific bias/background knowledge, semantic lexicon acquisition; some other reported trials up to 8 CPU hours on SPARCstation 2.",
+        "pp45-46, section 5.3.4": "484 collected; 261 unanswerable/duplicates and 23 outside-representation; 250 retained; original representation developed around 50 sentences; >90% of relevant questions representable."
+      },
+      "id": "zelle_mooney_1997_author_technical_report",
+      "pdf_pages": 58,
+      "printed_pages": "technical note, 58-page PDF",
+      "sha256": "da23167c7e95e572d02dfe790182a9845cbaeb90f996567100a2587471f087bb",
+      "title": "An Inductive Logic Programming Method for Corpus-based Parser Construction",
+      "url": "https://www.cs.utexas.edu/~ml/papers/chill-note-97.pdf"
+    }
+  ]
+}

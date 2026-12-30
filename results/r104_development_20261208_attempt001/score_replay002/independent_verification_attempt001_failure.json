@@ -1,0 +1,10 @@
+{
+  "status": "FAIL_VERIFIER_IMPLEMENTATION",
+  "failure": "AttributeError: 'numpy.ndarray' object has no attribute 'dev'",
+  "stage": "report assembly after independent prediction, closure, metric and bootstrap replay",
+  "cause": "bootstrap variable `a` shadowed the parsed CLI argument namespace",
+  "development_sha256": "7b669dc4f9c1075b30fd3db4c80d1ce1582a9113b8d7fd3280998ebd9b981cb9",
+  "score_output_sha256": "recorded in adjacent run metadata",
+  "independent_report_completed": false,
+  "next": "rename the local A baseline vector and replay verification; do not alter predictions or metrics"
+}

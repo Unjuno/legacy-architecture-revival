@@ -1,0 +1,115 @@
+{
+  "arms": {
+    "C": {
+      "covered": 741,
+      "exact": 704,
+      "by_seed": [
+        238,
+        232,
+        234
+      ],
+      "accuracy": 0.9884033203125,
+      "retrieve_ns": 4518441581,
+      "acquire_ns": 481768072,
+      "total_ns": 6737375025,
+      "local_ns_min_median_max": [
+        2682213.0,
+        7649861.5,
+        79012468.0
+      ]
+    },
+    "Q": {
+      "covered": 750,
+      "exact": 709,
+      "by_seed": [
+        240,
+        234,
+        235
+      ],
+      "accuracy": 0.9895731608072916,
+      "retrieve_ns": 6154902221,
+      "acquire_ns": 488918632,
+      "total_ns": 8365045610,
+      "local_ns_min_median_max": [
+        3650401.0,
+        9588872.0,
+        87507764.0
+      ]
+    },
+    "A": {
+      "covered": 741,
+      "exact": 721,
+      "by_seed": [
+        239,
+        240,
+        242
+      ],
+      "accuracy": 0.9932352701822916,
+      "retrieve_ns": 4518441581,
+      "acquire_ns": 1577189254,
+      "total_ns": 7938641125,
+      "local_ns_min_median_max": [
+        3143442.0,
+        8792738.0,
+        184746140.0
+      ]
+    },
+    "W": {
+      "covered": 750,
+      "exact": 724,
+      "by_seed": [
+        241,
+        241,
+        242
+      ],
+      "accuracy": 0.994140625,
+      "retrieve_ns": 6154902221,
+      "acquire_ns": 1474706849,
+      "total_ns": 9416709049,
+      "local_ns_min_median_max": [
+        4317344.0,
+        10754115.5,
+        90087446.0
+      ]
+    }
+  },
+  "contrasts": {
+    "W-Q": {
+      "delta": 0.01953125,
+      "gains": 23,
+      "losses": 8,
+      "unchanged": 737,
+      "different_trace": 764,
+      "lo": 0.0,
+      "hi": 0.041666666666666664,
+      "decision": "UNCERTAIN"
+    },
+    "A-C": {
+      "delta": 0.022135416666666668,
+      "gains": 24,
+      "losses": 7,
+      "unchanged": 737,
+      "different_trace": 764,
+      "lo": 0.00390625,
+      "hi": 0.04296875,
+      "decision": "UNCERTAIN"
+    },
+    "W-A": {
+      "delta": 0.00390625,
+      "gains": 6,
+      "losses": 3,
+      "unchanged": 759,
+      "different_trace": 226,
+      "lo": -0.006510416666666667,
+      "hi": 0.016927083333333332,
+      "decision": "UNCERTAIN"
+    },
+    "W-C": {
+      "delta": 0.026041666666666668,
+      "gains": 28,
+      "losses": 8,
+      "unchanged": 732,
+      "different_trace": 764
+    }
+  }
+}

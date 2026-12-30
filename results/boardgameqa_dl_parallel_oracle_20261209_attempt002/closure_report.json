@@ -1,0 +1,442 @@
+{
+  "status": "PASS_MECHANICS_ONLY",
+  "scope": "authored finite-ground theories only; no BoardgameQA data",
+  "theory": "Maher et al. DL(∂_{||}) positive Δ/λ/∂ closures, candidate implementation",
+  "fixtures": [
+    {
+      "fixture": "F1_fact",
+      "expected_label": "PROVED",
+      "observed_label": "PROVED",
+      "closures_match": true,
+      "expected_closures": {
+        "delta": [
+          "bird(t)"
+        ],
+        "lambda": [
+          "bird(t)"
+        ],
+        "partial": [
+          "bird(t)"
+        ]
+      },
+      "observed_closures": {
+        "delta": [
+          "bird(t)"
+        ],
+        "lambda": [
+          "bird(t)"
+        ],
+        "partial": [
+          "bird(t)"
+        ]
+      },
+      "iterations": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "fixture": "F1_fact_complement",
+      "expected_label": "DISPROVED",
+      "observed_label": "DISPROVED",
+      "closures_match": true,
+      "expected_closures": {
+        "delta": [
+          "bird(t)"
+        ],
+        "lambda": [
+          "bird(t)"
+        ],
+        "partial": [
+          "bird(t)"
+        ]
+      },
+      "observed_closures": {
+        "delta": [
+          "bird(t)"
+        ],
+        "lambda": [
+          "bird(t)"
+        ],
+        "partial": [
+          "bird(t)"
+        ]
+      },
+      "iterations": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "fixture": "F2_default",
+      "expected_label": "PROVED",
+      "observed_label": "PROVED",
+      "closures_match": true,
+      "expected_closures": {
+        "delta": [
+          "bird(t)"
+        ],
+        "lambda": [
+          "bird(t)",
+          "flies(t)"
+        ],
+        "partial": [
+          "bird(t)",
+          "flies(t)"
+        ]
+      },
+      "observed_closures": {
+        "delta": [
+          "bird(t)"
+        ],
+        "lambda": [
+          "bird(t)",
+          "flies(t)"
+        ],
+        "partial": [
+          "bird(t)",
+          "flies(t)"
+        ]
+      },
+      "iterations": [
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "fixture": "F3_priority",
+      "expected_label": "DISPROVED",
+      "observed_label": "DISPROVED",
+      "closures_match": true,
+      "expected_closures": {
+        "delta": [
+          "bird(t)",
+          "penguin(t)"
+        ],
+        "lambda": [
+          "bird(t)",
+          "flies(t)",
+          "penguin(t)",
+          "¬flies(t)"
+        ],
+        "partial": [
+          "bird(t)",
+          "penguin(t)",
+          "¬flies(t)"
+        ]
+      },
+      "observed_closures": {
+        "delta": [
+          "bird(t)",
+          "penguin(t)"
+        ],
+        "lambda": [
+          "bird(t)",
+          "flies(t)",
+          "penguin(t)",
+          "¬flies(t)"
+        ],
+        "partial": [
+          "bird(t)",
+          "penguin(t)",
+          "¬flies(t)"
+        ]
+      },
+      "iterations": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "fixture": "F4_tied_conflict",
+      "expected_label": "UNKNOWN",
+      "observed_label": "UNKNOWN",
+      "closures_match": true,
+      "expected_closures": {
+        "delta": [
+          "a(x)",
+          "b(x)"
+        ],
+        "lambda": [
+          "a(x)",
+          "b(x)",
+          "q(x)",
+          "¬q(x)"
+        ],
+        "partial": [
+          "a(x)",
+          "b(x)"
+        ]
+      },
+      "observed_closures": {
+        "delta": [
+          "a(x)",
+          "b(x)"
+        ],
+        "lambda": [
+          "a(x)",
+          "b(x)",
+          "q(x)",
+          "¬q(x)"
+        ],
+        "partial": [
+          "a(x)",
+          "b(x)"
+        ]
+      },
+      "iterations": [
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "fixture": "F5_team_defeat",
+      "expected_label": "PROVED",
+      "observed_label": "PROVED",
+      "closures_match": true,
+      "expected_closures": {
+        "delta": [
+          "a(x)",
+          "b(x)",
+          "c(x)",
+          "d(x)"
+        ],
+        "lambda": [
+          "a(x)",
+          "b(x)",
+          "c(x)",
+          "d(x)",
+          "q(x)",
+          "¬q(x)"
+        ],
+        "partial": [
+          "a(x)",
+          "b(x)",
+          "c(x)",
+          "d(x)",
+          "q(x)"
+        ]
+      },
+      "observed_closures": {
+        "delta": [
+          "a(x)",
+          "b(x)",
+          "c(x)",
+          "d(x)"
+        ],
+        "lambda": [
+          "a(x)",
+          "b(x)",
+          "c(x)",
+          "d(x)",
+          "q(x)",
+          "¬q(x)"
+        ],
+        "partial": [
+          "a(x)",
+          "b(x)",
+          "c(x)",
+          "d(x)",
+          "q(x)"
+        ]
+      },
+      "iterations": [
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "fixture": "F6_ambiguity_propagation",
+      "expected_label": "UNKNOWN",
+      "observed_label": "UNKNOWN",
+      "closures_match": true,
+      "expected_closures": {
+        "delta": [
+          "quaker(nixon)",
+          "republican(nixon)"
+        ],
+        "lambda": [
+          "continues_war(nixon)",
+          "pacifist(nixon)",
+          "quaker(nixon)",
+          "republican(nixon)",
+          "¬continues_war(nixon)",
+          "¬pacifist(nixon)"
+        ],
+        "partial": [
+          "quaker(nixon)",
+          "republican(nixon)"
+        ]
+      },
+      "observed_closures": {
+        "delta": [
+          "quaker(nixon)",
+          "republican(nixon)"
+        ],
+        "lambda": [
+          "continues_war(nixon)",
+          "pacifist(nixon)",
+          "quaker(nixon)",
+          "republican(nixon)",
+          "¬continues_war(nixon)",
+          "¬pacifist(nixon)"
+        ],
+        "partial": [
+          "quaker(nixon)",
+          "republican(nixon)"
+        ]
+      },
+      "iterations": [
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "fixture": "F7_existential_witness",
+      "expected_label": "PROVED",
+      "observed_label": "PROVED",
+      "closures_match": true,
+      "expected_closures": {
+        "delta": [
+          "p(x2,a)"
+        ],
+        "lambda": [
+          "p(x2,a)",
+          "q(c)"
+        ],
+        "partial": [
+          "p(x2,a)",
+          "q(c)"
+        ]
+      },
+      "observed_closures": {
+        "delta": [
+          "p(x2,a)"
+        ],
+        "lambda": [
+          "p(x2,a)",
+          "q(c)"
+        ],
+        "partial": [
+          "p(x2,a)",
+          "q(c)"
+        ]
+      },
+      "iterations": [
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "fixture": "F7_existential_no_witness",
+      "expected_label": "UNKNOWN",
+      "observed_label": "UNKNOWN",
+      "closures_match": true,
+      "expected_closures": {
+        "delta": [],
+        "lambda": [],
+        "partial": []
+      },
+      "observed_closures": {
+        "delta": [],
+        "lambda": [],
+        "partial": []
+      },
+      "iterations": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "fixture": "F8_defeater_blocks_only",
+      "expected_label": "UNKNOWN",
+      "observed_label": "UNKNOWN",
+      "closures_match": true,
+      "expected_closures": {
+        "delta": [
+          "a(x)",
+          "b(x)"
+        ],
+        "lambda": [
+          "a(x)",
+          "b(x)",
+          "q(x)"
+        ],
+        "partial": [
+          "a(x)",
+          "b(x)"
+        ]
+      },
+      "observed_closures": {
+        "delta": [
+          "a(x)",
+          "b(x)"
+        ],
+        "lambda": [
+          "a(x)",
+          "b(x)",
+          "q(x)"
+        ],
+        "partial": [
+          "a(x)",
+          "b(x)"
+        ]
+      },
+      "iterations": [
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "fixture": "F8_defeater_no_conclusion",
+      "expected_label": "UNKNOWN",
+      "observed_label": "UNKNOWN",
+      "closures_match": true,
+      "expected_closures": {
+        "delta": [
+          "a(x)",
+          "b(x)"
+        ],
+        "lambda": [
+          "a(x)",
+          "b(x)",
+          "q(x)"
+        ],
+        "partial": [
+          "a(x)",
+          "b(x)"
+        ]
+      },
+      "observed_closures": {
+        "delta": [
+          "a(x)",
+          "b(x)"
+        ],
+        "lambda": [
+          "a(x)",
+          "b(x)",
+          "q(x)"
+        ],
+        "partial": [
+          "a(x)",
+          "b(x)"
+        ]
+      },
+      "iterations": [
+        1,
+        2,
+        1
+      ]
+    }
+  ]
+}

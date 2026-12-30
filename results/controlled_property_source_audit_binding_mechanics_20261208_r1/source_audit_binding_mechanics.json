@@ -1,0 +1,10 @@
+{
+  "cases": {
+    "code_hash_mismatch_rejected": true,
+    "external_commit_bound_report_accepted": true,
+    "stale_commit_rejected": true
+  },
+  "scope": "temporary synthetic source-audit report only; no task data or model assets",
+  "source_report_sha256_example": "390de58019e3a2806a8cfec622ef9fee57bacceeb404815bcf83a87e7ea80bc9",
+  "status": "PASS_MECHANICS_ONLY"
+}

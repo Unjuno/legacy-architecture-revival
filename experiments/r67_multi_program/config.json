@@ -1,0 +1,21 @@
+{
+  "study_id": "R67",
+  "version": 1,
+  "source_teacher_config": "experiments/r65_neural_to_rule/configuration_v3.json",
+  "program_seeds": [6673, 6689, 6701],
+  "teacher_seeds": [41, 53, 67],
+  "data_seeds": {
+    "6673": {"train": 66731, "development": 66732, "confirmation": 66733},
+    "6689": {"train": 66891, "development": 66892, "confirmation": 66893},
+    "6701": {"train": 67011, "development": 67012, "confirmation": 67013}
+  },
+  "split_clusters": {"train": 6000, "development": 1200, "confirmation": 4800},
+  "entity_count_ranges_even_half_open": {"train": [16, 24], "development": [24, 40], "confirmation": [40, 64]},
+  "queries_per_cluster": 8,
+  "edges_per_cluster": "exactly 2N+8 unique directed base edges",
+  "bootstrap": {"resamples": 10000, "base_seed": 667314, "unit": "graph cluster; seed=base+100*program_index+teacher_index"},
+  "generator_rng": "NumPy PCG64 through numpy.random.default_rng",
+  "program_sampler": "R65 v3 make_rule_table(seed): permutation of all 16 ordered body-relation pairs, four assignments per derived relation",
+  "runtime": {"batch_size": 1, "threads": 1, "torch": "2.6.0+cpu", "precision": "FP32", "timing_repeats": 3, "warmup_requests": 20},
+  "energy": "NOT_MEASURED_UNLESS_CALIBRATED_METER_AVAILABLE"
+}

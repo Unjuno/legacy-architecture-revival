@@ -1,0 +1,38 @@
+{
+  "commit_date": "2026-10-25T11:57:35Z",
+  "commit_message": "Supplementary experiments code",
+  "dataset_file_metadata_only": [
+    {
+      "path": "dataset/train_dataset.csv",
+      "sha": "2948e9b962ffa027eadeeabdae44e85c6ec8fe62",
+      "size": 17651931,
+      "type": "blob"
+    },
+    {
+      "path": "dataset/validate_dataset.csv",
+      "sha": "36b94a8b4df04109830f6c5b0afed92849356146",
+      "size": 3790057,
+      "type": "blob"
+    },
+    {
+      "path": "dataset/very_hard_dataset.csv",
+      "sha": "8dd650c21156b31657835d06cb543445cf192741",
+      "size": 4984517,
+      "type": "blob"
+    }
+  ],
+  "license_blob_sha": "92d907a2db8f295dc55a5455bf3cebdbec4a40cd",
+  "payload_bytes_requested": false,
+  "pinned_commit": "a8b1be3d6e4821435024665a66d655a5b88ff262",
+  "readme_blob_sha": "2395c1dc70909fd27952da383302c68a503698b1",
+  "repo_license_spdx": "MIT",
+  "repository": {
+    "created_at": "2024-09-29T07:48:56Z",
+    "default_branch": "main",
+    "full_name": "michaelchen-lab/JustLogic",
+    "updated_at": "2026-10-25T11:57:48Z"
+  },
+  "retrieved_utc_date": "2026-12-10",
+  "root_tree_sha": "cdb4041019b74dde8b7f6af35b5d6ac09e2a2eec",
+  "tree_entry_count": 59
+}

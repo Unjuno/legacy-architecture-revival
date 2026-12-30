@@ -1,0 +1,5 @@
+{
+  "rc": 2,
+  "stderr": "",
+  "stdout": "{\"errors\": {\"h2_scale_group_inventory_mismatch\": 1, \"invalid_expected_h2_groups\": 1, \"missing_expected_h2_groups\": 1}, \"predictions\": 47820, \"status\": \"FAIL\"}\n"
+}

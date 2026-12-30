@@ -1,0 +1,50 @@
+{
+  "data_manifest_sha256": "6295934c709d0e8c79acddf24d8a30377025b1ad9ebc73ed5178a736ea7670ed",
+  "dependency_versions": {
+    "numpy": "2.3.5",
+    "problog": "2.3.0",
+    "safetensors": "0.4.5",
+    "sentencepiece": "0.2.0",
+    "tokenizers": "0.20.3",
+    "torch": "2.6.0",
+    "transformers": "4.46.3"
+  },
+  "development_sha256": "5a9da4db077d0b2d4d50577f7868847f78fa8210bfb2f33adb9243e09f7ec6b9",
+  "method": "A_direct",
+  "model_id": "google/flan-t5-small",
+  "model_load_seconds": 1.4195064209998236,
+  "model_parameter_bytes": 307844608,
+  "model_revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+  "model_weight_sha256": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749",
+  "parameters": {
+    "batch_size": 4,
+    "device": "cpu",
+    "epochs": 5,
+    "inference_threads": 1,
+    "learning_rate": 5e-05,
+    "max_source_length": 384,
+    "max_target_length": 256,
+    "precision": "fp32",
+    "training_threads": 2,
+    "warmup_fraction": 0.1,
+    "weight_decay": 0.01
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "registered_commit": "374b50e34c69c30090e342e5af00547be5b0b143",
+  "seed": 17,
+  "stage": "DEVELOPMENT_ONLY",
+  "started_unix": 1796577798.2892814,
+  "status": "IN_PROGRESS",
+  "study": "R81 controlled typed-IR diagnostic",
+  "token_length_audit": {
+    "fit_and_development_inputs": 3310,
+    "fit_targets": 2483,
+    "input_max": 180,
+    "input_truncated": 0,
+    "target_max": 62,
+    "target_truncated": 0
+  },
+  "torch": "2.6.0+cpu",
+  "train_sha256": "466d6b18406de12f3378657b69b168316b62b1da41a6dad8ea1c7c0152645d18"
+}

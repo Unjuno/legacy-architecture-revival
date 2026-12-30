@@ -1,0 +1,88 @@
+{
+  "aggregate": [
+    {
+      "representation": "complete_graph",
+      "n": 300,
+      "accuracy": 1.0,
+      "positive_recall": 1.0,
+      "negative_specificity": 1.0,
+      "edge_recall": 1.0,
+      "edge_precision": 1.0,
+      "tp": 150,
+      "tn": 150,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "representation": "degraded_graph",
+      "n": 300,
+      "accuracy": 0.54,
+      "positive_recall": 0.08,
+      "negative_specificity": 1.0,
+      "edge_recall": 0.6522751322751322,
+      "edge_precision": 0.6783595478595479,
+      "tp": 12,
+      "tn": 150,
+      "fp": 0,
+      "fn": 138
+    }
+  ],
+  "per_seed": [
+    {
+      "seed": 707,
+      "representation": "complete_graph",
+      "n": 100,
+      "accuracy": 1.0,
+      "positive_recall": 1.0,
+      "negative_specificity": 1.0
+    },
+    {
+      "seed": 707,
+      "representation": "degraded_graph",
+      "n": 100,
+      "accuracy": 0.53,
+      "positive_recall": 0.06,
+      "negative_specificity": 1.0
+    },
+    {
+      "seed": 808,
+      "representation": "complete_graph",
+      "n": 100,
+      "accuracy": 1.0,
+      "positive_recall": 1.0,
+      "negative_specificity": 1.0
+    },
+    {
+      "seed": 808,
+      "representation": "degraded_graph",
+      "n": 100,
+      "accuracy": 0.53,
+      "positive_recall": 0.06,
+      "negative_specificity": 1.0
+    },
+    {
+      "seed": 909,
+      "representation": "complete_graph",
+      "n": 100,
+      "accuracy": 1.0,
+      "positive_recall": 1.0,
+      "negative_specificity": 1.0
+    },
+    {
+      "seed": 909,
+      "representation": "degraded_graph",
+      "n": 100,
+      "accuracy": 0.56,
+      "positive_recall": 0.12,
+      "negative_specificity": 1.0
+    }
+  ],
+  "paired_bootstrap": {
+    "n_pairs": 300,
+    "accuracy_difference": 0.46,
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261203,
+    "ci95_low": 0.4033333333333333,
+    "ci95_high": 0.5166666666666667
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "status": "ADVANCE_TO_H1_PROTOCOL_DRAFT_ONLY",
+  "payload_access": "NOT_ACCESSED",
+  "experiment_status": {"H1": "NOT_RUN", "H2": "NOT_RUN", "H3": "NOT_RUN", "registration": "DRAFT_ONLY"},
+  "natlog_2007": {
+    "doi": "10.3115/1654536.1654575",
+    "training_items": 69,
+    "feature_basis": ["edit type", "effective monotonicity", "WordNet synonymy/hyponymy/antonymy", "lemma string similarity", "light-edit feature"],
+    "fra_cas_applicable_items": 75,
+    "applicable_sections": [1, 5, 6],
+    "applicable_accuracy_published_pct": 76.0,
+    "all_used_items": 183,
+    "all_used_accuracy_published_pct": 59.56,
+    "excluded_degenerate": 12,
+    "excluded_multiple_premise": 151,
+    "special_adjective_operator_error": "2007 paper discusses former as a source of false positive and suggests (unmeasured) feature/training changes"
+  },
+  "natlog_dissertation_2009": {
+    "title": "Natural Language Inference",
+    "url": "https://nlp.stanford.edu/~wcmac/papers/nli-diss.pdf",
+    "copyright": "Copyright by Bill MacCartney 2009, All Rights Reserved",
+    "classifier_training_edits": 2449,
+    "sub_edits": 1525,
+    "del_edits": 924,
+    "classifier": "Weka J48 decision tree, minimally pruned, about 180 leaves",
+    "operator_adjective_rules": ["del(fake)->alternation", "del(former)->alternation", "del(alleged)->independence"],
+    "note": "Later model version; not interchangeable with 2007's 69-item setup. No training-set payload was accessed."
+  },
+  "whic": {
+    "paper_doi": "10.18653/v1/s17-1004",
+    "repository": "https://github.com/yogarshi/WHiC",
+    "commit": "d3847c4009874017b39680d942755ebfcd0f6965",
+    "tree_complete": true,
+    "repository_license_metadata": "CC-BY-SA-4.0",
+    "data_files_metadata_only": [
+      {"path":"data/train.tsv","bytes":1521231,"blob_sha":"a504076cb1a35cebac32ea11bf6bd2984c58bb91"},
+      {"path":"data/dev.tsv","bytes":162799,"blob_sha":"218291676128b058fb5553a89cb4e78d9274d597"},
+      {"path":"data/test.tsv","bytes":538693,"blob_sha":"a9dd732235283264736cb91349d76cdfab85a4b6"}
+    ],
+    "paper_total_examples": 22781,
+    "paper_split": "70/5/25 train/dev/test; different word pairs by split, exact pair-level duplicate audit not yet performed",
+    "construction": "WordNet synset relations and WordNet example sentences; binary context-sensitive directed hypernymy labels"
+  },
+  "minilm": {
+    "repo": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "license": "apache-2.0",
+    "gated": false,
+    "model.safetensors_bytes": 90868376,
+    "model.safetensors_sha256_from_hf_metadata": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+    "payload_access": "METADATA_ONLY"
+  },
+  "hyperlex": {
+    "disposition": "NOT_SELECTED",
+    "reason": "Uncontextualized graded word-pair resource and paper license CC BY-NC-ND 4.0; not a compatible redistributable training route for the proposed screen."
+  },
+  "fra_cas_artifact": {
+    "planned_artifact": "https://gu-clasp.github.io/multifracas/D16-test-suite-only.pdf",
+    "source_displayed_license": "CC BY 4.0",
+    "head_status": 200,
+    "content_type": "application/pdf",
+    "last_modified": "2022-04-05T11:16:52Z",
+    "etag": "624c2524-32f7e",
+    "xml_endpoint_head_status": 503,
+    "payload_access": "NOT_ACCESSED"
+  },
+  "search": {"additional_queries_this_followup": 5, "result_slots": 50, "sources_fetch_read": 2},
+  "next_gate": "Data-free engine/parser/alignment audit plus resource projection; then commit a code-bound protocol amendment before any dataset or model payload access."
+}

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/workspace/legacy-architecture-revival/experiments/r63_text_to_graph/run_r64_h1_v1.py", line 152, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/legacy-architecture-revival/experiments/r63_text_to_graph/run_r64_h1_v1.py", line 120, in main
+    systems={};systems['A']={'fixed':eval_method(dev,allpred['A']['fixed'],rp,qp)}
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/legacy-architecture-revival/experiments/r63_text_to_graph/run_r64_h1_v1.py", line 55, in eval_method
+    rule=base.parse_rule(row['rule']['text'],rulep);qs=[base.parse_query(q['text'],queryp) for q in row['queries']];ans=solve(predictions_to_edges(row,ps),rule,qs);gold=[q['answer']=='TRUE' for q in row['queries']];out.append(float(np.mean([x==y for x,y in zip(ans,gold)])))
+                                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/legacy-architecture-revival/experiments/r63_text_to_graph/run_r64_h1_v1.py", line 49, in predictions_to_edges
+    if p['relation'] is None or p['source_first'] is None:continue
+       ~^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'

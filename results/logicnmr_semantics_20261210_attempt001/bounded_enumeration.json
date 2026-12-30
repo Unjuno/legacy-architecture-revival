@@ -1,0 +1,130 @@
+{
+  "bounded_hypothesis_confirmed": false,
+  "candidate_extensions_per_case": 16,
+  "consistent_fact_sets": 9,
+  "distinct_other_only_restriction": {
+    "counterexamples": [
+      {
+        "facts": [],
+        "fixed_points": [],
+        "rules": [
+          {
+            "conclusion": "not p",
+            "justifications": [
+              "p"
+            ],
+            "prerequisites": []
+          }
+        ]
+      },
+      {
+        "facts": [
+          "p"
+        ],
+        "fixed_points": [],
+        "rules": [
+          {
+            "conclusion": "not p",
+            "justifications": [
+              "p"
+            ],
+            "prerequisites": []
+          }
+        ]
+      },
+      {
+        "facts": [
+          "q"
+        ],
+        "fixed_points": [],
+        "rules": [
+          {
+            "conclusion": "not p",
+            "justifications": [
+              "p"
+            ],
+            "prerequisites": []
+          }
+        ]
+      }
+    ],
+    "theories_by_rule_count": {
+      "0": 1,
+      "1": 484,
+      "2": 47278
+    },
+    "theory_fact_cases_by_extension_count": {
+      "multiple": 0,
+      "unique": 389487,
+      "zero": 40380
+    }
+  },
+  "inclusive_restriction": {
+    "counterexamples": [
+      {
+        "facts": [
+          "not q"
+        ],
+        "fixed_points": [],
+        "rules": [
+          {
+            "conclusion": "q",
+            "justifications": [
+              "p"
+            ],
+            "prerequisites": []
+          }
+        ]
+      },
+      {
+        "facts": [
+          "p",
+          "not q"
+        ],
+        "fixed_points": [],
+        "rules": [
+          {
+            "conclusion": "q",
+            "justifications": [
+              "p"
+            ],
+            "prerequisites": []
+          }
+        ]
+      },
+      {
+        "facts": [
+          "q"
+        ],
+        "fixed_points": [],
+        "rules": [
+          {
+            "conclusion": "not q",
+            "justifications": [
+              "p"
+            ],
+            "prerequisites": []
+          }
+        ]
+      }
+    ],
+    "theories_by_rule_count": {
+      "0": 1,
+      "1": 308,
+      "2": 27654
+    },
+    "theory_fact_cases_by_extension_count": {
+      "multiple": 0,
+      "unique": 232156,
+      "zero": 19511
+    }
+  },
+  "language": [
+    "p",
+    "not p",
+    "q",
+    "not q"
+  ],
+  "rule_space_size": 484,
+  "scope": "exhaustive two-atom, at-most-two-default propositional fragment only"
+}

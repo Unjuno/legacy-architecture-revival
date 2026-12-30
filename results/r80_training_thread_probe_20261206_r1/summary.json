@@ -1,0 +1,39 @@
+{
+  "model_file_sha256": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749",
+  "model_revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "records": [
+    {
+      "batch_size": 4,
+      "last_loss": 4.4878764152526855,
+      "optimizer_steps": 3,
+      "seconds": 3.9576564689996303,
+      "seconds_per_step": 1.3192188229998767,
+      "threads": 1
+    },
+    {
+      "batch_size": 4,
+      "last_loss": 4.4878764152526855,
+      "optimizer_steps": 3,
+      "seconds": 2.808810121998249,
+      "seconds_per_step": 0.936270040666083,
+      "threads": 2
+    },
+    {
+      "batch_size": 4,
+      "last_loss": 4.4878764152526855,
+      "optimizer_steps": 3,
+      "seconds": 3.3831688599966583,
+      "seconds_per_step": 1.1277229533322195,
+      "threads": 4
+    }
+  ],
+  "scope_limit": "one short batch sequence; measures only training step time, not a predictive model or benchmark",
+  "status": "NON_CONFIRMATORY_MECHANICS_ONLY",
+  "study": "R80 CPU thread feasibility probe",
+  "tokenizers": "0.20.3",
+  "torch": "2.6.0+cpu",
+  "train_jsonl_sha256": "c5e57edb750d9103b89753e08c495d35beec595643afb289b39b4ceba9a88f9d",
+  "transformers": "4.46.3"
+}

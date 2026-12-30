@@ -1,0 +1,67 @@
+{
+  "H3_decision": "NOT_RUN_DEVELOPMENT_ONLY",
+  "adequacy_gate": {
+    "cluster_summary": {
+      "11": {
+        "cluster_accuracy_mean": 1.0,
+        "cluster_accuracy_min": 1.0
+      },
+      "23": {
+        "cluster_accuracy_mean": 1.0,
+        "cluster_accuracy_min": 1.0
+      },
+      "37": {
+        "cluster_accuracy_mean": 1.0,
+        "cluster_accuracy_min": 1.0
+      }
+    },
+    "mean_query_accuracy": 1.0,
+    "min_seed_query_accuracy": 1.0,
+    "pass": true,
+    "per_seed": {
+      "11": {
+        "query_accuracy": 1.0
+      },
+      "23": {
+        "query_accuracy": 1.0
+      },
+      "37": {
+        "query_accuracy": 1.0
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "bytes": 13701,
+      "parameters": 2529,
+      "path": "models/rgcn_seed11.pt",
+      "sha256": "54b8c1ec7cbe780709b2fdf866f370ece052262d1e5c44340ac664f5af405e94"
+    },
+    {
+      "bytes": 13701,
+      "parameters": 2529,
+      "path": "models/rgcn_seed23.pt",
+      "sha256": "dd3472dfe1969b7448f4c795d0c7901b62a6233fae18c78ac6c39935a64b965c"
+    },
+    {
+      "bytes": 13701,
+      "parameters": 2529,
+      "path": "models/rgcn_seed37.pt",
+      "sha256": "bd1a3a9c4d3631905f040a3a384c1fc939ac47e9676124f8e024edd17445d843"
+    }
+  ],
+  "epochs": 100,
+  "fit_seconds": {
+    "11": 21.92623033900054,
+    "23": 21.55657088499902,
+    "37": 21.570557782000833
+  },
+  "heldout_clusters": 2400,
+  "heldout_queries": 4800,
+  "seeds": [
+    11,
+    23,
+    37
+  ],
+  "status": "DEVELOPMENT_ONLY_ADEQUACY_PASS"
+}

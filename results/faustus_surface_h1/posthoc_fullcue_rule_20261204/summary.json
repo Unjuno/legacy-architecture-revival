@@ -1,0 +1,24 @@
+{
+  "status": "POST_HOC_BASELINE_SENSITIVITY_ONLY",
+  "n_queries": 1350,
+  "recognized_link_statements": 16200,
+  "all_link_statements": 16200,
+  "accuracy": 1.0,
+  "per_class": {
+    "positive": {
+      "correct": 450,
+      "n": 450,
+      "accuracy": 1.0
+    },
+    "N1_near_miss": {
+      "correct": 450,
+      "n": 450,
+      "accuracy": 1.0
+    },
+    "N2_disjoint": {
+      "correct": 450,
+      "n": 450,
+      "accuracy": 1.0
+    }
+  }
+}

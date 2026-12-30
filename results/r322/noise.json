@@ -1,0 +1,16 @@
+{
+  "T": {
+    "clean": 2604,
+    "wrong": 2472,
+    "flips": 12,
+    "risk": 61,
+    "expected": 2597.4
+  },
+  "R": {
+    "clean": 2541,
+    "wrong": 2528,
+    "flips": 12,
+    "risk": 5,
+    "expected": 2540.35
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "classification": "fresh-environment repeat on the same advertised CPU class; not a cross-host comparison",
+  "preregistration_commit": "15401d8c9b8e71399be2c9588534f1a694d6657b",
+  "scope_amendment_commit": "f3e09062d9c8b36adf8f711e8983c0ac63707e73",
+  "source_tree_commit_before_run": "f3e09062d9c8b36adf8f711e8983c0ac63707e73",
+  "working_tree_clean_before_run": true,
+  "commands": [
+    "python experiments/faustus_r21c/run.py run --out results/faustus_r21d_environment_repeat_20261210_attempt001",
+    "python scripts/verify_faustus_r21c.py results/faustus_r21d_environment_repeat_20261210_attempt001",
+    "python scripts/analyze_faustus_r21c.py results/faustus_r21d_environment_repeat_20261210_attempt001",
+    "python scripts/audit_r21d_replay_identity.py --old results/faustus_r21c_provenance_symmetry_20261207_r1 --new results/faustus_r21d_environment_repeat_20261210_attempt001 --output results/faustus_r21d_environment_repeat_20261210_attempt001/structural_reproduction_audit.json"
+  ],
+  "environment_observed_before_run": {
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "hypervisor": "KVM",
+    "visible_cpus": 5,
+    "architecture": "x86_64",
+    "os": "Linux 6.18.64 x86_64 with glibc 2.41",
+    "python": "3.12.14",
+    "networkx": "3.7",
+    "cpu_scaling_governor": "unavailable",
+    "physical_host_identity": "unknown",
+    "cpu_clock_and_load": "not controlled or captured"
+  },
+  "r21c_recorded_environment": {
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "hypervisor": "KVM",
+    "visible_cpus": 5,
+    "architecture": "x86_64",
+    "os": "Linux 6.18.64 x86_64 with glibc 2.41",
+    "python": "3.12.14",
+    "cpu_clock_and_physical_host_identity": "not recorded"
+  },
+  "runtime_observability": {
+    "approx_process_wall_seconds": 1019,
+    "approximation_basis": "ps showed 16:36 elapsed with one final instance pending, followed immediately by a 23.2-second completion poll; no dedicated wall timer wrapped the command",
+    "process_cpu_seconds": "not captured",
+    "peak_rss": "not captured",
+    "energy": "not measured"
+  },
+  "notes": [
+    "R21c's runner manifest hardcodes the original R21C protocol path/commit; this R21D context file binds the actual R21D preregistration and amendment commits without altering the runner's raw output.",
+    "An initial sha256sum check was invoked from the repository root, so relative archive paths were not found. It made no changes. Re-running from this archive directory passed all 64 entries in the runner-generated manifest.",
+    "The same exact deterministic 60 graph input files were regenerated. Identity audit reports 60/60 paths, metadata and SHA-256 values identical to R21c; structural outputs and operation counts also match 60/60."
+  ]
+}

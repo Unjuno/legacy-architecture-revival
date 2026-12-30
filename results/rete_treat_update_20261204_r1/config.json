@@ -1,0 +1,15 @@
+{
+  "seeds": [
+    11,
+    23,
+    37,
+    41,
+    59
+  ],
+  "rules": 16,
+  "initial_facts": 120,
+  "events": 60,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "measurement": "perf_counter; tracemalloc per method invocation"
+}

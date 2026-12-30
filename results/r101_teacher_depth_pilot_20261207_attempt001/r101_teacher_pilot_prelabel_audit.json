@@ -1,0 +1,52 @@
+{
+  "code_freeze_sha256": "16fbfd137a2be54db5ba8bf27841579949bc4f56bf14ba56a0f1f999a76c39cf",
+  "development_graph_ids": 3600,
+  "errors": [],
+  "fit_graph_ids": 3600,
+  "input_manifest_sha256": "4fe8d49c1d7e0489006e84b5935fb54692cb65a21925eb9a7c92abc173b78534",
+  "status": "PASS",
+  "summary": [
+    {
+      "candidate_pairs_per_head": 64,
+      "edges_per_graph": 21,
+      "graphs": 1200,
+      "program_seed": 101,
+      "split": "fit"
+    },
+    {
+      "candidate_pairs_per_head": 64,
+      "edges_per_graph": 21,
+      "graphs": 1200,
+      "program_seed": 101,
+      "split": "development"
+    },
+    {
+      "candidate_pairs_per_head": 64,
+      "edges_per_graph": 21,
+      "graphs": 1200,
+      "program_seed": 202,
+      "split": "fit"
+    },
+    {
+      "candidate_pairs_per_head": 64,
+      "edges_per_graph": 21,
+      "graphs": 1200,
+      "program_seed": 202,
+      "split": "development"
+    },
+    {
+      "candidate_pairs_per_head": 64,
+      "edges_per_graph": 21,
+      "graphs": 1200,
+      "program_seed": 303,
+      "split": "fit"
+    },
+    {
+      "candidate_pairs_per_head": 64,
+      "edges_per_graph": 21,
+      "graphs": 1200,
+      "program_seed": 303,
+      "split": "development"
+    }
+  ]
+}

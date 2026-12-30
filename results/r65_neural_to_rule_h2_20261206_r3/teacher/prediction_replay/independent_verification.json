@@ -1,0 +1,18 @@
+{
+  "H2_status": "AWAITING_EXTRACTION",
+  "accuracy": {
+    "41": 0.9997916666666666,
+    "53": 0.9994791666666667,
+    "67": 0.9997916666666666
+  },
+  "adequacy_gate_each_seed_at_least_0_95": true,
+  "clusters_replayed": 1200,
+  "errors": 0,
+  "first_errors": [],
+  "per_cluster_accuracy_rows": {
+    "41": 1200,
+    "53": 1200,
+    "67": 1200
+  },
+  "status": "PASS"
+}

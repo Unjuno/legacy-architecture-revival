@@ -1,0 +1,5 @@
+Python 3.12.14
+numpy==2.3.5
+torch==2.7.1+cpu
+platform: Linux x86_64; CPU-only; 1 thread
+Install source for CPU wheel: https://download.pytorch.org/whl/cpu

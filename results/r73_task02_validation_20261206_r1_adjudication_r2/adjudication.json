@@ -1,0 +1,78 @@
+{
+  "audit_status": "PASS",
+  "errors": [],
+  "no_model_reexecution": true,
+  "queries": 100,
+  "r1_finalization_failure": {
+    "bootstrap_draws_file_bytes": 0,
+    "exception": "KeyError: 'speed_draws'",
+    "location": "bootstrap_draws serialization after analysis.json write",
+    "type": "archive_finalization_error"
+  },
+  "routes": {
+    "A": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "model_bytes": 0,
+      "null_predictions": 100,
+      "p50_latency_ms": 0.05324499943526462,
+      "peak_rss_bytes": 47755264,
+      "queries": 100,
+      "query_parse_failures": 0,
+      "unparsed_facts": 0
+    },
+    "C_seed4101": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "model_bytes": 40445,
+      "null_predictions": 100,
+      "p50_latency_ms": 8.01477650020388,
+      "peak_rss_bytes": 106483712,
+      "queries": 100,
+      "query_parse_failures": 0,
+      "unparsed_facts": 0
+    },
+    "C_seed4102": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "model_bytes": 40445,
+      "null_predictions": 100,
+      "p50_latency_ms": 7.660006000151043,
+      "peak_rss_bytes": 106708992,
+      "queries": 100,
+      "query_parse_failures": 0,
+      "unparsed_facts": 0
+    },
+    "C_seed4103": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "model_bytes": 40445,
+      "null_predictions": 100,
+      "p50_latency_ms": 7.313607498872443,
+      "peak_rss_bytes": 106856448,
+      "queries": 100,
+      "query_parse_failures": 0,
+      "unparsed_facts": 0
+    },
+    "D": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "model_bytes": 0,
+      "null_predictions": 100,
+      "p50_latency_ms": 23.364992999631795,
+      "peak_rss_bytes": 140644352,
+      "queries": 100,
+      "query_parse_failures": 0,
+      "unparsed_facts": 0
+    }
+  },
+  "source_archive_sha256": "0364ebde659f14d11bc21744516c5ec49d3d06cb692733f66680771244998898",
+  "stories": 20,
+  "study_id": "R73",
+  "study_status": "H1_NOT_RUN_VALIDATION_GATE; H2_NOT_RUN_VALIDATION_GATE",
+  "task2_train_accessed": false,
+  "test_payload_accessed": false,
+  "validation_member": "tasks_1-20_v1-2/en-valid/qa2_valid.txt",
+  "validation_sha256": "b17f0547cf5f6b35a618a1c486817811b107b506155248fb8d521490631e4073",
+  "validation_task_semantics": "object-location questions (example: Where is the apple?); saved R73 path queried actor-current-location state"
+}

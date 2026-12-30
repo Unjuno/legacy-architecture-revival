@@ -1,0 +1,9 @@
+{
+  "study_id": "R67",
+  "attempt": 1,
+  "status": "FIXTURE_ASSERTION_ABORTED",
+  "data_generated": false,
+  "model_fit": false,
+  "failure": "Fixture incorrectly required every parameter tensor to have a gradient even though unused relation-specific transforms are skipped when their relation is absent from the tiny input graph.",
+  "action": "Preserve the failed assertion and stdout, narrow the fixture to require at least one finite gradient and all present gradients finite, then rerun after committing the correction."
+}

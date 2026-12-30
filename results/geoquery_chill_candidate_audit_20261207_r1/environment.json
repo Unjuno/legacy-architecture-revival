@@ -1,0 +1,6 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "date_utc": "2026-12-07",
+  "source_checks": "Page-targeted retrieval of AAAI-96-156 and ACL-2021-75 including ACL Appendix B.1; official UT data/WASP pages; pinned Google Research code README, license, task configs, splitter, split JSON index metadata, and commit history; FTP directory listing connection refused; no corpus examples or labels accessed"
+}

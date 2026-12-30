@@ -1,0 +1,22 @@
+{
+  "networkx": {
+    "module_path": "/home/agent/.local/lib/python3.12/site-packages/networkx/__init__.py",
+    "module_sha256": "1bc359b4d01d991c0e61956ea6aff993988b9bcba5063289fd20b09ff036f74a",
+    "version": "3.7"
+  },
+  "numpy": {
+    "module_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/__init__.py",
+    "module_sha256": "93924ac4b793328947dfd9eb9355e54eccdfd26a92c8dd52188aed2e52c7eb38",
+    "version": "2.3.5"
+  },
+  "threadpoolctl": {
+    "module_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/threadpoolctl.py",
+    "module_sha256": "12fb9526b6a74d2e686b7ec148dc165c3587999b14fa86984aa180e10802400b",
+    "version": "3.6.0"
+  },
+  "torch": {
+    "module_path": "/home/agent/.local/lib/python3.12/site-packages/torch/__init__.py",
+    "module_sha256": "5a190666c3853aa236c4d48ed64e2d4bbcd23bd32c21e64c0867646a6852e43f",
+    "version": "2.6.0+cpu"
+  }
+}

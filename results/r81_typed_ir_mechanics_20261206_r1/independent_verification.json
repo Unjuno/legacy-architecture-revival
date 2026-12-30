@@ -1,0 +1,38 @@
+{
+  "benchmark_claim": false,
+  "cases": [
+    {
+      "absolute_error": 0.0,
+      "actual": 0.8,
+      "case": 0,
+      "expected": 0.8,
+      "status": "PASS"
+    },
+    {
+      "absolute_error": 1.3877787807814457e-17,
+      "actual": 0.10000000000000002,
+      "case": 1,
+      "expected": 0.1,
+      "status": "PASS"
+    },
+    {
+      "absolute_error": 0.0,
+      "actual": 0.59,
+      "case": 2,
+      "expected": 0.59,
+      "status": "PASS"
+    },
+    {
+      "absolute_error": 0.0,
+      "actual": 0.7,
+      "case": 3,
+      "expected": 0.7,
+      "status": "PASS"
+    }
+  ],
+  "confirmation_created": false,
+  "fixture_sha256": "99021a4347ff456d2871c29242ec201d618236c0559b676dfd79d17d6edb5df4",
+  "problog_version": "2.3.0",
+  "status": "INDEPENDENT_PROBLOG_ORACLE_MATCH",
+  "study": "R81 typed-IR mechanics fixture independent replay"
+}

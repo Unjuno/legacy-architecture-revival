@@ -1,0 +1,31 @@
+{
+  "additional_primary_documents": [
+    "https://gu-clasp.github.io/multifracas/D16.pdf",
+    "https://gu-clasp.github.io/multifracas/D16-test-suite-only.pdf"
+  ],
+  "date": "2026-12-10",
+  "experiment_status": "H1/H2/H3 NOT_RUN",
+  "findings": [
+    "MultiFraCaS project page describes the extracted original suite as given a Creative Commons license; extracted PDF carries a CC BY 4.0 notice.",
+    "Original D16 report identifies individual-author copyright and restricts reproduction without permission; retrieved sources do not document a complete grantor-authority chain for the extracted text.",
+    "MacCartney page says his hosted materials are public domain and describes his XML conversion but does not establish authority over all consortium-authored source text.",
+    "French version paper identifies MacCartney XML as its starting structure; its CC BY-NC-SA license applies to that French resource, not the English source."
+  ],
+  "gate": "closed; rights/provenance and answer adjudication unresolved",
+  "incident": "Search and fetch excerpts incidentally contained FraCaS item text. No full suite PDF/XML or dataset archive was intentionally fetched; item text was not saved in this archive, analyzed, scored, used for model design, or used to tune a route.",
+  "pages": [
+    "https://gu-clasp.github.io/multifracas/",
+    "https://www-nlp.stanford.edu/~wcmac/downloads/",
+    "https://aclanthology.org/2020.lrec-1.721.pdf"
+  ],
+  "pages_fetched": 3,
+  "search_result_slots": 24,
+  "searches": 3,
+  "source_files": [
+    "research/FRACAS_PREACCESS_SCOPE_AND_ANSWER_POLICY_AMENDMENT_002_20261210.md",
+    "research/FRACAS_PREACCESS_SCOPE_AND_ANSWER_POLICY_20261210.md",
+    "research/FRACAS_NATURAL_LOGIC_CANDIDATE_AUDIT_20261210.md"
+  ],
+  "status": "NOT_READY_FOR_PAYLOAD; INCIDENTAL_ITEM_TEXT_EXCERPTS_SURFACED_NOT_USED",
+  "topic": "FraCaS extracted-suite license and provenance source preflight"
+}

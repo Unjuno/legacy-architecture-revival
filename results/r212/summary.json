@@ -1,0 +1,168 @@
+{
+  "direct": "FAIL",
+  "assisted": "UNCERTAIN",
+  "totals": {
+    "catalogue": {
+      "correct": 144,
+      "minimal": 384,
+      "agreement": 0.8893949887746743,
+      "gains": 0,
+      "losses": 0,
+      "total_ns": 3780234634,
+      "median_ns": 9384753.0,
+      "span_ns": [
+        2611515,
+        79913957
+      ]
+    },
+    "consensus": {
+      "correct": 152,
+      "minimal": 384,
+      "agreement": 0.9028835433804808,
+      "gains": 17,
+      "losses": 9,
+      "total_ns": 3820520192,
+      "median_ns": 9448581.5,
+      "span_ns": [
+        2665792,
+        79981890
+      ]
+    },
+    "zero": {
+      "correct": 155,
+      "minimal": 384,
+      "agreement": 0.8978784401306541,
+      "gains": 28,
+      "losses": 17,
+      "total_ns": 3820321687,
+      "median_ns": 9455349.0,
+      "span_ns": [
+        2640060,
+        79943724
+      ]
+    },
+    "assisted": {
+      "correct": 160,
+      "minimal": 384,
+      "agreement": 0.9066793493496424,
+      "gains": 39,
+      "losses": 23,
+      "total_ns": 3864328296,
+      "median_ns": 9650659.5,
+      "span_ns": [
+        2725134,
+        80125879
+      ]
+    },
+    "direct": {
+      "correct": 0,
+      "minimal": 282,
+      "agreement": 0.628905979138999,
+      "gains": 0,
+      "losses": 144,
+      "total_ns": 171592879,
+      "median_ns": 259165.0,
+      "span_ns": [
+        214965,
+        6077400
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "seed": 21201,
+      "correct": {
+        "catalogue": 47,
+        "consensus": 51,
+        "zero": 48,
+        "assisted": 53,
+        "direct": 0
+      },
+      "direct": [
+        [
+          -0.4609375,
+          -0.2734375
+        ],
+        [
+          15.607439342676571,
+          30.809764219467798
+        ]
+      ],
+      "assisted": [
+        [
+          -0.0390625,
+          0.1328125
+        ],
+        [
+          -0.0703125,
+          0.1015625
+        ]
+      ]
+    },
+    {
+      "seed": 21202,
+      "correct": {
+        "catalogue": 51,
+        "consensus": 54,
+        "zero": 56,
+        "assisted": 58,
+        "direct": 0
+      },
+      "direct": [
+        [
+          -0.5,
+          -0.3046875
+        ],
+        [
+          17.179797150959832,
+          30.031444781471333
+        ]
+      ],
+      "assisted": [
+        [
+          -0.015625,
+          0.125
+        ],
+        [
+          -0.046875,
+          0.109375
+        ]
+      ]
+    },
+    {
+      "seed": 21203,
+      "correct": {
+        "catalogue": 46,
+        "consensus": 47,
+        "zero": 51,
+        "assisted": 49,
+        "direct": 0
+      },
+      "direct": [
+        [
+          -0.453125,
+          -0.265625
+        ],
+        [
+          17.83673944779892,
+          27.77542480971097
+        ]
+      ],
+      "assisted": [
+        [
+          -0.0546875,
+          0.1015625
+        ],
+        [
+          -0.0703125,
+          0.1015625
+        ]
+      ]
+    }
+  ],
+  "eligible": 274,
+  "included": 373,
+  "tied": 243,
+  "truncated_possible": 2,
+  "training_ns": 18812380355
+}

@@ -1,0 +1,243 @@
+{
+  "status": "SHAPE_ONLY_OPERATOR_PREFLIGHT_NOT_R107_BENCHMARK",
+  "created_graph_records": 0,
+  "created_labels": 0,
+  "created_checkpoints": 0,
+  "trained_parameters": 0,
+  "synthetic_index_pattern_is_semantic_graph": false,
+  "architecture": "8x 12-relation projection + sparse gather/index_add + self transform + residual LayerNorm/ReLU; 4->64 node projection; 192->128->6 query head",
+  "shape_constants": {
+    "nodes": 80,
+    "relations": 12,
+    "hidden": 64,
+    "layers": 8,
+    "features": 4,
+    "batch_sizes": [
+      1
+    ],
+    "Q": [
+      1,
+      16,
+      64,
+      256,
+      1056
+    ],
+    "densities": {
+      "sparse": 160,
+      "dense": 640
+    }
+  },
+  "measurement": {
+    "device": "CPU",
+    "torch_version": "2.6.0+cpu",
+    "threads": 1,
+    "warmups_per_cell": 2,
+    "repeats_per_cell": 5,
+    "timer": "perf_counter_ns",
+    "memory_metric_process_vmhwm_kib": 212448,
+    "resource_maxrss_kib": 212448
+  },
+  "host": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "visible_cpus": 5
+  },
+  "cells": [
+    {
+      "density_shape": "sparse",
+      "primitive_fact_count_shape_only": 160,
+      "batch_graphs": 1,
+      "queries_per_graph": 1,
+      "warmups": 2,
+      "repeats": 5,
+      "batch_median_ms": 1.735947,
+      "slowest_of_repeats_batch_ms": 1.772844,
+      "median_ms_per_graph": 1.735947,
+      "samples_ns": [
+        1735947,
+        1772844,
+        1668754,
+        1743358,
+        1675514
+      ]
+    },
+    {
+      "density_shape": "sparse",
+      "primitive_fact_count_shape_only": 160,
+      "batch_graphs": 1,
+      "queries_per_graph": 16,
+      "warmups": 2,
+      "repeats": 5,
+      "batch_median_ms": 1.721675,
+      "slowest_of_repeats_batch_ms": 1.942042,
+      "median_ms_per_graph": 1.721675,
+      "samples_ns": [
+        1942042,
+        1786465,
+        1721675,
+        1671037,
+        1671238
+      ]
+    },
+    {
+      "density_shape": "sparse",
+      "primitive_fact_count_shape_only": 160,
+      "batch_graphs": 1,
+      "queries_per_graph": 64,
+      "warmups": 2,
+      "repeats": 5,
+      "batch_median_ms": 1.761876,
+      "slowest_of_repeats_batch_ms": 1.921931,
+      "median_ms_per_graph": 1.761876,
+      "samples_ns": [
+        1921931,
+        1761876,
+        1737710,
+        1720514,
+        1772503
+      ]
+    },
+    {
+      "density_shape": "sparse",
+      "primitive_fact_count_shape_only": 160,
+      "batch_graphs": 1,
+      "queries_per_graph": 256,
+      "warmups": 2,
+      "repeats": 5,
+      "batch_median_ms": 1.734935,
+      "slowest_of_repeats_batch_ms": 1.774226,
+      "median_ms_per_graph": 1.734935,
+      "samples_ns": [
+        1734935,
+        1774226,
+        1728346,
+        1744319,
+        1720473
+      ]
+    },
+    {
+      "density_shape": "sparse",
+      "primitive_fact_count_shape_only": 160,
+      "batch_graphs": 1,
+      "queries_per_graph": 1056,
+      "warmups": 2,
+      "repeats": 5,
+      "batch_median_ms": 3.190213,
+      "slowest_of_repeats_batch_ms": 4.075528,
+      "median_ms_per_graph": 3.190213,
+      "samples_ns": [
+        3493287,
+        3112564,
+        4075528,
+        3190213,
+        3154969
+      ]
+    },
+    {
+      "density_shape": "dense",
+      "primitive_fact_count_shape_only": 640,
+      "batch_graphs": 1,
+      "queries_per_graph": 1,
+      "warmups": 2,
+      "repeats": 5,
+      "batch_median_ms": 2.009565,
+      "slowest_of_repeats_batch_ms": 2.029126,
+      "median_ms_per_graph": 2.009565,
+      "samples_ns": [
+        2009565,
+        1951307,
+        2029126,
+        1950706,
+        2015635
+      ]
+    },
+    {
+      "density_shape": "dense",
+      "primitive_fact_count_shape_only": 640,
+      "batch_graphs": 1,
+      "queries_per_graph": 16,
+      "warmups": 2,
+      "repeats": 5,
+      "batch_median_ms": 2.000341,
+      "slowest_of_repeats_batch_ms": 2.016987,
+      "median_ms_per_graph": 2.000341,
+      "samples_ns": [
+        2004107,
+        1965759,
+        2016987,
+        1951888,
+        2000341
+      ]
+    },
+    {
+      "density_shape": "dense",
+      "primitive_fact_count_shape_only": 640,
+      "batch_graphs": 1,
+      "queries_per_graph": 64,
+      "warmups": 2,
+      "repeats": 5,
+      "batch_median_ms": 2.111312,
+      "slowest_of_repeats_batch_ms": 2.340912,
+      "median_ms_per_graph": 2.111312,
+      "samples_ns": [
+        2011669,
+        2111312,
+        2165695,
+        2340912,
+        2089659
+      ]
+    },
+    {
+      "density_shape": "dense",
+      "primitive_fact_count_shape_only": 640,
+      "batch_graphs": 1,
+      "queries_per_graph": 256,
+      "warmups": 2,
+      "repeats": 5,
+      "batch_median_ms": 2.213718,
+      "slowest_of_repeats_batch_ms": 2.523783,
+      "median_ms_per_graph": 2.213718,
+      "samples_ns": [
+        2206728,
+        2213718,
+        2207228,
+        2411731,
+        2523783
+      ]
+    },
+    {
+      "density_shape": "dense",
+      "primitive_fact_count_shape_only": 640,
+      "batch_graphs": 1,
+      "queries_per_graph": 1056,
+      "warmups": 2,
+      "repeats": 5,
+      "batch_median_ms": 3.760175,
+      "slowest_of_repeats_batch_ms": 4.77601,
+      "median_ms_per_graph": 3.760175,
+      "samples_ns": [
+        3703719,
+        3935113,
+        3760175,
+        3598738,
+        4776010
+      ]
+    }
+  ],
+  "excluded_from_timing": [
+    "graph file read and JSON parsing",
+    "real graph feature/channel construction",
+    "marker DFA",
+    "training/backprop/optimizer",
+    "model loading",
+    "output file serialization",
+    "process startup"
+  ],
+  "limitations": [
+    "Only tensor operator costs are measured; no R107 graph or real query was evaluated.",
+    "Indices are deterministic regular shape patterns, not sampled or semantic graph topology.",
+    "No model quality, end-to-end latency, architecture speedup, or full-route feasibility claim follows.",
+    "Peak RSS is one process maximum covering all cells, not a per-route measurement."
+  ]
+}

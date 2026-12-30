@@ -1,0 +1,2 @@
+python experiments/r22_fewrel_hdc/runner.py --split train --data /tmp/fewrel_train_wiki.json --output results/fewrel_hdc_20261205_r1/train_only.json --episodes-per-seed 10 --seeds 1103 2207 3301
+Outcome: ValueError: too many values to unpack (expected 2) at load_instances() span decode. No output archive was written.

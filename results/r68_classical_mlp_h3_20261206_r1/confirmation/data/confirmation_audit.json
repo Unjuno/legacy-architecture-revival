@@ -1,0 +1,26 @@
+{
+  "config_sha256": "91e8b78069110a62ee84d92114b500feb0762965ba254c3eda7b017b89c7c6b1",
+  "confirmation_clusters": 14400,
+  "data_hashes": {
+    "6713": {
+      "confirmation": "73a3362c301daa1f2c7fa46c6daf94b0022a74fc735d7f46dc8cb46f0b765065"
+    },
+    "6733": {
+      "confirmation": "182cacf51509c0288f89a389c6fe4077eedb0872a3fba87b299906e3faaba767"
+    },
+    "6761": {
+      "confirmation": "103b05e70405d27284dd4c6d85847d98a42fada5a33261fadf149d049f9d046e"
+    }
+  },
+  "development_audit_sha256": "32bf2f8b34aece7f99d208b6b5526dc2c327e45d307eccb00c6a9fc25ed6ad71",
+  "eligible_programs": [
+    6713,
+    6733,
+    6761
+  ],
+  "errors": 0,
+  "first_errors": [],
+  "manifest_sha256": "1c41d6806c3c19e7f4ea8a7f2f1dbe9eb721e357ab4c2c9a292d6994298eb73e",
+  "status": "PASS",
+  "study_id": "R68"
+}

@@ -1,0 +1,96 @@
+{
+  "audit_type": "retrospective reproduction and archive integrity audit; no new evaluation protocol or split",
+  "commands": {
+    "hdc_exact_reproduction_verifier": {
+      "command": "python scripts/verify_hdc_reproduction.py --historical results/hdc_digits_pilot --run results/hdc_digits_reproduction_20261204/run_02",
+      "exit_code": 0,
+      "log": "checks/hdc_exact_reproduction_verifier.txt"
+    },
+    "hdc_pilot_verifier": {
+      "command": "python scripts/verify_hdc.py results/hdc_digits_pilot",
+      "exit_code": 0,
+      "log": "checks/hdc_pilot_verifier.txt"
+    },
+    "r30_validation_archive_checksum": {
+      "command": "sha256sum -c results/fewrel_validation_hdc_20261205_r1/SHA256SUMS",
+      "exit_code": 0,
+      "log": "checks/r30_validation_archive_checksum.txt"
+    },
+    "r32_invalid_dev_archive_checksum": {
+      "command": "sha256sum -c results/fire_multilabel_hdc_dev_20261205_r1/SHA256SUMS",
+      "exit_code": 0,
+      "log": "checks/r32_invalid_dev_archive_checksum.txt"
+    }
+  },
+  "execution_date": "2026-12-05",
+  "fewrel_train_source": {
+    "bytes": 14298985,
+    "path_outside_repo": "/tmp/fewrel_train_wiki.json",
+    "sha256": "8e9e58a05d559be773cbe18a8d4a16ba17e6d397663f9f05a056f894a94b92c1"
+  },
+  "independent_replay_reports": {
+    "r22_train_replay": "f8767f88b5b80cbc7cc444f7bfe61c9bdf5045a8f847d2e10dcaafc104385511",
+    "r23_train_replay": "cc327d5377af569bb8d0e945efedc72617d60194377c7991d0c5347dcc2eb1fa",
+    "r24_train_replay": "57ddb0e9f77d68e45d73f8ca4e6101e946f764e15d893090c4b974b014ecaad6",
+    "r25_sparse_distillation_replay": "d7b83a16769877bb0200c45e610c408aee4ab05a55264d6c506bddfe03fc52f9",
+    "r30_fewrel_validation_archived_independent_audit": "7ead24f8f0f5ed2d9bce45d1639b03ee9a8ece60657bb095307bfdad69fab12f",
+    "r32_fire_test_archived_independent_audit": "755b3e5ea615fca1723b76e9d21640c86d568a6690014255737cfead516920df",
+    "r32_fire_train_archived_independent_audit": "c24647d4eb2ab2f2b904de6eb9b5f750d8b2ade6b79f035864d1b6bd14121fd0"
+  },
+  "model_replay": "MiniLM immutable revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 in /tmp model directory, verified against R18 manifest by R24/R25 verifiers",
+  "public_validation_policy": "R30 validation outputs and checksums inspected only; prediction replay was not rerun to avoid reopening one-time public validation. R32 one-time test was not reopened; its archived independent audit was copied unchanged.",
+  "result_bundle_file_sha256": {
+    "R22": {
+      "README.md": "ae7b1dea966a9f56d046bb454174c1015d41863f05c81145b0baa862caf6c439",
+      "train_only.json": "28d198bd150013e5b4eabff9e294ec97c110a1d1dfd11b67d408b85061ec564b",
+      "train_only_audit.json": "f8767f88b5b80cbc7cc444f7bfe61c9bdf5045a8f847d2e10dcaafc104385511"
+    },
+    "R23": {
+      "README.md": "25b42504e73c4b71ea4b68fe51dd5373f7c8dd0da2a4b1e61ae9677f8f596911",
+      "descriptive_analysis.json": "16de7cfdeb21947961c98bd7853c4c8a1d1fcf5fab68478aa7d42821f9740eeb",
+      "environment_addendum.json": "76e57aa9bae40dec60ceae8926b9b31e5918fdb476a5a70fa07c236a2ad45110",
+      "independent_audit.json": "cc327d5377af569bb8d0e945efedc72617d60194377c7991d0c5347dcc2eb1fa",
+      "train_only.json": "23e137cd9ece6537d3cb8168c401586b10a78ffb8205f6ea9d597cbdbab999d7"
+    },
+    "R24": {
+      "README.md": "d1bccd2f34590d4d1e646d744314c9c4ba708e10bf16602384b9b6213a938a4b",
+      "independent_audit.json": "57ddb0e9f77d68e45d73f8ca4e6101e946f764e15d893090c4b974b014ecaad6",
+      "train_only.json": "988ac9bac4442201dca423dc70a4de0a8692f81c0459b7ed21f529d93c56323d"
+    },
+    "R25": {
+      "AUDIT_HISTORY.md": "53b505e00b526fb93d17d28a745cccffa5b78d2ee971a91667657cf283d61ae4",
+      "README.md": "6bb419809fff5f0e4cbcd8c008343096f902824af51ec6f0c99d84ed19b170c8",
+      "cold_benchmark.json": "c9754b3dca9ae12d0f8c728ae33e4666ce043eac10f54c53a05696c6648fb76a",
+      "independent_audit.json": "bd318cc2cca3e91eefca8ac002d4cd304c91def18a2576033b6eabd9853a62ee",
+      "inference_metadata.json": "ef4a2fd8e9ea1ef3bf2d5ac9408c1b410e4ba769e3d66417fa4de1afb73a6e2d",
+      "model.json": "47a54f41cb28b8d4fa8d73cf72632447e9009847a91a1bf14c04c77a6f60c526",
+      "posthoc_failure_analysis.json": "39e139ce383ca2168df9a6f5729e500e26d653806af4bccaf90cbb146bf99eb8",
+      "student_distilled.npz": "744293b2394492277a35ee97ca8a39a08a520eaeda0ece6fd53850e0364aaeae",
+      "student_hard.npz": "211e823fbad40848a54c1da9d09ee82858039552f956921b366ff89f7b539c98",
+      "teacher_head.npz": "2715bd4953cdfc7a2e331c68b106cf9f89c8f0d6204c26e431c40c4675824748",
+      "train_only.json": "0ca077c2ef96c82fe76fe52c41efe7b4fc6c6b441996e2f9e689b13cab8ed41e"
+    },
+    "R32_test": {
+      "README.md": "dcbc60a367274300f1760e5974b82724e2950037489695e352fdf48088e2bb15",
+      "independent_audit.json": "755b3e5ea615fca1723b76e9d21640c86d568a6690014255737cfead516920df",
+      "test_result.json": "7e55aab35a5cca61e7de8b39afc9a4e9ca5fd5d8c9cd278bd9445341ed9c0453"
+    },
+    "R32_train": {
+      "README.md": "1071d6ae33a2bc077a43a292b65714b7d5265752f4dedb239a370eab02250c0c",
+      "fit_failure.txt": "c1663e5c588429eb1177dc5c3d55bedb5f2d284055ce2482cd664cb0d913b4a1",
+      "independent_audit.json": "c24647d4eb2ab2f2b904de6eb9b5f750d8b2ade6b79f035864d1b6bd14121fd0",
+      "models.npz": "82141ed3eecca272890cf6faedeaff8aa96163a9cefb45037b703388b9d59f89",
+      "runner_at_run.py": "e38fa228f55d9e44556e9b963341d89b46a34e3fd591b21fd80e4be6b5a83fb1",
+      "train_result.json": "088f2810c8b7a934fdbbc46e4633d988af6ff5ecbf9907f19a71144672469fd7"
+    }
+  },
+  "run": "R57 HDC reproducibility audit",
+  "runtime": {
+    "numpy": "2.3.5",
+    "onnxruntime": "1.32.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "scikit_learn": "1.8.0",
+    "tokenizers": "0.23.3"
+  }
+}

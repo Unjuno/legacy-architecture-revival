@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspace/legacy-architecture-revival/scripts/run_faustus_r75_h1.py", line 698, in <module>
+    main()
+  File "/workspace/legacy-architecture-revival/scripts/run_faustus_r75_h1.py", line 356, in main
+    raise RuntimeError("R75 runner blocked: template registry has not passed human review and freeze audit")
+RuntimeError: R75 runner blocked: template registry has not passed human review and freeze audit

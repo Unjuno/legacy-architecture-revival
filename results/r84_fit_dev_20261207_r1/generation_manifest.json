@@ -1,0 +1,71 @@
+{
+  "code_lock": {
+    "experiments/r84_marker_reachability/confirm_routes.py": "f73aee96c62fa65096bdc17819e441cf2fb8bb093a769545e75f55f60650b3b3",
+    "experiments/r84_marker_reachability/dependencies.json": "77e7000ffa415c9e7600ae10401342d65e1c86fb54783d4962afe1b23c04be62",
+    "experiments/r84_marker_reachability/environment.json": "002765e5a0fac7667165436e710b80e433176fcc2b0474d33c04cdf0d0ecb1aa",
+    "experiments/r84_marker_reachability/features.py": "afe4d937ef7b9781dc14c149e9d1c89c8813a92cff96f7da4f5905001d09e130",
+    "experiments/r84_marker_reachability/generate_data.py": "761ea33c0cfe833979b57d2c7f4849b114513adeb5a968668a509231ebad2b98",
+    "experiments/r84_marker_reachability/independent_predictions.py": "d3fd67a7788e76301a2c2b3aa2d85a6d962b5e48a5dfb4175946d0bf10f6ba31",
+    "experiments/r84_marker_reachability/installed_artifacts.json": "373b118efbb822bb34e04bd4b37685a14614849d8f7502d8348d48be439ea39e",
+    "experiments/r84_marker_reachability/marker_runtime.py": "ae8d14e5f2b150952003a4615c4de896d770b90671d8b62356ef27671f663845",
+    "experiments/r84_marker_reachability/pip-freeze.txt": "a1ac5ef828b5d582746eac2686a723f26b4c2ad8fb70ece45cf481cb8f2f2ca6",
+    "experiments/r84_marker_reachability/run_dev.py": "0d9d9c82a680a2640df81994c730c517c13a70bc348ce907f157f561f2104fac",
+    "experiments/r84_marker_reachability/serve_mlp.py": "3a7983bd6d2ffb6aa55f04fbd135d5bb2323aa17737dd5b8976d322fa6359864",
+    "experiments/r84_marker_reachability/train_mlp.py": "daa8048a8728ecc05ca3b8a0f0f43d42f9cfa5115cb2f1fd7a47f4571af91044",
+    "experiments/r84_marker_reachability/verify_data.py": "b608d33455261ff7be9c1d0de13a19b3905f39d6f3135dc189e68c0e59fba9a7",
+    "research/R84_AMENDMENT_001_CONFIRMATION_SEPARATION.md": "9fa1091eaecbb21d8ba4a971ab53969baae29a264f62e2ffd4975f7f8ea92d39",
+    "research/R84_AMENDMENT_002_WARM_CACHE_WORKERS.md": "5d85db65e046134f0eee2d27bf9909c3b5fc6096d9453d928de6844cb7844e78",
+    "research/R84_AMENDMENT_003_TORCH_VERSION.md": "ca84a03e2876e2b740da0931c65854d03a0974f3d5cbf23e1f3b729d0ca2b017",
+    "research/R84_MULTISTEP_MARKER_H3_PLAN.md": "7894a8fdcad858e6ac82ace05d5d6de4553f527c5779b7fa6c4f9b9be766a4d6"
+  },
+  "code_lock_path": "results/r84_fit_dev_20261207_r1/run_code_lock.json",
+  "code_lock_scope": "protocol, amendments, implementation, runtime/dependency snapshots; volatile status/results indexes excluded",
+  "code_lock_sha256": "c9209f308635128a0aec5d90d5c8b9eaac54d20f448e40de4b9b71ebb9a56644",
+  "confirm_seeds": [
+    85011,
+    85013,
+    85017,
+    85019,
+    85029
+  ],
+  "dependency_record": "experiments/r84_marker_reachability/dependencies.json",
+  "dependency_record_sha256": "77e7000ffa415c9e7600ae10401342d65e1c86fb54783d4962afe1b23c04be62",
+  "dev_seeds": [
+    84011,
+    84013,
+    84017,
+    84019,
+    84029
+  ],
+  "environment_record": "experiments/r84_marker_reachability/environment.json",
+  "environment_record_sha256": "002765e5a0fac7667165436e710b80e433176fcc2b0474d33c04cdf0d0ecb1aa",
+  "files": {
+    "dev.jsonl": {
+      "bytes": 8487611,
+      "sha256": "8ff535e05d7008db83debcb8c9a784aa1b94a8b486d359cabc91f30734c28a5c"
+    },
+    "fit.jsonl": {
+      "bytes": 8486960,
+      "sha256": "12ab1a276c683b4cec1b0fea175dccd5402e8bf79b11619d61e14160c4138be9"
+    }
+  },
+  "fit_seeds": [
+    83011,
+    83013,
+    83017,
+    83019,
+    83029
+  ],
+  "generator_path": "experiments/r84_marker_reachability/generate_data.py",
+  "generator_sha256": "761ea33c0cfe833979b57d2c7f4849b114513adeb5a968668a509231ebad2b98",
+  "known_archives": [],
+  "max_trials_per_slot": 1000,
+  "networkx": "3.7",
+  "protocol_path": "research/R84_MULTISTEP_MARKER_H3_PLAN.md",
+  "protocol_sha256": "414b8ec813654b8f0e5eaf4bab3cf4a1ca91b3c034365a084b009f422622b780",
+  "python": "3.12.14",
+  "stage": "fit_dev",
+  "status": "GENERATED_UNVERIFIED",
+  "theories_per_seed_cluster": 200,
+  "theories_per_split": 1000
+}

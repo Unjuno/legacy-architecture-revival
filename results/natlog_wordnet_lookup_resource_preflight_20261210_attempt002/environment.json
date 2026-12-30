@@ -1,0 +1,9 @@
+{
+  "python": "3.12.14",
+  "reader": "project stdlib parser (no NLTK dependency)",
+  "cpu": "AMD EPYC 9V74",
+  "visible_cpus": 5,
+  "ram_visible_gib": 17,
+  "db_path": "/tmp/legacy-wn30/dict (outside repository)",
+  "process_peak_rss_kib": 54780
+}

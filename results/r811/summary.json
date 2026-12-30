@@ -1,0 +1,1051 @@
+{
+  "32": {
+    "mean_us": {
+      "selected": 131.1116796875001,
+      "cold_r": 103.24292773437496,
+      "cold_f": 123.669431640625,
+      "sum": 98.49534179687487,
+      "assisted": 96.18119531249992,
+      "direct": 98.18490722656249,
+      "linear": 95.32220703125006
+    },
+    "median_us": {
+      "selected": 104.856,
+      "cold_r": 88.912,
+      "cold_f": 111.4105,
+      "sum": 86.5735,
+      "assisted": 87.8055,
+      "direct": 90.22399999999999,
+      "linear": 87.52
+    },
+    "range_us": {
+      "selected": [
+        23.535,
+        820.068
+      ],
+      "cold_r": [
+        61.592,
+        397.25
+      ],
+      "cold_f": [
+        66.348,
+        480.593
+      ],
+      "sum": [
+        24.256,
+        417.44
+      ],
+      "assisted": [
+        25.287,
+        462.236
+      ],
+      "direct": [
+        25.317,
+        833.038
+      ],
+      "linear": [
+        25.137,
+        275.77
+      ]
+    },
+    "retrospective_us": 92.7048017578125,
+    "retrospective_counts": {
+      "selected": 12,
+      "cold_r": 18,
+      "cold_f": 2
+    },
+    "projected_us": {
+      "sum": 97.2102939453125,
+      "assisted": 93.82153710937499,
+      "direct": 95.00126269531249,
+      "linear": 92.7900634765625
+    },
+    "direct_vs_linear_better_equal_worse": [
+      0,
+      28,
+      4
+    ],
+    "slots": {
+      "14_3_1_1": {
+        "choices": {
+          "sum": "selected",
+          "assisted": "selected",
+          "direct": "selected",
+          "linear": "selected"
+        },
+        "fixed_us": {
+          "selected": 45.793,
+          "cold_r": 71.38753125,
+          "cold_f": 85.02034375
+        },
+        "best": "selected"
+      },
+      "14_3_1_3": {
+        "choices": {
+          "sum": "selected",
+          "assisted": "selected",
+          "direct": "selected",
+          "linear": "selected"
+        },
+        "fixed_us": {
+          "selected": 54.001406249999995,
+          "cold_r": 80.1386875,
+          "cold_f": 86.90793749999997
+        },
+        "best": "selected"
+      },
+      "14_3_1_6": {
+        "choices": {
+          "sum": "selected",
+          "assisted": "cold_r",
+          "direct": "selected",
+          "linear": "selected"
+        },
+        "fixed_us": {
+          "selected": 64.4613125,
+          "cold_r": 87.73721874999998,
+          "cold_f": 94.78759374999997
+        },
+        "best": "selected"
+      },
+      "14_3_1_24": {
+        "choices": {
+          "sum": "selected",
+          "assisted": "selected",
+          "direct": "selected",
+          "linear": "selected"
+        },
+        "fixed_us": {
+          "selected": 78.95628125,
+          "cold_r": 122.33862500000002,
+          "cold_f": 105.01531250000002
+        },
+        "best": "selected"
+      },
+      "14_3_2_1": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "selected",
+          "direct": "selected",
+          "linear": "selected"
+        },
+        "fixed_us": {
+          "selected": 66.5305,
+          "cold_r": 71.2941875,
+          "cold_f": 92.28925
+        },
+        "best": "selected"
+      },
+      "14_3_2_3": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "selected",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 82.37628125,
+          "cold_r": 75.98771875000001,
+          "cold_f": 95.99159374999998
+        },
+        "best": "cold_r"
+      },
+      "14_3_2_6": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 105.6109375,
+          "cold_r": 80.51368749999999,
+          "cold_f": 112.48553124999998
+        },
+        "best": "cold_r"
+      },
+      "14_3_2_24": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "selected",
+          "direct": "selected",
+          "linear": "selected"
+        },
+        "fixed_us": {
+          "selected": 103.82484375000001,
+          "cold_r": 120.9245,
+          "cold_f": 116.85003125
+        },
+        "best": "selected"
+      },
+      "14_6_1_1": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "selected",
+          "direct": "selected",
+          "linear": "selected"
+        },
+        "fixed_us": {
+          "selected": 58.2668125,
+          "cold_r": 71.238,
+          "cold_f": 88.3299375
+        },
+        "best": "selected"
+      },
+      "14_6_1_3": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 73.01093749999998,
+          "cold_r": 74.81478125000001,
+          "cold_f": 95.00081250000001
+        },
+        "best": "selected"
+      },
+      "14_6_1_6": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 86.47424999999998,
+          "cold_r": 87.39878125,
+          "cold_f": 114.52009375000002
+        },
+        "best": "selected"
+      },
+      "14_6_1_24": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "selected",
+          "direct": "cold_r",
+          "linear": "selected"
+        },
+        "fixed_us": {
+          "selected": 86.55881249999999,
+          "cold_r": 116.59928125,
+          "cold_f": 106.46659374999999
+        },
+        "best": "selected"
+      },
+      "14_6_5_1": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "selected",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 97.27518749999999,
+          "cold_r": 72.67709375,
+          "cold_f": 106.11253125000002
+        },
+        "best": "cold_r"
+      },
+      "14_6_5_3": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 130.60568750000002,
+          "cold_r": 81.50046875,
+          "cold_f": 117.85415625000002
+        },
+        "best": "cold_r"
+      },
+      "14_6_5_6": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 154.06659374999998,
+          "cold_r": 82.68746875,
+          "cold_f": 137.02059375000002
+        },
+        "best": "cold_r"
+      },
+      "14_6_5_24": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 170.47975000000005,
+          "cold_r": 117.9075,
+          "cold_f": 138.20546875000002
+        },
+        "best": "cold_r"
+      },
+      "18_3_1_1": {
+        "choices": {
+          "sum": "selected",
+          "assisted": "selected",
+          "direct": "selected",
+          "linear": "selected"
+        },
+        "fixed_us": {
+          "selected": 71.76806249999998,
+          "cold_r": 92.30053125000002,
+          "cold_f": 107.69471875
+        },
+        "best": "selected"
+      },
+      "18_3_1_3": {
+        "choices": {
+          "sum": "selected",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 101.04184375,
+          "cold_r": 96.1233125,
+          "cold_f": 114.93343750000001
+        },
+        "best": "cold_r"
+      },
+      "18_3_1_6": {
+        "choices": {
+          "sum": "selected",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 118.05109374999999,
+          "cold_r": 116.72084375,
+          "cold_f": 120.19065625000002
+        },
+        "best": "cold_r"
+      },
+      "18_3_1_24": {
+        "choices": {
+          "sum": "selected",
+          "assisted": "cold_f",
+          "direct": "cold_f",
+          "linear": "selected"
+        },
+        "fixed_us": {
+          "selected": 124.35253125000001,
+          "cold_r": 184.72306250000005,
+          "cold_f": 134.08378125
+        },
+        "best": "selected"
+      },
+      "18_3_2_1": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 114.58562500000001,
+          "cold_r": 85.39012499999998,
+          "cold_f": 112.93862500000002
+        },
+        "best": "cold_r"
+      },
+      "18_3_2_3": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 156.67928125,
+          "cold_r": 96.11390625,
+          "cold_f": 132.5935
+        },
+        "best": "cold_r"
+      },
+      "18_3_2_6": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 193.67603125,
+          "cold_r": 112.38440625,
+          "cold_f": 150.0300625
+        },
+        "best": "cold_r"
+      },
+      "18_3_2_24": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_f",
+          "direct": "cold_f",
+          "linear": "cold_f"
+        },
+        "fixed_us": {
+          "selected": 203.88612500000002,
+          "cold_r": 186.1094375,
+          "cold_f": 153.42940625
+        },
+        "best": "cold_f"
+      },
+      "18_6_1_1": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 99.66796875000001,
+          "cold_r": 87.32562500000002,
+          "cold_f": 114.30962500000003
+        },
+        "best": "cold_r"
+      },
+      "18_6_1_3": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 133.96146875000002,
+          "cold_r": 96.36909375,
+          "cold_f": 128.08709374999998
+        },
+        "best": "cold_r"
+      },
+      "18_6_1_6": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 164.79803125,
+          "cold_r": 112.24415625,
+          "cold_f": 139.18040625
+        },
+        "best": "cold_r"
+      },
+      "18_6_1_24": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_f",
+          "direct": "cold_f",
+          "linear": "cold_f"
+        },
+        "fixed_us": {
+          "selected": 172.95606249999997,
+          "cold_r": 179.87003124999998,
+          "cold_f": 142.22646875
+        },
+        "best": "cold_f"
+      },
+      "18_6_5_1": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 170.44903125000002,
+          "cold_r": 82.56990625,
+          "cold_f": 138.66990624999997
+        },
+        "best": "cold_r"
+      },
+      "18_6_5_3": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 261.76809375,
+          "cold_r": 92.91565625000001,
+          "cold_f": 173.83178125000003
+        },
+        "best": "cold_r"
+      },
+      "18_6_5_6": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 324.1040625,
+          "cold_r": 106.28893750000002,
+          "cold_f": 196.5580625
+        },
+        "best": "cold_r"
+      },
+      "18_6_5_24": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 325.53584374999997,
+          "cold_r": 161.179125,
+          "cold_f": 205.8065
+        },
+        "best": "cold_r"
+      }
+    },
+    "ratio": 0.9232807430306169,
+    "ci": [
+      0.8865196066624458,
+      0.9687886887029292
+    ],
+    "positive": 0.09505208333333334,
+    "loss_us": 0.08526171874999022
+  },
+  "96": {
+    "mean_us": {
+      "selected": 299.8244208984377,
+      "cold_r": 255.0519287109378,
+      "cold_f": 307.50785253906264,
+      "sum": 244.37029101562493,
+      "assisted": 230.60410449218762,
+      "direct": 227.48508789062515,
+      "linear": 227.75924707031254
+    },
+    "median_us": {
+      "selected": 220.88799999999998,
+      "cold_r": 224.439,
+      "cold_f": 273.832,
+      "sum": 222.481,
+      "assisted": 220.067,
+      "direct": 223.597,
+      "linear": 218.0235
+    },
+    "range_us": {
+      "selected": [
+        24.527,
+        1829.756
+      ],
+      "cold_r": [
+        153.709,
+        952.114
+      ],
+      "cold_f": [
+        157.954,
+        1015.468
+      ],
+      "sum": [
+        25.778,
+        937.121
+      ],
+      "assisted": [
+        27.831,
+        693.6
+      ],
+      "direct": [
+        26.349,
+        671.357
+      ],
+      "linear": [
+        27.14,
+        802.662
+      ]
+    },
+    "retrospective_us": 219.020390625,
+    "retrospective_counts": {
+      "selected": 13,
+      "cold_r": 16,
+      "cold_f": 3
+    },
+    "projected_us": {
+      "sum": 243.1145439453125,
+      "assisted": 224.753083984375,
+      "direct": 222.8453583984375,
+      "linear": 223.3150712890625
+    },
+    "direct_vs_linear_better_equal_worse": [
+      3,
+      28,
+      1
+    ],
+    "slots": {
+      "14_3_1_1": {
+        "choices": {
+          "sum": "selected",
+          "assisted": "selected",
+          "direct": "selected",
+          "linear": "selected"
+        },
+        "fixed_us": {
+          "selected": 74.5833125,
+          "cold_r": 174.4255625,
+          "cold_f": 203.59384375
+        },
+        "best": "selected"
+      },
+      "14_3_1_3": {
+        "choices": {
+          "sum": "selected",
+          "assisted": "selected",
+          "direct": "selected",
+          "linear": "selected"
+        },
+        "fixed_us": {
+          "selected": 112.014125,
+          "cold_r": 199.86853125,
+          "cold_f": 214.36915624999997
+        },
+        "best": "selected"
+      },
+      "14_3_1_6": {
+        "choices": {
+          "sum": "selected",
+          "assisted": "cold_r",
+          "direct": "selected",
+          "linear": "selected"
+        },
+        "fixed_us": {
+          "selected": 138.92412499999998,
+          "cold_r": 204.15500000000003,
+          "cold_f": 227.37315625000005
+        },
+        "best": "selected"
+      },
+      "14_3_1_24": {
+        "choices": {
+          "sum": "selected",
+          "assisted": "selected",
+          "direct": "selected",
+          "linear": "selected"
+        },
+        "fixed_us": {
+          "selected": 147.45815625,
+          "cold_r": 282.9529375,
+          "cold_f": 248.72096874999997
+        },
+        "best": "selected"
+      },
+      "14_3_2_1": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "selected",
+          "direct": "selected",
+          "linear": "selected"
+        },
+        "fixed_us": {
+          "selected": 89.67415624999998,
+          "cold_r": 170.71500000000006,
+          "cold_f": 191.529375
+        },
+        "best": "selected"
+      },
+      "14_3_2_3": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "selected",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 132.10115625,
+          "cold_r": 188.268375,
+          "cold_f": 224.62509375000005
+        },
+        "best": "selected"
+      },
+      "14_3_2_6": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 166.92603125,
+          "cold_r": 191.11843749999994,
+          "cold_f": 246.40615625000004
+        },
+        "best": "selected"
+      },
+      "14_3_2_24": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "selected",
+          "direct": "selected",
+          "linear": "selected"
+        },
+        "fixed_us": {
+          "selected": 165.7505,
+          "cold_r": 270.51046875000003,
+          "cold_f": 240.96590625000002
+        },
+        "best": "selected"
+      },
+      "14_6_1_1": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "selected",
+          "direct": "selected",
+          "linear": "selected"
+        },
+        "fixed_us": {
+          "selected": 100.41256250000004,
+          "cold_r": 182.6134375,
+          "cold_f": 207.39037500000006
+        },
+        "best": "selected"
+      },
+      "14_6_1_3": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 154.60890625000002,
+          "cold_r": 180.2830625,
+          "cold_f": 234.58590625
+        },
+        "best": "selected"
+      },
+      "14_6_1_6": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 192.39031250000002,
+          "cold_r": 192.00790625,
+          "cold_f": 245.3475625
+        },
+        "best": "cold_r"
+      },
+      "14_6_1_24": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "selected",
+          "direct": "cold_r",
+          "linear": "selected"
+        },
+        "fixed_us": {
+          "selected": 190.41278125000008,
+          "cold_r": 262.9451875,
+          "cold_f": 253.65103125000002
+        },
+        "best": "selected"
+      },
+      "14_6_5_1": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "selected",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 158.49878124999995,
+          "cold_r": 170.68031249999996,
+          "cold_f": 233.27106250000003
+        },
+        "best": "selected"
+      },
+      "14_6_5_3": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 222.30850000000004,
+          "cold_r": 184.2833125,
+          "cold_f": 250.11581250000003
+        },
+        "best": "cold_r"
+      },
+      "14_6_5_6": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 283.27781250000004,
+          "cold_r": 205.99212500000004,
+          "cold_f": 302.66631249999995
+        },
+        "best": "cold_r"
+      },
+      "14_6_5_24": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 280.548125,
+          "cold_r": 260.16003125000003,
+          "cold_f": 287.15625
+        },
+        "best": "cold_r"
+      },
+      "18_3_1_1": {
+        "choices": {
+          "sum": "selected",
+          "assisted": "selected",
+          "direct": "selected",
+          "linear": "selected"
+        },
+        "fixed_us": {
+          "selected": 210.58506249999996,
+          "cold_r": 237.31740624999998,
+          "cold_f": 291.5430624999999
+        },
+        "best": "selected"
+      },
+      "18_3_1_3": {
+        "choices": {
+          "sum": "selected",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 283.51475,
+          "cold_r": 250.67818750000004,
+          "cold_f": 325.70178125
+        },
+        "best": "cold_r"
+      },
+      "18_3_1_6": {
+        "choices": {
+          "sum": "selected",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 383.5373437500001,
+          "cold_r": 289.891125,
+          "cold_f": 357.99590625
+        },
+        "best": "cold_r"
+      },
+      "18_3_1_24": {
+        "choices": {
+          "sum": "selected",
+          "assisted": "cold_f",
+          "direct": "cold_f",
+          "linear": "selected"
+        },
+        "fixed_us": {
+          "selected": 387.59928124999993,
+          "cold_r": 480.92371875000003,
+          "cold_f": 368.38481249999995
+        },
+        "best": "cold_f"
+      },
+      "18_3_2_1": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 225.85290625000005,
+          "cold_r": 223.79512499999996,
+          "cold_f": 295.49437500000005
+        },
+        "best": "cold_r"
+      },
+      "18_3_2_3": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 314.9980312500001,
+          "cold_r": 257.40234374999994,
+          "cold_f": 325.2322187500001
+        },
+        "best": "cold_r"
+      },
+      "18_3_2_6": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 410.4775000000001,
+          "cold_r": 279.2751875,
+          "cold_f": 359.9701875000001
+        },
+        "best": "cold_r"
+      },
+      "18_3_2_24": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_f",
+          "direct": "cold_f",
+          "linear": "cold_f"
+        },
+        "fixed_us": {
+          "selected": 412.6663125000001,
+          "cold_r": 482.77368750000005,
+          "cold_f": 357.0513437499999
+        },
+        "best": "cold_f"
+      },
+      "18_6_1_1": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 285.4079062499999,
+          "cold_r": 221.57684375000002,
+          "cold_f": 307.52740624999984
+        },
+        "best": "cold_r"
+      },
+      "18_6_1_3": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 384.65268750000007,
+          "cold_r": 250.33703125000002,
+          "cold_f": 343.61278125000007
+        },
+        "best": "cold_r"
+      },
+      "18_6_1_6": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 497.6039375,
+          "cold_r": 277.29993749999994,
+          "cold_f": 410.27418750000004
+        },
+        "best": "cold_r"
+      },
+      "18_6_1_24": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_f",
+          "direct": "cold_f",
+          "linear": "cold_f"
+        },
+        "fixed_us": {
+          "selected": 499.01450000000006,
+          "cold_r": 443.46206249999994,
+          "cold_f": 402.61815625
+        },
+        "best": "cold_f"
+      },
+      "18_6_5_1": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 451.11540625000004,
+          "cold_r": 227.01387500000004,
+          "cold_f": 362.44971874999993
+        },
+        "best": "cold_r"
+      },
+      "18_6_5_3": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 617.71796875,
+          "cold_r": 247.32696875000005,
+          "cold_f": 427.4063437499999
+        },
+        "best": "cold_r"
+      },
+      "18_6_5_6": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 815.3053750000003,
+          "cold_r": 259.0431250000001,
+          "cold_f": 556.4251874999999
+        },
+        "best": "cold_r"
+      },
+      "18_6_5_24": {
+        "choices": {
+          "sum": "cold_r",
+          "assisted": "cold_r",
+          "direct": "cold_r",
+          "linear": "cold_r"
+        },
+        "fixed_us": {
+          "selected": 804.4431562500002,
+          "cold_r": 412.56540624999997,
+          "cold_f": 536.7958437499999
+        },
+        "best": "cold_r"
+      }
+    },
+    "ratio": 0.8929916673103955,
+    "ci": [
+      0.8515671288581035,
+      0.9522819279286608
+    ],
+    "positive": 0.08923339843749999,
+    "loss_us": 4.294680664062497
+  },
+  "status": "UNCERTAIN"
+}

@@ -1,0 +1,67 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "wall_seconds": 0.890013,
+  "device": "CPU",
+  "threads": "not controlled/recorded; enumeration uses one Python process",
+  "model_refit": false,
+  "data_scope": "existing R109 test split, already opened",
+  "exit_code": 0,
+  "catalog_size": 1028,
+  "k12_summary": {
+    "tasks": 154,
+    "target_coverage": 154,
+    "uniquely_identifiable": 30,
+    "first_candidate_equivalent": 59,
+    "candidate_count_min": 1,
+    "candidate_count_median": 3,
+    "candidate_count_mean": 6.9935064935064934,
+    "candidate_count_max": 36,
+    "candidate_count_histogram": {
+      "1": 30,
+      "2": 33,
+      "3": 16,
+      "4": 9,
+      "5": 11,
+      "6": 2,
+      "7": 8,
+      "8": 6,
+      "9": 6,
+      "11": 2,
+      "12": 1,
+      "14": 2,
+      "15": 5,
+      "16": 1,
+      "17": 1,
+      "18": 4,
+      "19": 2,
+      "21": 3,
+      "23": 1,
+      "24": 3,
+      "25": 4,
+      "30": 1,
+      "33": 1,
+      "35": 1,
+      "36": 1
+    }
+  },
+  "seed_cross_tabs_at_k12": {
+    "11": {
+      "ambiguous|fit|equivalent": 1,
+      "ambiguous|fit|not_equivalent": 5,
+      "ambiguous|not_fit|not_equivalent": 118,
+      "unique|not_fit|not_equivalent": 30
+    },
+    "22": {
+      "ambiguous|fit|not_equivalent": 3,
+      "ambiguous|not_fit|not_equivalent": 121,
+      "unique|not_fit|not_equivalent": 30
+    },
+    "33": {
+      "ambiguous|fit|not_equivalent": 3,
+      "ambiguous|not_fit|not_equivalent": 121,
+      "unique|not_fit|not_equivalent": 30
+    }
+  },
+  "uncertainty": "No confidence interval: descriptive census of already-opened 154-task split; no inference to a task population."
+}

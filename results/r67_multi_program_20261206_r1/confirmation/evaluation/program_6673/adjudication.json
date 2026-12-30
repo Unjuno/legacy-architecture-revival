@@ -1,0 +1,70 @@
+{
+  "errors": [],
+  "overall_goal_status": "ACTIVE",
+  "overall_scope": "one of three independently sampled synthetic balanced one-step programs",
+  "per_seed": {
+    "41": {
+      "ci95_pp": [
+        -0.026041666666666668,
+        -0.002604166666666667
+      ],
+      "paired_ci_pass": true,
+      "point_retention_pass": true,
+      "rss_pass": true,
+      "size_pass": true,
+      "student_accuracy": 1.0,
+      "student_peak_rss_kib": 47616,
+      "table_bytes": 498,
+      "teacher_accuracy": 0.9998697916666667,
+      "teacher_accuracy_pass": true,
+      "teacher_checkpoint_bytes": 176823,
+      "teacher_minus_student_pp": -0.013020833333333334,
+      "teacher_peak_rss_kib": 213048,
+      "throughput_pass": true,
+      "throughput_ratio_student_over_teacher": 10.852097426351703
+    },
+    "53": {
+      "ci95_pp": [
+        -0.08854166666666666,
+        -0.0390625
+      ],
+      "paired_ci_pass": true,
+      "point_retention_pass": true,
+      "rss_pass": true,
+      "size_pass": true,
+      "student_accuracy": 1.0,
+      "student_peak_rss_kib": 47616,
+      "table_bytes": 498,
+      "teacher_accuracy": 0.999375,
+      "teacher_accuracy_pass": true,
+      "teacher_checkpoint_bytes": 176823,
+      "teacher_minus_student_pp": -0.0625,
+      "teacher_peak_rss_kib": 213280,
+      "throughput_pass": true,
+      "throughput_ratio_student_over_teacher": 10.3592094449535
+    },
+    "67": {
+      "ci95_pp": [
+        -0.08333333333333334,
+        -0.03385416666666667
+      ],
+      "paired_ci_pass": true,
+      "point_retention_pass": true,
+      "rss_pass": true,
+      "size_pass": true,
+      "student_accuracy": 1.0,
+      "student_peak_rss_kib": 47488,
+      "table_bytes": 498,
+      "teacher_accuracy": 0.9994270833333333,
+      "teacher_accuracy_pass": true,
+      "teacher_checkpoint_bytes": 176823,
+      "teacher_minus_student_pp": -0.057291666666666664,
+      "teacher_peak_rss_kib": 213076,
+      "throughput_pass": true,
+      "throughput_ratio_student_over_teacher": 10.368274527196851
+    }
+  },
+  "program_seed": 6673,
+  "status": "PASS",
+  "study_id": "R67"
+}

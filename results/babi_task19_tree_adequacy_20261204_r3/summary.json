@@ -1,0 +1,841 @@
+{
+  "status": "COMPARATOR_ADEQUACY_FAIL",
+  "confirmatory_h3": false,
+  "validation_or_test_member_accessed": false,
+  "train_member": "tasks_1-20_v1-2/en-valid-10k/qa19_train.txt",
+  "train_meta": {
+    "bytes": 2227487,
+    "sha256": "59854cc0f60642e16f5c8d887dd4d4b1a44b072e2499f1605119f0f88309097d",
+    "lines": 54000,
+    "stories": 9000,
+    "questions": 9000,
+    "input_parse_seconds": 0.16303394626447698,
+    "parse_seconds_including_gold": 0.18651888699969277
+  },
+  "groups": "GroupKFold by story_id, 5 folds",
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "candidates": [
+    {
+      "name": "decision_tree_d16",
+      "kind": "tree",
+      "params": {
+        "max_depth": 16
+      }
+    },
+    {
+      "name": "decision_tree_unlimited",
+      "kind": "tree",
+      "params": {
+        "max_depth": null
+      }
+    },
+    {
+      "name": "extra_trees_64_leaf64",
+      "kind": "extra",
+      "params": {
+        "n_estimators": 64,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "max_leaf_nodes": 64
+      }
+    },
+    {
+      "name": "random_forest_64_leaf64",
+      "kind": "forest",
+      "params": {
+        "n_estimators": 64,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "max_leaf_nodes": 64
+      }
+    }
+  ],
+  "accuracy_by_candidate": {
+    "decision_tree_d16": 0.1338888888888889,
+    "decision_tree_unlimited": 0.20855555555555555,
+    "extra_trees_64_leaf64": 0.18888888888888888,
+    "random_forest_64_leaf64": 0.18707407407407406
+  },
+  "best_candidate": "decision_tree_unlimited",
+  "adequacy_threshold": 0.95,
+  "candidate_details": [
+    {
+      "candidate": "decision_tree_d16",
+      "kind": "tree",
+      "params": {
+        "max_depth": 16
+      },
+      "seed": null,
+      "mean_fold_accuracy": 0.1338888888888889,
+      "pooled_oof_accuracy": 0.1338888888888889,
+      "story_cluster_bootstrap_95_ci": [
+        0.127,
+        0.14089166666666667
+      ],
+      "fold_metrics": [
+        {
+          "fold": 0,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.1411111111111111,
+          "fit_seconds": 0.03855967999697896,
+          "predict_seconds": 0.00047613299830118194,
+          "n_features": 132
+        },
+        {
+          "fold": 1,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.13166666666666665,
+          "fit_seconds": 0.042230591003317386,
+          "predict_seconds": 0.0003858089985442348,
+          "n_features": 132
+        },
+        {
+          "fold": 2,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.13166666666666665,
+          "fit_seconds": 0.03670545099885203,
+          "predict_seconds": 0.000536402003490366,
+          "n_features": 132
+        },
+        {
+          "fold": 3,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.13166666666666665,
+          "fit_seconds": 0.03954025799612282,
+          "predict_seconds": 0.00038223400042625144,
+          "n_features": 132
+        },
+        {
+          "fold": 4,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.13333333333333333,
+          "fit_seconds": 0.0391811770023196,
+          "predict_seconds": 0.00045687500096391886,
+          "n_features": 132
+        }
+      ],
+      "serialized_model_bytes": [
+        {
+          "fold": 0,
+          "bytes": 206019
+        },
+        {
+          "fold": 1,
+          "bytes": 220419
+        },
+        {
+          "fold": 2,
+          "bytes": 207619
+        },
+        {
+          "fold": 3,
+          "bytes": 205059
+        },
+        {
+          "fold": 4,
+          "bytes": 211459
+        }
+      ]
+    },
+    {
+      "candidate": "decision_tree_unlimited",
+      "kind": "tree",
+      "params": {
+        "max_depth": null
+      },
+      "seed": null,
+      "mean_fold_accuracy": 0.20855555555555555,
+      "pooled_oof_accuracy": 0.20855555555555555,
+      "story_cluster_bootstrap_95_ci": [
+        0.20022222222222222,
+        0.21711111111111112
+      ],
+      "fold_metrics": [
+        {
+          "fold": 0,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.22444444444444445,
+          "fit_seconds": 0.1403472839956521,
+          "predict_seconds": 0.0007266710017574951,
+          "n_features": 132
+        },
+        {
+          "fold": 1,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.2088888888888889,
+          "fit_seconds": 0.15341772299871081,
+          "predict_seconds": 0.0007453789949067868,
+          "n_features": 132
+        },
+        {
+          "fold": 2,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.20277777777777778,
+          "fit_seconds": 0.14223709500220139,
+          "predict_seconds": 0.0007069820057949983,
+          "n_features": 132
+        },
+        {
+          "fold": 3,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.21388888888888888,
+          "fit_seconds": 0.14512297900364501,
+          "predict_seconds": 0.0007944109966047108,
+          "n_features": 132
+        },
+        {
+          "fold": 4,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.19277777777777777,
+          "fit_seconds": 0.1416574910035706,
+          "predict_seconds": 0.0007344430050579831,
+          "n_features": 132
+        }
+      ],
+      "serialized_model_bytes": [
+        {
+          "fold": 0,
+          "bytes": 1411459
+        },
+        {
+          "fold": 1,
+          "bytes": 1391939
+        },
+        {
+          "fold": 2,
+          "bytes": 1429379
+        },
+        {
+          "fold": 3,
+          "bytes": 1430659
+        },
+        {
+          "fold": 4,
+          "bytes": 1400259
+        }
+      ]
+    },
+    {
+      "candidate": "extra_trees_64_leaf64",
+      "kind": "extra",
+      "params": {
+        "n_estimators": 64,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "max_leaf_nodes": 64
+      },
+      "seed": 11,
+      "mean_fold_accuracy": 0.18533333333333335,
+      "pooled_oof_accuracy": 0.18533333333333332,
+      "story_cluster_bootstrap_95_ci": [
+        0.17733333333333334,
+        0.1938888888888889
+      ],
+      "fold_metrics": [
+        {
+          "fold": 0,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.17944444444444443,
+          "fit_seconds": 0.19838818599964725,
+          "predict_seconds": 0.006748173997038975,
+          "n_features": 132
+        },
+        {
+          "fold": 1,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.20333333333333334,
+          "fit_seconds": 0.19330890900164377,
+          "predict_seconds": 0.006139034005173016,
+          "n_features": 132
+        },
+        {
+          "fold": 2,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.17,
+          "fit_seconds": 0.19721884200407658,
+          "predict_seconds": 0.006564262002939358,
+          "n_features": 132
+        },
+        {
+          "fold": 3,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.19055555555555556,
+          "fit_seconds": 0.21315003399649868,
+          "predict_seconds": 0.0061359899991657585,
+          "n_features": 132
+        },
+        {
+          "fold": 4,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.18333333333333332,
+          "fit_seconds": 0.20869501600100193,
+          "predict_seconds": 0.006824575997598004,
+          "n_features": 132
+        }
+      ],
+      "serialized_model_bytes": [
+        {
+          "fold": 0,
+          "bytes": 1337546
+        },
+        {
+          "fold": 1,
+          "bytes": 1337546
+        },
+        {
+          "fold": 2,
+          "bytes": 1337546
+        },
+        {
+          "fold": 3,
+          "bytes": 1337546
+        },
+        {
+          "fold": 4,
+          "bytes": 1337546
+        }
+      ]
+    },
+    {
+      "candidate": "extra_trees_64_leaf64",
+      "kind": "extra",
+      "params": {
+        "n_estimators": 64,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "max_leaf_nodes": 64
+      },
+      "seed": 22,
+      "mean_fold_accuracy": 0.18566666666666667,
+      "pooled_oof_accuracy": 0.18566666666666667,
+      "story_cluster_bootstrap_95_ci": [
+        0.17810833333333334,
+        0.19366944444444442
+      ],
+      "fold_metrics": [
+        {
+          "fold": 0,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.1988888888888889,
+          "fit_seconds": 0.20600943799945526,
+          "predict_seconds": 0.006322119996184483,
+          "n_features": 132
+        },
+        {
+          "fold": 1,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.2038888888888889,
+          "fit_seconds": 0.1825635510031134,
+          "predict_seconds": 0.0069655400002375245,
+          "n_features": 132
+        },
+        {
+          "fold": 2,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.16777777777777778,
+          "fit_seconds": 0.19518060099653667,
+          "predict_seconds": 0.006253467996430118,
+          "n_features": 132
+        },
+        {
+          "fold": 3,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.18166666666666667,
+          "fit_seconds": 0.2016450600058306,
+          "predict_seconds": 0.006577715997991618,
+          "n_features": 132
+        },
+        {
+          "fold": 4,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.1761111111111111,
+          "fit_seconds": 0.19905496799765388,
+          "predict_seconds": 0.0071410480013582855,
+          "n_features": 132
+        }
+      ],
+      "serialized_model_bytes": [
+        {
+          "fold": 0,
+          "bytes": 1337546
+        },
+        {
+          "fold": 1,
+          "bytes": 1337546
+        },
+        {
+          "fold": 2,
+          "bytes": 1337546
+        },
+        {
+          "fold": 3,
+          "bytes": 1337546
+        },
+        {
+          "fold": 4,
+          "bytes": 1337546
+        }
+      ]
+    },
+    {
+      "candidate": "extra_trees_64_leaf64",
+      "kind": "extra",
+      "params": {
+        "n_estimators": 64,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "max_leaf_nodes": 64
+      },
+      "seed": 33,
+      "mean_fold_accuracy": 0.19566666666666668,
+      "pooled_oof_accuracy": 0.19566666666666666,
+      "story_cluster_bootstrap_95_ci": [
+        0.18733333333333332,
+        0.20366666666666666
+      ],
+      "fold_metrics": [
+        {
+          "fold": 0,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.21666666666666667,
+          "fit_seconds": 0.2163984619983239,
+          "predict_seconds": 0.007420369998726528,
+          "n_features": 132
+        },
+        {
+          "fold": 1,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.21,
+          "fit_seconds": 0.2007736540035694,
+          "predict_seconds": 0.007003315004112665,
+          "n_features": 132
+        },
+        {
+          "fold": 2,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.16444444444444445,
+          "fit_seconds": 0.19096286599960877,
+          "predict_seconds": 0.005996067993692122,
+          "n_features": 132
+        },
+        {
+          "fold": 3,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.19833333333333333,
+          "fit_seconds": 0.19792179499927443,
+          "predict_seconds": 0.010694511998735834,
+          "n_features": 132
+        },
+        {
+          "fold": 4,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.18888888888888888,
+          "fit_seconds": 0.20709867799450876,
+          "predict_seconds": 0.0071770810027373955,
+          "n_features": 132
+        }
+      ],
+      "serialized_model_bytes": [
+        {
+          "fold": 0,
+          "bytes": 1337546
+        },
+        {
+          "fold": 1,
+          "bytes": 1337546
+        },
+        {
+          "fold": 2,
+          "bytes": 1337546
+        },
+        {
+          "fold": 3,
+          "bytes": 1337546
+        },
+        {
+          "fold": 4,
+          "bytes": 1337546
+        }
+      ]
+    },
+    {
+      "candidate": "random_forest_64_leaf64",
+      "kind": "forest",
+      "params": {
+        "n_estimators": 64,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "max_leaf_nodes": 64
+      },
+      "seed": 11,
+      "mean_fold_accuracy": 0.18333333333333332,
+      "pooled_oof_accuracy": 0.18333333333333332,
+      "story_cluster_bootstrap_95_ci": [
+        0.17544166666666666,
+        0.19133333333333333
+      ],
+      "fold_metrics": [
+        {
+          "fold": 0,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.17888888888888888,
+          "fit_seconds": 0.21778823700151406,
+          "predict_seconds": 0.00718166799924802,
+          "n_features": 132
+        },
+        {
+          "fold": 1,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.205,
+          "fit_seconds": 0.18371855199802667,
+          "predict_seconds": 0.00659438400180079,
+          "n_features": 132
+        },
+        {
+          "fold": 2,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.16333333333333333,
+          "fit_seconds": 0.1903316329990048,
+          "predict_seconds": 0.00667351100128144,
+          "n_features": 132
+        },
+        {
+          "fold": 3,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.18888888888888888,
+          "fit_seconds": 0.18904720099817496,
+          "predict_seconds": 0.006279711000388488,
+          "n_features": 132
+        },
+        {
+          "fold": 4,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.18055555555555555,
+          "fit_seconds": 0.20434093899530126,
+          "predict_seconds": 0.006796782006858848,
+          "n_features": 132
+        }
+      ],
+      "serialized_model_bytes": [
+        {
+          "fold": 0,
+          "bytes": 1337562
+        },
+        {
+          "fold": 1,
+          "bytes": 1337562
+        },
+        {
+          "fold": 2,
+          "bytes": 1337562
+        },
+        {
+          "fold": 3,
+          "bytes": 1337562
+        },
+        {
+          "fold": 4,
+          "bytes": 1337562
+        }
+      ]
+    },
+    {
+      "candidate": "random_forest_64_leaf64",
+      "kind": "forest",
+      "params": {
+        "n_estimators": 64,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "max_leaf_nodes": 64
+      },
+      "seed": 22,
+      "mean_fold_accuracy": 0.18366666666666667,
+      "pooled_oof_accuracy": 0.18366666666666667,
+      "story_cluster_bootstrap_95_ci": [
+        0.17544166666666666,
+        0.19177777777777777
+      ],
+      "fold_metrics": [
+        {
+          "fold": 0,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.17444444444444446,
+          "fit_seconds": 0.18077337299473584,
+          "predict_seconds": 0.006366588000673801,
+          "n_features": 132
+        },
+        {
+          "fold": 1,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.18388888888888888,
+          "fit_seconds": 0.18362525399425067,
+          "predict_seconds": 0.007804765999026131,
+          "n_features": 132
+        },
+        {
+          "fold": 2,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.18611111111111112,
+          "fit_seconds": 0.18407474899868248,
+          "predict_seconds": 0.006660270999418572,
+          "n_features": 132
+        },
+        {
+          "fold": 3,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.20277777777777778,
+          "fit_seconds": 0.18832937399565708,
+          "predict_seconds": 0.006136686999525409,
+          "n_features": 132
+        },
+        {
+          "fold": 4,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.1711111111111111,
+          "fit_seconds": 0.21811110000271583,
+          "predict_seconds": 0.006769081002858002,
+          "n_features": 132
+        }
+      ],
+      "serialized_model_bytes": [
+        {
+          "fold": 0,
+          "bytes": 1337562
+        },
+        {
+          "fold": 1,
+          "bytes": 1337562
+        },
+        {
+          "fold": 2,
+          "bytes": 1337562
+        },
+        {
+          "fold": 3,
+          "bytes": 1337562
+        },
+        {
+          "fold": 4,
+          "bytes": 1337562
+        }
+      ]
+    },
+    {
+      "candidate": "random_forest_64_leaf64",
+      "kind": "forest",
+      "params": {
+        "n_estimators": 64,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "max_leaf_nodes": 64
+      },
+      "seed": 33,
+      "mean_fold_accuracy": 0.1942222222222222,
+      "pooled_oof_accuracy": 0.1942222222222222,
+      "story_cluster_bootstrap_95_ci": [
+        0.185775,
+        0.20222222222222222
+      ],
+      "fold_metrics": [
+        {
+          "fold": 0,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.19722222222222222,
+          "fit_seconds": 0.18583392599975923,
+          "predict_seconds": 0.006965515000047162,
+          "n_features": 132
+        },
+        {
+          "fold": 1,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.20055555555555554,
+          "fit_seconds": 0.1857153119999566,
+          "predict_seconds": 0.006440634002501611,
+          "n_features": 132
+        },
+        {
+          "fold": 2,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.17944444444444443,
+          "fit_seconds": 0.18278388799808454,
+          "predict_seconds": 0.006353536999085918,
+          "n_features": 132
+        },
+        {
+          "fold": 3,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.19444444444444445,
+          "fit_seconds": 0.18831815200246638,
+          "predict_seconds": 0.006315019003523048,
+          "n_features": 132
+        },
+        {
+          "fold": 4,
+          "train_rows": 7200,
+          "oof_rows": 1800,
+          "train_stories": 7200,
+          "oof_stories": 1800,
+          "exact_accuracy": 0.19944444444444445,
+          "fit_seconds": 0.1999291269967216,
+          "predict_seconds": 0.006483586003014352,
+          "n_features": 132
+        }
+      ],
+      "serialized_model_bytes": [
+        {
+          "fold": 0,
+          "bytes": 1337562
+        },
+        {
+          "fold": 1,
+          "bytes": 1337562
+        },
+        {
+          "fold": 2,
+          "bytes": 1337562
+        },
+        {
+          "fold": 3,
+          "bytes": 1337562
+        },
+        {
+          "fold": 4,
+          "bytes": 1337562
+        }
+      ]
+    }
+  ],
+  "theory_file_bytes": 2227487,
+  "total_wall_seconds": 32.76619539300009,
+  "whole_process_peak_rss_kib": 188124,
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit_learn": "1.8.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "threads": 1
+  }
+}

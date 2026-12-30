@@ -1,0 +1,13 @@
+{
+  "access_boundary": "Two plan-specified synthetic pairs and the MIT spaCy model only; no corpus or WordNet data accessed",
+  "cpu_affinity_count": 5,
+  "cpu_count": 5,
+  "model": {"name": "en_core_web_sm", "version": "3.8.0", "license": "MIT", "wheel_sha256": "1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85"},
+  "python": "3.12.14",
+  "requirements_lock": "requirements.lock",
+  "spacy_version": "3.8.0",
+  "status": "PASS_ROUTE_WIRING_ONLY",
+  "measurement_scope": "one child process, startup plus two full synthetic parser-to-answer requests; no learned lexical inference",
+  "plan": "../../research/NATLOG_FULL_PATH_SYNTHETIC_PREFLIGHT_20261210.md",
+  "plan_amendment": "../../research/NATLOG_FULL_PATH_SYNTHETIC_PREFLIGHT_AMENDMENT_001_20261210.md"
+}

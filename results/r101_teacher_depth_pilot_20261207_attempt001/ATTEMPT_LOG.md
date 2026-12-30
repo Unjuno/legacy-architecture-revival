@@ -1,0 +1,5 @@
+# R101 teacher depth-adequacy pilot 001 — attempt 001
+
+Status: **PARTIAL / LABELING NOT RUN**. The preregistered 3-program input-only generator completed and the independent pre-label audit passed twice with byte-identical reports. No labels or model fits were produced. The labeler was invoked only after that gate, then failed immediately in `closure_with_min_depth`: a dictionary `.items()` tuple `(fact, depth)` was destructured as a triple fact. This is an implementation defect, not an outcome and not evidence against the hypothesis. The immutable input rows, code freeze, smoke report and both audit reports are preserved here. Attempt 001 will not be repaired in place. A corrected code commit and fresh attempt directory will be used; no generated input rows or labels from this failed attempt will be reused for fitting.
+
+Reproduction of the failure from the frozen code: `PYTHONPATH=. python -m experiments.r101_teacher_pilot.label_inputs <data_inputs_only> --prelabel-audit <prelabel_report>`.

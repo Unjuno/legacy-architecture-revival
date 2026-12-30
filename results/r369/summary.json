@@ -1,0 +1,212 @@
+{
+  "arms": {
+    "A": {
+      "exact": 371,
+      "by_seed": [
+        124,
+        122,
+        125
+      ],
+      "accuracy": 0.99652099609375,
+      "supply_ns": 1912480658,
+      "build_ns": 9838087559,
+      "reuse_ns": 12264861720,
+      "prior_ns": 0,
+      "total_ns": 12264861720,
+      "local_ns_min_median_max": [
+        3830439.0,
+        26573760.0,
+        163753656.0
+      ],
+      "long_tail": 1789
+    },
+    "P": {
+      "exact": 196,
+      "by_seed": [
+        58,
+        68,
+        70
+      ],
+      "accuracy": 0.9249471028645834,
+      "supply_ns": 202465131,
+      "build_ns": 8274820555,
+      "reuse_ns": 8757837353,
+      "prior_ns": 0,
+      "total_ns": 8757837353,
+      "local_ns_min_median_max": [
+        918106.0,
+        19239193.5,
+        77557081.0
+      ],
+      "long_tail": 3483
+    },
+    "H": {
+      "exact": 200,
+      "by_seed": [
+        63,
+        70,
+        67
+      ],
+      "accuracy": 0.9206949869791666,
+      "supply_ns": 220207458,
+      "build_ns": 4485821883,
+      "reuse_ns": 4984371985,
+      "prior_ns": 0,
+      "total_ns": 4984371985,
+      "local_ns_min_median_max": [
+        706836.0,
+        9770275.5,
+        85143016.0
+      ],
+      "long_tail": 0
+    },
+    "F": {
+      "exact": 232,
+      "by_seed": [
+        72,
+        81,
+        79
+      ],
+      "accuracy": 0.9425862630208334,
+      "supply_ns": 439583017,
+      "build_ns": 6553067149,
+      "reuse_ns": 7289786522,
+      "prior_ns": 7920964520,
+      "total_ns": 15210751042,
+      "local_ns_min_median_max": [
+        1460224.0,
+        15334231.5,
+        118307429.0
+      ],
+      "long_tail": 5
+    },
+    "N": {
+      "exact": 237,
+      "by_seed": [
+        78,
+        81,
+        78
+      ],
+      "accuracy": 0.9443562825520834,
+      "supply_ns": 612226449,
+      "build_ns": 6368033105,
+      "reuse_ns": 7267755619,
+      "prior_ns": 7920964520,
+      "total_ns": 15188720139,
+      "local_ns_min_median_max": [
+        1857707.0,
+        15431343.0,
+        111296301.0
+      ],
+      "long_tail": 15
+    },
+    "U": {
+      "exact": 224,
+      "by_seed": [
+        70,
+        81,
+        73
+      ],
+      "accuracy": 0.93701171875,
+      "supply_ns": 423721212,
+      "build_ns": 9032702757,
+      "reuse_ns": 9771226275,
+      "prior_ns": 7920964520,
+      "total_ns": 17692190795,
+      "local_ns_min_median_max": [
+        1748042.0,
+        21420816.5,
+        128759302.0
+      ],
+      "long_tail": 3263
+    },
+    "V": {
+      "exact": 232,
+      "by_seed": [
+        75,
+        81,
+        76
+      ],
+      "accuracy": 0.9421590169270834,
+      "supply_ns": 744677343,
+      "build_ns": 8777226525,
+      "reuse_ns": 9829121229,
+      "prior_ns": 7920964520,
+      "total_ns": 17750085749,
+      "local_ns_min_median_max": [
+        1987700.0,
+        21668735.0,
+        237832401.0
+      ],
+      "long_tail": 3224
+    }
+  },
+  "tests": {
+    "U-F_long": {
+      "metric": "long",
+      "delta": 0.70703125,
+      "lo": 0.689236111111111,
+      "hi": 0.724609375,
+      "decision": "PASS",
+      "gains": 25,
+      "losses": 33,
+      "unchanged": 326,
+      "same_set": 0
+    },
+    "V-N_long": {
+      "metric": "long",
+      "delta": 0.6963975694444445,
+      "lo": 0.681423611111111,
+      "hi": 0.7109375,
+      "decision": "PASS",
+      "gains": 28,
+      "losses": 33,
+      "unchanged": 323,
+      "same_set": 0
+    },
+    "U-F_exact": {
+      "metric": "exact",
+      "delta": -0.020833333333333332,
+      "lo": -0.0703125,
+      "hi": 0.028645833333333332,
+      "decision": "FAIL",
+      "gains": 25,
+      "losses": 33,
+      "unchanged": 326,
+      "same_set": 0
+    },
+    "V-N_exact": {
+      "metric": "exact",
+      "delta": -0.013020833333333334,
+      "lo": -0.06510416666666667,
+      "hi": 0.04167708333333545,
+      "decision": "FAIL",
+      "gains": 28,
+      "losses": 33,
+      "unchanged": 323,
+      "same_set": 0
+    },
+    "V-P_exact": {
+      "metric": "exact",
+      "delta": 0.09375,
+      "lo": 0.033854166666666664,
+      "hi": 0.15364583333333334,
+      "decision": "UNCERTAIN",
+      "gains": 64,
+      "losses": 28,
+      "unchanged": 292,
+      "same_set": 0
+    },
+    "V-A_accuracy": {
+      "metric": "accuracy",
+      "delta": -0.054361979166666664,
+      "lo": -0.06890901692708333,
+      "hi": -0.042093831380208314,
+      "decision": "FAIL",
+      "gains": 1,
+      "losses": 140,
+      "unchanged": 243,
+      "same_set": 0
+    }
+  }
+}

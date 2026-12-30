@@ -1,0 +1,66 @@
+{
+  "issues": [
+    {
+      "claim": "The gold annotations contain span information, but the exported SRL CoNLL-U Plus file lacks the argument-span column.",
+      "comments": 0,
+      "created_at": "2022-05-18T05:29:31Z",
+      "number": 1,
+      "state": "open",
+      "title": "Missing ARGS:SPAN",
+      "updated_at": "2022-05-18T05:29:31Z",
+      "url": "https://github.com/UniversalPropositions/GOLD_Vietnamese-Tatoeba/issues/1"
+    },
+    {
+      "comments": 0,
+      "created_at": "2022-05-28T19:14:06Z",
+      "examples_exactly_matched_to_pinned_file": 18,
+      "examples_parsed": 18,
+      "number": 2,
+      "reported_category_count": 8,
+      "rows_in_rights_verified_subset": 17,
+      "rows_in_unresolved_rights_remainder": 1,
+      "state": "open",
+      "title": "Some errors in Gold_Vietnamese_Tatoeba data",
+      "updated_at": "2022-05-28T19:14:06Z",
+      "url": "https://github.com/UniversalPropositions/GOLD_Vietnamese-Tatoeba/issues/2"
+    }
+  ],
+  "paper": {
+    "authors": "Jindal et al.",
+    "doi": "10.18653/v1/2022.lrec-1.181",
+    "pages": "1700-1711",
+    "pdf_bytes": 912263,
+    "pdf_sha256": "533841fe0af7f0d50482e381b850c192940d7cfad095034e3b546be998b97917",
+    "pdf_url": "https://aclanthology.org/2022.lrec-1.181.pdf",
+    "relevant_pages": {
+      "acknowledgement_manual_vietnamese_tatoeba": "1707",
+      "gold_data_table": "1703"
+    },
+    "title": "Universal PropBank 2.0",
+    "url": "https://aclanthology.org/2022.lrec-1.181/",
+    "venue": "LREC 2022",
+    "year": 2022
+  },
+  "repository": {
+    "corpus_git_blob_sha1": "cec20b3e72b39cc6de186126950a721550cc7ee3",
+    "history": [
+      {
+        "commit": "a7abca858b4414b87c748108500e58d4d258357c",
+        "date": "2022-05-12T16:48:32Z",
+        "message": "file name update"
+      },
+      {
+        "commit": "3f7d9404b23cfa3a6eeea2efce07054b3e4b54cf",
+        "date": "2022-05-12T16:50:00Z",
+        "message": "format update"
+      },
+      {
+        "commit": "3243eb9018bbc21e130c343a380e80f0872c0744",
+        "date": "2022-06-02T14:41:09Z",
+        "message": "Add files via upload"
+      }
+    ],
+    "pinned_commit": "0b3cb751f272a09d585fcd32eaac146af89d8575",
+    "url": "https://github.com/UniversalPropositions/GOLD_Vietnamese-Tatoeba"
+  }
+}

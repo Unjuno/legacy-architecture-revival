@@ -1,0 +1,26 @@
+{
+  "B": {
+    "missing": 240,
+    "strict": 16,
+    "exact": 92,
+    "tie": 36
+  },
+  "A": {
+    "tie": 45,
+    "missing": 210,
+    "strict": 20,
+    "exact": 109
+  },
+  "E": {
+    "tie": 60,
+    "missing": 152,
+    "strict": 34,
+    "exact": 138
+  },
+  "L": {
+    "tie": 67,
+    "missing": 128,
+    "strict": 43,
+    "exact": 146
+  }
+}

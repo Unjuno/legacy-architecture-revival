@@ -1,0 +1,84 @@
+{
+  "retrieved_date_utc": "2026-12-08",
+  "purpose": "pre-data pinned model metadata availability check",
+  "models": {
+    "sentence-transformers/all-MiniLM-L6-v2": {
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "pipeline_tag": "sentence-similarity",
+      "license": "apache-2.0",
+      "private": false,
+      "gated": false,
+      "api_response_file": "minilm_model_api_metadata.json",
+      "api_response_bytes": 7047,
+      "api_response_sha256": "a4147151c8dc943eb0a401ac6130ee6cdafa92d2eea860683ffa28d87d0a42d3",
+      "api_url": "https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2",
+      "revision_api_url": "https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/revision/1110a243fdf4706b3f48f1d95db1a4f5529b4d41?blobs=true",
+      "revision_api_response_file": "minilm_blobs_api_metadata.json",
+      "revision_api_response_sha256": "9b41d52cab6df6c5f03b3653ab7133989c8c3754453ce85606d2a7d25260a0c9",
+      "revision_api_response_bytes": 10781,
+      "revision_api_http_status": 200,
+      "files": {
+        "model.safetensors": {
+          "size_bytes": 90868376,
+          "git_blob": "d49eff1e4a6f0e3ba5069f21c6d20aad156dd2c9",
+          "lfs_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+        },
+        "tokenizer.json": {
+          "size_bytes": 466247,
+          "git_blob": "cb202bfe2e3c98645018a6d12f182a434c9d3e02",
+          "lfs_sha256": null
+        },
+        "config.json": {
+          "size_bytes": 612,
+          "git_blob": "72b987fd805cfa2b58c4c8c952b274a11bfd5a00",
+          "lfs_sha256": null
+        }
+      }
+    },
+    "google/flan-t5-small": {
+      "revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+      "pipeline_tag": null,
+      "license": "apache-2.0",
+      "private": false,
+      "gated": false,
+      "api_response_file": "flan_t5_small_model_api_metadata.json",
+      "api_response_bytes": 7391,
+      "api_response_sha256": "894d4ddc99c30c250e873e870df57b5b9c6b0f1e5cdf492a93ab9f8f9cffbf33",
+      "api_url": "https://huggingface.co/api/models/google/flan-t5-small",
+      "revision_api_url": "https://huggingface.co/api/models/google/flan-t5-small/revision/0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab?blobs=true",
+      "revision_api_response_file": "flan_t5_small_blobs_api_metadata.json",
+      "revision_api_response_sha256": "fb51f349e744ffb249ccea154659f1d008166221b29a9a12a4adaf488cce485d",
+      "revision_api_response_bytes": 8776,
+      "revision_api_http_status": 200,
+      "files": {
+        "model.safetensors": {
+          "size_bytes": 307867048,
+          "git_blob": "dc000c67b8384d01ad1fac698440e698205bdead",
+          "lfs_sha256": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749"
+        },
+        "tokenizer.json": {
+          "size_bytes": 2424064,
+          "git_blob": "fc669fbad1a6a82119ca3e1fa75db33ee22ca47d",
+          "lfs_sha256": null
+        },
+        "config.json": {
+          "size_bytes": 1401,
+          "git_blob": "360a0073f29a105ced4a366cda27e668b11bb73b",
+          "lfs_sha256": null
+        }
+      }
+    }
+  },
+  "data_boundary": {
+    "dataset_examples_generated": false,
+    "dataset_examples_accessed": false,
+    "model_weights_downloaded": false,
+    "model_loaded": false,
+    "training_or_scoring_run": false,
+    "H1": "NOT_RUN",
+    "H2": "NOT_RUN",
+    "H3": "NOT_RUN",
+    "model_weight_hashes_resolved_from_hub_metadata": true
+  },
+  "decision": "BOTH_PUBLIC_APACHE_2_REVISIONS_AND_WEIGHT_HASHES_RESOLVE; METADATA_ONLY; DATA_FREE_LOAD_AND_CPU_PROFILE_STILL_REQUIRED_BEFORE_DATA"
+}

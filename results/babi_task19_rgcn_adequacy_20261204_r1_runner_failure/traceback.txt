@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "experiments/babi_task19/rgcn_adequacy.py", line 122, in <module>
+    if __name__=="__main__": main()
+  File "experiments/babi_task19/rgcn_adequacy.py", line 121, in main
+    print(json.dumps(run(a.run,a.registered_commit),indent=2))
+  File "experiments/babi_task19/rgcn_adequacy.py", line 95, in run
+    hp=predict(model,hold,label_ids,device); score=sum(p==e["gold"] for p,e in zip(hp,hold))/len(hold)
+  File "experiments/babi_task19/rgcn_adequacy.py", line 56, in predict
+    out.extend([labels[int(j)] for j in ix])
+  File "experiments/babi_task19/rgcn_adequacy.py", line 56, in <listcomp>
+    out.extend([labels[int(j)] for j in ix])
+KeyError: 6

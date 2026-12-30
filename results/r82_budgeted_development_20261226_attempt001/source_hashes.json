@@ -1,0 +1,16 @@
+{
+  "files": {
+    "experiments/r82_budgeted/audit_data.py": "70d1947a4978f06e77a9bd254b2d61bfbffb2ec9a91bc51fd71db1cb11cf7737",
+    "experiments/r82_budgeted/build_development.py": "b89675b951f9fdfa0e58e2d26ff7113d11188e4c253521a779e32b2cafee29a1",
+    "experiments/r82_budgeted/finalize_development.py": "f0084fdbe6e968341aa68ee92606e24e50d7476686d225de6eeaf938ecdbf347",
+    "experiments/r82_budgeted/record_order_invariant.py": "d0496cce05deba8ff1fd12b3d4f81fe5d5deda66e0e7d80515c453921cad4bea",
+    "experiments/r82_budgeted/run_route.py": "a08e99ea7bd1b0cf639e264a0db4e42abf71041fd28ece17bad4a2dfd84a3bf7",
+    "experiments/r82_budgeted/serialize_record.py": "78841f6b5bf4e124eedfffc87f74c305516a8ff0ae585e4bd197f7215251fbb7",
+    "experiments/r82_budgeted/tokenizer_preflight.py": "ef8cb847bfc299875e85bf7d42a952ba6fc1b3dd90102cdb2c012c3ede1c1078",
+    "experiments/r82_budgeted/verify_mechanics.py": "4c4b77b9184cf2f6304f5372d69554e07af45fba1105e4084c1bab0f2730dd47",
+    "experiments/r82_budgeted/verify_route.py": "b5e78d5f8b3f5535bd53c8b17838922e35bcae82747a3cbc0482c91588d20236",
+    "research/R82_ORDER_INVARIANT_H1_BUDGETED_AMENDMENT_001_20261226.md": "04738ec9d75f749a213df35d101f665a3ef3c3dd880e5f12b3be587c67c2bf41",
+    "research/R82_ORDER_INVARIANT_H1_BUDGETED_PREREGISTRATION_20261226.md": "c24e8ba2b338649ec1ff8046aecd4516d6918bd2618f07a687c5130f618991c8"
+  },
+  "registered_source_commit": "1b8154210e2eb971ffcb72d1be567768d0f8d55b"
+}

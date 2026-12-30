@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "transitions": {
+    "direct_iid_unchanged": {
+      "11": 5740,
+      "00": 86100
+    },
+    "direct_shared_unchanged": {
+      "11": 2870,
+      "00": 2870
+    },
+    "direct_iid_repeat": {
+      "11": 5740,
+      "00": 86100
+    },
+    "direct_shared_repeat": {
+      "11": 2870,
+      "00": 2870
+    },
+    "direct_iid_local": {
+      "11": 5740,
+      "00": 86100
+    },
+    "direct_shared_local": {
+      "11": 2870,
+      "00": 2870
+    },
+    "direct_iid_global": {
+      "11": 2870,
+      "00": 83230,
+      "10": 2870,
+      "01": 2870
+    },
+    "direct_shared_global": {
+      "11": 2870,
+      "01": 2870
+    },
+    "fit_iid_unchanged": {
+      "11": 5740,
+      "00": 86100
+    },
+    "fit_shared_unchanged": {
+      "11": 2870,
+      "00": 2870
+    },
+    "fit_iid_repeat": {
+      "11": 5740,
+      "00": 86100
+    },
+    "fit_shared_repeat": {
+      "11": 2870,
+      "00": 2870
+    },
+    "fit_iid_local": {
+      "11": 5740,
+      "00": 86100
+    },
+    "fit_shared_local": {
+      "11": 2870,
+      "00": 2870
+    },
+    "fit_iid_global": {
+      "11": 2870,
+      "00": 83230,
+      "10": 2870,
+      "01": 2870
+    },
+    "fit_shared_global": {
+      "11": 2870,
+      "01": 2870
+    }
+  }
+}

@@ -1,0 +1,385 @@
+{
+  "errors": [],
+  "memory_audit_status": "PASS",
+  "memory_measurements": {
+    "student_seed41": {
+      "artifact_loading_included": true,
+      "artifact_sha256": "de24257ce4b955ab69d087d9217aa855758ba94c21d6c86eeed01ce3fe7ade1e",
+      "clusters": 100,
+      "energy": "NOT_MEASURED",
+      "entity_count": 1024,
+      "peak_rss_kib": 12288,
+      "queries": 800,
+      "route": "student",
+      "seed": 41,
+      "streaming_subset": true,
+      "study_id": "R66b"
+    },
+    "student_seed53": {
+      "artifact_loading_included": true,
+      "artifact_sha256": "de24257ce4b955ab69d087d9217aa855758ba94c21d6c86eeed01ce3fe7ade1e",
+      "clusters": 100,
+      "energy": "NOT_MEASURED",
+      "entity_count": 1024,
+      "peak_rss_kib": 12288,
+      "queries": 800,
+      "route": "student",
+      "seed": 53,
+      "streaming_subset": true,
+      "study_id": "R66b"
+    },
+    "student_seed67": {
+      "artifact_loading_included": true,
+      "artifact_sha256": "de24257ce4b955ab69d087d9217aa855758ba94c21d6c86eeed01ce3fe7ade1e",
+      "clusters": 100,
+      "energy": "NOT_MEASURED",
+      "entity_count": 1024,
+      "peak_rss_kib": 12288,
+      "queries": 800,
+      "route": "student",
+      "seed": 67,
+      "streaming_subset": true,
+      "study_id": "R66b"
+    },
+    "teacher_seed41": {
+      "artifact_loading_included": true,
+      "artifact_sha256": "84ce570c7a1e223a2f86d4b7bbe150e3d3feba096c4195a9cbe6d24bc060aafd",
+      "clusters": 100,
+      "energy": "NOT_MEASURED",
+      "entity_count": 1024,
+      "peak_rss_kib": 237768,
+      "queries": 800,
+      "route": "teacher",
+      "seed": 41,
+      "streaming_subset": true,
+      "study_id": "R66b"
+    },
+    "teacher_seed53": {
+      "artifact_loading_included": true,
+      "artifact_sha256": "ea8fced7250bcf650e7eedd3de23811d7dcfcc453320caf32007b6484431d2c9",
+      "clusters": 100,
+      "energy": "NOT_MEASURED",
+      "entity_count": 1024,
+      "peak_rss_kib": 237888,
+      "queries": 800,
+      "route": "teacher",
+      "seed": 53,
+      "streaming_subset": true,
+      "study_id": "R66b"
+    },
+    "teacher_seed67": {
+      "artifact_loading_included": true,
+      "artifact_sha256": "6ee2e2edc4ac8a83d7e20b7c3f303294bde40f74443eb4b997362f94e2b84650",
+      "clusters": 100,
+      "energy": "NOT_MEASURED",
+      "entity_count": 1024,
+      "peak_rss_kib": 239772,
+      "queries": 800,
+      "route": "teacher",
+      "seed": 67,
+      "streaming_subset": true,
+      "study_id": "R66b"
+    }
+  },
+  "overall_goal_status": "ACTIVE",
+  "per_seed": {
+    "41": {
+      "1024": {
+        "oracle_accuracy": 1.0,
+        "oracle_valid": true,
+        "paired_ci95_pp": [
+          -0.375,
+          0.0
+        ],
+        "paired_ci_pass": true,
+        "point_retention_pass": true,
+        "student_accuracy": 1.0,
+        "teacher_accuracy": 0.99875,
+        "teacher_adequacy_pass": true,
+        "teacher_minus_student_pp": -0.125,
+        "throughput_pass": true,
+        "throughput_ratio_student_over_teacher": 4.265941540542412
+      },
+      "128": {
+        "oracle_accuracy": 1.0,
+        "oracle_valid": true,
+        "paired_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_ci_pass": true,
+        "point_retention_pass": true,
+        "student_accuracy": 1.0,
+        "teacher_accuracy": 1.0,
+        "teacher_adequacy_pass": true,
+        "teacher_minus_student_pp": 0.0,
+        "throughput_pass": true,
+        "throughput_ratio_student_over_teacher": 8.243143603139245
+      },
+      "256": {
+        "oracle_accuracy": 1.0,
+        "oracle_valid": true,
+        "paired_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_ci_pass": true,
+        "point_retention_pass": true,
+        "student_accuracy": 1.0,
+        "teacher_accuracy": 1.0,
+        "teacher_adequacy_pass": true,
+        "teacher_minus_student_pp": 0.0,
+        "throughput_pass": true,
+        "throughput_ratio_student_over_teacher": 3.932961024291053
+      },
+      "32": {
+        "oracle_accuracy": 1.0,
+        "oracle_valid": true,
+        "paired_ci95_pp": [
+          -0.375,
+          0.0
+        ],
+        "paired_ci_pass": true,
+        "point_retention_pass": true,
+        "student_accuracy": 1.0,
+        "teacher_accuracy": 0.99875,
+        "teacher_adequacy_pass": true,
+        "teacher_minus_student_pp": -0.125,
+        "throughput_pass": true,
+        "throughput_ratio_student_over_teacher": 12.022197996643543
+      },
+      "512": {
+        "oracle_accuracy": 1.0,
+        "oracle_valid": true,
+        "paired_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_ci_pass": true,
+        "point_retention_pass": true,
+        "student_accuracy": 1.0,
+        "teacher_accuracy": 1.0,
+        "teacher_adequacy_pass": true,
+        "teacher_minus_student_pp": 0.0,
+        "throughput_pass": true,
+        "throughput_ratio_student_over_teacher": 6.715710772878689
+      },
+      "64": {
+        "oracle_accuracy": 1.0,
+        "oracle_valid": true,
+        "paired_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_ci_pass": true,
+        "point_retention_pass": true,
+        "student_accuracy": 1.0,
+        "teacher_accuracy": 1.0,
+        "teacher_adequacy_pass": true,
+        "teacher_minus_student_pp": 0.0,
+        "throughput_pass": true,
+        "throughput_ratio_student_over_teacher": 9.782160914771204
+      }
+    },
+    "53": {
+      "1024": {
+        "oracle_accuracy": 1.0,
+        "oracle_valid": true,
+        "paired_ci95_pp": [
+          -0.375,
+          0.0
+        ],
+        "paired_ci_pass": true,
+        "point_retention_pass": true,
+        "student_accuracy": 1.0,
+        "teacher_accuracy": 0.99875,
+        "teacher_adequacy_pass": true,
+        "teacher_minus_student_pp": -0.125,
+        "throughput_pass": true,
+        "throughput_ratio_student_over_teacher": 3.7877259379310297
+      },
+      "128": {
+        "oracle_accuracy": 1.0,
+        "oracle_valid": true,
+        "paired_ci95_pp": [
+          -0.375,
+          0.0
+        ],
+        "paired_ci_pass": true,
+        "point_retention_pass": true,
+        "student_accuracy": 1.0,
+        "teacher_accuracy": 0.99875,
+        "teacher_adequacy_pass": true,
+        "teacher_minus_student_pp": -0.125,
+        "throughput_pass": true,
+        "throughput_ratio_student_over_teacher": 8.055660284355751
+      },
+      "256": {
+        "oracle_accuracy": 1.0,
+        "oracle_valid": true,
+        "paired_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_ci_pass": true,
+        "point_retention_pass": true,
+        "student_accuracy": 1.0,
+        "teacher_accuracy": 1.0,
+        "teacher_adequacy_pass": true,
+        "teacher_minus_student_pp": 0.0,
+        "throughput_pass": true,
+        "throughput_ratio_student_over_teacher": 6.708106894147053
+      },
+      "32": {
+        "oracle_accuracy": 1.0,
+        "oracle_valid": true,
+        "paired_ci95_pp": [
+          -0.8750000000000001,
+          0.0
+        ],
+        "paired_ci_pass": true,
+        "point_retention_pass": true,
+        "student_accuracy": 1.0,
+        "teacher_accuracy": 0.99625,
+        "teacher_adequacy_pass": true,
+        "teacher_minus_student_pp": -0.375,
+        "throughput_pass": true,
+        "throughput_ratio_student_over_teacher": 12.020590541741605
+      },
+      "512": {
+        "oracle_accuracy": 1.0,
+        "oracle_valid": true,
+        "paired_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_ci_pass": true,
+        "point_retention_pass": true,
+        "student_accuracy": 1.0,
+        "teacher_accuracy": 1.0,
+        "teacher_adequacy_pass": true,
+        "teacher_minus_student_pp": 0.0,
+        "throughput_pass": true,
+        "throughput_ratio_student_over_teacher": 6.8627828332657055
+      },
+      "64": {
+        "oracle_accuracy": 1.0,
+        "oracle_valid": true,
+        "paired_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_ci_pass": true,
+        "point_retention_pass": true,
+        "student_accuracy": 1.0,
+        "teacher_accuracy": 1.0,
+        "teacher_adequacy_pass": true,
+        "teacher_minus_student_pp": 0.0,
+        "throughput_pass": true,
+        "throughput_ratio_student_over_teacher": 9.84468357230637
+      }
+    },
+    "67": {
+      "1024": {
+        "oracle_accuracy": 1.0,
+        "oracle_valid": true,
+        "paired_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_ci_pass": true,
+        "point_retention_pass": true,
+        "student_accuracy": 1.0,
+        "teacher_accuracy": 1.0,
+        "teacher_adequacy_pass": true,
+        "teacher_minus_student_pp": 0.0,
+        "throughput_pass": true,
+        "throughput_ratio_student_over_teacher": 3.833111618664986
+      },
+      "128": {
+        "oracle_accuracy": 1.0,
+        "oracle_valid": true,
+        "paired_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_ci_pass": true,
+        "point_retention_pass": true,
+        "student_accuracy": 1.0,
+        "teacher_accuracy": 1.0,
+        "teacher_adequacy_pass": true,
+        "teacher_minus_student_pp": 0.0,
+        "throughput_pass": true,
+        "throughput_ratio_student_over_teacher": 8.262847633742506
+      },
+      "256": {
+        "oracle_accuracy": 1.0,
+        "oracle_valid": true,
+        "paired_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_ci_pass": true,
+        "point_retention_pass": true,
+        "student_accuracy": 1.0,
+        "teacher_accuracy": 1.0,
+        "teacher_adequacy_pass": true,
+        "teacher_minus_student_pp": 0.0,
+        "throughput_pass": true,
+        "throughput_ratio_student_over_teacher": 6.860241358607475
+      },
+      "32": {
+        "oracle_accuracy": 1.0,
+        "oracle_valid": true,
+        "paired_ci95_pp": [
+          -0.8750000000000001,
+          0.0
+        ],
+        "paired_ci_pass": true,
+        "point_retention_pass": true,
+        "student_accuracy": 1.0,
+        "teacher_accuracy": 0.99625,
+        "teacher_adequacy_pass": true,
+        "teacher_minus_student_pp": -0.375,
+        "throughput_pass": true,
+        "throughput_ratio_student_over_teacher": 11.359438968973354
+      },
+      "512": {
+        "oracle_accuracy": 1.0,
+        "oracle_valid": true,
+        "paired_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_ci_pass": true,
+        "point_retention_pass": true,
+        "student_accuracy": 1.0,
+        "teacher_accuracy": 1.0,
+        "teacher_adequacy_pass": true,
+        "teacher_minus_student_pp": 0.0,
+        "throughput_pass": true,
+        "throughput_ratio_student_over_teacher": 6.655007357878052
+      },
+      "64": {
+        "oracle_accuracy": 1.0,
+        "oracle_valid": true,
+        "paired_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_ci_pass": true,
+        "point_retention_pass": true,
+        "student_accuracy": 1.0,
+        "teacher_accuracy": 1.0,
+        "teacher_adequacy_pass": true,
+        "teacher_minus_student_pp": 0.0,
+        "throughput_pass": true,
+        "throughput_ratio_student_over_teacher": 9.683840454026537
+      }
+    }
+  },
+  "scale_screen_status": "PASS",
+  "scope": "one hidden synthetic relation-composition program; scale sensitivity only; not broad H2 confirmation, H1, H3 or historical-cause evidence",
+  "study_id": "R66b",
+  "warnings": []
+}

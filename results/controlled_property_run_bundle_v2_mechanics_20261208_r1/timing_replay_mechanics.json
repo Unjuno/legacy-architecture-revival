@@ -1,0 +1,10 @@
+{
+  "cases": {
+    "component_sum_mutation_rejected": true,
+    "duplicate_timing_rejected": true,
+    "missing_timing_rejected": true,
+    "valid_paired_timing_bundle": true
+  },
+  "scope": "synthetic temporary records only; no model outputs or registered data",
+  "status": "PASS_MECHANICS_ONLY"
+}

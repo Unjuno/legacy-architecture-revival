@@ -1,0 +1,17 @@
+{
+  "entities": ["E0", "E1", "E2"],
+  "relation_labels": ["rA", "rB"],
+  "relations": [
+    {"head": 0, "tail": 0, "type": "rA"},
+    {"head": 0, "tail": 1, "type": "rA"},
+    {"head": 0, "tail": 1, "type": "rB"},
+    {"head": 1, "tail": 0, "type": "rB"}
+  ],
+  "expected": {
+    "pair_count": 9,
+    "self_pair_labels": [0],
+    "forward_multilabel": [0, 1],
+    "reverse_labels": [1],
+    "empty_pair_labels": []
+  }
+}

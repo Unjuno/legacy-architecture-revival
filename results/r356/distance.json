@@ -1,0 +1,142 @@
+{
+  "U": {
+    "mean": 5.498697916666667,
+    "histogram": [
+      0,
+      0,
+      0,
+      23,
+      105,
+      224,
+      309,
+      96,
+      11,
+      0,
+      0
+    ]
+  },
+  "S": {
+    "mean": 5.049479166666667,
+    "histogram": [
+      0,
+      0,
+      5,
+      40,
+      147,
+      327,
+      218,
+      31,
+      0,
+      0,
+      0
+    ],
+    "closer": {
+      "n": 376,
+      "net_coverage": 51,
+      "net_recovery": 51
+    },
+    "equal": {
+      "n": 223,
+      "net_coverage": 9,
+      "net_recovery": 11
+    },
+    "farther": {
+      "n": 169,
+      "net_coverage": -25,
+      "net_recovery": -23
+    }
+  },
+  "T": {
+    "mean": 5.131510416666667,
+    "histogram": [
+      0,
+      0,
+      3,
+      34,
+      137,
+      320,
+      233,
+      41,
+      0,
+      0,
+      0
+    ],
+    "closer": {
+      "n": 358,
+      "net_coverage": 53,
+      "net_recovery": 46
+    },
+    "equal": {
+      "n": 215,
+      "net_coverage": 0,
+      "net_recovery": 2
+    },
+    "farther": {
+      "n": 195,
+      "net_coverage": -26,
+      "net_recovery": -22
+    }
+  },
+  "J": {
+    "mean": 0.21354166666666666,
+    "histogram": [
+      704,
+      27,
+      9,
+      7,
+      13,
+      4,
+      2,
+      2,
+      0,
+      0,
+      0
+    ],
+    "closer": {
+      "n": 760,
+      "net_coverage": 444,
+      "net_recovery": 418
+    },
+    "equal": {
+      "n": 6,
+      "net_coverage": 0,
+      "net_recovery": 0
+    },
+    "farther": {
+      "n": 2,
+      "net_coverage": -1,
+      "net_recovery": 0
+    }
+  },
+  "K": {
+    "mean": 0.24348958333333334,
+    "histogram": [
+      695,
+      31,
+      11,
+      7,
+      14,
+      5,
+      3,
+      2,
+      0,
+      0,
+      0
+    ],
+    "closer": {
+      "n": 759,
+      "net_coverage": 446,
+      "net_recovery": 410
+    },
+    "equal": {
+      "n": 4,
+      "net_coverage": 0,
+      "net_recovery": 0
+    },
+    "farther": {
+      "n": 5,
+      "net_coverage": -1,
+      "net_recovery": -1
+    }
+  }
+}

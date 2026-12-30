@@ -1,0 +1,76 @@
+{
+  "environment": {
+    "device": "cpu",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "precision": "float32",
+    "python": "3.12.14",
+    "threads": 1,
+    "torch": "2.6.0+cpu"
+  },
+  "fit_configuration": {
+    "B": {
+      "architecture": {
+        "in_features": 384,
+        "out_features": 7,
+        "type": "affine_token_classifier"
+      },
+      "batch_size": 256,
+      "cache_dtype": "float16",
+      "encoder_frozen": true,
+      "epochs": 3,
+      "learning_rate": 0.001,
+      "optimizer": "AdamW",
+      "seed_policy": "registered_seed_per_head",
+      "threads": 1,
+      "training_precision": "float32",
+      "weight_decay": 0.01
+    }
+  },
+  "input_hashes": {
+    "fit_worlds": "3f997c85e40ddb290446455d059494486feb3df1f4a727697e10de2b099c9c00",
+    "worlds": "4166c097ccb84ebbdd84a82db3664d78caeefd472d78889514dbf98afc431790"
+  },
+  "learned_artifacts": [
+    {
+      "bytes": 10916,
+      "format": "safetensors",
+      "path": "results/h1_mechanics_fixture_001/run/models/B/seed_11/head.safetensors",
+      "route": "B",
+      "scale_entities": null,
+      "seed": 11,
+      "sha256": "dd8568696803ba454f6d79861671d3800b6f8d4102b08233d36eda6f3684ba0f"
+    }
+  ],
+  "model": {
+    "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "weight_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+  },
+  "output_hashes": {
+    "extractions.jsonl": "00ace2290ff7ab5283046f6e64e046396b84910b8652b31316556b7f78b707f9",
+    "predictions.jsonl": "62754106980b681ee1999a4b37eb7ea6e3c0aed85177bc1796c7907c68e49873",
+    "timing_records.jsonl": "0f49fc02081d6c68db94a975859824c3c67a3e045f3044c8ea69753805de4790"
+  },
+  "partition": "development",
+  "routes": [
+    "A",
+    "B"
+  ],
+  "scope": "H1 A/B fact extraction to fixed marker executor; no H2, H3, or efficiency adjudication",
+  "status": "PASS_MECHANICS_ONLY",
+  "study_id": "controlled_property_inheritance_001",
+  "training_cache_reports": {
+    "11": {
+      "cache_build_wall_ns": 153465752,
+      "cache_label_sha256": "f857370bbb766a62d1afbf14b94a7a5d629235bbeb8bb52f58ff291675f9da50",
+      "cache_state_bytes": 225024,
+      "cache_state_sha256": "b4cd31814370b1435716ce7fdc91e57ab3569216bde2c986114bcc3f721fdbae",
+      "fit_fact_rows": 24,
+      "fit_total_cpu_ns": 644442014,
+      "fit_total_wall_ns": 701655932,
+      "offline_encoder_ns": 148481795,
+      "offline_tokenization_ns": 2414997
+    }
+  }
+}

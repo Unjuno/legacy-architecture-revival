@@ -1,0 +1,18 @@
+{
+  "benchmark_claim": false,
+  "compiler_sha256": "28911158b4d36fb699c57040f851b12bc26b4b6fe920bd15ccaf34ec98244bc8",
+  "confirmation_created": false,
+  "fixture_sha256": "fa9aa8364783608cf9ab4a02e6d263048aedd95c655302697df5d4790ac52a0a",
+  "generator_sha256": "db5785f4266ffb3f00f9772aeadf3c87e9e0271e34e453650379979a098cbd0a",
+  "independent_verifier_sha256": "a47526588512205ed71c1566dfe2ef1e1f08e5af310f1bd67cf4174f94f58d3b",
+  "premise_rules": 3,
+  "records": 4,
+  "runtime": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "problog": "2.3.0",
+    "python": "3.12.14"
+  },
+  "status": "FIXTURE_GENERATED_NOT_BENCHMARK_EVIDENCE",
+  "study": "R81 typed-IR mechanics fixture",
+  "verification_sha256": "9006e20e3663bd6e4b694fd43d6702ca1a1db834e3fe23fab40844572175c23c"
+}

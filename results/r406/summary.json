@@ -1,0 +1,85 @@
+{
+  "screen_ns": 2847988522,
+  "changed": 104,
+  "size": {
+    "minimum": [
+      1.0,
+      1.0,
+      97.0
+    ],
+    "count": [
+      1.0,
+      3.0,
+      774.0
+    ]
+  },
+  "in_bank": {
+    "total": 373,
+    "errors": 25
+  },
+  "in_min": {
+    "total": 319,
+    "errors": 8
+  },
+  "inside": {
+    "total": 368,
+    "errors": 21
+  },
+  "B": {
+    "exact": 350,
+    "gains": 0,
+    "losses": 0,
+    "changed": 0,
+    "choice_ns": 2408876,
+    "solve_ns": 1388441614
+  },
+  "T": {
+    "exact": 347,
+    "gains": 1,
+    "losses": 4,
+    "changed": 104,
+    "choice_ns": 63759869,
+    "solve_ns": 1255469907
+  },
+  "R": {
+    "exact": 344,
+    "gains": 1,
+    "losses": 7,
+    "changed": 121,
+    "choice_ns": 101073936,
+    "solve_ns": 1370865381
+  },
+  "U": {
+    "exact": 343,
+    "gains": 0,
+    "losses": 7,
+    "changed": 246,
+    "choice_ns": 49403049,
+    "solve_ns": 1229082751
+  },
+  "M": {
+    "exact": 350,
+    "gains": 0,
+    "losses": 0,
+    "changed": 5,
+    "choice_ns": 42014701,
+    "solve_ns": 1603749714
+  },
+  "late": {
+    "exact": 356,
+    "gains": 7,
+    "losses": 1
+  },
+  "T-B": {
+    "delta": -0.0078125,
+    "lo": -0.020833333333333332,
+    "hi": 0.0026041666666666665,
+    "status": "FAIL"
+  },
+  "T-U": {
+    "delta": 0.010416666666666666,
+    "lo": 0.0,
+    "hi": 0.0234375,
+    "status": "UNCERTAIN"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "scripts/verify_controlled_property_predictions.py",
+    "--worlds",
+    "/workspace/legacy-architecture-revival/results/controlled_property_integrated_mechanics_20261208_r1/attempt001/worlds.jsonl",
+    "--predictions",
+    "/workspace/legacy-architecture-revival/results/controlled_property_integrated_mechanics_20261208_r1/attempt001/predictions.jsonl",
+    "--report",
+    "/workspace/legacy-architecture-revival/results/controlled_property_integrated_mechanics_20261208_r1/attempt001/prediction_replay.json",
+    "--expected-routes",
+    "A,B,C,D,E,G,O",
+    "--expected-h2-groups",
+    "11:development"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "stdout": "{\"errors\": {}, \"predictions\": 9564, \"status\": \"PASS\"}\n"
+}

@@ -1,0 +1,18 @@
+{
+  "dev_opened": false,
+  "group_count": 2116,
+  "group_fingerprints_match": true,
+  "pair_rows": 69019,
+  "pair_targets_match": true,
+  "relation_types": 18,
+  "rows": 2117,
+  "source": {
+    "bytes": 5445985,
+    "git_blob_sha1": "342d7f02b88a86657610bffc5f72e2c18b23b7e4",
+    "sha256": "34c4fe9b6cc59338aceda1493ddc5a3385d2f007056825329f9b00c80f8f1372"
+  },
+  "status": "PASS_R32_INDEPENDENT_TARGET_REPLAY",
+  "test_opened": false,
+  "text_saved": false,
+  "verifier_sha256": "35522f40d47ecf39cd413cfa27331165b5b41a64d803053044911bbe4ff5caf6"
+}

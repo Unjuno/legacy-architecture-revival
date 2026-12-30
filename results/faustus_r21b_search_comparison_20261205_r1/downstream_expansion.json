@@ -1,0 +1,11 @@
+{
+  "input": "s1103_n200_d2.json (smallest preregistered graph)",
+  "accepted_facts": 286,
+  "factored_descriptors": 123,
+  "expanded_candidate_pairs": 535,
+  "exact_expansion_match": true,
+  "factored_expansion_median_ns": 139906.5,
+  "explicit_pair_materialization_median_ns": 441917.5,
+  "repetitions": 10,
+  "scope": "separate downstream diagnostic; excluded from primary full-route latency"
+}

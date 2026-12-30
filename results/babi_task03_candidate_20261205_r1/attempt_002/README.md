@@ -1,0 +1,3 @@
+# Attempt 002 — preserved whitespace-sensitive parse
+
+The first completed train-only screen parsed all 900 question records and all 2,700 support references correctly, but reported zero matches to the frozen question-template regex. Inspection of one train question showed trailing whitespace before the tab separator. This is an input-normalization defect, not evidence that the question form differs. The original `profile.json` and checksum manifest are retained here. A whitespace-trimming correction will be committed before rerunning; the preregistered template criterion itself remains unchanged. No validation/test data were accessed.

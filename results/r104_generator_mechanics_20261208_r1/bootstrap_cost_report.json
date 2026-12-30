@@ -1,0 +1,14 @@
+{
+  "ci_calls": 10,
+  "clusters": 4800,
+  "labels_or_task_rows_used": false,
+  "noninferiority_calls": 1,
+  "paired_delta_calls": 4,
+  "peak_rss_kib": 117252,
+  "process_cpu_seconds": 28.640300686,
+  "resamples_per_call": 20000,
+  "seed": 20261208,
+  "status": "PASS_SYNTHETIC_BOOTSTRAP_COST_PROFILE",
+  "total_bootstrap_calls": 15,
+  "wall_seconds": 28.65053462301148
+}

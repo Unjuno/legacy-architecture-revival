@@ -1,0 +1,388 @@
+{
+  "cases": [
+    {
+      "lexical_relation": "equivalent",
+      "natlog": "=",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "equivalent",
+      "natlog": "=",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "premise_concept_subset_hypothesis_concept",
+      "natlog": "@",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "premise_concept_subset_hypothesis_concept",
+      "natlog": "A",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "premise_concept_subset_hypothesis_concept",
+      "natlog": "@",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "premise_concept_subset_hypothesis_concept",
+      "natlog": "A",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "equivalent",
+      "natlog": "=",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "equivalent",
+      "natlog": "=",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "premise_concept_subset_hypothesis_concept",
+      "natlog": "@",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "premise_concept_subset_hypothesis_concept",
+      "natlog": "A",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "premise_concept_subset_hypothesis_concept",
+      "natlog": "@",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "premise_concept_subset_hypothesis_concept",
+      "natlog": "A",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "equivalent",
+      "natlog": "=",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "equivalent",
+      "natlog": "=",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "premise_concept_subset_hypothesis_concept",
+      "natlog": "@",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "premise_concept_subset_hypothesis_concept",
+      "natlog": "A",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "premise_concept_subset_hypothesis_concept",
+      "natlog": "@",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "premise_concept_subset_hypothesis_concept",
+      "natlog": "A",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "hypothesis_concept_subset_premise_concept",
+      "natlog": "A",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "hypothesis_concept_subset_premise_concept",
+      "natlog": "@",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "hypothesis_concept_subset_premise_concept",
+      "natlog": "A",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "hypothesis_concept_subset_premise_concept",
+      "natlog": "@",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "equivalent",
+      "natlog": "=",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "equivalent",
+      "natlog": "=",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "hypothesis_concept_subset_premise_concept",
+      "natlog": "A",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "hypothesis_concept_subset_premise_concept",
+      "natlog": "@",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "hypothesis_concept_subset_premise_concept",
+      "natlog": "A",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "hypothesis_concept_subset_premise_concept",
+      "natlog": "@",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "equivalent",
+      "natlog": "=",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "equivalent",
+      "natlog": "=",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "hypothesis_concept_subset_premise_concept",
+      "natlog": "A",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "hypothesis_concept_subset_premise_concept",
+      "natlog": "@",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "hypothesis_concept_subset_premise_concept",
+      "natlog": "A",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "hypothesis_concept_subset_premise_concept",
+      "natlog": "@",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "no_hypernym_relation",
+      "natlog": "STATIC_FALLBACK_REQUIRED",
+      "polarity": "down"
+    },
+    {
+      "lexical_relation": "equivalent",
+      "natlog": "=",
+      "polarity": "up"
+    },
+    {
+      "lexical_relation": "equivalent",
+      "natlog": "=",
+      "polarity": "down"
+    }
+  ],
+  "cases_checked": 72,
+  "limitations": [
+    "validates the set-inclusion and polarity mapping only; it does not validate WHiC classifier calibration or transfer",
+    "does not implement parser/alignment, edit search, composition, or FraCaS answer mapping",
+    "all non-hypernym and nonmonotone edits require a separately frozen static route or must be rejected"
+  ],
+  "method": "exhaustive nonempty proper predicate extension pairs over a three-element universe",
+  "no_hypernym_prediction": "STATIC_FALLBACK_REQUIRED",
+  "nonmonotone_context": "UNSUPPORTED",
+  "positive_direction_map": {
+    "equivalent": {
+      "down": "=",
+      "up": "="
+    },
+    "hypothesis_concept_subset_premise_concept": {
+      "down": "@",
+      "up": "A"
+    },
+    "premise_concept_subset_hypothesis_concept": {
+      "down": "A",
+      "up": "@"
+    }
+  },
+  "status": "PASS_DATA_FREE_HYPERNYM_POLARITY_MAPPING"
+}

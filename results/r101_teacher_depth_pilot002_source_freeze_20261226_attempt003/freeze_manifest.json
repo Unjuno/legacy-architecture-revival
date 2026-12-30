@@ -1,0 +1,119 @@
+{
+  "files": [
+    {
+      "path": "requirements.txt",
+      "sha256": "98e70034216068902717649b8b14641b7d911dc01693dac68fb3d6c6848ea597"
+    },
+    {
+      "path": "research/R101_TEACHER_DEPTH_PILOT_002_PREREGISTRATION.md",
+      "sha256": "a906ca652e63bf5ca7434326bfd5bcb5bdd012acf34d18f9eee583ac416d2e0d"
+    },
+    {
+      "path": "research/R101_TEACHER_DEPTH_PILOT_002_AMENDMENT_001.md",
+      "sha256": "c665d0bc0a504c62f5f5793b2f26d36ce1da250895ba8acd235c853da1f20a0c"
+    },
+    {
+      "path": "research/R101_TEACHER_DEPTH_PILOT_002_AMENDMENT_002.md",
+      "sha256": "778b9d51b586a5d352383c43102e6cdd03411e586f8531d5f7bb95bae10e3e1a"
+    },
+    {
+      "path": "research/R101_TEACHER_DEPTH_PILOT_002_AMENDMENT_003.md",
+      "sha256": "9706d56564da69d2eb134d6bb1b7a29dc99d34ae0cd85cfd1089386d2edeae85"
+    },
+    {
+      "path": "research/R101_TEACHER_DEPTH_PILOT_002_AMENDMENT_004.md",
+      "sha256": "e13b44da111baa6beab3c82c18e1e1c3ed2e86143ff3a34292ec888e8cc9e965"
+    },
+    {
+      "path": "research/R101_TEACHER_DEPTH_PILOT_002_AMENDMENT_005.md",
+      "sha256": "7b1796d9571e829b722fd63575b29b4836685ea31fba55af6ece96291922641d"
+    },
+    {
+      "path": "research/R101_TEACHER_DEPTH_PILOT_002_AMENDMENT_006.md",
+      "sha256": "72fdad58d166dcc0475191a21ea7a41991b72bcfe6cb37853fe4c9941247b2ac"
+    },
+    {
+      "path": "research/R101_TEACHER_DEPTH_PILOT_002_AMENDMENT_007.md",
+      "sha256": "a1af8201ac6ef531bca713dcf5fd0b049d50109dabc850d51c674248feb570c3"
+    },
+    {
+      "path": "research/R101_TEACHER_DEPTH_PILOT_002_AMENDMENT_008.md",
+      "sha256": "74b8d94389d7ec1e6d40795c2d24647aeb5cd8f345c23cd9b86a33384a0309f8"
+    },
+    {
+      "path": "research/R101_TEACHER_DEPTH_PILOT_002_AMENDMENT_009.md",
+      "sha256": "2c4934dc9ec7567009f20e0953c72c99595902c021be1743852b3a96933398e1"
+    },
+    {
+      "path": "research/R101_TEACHER_DEPTH_PILOT_002_AMENDMENT_010.md",
+      "sha256": "161d44b44aa99b699da34e3964cf0ab435160e32d889900c3e92fdcb0ceb68e3"
+    },
+    {
+      "path": "research/R101_TEACHER_DEPTH_PILOT_002_AMENDMENT_011.md",
+      "sha256": "82f9a298ffec1e28ef7d10228e4b9a58e2f3045234423c1e062c71a07a6bdbf1"
+    },
+    {
+      "path": "research/R101_TEACHER_DEPTH_PILOT_002_EXECUTION.md",
+      "sha256": "f9e741adaa59932715e6753fd35b7e9df9927986711bd62fb1b06dcfa59c0360"
+    },
+    {
+      "path": "experiments/r101_teacher_pilot002/__init__.py",
+      "sha256": "dc5b707dcf90818a986d50c3bdb85643974036a125e9e44420e038e31dedc4eb"
+    },
+    {
+      "path": "experiments/r101_teacher_pilot002/mechanics.py",
+      "sha256": "579692cd3888b4b3f6ad234bae75076ca7427c5cf5e75481733266189ed6ba9e"
+    },
+    {
+      "path": "experiments/r101_teacher_pilot002/model.py",
+      "sha256": "3984ab6add0d95b0653e3110a72cee61b81da743725f35b15d8b015288392d26"
+    },
+    {
+      "path": "experiments/r101_teacher_pilot002/generate_inputs.py",
+      "sha256": "51d6df3d0cc611f1d47d4d8b9696dfadf4c28af48af4cd556422c6ca7461a8ab"
+    },
+    {
+      "path": "experiments/r101_teacher_pilot002/label_inputs.py",
+      "sha256": "644e3a8afcd1ebe20b86a17deb8fab479638dc9a60c68563f4bf42d1a7fb34ef"
+    },
+    {
+      "path": "experiments/r101_teacher_pilot002/train.py",
+      "sha256": "9ae3e1400e6a76ddda913696a9c4a8ce3b2e3c1da0875935a19e8e2355828104"
+    },
+    {
+      "path": "experiments/r101_teacher_pilot002/score.py",
+      "sha256": "0d0ad96e9cee33f6bf89faf7f3246279ed350aa51c874f1b483fd3a075549559"
+    },
+    {
+      "path": "experiments/r101_teacher_pilot002/source_guard.py",
+      "sha256": "4332ee43a0fcb51111f694dc170b79536ac3e2d677e2b97377b653111f6171d5"
+    },
+    {
+      "path": "scripts/audit_r101_teacher_pilot002_mechanics.py",
+      "sha256": "2be465e5d3eaf74197b22ddd341b92966e927c3ba94ff83cf3b6e20bf7d85335"
+    },
+    {
+      "path": "scripts/audit_r101_teacher_pilot002_data.py",
+      "sha256": "7791e2bb10d068b8d76f3199aae2bebdea5a64336742d3537caab36730c22c6a"
+    },
+    {
+      "path": "scripts/smoke_r101_teacher_pilot002.py",
+      "sha256": "08b4b39f00ae43062c2eeaf8e61ae0635b26fdc05ce06c85f7b2099f58f01cf3"
+    },
+    {
+      "path": "scripts/test_r101_teacher_pilot002_label_rng.py",
+      "sha256": "c820db638bfa2b3b969ab9e5504c3efa2db46fc35678ac2cba54a42045618f63"
+    },
+    {
+      "path": "scripts/freeze_r101_teacher_pilot002.py",
+      "sha256": "fcaf376db2ac0e686a24161006796bc5b85abfbb282fdc04ac9cda044b37debc"
+    },
+    {
+      "path": "scripts/replay_r101_teacher_pilot002.py",
+      "sha256": "8bbd9e5026c3caf9aa7a557a5d1fcfd8de4af2fc5508e9c40bd3b681d6a85d50"
+    }
+  ],
+  "git_commit": "8be33f96ca05b858eebfc8c37f72889f0f8c7e6d",
+  "stage": "FROZEN_BEFORE_DATA",
+  "study_id": "R101_TEACHER_DEPTH_PILOT_002"
+}

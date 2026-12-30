@@ -1,0 +1,47 @@
+{
+  "benchmark_median_seconds": {
+    "ngram": 191.2396697889999,
+    "wfa": 29.021392080001533
+  },
+  "book_length_terciles": [
+    {
+      "book_count": 34,
+      "label": "shortest_tercile",
+      "mean_wfa_minus_ngram_bpb": 2.1289346584054556
+    },
+    {
+      "book_count": 33,
+      "label": "middle_tercile",
+      "mean_wfa_minus_ngram_bpb": 2.169388509348031
+    },
+    {
+      "book_count": 33,
+      "label": "longest_tercile",
+      "mean_wfa_minus_ngram_bpb": 2.1453391366041568
+    }
+  ],
+  "byte_weighted_difference_wfa_minus_ngram_bpb": 2.1232964975156774,
+  "inference_process_peak_rss_kib": {
+    "ngram": 363148,
+    "wfa": 363148
+  },
+  "mean_paired_book_difference_wfa_minus_ngram_bpb": 2.1476979070220765,
+  "paired_book_bootstrap_95_ci": [
+    2.124378124095392,
+    2.1708719640107215
+  ],
+  "serialized_model_bytes": {
+    "ngram": 15500016,
+    "wfa": 8672
+  },
+  "status": "FAIL",
+  "test_books": 100,
+  "test_ngram_bpb": 2.2019188942613783,
+  "test_utf8_bytes": 41289101,
+  "test_wfa_bpb": 4.325215391777055,
+  "throughput_bytes_per_second": {
+    "ngram": 215902.38597230078,
+    "wfa": 1422712.6281944301
+  },
+  "wfa_speedup_over_ngram": 6.589610493591104
+}
