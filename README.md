@@ -1,3 +1,5 @@
+**[R729–730](results/r729/README.md) · Feedback under noise** — At eight labels, adaptive probing gained 2.39 points over fixed greedy selection. The two-point gate remains uncertain. Exact grid analysis found gains concentrated under asymmetric errors.
+
 **[R727–728](results/r727/README.md) · Active collision probes** — Four designed binary observations identify all 15 rules without noise and gained 10.91 points over equal-length random probes with noise. At sparse graph endpoints, empty matches inflated exact agreement.
 
 **[R725–726](results/r725/README.md) · Hidden collision errors** — With 32 markers at one concept, integration and random rules both matched firing 99.6% of the time. Exact evidence agreement was 45.3% versus 6.6%.
