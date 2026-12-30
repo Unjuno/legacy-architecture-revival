@@ -6,7 +6,10 @@ from r709 import LOG, NODES, WEIGHTS
 
 
 def mixture(cal):
-    v = np.exp(cal @ LOG)
+    return integrate(np.exp(cal @ LOG))
+
+
+def integrate(v):
     a,b = v[:,SELF].mean(1),v[:,OTHER].mean(1)
     mass = WEIGHTS*np.prod(b[...,None]+(a-b)[...,None]*NODES,axis=0)
     return np.r_[mass@NODES,mass@(1-NODES),np.zeros(10)]/mass.sum()

@@ -47,6 +47,10 @@ def execute(obs,orders,bags,encode,model,m,summary=hist):
         x = model[2]
     mid = now()
     v = np.exp(encode(obs[32:])@LOG)
+    return readout(v,x,orders,bags,mid)
+
+
+def readout(v,x,orders,bags,mid):
     scores = np.empty((20,15))
     scores[:,SELF] = v[:,SELF]@x[:5]/5
     scores[:,OTHER] = v[:,OTHER]@x[5:]/10
