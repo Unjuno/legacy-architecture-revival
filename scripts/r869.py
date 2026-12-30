@@ -11,12 +11,13 @@ universe = sorted(grammar(12))
 def stream(seed,first,n):
     rng = random.Random(str(seed)+'churn')
     banks = [first]
-    for _ in range(15):
+    for revision in range(15):
         old = set(banks[-1])
         positions = rng.sample(range(175),64)
         choices = rng.sample([t for t in universe if t not in old],64)
         new = [(a,b,c) for a,b,c in banks[-1]]
-        for j,t in zip(positions[:n],choices):
+        count = n if isinstance(n,int) else n[revision]
+        for j,t in zip(positions[:count],choices):
             new[j] = t
         banks.append(new)
     return banks
