@@ -6,14 +6,14 @@ import json
 import numpy as np
 
 
-def analyze(rows,first=79201,arms=('original','sensor','projection','both'),rng_seed=792):
+def analyze(rows,first=79201,arms=('original','sensor','projection','both'),rng_seed=792,calls=31,alpha=.025):
     ordered = sorted(rows,key=lambda r:(r['seed'],r['kind']))
     assert [(r['seed'],r['kind']) for r in ordered]==[
         (s,k) for s in range(first,first+16) for k in ('copies','dense')]
     for r in ordered:
         assert len(r['counts'])==16 and len(r['orders'])==5
         assert all(sorted(o)==sorted(arms) for o in r['orders'])
-        assert all(len(r[a])==5 and all(t['calls']==31 for t in r[a]) for a in arms)
+        assert all(len(r[a])==5 and all(t['calls']==calls for t in r[a]) for a in arms)
     ix = np.random.default_rng(rng_seed).integers(16,size=(10000,16))
     report = dict(events=sum(sum(r['counts']) for r in ordered))
     for field in ('build','total'):
@@ -22,7 +22,7 @@ def analyze(rows,first=79201,arms=('original','sensor','projection','both'),rng_
             x = np.array([median(t[field] for t in r[arm]) for r in ordered]).reshape(16,2)/1e6
             if arm==arms[0]:
                 base = x
-            lo,hi = np.quantile(x[ix].sum((1,2))/base[ix].sum((1,2)),[.0125,.9875])
+            lo,hi = np.quantile(x[ix].sum((1,2))/base[ix].sum((1,2)),[alpha/2,1-alpha/2])
             out[arm] = dict(ms=x.mean(),median=np.median(x),span=[x.min(),x.max()],
                             graph_ms=x.mean(0).tolist(),ratio=x.mean()/base.mean(),ci=[lo,hi])
         report[field] = out

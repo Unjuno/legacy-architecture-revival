@@ -1,3 +1,5 @@
+**[R791–793](results/r791/README.md) · Direct collision output** — On synthetic FAUSTUS graphs, a local one-bit sensor and direct unlabeled output reduced mean full time from 14.70 to 9.83 ms. Direct projection accounted for most of the gain. Threshold bits alone cannot recover labels.
+
 **[R788–790](results/r788/README.md) · Robust collision acquisition** — One wrong threshold answer requires exactly 31 adaptive or 45 fixed probes for unrestricted support. Feedback reduced local acquisition and compilation time by 29.2%. Full graph speedup remains uncertain.
 
 **[R784–787](results/r784/README.md) · Collision support** — Counting distinct marker pairs before emitting one bit identifies all 32768 rule supports in 15 probes. The threshold code matched unlabeled proposals on 384 synthetic FAUSTUS graph batches. Ordinary any-event observations cannot distinguish all supports.
