@@ -37,6 +37,7 @@ def plan(v,w,k,arm,coef=None,examples=None):
             return 0,v[ids[0]]
         mass = sum(w[i] for i in ids)
         scores = []
+        local = []
         for j in free:
             bit = 1<<j
             left = tuple(i for i in ids if not i&bit)
@@ -60,13 +61,16 @@ def plan(v,w,k,arm,coef=None,examples=None):
                 diff = sum((w[i]+w[i+bit])*(v[i]^v[i+bit]).bit_count() for i in left)/mass
                 f = (influence,settled,diff,influence**2,settled*influence)
                 if arm=='dp':
-                    examples.append((f,(a+b)/mass))
+                    local.append((f,a+b))
                     continue
                 score = sum(c*x for c,x in zip(coef,f))
             if j==free[0] or score<best:
                 best = score
                 choice = j,left,right,rest
         if arm=='dp':
+            if examples is not None:
+                optimum = min(c for _,c in local)
+                examples.extend((f,(c-optimum)/mass) for f,c in local)
             return min(scores,key=lambda s:s[0])
         j,left,right,rest = choice
         a,l = solve(left,rest)
