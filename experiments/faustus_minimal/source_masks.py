@@ -2,10 +2,10 @@
 from .column_queries import compile_columns, START, ACCEPT, label_map
 
 
-def compile_sources(graph, table, persistent=True):
+def compile_sources(graph, table, persistent=True, *, lazy=False):
     rules = label_map(table)
     states = {name:s for s,names in ACCEPT.items() for name in names}
-    _,previous = compile_columns(graph,True)
+    _,previous = compile_columns(graph,True,lazy)
     cache = {}
 
     def sources(node,state):

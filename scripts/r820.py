@@ -71,14 +71,14 @@ def timed(g,jobs,m,builder=build):
     return out,[end-start,ready-start,done-ready,end-done]
 
 
-def measure(root,source=stream,methods=arms,builder=build,seed=820):
+def measure(root,source=stream,methods=arms,builder=build,seed=820,lengths=counts):
     rng = random.Random(seed)
     with (root/'runs.jsonl').open('x') as f:
         for key,g,jobs in source():
             expected = [truth(g,o,q) for o,q in jobs]
             row = dict(key=key,jobs=jobs,expected=expected)
             gc.collect()
-            for n in rng.sample(counts,len(counts)):
+            for n in rng.sample(lengths,len(lengths)):
                 row[n] = {m:[] for m in methods}
                 for _ in range(5):
                     for m in rng.sample(methods,len(methods)):

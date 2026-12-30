@@ -16,7 +16,7 @@ def builder(g,m):
     return compile_sources(g,acquire(),m=='cached')
 
 
-def profile(root):
+def profile(root,cases=cases,arms=arms,builder=builder):
     with (root/'peaks.jsonl').open('x') as f:
         for key,g,jobs in cases():
             row = dict(key=key)
