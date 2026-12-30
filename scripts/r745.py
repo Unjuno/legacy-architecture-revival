@@ -12,7 +12,7 @@ def split(cells,mask):
 
 
 @lru_cache(None)
-def separate(cell):
+def separate(cell,budget=4):
     unique = {}
     for i,m in enumerate(MASKS):
         v = min(cell&m,cell&~m)
@@ -32,7 +32,7 @@ def separate(cell):
                 if rest is not None:
                     return [unique[probes[j]]]+rest
         return None
-    return search((cell,),4,0)
+    return search((cell,),budget,0)
 
 
 def run():
