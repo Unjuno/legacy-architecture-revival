@@ -7,14 +7,14 @@ from r709 import GRID, RATES, SELF, OTHER, task, save, Path, random, sys
 from r707 import PAIRS
 
 
-def replay(batch, j):
+def replay(batch, j, observed_rates=None):
     active, labels = [], []
     for key, rows, _ in batch:
         for bag, y, u in rows:
             pairs = set(combinations(bag,2))
             assert y == (PAIRS[key] in pairs)
             active.append([pair in pairs for pair in PAIRS])
-            labels.append(y != (u < RATES[j][int(not y)]))
+            labels.append(y != (u < (observed_rates or RATES[j])[int(not y)]))
     v = np.array(active).reshape(52,8,15)
     y = np.array(labels).reshape(52,8,1)
     scores, masses = [], []
@@ -34,6 +34,8 @@ def replay(batch, j):
         scores.append(likelihood[32:])
     w = np.array(masses)/sum(masses)
     joint = np.average(scores,axis=0,weights=w)
+    if observed_rates is not None:
+        j = int(w.argmax())
     return w,np.round(np.log([fixed,scores[0],joint,scores[j]]),10)
 
 
