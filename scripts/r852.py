@@ -2,7 +2,8 @@
 from itertools import product
 from sklearn.neural_network import MLPRegressor
 from r851 import Path,sys,json,grammar,compile_lanes,sqlite3,clock,random,subprocess
-from r845 import task,np,sklearn
+from r845 import task,np
+import sklearn
 from experiments.faustus_minimal.threshold_hits import bind,fused,lanes
 
 arms = ('fixed','mid','direct','project','gold')
