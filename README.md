@@ -1,3 +1,5 @@
+**[R719–720](results/r719/README.md) · Within-task agreement** — Fused calibration saved about 21% of episode time versus integration. The observed 0.78-point recovery loss remains uncertain against a one-point tolerance.
+
 **[R717–718](results/r717/README.md) · Structure-aware calibration** — Preserving marker multiplicities gained 2.13 points over counts alone but missed the accuracy gate versus integration. An exact ambiguity became a tie at runtime precision.
 
 **[R715–716](results/r715/README.md) · Limits of count compression** — Histogram calibration cut episode time by 38.7% but lost 3.80 points of rule recovery. Two exact examples show how count totals can erase population identity.

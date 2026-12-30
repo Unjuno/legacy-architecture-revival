@@ -71,6 +71,12 @@ def check(root, *, agreement=False):
     status = ('UNCERTAIN' if lo==hi else 'PASS' if lo>=threshold else
               'FAIL' if hi<threshold else 'UNCERTAIN')
     loss = (h[:,0,:,0]-h[:,2,:,0]).mean()
+    if agreement:
+        gaps = (h[:,0,:,0]-h[:,2,:,0]).mean(1).reshape(125,6)
+        rng = np.random.default_rng(71998)
+        draws = [gaps[np.arange(125)[:,None],rng.integers(6,size=(100,125,6))].mean((1,2))
+                 for _ in range(100)]
+        print("Exploratory loss interval",np.quantile(draws,[.025,.975]))
     ratio = ns[:,2].mean()/ns[:,0].mean()
     report = dict(offline_mean_ns=np.mean(offline,0).tolist(),hits=h.sum((0,2)).tolist(),flips=[(diff==i).sum((0,1)).tolist() for i in (1,-1,0)],
                   mean_ns=ns.mean(0).tolist(),stage_medians_ns=np.median(t,axis=(0,2)).tolist(),
