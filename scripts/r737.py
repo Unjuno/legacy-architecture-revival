@@ -15,7 +15,7 @@ def features(truth,prefix):
 
 def scores(truth,table,bags):
     codes = np.array([8,4,2,1],dtype=np.uint8)@truth[bags]
-    return table[np.arange(16)[:,None,None],np.arange(15),codes].max(2).sum(2)
+    return table[np.arange(16)[:,None,None],np.arange(truth.shape[1]),codes].max(2).sum(2)
 
 
 def train(seed):

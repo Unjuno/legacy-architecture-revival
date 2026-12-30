@@ -13,7 +13,7 @@ def cache(pos,prefix):
     for bit in (1,2,4,8):
         yes = np.where((codes&bit)[:,None],20-miss,alarm)
         likelihood *= np.where((codes&bit)[None,:,None],yes[:,None],20-yes[:,None])
-    mass = (prefix.reshape(-1,5)@likelihood.reshape(-1,5).T).reshape(16,15,16,16)
+    mass = (prefix.reshape(-1,5)@likelihood.reshape(-1,5).T).reshape(16,prefix.shape[1],16,16)
     return truth,mass
 
 

@@ -7,7 +7,7 @@ ARMS = (0,1,236,504)
 
 def expand(weights,pos):
     return np.stack((weights*(20-pos),weights*pos),axis=-3).reshape(
-        *np.broadcast_shapes(weights.shape,pos.shape)[:-3],-1,15,5)
+        *np.broadcast_shapes(weights.shape,pos.shape)[:-3],-1,*weights.shape[-2:])
 
 
 def prepare():
@@ -52,8 +52,8 @@ def compile_policy(pos,prefix,choices):
     for i,ids in enumerate(choices.T):
         nodes.extend(np.repeat(ids,1<<i).tolist())
         w = expand(w,pos[ids,None])
-    totals = w.reshape(256,15,5).sum(2)
-    masks = (totals==totals.max(1,keepdims=True))@(1<<np.arange(15))
+    totals = w.reshape(256,*prefix.shape[-2:]).sum(2)
+    masks = (totals==totals.max(1,keepdims=True))@(1<<np.arange(prefix.shape[1]))
     return [batches(nodes,(4,4)),masks.tolist()]
 
 
