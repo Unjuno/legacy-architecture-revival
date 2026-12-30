@@ -1,3 +1,5 @@
+**[R842](results/r842/README.md) · Selective evidence** — Exact single-query answers needed 0.099 reads on average under the synthetic mixture. Gating saved 69.1% with in-memory SQLite. Dictionary savings remained uncertain.
+
 **[R841](results/r841/README.md) · Cross-size rule generation** — With one pair hidden, majority plus fitted rules reached the 97.884% hit ceiling under a two-density prior. Neural edge proposals matched every vote at higher cost.
 
 **[R839–840](results/r839/README.md) · Missing collision evidence** — With one pair hidden, direct generation reached 93.98% hit accuracy versus 95.76% for majority plus fitted rules. Under orbit holdout every exact training match on the nine visible bits implied the wrong missing bit.
