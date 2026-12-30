@@ -15,8 +15,8 @@ def execute(a,n,x,h,q,read,rules):
     return eager(x,h,q,read,rules,a=='support')
 
 
-def tasks():
-    for seed in range(84601,84617):
+def tasks(first=84601):
+    for seed in range(first,first+16):
         rng = random.Random(seed)
         for i in range(32):
             for n,k in [(5,8),(12,48)]:
