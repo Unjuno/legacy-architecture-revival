@@ -6,11 +6,13 @@ from r710 import dense
 from r715 import TEST, panels, np, Path, sys, save, noisy, LOG, SELF
 
 
-def check(root):
+def check(root, *, agreement=False):
+    first = 71901 if agreement else 71701
+    threshold = .005 if agreement else .01
     hits,timings,setup,offline = [],[],[],[]
-    for seed in range(71701,71706):
+    for seed in range(first,first+5):
         raw = json.loads((root/f'{seed}.json').read_text())
-        old = json.loads(Path(f'results/r715/{seed-200}.json').read_text())
+        old = json.loads(Path(f'results/r{(first-1)//100-2}/{seed-200}.json').read_text())
         w,b,_ = [np.array(a) for a in old['model']]
         u,d,_ = [np.array(a) for a in raw['model']]
         offline.append(raw['offline'])
@@ -18,7 +20,6 @@ def check(root):
             _,ref = replay(batch,0,rates)
             obs = [noisy(rows,rates) for _,rows,_ in batch]
             counts = np.array([[y for _,y in row] for row in obs[:32]]).sum(1)
-            x = np.maximum(w[:,counts].sum(1)+b,1e-8)
             extra = []
             for row in obs[:32]:
                 for bag,y in row:
@@ -26,7 +27,20 @@ def check(root):
                     repeat = sum(i==j for i,j in pairs)
                     distinct = len({i for pair in pairs for i in pair})
                     extra.append(9+8*(distinct-1)+2*repeat+y)
-            z2 = np.maximum(u[:,list(counts)+extra].sum(1)+d,1e-8)
+            base = list(counts)
+            augmented = base+extra
+            if agreement:
+                base = augmented
+                best = []
+                for row in obs[:32]:
+                    observed = [(set(combinations(bag,2)),y) for bag,y in row]
+                    scores = [sum((k in pairs)==y for pairs,y in observed) for k in PAIRS]
+                    a = max(scores[i] for i in SELF)
+                    bmax = max(v for i,v in enumerate(scores) if i not in SELF)
+                    best.append(49+9*a+bmax)
+                augmented = base+best
+            x = np.maximum(w[:,base].sum(1)+b,1e-8)
+            z2 = np.maximum(u[:,augmented].sum(1)+d,1e-8)
             v = np.exp(dense(obs[32:])@LOG)
             scores = [ref[2]]
             for z in (x/x.sum(),z2/z2.sum()):
@@ -42,20 +56,20 @@ def check(root):
                     assert pick==keys[i] and (PAIRS[pick] in pairs)==fired[i]
                     hits.append([int(key==pick),int((PAIRS[key] in pairs)==fired[i])])
             timings.append(times)
-            common,extra_ns = raw['setup']
-            setup.append((common+np.array([0,0,extra_ns]))/150)
+            costs = raw['setup']
+            setup.append(np.cumsum(costs if agreement else [costs[0],0,costs[1]])/150)
     h = np.array(hits).reshape(750,3,20,2)
     t = np.array(timings)
     assert t.shape==(750,3,3,2) and t.min()>0
     ns = np.median(t.sum(3),axis=2)+np.array(setup)
     diff = h[:,2]-h[:,1]
     d = diff[:,:,0].mean(1).reshape(125,6)
-    rng = np.random.default_rng(71799)
+    rng = np.random.default_rng(first+98)
     samples = [d[np.arange(125)[:,None],rng.integers(6,size=(100,125,6))].mean((1,2))
                for _ in range(100)]
     lo,hi = np.quantile(samples,[.025,.975])
-    status = ('UNCERTAIN' if lo==hi else 'PASS' if lo>=.01 else
-              'FAIL' if hi<.01 else 'UNCERTAIN')
+    status = ('UNCERTAIN' if lo==hi else 'PASS' if lo>=threshold else
+              'FAIL' if hi<threshold else 'UNCERTAIN')
     loss = (h[:,0,:,0]-h[:,2,:,0]).mean()
     ratio = ns[:,2].mean()/ns[:,0].mean()
     report = dict(offline_mean_ns=np.mean(offline,0).tolist(),hits=h.sum((0,2)).tolist(),flips=[(diff==i).sum((0,1)).tolist() for i in (1,-1,0)],
