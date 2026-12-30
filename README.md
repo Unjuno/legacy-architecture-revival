@@ -1,3 +1,5 @@
+**[R758–761](results/r758/README.md) · Clean cost at robust depth 16** — With the first 13 all-negative probes fixed as a multiset, 7.00 clean questions on average is optimal. Learned ordering produced more valid candidates but lost to simple swaps after selection.
+
 **[R753–757](results/r753/README.md) · Exact one-error limit** — With one arbitrary wrong answer, the 35-rule task requires exactly 16 adaptive probes in the worst case. A 17-probe greedy tree uses fewer questions on average when answers are clean.
 
 **[R747–752](results/r747/README.md) · Exact acquisition limit** — Identifying one of 35 synthetic triple rules requires exactly nine noiseless probes in the worst case. Four rounds suffice. Allowing one arbitrary wrong answer raises the lower bound to eleven.
