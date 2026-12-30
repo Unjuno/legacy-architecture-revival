@@ -11,14 +11,14 @@ def high(old,new):
     return sum(old[i]!=new[i] for i in range(16))>2
 
 
-def execute(a,p,data,banks):
-    direct = a=='adj' or high(banks[0],banks[1])
+def execute(a,p,data,banks,probe=None):
+    direct = a=='adj' or (probe(0) if probe else high(banks[0],banks[1]))
     ks = posterior(data[0][0][1],p)
     bank = None if direct else compile_bank(banks[0])
     stop = 0 if direct else len(banks)
     masks = []
     for j,((_,x),q) in enumerate(zip(data,banks)):
-        if not direct and j>1 and a=='monitor' and high(banks[j-1],q):
+        if not direct and j>1 and a=='monitor' and (probe(j-1) if probe else high(banks[j-1],q)):
             stop = j
             direct = True
             bank = None
