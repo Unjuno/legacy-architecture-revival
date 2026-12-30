@@ -1,3 +1,5 @@
+**[R902–903](results/r902/README.md) · Latent family shift** — The simple prior missed the accuracy margin on uniform pairs. With pair components included, fixed weights stayed within 0.10 pp of learned weights on fresh pair tasks.
+
 **[R900–901](results/r900/README.md) · Removing prior fitting** — On the shared-cutoff mixture, a fixed .5 copy probability matched the local accuracy and latency requirements vs fitting 128 tasks. The known family and online probe inference remain necessary to this implementation.
 
 **[R898–899](results/r898/README.md) · Small-data repair** — At 128 training tasks, logical repair fixed 3,609 signed-model errors but only 20 categorical errors. The small categorical model missed a conclusive quality verdict.
