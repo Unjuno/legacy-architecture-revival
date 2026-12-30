@@ -11,7 +11,7 @@ P = np.where(BITS[:,:,None],20-M,A)
 L = np.where(BITS[:,None,:,None],P,20-P).prod(2)
 
 
-def check_seed(seed,raw,greedy):
+def check_seed(seed,raw,greedy,arms=ARMS):
     probs = []
     for i in range(16):
         rng = np.random.default_rng([seed,i])
@@ -22,7 +22,7 @@ def check_seed(seed,raw,greedy):
         values = mass.max(-1).sum(0)
         probs.append((bags,mass,values))
     rows = []
-    for n in ARMS:
+    for n in arms:
         rec = raw['arms'][str(n)]
         (first,second),masks = rec['policy']
         assert first==[FIRST] and len(second)==16 and len(masks)==256
