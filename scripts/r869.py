@@ -11,7 +11,7 @@ universe = sorted(grammar(12))
 def stream(seed,first,n):
     rng = random.Random(str(seed)+'churn')
     banks = [first]
-    for revision in range(15):
+    for revision in range(15 if isinstance(n,int) else len(n)):
         old = set(banks[-1])
         positions = rng.sample(range(175),64)
         choices = rng.sample([t for t in universe if t not in old],64)

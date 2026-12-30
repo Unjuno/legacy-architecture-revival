@@ -3,7 +3,7 @@ from r867 import Path,sys,json,clock,random,subprocess,adjacency,compile_bank,ev
 from r854 import sample,posterior,task,grammar,sqrt,combinations
 
 
-def panel(s):
+def panel(s,count=16):
     rng = random.Random(s)
     start = clock()
     train = [sample(rng,7,.8)[0] for _ in range(1024)]
@@ -12,7 +12,7 @@ def panel(s):
     p = sqrt((6*matched/(21*1024)-1)/5)
     times = [ready-start,clock()-ready]
     q = rng.sample(sorted(grammar(12)),175)
-    data = [(sample(rng,12,.8),task(rng,12,48)[0]) for _ in range(16)]
+    data = [(sample(rng,12,.8),task(rng,12,48)[0]) for _ in range(count)]
     return p,times,q,data
 
 
