@@ -9,11 +9,16 @@ def check(rows):
     lo,hi = report['total']['direct']['ci']
     report['status'] = 'PASS' if hi<=.85 else 'FAIL' if lo>.85 else 'UNCERTAIN'
     report['vs_tuple'] = analyze(rows,79401,('tuple','direct','stream','retained','batch'),794,1,.05)['total']['direct']
-    report['peak'] = {}
+    report['peak'] = peak_summary(rows,arms)
+    return report
+
+
+def peak_summary(rows,arms):
+    peaks = {}
     for arm in arms:
         x = np.array([r['peak'][arm] for r in rows])
-        report['peak'][arm] = dict(mean=x.mean(),median=np.median(x),span=[int(x.min()),int(x.max())])
-    return report
+        peaks[arm] = dict(mean=x.mean(),median=np.median(x),span=[int(x.min()),int(x.max())])
+    return peaks
 
 
 if __name__=='__main__':

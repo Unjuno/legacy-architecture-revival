@@ -50,3 +50,34 @@ def project_stream(table, *, tuples=False):
                 out.add((r['concept'], (u,v) if u<v else (v,u), (r['shape_a'],r['shape_b'])))
             return out
     return project
+
+
+def compile_records(table, *, nested=True):
+    """Materialize ordered records. Nested output borrows immutable marker tuples."""
+    table = tuple(table)
+    compile_table(table)
+
+    def execute(accepted):
+        out = []
+        for concept, entries in accepted.items():
+            if len(entries)<2:
+                continue
+            groups = defaultdict(list)
+            for entry in entries:
+                groups[entry[1]].append(entry)
+            for left,right,labels in table:
+                if left not in groups or right not in groups:
+                    continue
+                pairs = (combinations(groups[left],2) if left==right
+                         else product(groups[left],groups[right]))
+                for a,b in pairs:
+                    if a[0]!=b[0]:
+                        for label in labels:
+                            out.append((concept,a,b,label) if nested else positional(concept,a,b,label))
+        return out
+    return execute
+
+
+def dictionaries(records):
+    """Expand nested records when legacy dictionary consumers require it."""
+    return [dict_literal(*r) for r in records]
