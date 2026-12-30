@@ -1,3 +1,5 @@
+**[R800–801](results/r800/README.md) · Reverse marker queries** — One Boolean probe including incoming index construction took 88 vs 139 µs on average. Sparse graphs favored unindexed forward traversal. With grouped indexes supplied, forward won at 24 probes.
+
 **[R798–799](results/r798/README.md) · Shared Boolean traversal** — Six FAUSTUS label probes took 40% less time than cached shape traversal on synthetic graphs. With reusable plans the saving persisted at six but a single probe took 1.93× as long.
 
 **[R794–797](results/r794/README.md) · Output contracts** — Direct projected events saved 23.3% vs dictionary streaming. Sharing marker entries saved 16.5% for full labeled output but did not improve the existing Boolean query. Its compiled transitions matched the supplied regex exactly.

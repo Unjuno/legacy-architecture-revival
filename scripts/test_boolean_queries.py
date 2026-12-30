@@ -3,6 +3,8 @@ from r798 import answer,acquire,truth,modes,cases,label_map
 from r799 import build,arms
 from check_r798 import independent_accepts,independent_collisions
 from experiments.faustus_minimal.boolean_queries import collision
+from experiments.faustus_minimal.reverse_queries import incoming,reverse
+from experiments.faustus_minimal.indexed_forward import outgoing,forward
 
 def test_bits():
     for x in range(16):
@@ -21,6 +23,8 @@ def test_reuse():
                 hits = {(t,l) for t,_,_,l in independent_collisions(independent_accepts(graph,origins))}
                 expected = [x in hits for x in q]
                 assert truth(graph,origins,q)==expected
+                assert reverse(incoming(graph),origins,q,table)==expected
+                assert forward(outgoing(graph),origins,q,table)==expected
                 for run in runners:
                     assert run(graph,origins,q)==expected
                 for mode in modes:
