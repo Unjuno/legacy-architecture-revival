@@ -1,3 +1,5 @@
+**[R713–714](results/r713/README.md) · Predictive evidence** — Supplying posterior probabilities improved neural rule recovery by 2.51 points. Analytic ranking still recovered 123 more rules and was faster in all five fits.
+
 **[R712](results/r712/README.md) · Learned rule selection** — With cached features and identical execution, direct decoding lost 2.86 points of exact recovery and took 8.9% longer than classical integration on 15,000 synthetic queries.
 
 **[R710–711](results/r710/README.md) · Off-grid noise** — Selecting one regime missed the speed target. Caching finite features accelerated the same classical averaging pipeline 4.70–5.15× including setup over 150 episodes, preserving all 15,000 choices.
