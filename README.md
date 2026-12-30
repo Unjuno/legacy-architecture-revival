@@ -1,3 +1,5 @@
+**[R880–881](results/r880/README.md) · Monitoring cost** — Monitoring added 4.25%. Supplying flags without charging preparation still left the frozen rule 0.05% slower than retirement on the mixture.
+
 **[R879](results/r879/README.md) · Remaining uses** — Skipping late rebuilds changed 20 of 192 panels. Waiting five with this guard took 2.00% longer than retirement.
 
 **[R877–878](results/r877/README.md) · Rebuilding query banks** — Cost-trained decisions took 3.48% longer than permanent retirement across three regimes. Free selection by true persistence saved only 2.80% on the recorded panels.
