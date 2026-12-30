@@ -24,11 +24,11 @@ def verify(rows,source=stream,arms=arms,build=build):
     return np.array(shares)
 
 
-def analyze(rows,shares,arms=arms,seed=820,threshold=.95):
+def analyze(rows,shares,arms=arms,seed=820,threshold=.95,lengths=counts,controls=1):
     assert len(rows)==96
     ix = np.random.default_rng(seed).integers(16,size=(10000,16))
     report = {}
-    for n in counts:
+    for n in lengths:
         positives = np.array([np.mean(r['expected'][:n]) for r in rows])
         t = np.array([[r[str(n)][m] for m in arms] for r in rows])
         assert t.shape==(96,4,5,4) and (t>0).all()
@@ -41,7 +41,7 @@ def analyze(rows,shares,arms=arms,seed=820,threshold=.95):
             draws = a.reshape(16,-1,4,4).mean(1)[ix].mean(1)
             baseline = a[:,0,0].mean()
             denom = draws[:,0,:]
-            if seed==821:
+            if controls==2:
                 baseline = min(baseline,a[:,1,0].mean())
                 denom = draws[np.arange(len(draws)),draws[:,:2,0].argmin(1)]
             ratios = draws[:,3,:]/denom

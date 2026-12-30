@@ -1,3 +1,5 @@
+**[R820–823](results/r820/README.md) · Reusable inverse relations** — Caching reachable sources on static graphs saved 43.1% with fourfold target reuse and unique full questions. With distinct targets in a paired stress test it cost 23.5% more.
+
 **[R817–819](results/r817/README.md) · Compiled adjacency columns** — Allocating lists only for occupied buckets cut cold time 7.9% and mean six-probe Python allocation peak 21.5% under fixed routing at 96 nodes. The 5% timing gate remained uncertain on 48/80 nodes.
 
 **[R814–816](results/r814/README.md) · Routing headroom** — At 48 and 80 nodes direct generation missed the 5% gate. Even hindsight selection over the same 64 slots and three fixed actions left only 1.98% projected savings over pooling on this timing matrix.

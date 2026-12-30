@@ -36,7 +36,7 @@ def trace(g,jobs,expected):
 def check(root):
     rows = list(map(json.loads,(root/'runs.jsonl').read_text().splitlines()))
     peaks = list(map(json.loads,(root/'peaks.jsonl').read_text().splitlines()))
-    result = analyze(rows,verify(rows,cases,arms,builder),arms,821,.90)
+    result = analyze(rows,verify(rows,cases,arms,builder),arms,821,.90,controls=2)
     traces = []
     for p,r,(key,g,jobs) in zip(peaks,rows,cases(),strict=True):
         assert p['key']==list(key) and all(p[m]>0 for m in arms)
