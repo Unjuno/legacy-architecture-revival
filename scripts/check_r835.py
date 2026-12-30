@@ -10,8 +10,8 @@ def expected(g,o,q):
     return [x in pairs for x in q]
 
 
-def replay(seed,i,n):
-    g,o,q,e = case(seed,i)
+def replay(seed,i,n,source=case):
+    g,o,q,e = source(seed,i)
     h,d = stage(g,e[:n])
     ref = {u:list(row) for u,row in g.items()}
     for u,j,edge in e[:n]:

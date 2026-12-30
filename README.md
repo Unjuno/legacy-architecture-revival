@@ -1,3 +1,5 @@
+**[R835–837](results/r835/README.md) · Graph revisions** — With a live parent, 32 edge replacements and first answers were 5.18× faster with patching than rebuilding (1.56× speedup including initial setup). Overlap RSS fell only 4.15%. All 48 targeted reversals passed.
+
 **[R833–834](results/r833/README.md) · Resident plans** — At 64 live plans hybrid buckets lowered mean process RSS by 22.6% in the skew panel. In a separate ownership test, keeping the original graphs reduced percentage savings from 22.9% to 9.3%, with about 5 MiB saved either way.
 
 **[R831–832](results/r831/README.md) · Concentrated destinations** — At 75% redirection, incremental tuples took 1.56× the build time of append-then-freeze. A hybrid limited short-prefix copying and reduced mean traced peak by 39.7% vs lists at comparable aggregate session time.
