@@ -83,11 +83,12 @@ def choose(a,v,w,z,model):
     return p if a=='direct' else greedy(v,w,p[0])
 
 
-def run(root):
+def run(root,planner=None):
     meta = dict(revision=subprocess.getoutput('git rev-parse HEAD'),
                 versions=[sys.version,np.__version__,sklearn.__version__],training=[])
     with (root/'runs.jsonl').open('x') as f:
-        for seed in range(84301,84306):
+        for seed in (range(84301,84306) if planner is None else range(84401,84406)):
+            insert = random.Random(str(seed)+"insert")
             train = random.Random(str(seed)+'train')
             test = random.Random(str(seed)+'test')
             order = random.Random(seed)
@@ -105,9 +106,12 @@ def run(root):
                 start = clock()
                 v,w,z = prepare(5,*task)
                 row = dict(seed=seed,task=task,prepare_ns=clock()-start)
-                for a in order.sample(arms,len(arms)):
+                sequence = order.sample(arms,len(arms))
+                if planner is not None:
+                    sequence.insert(insert.randrange(6),"backward")
+                for a in sequence:
                     start = clock()
-                    p = choose(a,v,w,z,model)
+                    p = planner(v,w) if a=="backward" else choose(a,v,w,z,model)
                     assert p in policies
                     tree = compile_policy(p,v)
                     built = clock()
