@@ -1,3 +1,5 @@
+**[R884](results/r884/README.md) · Collision knowledge** — The fitted posterior stayed within 0.25 pp of a Boolean MLP on correlated tasks. When correlation disappeared, midpoint accuracy was highest among practical arms.
+
 **[R882–883](results/r882/README.md) · Prior stability** — With the same history filter, the generated rule saved an estimated 0.22% vs waiting three steps in the shared-cost replication. Both studies missed the 5% target against this control.
 
 **[R880–881](results/r880/README.md) · Monitoring cost** — Monitoring added 4.25%. Supplying flags without charging preparation still left the frozen rule 0.05% slower than retirement on the mixture.
