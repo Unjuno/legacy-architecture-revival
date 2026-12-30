@@ -11,6 +11,11 @@ def compile_sources(graph, table, persistent=True, *, lazy=False, capacity=None,
         _,previous = compile_columns(graph,True,lazy)
     else:
         _,previous = immutable_columns(graph,layout)
+    return bind_sources(previous,rules,states,persistent,capacity,audit)
+
+
+def bind_sources(previous,rules,states,persistent=True,capacity=None,audit=None):
+    """Create a fresh answer cache for exactly one version."""
     cache = {}
 
     def sources(node,state):
