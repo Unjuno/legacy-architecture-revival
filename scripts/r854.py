@@ -19,9 +19,9 @@ def sample(rng,n,p):
     return ks,z
 
 
-def inputs():
+def inputs(first=85401,count=5):
     universe = sorted(grammar(12))
-    for seed in range(85401,85406):
+    for seed in range(first,first+count):
         rng = random.Random(seed)
         for p in (.8,0):
             for i in range(128):
