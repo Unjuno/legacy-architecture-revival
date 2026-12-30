@@ -11,7 +11,7 @@ def feasible(ids):
     columns = {sum(((keys[i] in h)!=(keys[j] in h))<<b
                    for b,(i,j) in enumerate(pairs)) for h in hits}
     unions = {x|y for x in columns for y in columns}
-    full = (1<<28)-1
+    full = (1<<len(pairs))-1
     return any((x|y)==full for x in unions for y in unions)
 
 

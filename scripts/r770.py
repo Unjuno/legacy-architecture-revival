@@ -9,7 +9,7 @@ def prepare():
     return [tuple(i for i,c in enumerate(cuts) if c>>p&1) for p in range(len(pairs))]
 
 
-def solve(ids, support, rare):
+def solve(ids, support, rare, *, first_only=False):
     needed = sorted([index[p] for p in combinations(ids,2)],key=lambda p:len(support[p]))
     unresolved = sum(1<<p for p in needed)
     initial = sum(1<<i for i in ids)
@@ -45,6 +45,8 @@ def solve(ids, support, rare):
                 rest = search(left^gain,parts,slots-1)
                 if rest is not None:
                     return [i]+rest
+                if first_only:
+                    break
         return None
 
     ans = search(unresolved,[initial],4)
