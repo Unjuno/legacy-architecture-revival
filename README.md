@@ -1,3 +1,5 @@
+**[R858–859](results/r858/README.md) · Unequal groups** — Two populations agree exactly through three labels per task. Full seven-label counts identified both in 128/128 panels, yet swapping priors raised conditional error by only 0.009–0.011 pp.
+
 **[R856–857](results/r856/README.md) · Hidden groups** — Fitted two-center inference reached 98.84% versus 98.23% for direct neural generation. With pair agreement matched, triple agreement selected the correct family in 192/192 synthetic training panels.
 
 **[R854–855](results/r854/README.md) · Correlated thresholds** — Fitted probability rules reached 99.51% versus 99.35% for pooled neural generation on repeated queries. With dependence hidden, averaging two priors stayed within the 0.25 pp tolerance in both regimes.
