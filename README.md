@@ -1,3 +1,5 @@
+**[R896–897](results/r896/README.md) · Partial repair** — Overriding only entailed bits fixed 1,928 and 1,594 signed-model errors without regressions. The eightfold training reduction remained uncertain at a 0.10 pp margin.
+
 **[R894–895](results/r894/README.md) · Reuse and consistency** — Clipping cost 1.77% extra after 128 uses. It preserves correct monotone answers under noiseless support, but arbitrary Boolean rows admit a counterexample.
 
 **[R892–893](results/r892/README.md) · Linear answers** — One-hot encoding added 0.337 pp at fixed data. Converting answers to evidence-consistent cutoffs fixed five queries but added 5.15% time.

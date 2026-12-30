@@ -1,0 +1,42 @@
+{
+  "clean": {
+    "total": 46080,
+    "fixes": 4032,
+    "harms": 0,
+    "witness": null,
+    "status": "PASS"
+  },
+  "robust": {
+    "total": 184320,
+    "fixes": 8064,
+    "harms": 0,
+    "witness": null,
+    "status": "PASS"
+  },
+  "mismatch": {
+    "total": 184320,
+    "fixes": 8640,
+    "harms": 2016,
+    "witness": {
+      "k": 1,
+      "z": [
+        -1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "flip": 1,
+      "row": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "d": 1,
+      "cross": false
+    },
+    "status": "FAIL"
+  }
+}

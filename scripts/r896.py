@@ -3,12 +3,9 @@ from r890 import (Path,sys,json,random,clock,subprocess,np,sklearn,
                   boolean,compile_bank,evaluate,prior,panels,
                   compile_panel,infer_panel)
 
-from r854 import sample
-from sklearn.linear_model import Ridge
 
-heads = ('signed128','signed1024','hot128','hot1024')
 from r892 import train,linear,reference
-from experiments.faustus_minimal.partial_repair import compile_repair,consequences
+from experiments.faustus_minimal.partial_repair import compile_repair
 
 heads = ('signed128','signed_fixed','hot1024','hot_fixed')
 arms = ('mid','fit',*heads)
