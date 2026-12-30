@@ -1,3 +1,5 @@
+**[R709](results/r709/README.md) · Unknown error rates** — Joint inference raised first-choice recovery from 46.30% to 50.44% across 25,000 synthetic tasks. Most gains came from asymmetric errors.
+
 **[R707–708](results/r707/README.md) · Population priors** — Classical calibration gained 6.48 points over fixed ranking on 15,000 synthetic tasks. Byte encoding preserved every rank but cost more than float bitsets at 20 uses.
 
 **[R705–706](results/r705/README.md) · Abstention costs** — The learned policy declined 31,463 of 50,000 synthetic tasks and barely improved on simple verified-only scoring. Conditional fallback added 1,724 correct decisions and 1,151 errors. Both missed their utility targets.
