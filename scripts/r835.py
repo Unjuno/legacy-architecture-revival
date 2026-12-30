@@ -38,14 +38,14 @@ def update(g,parent,edits,arm):
     return h,plan
 
 
-def timing(seed,i):
-    g,o,q,edits = case(seed,i)
+def timing(seed,i,source=case,counts=(1,32,512)):
+    g,o,q,edits = source(seed,i)
     start = clock()
     parent = Snapshot(g,table)
     before = parent.run(o,q)
     setup = clock()-start
     rng = random.Random(seed*100+i)
-    for n in (1,32,512):
+    for n in counts:
         samples = {a:[] for a in arms}
         answers = {}
         for _ in range(5):
