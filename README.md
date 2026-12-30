@@ -1,3 +1,5 @@
+**[R731–732](results/r731/README.md) · Feedback rounds** — At matched mean noise, two rounds trailed five by just 0.038 points on average under asymmetry. Local acquisition was only 1.5% faster. Individual error settings reversed the ranking.
+
 **[R729–730](results/r729/README.md) · Feedback under noise** — At eight labels, adaptive probing gained 2.39 points over fixed greedy selection. The two-point gate remains uncertain. Exact grid analysis found gains concentrated under asymmetric errors.
 
 **[R727–728](results/r727/README.md) · Active collision probes** — Four designed binary observations identify all 15 rules without noise and gained 10.91 points over equal-length random probes with noise. At sparse graph endpoints, empty matches inflated exact agreement.
