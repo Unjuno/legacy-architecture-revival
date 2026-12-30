@@ -1,3 +1,5 @@
+**[R737–738](results/r737/README.md) · Learned proposals** — At 16 candidates a trained sampler gained 1.61 points over uniform but only 0.31 over a balance heuristic. It missed the half-point advantage under the full cost cap even at 1000 builds.
+
 **[R735–736](results/r735/README.md) · Faster probe design** — Precomputation fit 236 candidates into the historical construction budget. Frozen two-round policies improved rule recovery by 1.65 points and nonempty evidence agreement by 1.60 points over greedy on fresh synthetic graphs.
 
 **[R733–734](results/r733/README.md) · Construction budgets** — Optimizing final recovery gained 1.76 points over greedy at equal candidate counts. Under the optimized greedy time cap it lost 0.54 points on average.
