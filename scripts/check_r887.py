@@ -4,14 +4,15 @@ from check_r854 import median
 from check_r877 import records
 
 
-def check(job,q,outputs,p):
+def check(job,q,outputs,p,heads=('sklearn',)):
     (ks,z),x = job
     opts = [[k for k in range(1,7) if all(not b or (d>=k)==(b>0)
              for d,b in enumerate(v,1))] for v in z]
     assert outputs['mid'][0]==[o[(len(o)-1)//2] for o in opts]
     assert outputs['fit'][0]==median(opts,p)
-    raw = outputs['sklearn'][0]
-    assert len(raw)==12 and all(len(v)==5 and set(v)<={0,1} for v in raw)
+    for head in heads:
+        raw = outputs[head][0]
+        assert len(raw)==12 and all(len(v)==5 and set(v)<={0,1} for v in raw)
     edges = {e for e,b in zip(combinations(range(12),2),x,strict=True) if b}
     deg = [sum(u in e for e in edges) for u in range(12)]
     def mask(hits):
@@ -20,9 +21,9 @@ def check(job,q,outputs,p):
     gold = mask([d>=k for d,k in zip(deg,ks)])
     repeated = sum(1<<i for i,t in enumerate(q) if len(set(t))<3)
     counts = [repeated.bit_count()]
-    for a in arms[:3]:
+    for a in (*arms[:2],*heads):
         rule,result = outputs[a]
-        hits = [([0]+r+[1]*6)[d] if a=='sklearn' else d>=r for r,d in zip(rule,deg)]
+        hits = [([0]+r+[1]*6)[d] if a in heads else d>=r for r,d in zip(rule,deg)]
         assert mask(hits)==result and not (result^gold)&~repeated
         counts.append((result^gold).bit_count())
     return counts

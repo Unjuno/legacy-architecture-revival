@@ -1,3 +1,5 @@
+**[R891](results/r891/README.md) · Narrow neural controls** — Width eight stayed within 0.25 pp of fitted inference, with uncertain speed ordering. Width four missed the accuracy margin.
+
 **[R889–890](results/r889/README.md) · Matched batch optimization** — Batched posterior inference saved 18.48% vs vectorized neural inference. With the same finite input alphabet available to the MLP, savings fell to 3.94% on fresh panels.
 
 **[R887–888](results/r887/README.md) · Batch reversal** — At comparable accuracy, fitted collision inference took 27.5% less time than sequential MLP prediction but 10.5% more than vectorized batch prediction.
