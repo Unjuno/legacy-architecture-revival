@@ -34,3 +34,24 @@ def evaluate(x,q,ks,bank):
         if d>=k:
             out |= mask
     return out
+
+
+def patch_bank(bank,previous,current):
+    """Mutate a private bank for trusted same-length ordered triple lists."""
+    if len(previous)!=len(current):
+        raise ValueError('query count changed')
+    cross,repeated = bank
+    for j,(old,new) in enumerate(zip(previous,current)):
+        if old==new:
+            continue
+        bit = 1<<j
+        # Toggle old memberships off, then new ones on, including overlaps.
+        for a,b,c in (old,new):
+            if a!=b:
+                cross[INDEX[a,b]] ^= bit
+            if b!=c:
+                cross[INDEX[b,c]] ^= bit
+            if a==b or b==c:
+                repeated[b] ^= bit
+            else:
+                cross[INDEX[a,c]] ^= bit
