@@ -1,3 +1,5 @@
+**[R723–724](results/r723/README.md) · Error direction** — Directional features gained only 0.30 points on asymmetric noise. Cached full inference preserved 30,000 choices but missed the 10% speed target in four of five runs.
+
 **[R721–722](results/r721/README.md) · Shifted error rates** — Ridge beat a matched neural estimator by 0.75 points but lost 1.40 points to integration on 60,000 independent confirmation queries, failing the one-point tolerance.
 
 **[R719–720](results/r719/README.md) · Within-task agreement** — Fused calibration saved about 21% of episode time versus integration. The observed 0.78-point recovery loss remains uncertain against a one-point tolerance.
