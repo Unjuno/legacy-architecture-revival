@@ -51,3 +51,16 @@ def reverse(index,origins,queries,table):
         left = read(target,a)
         result.append(bool(left) and collision(left,read(target,b)))
     return result
+
+
+# Incoming traversal never requests a channel absent from the fixed DFA.
+_CHANNELS = frozenset(edge for _,edge in TRANSITIONS)
+
+
+def filtered_incoming(graph):
+    index = {}
+    for u,edges in graph.items():
+        for link,inv,v in edges:
+            if (link,inv) in _CHANNELS:
+                index.setdefault((v,link,inv),[]).append(u)
+    return index
