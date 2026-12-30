@@ -1,3 +1,5 @@
+**[R777–779](results/r777/README.md) · Index costs on 1000 new tasks** — Offset decoding cut retained index allocations by 45%. The 5% time noninferiority gate remains uncertain. Keeping the capacity check avoided 90% of pair-index calls on infeasible cases.
+
 **[R774–776](results/r774/README.md) · Completion labels and exact search** — Learning all valid final probes gained 3 points over a single label (uncertain). Exact bit-set intersection solved all 600 supplied-prefix cases. Inside full search it cut mean build time by 13.8%. A larger pair index showed additional exploratory savings.
 
 **[R772–773](results/r772/README.md) · Joint panel generation** — On 291 feasible tasks, sequential prediction solved 5 before fallback. A capacity filter raised this to 114, while greedy separation with the same filter solved 250. Rare-pair search remained cheapest in the timed comparison.
