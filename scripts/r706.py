@@ -2,7 +2,8 @@
 from pathlib import Path
 import sys
 from math import exp
-from r705 import tasks,read,save,noisy,likelihood,RATES,EXTRA,PAIRS
+from r705 import tasks,read,save,noisy,RATES,EXTRA
+from r699 import likelihood,PAIRS
 from r694 import features
 
 
