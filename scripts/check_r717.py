@@ -6,6 +6,30 @@ from r710 import dense
 from r715 import TEST, panels, np, Path, sys, save, noisy, LOG, SELF
 
 
+def bins(obs,agreement):
+    counts = np.array([[y for _,y in row] for row in obs[:32]]).sum(1)
+    extra = []
+    for row in obs[:32]:
+        for bag,y in row:
+            pairs = set(combinations(bag,2))
+            repeat = sum(i==j for i,j in pairs)
+            distinct = len({i for pair in pairs for i in pair})
+            extra.append(9+8*(distinct-1)+2*repeat+y)
+    base = list(counts)
+    augmented = base+extra
+    if agreement:
+        base = augmented
+        best = []
+        for row in obs[:32]:
+            observed = [(set(combinations(bag,2)),y) for bag,y in row]
+            scores = [sum((k in pairs)==y for pairs,y in observed) for k in PAIRS]
+            a = max(scores[i] for i in SELF)
+            bmax = max(v for i,v in enumerate(scores) if i not in SELF)
+            best.append(49+9*a+bmax)
+        augmented = base+best
+    return base,augmented
+
+
 def check(root, *, agreement=False):
     first = 71901 if agreement else 71701
     threshold = .005 if agreement else .01
@@ -19,26 +43,7 @@ def check(root, *, agreement=False):
         for (batch,rates,bags),(out,times) in zip(panels(seed,TEST),raw['data'],strict=True):
             _,ref = replay(batch,0,rates)
             obs = [noisy(rows,rates) for _,rows,_ in batch]
-            counts = np.array([[y for _,y in row] for row in obs[:32]]).sum(1)
-            extra = []
-            for row in obs[:32]:
-                for bag,y in row:
-                    pairs = set(combinations(bag,2))
-                    repeat = sum(i==j for i,j in pairs)
-                    distinct = len({i for pair in pairs for i in pair})
-                    extra.append(9+8*(distinct-1)+2*repeat+y)
-            base = list(counts)
-            augmented = base+extra
-            if agreement:
-                base = augmented
-                best = []
-                for row in obs[:32]:
-                    observed = [(set(combinations(bag,2)),y) for bag,y in row]
-                    scores = [sum((k in pairs)==y for pairs,y in observed) for k in PAIRS]
-                    a = max(scores[i] for i in SELF)
-                    bmax = max(v for i,v in enumerate(scores) if i not in SELF)
-                    best.append(49+9*a+bmax)
-                augmented = base+best
+            base,augmented = bins(obs,agreement)
             x = np.maximum(w[:,base].sum(1)+b,1e-8)
             z2 = np.maximum(u[:,augmented].sum(1)+d,1e-8)
             v = np.exp(dense(obs[32:])@LOG)
